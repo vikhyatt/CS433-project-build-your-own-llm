@@ -1,0 +1,126 @@
+# Repository instructions for people and coding agents
+
+## Start here
+
+Read `README.md`, `experiments/README.md`, the relevant owner's file in
+`experiments/people/`, and the control run's `experiments/records/<id>/review.md`
+before designing or executing an experiment. The project PDF takes precedence over
+the README. Do not treat example scores, budget estimates, or an agent's narrative
+as measurements. This repository currently has **no measured team baseline**.
+
+The goal is a reproducible, controlled study by three collaborators: data,
+pretraining, and SFT. Refer to `experiments/baseline.md` for ownership boundaries.
+Changes that cross boundaries are integration experiments and must say so.
+
+## Rules that must remain true
+
+- All policy weights originate from random initialization in this project.
+  Reusing a team checkpoint is allowed only with its complete recorded lineage.
+- Use catalog sources through the standard data pipeline, in their allowed stages.
+  Do not train on validation problems, generate training text, change source text
+  in filters, use external pretrained policy weights, or distill a teacher.
+- Tokenizer training is fixed: unmodified `fineweb` with four shards, default
+  `python -m scripts.tok_train`. Smoke tokenizers are never submission candidates.
+- Muon/AdamW only. RL is off for controlled track experiments. Any later RL study
+  uses the fixed implementation and declares math/code tokens and parent step.
+- Never edit the protected files listed in README §7 and the handout §7:
+  `scripts/{evaluate,prepare_data,tok_train,chat_rl}.py`, `solvers/default.py`,
+  `nanochat/{compute,inference,engine,execution,datapipe,tokenizer,optim,rl}.py`,
+  `nanochat/rl_exclude.json`, `tasks/eval_suite.py`, `data/val/`, and the six
+  catalog task adapters (`gsm8k`, `mbpp`, `tinygsm`, `metamath`, `magicoder`,
+  `smoltalk`). Add wrappers around these files when instrumentation is needed.
+- Preserve the cumulative checkpoint compute ledger. Target <= `3e18` FLOPs;
+  the official 5% tolerance is for measurement noise, not planned extra training.
+  Declare model-based data-selection cost separately as `data_flops`.
+
+## Before an experiment
+
+1. Inspect the working tree and existing records. Preserve other collaborators'
+   edits; use a branch/worktree per experiment. Do not reset, clean, rebase others'
+   work, or change a running job's checkout. Search existing successes and failures
+   before repeating work.
+2. Assign a unique ID, owner, track, hypothesis, exact control run, changed
+   variables, expected effect, and selection rule. Copy the reference recipe to a
+   new file in `configs/experiments/`; never edit an old run's recipe or a frozen
+   baseline. Copy changed data/mixture/plan configs too. Document source-code
+   changes by commit and explain why they are within the track.
+3. Diff against the control, including inherited settings. Explain every changed
+   argument and source file. Keep evaluation settings identical. Architecture
+   changes can affect SFT despite identical CLI flags: disclose this explicitly.
+4. Recompute the plan for actual architecture, steps, sequence lengths, batches,
+   and all ancestors. The budget wrapper validates the declared estimate; it
+   **does not prove the plan matches the training commands**. Check this yourself.
+   Record estimated GPU hours and cumulative exploration usage as well. Do not
+   launch expensive jobs merely to validate logging infrastructure. Respect any
+   compute limit and training authorization already provided by the user.
+5. Run relevant checks. For pipeline/model/training changes, run the provided
+   smoke script in a separate smoke directory and record its outcome. Then check
+   FLOPs for the actual architecture. A smoke run is not a quality result. Do not
+   install/switch dependencies in an environment used by a running job.
+6. Set up the pinned environment (`uv sync --frozen --extra gpu` on GPU machines),
+   then commit source and configs. Run `scripts.experiments plan` and inspect all
+   expanded commands before `run`. The recorder refuses a dirty working tree.
+
+## During execution
+
+- Use the recorder documented in `experiments/README.md`, with a unique attempt
+  ID, fresh output directory, and durable team-visible storage. Run it once outside
+  torchrun; it launches distributed stages itself. Never share a writable
+  `NANOCHAT_BASE_DIR` between attempts. Do not use unrecorded environment switches.
+- Do not edit source, configs, tokenizer, data, or checkpoints while a run uses
+  them. The recorder detects end-of-run checkout drift but does not lock files.
+- Log failures and cancellations. Never overwrite/rerun an attempt ID or delete
+  failed evidence to make the experiment look successful. OOM batch changes,
+  resumes, and restarts are new attempts with explicit differences and ancestry.
+- Capture W&B if useful, but local logs, JSON metrics, hashes, and archives remain
+  authoritative. Do not log tokens, credentials, `.env`, or the entire environment.
+  Inspect logs before sharing because external libraries may print sensitive URLs.
+- Watch NaNs, loss, per-source epochs, actual tokens/steps, throughput, and budget.
+  Stop invalid jobs; keep the evidence. Do not silently substitute data or change
+  the hypothesis after looking at validation scores.
+
+## After every attempt, including failures
+
+1. Verify the artifact index; copy to durable storage if execution used scratch,
+   then verify the **destination**. Export the compact record to Git. An export
+   records the URI supplied; it does not upload files or verify remote availability.
+2. Fill `review.md` from actual JSON, checkpoint metadata and logs. Name the exact
+   selected checkpoint step and SHA256. Check data manifest fingerprints against
+   every ancestor's ledger and tokenizer hashes against the control. Check actual
+   model config, resolved batches/LRs, optimizer loading, world size, precision,
+   and attention backend. `user_config` alone may contain unresolved inheritance.
+3. Full comparisons use the original official solver, all 638 validation problems,
+   math+code, one evaluation GPU, batch size 256, and saved per-problem outputs.
+   Label partial/changed-setting scores as diagnostics. Do not change prompts,
+   decoding, test execution, scoring, or validation suite contents.
+4. Read the actual result format: `summary.final_score`, `summary.families` and
+   `summary.subsets[*].accuracy` are fractions. Multiply by 100 once for reporting.
+   Preserve all four counts/accuracies and stage budget terms. An exit code of zero
+   does not guarantee a full evaluation, a valid budget, or matching data lineage.
+5. Record observations separately from interpretations. No fabricated results,
+   guessed missing metrics, cherry-picked runs, or claims of bitwise GPU replay.
+   Mark missing evidence as unknown. Small changes are inconclusive without
+   uncertainty analysis; repeated evaluation of one checkpoint is not a training
+   replicate. The starter code has no configurable training seed; see the guide.
+6. Update the owner's Markdown summary and shared index with links, including
+   negative results. Have another collaborator or independently checking agent
+   review the evidence before marking a result `verified`. Do not create an agent
+   reviewer unless delegation is authorized. If no reviewer is available, leave
+   `awaiting review`; never invent a sign-off. This is a verification gate, not a
+   requirement to interrupt the user for permission on routine work.
+
+## Completion and final submission
+
+Explain changes, verification performed, measured outcomes, and limitations. If
+training or smoke checks were not run, say so. `executed` means commands finished;
+`verified` requires the scientific review above. Never report infrastructure tests
+as evidence that training quality improved.
+
+For a chosen final design, create `runs/experiment.sh` that accepts `NPROC` and
+rebuilds all ancestors from scratch using only committed files, then packages the
+explicit selected step. Exploration checkpoint imports are not a from-scratch
+submission runner. Fill every data-card `how_used` and `notes`, investigate all
+packaging warnings, evaluate the packaged submission with defaults, and rebuild on
+a fresh base directory before tagging the submission. Keep the full lineage,
+processed data, tokenizer, checkpoint/optimizer shards, raw input snapshots or
+recoverable versions, and evidence archives until grading is complete.
