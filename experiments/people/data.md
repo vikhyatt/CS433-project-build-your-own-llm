@@ -61,3 +61,13 @@ was automatically cancelled. [Incident](../incidents/20261130-kuma-quota-check.m
 records the compute-node permission restriction and diagnostic job `5135215`.
 The fix uses fresh frontend quota metadata. Next: a new smoke-gated baseline
 attempt. Full scores and baseline checkpoint remain unavailable; 2x is unsubmitted.
+
+## Corrected retry submission: 2026-11-30
+
+[Submission receipt](../launches/20261130-vagrawal-baseline-03.json): source
+`000b558`, smoke **5135945** pending priority; baseline **5135946** pending
+`afterok:5135945`, as checked immediately after submission. These are queue states,
+not completed training. Both request one L40S under `cs-433` / `academic`.
+The 22 workflow/storage tests passed locally and in the pinned Kuma environment.
+Home quota headroom was 72.84 GiB; the frontend quota publisher was started.
+No full baseline metric is available. The 2x study remains unsubmitted.

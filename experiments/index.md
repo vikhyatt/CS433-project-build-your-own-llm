@@ -27,3 +27,13 @@ Smoke `5135091` failed in quota preflight; dependent baseline `5135092` was
 cancelled. See [failure evidence and correction](incidents/20261130-kuma-quota-check.md).
 The migration is [checksum verified](migrations/20261130-work-to-home-scratch.json).
 No baseline quality score exists yet.
+
+## Corrected retry submission: 2026-11-30
+
+[Submission receipt](launches/20261130-vagrawal-baseline-03.json): source
+`000b558`, smoke **5135945** pending priority; baseline **5135946** pending
+`afterok:5135945`, as checked immediately after submission. These are queue states,
+not completed training. Both request one L40S under `cs-433` / `academic`.
+The 22 workflow/storage tests passed locally and in the pinned Kuma environment.
+Home quota headroom was 72.84 GiB; the frontend quota publisher was started.
+No full baseline metric is available. The 2x study remains unsubmitted.
