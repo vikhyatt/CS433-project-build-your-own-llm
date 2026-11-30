@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "id": "20261130-vagrawal-baseline-01-smoke-a01",
+  "recipe": {
+    "version": 1,
+    "owner": "vagrawal",
+    "track": "smoke",
+    "hypothesis": "Verify Kuma l40s environment, data access, training, evaluation, submission packaging and W&B before baseline compute.",
+    "control": "none: diagnostic tiny-model run, never a submission candidate",
+    "changes": [],
+    "selection_rule": "All original runs/smoke_cpu.sh commands succeed. Scores are diagnostic only.",
+    "inputs": [],
+    "stages": [
+      {
+        "name": "smoke",
+        "module": "scripts.kuma_smoke",
+        "distributed": false,
+        "args": []
+      }
+    ]
+  },
+  "commands": [
+    {
+      "name": "smoke",
+      "argv": [
+        "/work/cs-433/claude_bots/vagrawal/environment/.venv/bin/python",
+        "-m",
+        "scripts.kuma_smoke"
+      ]
+    }
+  ],
+  "commit": "9df2ffd04687191aef42ba0086c70b2849b8d1a2",
+  "started_at": "2026-11-30T15:58:18+00:00",
+  "status": "executed",
+  "python": "3.10.21 (main, Sep 29 2026, 14:59:52) [Clang 22.1.3 ]",
+  "executable": "/work/cs-433/claude_bots/vagrawal/environment/.venv/bin/python",
+  "platform": "Linux-5.14.0-427.42.1.el9_4.x86_64-x86_64-with-glibc2.34",
+  "host": "kl001",
+  "nproc": 1,
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "WANDB_MODE": "online",
+    "WANDB_RUN_GROUP": "20261130-vagrawal-baseline-01-smoke-a01",
+    "WANDB_DIR": "/work/cs-433/claude_bots/vagrawal/telemetry/20261130-vagrawal-baseline-01-smoke-a01",
+    "SLURM_JOB_ID": "5134410",
+    "SLURM_JOB_NODELIST": "kl001",
+    "SLURM_JOB_ACCOUNT": "cs-433",
+    "SLURM_JOB_PARTITION": "l40s",
+    "SLURM_CPUS_PER_TASK": "8",
+    "SLURM_JOB_QOS": "academic",
+    "PYTHONUNBUFFERED": "1",
+    "HF_HOME": "/work/cs-433/claude_bots/vagrawal/cache/huggingface",
+    "UV_CACHE_DIR": "/work/cs-433/claude_bots/vagrawal/cache/uv",
+    "UV_PROJECT_ENVIRONMENT": "/work/cs-433/claude_bots/vagrawal/environment/.venv"
+  },
+  "base_dir": "/work/cs-433/claude_bots/vagrawal/attempts/20261130-vagrawal-baseline-01-smoke-a01/base",
+  "stages": [
+    {
+      "name": "smoke",
+      "argv": [
+        "/work/cs-433/claude_bots/vagrawal/environment/.venv/bin/python",
+        "-m",
+        "scripts.kuma_smoke"
+      ],
+      "started_at": "2026-11-30T15:58:42+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-11-30T16:02:42+00:00",
+      "seconds": 240.1685948939994
+    }
+  ],
+  "finished_at": "2026-11-30T16:02:42+00:00"
+}

@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "id": "20261130-vagrawal-baseline-01-prep-a01",
+  "recipe": {
+    "version": 1,
+    "owner": "vagrawal",
+    "track": "baseline",
+    "hypothesis": "Build exactly the baseline source manifests and fixed tokenizer before policy training; use the minimum L40S allocation required by the cs-433 academic QoS.",
+    "control": "none: baseline asset preparation, no model trained",
+    "changes": [],
+    "selection_rule": "No model or score; accept only standard data manifests and tokenizer with hash-verified outputs.",
+    "inputs": [],
+    "stages": [
+      {
+        "name": "data",
+        "module": "scripts.prepare_data",
+        "distributed": false,
+        "args": [
+          "--config=configs/data/baseline.json",
+          "--num-workers=4"
+        ]
+      },
+      {
+        "name": "tokenizer",
+        "module": "scripts.tok_train",
+        "distributed": false,
+        "args": []
+      }
+    ]
+  },
+  "commands": [
+    {
+      "name": "data",
+      "argv": [
+        "/work/cs-433/claude_bots/vagrawal/environment/.venv/bin/python",
+        "-m",
+        "scripts.prepare_data",
+        "--config=configs/data/baseline.json",
+        "--num-workers=4"
+      ]
+    },
+    {
+      "name": "tokenizer",
+      "argv": [
+        "/work/cs-433/claude_bots/vagrawal/environment/.venv/bin/python",
+        "-m",
+        "scripts.tok_train"
+      ]
+    }
+  ],
+  "commit": "9df2ffd04687191aef42ba0086c70b2849b8d1a2",
+  "started_at": "2026-11-30T16:03:11+00:00",
+  "status": "interrupted",
+  "python": "3.10.21 (main, Sep 29 2026, 14:59:52) [Clang 22.1.3 ]",
+  "executable": "/work/cs-433/claude_bots/vagrawal/environment/.venv/bin/python",
+  "platform": "Linux-5.14.0-427.42.1.el9_4.x86_64-x86_64-with-glibc2.34",
+  "host": "kl001",
+  "nproc": 1,
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "WANDB_MODE": "online",
+    "WANDB_RUN_GROUP": "20261130-vagrawal-baseline-01-prep-a01",
+    "WANDB_DIR": "/work/cs-433/claude_bots/vagrawal/telemetry/20261130-vagrawal-baseline-01-prep-a01",
+    "SLURM_JOB_ID": "5134411",
+    "SLURM_JOB_NODELIST": "kl001",
+    "SLURM_JOB_ACCOUNT": "cs-433",
+    "SLURM_JOB_PARTITION": "l40s",
+    "SLURM_CPUS_PER_TASK": "8",
+    "SLURM_JOB_QOS": "academic",
+    "PYTHONUNBUFFERED": "1",
+    "HF_HOME": "/work/cs-433/claude_bots/vagrawal/cache/huggingface",
+    "UV_CACHE_DIR": "/work/cs-433/claude_bots/vagrawal/cache/uv",
+    "UV_PROJECT_ENVIRONMENT": "/work/cs-433/claude_bots/vagrawal/environment/.venv"
+  },
+  "base_dir": "/work/cs-433/claude_bots/vagrawal/attempts/20261130-vagrawal-baseline-01-prep-a01/base",
+  "stages": [
+    {
+      "name": "data",
+      "argv": [
+        "/work/cs-433/claude_bots/vagrawal/environment/.venv/bin/python",
+        "-m",
+        "scripts.prepare_data",
+        "--config=configs/data/baseline.json",
+        "--num-workers=4"
+      ],
+      "started_at": "2026-11-30T16:03:14+00:00"
+    }
+  ],
+  "error": "KeyboardInterrupt: received signal 15",
+  "finished_at": "2026-11-30T16:06:00+00:00"
+}

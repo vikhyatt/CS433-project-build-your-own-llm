@@ -1,0 +1,4 @@
+{"time": "2026-11-30T15:58:18+00:00", "event": "started"}
+{"time": "2026-11-30T15:58:42+00:00", "event": "stage_started", "name": "smoke", "argv": ["/work/cs-433/claude_bots/vagrawal/environment/.venv/bin/python", "-m", "scripts.kuma_smoke"]}
+{"time": "2026-11-30T16:02:42+00:00", "event": "stage_finished", "name": "smoke", "argv": ["/work/cs-433/claude_bots/vagrawal/environment/.venv/bin/python", "-m", "scripts.kuma_smoke"], "started_at": "2026-11-30T15:58:42+00:00", "exit_code": 0, "finished_at": "2026-11-30T16:02:42+00:00", "seconds": 240.1685948939994}
+{"time": "2026-11-30T16:02:42+00:00", "event": "finished", "status": "executed"}
