@@ -48,3 +48,12 @@ Baseline-04 reuses baseline-03 preparation and fixes only prefill accounting in
 before the original end-to-end smoke. No architecture, training FLOPs, stage
 arguments, data or evaluation changes. See the [runbook](kuma.md).
 No quality result exists yet; the retry is not a measured improvement.
+
+## Baseline-04 FLOP checks
+
+[Passing check evidence](checks/20261130-prefill-accounting/review.md):
+d4/256 and d12/1024 official checks both report 0.00% error for training,
+prefill and decode. Source `344f001`; 24 workflow tests passed locally and on
+Kuma. [Submission receipt](launches/20261130-vagrawal-baseline-04.json)
+records smoke job 5139186 and dependent baseline 5139187. Full smoke and training
+status must be checked separately; these checks are not a quality result.

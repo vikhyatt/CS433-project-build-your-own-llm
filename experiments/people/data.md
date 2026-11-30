@@ -80,3 +80,12 @@ No full baseline metric is available. The 2x study remains unsubmitted.
 - Cumulative allocated exploration time through baseline-03: 3739 seconds = 1.03861 GPU-hours; this includes failed jobs and preparation, not GPU utilization. Diagnostic training across smoke-01 and smoke-03 totals 3.968632356864e13 FLOPs; no baseline weights exist.
 - Baseline-04 is a shared accounting correction, not a data ablation. Only prefill estimation changes; actual model operations, training estimate, all training/evaluation arguments, data and tokenizer stay fixed. Both official FLOP sizes and a fresh end-to-end smoke must pass before training.
 - Estimated baseline training budget remains 1.0569037913889178e18 FLOPs (35.23%); admission reserves the existing eight-hour one-L40S job ceiling. Actual time remains unknown. No 2x job is authorized for automatic launch before baseline analysis.
+
+## Baseline-04 FLOP checks
+
+[Passing check evidence](../checks/20261130-prefill-accounting/review.md):
+d4/256 and d12/1024 official checks both report 0.00% error for training,
+prefill and decode. Source `344f001`; 24 workflow tests passed locally and on
+Kuma. [Submission receipt](../launches/20261130-vagrawal-baseline-04.json)
+records smoke job 5139186 and dependent baseline 5139187. Full smoke and training
+status must be checked separately; these checks are not a quality result.
