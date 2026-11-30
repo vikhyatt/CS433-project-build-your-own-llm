@@ -1,0 +1,53 @@
+{
+  "copied_at": "2026-11-30T16:36:06.278182+00:00",
+  "checks": [
+    {
+      "source": "/work/cs-433/claude_bots/vagrawal/repo",
+      "destination": "/home/vagrawal/cs433-llm/repo",
+      "rsync_checksum_verified": true
+    },
+    {
+      "source": "/work/cs-433/claude_bots/vagrawal/slurm",
+      "destination": "/home/vagrawal/cs433-llm/slurm",
+      "rsync_checksum_verified": true
+    },
+    {
+      "source": "/work/cs-433/claude_bots/vagrawal/launches",
+      "destination": "/home/vagrawal/cs433-llm/launches",
+      "rsync_checksum_verified": true
+    },
+    {
+      "source": "/work/cs-433/claude_bots/vagrawal/telemetry",
+      "destination": "/home/vagrawal/cs433-llm/telemetry",
+      "rsync_checksum_verified": true
+    },
+    {
+      "source": "/work/cs-433/claude_bots/vagrawal/cache",
+      "destination": "/scratch/vagrawal/cs433-llm/cache",
+      "rsync_checksum_verified": true
+    },
+    {
+      "source": "/work/cs-433/claude_bots/vagrawal/attempts",
+      "destination": "/scratch/vagrawal/cs433-llm/attempts",
+      "rsync_checksum_verified": true
+    },
+    {
+      "source": "/work/cs-433/claude_bots/vagrawal/attempts",
+      "destination": "/home/vagrawal/cs433-llm/archives",
+      "rsync_checksum_verified": true
+    }
+  ],
+  "old_environment": "Full verified legacy snapshot on scratch; active environment rebuilt and verified in home.",
+  "original_files_removed": true,
+  "environment_snapshot": "/scratch/vagrawal/cs433-llm/legacy/environment-work-v1",
+  "environment_checksum_verified": true,
+  "environment_packages_match": true,
+  "package_count": 92,
+  "package_inventory_sha256": "2916dfbc3f5016b7be8f1409878150cf182c5c5446759b03557f9ac3a5387dde",
+  "verified_at": "2026-11-30T16:42:23.819813+00:00",
+  "removed_at": "2026-11-30T16:44:44.915411+00:00",
+  "old_source_commit": "5f2aaadb1c98a746903a5a12ef9d391069b7384d",
+  "remaining_at_source": [
+    "MOVED.md"
+  ]
+}

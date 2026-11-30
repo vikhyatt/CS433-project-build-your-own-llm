@@ -1,0 +1,25 @@
+awk: fatal: cannot open file `/var/mmfs/gen/mmsdrfs' for reading: Permission denied
+mmlsquota: Unexpected error from awk.  Return code: 2
+/usr/bin/head: cannot open '/var/mmfs/gen/mmsdrfs' for reading: Permission denied
+mmlsquota: Command failed. Examine previous error messages to determine cause.
+/usr/bin/head: cannot open '/var/mmfs/gen/mmsdrfs' for reading: Permission denied
+mmlsquota: Invalid device specification: /home
+Usage:
+  mmlsquota [-u User | -g Group] [-v | -q] [-e] [-C ClusterName] [-Y]
+            [--block-size {BlockSize | auto}] [Device[:Fileset] ...]
+    or
+  mmlsquota -j Fileset [-v | -q] [-e] [-C ClusterName] [-Y]
+            [--block-size {BlockSize | auto}] Device ...
+    or
+  mmlsquota -d {[-u] [-g] [-j]} [-C ClusterName] [-Y]
+            [--block-size {BlockSize | auto}] [Device ...]
+     or
+  mmlsquota -d [-C ClusterName] [-Y] [--block-size {BlockSize | auto}] [Device[:Fileset] ...]
+
+/usr/bin/head: cannot open '/var/mmfs/gen/mmsdrfs' for reading: Permission denied
+awk: fatal: cannot open file `/var/mmfs/gen/mmsdrfs' for reading: Permission denied
+mmlsquota: Unexpected error from awk.  Return code: 2
+/usr/bin/head: cannot open '/var/mmfs/gen/mmsdrfs' for reading: Permission denied
+mmlsquota: Command failed. Examine previous error messages to determine cause.
+/usr/bin/head: cannot open '/var/mmfs/gen/mmsdrfs' for reading: Permission denied
+/var/spool/slurmd/job5135215/slurm_script: line 4: sausage: command not found

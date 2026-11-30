@@ -82,19 +82,25 @@ ID after the quota-interrupted attempt; never overwrite the old attempts.
 
 ```bash
 cd /home/vagrawal/cs433-llm/repo
-source runs/kuma/paths.sh
-source "$UV_PROJECT_ENVIRONMENT/bin/activate"
-python -m scripts.kuma_storage preflight --home-root "$KUMA_HOME_ROOT" --run-root "$KUMA_RUN_ROOT"
-git status --short
-export PIPELINE_ID=20261130-vagrawal-baseline-02
-export ATTEMPT_ID="${PIPELINE_ID}-smoke-a01"
-SMOKE_JOB=$(sbatch --parsable runs/kuma/smoke.sbatch)
-sbatch --dependency="afterok:${SMOKE_JOB}" --kill-on-invalid-dep=yes runs/kuma/baseline.sbatch
+bash runs/kuma/submit.sh 20261130-vagrawal-baseline-03
 ```
 
-Alternatively submit `baseline.sbatch` alone: it runs its own smoke unless the
-matching successful smoke already exists at the exact pipeline-entry commit.
-Do not submit both forms for the same IDs. Do not edit a queued or running checkout.
+The helper checks quota, starts the frontend quota publisher, submits the smoke
+and an `afterok` baseline, and writes a receipt under the home `launches/` folder.
+Use a fresh ID each time. Do not edit a queued or running checkout.
+
+Compute nodes cannot run the site's GPFS quota query because its configuration
+file is restricted. A lightweight frontend process queries quota every 30 seconds
+and atomically publishes `storage/home-quota.json`. Jobs accept snapshots only
+for the current user and filesystem, at most 180 seconds old, and conservatively
+debit backup writes until a newer query accounts for them. Stale snapshots stop
+work rather than assuming unlimited space. The publisher exits after ten minutes
+without jobs, or 96 hours; inspect `storage/quota-publisher.log` if it stops.
+This process performs only metadata queries, never model or data computation.
+For manual sbatch submission, first source `runs/kuma/paths.sh`, activate the
+pinned environment and run `python -m scripts.kuma_storage start-publisher --home-root "$KUMA_HOME_ROOT"` on the frontend. Export a unique `PIPELINE_ID`.
+The baseline job can run its own smoke if one has not passed at the exact source
+commit. Never submit both forms using the same attempt IDs.
 A generated input-hash recipe is committed only between recorders, without
 changing the executable code or dependency lock that passed the smoke test.
 

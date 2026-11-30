@@ -2,19 +2,47 @@
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import getpass
+import hashlib
 import json
 import os
 from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
+import time
 import zipfile
 
 from scripts.experiments import digest, inventory, now, verify, write_json
 
 GIB = 2**30
+_QUOTA_DEBIT = {"bytes": 0, "last_write": 0.0}
+
+
+def snapshot_home_bytes(snapshot_path, max_age=180):
+    data = json.loads(Path(snapshot_path).read_text())
+    timestamp = dt.datetime.fromisoformat(data["query_started_at"]).timestamp()
+    age = time.time() - timestamp
+    if data.get("version") != 1 or data["user"] != getpass.getuser() or data["filesystem"] != "shome" or not -5 <= age <= max_age:
+        raise RuntimeError("Home quota snapshot has wrong identity or is stale; refresh the frontend publisher")
+    # A snapshot that started after our last completed write has accounted for it.
+    if timestamp > _QUOTA_DEBIT["last_write"]:
+        _QUOTA_DEBIT["bytes"] = 0
+    return max(0, int(data["available_bytes"]) - _QUOTA_DEBIT["bytes"])
+
+
+def _charge_home(count):
+    _QUOTA_DEBIT["bytes"] += count
+    _QUOTA_DEBIT["last_write"] = time.time()
+
+
+def query_home_quota():
+    return subprocess.run(["/usr/lpp/mmfs/bin/mmlsquota", "-u", getpass.getuser(),
+                           "--block-size", "K", "-Y", "shome"],
+                          check=True, capture_output=True, text=True, timeout=45).stdout
 
 
 def parse_home_quota(output):
@@ -30,10 +58,16 @@ def parse_home_quota(output):
 
 
 def available_home_bytes(path):
-    result = subprocess.run(["/usr/lpp/mmfs/bin/mmlsquota", "-u", getpass.getuser(),
-                             "--block-size", "K", "-Y", "shome"],
-                            check=True, capture_output=True, text=True, timeout=45)
-    remaining = parse_home_quota(result.stdout)
+    try:
+        remaining = parse_home_quota(query_home_quota())
+    except (OSError, subprocess.SubprocessError) as exc:
+        # Compute nodes deny access to /var/mmfs/gen/mmsdrfs. Never bypass that
+        # restriction: read fresh quota metadata published by the frontend.
+        snapshot = os.environ.get("KUMA_QUOTA_SNAPSHOT")
+        if not snapshot:
+            detail = getattr(exc, "stderr", None) or str(exc)
+            raise RuntimeError(f"Cannot query home quota and no frontend snapshot is configured: {detail}") from exc
+        remaining = snapshot_home_bytes(snapshot)
     physical = shutil.disk_usage(path).free
     return min(physical, remaining) if remaining is not None else physical
 
@@ -81,6 +115,7 @@ def _copy_checkpoint_file(source, target):
             raise RuntimeError(f"Checkpoint copy hash mismatch: {source}")
         shutil.copystat(source, temp)
         temp.replace(target)
+        _charge_home(after.st_size)
         return {"bytes": after.st_size, "mtime_ns": after.st_mtime_ns, "sha256": expected}
     finally:
         temp.unlink(missing_ok=True)
@@ -153,6 +188,7 @@ def archive_run(run_dir, archive_root):
     needed = int(match.group(1).replace(",", ""))
     require_home_space(archive_root, needed + 2 * GIB)
     subprocess.run(args + locations, check=True, env=env)
+    _charge_home(needed)
     check = subprocess.run(["rsync", "-aHcni", *locations], check=True,
                            text=True, capture_output=True, env=env)
     if check.stdout.strip():
@@ -172,6 +208,59 @@ def archive_run(run_dir, archive_root):
     return target
 
 
+def serve_quota(home_root, interval=30, max_hours=96):
+    """Lightweight frontend metadata publisher; no model/data computation."""
+    import fcntl
+    import socket
+    storage = Path(home_root) / "storage"
+    storage.mkdir(parents=True, exist_ok=True)
+    with (storage / "quota-publisher.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return  # One publisher per personal project, even with several jobs.
+        write_json(storage / "quota-publisher.json", {"pid": os.getpid(), "host": socket.gethostname(),
+                   "started_at": now(), "interval_seconds": interval, "max_hours": max_hours})
+        started = time.monotonic()
+        last_jobs = started
+        while time.monotonic() - started < max_hours * 3600:
+            try:
+                began = now()
+                output = query_home_quota()
+                available = parse_home_quota(output)
+                if available is None:
+                    available = shutil.disk_usage(home_root).free
+                write_json(storage / "home-quota.json", {"version": 1, "user": getpass.getuser(),
+                           "filesystem": "shome", "query_started_at": began, "published_at": now(),
+                           "available_bytes": available, "quota_output_sha256": hashlib.sha256(output.encode()).hexdigest()})
+                queue = subprocess.run(["squeue", "-h", "-u", getpass.getuser()],
+                                       text=True, capture_output=True, check=True, timeout=30)
+                if queue.stdout.strip():
+                    last_jobs = time.monotonic()
+                elif time.monotonic() - last_jobs > 600:
+                    break
+            except Exception as exc:
+                print(f"{now()} quota refresh failed: {exc}", file=sys.stderr, flush=True)
+            time.sleep(interval)
+
+
+def start_publisher(home_root):
+    storage = Path(home_root) / "storage"
+    storage.mkdir(parents=True, exist_ok=True)
+    with (storage / "quota-publisher.log").open("a") as log:
+        subprocess.Popen([sys.executable, "-m", "scripts.kuma_storage", "serve-quota",
+                          "--home-root", str(home_root)], stdin=subprocess.DEVNULL,
+                         stdout=log, stderr=log, start_new_session=True)
+    for _ in range(120):
+        try:
+            free = snapshot_home_bytes(storage / "home-quota.json", max_age=60)
+            print(f"Frontend quota publisher ready: {free/GIB:.2f} GiB available", flush=True)
+            return
+        except (OSError, ValueError, KeyError, RuntimeError):
+            time.sleep(0.25)
+    raise RuntimeError("Frontend quota publisher did not produce a fresh snapshot; inspect its log")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -182,11 +271,18 @@ def main():
     p = sub.add_parser("archive")
     p.add_argument("run_dir")
     p.add_argument("--archive-root", required=True)
+    for command in ("start-publisher", "serve-quota"):
+        p = sub.add_parser(command)
+        p.add_argument("--home-root", required=True)
     args = parser.parse_args()
     if args.command == "preflight":
         preflight(args.home_root, args.run_root, args.reserve_gib)
-    else:
+    elif args.command == "archive":
         archive_run(args.run_dir, args.archive_root)
+    elif args.command == "start-publisher":
+        start_publisher(args.home_root)
+    else:
+        serve_quota(args.home_root)
 
 
 if __name__ == "__main__":

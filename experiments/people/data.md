@@ -42,7 +42,7 @@ Smoke `5134410` and dependent baseline `5134411` were accepted by Slurm on
 - [Smoke evidence](../records/20261130-vagrawal-baseline-01-smoke-a01/review.md): passed in 4m48s; diagnostic cumulative training compute 1.984316178432e13 FLOPs.
 - [Baseline preparation failure](../records/20261130-vagrawal-baseline-01-prep-a01/review.md): stopped after repeated disk-quota errors; shared course fileset is full. No baseline model trained or evaluated.
 - Allocated exploration usage across these two jobs: 465 seconds = 0.129167 GPU-hours on one L40S. This includes setup and failed downloads.
-- Next action: select durable storage/backup capacity before a new attempt. The 2x exposure study remains unsubmitted.
+- Storage selected and migrated; see the update below. The 2x exposure study remains unsubmitted.
 
 ## Storage migration: 2026-11-30
 
@@ -53,3 +53,11 @@ and caches are under `/scratch/vagrawal/cs433-llm`. See the
 and quota-interrupted attempt. Historical hashes and raw provenance are unchanged.
 The retry uses a new pipeline ID and must pass a fresh smoke with the storage
 profile. No full baseline score is available yet.
+
+## Quota-check correction
+
+The home/scratch retry smoke `5135091` failed before training; baseline `5135092`
+was automatically cancelled. [Incident](../incidents/20261130-kuma-quota-check.md)
+records the compute-node permission restriction and diagnostic job `5135215`.
+The fix uses fresh frontend quota metadata. Next: a new smoke-gated baseline
+attempt. Full scores and baseline checkpoint remain unavailable; 2x is unsubmitted.

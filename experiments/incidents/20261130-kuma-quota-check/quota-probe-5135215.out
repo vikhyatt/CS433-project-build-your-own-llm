@@ -1,0 +1,4 @@
+kl016
+uid=290089(vagrawal) gid=30217(sc-ma3-unit) groups=30217(sc-ma3-unit),11157(vilab-unit),20085(ic-unit),20238(iinfcom-unit),25000(epfl-unit),30021(sc-s-unit),30092(etu-unit),30147(sc-pme-unit),66541(hpc-cluster-users),67317(hpc-cluster-gpu),81034(hpc-course-com304),82725(hpc-courses),90178(hpc-courses-cs-433)
+TARGET SOURCE FSTYPE
+/home  shome  gpfs

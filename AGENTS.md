@@ -146,6 +146,10 @@ recoverable versions, and evidence archives until grading is complete.
   failed smoke attempts stop the pipeline and retain their evidence.
 - Source `runs/kuma/paths.sh` for the home/scratch profile. Slurm logs and W&B
   telemetry go to home; redirects keep downloads and compiler caches on scratch.
+  Use `runs/kuma/submit.sh` on the frontend to check quota, start the quota
+  publisher, and submit the smoke-gated baseline. Compute-node quota checks use
+  user-matched frontend snapshots no older than 180 seconds; stale snapshots
+  fail closed. See the runbook for manual submission and publisher recovery.
   Use `scripts.kuma_storage` quota preflight and backups. It mirrors closed
   checkpoint files to home during training, then copies and verifies each sealed
   attempt (including raw data) before the next phase. Imported prepared data is

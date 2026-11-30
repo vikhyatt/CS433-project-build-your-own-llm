@@ -1,15 +1,19 @@
 """Exercise real backup copies, raw-data integrity, quota gates and closed saves."""
 import json
+import datetime as dt
+import getpass
 import os
 from pathlib import Path
 import shutil
 import tempfile
+import subprocess
 import unittest
 from unittest.mock import patch
 import zipfile
 
 from scripts.experiments import digest, seal
 from scripts.kuma_storage import GIB, archive_run, mirror_checkpoints, parse_home_quota
+from scripts import kuma_storage as storage
 
 
 class StorageTests(unittest.TestCase):
@@ -89,6 +93,46 @@ class StorageTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "Home quota"):
                 archive_run(run, self.archives)
         self.assertFalse((self.archives / "limited/base/data/doc.txt").exists())
+
+
+class QuotaSnapshotTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.path = Path(self.tmp.name) / "quota.json"
+        self.data = dict(version=1, user=getpass.getuser(), filesystem="shome",
+                         query_started_at=dt.datetime.now(dt.timezone.utc).isoformat(), available_bytes=20*GIB)
+        self.path.write_text(json.dumps(self.data))
+        self.debit = patch.dict(storage._QUOTA_DEBIT, {"bytes":0,"last_write":0.0}, clear=True)
+        self.debit.start()
+        self.addCleanup(self.debit.stop)
+
+    def test_compute_permission_denial_uses_fresh_frontend_snapshot(self):
+        error = subprocess.CalledProcessError(1, ["mmlsquota"], stderr="Permission denied: mmsdrfs")
+        with patch.object(storage, "query_home_quota", side_effect=error), \
+                patch.dict(os.environ, {"KUMA_QUOTA_SNAPSHOT":str(self.path)}):
+            self.assertEqual(storage.available_home_bytes(self.path.parent), 20*GIB)
+
+    def test_stale_or_other_users_snapshot_fails_closed(self):
+        self.data["query_started_at"] = (dt.datetime.now(dt.timezone.utc)-dt.timedelta(minutes=5)).isoformat()
+        self.path.write_text(json.dumps(self.data))
+        with self.assertRaisesRegex(RuntimeError, "stale"):
+            storage.snapshot_home_bytes(self.path)
+        self.data["query_started_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
+        self.data["user"] = "someone-else"
+        self.path.write_text(json.dumps(self.data))
+        with self.assertRaisesRegex(RuntimeError, "identity"):
+            storage.snapshot_home_bytes(self.path)
+
+    def test_backup_writes_are_debited_until_snapshot_catches_up(self):
+        self.assertEqual(storage.snapshot_home_bytes(self.path), 20*GIB)
+        storage._charge_home(3*GIB)
+        self.assertEqual(storage.snapshot_home_bytes(self.path), 17*GIB)
+        self.data["query_started_at"] = (dt.datetime.now(dt.timezone.utc)+dt.timedelta(seconds=1)).isoformat()
+        self.data["available_bytes"] = 17*GIB
+        self.path.write_text(json.dumps(self.data))
+        self.assertEqual(storage.snapshot_home_bytes(self.path), 17*GIB)
+        self.assertEqual(storage._QUOTA_DEBIT["bytes"], 0)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,55 @@
+{
+  "pipeline_id": "20261130-vagrawal-baseline-02",
+  "commit": "6fdc389a7abf2cf684691b1d7fb7682778aae8d8",
+  "submitted_at": "2026-11-30T16:46:09.485387+00:00",
+  "account": "cs-433",
+  "partition": "l40s",
+  "qos": "academic",
+  "gpu_count": 1,
+  "storage_profile": "home-scratch-v1",
+  "home_root": "/home/vagrawal/cs433-llm",
+  "run_root": "/scratch/vagrawal/cs433-llm",
+  "archive_root": "/home/vagrawal/cs433-llm/archives",
+  "repo": "/home/vagrawal/cs433-llm/repo",
+  "jobs": {
+    "smoke": {
+      "id": "5135091",
+      "command": [
+        "runs/kuma/smoke.sbatch"
+      ],
+      "stdout": "5135091\n",
+      "stderr": "sbatch: [ESTIMATION] The estimated cost of this job is CHF 0.00\nsbatch: \u256d\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\nsbatch: \u2502 [in CHF]                     \u2502 Capping     \u2502 Consumed    \u2502 Queued \u00b9\u207e \u00b2\u207e\u2502\nsbatch: \u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\nsbatch: \u2502 account : cs-433             \u2502 0           \u2502 0.0         \u2502 0.0         \u2502\nsbatch: \u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\nsbatch: \u2502 username : vagrawal          \u2502 0           \u2502 0.0         \u2502 0.0         \u2502\nsbatch: \u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nsbatch: \u00b9\u207e Estimated cost of the queued jobs and this job\nsbatch: \u00b2\u207e Queued jobs costs are based on its walltime (option --time)\n"
+    },
+    "baseline": {
+      "id": "5135092",
+      "command": [
+        "--dependency=afterok:5135091",
+        "--kill-on-invalid-dep=yes",
+        "runs/kuma/baseline.sbatch"
+      ],
+      "stdout": "5135092\n",
+      "stderr": "sbatch: [ESTIMATION] The estimated cost of this job is CHF 0.00\nsbatch: \u256d\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\nsbatch: \u2502 [in CHF]                     \u2502 Capping     \u2502 Consumed    \u2502 Queued \u00b9\u207e \u00b2\u207e\u2502\nsbatch: \u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\nsbatch: \u2502 account : cs-433             \u2502 0           \u2502 0.0         \u2502 0.0         \u2502\nsbatch: \u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\nsbatch: \u2502 username : vagrawal          \u2502 0           \u2502 0.0         \u2502 0.0         \u2502\nsbatch: \u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nsbatch: \u00b9\u207e Estimated cost of the queued jobs and this job\nsbatch: \u00b2\u207e Queued jobs costs are based on its walltime (option --time)\n"
+    }
+  },
+  "retry_of": "20261130-vagrawal-baseline-01: interrupted before model training on shared work quota",
+  "submission_state_snapshot": {
+    "smoke": "PENDING: Priority",
+    "baseline": "PENDING: afterok dependency"
+  },
+  "note": "Home/scratch retry after the original shared-course quota failure. Submission snapshot only; not a measured result.",
+  "outcome": {
+    "smoke": {
+      "state": "FAILED",
+      "exit_code": "1:0",
+      "elapsed_seconds": 14,
+      "reason": "Compute-node GPFS quota query denied before recorder/training"
+    },
+    "baseline": {
+      "state": "CANCELLED",
+      "elapsed_seconds": 0,
+      "reason": "Failed afterok dependency"
+    },
+    "wandb_run": "https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-experiments/runs/3eyglqr8",
+    "review": "../incidents/20261130-kuma-quota-check.md"
+  }
+}

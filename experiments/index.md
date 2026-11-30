@@ -20,3 +20,10 @@ numbers only from archived evidence. See [workflow](README.md).
 `afterok:5134410`. Source commit: `9df2ffd`. Both use `cs-433`, `l40s`, `academic`,
 one GPU. This is a submission-time snapshot, not a live status or measured result.
 The 2x exposure design has not been submitted. See [Kuma runbook](kuma.md).
+
+## Home/scratch retry incident
+
+Smoke `5135091` failed in quota preflight; dependent baseline `5135092` was
+cancelled. See [failure evidence and correction](incidents/20261130-kuma-quota-check.md).
+The migration is [checksum verified](migrations/20261130-work-to-home-scratch.json).
+No baseline quality score exists yet.
