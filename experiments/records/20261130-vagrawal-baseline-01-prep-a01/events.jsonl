@@ -1,0 +1,4 @@
+{"time": "2026-11-30T16:03:11+00:00", "event": "started"}
+{"time": "2026-11-30T16:03:14+00:00", "event": "stage_started", "name": "data", "argv": ["/work/cs-433/claude_bots/vagrawal/environment/.venv/bin/python", "-m", "scripts.prepare_data", "--config=configs/data/baseline.json", "--num-workers=4"]}
+{"time": "2026-11-30T16:06:00+00:00", "event": "interrupted", "error": "KeyboardInterrupt: received signal 15"}
+{"time": "2026-11-30T16:06:00+00:00", "event": "finished", "status": "interrupted"}
