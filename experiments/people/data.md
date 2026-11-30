@@ -32,3 +32,7 @@ First: debug smoke, exact baseline data/tokenizer preparation, baseline model an
 full official evaluation, all under `cs-433` / `l40s` / `academic` and logged to
 W&B. Next: 2x pretraining exposure, conditional on baseline findings. No scores
 or training-quality conclusions are available until those jobs finish.
+
+Submission snapshot: [launch receipt](../launches/20261130-vagrawal-baseline-01.json).
+Smoke `5134410` and dependent baseline `5134411` were accepted by Slurm on
+2026-11-30 at source `9df2ffd`. No completed result was available at submission.
