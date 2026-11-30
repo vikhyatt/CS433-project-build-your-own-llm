@@ -29,6 +29,7 @@ def make_recipe(prepared_run, design="baseline", control=None):
                 raise ValueError(f"Source {name} differs from baseline")
     recipe = copy.deepcopy(load_recipe(ROOT / "configs/experiments/team_baseline_v1.json"))
     recipe["owner"] = "vagrawal"
+    recipe["changes"] = ["Operational instrumentation only: online W&B, hash-pinned prepared assets, and periodic pretraining checkpoints every 250 steps; baseline training hyperparameters and final-checkpoint selection unchanged."]
     recipe["inputs"] = []
     for name in ("data", "tokenizer"):
         source = prepared_run / "base" / name
@@ -38,6 +39,8 @@ def make_recipe(prepared_run, design="baseline", control=None):
     for stage in recipe["stages"]:
         stage["args"] = [f"--run={{run_id}}-{stage['name']}" if a == "--run=dummy" else a
                          for a in stage["args"]]
+        if stage["name"] == "pretrain":
+            stage["args"] = ["--save-every=250" if a == "--save-every=-1" else a for a in stage["args"]]
     if design == "web-2x":
         if control is None:
             raise ValueError("The scaling experiment requires the completed baseline control")

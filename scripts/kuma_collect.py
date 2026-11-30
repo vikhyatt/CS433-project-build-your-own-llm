@@ -39,6 +39,14 @@ def main():
     lines[pos:pos] = rows
     index.write_text("\n".join(lines) + "\n")
     owner = ROOT / "experiments/people/data.md"
+    owner.write_text(owner.read_text().replace("No training result has been measured yet.",
+                     f"Baseline {run_id} has been measured; independent review pending.").replace(
+                     "No measured findings. Shared control: pending first verified baseline.",
+                     f"Measured baseline: `{run_id}`. Shared control promotion awaits independent review.").replace(
+                     "Best supported variant: none. Exploration compute / GPU-hours: not measured.",
+                     "Best supported variant: baseline only. See the linked analysis for training compute; record scheduler GPU-hours separately.").replace(
+                     "No scores\nor training-quality conclusions are available until those jobs finish.",
+                     "The baseline's measured result and pending review are linked below."))
     with owner.open("a") as f:
         f.write(f"\n## Measured baseline: {run_id}\n\n"
                 f"[Audited result](../records/{run_id}/analysis.md): final {score:.3f}%; "

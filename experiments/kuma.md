@@ -92,6 +92,9 @@ The pipeline:
    the exact reference d12 for 2520 steps. SFT has the baseline one-pass mixture,
    inherited optimizer state and explicit baseline learning rates/batches. RL is
    off. The initial control chooses the final SFT step.
+   Pretraining additionally saves every 250 steps for failure recovery; this is
+   logging/checkpoint instrumentation, not checkpoint selection or a training
+   hyperparameter change. SFT keeps its existing 25-step checkpoint cadence.
 5. Runs the full official evaluation on one GPU, batch 256; saves all four subset
    scores and all 638 problem outputs.
 6. Exports compact evidence, audits problem coverage/aggregation/budget, creates
