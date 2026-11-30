@@ -1,0 +1,54 @@
+"""Export a finished baseline pipeline and update the data contributor's evidence trail."""
+import argparse
+import json
+from pathlib import Path
+import subprocess
+import sys
+from scripts.experiments import ROOT, SLUG, export
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--pipeline-id", required=True)
+    p.add_argument("--output-root", required=True)
+    args = p.parse_args()
+    if not SLUG.fullmatch(args.pipeline_id):
+        raise ValueError("Invalid pipeline ID")
+    for phase in ("smoke", "prep", "baseline"):
+        run_id = f"{args.pipeline_id}-{phase}-a01"
+        run_dir = Path(args.output_root).resolve() / run_id
+        export(argparse.Namespace(run_dir=str(run_dir), uri=run_dir.as_uri()))
+    run_id = f"{args.pipeline_id}-baseline-a01"
+    run_dir = Path(args.output_root).resolve() / run_id
+    review = ROOT / "experiments/records" / run_id
+    subprocess.run([sys.executable, "-m", "scripts.analyze_experiment", str(run_dir),
+                    "--output", str(review / "analysis.md")], cwd=ROOT, check=True)
+    result = json.loads((run_dir / "metrics/final.json").read_text())
+    summary, budget = result["summary"], result["budget"]
+    score = 100 * summary["final_score"]
+    index = ROOT / "experiments/index.md"
+    text = index.read_text().replace("No training experiments have been measured or registered yet. The reference\nrecipe is ready for review and execution; its existence is not evidence of a score.",
+                                     "A baseline has been measured. See the linked raw evidence and analysis; independent scientific review remains pending.")
+    lines = text.splitlines()
+    pos = next(i for i, line in enumerate(lines) if line.startswith("| --- |")) + 1
+    rows = []
+    for phase in ("smoke", "prep"):
+        phase_id = f"{args.pipeline_id}-{phase}-a01"
+        rows.append(f"| [{phase_id}](records/{phase_id}/review.md) | vagrawal | {phase} | none | executed / awaiting review | diagnostic | not applicable | Pipeline infrastructure phase. |")
+    rows.append(f"| [{run_id}](records/{run_id}/analysis.md) | vagrawal | baseline | none | executed / awaiting review | {score:.3f} | {budget['total_flops']/3e18:.4f} | Local baseline; inspect errors before scaling. |")
+    lines[pos:pos] = rows
+    index.write_text("\n".join(lines) + "\n")
+    owner = ROOT / "experiments/people/data.md"
+    with owner.open("a") as f:
+        f.write(f"\n## Measured baseline: {run_id}\n\n"
+                f"[Audited result](../records/{run_id}/analysis.md): final {score:.3f}%; "
+                f"lineage training {budget['total_flops']:.6e} FLOPs. Independent review pending.\n\n"
+                "Next: review the saved outputs, validation-loss trend and source repetition, then evaluate the predeclared 2x-exposure study.\n")
+    baseline = ROOT / "experiments/baseline.md"
+    baseline.write_text(baseline.read_text().replace("Measured control run: **not run yet**.",
+                        f"Measured control run: **{run_id} (executed; independent review pending)**."))
+    print("Records exported; review and commit the compact evidence. No scientific sign-off was fabricated.")
+
+
+if __name__ == "__main__":
+    main()

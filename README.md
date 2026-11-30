@@ -6,6 +6,10 @@
 link measured results; the [reference recipe](configs/experiments/team_baseline_v1.json)
 records the initial controlled design.
 
+**Kuma data study:** [Slurm/W&B runbook](experiments/kuma.md),
+[baseline-to-scaling study plan](experiments/studies/data_scaling_2026-11-30.md),
+and [standalone debugging smoke job](runs/kuma/smoke.sbatch).
+
 You get a fixed compute budget, counted in FLOPs, and an empty model. With that budget you train a small
 language model **from scratch**, to score as high as possible on a **hidden** suite of grade-school math and basic
 Python programming problems. Every model is evaluated the same way: one greedy answer per problem.

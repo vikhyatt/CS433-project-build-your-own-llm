@@ -19,10 +19,13 @@ ROOT = Path(__file__).resolve().parents[1]
 SLUG = re.compile(r"[a-z0-9][a-z0-9_-]{0,95}\Z")
 MODULES = {"scripts.prepare_data", "scripts.tok_train", "scripts.plan_budget", "scripts.experiment_budget",
            "scripts.check_flops", "scripts.base_train", "scripts.chat_sft",
-           "scripts.chat_rl", "scripts.evaluate", "scripts.make_submission"}
+           "scripts.chat_rl", "scripts.evaluate", "scripts.make_submission", "scripts.kuma_smoke"}
 ENV_KEYS = ("NANOCHAT_DTYPE", "OMP_NUM_THREADS", "PYTHONHASHSEED", "CUDA_VISIBLE_DEVICES",
             "CUBLAS_WORKSPACE_CONFIG", "HF_HUB_OFFLINE", "WANDB_MODE", "WANDB_ENTITY",
-            "WANDB_PROJECT", "SLURM_JOB_ID", "SLURM_JOB_NODELIST", "PYTHONUNBUFFERED")
+            "WANDB_PROJECT", "WANDB_RUN_GROUP", "WANDB_DIR", "WANDB_BASE_URL",
+            "SLURM_JOB_ID", "SLURM_JOB_NODELIST", "SLURM_JOB_ACCOUNT", "SLURM_JOB_PARTITION",
+            "SLURM_CPUS_PER_TASK", "SLURM_JOB_QOS", "PYTHONUNBUFFERED", "HF_HOME",
+            "UV_CACHE_DIR", "UV_PROJECT_ENVIRONMENT")
 
 
 def now():

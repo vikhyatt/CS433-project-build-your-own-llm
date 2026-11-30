@@ -6,7 +6,7 @@ Read `README.md`, `experiments/README.md`, the relevant owner's file in
 `experiments/people/`, and the control run's `experiments/records/<id>/review.md`
 before designing or executing an experiment. The project PDF takes precedence over
 the README. Do not treat example scores, budget estimates, or an agent's narrative
-as measurements. This repository currently has **no measured team baseline**.
+as measurements. Check `experiments/baseline.md` for the current measured-baseline status.
 
 The goal is a reproducible, controlled study by three collaborators: data,
 pretraining, and SFT. Refer to `experiments/baseline.md` for ownership boundaries.
@@ -124,3 +124,26 @@ packaging warnings, evaluate the packaged submission with defaults, and rebuild 
 a fresh base directory before tagging the submission. Keep the full lineage,
 processed data, tokenizer, checkpoint/optimizer shards, raw input snapshots or
 recoverable versions, and evidence archives until grading is complete.
+
+## Kuma: Vikhyat's data experiments
+
+- SSH: `vagrawal@kuma.hpc.epfl.ch`; work root:
+  `/work/cs-433/claude_bots/vagrawal`. Read `experiments/kuma.md` before submitting.
+- Every sbatch request uses **`--account=cs-433 --partition=l40s --qos=academic`**.
+  The correct Slurm option is `--account`. The live account's minimum-GPU policy
+  requires one GPU even for a preparation-only job. Do not use H100 or another
+  partition. Use Slurm for all model/data compute, not a login node.
+- W&B online logging is mandatory for **every Kuma attempt**, including debugging
+  smoke runs. Keep its local telemetry and the independent raw recorder archive.
+  Never print, commit, or embed API credentials in sbatch files.
+- A successful end-to-end smoke test at the exact source commit is required
+  before baseline training. Keep `runs/kuma/smoke.sbatch` usable for debugging;
+  failed smoke attempts stop the pipeline and retain their evidence.
+- Vikhyat (`vagrawal`) owns the data study. Pretraining architecture/optimizer and
+  SFT procedure stay at baseline. The user explicitly authorized a data-scale
+  study varying pretraining token exposure: label the 2520 -> 5040 step experiment
+  as a duration/compute comparison, with the same corpus and LR schedule rule.
+  It is not an iso-FLOP data-quality ablation. SFT ratios/schedules remain fixed.
+- Baseline first; then audit full evaluation, loss trends and incorrect outputs,
+  record findings and uncertainties, and design the next study from that evidence.
+  Do not auto-submit an unbounded sweep or guess the baseline's results.

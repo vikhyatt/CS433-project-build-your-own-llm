@@ -26,6 +26,14 @@ each comparison is iso-FLOP, fixed-token, or a scale/budget allocation experimen
 Adjusting SFT steps to fit a larger model into B changes post-training allocation:
 label it a joint allocation/integration study rather than a one-factor ablation.
 
+**2026-11-30 user-authorized data-scale study:** Vikhyat will first compare 2520
+versus 5040 pretraining steps on the exact same prepared baseline corpus, model,
+batch/context and SFT procedure. This varies token exposure and compute, keeping
+the LR schedule rule fixed over the chosen horizon. Report source repetition and
+loss trends. This is a scale comparison, not a fixed-token or iso-FLOP quality
+ablation; later mixture studies should fix exposure again. Changing SFT itself
+remains outside this data study.
+
 The explicit SFT LRs in the reference prevent pretraining LR experiments from
 silently changing SFT's inherited LR arguments. SFT still loads the pretrained
 optimizer, so its moments depend on pretraining; that is part of the pretraining
