@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "track": "smoke",
+  "hypothesis": "Verify Kuma l40s environment, data access, training, evaluation, submission packaging and W&B before baseline compute.",
+  "control": "none: diagnostic tiny-model run, never a submission candidate",
+  "changes": [],
+  "selection_rule": "All original runs/smoke_cpu.sh commands succeed. Scores are diagnostic only.",
+  "inputs": [],
+  "stages": [
+    {
+      "name": "smoke",
+      "module": "scripts.kuma_smoke",
+      "distributed": false,
+      "args": []
+    }
+  ]
+}
