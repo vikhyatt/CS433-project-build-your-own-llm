@@ -127,8 +127,11 @@ recoverable versions, and evidence archives until grading is complete.
 
 ## Kuma: Vikhyat's data experiments
 
-- SSH: `vagrawal@kuma.hpc.epfl.ch`; work root:
-  `/work/cs-433/claude_bots/vagrawal`. Read `experiments/kuma.md` before submitting.
+- SSH: `vagrawal@kuma.hpc.epfl.ch`. Code/environment/logs and durable archives:
+  `/home/vagrawal/cs433-llm`; active data/checkpoints/caches:
+  `/scratch/vagrawal/cs433-llm`. Read `experiments/kuma.md` before submitting.
+  The user migrated away from the shared `/work/cs-433` quota after a failed
+  preparation attempt. Do not write new runs to the old work path.
 - Every sbatch request uses **`--account=cs-433 --partition=l40s --qos=academic`**.
   The correct Slurm option is `--account`. The live account's minimum-GPU policy
   requires one GPU even for a preparation-only job. Do not use H100 or another
@@ -136,9 +139,21 @@ recoverable versions, and evidence archives until grading is complete.
 - W&B online logging is mandatory for **every Kuma attempt**, including debugging
   smoke runs. Keep its local telemetry and the independent raw recorder archive.
   Never print, commit, or embed API credentials in sbatch files.
-- A successful end-to-end smoke test at the exact source commit is required
-  before baseline training. Keep `runs/kuma/smoke.sbatch` usable for debugging;
+- A successful end-to-end smoke test on the executable source and lockfile used
+  for the pipeline is required before baseline training. A generated hash-only
+  input recipe may be committed after preparation; record that commit and keep
+  executable code unchanged. Keep `runs/kuma/smoke.sbatch` usable for debugging;
   failed smoke attempts stop the pipeline and retain their evidence.
+- Source `runs/kuma/paths.sh` for the home/scratch profile. Slurm logs and W&B
+  telemetry go to home; redirects keep downloads and compiler caches on scratch.
+  Use `scripts.kuma_storage` quota preflight and backups. It mirrors closed
+  checkpoint files to home during training, then copies and verifies each sealed
+  attempt (including raw data) before the next phase. Imported prepared data is
+  hardlinked between home archives only after content-checksum comparison.
+  Keep the home archive receipt; never mark a scratch-only run durably archived.
+  Check actual home quota before every new design: 100 GiB is a per-user limit,
+  not a promise that unlimited experiments will fit. Preserve old archive indexes
+  and use relocation records rather than rewriting historical provenance paths.
 - Vikhyat (`vagrawal`) owns the data study. Pretraining architecture/optimizer and
   SFT procedure stay at baseline. The user explicitly authorized a data-scale
   study varying pretraining token exposure: label the 2520 -> 5040 step experiment

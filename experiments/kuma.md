@@ -1,180 +1,179 @@
 # Kuma execution runbook
 
-Owner: Vikhyat (`vagrawal`). Host: `vagrawal@kuma.hpc.epfl.ch`.
-Work root: `/work/cs-433/claude_bots/vagrawal`.
-All requests: **`--account=cs-433 --partition=l40s --qos=academic`**.
+Owner: Vikhyat (`vagrawal`). SSH: `vagrawal@kuma.hpc.epfl.ch`.
+Every job uses **`--account=cs-433 --partition=l40s --qos=academic`**, one L40S,
+eight CPU cores and the site's default RAM per core. The live account requires
+one GPU even for preparation-only jobs (`QOSMinGRES` for a CPU-only request).
 
-The account, QoS, partition and minimum-GPU requirement were checked live on
-2026-11-30. `cs-433` allows `academic`; an attempted CPU-only l40s request was
-rejected with `QOSMinGRES`. Preparation therefore requires the minimum allocation
-of one GPU under this account even though its processing is CPU work. The scripts
-use one L40S, eight CPU cores and the site's default RAM per core, matching the
-[documented GPU resource limits](https://scitas-doc.epfl.ch/user-guide/using-clusters/memory-allocation/).
-Do not replace the live account QoS with the generic `normal`/`build` examples in
-the documentation. The shorter debug job improves the chance of backfilling;
-queue estimates are not guarantees.
+## Home and scratch layout
 
-## Layout and authentication
+The user authorized this layout on 2026-11-30 after the shared course work quota
+blocked the first baseline preparation. The old path was
+`/work/cs-433/claude_bots/vagrawal`. Historical records retain that path; consult
+`experiments/relocations/` for verified archive relocation mappings.
 
 ```text
-/work/cs-433/claude_bots/vagrawal/
-  repo/                   dedicated source checkout / branch for this pipeline
-  environment/.venv/      project environment; never resync during a training job
-  cache/uv/               dependency cache
-  cache/huggingface/       reusable downloads/kernels
-  slurm/                  scheduler stdout/stderr (outside Git)
-  attempts/<attempt-id>/  sealed recorder archive: source, logs, data, weights, metrics
-  telemetry/<attempt-id>/ W&B local files, dashboard.json and job.json
+/home/vagrawal/cs433-llm/
+  repo/                    committed code and compact experiment records
+  environment/.venv/       rebuilt lockfile-pinned GPU environment
+  slurm/                   scheduler stdout/stderr
+  telemetry/<attempt>/     W&B files, dashboard URL and wrapper exit status
+  archives/<attempt>/      verified complete copies of sealed scratch attempts
+  archive_receipts/        checkpoint hashes and completed-backup receipts
+  launches/                scheduler submission receipts
+  migrations/              original-to-new copy verification receipts
+  deployment-bundles/      preserved source history bundles
+
+/scratch/vagrawal/cs433-llm/
+  attempts/<attempt>/      active data, tokenizer, model/optimizer checkpoints, logs
+  cache/                   uv, Hugging Face, Torch, Triton, CUDA and W&B caches
+  tmp/                     job temporary files
 ```
 
-The SSH key is installed in the user's account. No private key belongs in the
-repository. Follow the [SCITAS connection guide](https://scitas-doc.epfl.ch/user-guide/using-clusters/connecting-to-the-clusters/)
-when connecting from outside EPFL. W&B uses the existing cluster login credential
-in the user's netrc or a securely supplied environment key. Do not echo either.
-If authentication needs repair, run `wandb login` in an interactive terminal on
-Kuma after activating the environment. Current default W&B entity was verified
-as `zeusisgreat-indian-institute-of-technology-bombay`; a different authorized
-entity may be supplied through `WANDB_ENTITY` before submission.
+Code, environment, scheduler logs and W&B telemetry reside in home. Active data
+and checkpoints reside in scratch. Home archives also contain backup copies of
+raw/processed data so a result does not depend on scratch retention. Imported
+prepared data is deduplicated across home archives using checksummed hardlinks;
+never modify archived files in place.
 
-The environment was built with `uv sync --frozen --extra gpu` from the committed
-`pyproject.toml`, `uv.lock`, and `.python-version`. It resolved to Python 3.10.21,
-Torch 2.9.1+cu128 and W&B 0.31.0 on this setup. These are setup observations,
-not a claim that a GPU training test has passed. Every attempt captures installed
-packages and actual GPU/driver details separately.
+Home has a **100 GiB per-user hard limit**, shared with the user's other files.
+It does not reserve 100 GiB for this repository. Check actual remaining quota
+before launching; the pipeline requires 50 GiB available at entry, preparation
+requires 24 GiB, and training requires 32 GiB. These are conservative admission
+checks, not measured final run sizes. Backup checks reserve an additional 2 GiB
+and stop on insufficient capacity. Archive retention for more experiments must
+be planned against actual usage before submitting a sweep.
 
-## First baseline: gated pipeline
+SCITAS [home storage](https://scitas-doc.epfl.ch/storage/home_fs/) is backed up.
+[Scratch](https://scitas-doc.epfl.ch/storage/scratch_fs/) has no durable backup
+and an automatic deletion policy, normally 30 days with possible earlier cleanup
+under pressure. The archive receipt, not a scratch path alone, establishes a
+completed durable copy. Personal home and scratch remain private; share compact
+records via Git and transfer verified model/data archives to collaborators when
+needed. Do not change personal-directory ACLs to make them team storage.
 
-Activate/setup the pinned environment once, before any job uses it. From the
-dedicated committed checkout:
+## Environment and authentication
+
+`runs/kuma/paths.sh` sets the home/scratch profile, active environment path, download
+caches and compiler caches. Keep credentials in the user's existing netrc/login
+configuration, never in recipes or Slurm scripts. W&B was authenticated as
+`zeusisgreat-indian-institute-of-technology-bombay`; supply `WANDB_ENTITY` only
+when an alternative authorized destination is intended.
+
+Set up the environment once, before any job uses it:
 
 ```bash
-export KUMA_WORK_DIR=/work/cs-433/claude_bots/vagrawal
-export UV_PROJECT_ENVIRONMENT="$KUMA_WORK_DIR/environment/.venv"
-export UV_CACHE_DIR="$KUMA_WORK_DIR/cache/uv"
-mkdir -p "$KUMA_WORK_DIR/slurm"
-# When setting up a fresh environment only:
+cd /home/vagrawal/cs433-llm/repo
+source runs/kuma/paths.sh
 uv sync --frozen --extra gpu
+source "$UV_PROJECT_ENVIRONMENT/bin/activate"
+```
 
-# Set the Git author identity in this checkout if not already configured.
-# The pipeline commits generated hash-pinned recipes after asset preparation.
-git config user.name 'Vikhyat Agrawal'
-git config user.email 'vikhyatagrawal2002@gmail.com'
-git status --short                    # must be empty
-export PIPELINE_ID=20261130-vagrawal-baseline-01
+A virtual environment must be rebuilt at a new path because activation files and
+entry-point shebangs embed absolute paths. Preserve the old environment until
+lockfile, package inventory, interpreter and W&B authentication checks succeed.
+Do not resync or switch a running job's environment. The smoke script uses the
+same frozen environment and keeps its CPU-only development mode available.
 
-# Optional early standalone debugging. Reused by the pipeline at the same commit.
+## Submitting the baseline retry
+
+Submit from the dedicated, clean, committed repository root. Use a new pipeline
+ID after the quota-interrupted attempt; never overwrite the old attempts.
+
+```bash
+cd /home/vagrawal/cs433-llm/repo
+source runs/kuma/paths.sh
+source "$UV_PROJECT_ENVIRONMENT/bin/activate"
+python -m scripts.kuma_storage preflight --home-root "$KUMA_HOME_ROOT" --run-root "$KUMA_RUN_ROOT"
+git status --short
+export PIPELINE_ID=20261130-vagrawal-baseline-02
 export ATTEMPT_ID="${PIPELINE_ID}-smoke-a01"
 SMOKE_JOB=$(sbatch --parsable runs/kuma/smoke.sbatch)
-
-# Only starts if the smoke job succeeds. No automatic retry after a failed smoke.
-sbatch --dependency="afterok:${SMOKE_JOB}" runs/kuma/baseline.sbatch
+sbatch --dependency="afterok:${SMOKE_JOB}" --kill-on-invalid-dep=yes runs/kuma/baseline.sbatch
 ```
 
-Alternatively submit only `baseline.sbatch`; it runs its own smoke if the named
-smoke attempt does not exist. Do not submit both forms with the same IDs. No file
-in the queued/running checkout may be edited externally. Use a separate checkout
-for other work. The pipeline-generated commits are made only **between** recorders,
-after the preceding attempt has finished and sealed its source snapshot.
+Alternatively submit `baseline.sbatch` alone: it runs its own smoke unless the
+matching successful smoke already exists at the exact pipeline-entry commit.
+Do not submit both forms for the same IDs. Do not edit a queued or running checkout.
+A generated input-hash recipe is committed only between recorders, without
+changing the executable code or dependency lock that passed the smoke test.
 
-The pipeline:
+The pipeline performs:
 
-1. Runs or verifies the successful end-to-end smoke at the exact source commit.
-   This uses the original smoke procedure, including tiny-model pretraining/SFT,
-   official partial evaluation and submission packaging. Its tokenizer is a
-   diagnostic exception and is never imported into the baseline.
-2. Builds **baseline** source specs and the **fixed default** tokenizer in an
-   isolated preparation attempt. This trains no policy weights. It records all
-   manifests and hashes. No tokenizer/data experiment is silently substituted.
-3. Verifies the preparation archive, manifests and relevant source hashes; writes
-   a **new** training recipe importing processed data and the fixed tokenizer by
-   tree SHA256. Commits that recipe. The prepared archive stays unchanged.
-4. Runs the budget gate, detailed planner and actual d12 FLOP check, then trains
-   the exact reference d12 for 2520 steps. SFT has the baseline one-pass mixture,
-   inherited optimizer state and explicit baseline learning rates/batches. RL is
-   off. The initial control chooses the final SFT step.
-   Pretraining additionally saves every 250 steps for failure recovery; this is
-   logging/checkpoint instrumentation, not checkpoint selection or a training
-   hyperparameter change. SFT keeps its existing 25-step checkpoint cadence.
-5. Runs the full official evaluation on one GPU, batch 256; saves all four subset
-   scores and all 638 problem outputs.
-6. Exports compact evidence, audits problem coverage/aggregation/budget, creates
-   an analysis handoff and updates the shared index/contributor summary. Commits
-   these as **awaiting independent scientific review**, not `verified`.
+1. Full debugging smoke: tiny data/tokenizer/model, pretraining, SFT, partial
+   official evaluation, and submission packaging. Smoke scores are diagnostics.
+2. Standard baseline source preparation and the fixed default tokenizer.
+3. Verification of source specs/bytes, followed by a generated, committed recipe
+   importing those prepared assets by SHA256.
+4. Budget planning, actual d12 FLOP check, 2520-step baseline pretraining and the
+   baseline one-pass SFT mixture. RL is off. Final SFT checkpoint selection is fixed.
+5. Full official evaluation: all 638 problems, one GPU, batch 256, aggregate JSON
+   and per-problem outputs.
+6. Complete verified home backup, compact evidence export, mechanical result audit,
+   analysis handoff and contributor/index update. Scientific review remains pending.
 
-The eight-hour allocation is a ceiling, not measured runtime. Data downloads,
-decontamination, tokenizer training, compilation, L40S training and archive hashing
-all take time. An advance warning 15 minutes before the wall limit stops the active
-recorder and preserves evidence; it does not pretend to resume SFT exactly.
-Do not keep extending time blindly: inspect which stage dominates and adjust a
-new attempt. The initial sequence is not submitted as an unbounded sweep.
+Pretraining additionally saves every 250 steps for recovery; SFT keeps its existing
+25-step cadence. That instrumentation does not change the selected final checkpoint
+or the baseline optimizer, batch, architecture or data recipe. The eight-hour
+allocation is a ceiling, not measured runtime. Slurm's advance warning 15 minutes
+before the limit stops the active recorder and leaves time to seal evidence.
 
-`runs/kuma/prepare.sbatch` and `train.sbatch` also support manually separated
-phases. Training requires a committed recipe in `RECIPE`. To create one after a
-successful preparation:
+Standalone `prepare.sbatch` and `train.sbatch` remain available for debugging or
+manually separated phases. `train.sbatch` requires a committed `RECIPE` and a new
+`ATTEMPT_ID`. Do not use a from-scratch training recipe that omits its ancestors
+from the compute plan.
 
-```bash
-source "$UV_PROJECT_ENVIRONMENT/bin/activate"
-python -m scripts.kuma_recipe \
-  --prepared-run "$KUMA_WORK_DIR/attempts/PREP_ATTEMPT" \
-  --out configs/experiments/NEW_DESIGN.json
-git add configs/experiments/NEW_DESIGN.json
-git commit -m 'Pin baseline training inputs'
-export RECIPE=configs/experiments/NEW_DESIGN.json
-export ATTEMPT_ID=NEW_ATTEMPT
-sbatch runs/kuma/train.sbatch
-```
+## Verified backups and failure handling
 
-## W&B and durable evidence
+`scripts.kuma_run` requires online W&B and adequate home quota before starting the
+recorder. While training runs, every minute it checks for closed model/optimizer
+ZIP saves and valid metadata, then copies each completed single-GPU checkpoint
+to home and verifies SHA256. It does not copy partially written PyTorch saves.
+On a backup failure it stops the recorder; the scratch evidence remains intact.
 
-`scripts.kuma_run` requires online W&B before the recorder starts. Each phase has
-an overview run in `cs433-experiments`. Training uses the existing scripts' native
-projects `cs433-llm` and `cs433-llm-sft`, with distinct names and a common
-`WANDB_RUN_GROUP=<attempt-id>`. The overview uploads compact provenance and the
-full evaluation summary/outputs as a versioned W&B artifact, and logs final
-scores, budget terms and stage times. It also logs failed attempts when evidence
-survives. Credentials and full environment dumps are never uploaded.
+After each attempt is sealed, `scripts.kuma_storage archive` copies the complete
+attempt to home. It verifies all indexed files, checks the full tree with rsync
+content checksums, and records SHA256 for raw inputs excluded from the recorder's
+original artifact index. Content checksums are also required for hardlink
+comparison: matching sizes/timestamps alone can falsely match metadata from
+separate runs. Capacity admission conservatively counts imported data even when
+the actual copy can hardlink it.
 
-W&B creates mutable symlinks such as `latest-run`, so its telemetry lives outside
-the immutable recorder archive. `telemetry/<id>/dashboard.json` stores the actual
-overview URL. Preserve telemetry with the raw attempt; W&B is supplementary to
-the source hashes, stage logs, checkpoints and official JSON under `attempts/`.
-Do not run `wandb sync` on an active run or regenerate a sealed artifact index.
+The overview run in W&B project `cs433-experiments` logs its verified home archive.
+Native pretraining/SFT projects remain `cs433-llm` and `cs433-llm-sft`, with common
+`WANDB_RUN_GROUP=<attempt-id>`. W&B telemetry stays in home outside the sealed raw
+archive because it contains mutable symlinks. Raw recorder metadata, logs and
+metrics remain the source of truth; compact provenance/output artifacts also go
+to W&B. The export's archive URI points to home, not to an expiring scratch copy.
 
-The recorder writes directly to the requested work area for this initial study.
-SCITAS recommends [scratch for high-throughput I/O and work for retention](https://scitas-doc.epfl.ch/user-guide/data-management/how-to-use-filesystems/).
-If storage becomes a bottleneck, make a separate documented scratch-and-archive
-execution protocol with periodic checkpoint copies and destination verification.
-Never leave the sole copy on scratch: it has an automatic deletion policy.
-`/work` is not automatically backed up; verify a team-managed second copy before
-deleting anything. Do not enable account-wide billed backup settings yourself.
+Do not remove scratch or original work copies until destination verification and
+receipt creation succeed. Do not edit old `run.json`, source snapshots, fingerprints
+or artifact indexes to update paths. Add relocation metadata instead. Do not delete
+checkpoints/corpora merely to make a new experiment fit; retain or archive the
+needed evidence, and record any later user-authorized retention change.
 
-## Debugging, monitoring and retrieving records
+## Monitoring and recovery
 
 ```bash
 squeue -u vagrawal -o '%.18i %.12P %.24j %.8T %.10M %R'
-scontrol show job JOB_ID
-tail -f "$KUMA_WORK_DIR/slurm/llm-smoke-JOB_ID.out"
 sacct -j JOB_ID --format=JobID,JobName,State,Elapsed,AllocTRES,MaxRSS,ExitCode
+source runs/kuma/paths.sh
+tail -f "$KUMA_HOME_ROOT/slurm/llm-smoke-JOB_ID.out"
+ls "$KUMA_HOME_ROOT/archive_receipts"
 ```
 
-Always start debugging with `runs/kuma/smoke.sbatch`. Change `ATTEMPT_ID` for every
-retry. A new code commit requires a new successful smoke. A failed attempt's raw
-archive, W&B overview and scheduler logs remain evidence; export them separately
-even if the baseline collector was never reached. Job names/IDs are not scores.
+On node loss/SIGKILL, confirm the job stopped, then use recorder `recover` and
+`kuma_storage archive` on surviving evidence. Pretraining may resume from a
+checkpoint in a **new** attempt; SFT continuation is not automatically an exact
+resume. Diagnose OOM before changing microbatch in a new recipe; preserve global
+batch 512 and disclose the hardware-driven change.
 
-For a node-loss/SIGKILL case, confirm the job stopped before invoking recorder
-`recover`; see the main experiment guide. On OOM, inspect the GPU memory report
-and lower **microbatch only** in a new recipe if needed, preserving global batch
-512 and recording the hardware-driven difference. Do not silently change context,
-precision, architecture or SFT hyperparameters to make it fit.
+The first smoke passed on 2026-11-30 (job 5134410), and initial preparation job
+5134411 was stopped on a shared course quota error before baseline model training.
+Those records and source revisions remain immutable. Migration and the storage
+profile require a new smoke test and fresh attempt IDs.
 
-After the remote pipeline finishes, bring its generated commits and compact
-records back to the local repository (Git bundle over SSH is available when the
-cluster cannot authenticate to private GitHub). Inspect before pushing the result
-branch to the user's `origin`. Do not copy model binaries or corpora into Git.
-Raw archives and telemetry remain at the shared cluster paths and must be backed
-up independently. Review `analysis.md`, update conclusions, and record a real
-reviewer before promotion.
-
-The 2x-exposure design is described in the [study plan](studies/data_scaling_2026-11-30.md).
-It is prepared for later use; it is **not auto-submitted** before baseline analysis.
+After a completed remote pipeline, retrieve its generated Git commits and compact
+records for review and publication. All raw/home archives have independent copy
+receipts. The [2x exposure study](studies/data_scaling_2026-11-30.md) remains
+conditional on baseline results and has not been auto-submitted.

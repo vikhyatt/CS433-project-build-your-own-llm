@@ -10,6 +10,7 @@ import subprocess
 import sys
 
 from scripts.experiments import ROOT, SLUG, git, load_recipe, now, write_json
+from scripts.kuma_storage import archive_run, mirror_checkpoints, require_home_space, GIB
 
 
 def main():
@@ -18,6 +19,7 @@ def main():
     parser.add_argument("--id", required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--telemetry", required=True)
+    parser.add_argument("--archive", required=True, help="Durable home archive root")
     args = parser.parse_args()
     if not SLUG.fullmatch(args.id):
         raise ValueError("Invalid attempt ID")
@@ -56,12 +58,21 @@ def main():
         signal.signal(sig, stop)
     code = 1
     try:
+        reserve = 2 if recipe["track"] == "smoke" else 24
+        if any(s["module"] == "scripts.base_train" for s in recipe["stages"]):
+            reserve = 32
+        require_home_space(Path(args.archive), reserve * GIB)
         if received:
             raise RuntimeError("Cancelled before recorder launch")
         child = subprocess.Popen([sys.executable, "-m", "scripts.experiments", "run",
                                   "--recipe", args.recipe, "--id", args.id,
                                   "--output", args.output, "--nproc", "1"], cwd=ROOT, env=env)
-        code = child.wait()
+        while True:
+            try:
+                code = child.wait(timeout=60)
+                break
+            except subprocess.TimeoutExpired:
+                mirror_checkpoints(run_dir, args.archive)
         if received:
             code = code or 130
         if (run_dir / "run.json").exists():
@@ -87,9 +98,25 @@ def main():
                     evidence.add_file(str(path), name=name)
             dashboard.log_artifact(evidence)
         dashboard.summary["exit_code"] = code
+    except BaseException as exc:
+        code = 1
+        dashboard.summary["wrapper_error"] = f"{type(exc).__name__}: {exc}"
+        if child is not None and child.poll() is None:
+            child.send_signal(signal.SIGTERM)
+            child.wait()
+        raise
+    finally:
+        if (run_dir / "artifacts.json").exists():
+            try:
+                target = archive_run(run_dir, args.archive)
+                dashboard.summary["verified_home_archive"] = str(target)
+            except Exception as exc:
+                code = code or 1
+                dashboard.summary["archive_error"] = str(exc)
+                print(f"HOME BACKUP FAILED: {exc}. Scratch evidence retained at {run_dir}", file=sys.stderr)
+        dashboard.summary["exit_code"] = code
         write_json(telemetry / "job.json", {"exit_code": code, "signals": received,
                                             "finished_at": now(), "dashboard": dashboard.url})
-    finally:
         dashboard.finish(exit_code=code)
     raise SystemExit(code)
 

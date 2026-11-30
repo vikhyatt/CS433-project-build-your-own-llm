@@ -4,20 +4,25 @@ import json
 from pathlib import Path
 import subprocess
 import sys
-from scripts.experiments import ROOT, SLUG, export
+from scripts.experiments import ROOT, SLUG, digest, export, verify
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--pipeline-id", required=True)
     p.add_argument("--output-root", required=True)
+    p.add_argument("--archive-root", required=True)
     args = p.parse_args()
     if not SLUG.fullmatch(args.pipeline_id):
         raise ValueError("Invalid pipeline ID")
     for phase in ("smoke", "prep", "baseline"):
         run_id = f"{args.pipeline_id}-{phase}-a01"
         run_dir = Path(args.output_root).resolve() / run_id
-        export(argparse.Namespace(run_dir=str(run_dir), uri=run_dir.as_uri()))
+        archive = Path(args.archive_root).resolve() / run_id
+        verify(archive)
+        if digest(archive / "artifacts.json") != digest(run_dir / "artifacts.json"):
+            raise ValueError("Home archive does not match the scratch attempt")
+        export(argparse.Namespace(run_dir=str(run_dir), uri=archive.as_uri()))
     run_id = f"{args.pipeline_id}-baseline-a01"
     run_dir = Path(args.output_root).resolve() / run_id
     review = ROOT / "experiments/records" / run_id

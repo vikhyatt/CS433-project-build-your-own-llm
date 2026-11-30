@@ -70,9 +70,9 @@ After the baseline has finished and analysis is recorded:
 
 ```bash
 python -m scripts.kuma_recipe \
-  --prepared-run /work/cs-433/claude_bots/vagrawal/attempts/PREP_ID \
+  --prepared-run /scratch/vagrawal/cs433-llm/attempts/PREP_ID \
   --design web-2x \
-  --control-run /work/cs-433/claude_bots/vagrawal/attempts/BASELINE_ID \
+  --control-run /scratch/vagrawal/cs433-llm/attempts/BASELINE_ID \
   --out configs/experiments/NEW_SCALE_DESIGN.json
 ```
 

@@ -55,6 +55,8 @@ class ClusterContractTests(unittest.TestCase):
             script = path.read_text()
             for option in ("--account=cs-433", "--partition=l40s", "--qos=academic", "--gres=gpu:1"):
                 self.assertIn(f"#SBATCH {option}", script, path.name)
+            self.assertIn("#SBATCH --output=/home/vagrawal/cs433-llm/slurm/", script)
+            self.assertNotIn("/work/cs-433/", script)
 
     def test_smoke_and_preparation_recipes_are_loadable(self):
         for name in ("kuma_smoke_v1", "kuma_prepare_baseline_v1"):

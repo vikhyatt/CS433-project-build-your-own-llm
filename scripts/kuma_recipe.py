@@ -7,10 +7,17 @@ from pathlib import Path
 from scripts.experiments import ROOT, digest, load_recipe, tree_hash, verify
 
 
-def make_recipe(prepared_run, design="baseline", control=None):
+def make_recipe(prepared_run, design="baseline", control=None, prepared_archive=None):
     prepared_run = Path(prepared_run).resolve()
     verify(prepared_run)
     record = json.loads((prepared_run / "run.json").read_text())
+    durable_uri = prepared_run.as_uri()
+    if prepared_archive is not None:
+        prepared_archive = Path(prepared_archive).resolve()
+        verify(prepared_archive)
+        if digest(prepared_archive / "artifacts.json") != digest(prepared_run / "artifacts.json"):
+            raise ValueError("Prepared home archive does not match the scratch source")
+        durable_uri = prepared_archive.as_uri()
     standard_prep = load_recipe(ROOT / "configs/experiments/kuma_prepare_baseline_v1.json")
     if record["status"] != "executed" or record["recipe"]["stages"] != standard_prep["stages"] or record["recipe"]["inputs"]:
         raise ValueError("Expected completed baseline data/tokenizer preparation")
@@ -34,7 +41,7 @@ def make_recipe(prepared_run, design="baseline", control=None):
     for name in ("data", "tokenizer"):
         source = prepared_run / "base" / name
         recipe["inputs"].append(dict(source=str(source), destination=name, sha256=tree_hash(source),
-                                     producer_run=record["id"], uri=prepared_run.as_uri()))
+                                     producer_run=record["id"], uri=durable_uri))
     recipe["stages"] = [s for s in recipe["stages"] if s["name"] not in ("data", "tokenizer")]
     for stage in recipe["stages"]:
         stage["args"] = [f"--run={{run_id}}-{stage['name']}" if a == "--run=dummy" else a
@@ -66,11 +73,12 @@ def make_recipe(prepared_run, design="baseline", control=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prepared-run", required=True)
+    parser.add_argument("--prepared-archive", help="Verified durable archive for replay/input discovery")
     parser.add_argument("--design", choices=("baseline", "web-2x"), default="baseline")
     parser.add_argument("--control-run")
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
-    recipe = make_recipe(args.prepared_run, args.design, args.control_run)
+    recipe = make_recipe(args.prepared_run, args.design, args.control_run, args.prepared_archive)
     with Path(args.out).open("x") as f:
         json.dump(recipe, f, indent=2)
         f.write("\n")

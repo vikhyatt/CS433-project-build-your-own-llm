@@ -43,3 +43,13 @@ Smoke `5134410` and dependent baseline `5134411` were accepted by Slurm on
 - [Baseline preparation failure](../records/20261130-vagrawal-baseline-01-prep-a01/review.md): stopped after repeated disk-quota errors; shared course fileset is full. No baseline model trained or evaluated.
 - Allocated exploration usage across these two jobs: 465 seconds = 0.129167 GPU-hours on one L40S. This includes setup and failed downloads.
 - Next action: select durable storage/backup capacity before a new attempt. The 2x exposure study remains unsubmitted.
+
+## Storage migration: 2026-11-30
+
+User selected personal home and scratch. Code, environment, Slurm logs, telemetry
+and verified archives are under `/home/vagrawal/cs433-llm`; active data, checkpoints
+and caches are under `/scratch/vagrawal/cs433-llm`. See the
+[relocation map](../relocations/20261130-work-to-home-scratch.json) for the old smoke
+and quota-interrupted attempt. Historical hashes and raw provenance are unchanged.
+The retry uses a new pipeline ID and must pass a fresh smoke with the storage
+profile. No full baseline score is available yet.
