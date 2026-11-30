@@ -51,3 +51,12 @@ and lineage FLOPs. Initial control selection is the final SFT checkpoint.
 Promotion requires full evaluation, lineage/budget validation, accessible archive,
 and independent evidence review. Prefer a second actual training run for promising
 findings; acknowledge the fixed-seed limitation rather than calling it a seed sweep.
+
+## Shared accounting correction, 2026-11-30
+
+Before the first measured baseline, the prefill estimator was corrected to count
+dense attention pairs under the required CPU FLOP-check convention. See
+[Kuma runbook](kuma.md). This does not modify architecture, training FLOPs,
+optimizer, data, tokenizer, evaluation or the fixed `nanochat/compute.py` module.
+All later track comparisons should inherit the correction. Baseline-03 stopped
+before training; baseline-04 is a fresh attempt using its prepared assets.

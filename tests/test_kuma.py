@@ -65,6 +65,21 @@ class ClusterContractTests(unittest.TestCase):
         prep = load_recipe(ROOT / "configs/experiments/kuma_prepare_baseline_v1.json")
         self.assertEqual([s["module"] for s in prep["stages"]], ["scripts.prepare_data", "scripts.tok_train"])
 
+    def test_accounting_retry_preserves_baseline_training_and_inputs(self):
+        prior = load_recipe(ROOT / "configs/experiments/20261130-vagrawal-baseline-03-baseline.json")
+        retry = load_recipe(ROOT / "configs/experiments/20261130-vagrawal-baseline-04-baseline.json")
+        for field in ("inputs", "stages", "selection_rule", "track"):
+            self.assertEqual(prior[field], retry[field], field)
+
+    def test_accounting_smoke_checks_actual_baseline_before_training(self):
+        recipe = load_recipe(ROOT / "configs/experiments/kuma_flops_smoke_v2.json")
+        self.assertEqual([s["name"] for s in recipe["stages"]], ["flops-small", "flops-baseline", "smoke"])
+        baseline = recipe["stages"][1]
+        self.assertEqual(baseline["module"], "scripts.check_flops")
+        self.assertIn("--depth=12", baseline["args"])
+        self.assertIn("--max-seq-len=1024", baseline["args"])
+        self.assertFalse(any(a.startswith("--tolerance") for stage in recipe["stages"] for a in stage["args"]))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -6,6 +6,13 @@ if [ -n "${SLURM_JOB_ID:-}" ]; then
     echo 'Submit from the Kuma frontend, outside an existing Slurm job.' >&2
     exit 1
 fi
+export PREPARED_RECIPE="${2:-}"
+export PREPARED_RUN_ID="${3:-}"
+export SMOKE_RECIPE="${SMOKE_RECIPE:-configs/experiments/kuma_smoke_v1.json}"
+if [ -n "$PREPARED_RECIPE" ]; then
+    test -f "$PREPARED_RECIPE"
+    test -n "$PREPARED_RUN_ID"
+fi
 test -f AGENTS.md
 test -z "$(git status --porcelain --untracked-files=all)"
 source runs/kuma/paths.sh
@@ -14,10 +21,18 @@ python -m scripts.kuma_storage preflight --home-root "$KUMA_HOME_ROOT" --run-roo
 python -m scripts.kuma_storage start-publisher --home-root "$KUMA_HOME_ROOT"
 python - <<'PY'
 import datetime, json, os, pathlib, subprocess
-from scripts.experiments import SLUG
+from scripts.experiments import SLUG, load_recipe
 pipeline = os.environ['PIPELINE_ID']
 if not SLUG.fullmatch(pipeline):
     raise ValueError('Invalid pipeline ID')
+smoke_recipe = load_recipe(os.environ['SMOKE_RECIPE'])
+if smoke_recipe['track'] != 'smoke':
+    raise ValueError('Expected a diagnostic smoke recipe')
+if os.environ['PREPARED_RECIPE']:
+    recipe = load_recipe(os.environ['PREPARED_RECIPE'])
+    producers = {item['producer_run'] for item in recipe['inputs']}
+    if recipe['track'] != 'baseline' or producers != {os.environ['PREPARED_RUN_ID']}:
+        raise ValueError('Prepared recipe must name the declared baseline preparation')
 home = pathlib.Path(os.environ['KUMA_HOME_ROOT'])
 scratch = pathlib.Path(os.environ['KUMA_RUN_ROOT'])
 receipt_path = home / 'launches' / (pipeline + '.json')
@@ -32,7 +47,8 @@ env['ATTEMPT_ID'] = pipeline + '-smoke-a01'
 receipt = dict(pipeline_id=pipeline, commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
                submitted_at=datetime.datetime.now(datetime.timezone.utc).isoformat(), account='cs-433',partition='l40s',qos='academic',
                gpu_count=1, home_root=str(home),run_root=str(scratch),archive_root=str(home/'archives'),
-               storage_profile='home-scratch-v1',quota_snapshot=os.environ['KUMA_QUOTA_SNAPSHOT'],jobs={})
+               prepared_recipe=os.environ['PREPARED_RECIPE'],prepared_run_id=os.environ['PREPARED_RUN_ID'],
+               smoke_recipe=os.environ['SMOKE_RECIPE'],storage_profile='home-scratch-v1',quota_snapshot=os.environ['KUMA_QUOTA_SNAPSHOT'],jobs={})
 def submit(name,args):
     result = subprocess.run(['sbatch','--parsable','--export=ALL',*args],env=env,text=True,capture_output=True,check=True)
     ids = [line.split(';')[0] for line in result.stdout.splitlines() if line.split(';')[0].isdigit()]

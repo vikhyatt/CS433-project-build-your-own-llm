@@ -12,17 +12,26 @@ def main():
     p.add_argument("--pipeline-id", required=True)
     p.add_argument("--output-root", required=True)
     p.add_argument("--archive-root", required=True)
+    p.add_argument("--prepared-run-id", help="Reuse an earlier recorded preparation attempt")
     args = p.parse_args()
+    prepared_id = args.prepared_run_id or f"{args.pipeline_id}-prep-a01"
+    if not SLUG.fullmatch(prepared_id):
+        raise ValueError("Invalid preparation ID")
     if not SLUG.fullmatch(args.pipeline_id):
         raise ValueError("Invalid pipeline ID")
     for phase in ("smoke", "prep", "baseline"):
-        run_id = f"{args.pipeline_id}-{phase}-a01"
+        run_id = prepared_id if phase == "prep" else f"{args.pipeline_id}-{phase}-a01"
         run_dir = Path(args.output_root).resolve() / run_id
         archive = Path(args.archive_root).resolve() / run_id
         verify(archive)
         if digest(archive / "artifacts.json") != digest(run_dir / "artifacts.json"):
             raise ValueError("Home archive does not match the scratch attempt")
-        export(argparse.Namespace(run_dir=str(run_dir), uri=archive.as_uri()))
+        existing = ROOT / "experiments/records" / run_id
+        if existing.exists():
+            if digest(existing / "artifacts.json") != digest(archive / "artifacts.json"):
+                raise ValueError("Existing compact record differs from the retained archive")
+        else:
+            export(argparse.Namespace(run_dir=str(run_dir), uri=archive.as_uri()))
     run_id = f"{args.pipeline_id}-baseline-a01"
     run_dir = Path(args.output_root).resolve() / run_id
     review = ROOT / "experiments/records" / run_id
@@ -38,7 +47,9 @@ def main():
     pos = next(i for i, line in enumerate(lines) if line.startswith("| --- |")) + 1
     rows = []
     for phase in ("smoke", "prep"):
-        phase_id = f"{args.pipeline_id}-{phase}-a01"
+        phase_id = prepared_id if phase == "prep" else f"{args.pipeline_id}-{phase}-a01"
+        if any(f"[{phase_id}]" in line for line in lines):
+            continue
         rows.append(f"| [{phase_id}](records/{phase_id}/review.md) | vagrawal | {phase} | none | executed / awaiting review | diagnostic | not applicable | Pipeline infrastructure phase. |")
     rows.append(f"| [{run_id}](records/{run_id}/analysis.md) | vagrawal | baseline | none | executed / awaiting review | {score:.3f} | {budget['total_flops']/3e18:.4f} | Local baseline; inspect errors before scaling. |")
     lines[pos:pos] = rows

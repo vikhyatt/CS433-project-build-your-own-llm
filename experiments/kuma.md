@@ -75,6 +75,34 @@ lockfile, package inventory, interpreter and W&B authentication checks succeed.
 Do not resync or switch a running job's environment. The smoke script uses the
 same frozen environment and keeps its CPU-only development mode available.
 
+## Accounting correction and prepared-data retry
+
+`estimate_prefill_flops()` in the allowed `nanochat/gpt.py` now counts dense
+full-attention matmuls, matching the official CPU math checker. The old causal
+triangular count underestimated d12/1024 prefill by 7.31%. No protected module,
+checker threshold, model forward, optimizer, training FLOP formula or evaluation
+setting changes. Treat this as a shared accounting correction, not a data-quality
+improvement. GPU kernels may skip masked blocks; this is the required reference
+accounting convention. Sliding-window CPU checks retain their documented caveat.
+
+Baseline-03 prepared the standard data/tokenizer successfully, then stopped in
+FLOP validation before any baseline training. Baseline-04 reuses its exact
+hash-pinned assets and unchanged stage arguments in a new immutable recipe.
+To submit the corrected retry from its committed checkout:
+
+```bash
+SMOKE_RECIPE=configs/experiments/kuma_flops_smoke_v2.json bash runs/kuma/submit.sh \
+  20261130-vagrawal-baseline-04 \
+  configs/experiments/20261130-vagrawal-baseline-04-baseline.json \
+  20261130-vagrawal-baseline-03-prep-a01
+```
+
+The v2 diagnostic runs official checks at d4/256 and d12/1024 before the original
+end-to-end smoke. The baseline requires that smoke at the exact committed source,
+then rechecks budget/FLOPs and imports the prepared assets only after SHA256
+validation. The collector retains the earlier preparation identity and review.
+New IDs are mandatory; this command is not safe to repeat after submission.
+
 ## Submitting the baseline retry
 
 Submit from the dedicated, clean, committed repository root. Use a new pipeline

@@ -36,22 +36,28 @@ run_phase() {
 }
 SMOKE_RUN="$KUMA_RUN_ROOT/attempts/${PIPELINE_ID}-smoke-a01"
 if [ -e "$SMOKE_RUN" ]; then
-    python -m scripts.kuma_smoke --verify-run "$SMOKE_RUN"
+    python -m scripts.kuma_smoke --verify-run "$SMOKE_RUN" --recipe "${SMOKE_RECIPE:-configs/experiments/kuma_smoke_v1.json}"
 else
-    run_phase configs/experiments/kuma_smoke_v1.json "${PIPELINE_ID}-smoke-a01"
+    run_phase "${SMOKE_RECIPE:-configs/experiments/kuma_smoke_v1.json}" "${PIPELINE_ID}-smoke-a01"
 fi
-run_phase configs/experiments/kuma_prepare_baseline_v1.json "${PIPELINE_ID}-prep-a01"
-RECIPE="configs/experiments/${PIPELINE_ID}-baseline.json"
-python -m scripts.kuma_recipe --prepared-run "$KUMA_RUN_ROOT/attempts/${PIPELINE_ID}-prep-a01" \
-    --prepared-archive "$KUMA_ARCHIVE_ROOT/${PIPELINE_ID}-prep-a01" --out "$RECIPE"
-# No recorder is active here. Pin the generated hashes in a new source commit.
-git add -- "$RECIPE"
-git -c commit.gpgsign=false commit -m "Pin prepared assets for ${PIPELINE_ID} baseline"
+if [ -n "${PREPARED_RECIPE:-}" ]; then
+    RECIPE="$PREPARED_RECIPE"
+    : "${PREPARED_RUN_ID:?Identify the reused preparation attempt}"
+else
+    PREPARED_RUN_ID="${PIPELINE_ID}-prep-a01"
+    run_phase configs/experiments/kuma_prepare_baseline_v1.json "${PIPELINE_ID}-prep-a01"
+    RECIPE="configs/experiments/${PIPELINE_ID}-baseline.json"
+    python -m scripts.kuma_recipe --prepared-run "$KUMA_RUN_ROOT/attempts/${PIPELINE_ID}-prep-a01" \
+        --prepared-archive "$KUMA_ARCHIVE_ROOT/${PIPELINE_ID}-prep-a01" --out "$RECIPE"
+    # No recorder is active here. Pin the generated hashes in a new source commit.
+    git add -- "$RECIPE"
+    git -c commit.gpgsign=false commit -m "Pin prepared assets for ${PIPELINE_ID} baseline"
+fi
 python -m scripts.experiments plan --recipe "$RECIPE" --id "${PIPELINE_ID}-baseline-a01" \
     --output "$KUMA_RUN_ROOT/attempts" --nproc 1
 run_phase "$RECIPE" "${PIPELINE_ID}-baseline-a01"
 python -m scripts.kuma_collect --pipeline-id "$PIPELINE_ID" --output-root "$KUMA_RUN_ROOT/attempts" \
-    --archive-root "$KUMA_ARCHIVE_ROOT"
-git add -- "experiments/records/${PIPELINE_ID}-smoke-a01" "experiments/records/${PIPELINE_ID}-prep-a01" \
+    --archive-root "$KUMA_ARCHIVE_ROOT" --prepared-run-id "$PREPARED_RUN_ID"
+git add -- "experiments/records/${PIPELINE_ID}-smoke-a01" "experiments/records/${PREPARED_RUN_ID}" \
     "experiments/records/${PIPELINE_ID}-baseline-a01" experiments/index.md experiments/people/data.md experiments/baseline.md
 git -c commit.gpgsign=false commit -m "Record ${PIPELINE_ID} baseline results awaiting review"

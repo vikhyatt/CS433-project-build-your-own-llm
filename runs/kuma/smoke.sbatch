@@ -11,5 +11,5 @@
 #SBATCH --signal=B:USR1@900
 #SBATCH --output=/home/vagrawal/cs433-llm/slurm/%x-%j.out
 #SBATCH --error=/home/vagrawal/cs433-llm/slurm/%x-%j.err
-export RECIPE=configs/experiments/kuma_smoke_v1.json
+export RECIPE="${SMOKE_RECIPE:-configs/experiments/kuma_smoke_v1.json}"
 source runs/kuma/common.sh

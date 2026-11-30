@@ -7,6 +7,9 @@ recipe is ready for review and execution; its existence is not evidence of a sco
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [20261130-vagrawal-baseline-01-smoke-a01](records/20261130-vagrawal-baseline-01-smoke-a01/review.md) | vagrawal | smoke | none | executed / awaiting review | diagnostic only | N/A | Small end-to-end smoke passed. |
 | [20261130-vagrawal-baseline-01-prep-a01](records/20261130-vagrawal-baseline-01-prep-a01/review.md) | vagrawal | baseline preparation | none | interrupted / invalid | N/A | N/A | Shared course work quota full; no model training. |
+| [20261130-vagrawal-baseline-03-smoke-a01](records/20261130-vagrawal-baseline-03-smoke-a01/review.md) | vagrawal | smoke | none | executed / awaiting review | N/A | N/A | End-to-end diagnostic passed; 5m36s. |
+| [20261130-vagrawal-baseline-03-prep-a01](records/20261130-vagrawal-baseline-03-prep-a01/review.md) | vagrawal | prep | none | executed / awaiting review | N/A | N/A | Baseline data and default tokenizer prepared and archived. |
+| [20261130-vagrawal-baseline-03-baseline-a01](records/20261130-vagrawal-baseline-03-baseline-a01/review.md) | vagrawal | baseline | none | failed / awaiting review | N/A | N/A | Prefill FLOP validation failed before training; no score. |
 
 Append one linked row per attempt, including failures. Use `unknown` for missing
 metrics and `diagnostic` for partial evaluations. Keep all four subset scores,
@@ -37,3 +40,11 @@ not completed training. Both request one L40S under `cs-433` / `academic`.
 The 22 workflow/storage tests passed locally and in the pinned Kuma environment.
 Home quota headroom was 72.84 GiB; the frontend quota publisher was started.
 No full baseline metric is available. The 2x study remains unsubmitted.
+
+## Accounting correction retry
+
+Baseline-04 reuses baseline-03 preparation and fixes only prefill accounting in
+`nanochat/gpt.py`. Its smoke recipe adds official d4/256 and d12/1024 FLOP checks
+before the original end-to-end smoke. No architecture, training FLOPs, stage
+arguments, data or evaluation changes. See the [runbook](kuma.md).
+No quality result exists yet; the retry is not a measured improvement.

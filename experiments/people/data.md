@@ -71,3 +71,12 @@ not completed training. Both request one L40S under `cs-433` / `academic`.
 The 22 workflow/storage tests passed locally and in the pinned Kuma environment.
 Home quota headroom was 72.84 GiB; the frontend quota publisher was started.
 No full baseline metric is available. The 2x study remains unsubmitted.
+
+## Baseline-03 outcome and baseline-04 design
+
+- [Smoke](../records/20261130-vagrawal-baseline-03-smoke-a01/review.md) passed (job 5135945, 336 seconds).
+- [Preparation](../records/20261130-vagrawal-baseline-03-prep-a01/review.md) succeeded; fixed-tokenizer and data hashes are pinned for reuse.
+- [Baseline](../records/20261130-vagrawal-baseline-03-baseline-a01/review.md) stopped at prefill FLOP validation (-7.31% estimate error), before training. Job 5135946 allocated 2923 seconds including preparation.
+- Cumulative allocated exploration time through baseline-03: 3739 seconds = 1.03861 GPU-hours; this includes failed jobs and preparation, not GPU utilization. Diagnostic training across smoke-01 and smoke-03 totals 3.968632356864e13 FLOPs; no baseline weights exist.
+- Baseline-04 is a shared accounting correction, not a data ablation. Only prefill estimation changes; actual model operations, training estimate, all training/evaluation arguments, data and tokenizer stay fixed. Both official FLOP sizes and a fresh end-to-end smoke must pass before training.
+- Estimated baseline training budget remains 1.0569037913889178e18 FLOPs (35.23%); admission reserves the existing eight-hour one-L40S job ceiling. Actual time remains unknown. No 2x job is authorized for automatic launch before baseline analysis.
