@@ -5,6 +5,8 @@ recipe is ready for review and execution; its existence is not evidence of a sco
 
 | Attempt / evidence | Owner | Track | Control | Execution / review | Final score (%) | C_total / B | Conclusion |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| [20261130-vagrawal-baseline-01-smoke-a01](records/20261130-vagrawal-baseline-01-smoke-a01/review.md) | vagrawal | smoke | none | executed / awaiting review | diagnostic only | N/A | Small end-to-end smoke passed. |
+| [20261130-vagrawal-baseline-01-prep-a01](records/20261130-vagrawal-baseline-01-prep-a01/review.md) | vagrawal | baseline preparation | none | interrupted / invalid | N/A | N/A | Shared course work quota full; no model training. |
 
 Append one linked row per attempt, including failures. Use `unknown` for missing
 metrics and `diagnostic` for partial evaluations. Keep all four subset scores,

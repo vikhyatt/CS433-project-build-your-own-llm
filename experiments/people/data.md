@@ -36,3 +36,10 @@ or training-quality conclusions are available until those jobs finish.
 Submission snapshot: [launch receipt](../launches/20261130-vagrawal-baseline-01.json).
 Smoke `5134410` and dependent baseline `5134411` were accepted by Slurm on
 2026-11-30 at source `9df2ffd`. No completed result was available at submission.
+
+## Outcome update: 2026-11-30
+
+- [Smoke evidence](../records/20261130-vagrawal-baseline-01-smoke-a01/review.md): passed in 4m48s; diagnostic cumulative training compute 1.984316178432e13 FLOPs.
+- [Baseline preparation failure](../records/20261130-vagrawal-baseline-01-prep-a01/review.md): stopped after repeated disk-quota errors; shared course fileset is full. No baseline model trained or evaluated.
+- Allocated exploration usage across these two jobs: 465 seconds = 0.129167 GPU-hours on one L40S. This includes setup and failed downloads.
+- Next action: select durable storage/backup capacity before a new attempt. The 2x exposure study remains unsubmitted.

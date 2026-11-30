@@ -1,0 +1,19 @@
+{
+  "observed_on": "2026-11-30",
+  "quota_command": "/usr/lpp/mmfs/bin/mmlsquota -j cs-433 --block-size K -Y swork",
+  "fileset": "cs-433",
+  "usage_KiB": 1072629280,
+  "hard_limit_KiB": 1073741824,
+  "in_doubt_KiB": 90528,
+  "baseline_fineweb_shard_bytes": [
+    2147292183,
+    2146714409,
+    2148105492,
+    2147060562
+  ],
+  "baseline_raw_fineweb_bytes": 8589172646,
+  "fineweb_catalog_config": "sample-10BT",
+  "catalog_total_shards": 15,
+  "stage": "failed download; no baseline model training",
+  "note": "Post-run storage diagnosis, not a modification to the sealed raw archive. Shared quota fluctuates as course users write data."
+}
