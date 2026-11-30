@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "track": "baseline",
+  "hypothesis": "Build exactly the baseline source manifests and fixed tokenizer before policy training; use the minimum L40S allocation required by the cs-433 academic QoS.",
+  "control": "none: baseline asset preparation, no model trained",
+  "changes": [],
+  "selection_rule": "No model or score; accept only standard data manifests and tokenizer with hash-verified outputs.",
+  "inputs": [],
+  "stages": [
+    {
+      "name": "data",
+      "module": "scripts.prepare_data",
+      "distributed": false,
+      "args": [
+        "--config=configs/data/baseline.json",
+        "--num-workers=4"
+      ]
+    },
+    {
+      "name": "tokenizer",
+      "module": "scripts.tok_train",
+      "distributed": false,
+      "args": []
+    }
+  ]
+}

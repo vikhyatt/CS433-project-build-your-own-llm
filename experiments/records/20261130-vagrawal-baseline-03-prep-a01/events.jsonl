@@ -1,0 +1,6 @@
+{"time": "2026-11-30T17:45:15+00:00", "event": "started"}
+{"time": "2026-11-30T17:45:29+00:00", "event": "stage_started", "name": "data", "argv": ["/home/vagrawal/cs433-llm/environment/.venv/bin/python", "-m", "scripts.prepare_data", "--config=configs/data/baseline.json", "--num-workers=4"]}
+{"time": "2026-11-30T18:26:56+00:00", "event": "stage_finished", "name": "data", "argv": ["/home/vagrawal/cs433-llm/environment/.venv/bin/python", "-m", "scripts.prepare_data", "--config=configs/data/baseline.json", "--num-workers=4"], "started_at": "2026-11-30T17:45:29+00:00", "exit_code": 0, "finished_at": "2026-11-30T18:26:56+00:00", "seconds": 2487.3388543259352}
+{"time": "2026-11-30T18:26:56+00:00", "event": "stage_started", "name": "tokenizer", "argv": ["/home/vagrawal/cs433-llm/environment/.venv/bin/python", "-m", "scripts.tok_train"]}
+{"time": "2026-11-30T18:27:48+00:00", "event": "stage_finished", "name": "tokenizer", "argv": ["/home/vagrawal/cs433-llm/environment/.venv/bin/python", "-m", "scripts.tok_train"], "started_at": "2026-11-30T18:26:56+00:00", "exit_code": 0, "finished_at": "2026-11-30T18:27:48+00:00", "seconds": 51.48287243582308}
+{"time": "2026-11-30T18:27:48+00:00", "event": "finished", "status": "executed"}

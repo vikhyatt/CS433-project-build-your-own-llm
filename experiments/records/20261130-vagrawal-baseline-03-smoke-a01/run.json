@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "id": "20261130-vagrawal-baseline-03-smoke-a01",
+  "recipe": {
+    "version": 1,
+    "owner": "vagrawal",
+    "track": "smoke",
+    "hypothesis": "Verify Kuma l40s environment, data access, training, evaluation, submission packaging and W&B before baseline compute.",
+    "control": "none: diagnostic tiny-model run, never a submission candidate",
+    "changes": [],
+    "selection_rule": "All original runs/smoke_cpu.sh commands succeed. Scores are diagnostic only.",
+    "inputs": [],
+    "stages": [
+      {
+        "name": "smoke",
+        "module": "scripts.kuma_smoke",
+        "distributed": false,
+        "args": []
+      }
+    ]
+  },
+  "commands": [
+    {
+      "name": "smoke",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.kuma_smoke"
+      ]
+    }
+  ],
+  "commit": "000b558a310125fe5aad998dc754c3975d7e3ab4",
+  "started_at": "2026-11-30T17:39:18+00:00",
+  "status": "executed",
+  "python": "3.10.21 (main, Sep 29 2026, 14:59:52) [Clang 22.1.3 ]",
+  "executable": "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+  "platform": "Linux-5.14.0-427.42.1.el9_4.x86_64-x86_64-with-glibc2.34",
+  "host": "kl003",
+  "nproc": 1,
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "WANDB_MODE": "online",
+    "WANDB_RUN_GROUP": "20261130-vagrawal-baseline-03-smoke-a01",
+    "WANDB_DIR": "/home/vagrawal/cs433-llm/telemetry/20261130-vagrawal-baseline-03-smoke-a01",
+    "SLURM_JOB_ID": "5135945",
+    "SLURM_JOB_NODELIST": "kl003",
+    "SLURM_JOB_ACCOUNT": "cs-433",
+    "SLURM_JOB_PARTITION": "l40s",
+    "SLURM_CPUS_PER_TASK": "8",
+    "SLURM_JOB_QOS": "academic",
+    "PYTHONUNBUFFERED": "1",
+    "HF_HOME": "/scratch/vagrawal/cs433-llm/cache/huggingface",
+    "UV_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/uv",
+    "UV_PROJECT_ENVIRONMENT": "/home/vagrawal/cs433-llm/environment/.venv",
+    "KUMA_HOME_ROOT": "/home/vagrawal/cs433-llm",
+    "KUMA_RUN_ROOT": "/scratch/vagrawal/cs433-llm",
+    "KUMA_ARCHIVE_ROOT": "/home/vagrawal/cs433-llm/archives",
+    "KUMA_QUOTA_SNAPSHOT": "/home/vagrawal/cs433-llm/storage/home-quota.json",
+    "TORCHINDUCTOR_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/torchinductor",
+    "TRITON_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/triton",
+    "CUDA_CACHE_PATH": "/scratch/vagrawal/cs433-llm/cache/cuda",
+    "XDG_CACHE_HOME": "/scratch/vagrawal/cs433-llm/cache/xdg",
+    "WANDB_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/wandb",
+    "WANDB_DATA_DIR": "/scratch/vagrawal/cs433-llm/cache/wandb-data",
+    "TMPDIR": "/scratch/vagrawal/cs433-llm/tmp",
+    "UV_LINK_MODE": "copy"
+  },
+  "base_dir": "/scratch/vagrawal/cs433-llm/attempts/20261130-vagrawal-baseline-03-smoke-a01/base",
+  "stages": [
+    {
+      "name": "smoke",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.kuma_smoke"
+      ],
+      "started_at": "2026-11-30T17:39:45+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-11-30T17:44:30+00:00",
+      "seconds": 285.0698487847112
+    }
+  ],
+  "finished_at": "2026-11-30T17:44:30+00:00"
+}
