@@ -2,12 +2,12 @@
 
 Owner: **Vikhyat Agrawal**. Stable owner slug: `vagrawal`.
 Scope: pretraining data; see [ownership contract](../baseline.md).
-Last updated: 2026-11-30. No training result has been measured yet.
+Last updated: 2026-11-30. Baseline 20261130-vagrawal-baseline-04-baseline-a01 has been measured; independent review pending.
 
 ## Current findings
 
-No measured findings. Shared control: pending first verified baseline.
-Best supported variant: none. Exploration compute / GPU-hours: not measured.
+Measured baseline: `20261130-vagrawal-baseline-04-baseline-a01`. Shared control promotion awaits independent review.
+Best supported variant: baseline only. See the linked analysis for training compute; record scheduler GPU-hours separately.
 
 ## Experiment history
 
@@ -30,8 +30,7 @@ old results with the latest winner.
 See [cluster runbook](../kuma.md) and [study plan](../studies/data_scaling_2026-11-30.md).
 First: debug smoke, exact baseline data/tokenizer preparation, baseline model and
 full official evaluation, all under `cs-433` / `l40s` / `academic` and logged to
-W&B. Next: 2x pretraining exposure, conditional on baseline findings. No scores
-or training-quality conclusions are available until those jobs finish.
+W&B. Next: 2x pretraining exposure, conditional on baseline findings. The baseline's measured result and pending review are linked below.
 
 Submission snapshot: [launch receipt](../launches/20261130-vagrawal-baseline-01.json).
 Smoke `5134410` and dependent baseline `5134411` were accepted by Slurm on
@@ -80,3 +79,9 @@ No full baseline metric is available. The 2x study remains unsubmitted.
 - Cumulative allocated exploration time through baseline-03: 3739 seconds = 1.03861 GPU-hours; this includes failed jobs and preparation, not GPU utilization. Diagnostic training across smoke-01 and smoke-03 totals 3.968632356864e13 FLOPs; no baseline weights exist.
 - Baseline-04 is a shared accounting correction, not a data ablation. Only prefill estimation changes; actual model operations, training estimate, all training/evaluation arguments, data and tokenizer stay fixed. Both official FLOP sizes and a fresh end-to-end smoke must pass before training.
 - Estimated baseline training budget remains 1.0569037913889178e18 FLOPs (35.23%); admission reserves the existing eight-hour one-L40S job ceiling. Actual time remains unknown. No 2x job is authorized for automatic launch before baseline analysis.
+
+## Measured baseline: 20261130-vagrawal-baseline-04-baseline-a01
+
+[Audited result](../records/20261130-vagrawal-baseline-04-baseline-a01/analysis.md): final 5.965%; lineage training 1.056904e+18 FLOPs. Independent review pending.
+
+Next: review the saved outputs, validation-loss trend and source repetition, then evaluate the predeclared 2x-exposure study.

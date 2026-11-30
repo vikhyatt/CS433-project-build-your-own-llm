@@ -2,7 +2,7 @@
 
 Reference recipe: `configs/experiments/team_baseline_v1.json`.
 Reference estimate: `configs/plans/team_baseline_v1.json`.
-Measured control run: **not run yet**. Do not use README's 8.87 as a measured team result.
+Measured control run: **20261130-vagrawal-baseline-04-baseline-a01 (executed; independent review pending)**. Do not use README's 8.87 as a measured team result.
 
 Freeze the first verified control's commit, recipe/config hashes, data fingerprints,
 tokenizer hash, model and optimizer hashes, world size, precision and evaluation
