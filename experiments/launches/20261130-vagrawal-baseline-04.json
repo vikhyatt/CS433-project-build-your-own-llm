@@ -33,5 +33,32 @@
       "stdout": "5139187\n",
       "stderr": "sbatch: [ESTIMATION] The estimated cost of this job is CHF 0.00\nsbatch: \u256d\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\nsbatch: \u2502 [in CHF]                     \u2502 Capping     \u2502 Consumed    \u2502 Queued \u00b9\u207e \u00b2\u207e\u2502\nsbatch: \u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\nsbatch: \u2502 account : cs-433             \u2502 0           \u2502 0.0         \u2502 0.0         \u2502\nsbatch: \u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\nsbatch: \u2502 username : vagrawal          \u2502 0           \u2502 0.0         \u2502 0.0         \u2502\nsbatch: \u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nsbatch: \u00b9\u207e Estimated cost of the queued jobs and this job\nsbatch: \u00b2\u207e Queued jobs costs are based on its walltime (option --time)\n"
     }
+  },
+  "outcome_snapshot": {
+    "smoke": {
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed_seconds": 303,
+      "review": "../records/20261130-vagrawal-baseline-04-smoke-a01/review.md"
+    },
+    "baseline": {
+      "state": "RUNNING",
+      "note": "Budget and official d12/1024 FLOP checks passed; actual pretraining updates 0,1,2 logged with finite losses.",
+      "wandb": "https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-experiments/runs/lpze5yqn",
+      "node": "kl001",
+      "logged_steps": [
+        0,
+        1,
+        2
+      ],
+      "logged_losses": [
+        10.397865,
+        10.386414,
+        10.365295
+      ],
+      "initial_validation_bpb": 3.3195,
+      "quality_evaluation_complete": false
+    },
+    "observed_at": "2026-11-30T19:40:25.127248+00:00"
   }
 }

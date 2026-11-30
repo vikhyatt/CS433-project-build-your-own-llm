@@ -10,6 +10,7 @@ recipe is ready for review and execution; its existence is not evidence of a sco
 | [20261130-vagrawal-baseline-03-smoke-a01](records/20261130-vagrawal-baseline-03-smoke-a01/review.md) | vagrawal | smoke | none | executed / awaiting review | N/A | N/A | End-to-end diagnostic passed; 5m36s. |
 | [20261130-vagrawal-baseline-03-prep-a01](records/20261130-vagrawal-baseline-03-prep-a01/review.md) | vagrawal | prep | none | executed / awaiting review | N/A | N/A | Baseline data and default tokenizer prepared and archived. |
 | [20261130-vagrawal-baseline-03-baseline-a01](records/20261130-vagrawal-baseline-03-baseline-a01/review.md) | vagrawal | baseline | none | failed / awaiting review | N/A | N/A | Prefill FLOP validation failed before training; no score. |
+| [20261130-vagrawal-baseline-04-smoke-a01](records/20261130-vagrawal-baseline-04-smoke-a01/review.md) | vagrawal | smoke | none | executed / awaiting review | diagnostic only | N/A | Corrected FLOP checks and full end-to-end smoke passed; 303 seconds. |
 
 Append one linked row per attempt, including failures. Use `unknown` for missing
 metrics and `diagnostic` for partial evaluations. Keep all four subset scores,
@@ -57,3 +58,12 @@ prefill and decode. Source `344f001`; 24 workflow tests passed locally and on
 Kuma. [Submission receipt](launches/20261130-vagrawal-baseline-04.json)
 records smoke job 5139186 and dependent baseline 5139187. Full smoke and training
 status must be checked separately; these checks are not a quality result.
+
+## Baseline-04 training started
+
+Job **5139187** on `kl001` (`cs-433` / `l40s` / `academic`) passed budget and
+full-architecture FLOP checks, then logged actual pretraining steps 0–2 with
+finite losses 10.397865, 10.386414, 10.365295. Initial validation bpb: 3.319500.
+This is an early execution snapshot, not a completed model or downstream score.
+[Receipt](launches/20261130-vagrawal-baseline-04.json) and
+[W&B](https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-experiments/runs/lpze5yqn).

@@ -1,0 +1,59 @@
+{
+  "name": "codeparrot",
+  "kind": "pretrain",
+  "pipeline_version": "1.1",
+  "spec": {
+    "registry": "codeparrot",
+    "num_shards": 1,
+    "max_docs": 20000
+  },
+  "inputs": [
+    {
+      "url": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/0.parquet",
+      "sha256": null
+    }
+  ],
+  "counts": {
+    "raw": 49985,
+    "empty": 0,
+    "filtered": 0,
+    "duplicates": 189,
+    "contaminated": 0,
+    "train": 20000,
+    "val": 2000
+  },
+  "train_chars": 201749190,
+  "decontamination": {
+    "suites": [
+      {
+        "file": "code_val.jsonl",
+        "dir": "val",
+        "sha256": "2d8b9a099ac3cee47d71c8ca27f4958eeafb34da17b54eccdc84289b9f9909e1"
+      },
+      {
+        "file": "math_val.jsonl",
+        "dir": "val",
+        "sha256": "51f486f5817e0890d6d12718afe7f50489f28c8626777a0e3c5add9c2c014a32"
+      }
+    ],
+    "ngram": 13,
+    "ngram_short": 8,
+    "removed": 0,
+    "examples": []
+  },
+  "data_flops": 0.0,
+  "outputs": [
+    {
+      "file": "train/part_00000.parquet",
+      "bytes": 73398670,
+      "content_sha256": "2888e3d2ad3ab26786a983fc0c0b6cff9a10ab9a18eb3a3df8da54e8a10b395b"
+    },
+    {
+      "file": "val/part_00000.parquet",
+      "bytes": 6979851,
+      "content_sha256": "bbe709a05eedadf822e0ced7c6eb5536003fc0bc0f47462cdaf5c635feafe22b"
+    }
+  ],
+  "fingerprint": "922c3db8860907ea8438fda4e1865de24ffe1c80c503e1b213c0184c98537d39",
+  "built_at": "2026-11-30T19:34:42+00:00"
+}

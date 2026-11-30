@@ -89,3 +89,23 @@ prefill and decode. Source `344f001`; 24 workflow tests passed locally and on
 Kuma. [Submission receipt](../launches/20261130-vagrawal-baseline-04.json)
 records smoke job 5139186 and dependent baseline 5139187. Full smoke and training
 status must be checked separately; these checks are not a quality result.
+
+## Baseline-04 smoke outcome
+
+[Smoke review](../records/20261130-vagrawal-baseline-04-smoke-a01/review.md):
+job 5139186 passed in 303 seconds, including both official FLOP checks and the
+original end-to-end smoke. All 54 indexed files verified in the home archive.
+Baseline pipeline 5139187 started automatically afterward; training and full
+evaluation remain separate from this infrastructure result. Cumulative allocated
+exploration time through this smoke is 4042 seconds (1.12278 GPU-hours), excluding
+the running baseline. Diagnostic training across three successful smokes totals
+5.952948535296e13 FLOPs.
+
+## Baseline-04 training started
+
+Job **5139187** on `kl001` (`cs-433` / `l40s` / `academic`) passed budget and
+full-architecture FLOP checks, then logged actual pretraining steps 0–2 with
+finite losses 10.397865, 10.386414, 10.365295. Initial validation bpb: 3.319500.
+This is an early execution snapshot, not a completed model or downstream score.
+[Receipt](../launches/20261130-vagrawal-baseline-04.json) and
+[W&B](https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-experiments/runs/lpze5yqn).
