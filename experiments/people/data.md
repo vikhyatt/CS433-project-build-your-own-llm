@@ -109,3 +109,15 @@ finite losses 10.397865, 10.386414, 10.365295. Initial validation bpb: 3.319500.
 This is an early execution snapshot, not a completed model or downstream score.
 [Receipt](../launches/20261130-vagrawal-baseline-04.json) and
 [W&B](https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-experiments/runs/lpze5yqn).
+
+## Live curves and token-cache assessment
+
+Baseline-04 pretraining was observed at step 308/2520, loss 3.919933 and
+152208 tokens/sec. Use the [pretraining dashboard](https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-llm/runs/te9ucavd),
+not the wrapper overview, for `train/loss`; pretraining logs every 100 steps.
+The fixed tokenizer and standard processed/raw data are retained in the home
+archive and reused by hash. Token IDs are currently computed online. An offline
+cache could avoid repeated tokenization, but speedup and corpus token counts
+are not measured; preserve baseline execution and benchmark any future cache
+with equivalence checks. Data source selection/filter/mixture may change within
+the catalog, so cache identity must include source and tokenizer hashes.

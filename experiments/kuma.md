@@ -211,3 +211,26 @@ After a completed remote pipeline, retrieve its generated Git commits and compac
 records for review and publication. All raw/home archives have independent copy
 receipts. The [2x exposure study](studies/data_scaling_2026-11-30.md) remains
 conditional on baseline results and has not been auto-submitted.
+
+## Finding live training curves in W&B
+
+One attempt has multiple W&B runs. The wrapper overview is in
+`cs433-experiments` and records stage outcomes, artifacts and final summaries.
+Pretraining logs `train/loss`, throughput and steps in **`cs433-llm`**, named
+`<attempt>-pretrain`; SFT uses **`cs433-llm-sft`**, named `<attempt>-sft`.
+The wrapper link alone is not a live training-loss dashboard. Read stage logs
+for the exact child URLs. Baseline pretraining logs metrics every 100 steps
+(stdout prints every step); SFT logs training metrics every 10 steps.
+
+Baseline-04 pretraining:
+https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-llm/runs/te9ucavd
+
+The fixed baseline tokenizer is reused by hash. Current pretraining reads the
+processed Parquet corpus and tokenizes document batches online using four
+threads. Offline token caching is possible in an unprotected loader, but must
+preserve document order, BOS handling, mixture accounting, cropping/packing and
+SFT loss masks. Key caches by processed-source fingerprint, split, tokenizer hash
+and encoding/rendering version, including context where rendering depends on it.
+Keep canonical standard-pipeline outputs and manifests. Do not change a running
+job to use a cache. A future cache needs batch-equivalence checks, a smoke and a
+measured loader benchmark before adoption; no speedup has been measured yet.
