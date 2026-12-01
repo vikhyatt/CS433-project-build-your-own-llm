@@ -185,3 +185,10 @@ web/math 34.08%/34.08% plus baseline SFT =69.31%; web/math/code 40%/20%/10%
 plus baseline SFT =71.15%. Shared smoke and preparation gate both model jobs;
 separate checkouts protect the active eight-shard comparator. Results pending.
 No improvement claim; source-accounting tests are infrastructure evidence only.
+
+Submitted: smoke **5162715** -> shared prep **5162716** -> model jobs
+**5162717** (web/math) and **5162718** (web/math/code), independently gated.
+[Launch receipt](../launches/20261201-vagrawal-parallel-mixtures-01.json) records
+source commit, exact per-job checkout, dependencies and compute allocations.
+At submission smoke was queued and all other jobs awaited dependencies. Existing
+eight-shard FineWeb job **5160635** remained running.

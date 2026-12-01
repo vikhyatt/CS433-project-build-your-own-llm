@@ -114,3 +114,5 @@ will measure actual unique counts and validate held-out/SFT/tokenizer identity.
 No new quality result is available; old cancelled model weights are not reused.
 
 Parallel mixtures authorized 2026-12-01: [design and execution gates](studies/parallel_mixtures_2026-12-01.md). No measured scores yet.
+
+[Parallel-mixture launch receipt](launches/20261201-vagrawal-parallel-mixtures-01.json): smoke 5162715, shared prep 5162716, web/math 5162717, web/math/code 5162718. Submitted; results pending.

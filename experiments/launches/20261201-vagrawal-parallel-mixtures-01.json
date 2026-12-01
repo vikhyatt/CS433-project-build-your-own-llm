@@ -1,0 +1,139 @@
+{
+  "study": "20261201-vagrawal-parallel-mixtures-01",
+  "commit": "5845c15b03f804356f352a67e86a0085aa69061a",
+  "submitted_at": "2026-12-01T13:33:25.130056+00:00",
+  "account": "cs-433",
+  "partition": "l40s",
+  "qos": "academic",
+  "gpu_count_per_job": 1,
+  "archive_root": "/scratch/vagrawal/cs433-llm/archives",
+  "archive_policy": "scratch",
+  "jobs": {
+    "smoke": {
+      "id": "5162715",
+      "attempt_id": "20261201-vagrawal-mixprep-01-smoke-a01",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/mixprep",
+      "script": "runs/kuma/smoke.sbatch",
+      "dependency": null,
+      "environment": {},
+      "stdout": "5162715\n",
+      "stderr": "sbatch: [ESTIMATION] The estimated cost of this job is CHF 0.00\nsbatch: \u256d\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\nsbatch: \u2502 [in CHF]                     \u2502 Capping     \u2502 Consumed    \u2502 Queued \u00b9\u207e \u00b2\u207e\u2502\nsbatch: \u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\nsbatch: \u2502 account : cs-433             \u2502 0           \u2502 0.0         \u2502 0.0         \u2502\nsbatch: \u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\nsbatch: \u2502 username : vagrawal          \u2502 0           \u2502 0.0         \u2502 0.0         \u2502\nsbatch: \u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nsbatch: \u00b9\u207e Estimated cost of the queued jobs and this job\nsbatch: \u00b2\u207e Queued jobs costs are based on its walltime (option --time)\n"
+    },
+    "prepare": {
+      "id": "5162716",
+      "attempt_id": "20261201-vagrawal-mixprep-01-prep-a01",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/mixprep",
+      "script": "runs/kuma/mix_prepare.sbatch",
+      "dependency": "5162715",
+      "environment": {
+        "RECIPE": "configs/experiments/20261201-vagrawal-mixprep-01.json"
+      },
+      "stdout": "5162716\n",
+      "stderr": "sbatch: [ESTIMATION] The estimated cost of this job is CHF 0.00\nsbatch: \u256d\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\nsbatch: \u2502 [in CHF]                     \u2502 Capping     \u2502 Consumed    \u2502 Queued \u00b9\u207e \u00b2\u207e\u2502\nsbatch: \u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\nsbatch: \u2502 account : cs-433             \u2502 0           \u2502 0.0         \u2502 0.0         \u2502\nsbatch: \u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\nsbatch: \u2502 username : vagrawal          \u2502 0           \u2502 0.0         \u2502 0.0         \u2502\nsbatch: \u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nsbatch: \u00b9\u207e Estimated cost of the queued jobs and this job\nsbatch: \u00b2\u207e Queued jobs costs are based on its walltime (option --time)\n"
+    },
+    "webmath": {
+      "id": "5162717",
+      "attempt_id": "20261201-vagrawal-webmath-01-data-a01",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/webmath",
+      "script": "runs/kuma/mix_train.sbatch",
+      "dependency": "5162716",
+      "environment": {
+        "ALLOCATION": "configs/allocations/20261201-webmath-v1.json"
+      },
+      "stdout": "5162717\n",
+      "stderr": "sbatch: [ESTIMATION] The estimated cost of this job is CHF 0.00\nsbatch: \u256d\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\nsbatch: \u2502 [in CHF]                     \u2502 Capping     \u2502 Consumed    \u2502 Queued \u00b9\u207e \u00b2\u207e\u2502\nsbatch: \u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\nsbatch: \u2502 account : cs-433             \u2502 0           \u2502 0.0         \u2502 0.0         \u2502\nsbatch: \u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\nsbatch: \u2502 username : vagrawal          \u2502 0           \u2502 0.0         \u2502 0.0         \u2502\nsbatch: \u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nsbatch: \u00b9\u207e Estimated cost of the queued jobs and this job\nsbatch: \u00b2\u207e Queued jobs costs are based on its walltime (option --time)\n",
+      "allocation": {
+        "version": 1,
+        "owner": "vagrawal",
+        "track": "data",
+        "control": "20261130-vagrawal-baseline-04-baseline-a01",
+        "pretraining_steps": 5040,
+        "batch_size": 512,
+        "sequence_len": 1024,
+        "source_weights": {
+          "fineweb": 1,
+          "finemath": 1
+        },
+        "requested_source_budget_percent": {
+          "fineweb": 34.08058290851021,
+          "finemath": 34.08058290851021
+        },
+        "source_row_tolerance": 1,
+        "allow_repeat_after_catalog_exhaustion": [],
+        "pretraining_flops": 2044834974510612480,
+        "sft_flops": 34486304133611520,
+        "total_flops": 2079321278644224000,
+        "total_budget_percent": 69.3107092881408,
+        "planned_gpu_hours": [
+          5,
+          5.5
+        ],
+        "initialization": "random; no parent policy import",
+        "selection": "final SFT checkpoint only",
+        "plan": "configs/plans/20261201-webmath-v1.json",
+        "mixture": "configs/mixtures/20261201-webmath-v1.json",
+        "hypothesis": "At the same ~69.31% total model compute as the FineWeb-only scale study, replacing half the pretraining compute with FineMath improves math transfer; code may regress.",
+        "limitations": [
+          "Packed source-homogeneous rows are used to realize compute proportions. Single-source packing is unit-tested identical to baseline; cross-source document packing boundaries differ.",
+          "Same d12, optimizer, normalized LR schedule rule and baseline SFT. Total pretraining horizon differs from the measured baseline.",
+          "The second study is ~71.15%, rather than exactly iso-FLOP with ~69.31% runs, because the requested 40+20+10 excludes the unchanged SFT cost.",
+          "CodeParrot may cycle only after all ten available catalog shards are read; record actual epochs. FineWeb and FineMath are first-pass guarded."
+        ]
+      }
+    },
+    "webmathcode": {
+      "id": "5162718",
+      "attempt_id": "20261201-vagrawal-webmathcode-01-data-a01",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/webmathcode",
+      "script": "runs/kuma/mix_train.sbatch",
+      "dependency": "5162716",
+      "environment": {
+        "ALLOCATION": "configs/allocations/20261201-webmathcode-v1.json"
+      },
+      "stdout": "5162718\n",
+      "stderr": "sbatch: [ESTIMATION] The estimated cost of this job is CHF 0.00\nsbatch: \u256d\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\nsbatch: \u2502 [in CHF]                     \u2502 Capping     \u2502 Consumed    \u2502 Queued \u00b9\u207e \u00b2\u207e\u2502\nsbatch: \u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\nsbatch: \u2502 account : cs-433             \u2502 0           \u2502 0.0         \u2502 0.0         \u2502\nsbatch: \u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\nsbatch: \u2502 username : vagrawal          \u2502 0           \u2502 0.0         \u2502 0.0         \u2502\nsbatch: \u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nsbatch: \u00b9\u207e Estimated cost of the queued jobs and this job\nsbatch: \u00b2\u207e Queued jobs costs are based on its walltime (option --time)\n",
+      "allocation": {
+        "version": 1,
+        "owner": "vagrawal",
+        "track": "data",
+        "control": "20261130-vagrawal-baseline-04-baseline-a01",
+        "pretraining_steps": 5176,
+        "batch_size": 512,
+        "sequence_len": 1024,
+        "source_weights": {
+          "fineweb": 4,
+          "finemath": 2,
+          "codeparrot": 1
+        },
+        "requested_source_budget_percent": {
+          "fineweb": 40,
+          "finemath": 20,
+          "codeparrot": 10
+        },
+        "source_row_tolerance": 1,
+        "allow_repeat_after_catalog_exhaustion": [
+          "codeparrot"
+        ],
+        "pretraining_flops": 2100013061124390912,
+        "sft_flops": 34486304133611520,
+        "total_flops": 2134499365258002432,
+        "total_budget_percent": 71.14997884193342,
+        "planned_gpu_hours": [
+          5,
+          5.75
+        ],
+        "initialization": "random; no parent policy import",
+        "selection": "final SFT checkpoint only",
+        "plan": "configs/plans/20261201-webmathcode-v1.json",
+        "mixture": "configs/mixtures/20261201-webmathcode-v1.json",
+        "hypothesis": "At ~71.15% total model compute, allocate ~40% B to FineWeb, 20% to FineMath and 10% to CodeParrot, then baseline SFT, to test math/code specialization tradeoffs.",
+        "limitations": [
+          "Packed source-homogeneous rows are used to realize compute proportions. Single-source packing is unit-tested identical to baseline; cross-source document packing boundaries differ.",
+          "Same d12, optimizer, normalized LR schedule rule and baseline SFT. Total pretraining horizon differs from the measured baseline.",
+          "The second study is ~71.15%, rather than exactly iso-FLOP with ~69.31% runs, because the requested 40+20+10 excludes the unchanged SFT cost.",
+          "CodeParrot may cycle only after all ten available catalog shards are read; record actual epochs. FineWeb and FineMath are first-pass guarded."
+        ]
+      }
+    }
+  }
+}
