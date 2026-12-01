@@ -1,0 +1,40 @@
+{
+  "comment": "Basic-filter study: only FineWeb selection changes. Fixed tokenizer uses original unmodified fineweb4. FineMath/CodeParrot and baseline SFT are imported unchanged.",
+  "pretrain": {
+    "fineweb": {
+      "registry": "fineweb",
+      "num_shards": 4
+    },
+    "finemath": {
+      "registry": "finemath",
+      "num_shards": 32
+    },
+    "codeparrot": {
+      "registry": "codeparrot",
+      "num_shards": 10
+    },
+    "fineweb_basic_v1": {
+      "registry": "fineweb",
+      "num_shards": 4,
+      "filter": "filters.basic_web_v1:keep",
+      "data_flops": 0,
+      "notes": "Version1: language_score>=0.9; reject repeated nonempty lines>=20characters when duplicate line characters exceed30%. Select whole original documents only."
+    }
+  },
+  "sft": {
+    "gsm8k": {
+      "registry": "gsm8k"
+    },
+    "mbpp": {
+      "registry": "mbpp"
+    },
+    "tinygsm": {
+      "registry": "tinygsm",
+      "max_docs": 21000
+    },
+    "smoltalk": {
+      "registry": "smoltalk",
+      "max_docs": 46000
+    }
+  }
+}

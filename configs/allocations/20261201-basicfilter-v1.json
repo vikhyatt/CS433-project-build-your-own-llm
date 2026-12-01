@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "track": "data",
+  "control": "20261201-vagrawal-webmathcode-01-data-a02",
+  "pretraining_steps": 5176,
+  "batch_size": 512,
+  "sequence_len": 1024,
+  "source_weights": {
+    "fineweb_basic_v1": 4,
+    "finemath": 2,
+    "codeparrot": 1
+  },
+  "requested_source_budget_percent": {
+    "fineweb_basic_v1": 40.00024878332173,
+    "finemath": 20.000124391660865,
+    "codeparrot": 10.000062195830433
+  },
+  "source_row_tolerance": 1,
+  "allow_repeat_after_catalog_exhaustion": [],
+  "pretraining_flops": 2100013061124390912,
+  "sft_flops": 34486304133611520,
+  "total_flops": 2134499365258002432,
+  "total_budget_percent": 71.14997884193342,
+  "plan": "configs/plans/20261201-basicfilter-v1.json",
+  "mixture": "configs/mixtures/20261201-basicfilter-v1.json",
+  "planned_gpu_hours": [
+    5,
+    6.5
+  ],
+  "initialization": "random; no parent checkpoint import",
+  "selection": "final original-SFT step85 only"
+}

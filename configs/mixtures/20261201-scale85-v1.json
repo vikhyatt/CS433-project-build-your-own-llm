@@ -1,0 +1,8 @@
+{
+  "comment": "Equal-cost packed rows, not document percentages. Fixed baseline SFT.",
+  "sources": {
+    "fineweb": 1550694400,
+    "finemath": 1312218112,
+    "codeparrot": 387673088
+  }
+}

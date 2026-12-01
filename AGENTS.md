@@ -222,3 +222,18 @@ User revision for SFT study: SmolTalk is20% of occupied SFT positions; the other
 five sources shrink proportionally, preserving their relative task balance.
 Use revision02 smoke/prep recipes, v2 model templates and fresh a02 model attempts;
 revision01 jobs were superseded, not quality results.
+
+### Authorized pretraining scale/filter study, 2026-12-01
+
+User authorizes exactly two new data-track runs with ORIGINAL four-source85-step
+SFT: `scale85` (~85% TOTAL budget: web40/math33.85/code10 plus1.15 SFT) and
+`basicfilter` (matched original5176-update40/20/10 pretraining,71.15% total).
+Read `experiments/studies/pretrain_scale_filter_2026-12-01.md`. Scale85 preserves
+absolute web/code exposure and adds math exposure within previously demonstrated
+first-pass capacity. It jointly changes horizon and mixture, not a pure scaling
+ablation. Basicfilter selects original FineWeb documents by English>=0.9 and
+severe repeated-line ratio; all other sources/SFT/tokenizer stay fixed. New alias
+and frozen filter module only, no protected edits or text rewriting. Shared fresh
+full smoke gates both; recorded filtered-source capacity admission gates filter
+training. Stop on insufficient capacity/no-effect policy; do not change thresholds
+or repeat silently. Do not touch active six-source SFT jobs or their checkouts.

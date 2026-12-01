@@ -11,6 +11,8 @@ Highest measured final score: Web+Math+Code 14.060%; Web+Math leads math at 7.85
 
 ### Latest handoff
 
+**New authorized data study:** [scale85 and basic filtering](../studies/pretrain_scale_filter_2026-12-01.md). Both use original85-step four-source SFT, not the six-source SFT study. Scale85 adds FineMath exposure with web/code positions held approximately fixed, total84.9986%; basicfilter changes only FineWeb selection at matched71.1500% total. Design/launch preparation; no measured new quality.
+
 **Separate user-authorized SFT study:** [six-source scaling](../studies/sft_scaling_2026-12-01.md), owned by vagrawal under SFT rather than the fixed-SFT data track. Two horizons384/768 from the same Web+Math+Code pretraining parent. This does not alter historical data-study controls.
 
 **Answer forensics:** [saved-answer analysis](../analysis/20261201-answer-forensics/report.md).
