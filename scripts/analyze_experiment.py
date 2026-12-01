@@ -96,7 +96,7 @@ def main():
     for key in ("pretrain_flops", "sft_flops", "rl_flops", "total_flops", "data_flops"):
         lines.append(f"| {key} | {budget[key]:.6e} |")
     lines += ["", "## Error indicators", "",
-              "These are descriptive output-format indicators among incorrect answers. Missing `####` or a code fence does not itself imply a scoring failure: the official extractor accepts alternatives.", ""]
+              "These counts describe solver-normalized saved outputs, not raw generations. The official solver extracts code (removing fences) and normally reduces math to a final answer; absent fences and missing reasoning cannot diagnose generation formatting or reasoning quality. Missing extracted answers remain observable.", ""]
     for key in sorted(diagnostics):
         lines.append(f"- {key}: " + ", ".join(f"{k}={v}" for k,v in diagnostics[key].items()))
     lines += ["", "## Next decision", "",

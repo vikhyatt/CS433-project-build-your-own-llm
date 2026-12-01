@@ -9,7 +9,7 @@ import signal
 import subprocess
 import sys
 
-from scripts.experiments import ROOT, SLUG, git, load_recipe, now, write_json
+from scripts.experiments import ROOT, SLUG, git, load_recipe, now, write_json, export
 from scripts.kuma_storage import archive_run, mirror_checkpoints, require_home_space, GIB
 
 
@@ -19,12 +19,15 @@ def main():
     parser.add_argument("--id", required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--telemetry", required=True)
-    parser.add_argument("--archive", required=True, help="Durable home archive root")
+    parser.add_argument("--archive", required=True, help="Archive root; scratch copies are temporary and not backed up")
+    parser.add_argument("--archive-policy", choices=("home", "scratch"), default="home")
     args = parser.parse_args()
     if not SLUG.fullmatch(args.id):
         raise ValueError("Invalid attempt ID")
     if os.environ.get("SLURM_JOB_ACCOUNT") != "cs-433" or os.environ.get("SLURM_JOB_PARTITION") != "l40s":
         raise ValueError("Kuma jobs must run under cs-433 on l40s")
+    if args.archive_policy == "scratch" and not Path(args.archive).resolve().is_relative_to(Path(args.output).resolve().parent):
+        raise ValueError("Scratch archive must be under the active scratch project root")
     recipe = load_recipe(args.recipe)
     if git("status", "--porcelain", "--untracked-files=all"):
         raise ValueError("Commit source and recipe before launching")
@@ -34,6 +37,7 @@ def main():
         raise FileExistsError("An attempt ID may never be reused")
     telemetry.mkdir(parents=True)
     env = os.environ.copy()
+    env["KUMA_ARCHIVE_POLICY"] = args.archive_policy
     for key in ("WANDB_RUN_ID", "WANDB_RESUME", "WANDB_NAME", "WANDB_SWEEP_ID"):
         env.pop(key, None)
     env.update(WANDB_MODE="online", WANDB_RUN_GROUP=args.id, WANDB_DIR=str(telemetry),
@@ -43,7 +47,8 @@ def main():
     dashboard = wandb.init(project="cs433-experiments", name=args.id, group=args.id,
                            job_type=recipe["track"], mode="online", dir=str(telemetry),
                            config={"recipe": recipe, "commit": git("rev-parse", "HEAD"),
-                                   "slurm_job_id": os.environ["SLURM_JOB_ID"]})
+                                   "slurm_job_id": os.environ["SLURM_JOB_ID"],
+                                   "archive_policy": args.archive_policy, "archive_root": str(Path(args.archive).resolve())})
     write_json(telemetry / "dashboard.json", {"url": dashboard.url, "id": dashboard.id,
                                               "entity": dashboard.entity, "started_at": now()})
     child = None
@@ -61,7 +66,12 @@ def main():
         reserve = 2 if recipe["track"] == "smoke" else 24
         if any(s["module"] == "scripts.base_train" for s in recipe["stages"]):
             reserve = 32
-        require_home_space(Path(args.archive), reserve * GIB)
+        if args.archive_policy == "home":
+            require_home_space(Path(args.archive), reserve * GIB)
+        else:
+            from scripts.kuma_storage import preflight
+            preflight(Path(args.telemetry).resolve().parent, Path(args.output).resolve().parent,
+                      policy="scratch")
         if received:
             raise RuntimeError("Cancelled before recorder launch")
         child = subprocess.Popen([sys.executable, "-m", "scripts.experiments", "run",
@@ -72,7 +82,8 @@ def main():
                 code = child.wait(timeout=60)
                 break
             except subprocess.TimeoutExpired:
-                mirror_checkpoints(run_dir, args.archive)
+                if args.archive_policy == "home":
+                    mirror_checkpoints(run_dir, args.archive)
         if received:
             code = code or 130
         if (run_dir / "run.json").exists():
@@ -108,12 +119,16 @@ def main():
     finally:
         if (run_dir / "artifacts.json").exists():
             try:
-                target = archive_run(run_dir, args.archive)
-                dashboard.summary["verified_home_archive"] = str(target)
+                target = archive_run(run_dir, args.archive, args.archive_policy)
+                dashboard.summary["verified_archive"] = str(target)
+                dashboard.summary["durable_backup"] = args.archive_policy == "home"
+                compact_root = Path(args.telemetry).resolve().parent / "records"
+                export(argparse.Namespace(run_dir=str(target), uri=target.as_uri()), record_root=compact_root)
+                dashboard.summary["compact_home_record"] = str(compact_root / args.id)
             except Exception as exc:
                 code = code or 1
                 dashboard.summary["archive_error"] = str(exc)
-                print(f"HOME BACKUP FAILED: {exc}. Scratch evidence retained at {run_dir}", file=sys.stderr)
+                print(f"ARCHIVE VERIFICATION FAILED: {exc}. Scratch evidence retained at {run_dir}", file=sys.stderr)
         dashboard.summary["exit_code"] = code
         write_json(telemetry / "job.json", {"exit_code": code, "signals": received,
                                             "finished_at": now(), "dashboard": dashboard.url})

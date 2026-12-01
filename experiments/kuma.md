@@ -5,6 +5,54 @@ Every job uses **`--account=cs-433 --partition=l40s --qos=academic`**, one L40S,
 eight CPU cores and the site's default RAM per core. The live account requires
 one GPU even for preparation-only jobs (`QOSMinGRES` for a CPU-only request).
 
+## Current policy: scratch bulk storage, 2026-12-01
+
+The user explicitly chose temporary scratch retention because the project finishes
+within 30 days. Bulk data, token caches, active checkpoints and sealed archives
+now stay under `/scratch/vagrawal/cs433-llm`; default archive root is `archives/`.
+Sealed, hash-verified attempts are hardlinked into that archive on the same
+filesystem to avoid a second physical copy. Never edit a sealed source or archive
+in place. During execution there is no redundant same-scratch checkpoint mirror.
+This is not a durable backup. All checkpoints created are retained; existing home
+archives are preserved. `KUMA_ARCHIVE_POLICY=home` opts a new attempt back into the
+previous mirrored and verified-home policy, with its original quota gates.
+
+Code, environment, Slurm/W&B logs and compact records stay in home. The wrapper
+exports compact JSON, manifests and checkpoint metadata to home `records/<id>`
+after every sealed attempt (including failures). Successful scale jobs also
+export/audit into the repository and commit results awaiting independent review.
+These metadata exports do not contain weights, raw data or all problem outputs.
+The scratch profile requires 2 GiB of personal home headroom for metadata and
+100 GiB of shared scratch headroom; it does not require room for bulk weights in
+home. The frontend quota publisher continues to support the small home guard.
+
+SCITAS's [filesystem guide](https://scitas-doc.epfl.ch/user-guide/data-management/how-to-use-filesystems/)
+says scratch is free with no user quota. Live `mmlsquota` confirms block and file
+limits zero (no configured limit). On 2026-12-01, `df -h` showed 433 TB total,
+309 TB used, 125 TB free, 72% occupied. This is shared capacity, not a personal
+allocation or promise of unlimited storage. The [scratch policy](https://scitas-doc.epfl.ch/storage/scratch_fs/)
+deletes files older than 30 days; at 80% occupancy it can delete younger files.
+There is no scratch backup. Do not refresh timestamps to evade cleanup.
+
+Submit the controlled exposure experiment once from its clean committed checkout:
+
+```bash
+bash runs/kuma/submit_scale.sh 20261201-vagrawal-web2x-01 \
+  configs/experiments/20261201-vagrawal-web2x-01.json
+```
+
+This submits a fresh v2 debugging smoke and an `afterok` scale job. Both use
+`cs-433` / `l40s` / `academic`, one GPU. The scale job requests 8 hours;
+measured baseline timing suggests about 5–5.5 hours, excluding queue delay.
+No data preparation or tokenizer rebuild is repeated. Read the
+[baseline assessment](analysis/20261201-baseline04/report.md) before interpreting
+this experiment: it doubles trained token exposure on the same prepared corpus,
+not unique documents. SFT, checkpoint selection and official evaluation stay fixed.
+
+## Historical home/scratch policy (used for baseline-04)
+
+The following describes the earlier policy. Current jobs use the override above.
+
 ## Home and scratch layout
 
 The user authorized this layout on 2026-11-30 after the shared course work quota

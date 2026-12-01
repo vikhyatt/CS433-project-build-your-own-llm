@@ -2,7 +2,13 @@
 # Source from the repository root. Personal home is durable; scratch is active I/O.
 export KUMA_HOME_ROOT="${KUMA_HOME_ROOT:-/home/vagrawal/cs433-llm}"
 export KUMA_RUN_ROOT="${KUMA_RUN_ROOT:-/scratch/vagrawal/cs433-llm}"
-export KUMA_ARCHIVE_ROOT="$KUMA_HOME_ROOT/archives"
+# User authorized temporary scratch retention for this project on 2026-12-01.
+export KUMA_ARCHIVE_POLICY="${KUMA_ARCHIVE_POLICY:-scratch}"
+if [ "$KUMA_ARCHIVE_POLICY" = scratch ]; then
+    export KUMA_ARCHIVE_ROOT="$KUMA_RUN_ROOT/archives"
+else
+    export KUMA_ARCHIVE_ROOT="$KUMA_HOME_ROOT/archives"
+fi
 export KUMA_QUOTA_SNAPSHOT="$KUMA_HOME_ROOT/storage/home-quota.json"
 export UV_PROJECT_ENVIRONMENT="${UV_PROJECT_ENVIRONMENT:-$KUMA_HOME_ROOT/environment/.venv}"
 export UV_CACHE_DIR="$KUMA_RUN_ROOT/cache/uv"

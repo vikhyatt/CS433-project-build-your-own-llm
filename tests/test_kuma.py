@@ -80,6 +80,16 @@ class ClusterContractTests(unittest.TestCase):
         self.assertIn("--max-seq-len=1024", baseline["args"])
         self.assertFalse(any(a.startswith("--tolerance") for stage in recipe["stages"] for a in stage["args"]))
 
+    def test_twofold_exposure_changes_only_declared_stage_arguments(self):
+        base = load_recipe(ROOT / "configs/experiments/20261130-vagrawal-baseline-04-baseline.json")
+        scale = load_recipe(ROOT / "configs/experiments/20261201-vagrawal-web2x-01.json")
+        self.assertEqual(scale["inputs"], base["inputs"])
+        self.assertEqual(scale["selection_rule"], base["selection_rule"])
+        self.assertEqual(scale["control"], "20261130-vagrawal-baseline-04-baseline-a01")
+        for before, after in zip(base["stages"], scale["stages"]):
+            expected = [a.replace("configs/plans/team_baseline_v1.json", "configs/plans/kuma_web_2x_v1.json").replace("--num-iterations=2520", "--num-iterations=5040").replace("--model-step=2520", "--model-step=5040") for a in before["args"]]
+            self.assertEqual(expected, after["args"], before["name"])
+
 
 if __name__ == "__main__":
     unittest.main()

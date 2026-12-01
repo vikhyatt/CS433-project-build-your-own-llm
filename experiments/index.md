@@ -68,3 +68,13 @@ finite losses 10.397865, 10.386414, 10.365295. Initial validation bpb: 3.319500.
 This is an early execution snapshot, not a completed model or downstream score.
 [Receipt](launches/20261130-vagrawal-baseline-04.json) and
 [W&B](https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-experiments/runs/lpze5yqn).
+
+## Baseline analysis and next scale study, 2026-12-01
+
+[Detailed baseline assessment](analysis/20261201-baseline04/report.md),
+[loss curves](analysis/20261201-baseline04/loss_curves.png), and
+[lineage audit](analysis/20261201-baseline04/lineage_audit.json).
+Final 5.965%, all 638 problems, budget 35.23%; independent review pending.
+The 2x design uses a fresh 5040-step random-initialized model and the same data,
+tokenizer and SFT procedure (planned 69.31% of B). User authorized temporary
+scratch bulk retention; home/Git retain compact evidence and logs.

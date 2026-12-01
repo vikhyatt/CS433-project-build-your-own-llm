@@ -144,20 +144,22 @@ recoverable versions, and evidence archives until grading is complete.
   input recipe may be committed after preparation; record that commit and keep
   executable code unchanged. Keep `runs/kuma/smoke.sbatch` usable for debugging;
   failed smoke attempts stop the pipeline and retain their evidence.
-- Source `runs/kuma/paths.sh` for the home/scratch profile. Slurm logs and W&B
-  telemetry go to home; redirects keep downloads and compiler caches on scratch.
-  Use `runs/kuma/submit.sh` on the frontend to check quota, start the quota
-  publisher, and submit the smoke-gated baseline. Compute-node quota checks use
-  user-matched frontend snapshots no older than 180 seconds; stale snapshots
-  fail closed. See the runbook for manual submission and publisher recovery.
-  Use `scripts.kuma_storage` quota preflight and backups. It mirrors closed
-  checkpoint files to home during training, then copies and verifies each sealed
-  attempt (including raw data) before the next phase. Imported prepared data is
-  hardlinked between home archives only after content-checksum comparison.
-  Keep the home archive receipt; never mark a scratch-only run durably archived.
-  Check actual home quota before every new design: 100 GiB is a per-user limit,
-  not a promise that unlimited experiments will fit. Preserve old archive indexes
-  and use relocation records rather than rewriting historical provenance paths.
+- User storage override, **2026-12-01**: use scratch for bulk data, token caches,
+  active checkpoints and sealed archives for this short project. Source
+  `runs/kuma/paths.sh`: default `KUMA_ARCHIVE_POLICY=scratch`, archive root
+  `/scratch/vagrawal/cs433-llm/archives`. Keep code, Slurm/W&B logs and compact
+  evidence in home/Git. After each sealed attempt, export a compact record to
+  `/home/vagrawal/cs433-llm/records` even on failures. These are metadata, not
+  backup weights. Existing home archives remain intact; never delete them to
+  make room without authorization. `KUMA_ARCHIVE_POLICY=home` explicitly restores
+  verified home backup behavior for a new attempt, subject to available quota.
+- Scratch has no configured user quota, but finite shared capacity and no backup.
+  Files older than 30 days are deleted, and cleanup at 80% occupancy can delete
+  newer files. Never call a scratch archive durable or use `touch` to evade
+  deletion. User accepted temporary retention within the project horizon; preserve
+  all generated checkpoints there. Home remains limited to 100 GiB, so reserve
+  metadata space and check scratch capacity before submission. Existing historical
+  archive locators/hashes remain unchanged. See `experiments/kuma.md`.
 - Vikhyat (`vagrawal`) owns the data study. Pretraining architecture/optimizer and
   SFT procedure stay at baseline. The user explicitly authorized a data-scale
   study varying pretraining token exposure: label the 2520 -> 5040 step experiment

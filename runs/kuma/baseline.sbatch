@@ -16,7 +16,7 @@ set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?}"
 source runs/kuma/paths.sh
 source "$UV_PROJECT_ENVIRONMENT/bin/activate"
-python -m scripts.kuma_storage preflight --home-root "$KUMA_HOME_ROOT" --run-root "$KUMA_RUN_ROOT"
+python -m scripts.kuma_storage preflight --home-root "$KUMA_HOME_ROOT" --run-root "$KUMA_RUN_ROOT" --policy "$KUMA_ARCHIVE_POLICY"
 # Forward Slurm's advance warning to the active wrapper; it stops/seals the recorder.
 child=
 stopping=0
@@ -26,7 +26,7 @@ run_phase() {
     test "$stopping" = 0
     python -m scripts.kuma_run --recipe "$1" --id "$2" \
         --output "$KUMA_RUN_ROOT/attempts" --telemetry "$KUMA_HOME_ROOT/telemetry" \
-        --archive "$KUMA_ARCHIVE_ROOT" &
+        --archive "$KUMA_ARCHIVE_ROOT" --archive-policy "$KUMA_ARCHIVE_POLICY" &
     child=$!
     # Bash wait may be interrupted by the trap; allow the recorder to finish sealing.
     if wait "$child"; then phase_code=0; else phase_code=$?; fi

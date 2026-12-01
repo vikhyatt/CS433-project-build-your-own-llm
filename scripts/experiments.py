@@ -26,7 +26,7 @@ ENV_KEYS = ("NANOCHAT_DTYPE", "OMP_NUM_THREADS", "PYTHONHASHSEED", "CUDA_VISIBLE
             "SLURM_JOB_ID", "SLURM_JOB_NODELIST", "SLURM_JOB_ACCOUNT", "SLURM_JOB_PARTITION",
             "SLURM_CPUS_PER_TASK", "SLURM_JOB_QOS", "PYTHONUNBUFFERED", "HF_HOME",
             "UV_CACHE_DIR", "UV_PROJECT_ENVIRONMENT", "KUMA_HOME_ROOT", "KUMA_RUN_ROOT",
-            "KUMA_ARCHIVE_ROOT", "KUMA_QUOTA_SNAPSHOT", "TORCHINDUCTOR_CACHE_DIR", "TRITON_CACHE_DIR", "CUDA_CACHE_PATH",
+            "KUMA_ARCHIVE_ROOT", "KUMA_ARCHIVE_POLICY", "KUMA_QUOTA_SNAPSHOT", "TORCHINDUCTOR_CACHE_DIR", "TRITON_CACHE_DIR", "CUDA_CACHE_PATH",
             "XDG_CACHE_HOME", "WANDB_CACHE_DIR", "WANDB_DATA_DIR", "TMPDIR", "UV_LINK_MODE")
 
 
@@ -292,13 +292,13 @@ def verify(run_dir):
     print(f"Verified {len(files)} files. This checks integrity, not scientific validity.")
 
 
-def export(args):
+def export(args, record_root=None):
     run_dir = Path(args.run_dir).resolve()
     verify(run_dir)
     record = json.loads((run_dir / "run.json").read_text())
     if not SLUG.fullmatch(record["id"]):
         raise ValueError("Invalid recorded ID")
-    dest = ROOT / "experiments" / "records" / record["id"]
+    dest = (Path(record_root) if record_root is not None else ROOT / "experiments" / "records") / record["id"]
     dest.mkdir(parents=True, exist_ok=False)
     for name in ("run.json", "recipe.json", "environment.json", "source_hashes.json", "artifacts.json", "events.jsonl"):
         shutil.copy2(run_dir / name, dest / name)
@@ -308,7 +308,11 @@ def export(args):
             target = dest / p.relative_to(run_dir)
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(p, target)
-    write_json(dest / "archive.json", {"uri": args.uri, "artifact_index_sha256": digest(run_dir / "artifacts.json")})
+    locator = {"uri": args.uri, "artifact_index_sha256": digest(run_dir / "artifacts.json")}
+    policy = record.get("environment", {}).get("KUMA_ARCHIVE_POLICY")
+    if policy is not None:
+        locator.update(storage_policy=policy, durable_backup=policy == "home")
+    write_json(dest / "archive.json", locator)
     (dest / "review.md").write_text(
         f"# {record['id']}\n\nStatus: awaiting review. Execution: {record['status']}.\n\n"
         "- Control and exact changes:\n- Integrity and baseline invariants checked:\n"

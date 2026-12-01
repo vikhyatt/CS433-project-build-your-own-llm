@@ -79,9 +79,11 @@ def require_home_space(path, needed):
     print(f"Home quota headroom: {free/GIB:.2f} GiB; required {needed/GIB:.2f} GiB", flush=True)
 
 
-def preflight(home_root, run_root, reserve_gib=50):
+def preflight(home_root, run_root, reserve_gib=50, policy="home"):
+    if policy not in {"home", "scratch"}:
+        raise ValueError("Unknown archive policy")
     home_root, run_root = Path(home_root), Path(run_root)
-    require_home_space(home_root, reserve_gib * GIB)
+    require_home_space(home_root, (2 if policy == "scratch" else reserve_gib) * GIB)
     free = shutil.disk_usage(run_root).free
     if free < 100 * GIB:
         raise RuntimeError(f"Scratch filesystem has only {free/GIB:.2f} GiB free")
@@ -157,8 +159,10 @@ def mirror_checkpoints(run_dir, archive_root):
                 print(f"Backed up checkpoint {meta.parent.name}:{step} to home", flush=True)
 
 
-def archive_run(run_dir, archive_root):
-    """Copy a sealed run, deduplicating imported data against its prepared parent."""
+def archive_run(run_dir, archive_root, policy="home"):
+    """Verify a sealed archive; home is backed up, scratch is explicitly temporary."""
+    if policy not in {"home", "scratch"}:
+        raise ValueError("Unknown archive policy")
     run_dir, archive_root = Path(run_dir).resolve(), Path(archive_root).resolve()
     verify(run_dir)
     record = json.loads((run_dir / "run.json").read_text())
@@ -170,6 +174,11 @@ def archive_run(run_dir, archive_root):
     # Content checksums prevent false matches when two runs create same-size
     # metadata within the filesystem/rsync timestamp resolution.
     args = ["rsync", "-aHc"]
+    if policy == "scratch":
+        if run_dir.stat().st_dev != archive_root.stat().st_dev:
+            raise ValueError("Scratch archive and sealed source must share a filesystem")
+        # Sealed source is immutable: hardlinks avoid a redundant bulk copy.
+        args.append(f"--link-dest={run_dir}")
     for item in record["recipe"].get("inputs", []):
         candidate = archive_root / item["producer_run"]
         if (candidate / "artifacts.json").is_file():
@@ -186,9 +195,13 @@ def archive_run(run_dir, archive_root):
     if match is None:
         raise RuntimeError("Cannot determine backup storage requirement from rsync")
     needed = int(match.group(1).replace(",", ""))
-    require_home_space(archive_root, needed + 2 * GIB)
+    if policy == "home":
+        require_home_space(archive_root, needed + 2 * GIB)
+    elif shutil.disk_usage(archive_root).free < needed + 2 * GIB:
+        raise RuntimeError("Insufficient shared scratch capacity for sealed archive")
     subprocess.run(args + locations, check=True, env=env)
-    _charge_home(needed)
+    if policy == "home":
+        _charge_home(needed)
     check = subprocess.run(["rsync", "-aHcni", *locations], check=True,
                            text=True, capture_output=True, env=env)
     if check.stdout.strip():
@@ -202,9 +215,10 @@ def archive_run(run_dir, archive_root):
     receipt_dir.mkdir(exist_ok=True)
     receipt = {"source": str(run_dir), "archive": str(target), "verified_at": now(),
                "artifact_index_sha256": digest(target / "artifacts.json"),
-               "full_rsync_checksum_verified": True, "raw_hashes": raw_hashes}
+               "full_rsync_checksum_verified": True, "raw_hashes": raw_hashes,
+               "storage_policy": policy, "durable_backup": policy == "home"}
     write_json(receipt_dir / f"{run_dir.name}.json", receipt)
-    print(f"Verified durable home archive: {target}", flush=True)
+    print(f"Verified {'durable home' if policy == 'home' else 'temporary scratch'} archive: {target}", flush=True)
     return target
 
 
@@ -268,17 +282,19 @@ def main():
     p.add_argument("--home-root", required=True)
     p.add_argument("--run-root", required=True)
     p.add_argument("--reserve-gib", type=float, default=50)
+    p.add_argument("--policy", choices=("home", "scratch"), default="home")
     p = sub.add_parser("archive")
     p.add_argument("run_dir")
     p.add_argument("--archive-root", required=True)
+    p.add_argument("--policy", choices=("home", "scratch"), default="home")
     for command in ("start-publisher", "serve-quota"):
         p = sub.add_parser(command)
         p.add_argument("--home-root", required=True)
     args = parser.parse_args()
     if args.command == "preflight":
-        preflight(args.home_root, args.run_root, args.reserve_gib)
+        preflight(args.home_root, args.run_root, args.reserve_gib, args.policy)
     elif args.command == "archive":
-        archive_run(args.run_dir, args.archive_root)
+        archive_run(args.run_dir, args.archive_root, args.policy)
     elif args.command == "start-publisher":
         start_publisher(args.home_root)
     else:

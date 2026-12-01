@@ -1,0 +1,210 @@
+{
+  "source_record": "20261130-vagrawal-baseline-04-baseline-a01",
+  "input_sha256": {
+    "final_outputs.jsonl": "53ca03677059396d346b317f4e63b7a50dddb8011f093c21df54e59c220836c8",
+    "pretrain.log": "844727f763f044279f6dac85e18200bacfe89c650911240ee49db375629b172a",
+    "sft.log": "ed467634bc8e16bf006f020be7ba09d4c711f83e836e646b73143f56a5350b88",
+    "final.json": "36d3562d70d8c6bd05ecd93a0fd110cd697c1c62bbeca35b4aea4777a4b9a1eb"
+  },
+  "scores_percent": {
+    "math/arithmetic": 3.0,
+    "math/gsm8k_easy": 1.3605442176870748,
+    "code/python_math": 19.5,
+    "code/mbpp_easy": 0.0
+  },
+  "counts": {
+    "math/arithmetic": 200,
+    "math/gsm8k_easy": 147,
+    "code/python_math": 200,
+    "code/mbpp_easy": 91
+  },
+  "correct": {
+    "math/arithmetic": 6,
+    "math/gsm8k_easy": 2,
+    "code/python_math": 39,
+    "code/mbpp_easy": 0
+  },
+  "subset_wilson_95_percent": {
+    "math/arithmetic": [
+      1.3820125830748327,
+      6.389511973247333
+    ],
+    "math/gsm8k_easy": [
+      0.37389889438848856,
+      4.824667018463138
+    ],
+    "code/python_math": [
+      14.605441564505764,
+      25.544164796511815
+    ],
+    "code/mbpp_easy": [
+      0.0,
+      4.050543221539915
+    ]
+  },
+  "final_percent": 5.965136054421769,
+  "validation_bpb": [
+    [
+      0,
+      3.3195
+    ],
+    [
+      250,
+      1.277615
+    ],
+    [
+      500,
+      1.18651
+    ],
+    [
+      750,
+      1.148511
+    ],
+    [
+      1000,
+      1.123641
+    ],
+    [
+      1250,
+      1.098664
+    ],
+    [
+      1500,
+      1.07695
+    ],
+    [
+      1750,
+      1.058262
+    ],
+    [
+      2000,
+      1.041039
+    ],
+    [
+      2250,
+      1.026548
+    ],
+    [
+      2500,
+      1.016124
+    ],
+    [
+      2520,
+      1.015591
+    ]
+  ],
+  "training_steps": 2520,
+  "last_train_loss": 3.150495,
+  "fineweb_epoch_last": 1,
+  "syntax": {
+    "code/mbpp_easy": {
+      "syntax_invalid": 33,
+      "syntax_valid": 58,
+      "missing_top_level_entry_function": 2
+    },
+    "code/python_math": {
+      "syntax_valid": 180,
+      "missing_top_level_entry_function": 0,
+      "syntax_invalid": 20
+    },
+    "math/arithmetic": {},
+    "math/gsm8k_easy": {}
+  },
+  "error_indicators": {
+    "math/arithmetic": {
+      "incorrect": 194,
+      "empty_output": 0,
+      "missing_extracted_answer": 3,
+      "over_allowance": 0,
+      "no_hash_answer_marker": 3
+    },
+    "math/gsm8k_easy": {
+      "incorrect": 145,
+      "empty_output": 0,
+      "missing_extracted_answer": 1,
+      "over_allowance": 0,
+      "no_hash_answer_marker": 1
+    },
+    "code/python_math": {
+      "incorrect": 161,
+      "empty_output": 0,
+      "missing_extracted_answer": 0,
+      "over_allowance": 0,
+      "no_code_fence": 161
+    },
+    "code/mbpp_easy": {
+      "incorrect": 91,
+      "empty_output": 0,
+      "missing_extracted_answer": 0,
+      "over_allowance": 0,
+      "no_code_fence": 91
+    }
+  },
+  "examples": [
+    {
+      "id": "mbpp_easy/339",
+      "subset": "code/mbpp_easy",
+      "extracted_excerpt": "def find_Divisor(n, m): \n    if (n % m == 0): \n        return (n // m) \n    if (m == 0): \n        return (n // m) \n    max = n \n    for i in range(m): \n        if (max % m == 0): \n            max = i \n            for j in range(m): \n                max = j \n                 if (max % m == 0): \n                   max = i \n                     max = i \n    return max"
+    },
+    {
+      "id": "mbpp_easy/173",
+      "subset": "code/mbpp_easy",
+      "extracted_excerpt": "import re\ndef remove_splchar(string):\n string = re.split(' ', ''', string)\n return string\r"
+    },
+    {
+      "id": "mbpp_easy/127",
+      "subset": "code/mbpp_easy",
+      "extracted_excerpt": "def multiply_int(num1, num2):\n    x = (num1 * num2) * (2 * num2)\n    return x * (num1 * num2) "
+    },
+    {
+      "id": "python_math/xqNHNf18thgykLAa",
+      "subset": "code/python_math",
+      "extracted_excerpt": "def solution() -> int:\n    \"\"\"\n    Ora had 4 Book . He mince each Book into 17 slices.\n    How many Book slices did Ora make?\n    \"\"\"\n    Book_slices = 4\n    Book_slices_per_book = 17\n    Book_slices_per_book = Book_slices_per_book / Book_slices_per_book\n    Book_slices_per_book = Book_slices_per_book / Book_slices_per_book\n    result = Book_slices_per_book\n\n    return result"
+    },
+    {
+      "id": "python_math/smjqv5PrRHuGja3W",
+      "subset": "code/python_math",
+      "extracted_excerpt": "def solution() -> int:\n    '''\n    Kurtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    '''\n    kurtis_cherry = 211\n    george_cherry = kurtis_cherry + 65\n    result = george_cherry\n    return result"
+    },
+    {
+      "id": "python_math/x1qr8QkpO9POXqvP",
+      "subset": "code/python_math",
+      "extracted_excerpt": "def solution() -> int:\n    '''\n    Joshua get hold of 4 bags of Press                                                                                                                                                                                                                                                                                                                                           "
+    },
+    {
+      "id": "arithmetic/2dm-1411",
+      "subset": "math/arithmetic",
+      "extracted_excerpt": "90"
+    },
+    {
+      "id": "arithmetic/3da-1885",
+      "subset": "math/arithmetic",
+      "extracted_excerpt": "906"
+    },
+    {
+      "id": "arithmetic/3ds-50",
+      "subset": "math/arithmetic",
+      "extracted_excerpt": "787"
+    },
+    {
+      "id": "gsm8k_easy/873",
+      "subset": "math/gsm8k_easy",
+      "extracted_excerpt": "0"
+    },
+    {
+      "id": "gsm8k_easy/653",
+      "subset": "math/gsm8k_easy",
+      "extracted_excerpt": "660"
+    },
+    {
+      "id": "gsm8k_easy/783",
+      "subset": "math/gsm8k_easy",
+      "extracted_excerpt": "784"
+    }
+  ],
+  "limits": "Saved outputs are solver-normalized: math reasoning and original code fences are unavailable. Token totals include prompts/tools and cannot diagnose 512-token generation truncation. AST syntax validity does not establish semantic correctness. Wilson intervals concern problem sampling, not training-run variance.",
+  "analysis_software": {
+    "python": "3.11.4 (main, Jul 25 2023, 17:36:13) [Clang 14.0.3 (clang-1403.0.22.14.1)]",
+    "matplotlib": "3.10.8"
+  }
+}

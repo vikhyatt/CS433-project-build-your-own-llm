@@ -17,7 +17,7 @@ test -f AGENTS.md
 test -z "$(git status --porcelain --untracked-files=all)"
 source runs/kuma/paths.sh
 source "$UV_PROJECT_ENVIRONMENT/bin/activate"
-python -m scripts.kuma_storage preflight --home-root "$KUMA_HOME_ROOT" --run-root "$KUMA_RUN_ROOT"
+python -m scripts.kuma_storage preflight --home-root "$KUMA_HOME_ROOT" --run-root "$KUMA_RUN_ROOT" --policy "$KUMA_ARCHIVE_POLICY"
 python -m scripts.kuma_storage start-publisher --home-root "$KUMA_HOME_ROOT"
 python - <<'PY'
 import datetime, json, os, pathlib, subprocess
@@ -46,7 +46,7 @@ env = os.environ.copy()
 env['ATTEMPT_ID'] = pipeline + '-smoke-a01'
 receipt = dict(pipeline_id=pipeline, commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
                submitted_at=datetime.datetime.now(datetime.timezone.utc).isoformat(), account='cs-433',partition='l40s',qos='academic',
-               gpu_count=1, home_root=str(home),run_root=str(scratch),archive_root=str(home/'archives'),
+               gpu_count=1, home_root=str(home),run_root=str(scratch),archive_root=os.environ['KUMA_ARCHIVE_ROOT'],archive_policy=os.environ['KUMA_ARCHIVE_POLICY'],
                prepared_recipe=os.environ['PREPARED_RECIPE'],prepared_run_id=os.environ['PREPARED_RUN_ID'],
                smoke_recipe=os.environ['SMOKE_RECIPE'],storage_profile='home-scratch-v1',quota_snapshot=os.environ['KUMA_QUOTA_SNAPSHOT'],jobs={})
 def submit(name,args):

@@ -2,12 +2,26 @@
 
 Owner: **Vikhyat Agrawal**. Stable owner slug: `vagrawal`.
 Scope: pretraining data; see [ownership contract](../baseline.md).
-Last updated: 2026-11-30. Baseline 20261130-vagrawal-baseline-04-baseline-a01 has been measured; independent review pending.
+Last updated: 2026-12-01. Baseline 20261130-vagrawal-baseline-04-baseline-a01 has been measured; independent review pending.
 
 ## Current findings
 
 Measured baseline: `20261130-vagrawal-baseline-04-baseline-a01`. Shared control promotion awaits independent review.
-Best supported variant: baseline only. See the linked analysis for training compute; record scheduler GPU-hours separately.
+Best supported variant: baseline only; independent review pending. Total allocated GPU time through baseline-04: 3.92056 hours.
+
+### Latest handoff
+
+- **Measured baseline: 5.965%**, all 638 problems; 1.056904e18 FLOPs (35.23% B).
+  [Full assessment](../analysis/20261201-baseline04/report.md) includes README
+  comparison, lineage/score audit, loss curves, error analysis and uncertainty.
+- README headline is 8.87%; its other reported run is 5.95%. Our procedure/budget
+  match, but the headline score is not reproduced. Math and MBPP remain weak.
+- Held-out web loss is still improving late; no completed source repeat observed.
+  This motivates the user-authorized 5040-step exposure study, with all other
+  training/evaluation settings fixed. More unique documents are not being added.
+- User accepted scratch bulk storage on 2026-12-01. Retain home/Git logs and compact
+  records; scratch weights/data are temporary and not backed up. Existing home
+  backups remain unchanged. New run status is recorded in its launch receipt.
 
 ## Experiment history
 

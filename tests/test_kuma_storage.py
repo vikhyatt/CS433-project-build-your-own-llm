@@ -94,6 +94,25 @@ class StorageTests(unittest.TestCase):
                 archive_run(run, self.archives)
         self.assertFalse((self.archives / "limited/base/data/doc.txt").exists())
 
+    def test_scratch_archive_is_temporary_and_does_not_consume_home_quota(self):
+        run = self.attempt("scratch-sealed")
+        seal(run)
+        archives = self.root / "scratch/archives"
+        with patch("scripts.kuma_storage.available_home_bytes", side_effect=AssertionError("Home quota must not gate bulk scratch archives")):
+            target = archive_run(run, archives, policy="scratch")
+        self.assertEqual((run / "base/data/doc.txt").stat().st_ino,
+                         (target / "base/data/doc.txt").stat().st_ino)
+        receipt = json.loads((archives.parent / "archive_receipts/scratch-sealed.json").read_text())
+        self.assertFalse(receipt["durable_backup"])
+        self.assertEqual(receipt["storage_policy"], "scratch")
+
+    def test_scratch_archive_still_rejects_insufficient_capacity(self):
+        run = self.attempt("scratch-full")
+        seal(run)
+        with patch("scripts.kuma_storage.shutil.disk_usage", return_value=shutil._ntuple_diskusage(100,99,1)):
+            with self.assertRaisesRegex(RuntimeError, "scratch capacity"):
+                archive_run(run, self.root / "scratch/archives", policy="scratch")
+
 
 class QuotaSnapshotTests(unittest.TestCase):
     def setUp(self):

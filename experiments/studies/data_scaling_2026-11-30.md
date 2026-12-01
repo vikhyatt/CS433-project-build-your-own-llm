@@ -81,3 +81,18 @@ Review its actual control ID, input hashes, 5040-step parent reference, W&B name
 and new budget plan, then commit and submit `runs/kuma/train.sbatch` with a new
 attempt ID and `RECIPE`. The baseline's source commit/metadata remains immutable.
 Scientific sign-off is separate from the generator's mechanical acceptance.
+
+## 2026-12-01 decision update
+
+Baseline completed at 5.965% final, 2520 pretraining and 85 SFT steps, full 638.
+The [assessment](../analysis/20261201-baseline04/report.md) records README
+comparison, loss trends, syntax/answer diagnostics and limits. It supports the
+first duration probe because held-out web bpb still improves late. The user
+explicitly authorized submission. Recipe:
+`configs/experiments/20261201-vagrawal-web2x-01.json`.
+Model initialization, all data/tokenizer hashes, architecture, optimizer settings,
+SFT and official evaluation stay fixed; only pretraining horizon and its parent
+reference/compute plan change. User also authorized temporary bulk scratch
+retention for this project; that operational change is recorded separately.
+Use `runs/kuma/submit_scale.sh` for a fresh smoke-gated scale attempt. Existing
+home baseline backups remain intact. Independent scientific review is pending.

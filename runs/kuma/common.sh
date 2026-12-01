@@ -12,4 +12,4 @@ test -z "$(git status --porcelain --untracked-files=all)"
 source "$UV_PROJECT_ENVIRONMENT/bin/activate"
 exec python -m scripts.kuma_run --recipe "$RECIPE" --id "$ATTEMPT_ID" \
     --output "$KUMA_RUN_ROOT/attempts" --telemetry "$KUMA_HOME_ROOT/telemetry" \
-    --archive "$KUMA_ARCHIVE_ROOT"
+    --archive "$KUMA_ARCHIVE_ROOT" --archive-policy "$KUMA_ARCHIVE_POLICY"

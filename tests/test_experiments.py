@@ -87,6 +87,21 @@ class RecorderTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "missing or changed"):
             exp.verify(self.run_dir)
 
+    def test_failed_scratch_attempt_exports_small_evidence_outside_checkout(self):
+        self.recipe["stages"] = [self.stage("first", ["--fail"])]
+        self.update_recipe()
+        with patch.dict("os.environ", {"KUMA_ARCHIVE_POLICY": "scratch"}):
+            with self.assertRaises(RuntimeError):
+                exp.run(self.args)
+        home_records = Path(self.temp.name) / "home/records"
+        exp.export(argparse.Namespace(run_dir=str(self.run_dir), uri=self.run_dir.as_uri()), record_root=home_records)
+        compact = home_records / self.args.id
+        self.assertEqual(json.loads((compact / "run.json").read_text())["status"], "failed")
+        locator = json.loads((compact / "archive.json").read_text())
+        self.assertFalse(locator["durable_backup"])
+        self.assertFalse((self.root / "experiments/records").exists())
+        self.assertFalse((compact / "base/marker.txt").exists())
+
     def test_failure_seals_evidence_and_skips_remaining_stages(self):
         self.recipe["stages"] = [self.stage("first", ["--fail"]), self.stage("never")]
         self.update_recipe()
