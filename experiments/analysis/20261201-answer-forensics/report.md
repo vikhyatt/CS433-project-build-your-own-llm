@@ -4,8 +4,7 @@ Owner: vagrawal (data). Analysis date 2026-12-01. Status: original saved-answer
 analysis and both full raw-generation/execution replays completed. Original outputs
 and correctness reproduce exactly. Job **5166637** failed only in the final
 SFT-density profiler; fixed profile-only retry **5167029** completed successfully. Independent
-scientific review pending. This report distinguishes successful stages from the
-failed attempt and unfinished profiler.
+scientific review pending. This report preserves the initial failure and the successful retry separately.
 
 ## Assessment
 
@@ -382,8 +381,9 @@ W&B: [raw/code diagnostic](https://forge.coreweave.com/wandb/zeusisgreat-indian-
 ## Concrete follow-up sequence
 
 The SFT token profile is complete. The next diagnostic would be saved SFT-step
-learning curves using existing weights (not submitted by this report). They distinguish missing
-coverage, truncation and task trade-offs without spending a new training lineage.
+learning curves using existing weights (not submitted by this report). These can
+show late improvement or task trade-offs without spending a new training lineage;
+they cannot by themselves establish a missing-coverage cause.
 No additional training experiment is launched by this report.
 
 For the **data track**, a defensible next controlled proposal is to use the
