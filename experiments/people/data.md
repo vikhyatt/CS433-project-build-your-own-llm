@@ -139,3 +139,14 @@ the catalog, so cache identity must include source and tokenizer hashes.
 [Audited result](../records/20261130-vagrawal-baseline-04-baseline-a01/analysis.md): final 5.965%; lineage training 1.056904e+18 FLOPs. Independent review pending.
 
 Next: review the saved outputs, validation-loss trend and source repetition, then evaluate the predeclared 2x-exposure study.
+
+## 2x exposure submission: 2026-12-01
+
+[Launch receipt](../launches/20261201-vagrawal-web2x-01.json):
+source `6dd3586`, smoke **5160498** running on `kl007`; scale **5160499**
+waiting on smoke success, as checked immediately after submission. Both use
+one L40S, `cs-433` / `academic`. Planned training 2.079321e18 FLOPs (69.31% B),
+5040 steps from random initialization; same prepared data, tokenizer, SFT and
+evaluation. All 28 local and pinned-Kuma checks passed. Bulk artifacts use the
+user-authorized temporary scratch policy, with home/Git compact evidence.
+No scale quality result exists yet. No additional experiment is auto-submitted.

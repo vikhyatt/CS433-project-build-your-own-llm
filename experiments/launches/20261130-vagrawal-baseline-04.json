@@ -73,5 +73,18 @@
     "train_loss": 3.919933,
     "tokens_per_second": 152208,
     "scope": "Read-only live log snapshot; no downstream quality result."
+  },
+  "completed_outcome": {
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "allocated_seconds": 10072,
+    "pretraining_steps": 2520,
+    "sft_steps": 85,
+    "evaluation_problems": 638,
+    "final_percent": 5.965136054421769,
+    "total_training_flops": 1.0569037913889178e+18,
+    "archive": "file:///home/vagrawal/cs433-llm/archives/20261130-vagrawal-baseline-04-baseline-a01",
+    "review": "../analysis/20261201-baseline04/report.md",
+    "scientific_review": "awaiting independent review"
   }
 }

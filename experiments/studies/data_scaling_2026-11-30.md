@@ -2,7 +2,9 @@
 
 Owner: Vikhyat (`vagrawal`). Decision date: 2026-11-30.
 Protocol: [Kuma runbook](../kuma.md), [baseline contract](../baseline.md), README.
-Measured results: **pending**. Every number below is a design estimate.
+Original design dated 2026-11-30; the initial planning table contains estimates.
+Measured baseline and the 2026-12-01 launch decision are recorded in the update
+below and the [baseline report](../analysis/20261201-baseline04/report.md).
 
 ## Questions and controls
 

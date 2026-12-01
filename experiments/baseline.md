@@ -60,3 +60,15 @@ dense attention pairs under the required CPU FLOP-check convention. See
 optimizer, data, tokenizer, evaluation or the fixed `nanochat/compute.py` module.
 All later track comparisons should inherit the correction. Baseline-03 stopped
 before training; baseline-04 is a fresh attempt using its prepared assets.
+
+## Measured local control, 2026-12-01
+
+Baseline-04 completed all 2520 pretraining / 85 SFT steps and 638-problem official
+evaluation: final **5.965%**, total **1.0569037913889178e18 FLOPs** (35.2301% B).
+Selected final SFT step 85, SHA256
+`0735a02d41bbc5ff1243a725f6d9178ed4cd07b4fbf91e96cafb5e42dc84654e`.
+[Assessment](analysis/20261201-baseline04/report.md) and
+[lineage audit](analysis/20261201-baseline04/lineage_audit.json) freeze source,
+protected-file hashes, tokenizer identity, data fingerprints and effective settings.
+Mechanical checks passed; promotion to independently verified control is pending.
+The user authorized the 5040-step data/exposure comparison after this assessment.

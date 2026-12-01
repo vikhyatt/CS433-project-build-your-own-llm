@@ -78,3 +78,14 @@ Final 5.965%, all 638 problems, budget 35.23%; independent review pending.
 The 2x design uses a fresh 5040-step random-initialized model and the same data,
 tokenizer and SFT procedure (planned 69.31% of B). User authorized temporary
 scratch bulk retention; home/Git retain compact evidence and logs.
+
+## 2x exposure submission: 2026-12-01
+
+[Launch receipt](launches/20261201-vagrawal-web2x-01.json):
+source `6dd3586`, smoke **5160498** running on `kl007`; scale **5160499**
+waiting on smoke success, as checked immediately after submission. Both use
+one L40S, `cs-433` / `academic`. Planned training 2.079321e18 FLOPs (69.31% B),
+5040 steps from random initialization; same prepared data, tokenizer, SFT and
+evaluation. All 28 local and pinned-Kuma checks passed. Bulk artifacts use the
+user-authorized temporary scratch policy, with home/Git compact evidence.
+No scale quality result exists yet. No additional experiment is auto-submitted.
