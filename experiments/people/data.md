@@ -7,11 +7,11 @@ Last updated: 2026-12-01. Baseline 20261130-vagrawal-baseline-04-baseline-a01 ha
 ## Current findings
 
 Measured baseline: `20261130-vagrawal-baseline-04-baseline-a01`. Shared control promotion awaits independent review.
-Best supported variant: baseline only; independent review pending. Total allocated GPU time through baseline-04: 3.92056 hours.
+Highest measured final score: FineWeb-8 8.371%; independent review pending. Total allocated GPU time through baseline-04: 3.92056 hours.
 
 ### Latest handoff
 
-**Current launch:** [parallel mixture retry 02](../launches/20261201-vagrawal-parallel-mixtures-02.json). Smoke 5162776 -> shared prep 5162777 -> independent model jobs 5162778 (web/math) and 5162779 (web/math/code). Attempt suffix a02; smoke passed in 5m30s, shared prep released, model results pending. First smoke failed on metric-directory creation; fixed with a regression test (41 tests pass in the pinned environment). Original eight-shard job 5160635 remains running. [Study](../studies/parallel_mixtures_2026-12-01.md).
+**Current launch:** [parallel mixture retry 02](../launches/20261201-vagrawal-parallel-mixtures-02.json). Smoke 5162776 -> shared prep 5162777 -> independent model jobs 5162778 (web/math) and 5162779 (web/math/code). Attempt suffix a02; smoke passed in 5m30s, shared prep released, model results pending. First smoke failed on metric-directory creation; fixed with a regression test (41 tests pass in the pinned environment). Eight-shard job 5160635 completed: 8.371% final (+2.406 pp). Shared prep 5162777 completed; both mixture model jobs are training. [Study](../studies/parallel_mixtures_2026-12-01.md).
 
 **Earlier user decision:** replace the interrupted fixed-corpus run with
 `20261201-vagrawal-fineweb8-01`: eight shards, 5040 steps, first pass only.
@@ -207,3 +207,16 @@ passed full original pipeline and packed-source audit, exit 0, 330 seconds; both
 FLOP checks 0.00% error. The two smoke attempts used 619 allocated GPU seconds
 (0.171944 hours); preparation/model allocation remains ongoing. This validates
 infrastructure only. No full-model quality result is claimed.
+
+## FineWeb-8 result, 2026-12-01
+
+[Comparison and next decisions](../analysis/20261201-fineweb8/report.md):
+**8.371%** versus baseline 5.965%, using 69.31% of B. Arithmetic 2/200 (down
+from 6), GSM 11/147 (up from 2), Python-math 50/200 (up from 39), MBPP 0/91.
+Web bpb 0.987182 versus 1.015591 on identical holdout; fixed-SFT bpb 0.4191.
+SFT step 85 selected; same tokenizer/SFT/evaluation, 5040 first-pass training
+steps. More corpus and longer training are joint changes. Paired problem interval
++0.22..+4.60 pp excludes training variance; independent review pending.
+Slurm 5160635 allocated 6.735278 GPU-hours. No new run launched from this review.
+Live training: [web/math](https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-llm/runs/fs996d6j),
+[web/math/code](https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-llm/runs/hzabzwev).
