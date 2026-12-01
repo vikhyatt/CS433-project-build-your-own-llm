@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "track": "smoke",
+  "hypothesis": "Validate packed-row compute shares, completed-update counters, unchanged model/evaluation and environment reuse before concurrent mixture studies.",
+  "control": "none: diagnostic tiny-model run, never a submission candidate",
+  "changes": [
+    "Enable --mixture-unit=packed, first-pass guard, and reuse the already-pinned shared environment without syncing dependencies. Audit actual source counts after the original end-to-end smoke.",
+    "Import canonical immutable first-shard raw caches by hash, avoiding repeated domain downloads. Smoke tokenizer remains diagnostic only.",
+    "Retry after a01 output-directory failure; create metric parents before atomic writes and reuse all sealed raw smoke inputs by hash. No training-setting changes."
+  ],
+  "selection_rule": "Both official FLOP checks pass at the default 5% threshold and all original smoke commands succeed; scores remain diagnostic.",
+  "inputs": [
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-smoke-a01/base/raw",
+      "destination": "raw",
+      "sha256": "b48e5df7c92f07e63677d2a26c25106e8421a93c78019313ba4611ca65ee29f3",
+      "producer_run": "20261201-vagrawal-mixprep-01-smoke-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-smoke-a01"
+    }
+  ],
+  "stages": [
+    {
+      "name": "flops-small",
+      "module": "scripts.check_flops",
+      "distributed": false,
+      "args": [
+        "--depth=4",
+        "--max-seq-len=256"
+      ]
+    },
+    {
+      "name": "flops-baseline",
+      "module": "scripts.check_flops",
+      "distributed": false,
+      "args": [
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "smoke",
+      "module": "scripts.kuma_smoke",
+      "distributed": false,
+      "args": [
+        "--max-source-epochs=1",
+        "--mixture-unit=packed",
+        "--reuse-environment",
+        "--allocation-audit-output={run_dir}/metrics/source_allocation.json"
+      ]
+    }
+  ]
+}

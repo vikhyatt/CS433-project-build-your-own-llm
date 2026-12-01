@@ -11,7 +11,7 @@ Best supported variant: baseline only; independent review pending. Total allocat
 
 ### Latest handoff
 
-**Current launch:** [parallel mixture retry 02](../launches/20261201-vagrawal-parallel-mixtures-02.json). Smoke 5162776 -> shared prep 5162777 -> independent model jobs 5162778 (web/math) and 5162779 (web/math/code). Attempt suffix a02; model results pending. First smoke failed on metric-directory creation; fixed with a regression test (41 tests pass in the pinned environment). Original eight-shard job 5160635 remains running. [Study](../studies/parallel_mixtures_2026-12-01.md).
+**Current launch:** [parallel mixture retry 02](../launches/20261201-vagrawal-parallel-mixtures-02.json). Smoke 5162776 -> shared prep 5162777 -> independent model jobs 5162778 (web/math) and 5162779 (web/math/code). Attempt suffix a02; smoke passed in 5m30s, shared prep released, model results pending. First smoke failed on metric-directory creation; fixed with a regression test (41 tests pass in the pinned environment). Original eight-shard job 5160635 remains running. [Study](../studies/parallel_mixtures_2026-12-01.md).
 
 **Earlier user decision:** replace the interrupted fixed-corpus run with
 `20261201-vagrawal-fineweb8-01`: eight shards, 5040 steps, first pass only.
@@ -201,3 +201,9 @@ cancelled dependent jobs 5162716/17/18; no full model started. Evidence retained
 in its sealed scratch archive and compact home record. Fix creates output parents
 for both smoke and model audit, with a regression test. Retry uses fresh `a02`
 attempt IDs and an independently recorded launch.
+
+[Smoke a02 evidence](../records/20261201-vagrawal-mixprep-01-smoke-a02/review.md):
+passed full original pipeline and packed-source audit, exit 0, 330 seconds; both
+FLOP checks 0.00% error. The two smoke attempts used 619 allocated GPU seconds
+(0.171944 hours); preparation/model allocation remains ongoing. This validates
+infrastructure only. No full-model quality result is claimed.

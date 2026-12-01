@@ -15,6 +15,7 @@ A baseline has been measured. See the linked raw evidence and analysis; independ
 | [20261201-vagrawal-web2x-01-smoke-a01](records/20261201-vagrawal-web2x-01-smoke-a01/review.md) | vagrawal | smoke | none | executed / awaiting review | diagnostic only | N/A | Passed before user-directed experiment replacement. |
 | [20261201-vagrawal-web2x-01-data-a01](records/20261201-vagrawal-web2x-01-data-a01/review.md) | vagrawal | data / exposure | baseline-04 | interrupted / user-cancelled | N/A | incomplete attempt | Replaced with eight-shard unique corpus; no SFT or quality evaluation. |
 | [20261201-vagrawal-mixprep-01-smoke-a01](records/20261201-vagrawal-mixprep-01-smoke-a01/review.md) | vagrawal | smoke | baseline-04 geometry check | failed / retained | diagnostic only | 0.00000661 | Audit output parent missing; dependent full runs cancelled. Retry a02. |
+| [20261201-vagrawal-mixprep-01-smoke-a02](records/20261201-vagrawal-mixprep-01-smoke-a02/review.md) | vagrawal | smoke | a01 fix retry | executed / diagnostic gate passed | partial diagnostic only | 0.00000661 | All 41 tests, original smoke and source-count audit passed; full models pending. |
 
 Append one linked row per attempt, including failures. Use `unknown` for missing
 metrics and `diagnostic` for partial evaluations. Keep all four subset scores,
