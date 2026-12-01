@@ -72,7 +72,7 @@ W&B includes source counts, percent budget and per-source epochs. A mandatory
 ledger agreement, each target within one row, and source FLOPs summing to the
 pretraining ledger. It must pass before SFT. Smoke also runs this audit.
 
-Source/config and 40 CPU tests precede submission. A fresh end-to-end smoke uses
+Source/config and 41 CPU tests precede submission. A fresh end-to-end smoke uses
 the installed pinned environment without synchronization. Both official FLOP
 checks must pass. Shared preparation depends on smoke success; both model jobs
 depend independently on preparation success. Each checkout must start at the
@@ -106,3 +106,14 @@ not reveal raw formatting. Report uncertainty and compute differences before
 proposing a next experiment. Leave scientific status `awaiting review` until an
 independent collaborator reviews the evidence. Training completion alone is not
 verification or improvement.
+
+Pretraining diagnostic validation follows the active mixture, so its mixed-source
+loss is not directly comparable to the web-only validation loss. Use the unchanged
+official task evaluation for cross-model comparisons.
+
+Execution history: [launch 01](../launches/20261201-vagrawal-parallel-mixtures-01.json)
+was cancelled by a smoke audit-output-directory bug after all smoke model commands
+completed. Its [failed review](../records/20261201-vagrawal-mixprep-01-smoke-a01/review.md)
+is retained. [Launch 02](../launches/20261201-vagrawal-parallel-mixtures-02.json) uses
+fresh a02 attempt IDs, fixed metric writers and a missing-directory regression
+test. The training designs and source budgets are unchanged.

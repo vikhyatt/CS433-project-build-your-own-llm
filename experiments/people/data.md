@@ -11,7 +11,9 @@ Best supported variant: baseline only; independent review pending. Total allocat
 
 ### Latest handoff
 
-**Latest user decision:** replace the interrupted fixed-corpus run with
+**Current launch:** [parallel mixture retry 02](../launches/20261201-vagrawal-parallel-mixtures-02.json). Smoke 5162776 -> shared prep 5162777 -> independent model jobs 5162778 (web/math) and 5162779 (web/math/code). Attempt suffix a02; model results pending. First smoke failed on metric-directory creation; fixed with a regression test (41 tests pass in the pinned environment). Original eight-shard job 5160635 remains running. [Study](../studies/parallel_mixtures_2026-12-01.md).
+
+**Earlier user decision:** replace the interrupted fixed-corpus run with
 `20261201-vagrawal-fineweb8-01`: eight shards, 5040 steps, first pass only.
 Existing tokenizer/SFT stay fixed; no cancelled weights are reused.
 
