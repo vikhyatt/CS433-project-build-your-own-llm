@@ -1,0 +1,42 @@
+{
+  "model": "/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-erroraudit-01-diagnostic-a01/base/models/webmath",
+  "config": {
+    "num_samples": 1,
+    "temperature": 0.0,
+    "top_k": 50,
+    "max_new_tokens": 512,
+    "math_aggregation": "first",
+    "code_selection": "first"
+  },
+  "suite": "data/val",
+  "summary": {
+    "subsets": {
+      "code/python_math": {
+        "n": 2,
+        "accuracy": 1.0
+      }
+    },
+    "families": {
+      "code": 1.0
+    },
+    "final_score": 1.0,
+    "num_problems": 2,
+    "inference_tokens_per_problem": {
+      "mean": 197.0,
+      "max": 205,
+      "allowance": 16384,
+      "over_allowance": 0
+    },
+    "inference_flops_per_problem": 44163147216.0
+  },
+  "budget": {
+    "budget_flops": 3e+18,
+    "pretrain_flops": 2.0448349745106125e+18,
+    "sft_flops": 3.448630413361152e+16,
+    "rl_flops": 0.0,
+    "total_flops": 2.079321278644224e+18,
+    "fraction_of_budget": 0.693107092881408,
+    "within_budget": true,
+    "data_flops": 0.0
+  }
+}

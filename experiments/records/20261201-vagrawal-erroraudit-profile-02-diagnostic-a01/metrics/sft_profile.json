@@ -1,0 +1,55 @@
+{
+  "per_source_unique_stats": {
+    "gsm8k": {
+      "unique_documents": 7100,
+      "full_tokens": 1260993,
+      "retained_tokens": 1260993,
+      "truncated_documents": 0,
+      "full_supervised_targets": 740907,
+      "retained_supervised_targets": 740907,
+      "zero_supervised_after_truncation": 0,
+      "declared_epochs": 4
+    },
+    "mbpp": {
+      "unique_documents": 446,
+      "full_tokens": 71360,
+      "retained_tokens": 71360,
+      "truncated_documents": 0,
+      "full_supervised_targets": 43184,
+      "retained_supervised_targets": 43184,
+      "zero_supervised_after_truncation": 0,
+      "declared_epochs": 8
+    },
+    "tinygsm": {
+      "unique_documents": 21000,
+      "full_tokens": 5094783,
+      "retained_tokens": 5094783,
+      "truncated_documents": 0,
+      "full_supervised_targets": 3623912,
+      "retained_supervised_targets": 3623912,
+      "zero_supervised_after_truncation": 0,
+      "declared_epochs": 1
+    },
+    "smoltalk": {
+      "unique_documents": 46000,
+      "full_tokens": 42745733,
+      "retained_tokens": 32962018,
+      "truncated_documents": 19581,
+      "full_supervised_targets": 31053966,
+      "retained_supervised_targets": 25921266,
+      "zero_supervised_after_truncation": 626,
+      "declared_epochs": 1
+    }
+  },
+  "exact_packing_replay": {
+    "compute_positions": 44564480,
+    "supervised_positions": 33116090,
+    "zero_supervised_microbatches": 0,
+    "padding_target_positions": 594523,
+    "updates": 85,
+    "supervised_fraction": 0.7431050468893612,
+    "padding_fraction": 0.01334073683794807
+  },
+  "source_sha256": "c2c54ae49f43175dbe5d79f5e62a696821bc8fa713a081c735e8f03d395c13c5",
+  "limits": "No weights or training. Exact CPU replay of fixed data generator counts consumed targets excluding prefetch. Per-source stats concern unique conversations; repetitions are separate weights."
+}

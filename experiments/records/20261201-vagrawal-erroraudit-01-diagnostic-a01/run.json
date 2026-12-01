@@ -1,0 +1,305 @@
+{
+  "version": 1,
+  "id": "20261201-vagrawal-erroraudit-01-diagnostic-a01",
+  "recipe": {
+    "version": 1,
+    "owner": "vagrawal",
+    "track": "smoke",
+    "hypothesis": "Diagnose raw reasoning, instruction/format adherence, truncation, execution failures and fixed SFT token coverage for the two completed mixture checkpoints; no policy training.",
+    "control": "20261201-vagrawal-webmath-01-data-a02 and 20261201-vagrawal-webmathcode-01-data-a02, original final SFT step85 checkpoints and saved official outputs",
+    "changes": [
+      "User authorized diagnostic jobs. Observe returned engine results only; preserve original evaluator, solver, prompts, decoding, batch256 and scoring. No protected files changed.",
+      "Pass-through observers retain raw completions and decode-step counts before solver normalization. An inference-only two-problem smoke gates full replays; CPU capture tests check alignment and terminal/cap classification. This is analysis instrumentation, not a training-pipeline or model change.",
+      "Re-execute original saved code with the unchanged sandbox limits and full tests, reporting execution status and visible-test behavior separately. Original model scores remain authoritative.",
+      "Profile truncation of original SFT conversations and replay the exact existing CPU data generator, validating85 updates/44564480 positions and excluding prefetched batches from target counts.",
+      "Source/model/input hashes are pinned; the original final checkpoints are reused only for inference with their full recorded lineage. New attempt base and scratch archive, unchanged pinned shared environment, online W&B wrapper."
+    ],
+    "selection_rule": "No candidate selection or new training result. Preserve all diagnostics, report evaluation replay drift, failures, unknowns and category denominators; diagnostic replay is not a training replicate.",
+    "inputs": [
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02/base/tokenizer",
+        "destination": "tokenizer",
+        "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+        "producer_run": "20261201-vagrawal-mixprep-01-prep-a02",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02/base/data/sft",
+        "destination": "data/sft",
+        "sha256": "b6bfa32605ada8e084801f72e77a9d3a2c0733a3cc8a39fa60966dbb416bdbd5",
+        "producer_run": "20261201-vagrawal-mixprep-01-prep-a02",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-webmath-01-data-a02/base/chatsft_checkpoints/20261201-vagrawal-webmath-01-data-a02/model_000085.pt",
+        "destination": "models/webmath/model_000085.pt",
+        "sha256": "7396ee34e8c2e13c0143db0671930f179ad8c0f631f8536a1c286f7248bac139",
+        "producer_run": "20261201-vagrawal-webmath-01-data-a02",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-webmath-01-data-a02"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-webmath-01-data-a02/base/chatsft_checkpoints/20261201-vagrawal-webmath-01-data-a02/meta_000085.json",
+        "destination": "models/webmath/meta_000085.json",
+        "sha256": "6b1b6cb5dfa358375e444c54d50ea2908e8c186f6378881ed4877c41510e0349",
+        "producer_run": "20261201-vagrawal-webmath-01-data-a02",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-webmath-01-data-a02"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-webmath-01-data-a02/metrics/final_outputs.jsonl",
+        "destination": "references/webmath/final_outputs.jsonl",
+        "sha256": "e1d2328382939fbf5591ecbd7cfde25defd9f0da35eec040fec2b1fdd0251585",
+        "producer_run": "20261201-vagrawal-webmath-01-data-a02",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-webmath-01-data-a02"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-webmathcode-01-data-a02/base/chatsft_checkpoints/20261201-vagrawal-webmathcode-01-data-a02/model_000085.pt",
+        "destination": "models/webmathcode/model_000085.pt",
+        "sha256": "2bcefe6b1a7691bb86d5706535ea36628a875a9ddda950edc57bfc08efc3c19a",
+        "producer_run": "20261201-vagrawal-webmathcode-01-data-a02",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-webmathcode-01-data-a02"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-webmathcode-01-data-a02/base/chatsft_checkpoints/20261201-vagrawal-webmathcode-01-data-a02/meta_000085.json",
+        "destination": "models/webmathcode/meta_000085.json",
+        "sha256": "ba49740dc4221b0d4220862bfb40bc34dfa02d3ba76e1ae10064505a2639df7e",
+        "producer_run": "20261201-vagrawal-webmathcode-01-data-a02",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-webmathcode-01-data-a02"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-webmathcode-01-data-a02/metrics/final_outputs.jsonl",
+        "destination": "references/webmathcode/final_outputs.jsonl",
+        "sha256": "e728fd3ecce30e386cfdbd61abda18bb6305b75587ba4be22c37c7e2e29798c6",
+        "producer_run": "20261201-vagrawal-webmathcode-01-data-a02",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-webmathcode-01-data-a02"
+      }
+    ],
+    "stages": [
+      {
+        "name": "inference-smoke",
+        "module": "scripts.capture_eval",
+        "distributed": false,
+        "args": [
+          "--model={base_dir}/models/webmath",
+          "--reference={base_dir}/references/webmath/final_outputs.jsonl",
+          "--stem={run_dir}/metrics/inference_smoke",
+          "--max-problems=2"
+        ]
+      },
+      {
+        "name": "saved-code-forensics",
+        "module": "scripts.code_forensics",
+        "distributed": false,
+        "args": [
+          "--references={base_dir}/references",
+          "--out={run_dir}/metrics/code_failures.jsonl"
+        ]
+      },
+      {
+        "name": "raw-webmath",
+        "module": "scripts.capture_eval",
+        "distributed": false,
+        "args": [
+          "--model={base_dir}/models/webmath",
+          "--reference={base_dir}/references/webmath/final_outputs.jsonl",
+          "--stem={run_dir}/metrics/webmath",
+          "--max-problems=-1"
+        ]
+      },
+      {
+        "name": "raw-webmathcode",
+        "module": "scripts.capture_eval",
+        "distributed": false,
+        "args": [
+          "--model={base_dir}/models/webmathcode",
+          "--reference={base_dir}/references/webmathcode/final_outputs.jsonl",
+          "--stem={run_dir}/metrics/webmathcode",
+          "--max-problems=-1"
+        ]
+      },
+      {
+        "name": "sft-data-profile",
+        "module": "scripts.sft_forensics",
+        "distributed": false,
+        "args": [
+          "--out={run_dir}/metrics/sft_profile.json"
+        ]
+      }
+    ]
+  },
+  "commands": [
+    {
+      "name": "inference-smoke",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.capture_eval",
+        "--model=/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-erroraudit-01-diagnostic-a01/base/models/webmath",
+        "--reference=/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-erroraudit-01-diagnostic-a01/base/references/webmath/final_outputs.jsonl",
+        "--stem=/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-erroraudit-01-diagnostic-a01/metrics/inference_smoke",
+        "--max-problems=2"
+      ]
+    },
+    {
+      "name": "saved-code-forensics",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.code_forensics",
+        "--references=/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-erroraudit-01-diagnostic-a01/base/references",
+        "--out=/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-erroraudit-01-diagnostic-a01/metrics/code_failures.jsonl"
+      ]
+    },
+    {
+      "name": "raw-webmath",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.capture_eval",
+        "--model=/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-erroraudit-01-diagnostic-a01/base/models/webmath",
+        "--reference=/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-erroraudit-01-diagnostic-a01/base/references/webmath/final_outputs.jsonl",
+        "--stem=/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-erroraudit-01-diagnostic-a01/metrics/webmath",
+        "--max-problems=-1"
+      ]
+    },
+    {
+      "name": "raw-webmathcode",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.capture_eval",
+        "--model=/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-erroraudit-01-diagnostic-a01/base/models/webmathcode",
+        "--reference=/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-erroraudit-01-diagnostic-a01/base/references/webmathcode/final_outputs.jsonl",
+        "--stem=/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-erroraudit-01-diagnostic-a01/metrics/webmathcode",
+        "--max-problems=-1"
+      ]
+    },
+    {
+      "name": "sft-data-profile",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.sft_forensics",
+        "--out=/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-erroraudit-01-diagnostic-a01/metrics/sft_profile.json"
+      ]
+    }
+  ],
+  "commit": "b8f9b9bf787a0a1525ae422a13c18f2f9c730a97",
+  "started_at": "2026-12-01T21:34:23+00:00",
+  "status": "failed",
+  "python": "3.10.21 (main, Sep 29 2026, 14:59:52) [Clang 22.1.3 ]",
+  "executable": "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+  "platform": "Linux-5.14.0-427.42.1.el9_4.x86_64-x86_64-with-glibc2.34",
+  "host": "kl003",
+  "nproc": 1,
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "WANDB_MODE": "online",
+    "WANDB_RUN_GROUP": "20261201-vagrawal-erroraudit-01-diagnostic-a01",
+    "WANDB_DIR": "/home/vagrawal/cs433-llm/telemetry/20261201-vagrawal-erroraudit-01-diagnostic-a01",
+    "SLURM_JOB_ID": "5166637",
+    "SLURM_JOB_NODELIST": "kl003",
+    "SLURM_JOB_ACCOUNT": "cs-433",
+    "SLURM_JOB_PARTITION": "l40s",
+    "SLURM_CPUS_PER_TASK": "8",
+    "SLURM_JOB_QOS": "academic",
+    "PYTHONUNBUFFERED": "1",
+    "HF_HOME": "/scratch/vagrawal/cs433-llm/cache/huggingface",
+    "UV_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/uv",
+    "UV_PROJECT_ENVIRONMENT": "/home/vagrawal/cs433-llm/environment/.venv",
+    "KUMA_HOME_ROOT": "/home/vagrawal/cs433-llm",
+    "KUMA_RUN_ROOT": "/scratch/vagrawal/cs433-llm",
+    "KUMA_ARCHIVE_ROOT": "/scratch/vagrawal/cs433-llm/archives",
+    "KUMA_ARCHIVE_POLICY": "scratch",
+    "KUMA_QUOTA_SNAPSHOT": "/home/vagrawal/cs433-llm/storage/home-quota.json",
+    "TORCHINDUCTOR_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/torchinductor",
+    "TRITON_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/triton",
+    "CUDA_CACHE_PATH": "/scratch/vagrawal/cs433-llm/cache/cuda",
+    "XDG_CACHE_HOME": "/scratch/vagrawal/cs433-llm/cache/xdg",
+    "WANDB_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/wandb",
+    "WANDB_DATA_DIR": "/scratch/vagrawal/cs433-llm/cache/wandb-data",
+    "TMPDIR": "/scratch/vagrawal/cs433-llm/tmp",
+    "UV_LINK_MODE": "copy"
+  },
+  "base_dir": "/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-erroraudit-01-diagnostic-a01/base",
+  "stages": [
+    {
+      "name": "inference-smoke",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.capture_eval",
+        "--model=/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-erroraudit-01-diagnostic-a01/base/models/webmath",
+        "--reference=/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-erroraudit-01-diagnostic-a01/base/references/webmath/final_outputs.jsonl",
+        "--stem=/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-erroraudit-01-diagnostic-a01/metrics/inference_smoke",
+        "--max-problems=2"
+      ],
+      "started_at": "2026-12-01T21:35:00+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-01T21:35:20+00:00",
+      "seconds": 19.859257088042796
+    },
+    {
+      "name": "saved-code-forensics",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.code_forensics",
+        "--references=/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-erroraudit-01-diagnostic-a01/base/references",
+        "--out=/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-erroraudit-01-diagnostic-a01/metrics/code_failures.jsonl"
+      ],
+      "started_at": "2026-12-01T21:35:20+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-01T21:36:04+00:00",
+      "seconds": 43.94253266509622
+    },
+    {
+      "name": "raw-webmath",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.capture_eval",
+        "--model=/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-erroraudit-01-diagnostic-a01/base/models/webmath",
+        "--reference=/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-erroraudit-01-diagnostic-a01/base/references/webmath/final_outputs.jsonl",
+        "--stem=/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-erroraudit-01-diagnostic-a01/metrics/webmath",
+        "--max-problems=-1"
+      ],
+      "started_at": "2026-12-01T21:36:04+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-01T21:37:09+00:00",
+      "seconds": 65.69418606581166
+    },
+    {
+      "name": "raw-webmathcode",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.capture_eval",
+        "--model=/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-erroraudit-01-diagnostic-a01/base/models/webmathcode",
+        "--reference=/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-erroraudit-01-diagnostic-a01/base/references/webmathcode/final_outputs.jsonl",
+        "--stem=/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-erroraudit-01-diagnostic-a01/metrics/webmathcode",
+        "--max-problems=-1"
+      ],
+      "started_at": "2026-12-01T21:37:09+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-01T21:37:47+00:00",
+      "seconds": 37.53761017508805
+    },
+    {
+      "name": "sft-data-profile",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.sft_forensics",
+        "--out=/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-erroraudit-01-diagnostic-a01/metrics/sft_profile.json"
+      ],
+      "started_at": "2026-12-01T21:37:47+00:00",
+      "exit_code": 1,
+      "finished_at": "2026-12-01T21:37:58+00:00",
+      "seconds": 11.394882245920599
+    }
+  ],
+  "error": "RuntimeError: Stage sft-data-profile failed with exit code 1",
+  "finished_at": "2026-12-01T21:37:58+00:00"
+}

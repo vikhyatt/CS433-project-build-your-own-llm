@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "track": "smoke",
+  "hypothesis": "Complete the fixed-SFT token/mask/padding profile after the original Unicode JSONL reader failure; analysis only, no training.",
+  "control": "20261201-vagrawal-erroraudit-01-diagnostic-a01 (successful inference/code stages retained)",
+  "changes": [
+    "Read JSONL by physical ASCII newline rather than str.splitlines; preserve Unicode source text.",
+    "Supply the original grad_accum_steps=16 to the isolated unmodified trusted generator. No training, protected source or input data changes.",
+    "Only retry the failed SFT profile, using original hash-pinned tokenizer and SFT data. No repeated inference."
+  ],
+  "selection_rule": "No candidate selection or new training result. Preserve all diagnostics, report evaluation replay drift, failures, unknowns and category denominators; diagnostic replay is not a training replicate.",
+  "inputs": [
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02/base/tokenizer",
+      "destination": "tokenizer",
+      "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+      "producer_run": "20261201-vagrawal-mixprep-01-prep-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02/base/data/sft",
+      "destination": "data/sft",
+      "sha256": "b6bfa32605ada8e084801f72e77a9d3a2c0733a3cc8a39fa60966dbb416bdbd5",
+      "producer_run": "20261201-vagrawal-mixprep-01-prep-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02"
+    }
+  ],
+  "stages": [
+    {
+      "name": "sft-data-profile",
+      "module": "scripts.sft_forensics",
+      "distributed": false,
+      "args": [
+        "--out={run_dir}/metrics/sft_profile.json"
+      ]
+    }
+  ]
+}

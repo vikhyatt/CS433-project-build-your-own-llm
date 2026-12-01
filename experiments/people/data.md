@@ -11,6 +11,24 @@ Highest measured final score: Web+Math+Code 14.060%; Web+Math leads math at 7.85
 
 ### Latest handoff
 
+**Answer forensics:** [saved-answer analysis](../analysis/20261201-answer-forensics/report.md).
+Both models produce parseable numbers on all 347 math items and the expected
+function on every syntactically valid code item. Syntax failures account for only
+18 code answers per model; valid-but-wrong programs dominate. Both score 0/68 on
+three-digit addition/subtraction and 0/25 on negative-result arithmetic. Repeated
+assignments, growing identifiers and incomplete return behavior also occur.
+Raw replay now matches all 638 original outputs/correctness labels for both models;
+all 582 code execution outcomes reproduce. Readable explanations often contain
+false calculations, wrong relationships and unnecessary extra steps. All 291 code
+answers per model have fences; most GSM answers use markers/calculators. Caps affect
+45/638 and 33/638 responses, so they are a secondary failure mode. Diagnostic
+5166637 failed only in the final SFT profiler (Unicode line splitting); successful
+stages are retained. Profile-only retry 5167029 completed: 74.31% supervised positions, 1.334% padding,
+85 updates reproduced. Nominal assistant-target pool is 78.90% SmolTalk and 1.05%
+MBPP. Only SmolTalk truncates (42.57% of its conversations); GSM/MBPP/TinyGSM do
+not. This motivates controlled SFT allocation checks, not a causal conclusion. No
+new training; combined diagnostics 0.09333 allocated GPU-hours.
+
 **Completed mixtures:** [full report](../analysis/20261201-mixtures/report.md).
 Web+Math **13.201%**, Web+Math+Code **14.060%**, versus FineWeb-8 8.371%.
 Both improve every subset against the web-only scale run; actual budgets 69.31%

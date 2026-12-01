@@ -1,0 +1,434 @@
+{
+  "models": {
+    "webmath": {
+      "source_outputs_sha256": "0cd3008d8e699f420ddef0f20c45cc0bf3a733c3286e464025e6a82a3c0b198d",
+      "subsets": {
+        "arithmetic": {
+          "n": 200,
+          "correct": 11,
+          "no_parseable_answer": 0,
+          "extracted_number_length_ge_100": 0,
+          "wrong_parseable_numeric_answer": 189,
+          "incorrect_matches_question_numeric_literal": 19,
+          "raw_captured": 200,
+          "raw_stop/token_limit": 8,
+          "original_failures_with_raw_token_limit": 8,
+          "raw_long_digit_run_heuristic": 0,
+          "raw_long_whitespace_run_heuristic": 0,
+          "raw_hash_answer_marker": 0,
+          "raw_calculator_open": 0,
+          "raw_calculator_closed": 0,
+          "raw_calculator_output": 0,
+          "raw_no_extractable_number": 0,
+          "raw_failure_with_hash_marker": 0,
+          "raw_correct_number_somewhere_but_failed": 2,
+          "raw_stop/terminal_token": 192
+        },
+        "gsm8k_easy": {
+          "n": 147,
+          "correct": 15,
+          "no_parseable_answer": 0,
+          "extracted_number_length_ge_100": 3,
+          "wrong_parseable_numeric_answer": 132,
+          "incorrect_matches_question_numeric_literal": 15,
+          "raw_captured": 147,
+          "raw_stop/terminal_token": 135,
+          "original_failures_with_raw_token_limit": 11,
+          "raw_long_digit_run_heuristic": 1,
+          "raw_long_whitespace_run_heuristic": 0,
+          "raw_hash_answer_marker": 126,
+          "raw_calculator_open": 135,
+          "raw_calculator_closed": 135,
+          "raw_calculator_output": 135,
+          "raw_no_extractable_number": 0,
+          "raw_failure_with_hash_marker": 112,
+          "raw_correct_number_somewhere_but_failed": 25,
+          "raw_stop/token_limit": 12
+        },
+        "python_math": {
+          "n": 200,
+          "correct": 72,
+          "syntax_valid": 198,
+          "repeated_code_line_5plus_heuristic": 10,
+          "identifier_length_ge_80_heuristic": 5,
+          "whitespace_block_ge_200_heuristic": 4,
+          "any_code_degeneration_heuristic": 19,
+          "expected_top_level_function": 198,
+          "no_return_statement": 20,
+          "solution_requires_arguments": 0,
+          "full_execution/AssertionError": 100,
+          "execution_drift": 0,
+          "raw_captured": 200,
+          "raw_stop/terminal_token": 178,
+          "original_failures_with_raw_token_limit": 22,
+          "raw_long_digit_run_heuristic": 0,
+          "raw_long_whitespace_run_heuristic": 0,
+          "raw_code_fence": 200,
+          "raw_multiple_fenced_blocks": 0,
+          "full_execution/pass": 72,
+          "full_execution/NameError": 13,
+          "raw_stop/token_limit": 22,
+          "full_execution/TypeError": 8,
+          "full_execution/UnboundLocalError": 5,
+          "syntax_invalid": 2,
+          "full_execution/SyntaxError": 2
+        },
+        "mbpp_easy": {
+          "n": 91,
+          "correct": 1,
+          "syntax_invalid": 16,
+          "repeated_code_line_5plus_heuristic": 2,
+          "identifier_length_ge_80_heuristic": 0,
+          "whitespace_block_ge_200_heuristic": 0,
+          "any_code_degeneration_heuristic": 2,
+          "full_execution/SyntaxError": 14,
+          "execution_drift": 0,
+          "visible_test_pass": 5,
+          "visible_pass_full_fail": 4,
+          "visible_test_count": 91,
+          "raw_captured": 91,
+          "raw_stop/terminal_token": 88,
+          "original_failures_with_raw_token_limit": 3,
+          "raw_long_digit_run_heuristic": 0,
+          "raw_long_whitespace_run_heuristic": 0,
+          "raw_code_fence": 91,
+          "raw_multiple_fenced_blocks": 0,
+          "syntax_valid": 75,
+          "expected_top_level_function": 75,
+          "no_return_statement": 2,
+          "full_execution/AssertionError": 36,
+          "full_execution/ValueError": 2,
+          "full_execution/NameError": 7,
+          "full_execution/AttributeError": 7,
+          "full_execution/TypeError": 20,
+          "full_execution/pass": 1,
+          "full_execution/RecursionError": 1,
+          "full_execution/IndentationError": 2,
+          "raw_stop/token_limit": 3,
+          "full_execution/Execution timed out (process killed)": 1
+        }
+      },
+      "difficulty_groups": {
+        "arithmetic/1dc": {
+          "n": 13,
+          "correct": 2,
+          "accuracy": 0.15384615384615385
+        },
+        "arithmetic/2da": {
+          "n": 39,
+          "correct": 2,
+          "accuracy": 0.05128205128205128
+        },
+        "arithmetic/2dm": {
+          "n": 43,
+          "correct": 4,
+          "accuracy": 0.09302325581395349
+        },
+        "arithmetic/2ds": {
+          "n": 37,
+          "correct": 3,
+          "accuracy": 0.08108108108108109
+        },
+        "arithmetic/3da": {
+          "n": 35,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "arithmetic/3ds": {
+          "n": 33,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "arithmetic/reference_negative": {
+          "n": 25,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "arithmetic/reference_nonnegative": {
+          "n": 175,
+          "correct": 11,
+          "accuracy": 0.06285714285714286
+        },
+        "gsm8k/numeric_literal_count_3": {
+          "n": 62,
+          "correct": 7,
+          "accuracy": 0.11290322580645161
+        },
+        "gsm8k/numeric_literal_count_<=2": {
+          "n": 58,
+          "correct": 6,
+          "accuracy": 0.10344827586206896
+        },
+        "gsm8k/numeric_literal_count_>=4": {
+          "n": 27,
+          "correct": 2,
+          "accuracy": 0.07407407407407407
+        },
+        "mbpp/expanded_input_harness": {
+          "n": 62,
+          "correct": 1,
+          "accuracy": 0.016129032258064516
+        },
+        "mbpp/other_test_harness": {
+          "n": 29,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "python_math/operator_proxy/addition": {
+          "n": 39,
+          "correct": 13,
+          "accuracy": 0.3333333333333333
+        },
+        "python_math/operator_proxy/divide_first_second": {
+          "n": 20,
+          "correct": 8,
+          "accuracy": 0.4
+        },
+        "python_math/operator_proxy/divide_second_first": {
+          "n": 24,
+          "correct": 10,
+          "accuracy": 0.4166666666666667
+        },
+        "python_math/operator_proxy/multiplication": {
+          "n": 18,
+          "correct": 8,
+          "accuracy": 0.4444444444444444
+        },
+        "python_math/operator_proxy/other_or_more_than_two_numeric_literals": {
+          "n": 8,
+          "correct": 3,
+          "accuracy": 0.375
+        },
+        "python_math/operator_proxy/subtract_first_second": {
+          "n": 58,
+          "correct": 27,
+          "accuracy": 0.46551724137931033
+        },
+        "python_math/operator_proxy/subtract_second_first": {
+          "n": 33,
+          "correct": 3,
+          "accuracy": 0.09090909090909091
+        }
+      },
+      "raw_capture_count": 638,
+      "raw_replay_correctness_flips": 0,
+      "limits": "Syntax and parser properties are not semantic correctness. Numeric operator/prompt-length/test-harness strata are proxies, not gold difficulty. Raw repetition flags are heuristics. Number present somewhere is not proof of format-only failure. Raw analysis concerns faithful replay and reports drift."
+    },
+    "webmathcode": {
+      "source_outputs_sha256": "e49d882028d10c1a810c6c75ad69f060b3018698eff1a85c3b9301a972d7815a",
+      "subsets": {
+        "arithmetic": {
+          "n": 200,
+          "correct": 6,
+          "no_parseable_answer": 0,
+          "extracted_number_length_ge_100": 0,
+          "wrong_parseable_numeric_answer": 194,
+          "incorrect_matches_question_numeric_literal": 32,
+          "raw_captured": 200,
+          "raw_stop/terminal_token": 191,
+          "original_failures_with_raw_token_limit": 9,
+          "raw_long_digit_run_heuristic": 0,
+          "raw_long_whitespace_run_heuristic": 0,
+          "raw_hash_answer_marker": 0,
+          "raw_calculator_open": 4,
+          "raw_calculator_closed": 4,
+          "raw_calculator_output": 4,
+          "raw_no_extractable_number": 0,
+          "raw_failure_with_hash_marker": 0,
+          "raw_correct_number_somewhere_but_failed": 6,
+          "raw_stop/token_limit": 9
+        },
+        "gsm8k_easy": {
+          "n": 147,
+          "correct": 13,
+          "no_parseable_answer": 0,
+          "extracted_number_length_ge_100": 1,
+          "wrong_parseable_numeric_answer": 134,
+          "incorrect_matches_question_numeric_literal": 12,
+          "raw_captured": 147,
+          "raw_stop/token_limit": 8,
+          "original_failures_with_raw_token_limit": 8,
+          "raw_long_digit_run_heuristic": 1,
+          "raw_long_whitespace_run_heuristic": 0,
+          "raw_hash_answer_marker": 131,
+          "raw_calculator_open": 137,
+          "raw_calculator_closed": 137,
+          "raw_calculator_output": 137,
+          "raw_no_extractable_number": 0,
+          "raw_failure_with_hash_marker": 119,
+          "raw_correct_number_somewhere_but_failed": 26,
+          "raw_stop/terminal_token": 139
+        },
+        "python_math": {
+          "n": 200,
+          "correct": 80,
+          "syntax_valid": 196,
+          "repeated_code_line_5plus_heuristic": 2,
+          "identifier_length_ge_80_heuristic": 1,
+          "whitespace_block_ge_200_heuristic": 4,
+          "any_code_degeneration_heuristic": 7,
+          "expected_top_level_function": 196,
+          "no_return_statement": 3,
+          "solution_requires_arguments": 0,
+          "full_execution/AssertionError": 110,
+          "execution_drift": 0,
+          "raw_captured": 200,
+          "raw_stop/terminal_token": 193,
+          "original_failures_with_raw_token_limit": 7,
+          "raw_long_digit_run_heuristic": 0,
+          "raw_long_whitespace_run_heuristic": 3,
+          "raw_code_fence": 200,
+          "raw_multiple_fenced_blocks": 0,
+          "full_execution/pass": 80,
+          "full_execution/UnboundLocalError": 3,
+          "full_execution/TypeError": 1,
+          "raw_stop/token_limit": 7,
+          "full_execution/NameError": 2,
+          "syntax_invalid": 4,
+          "full_execution/SyntaxError": 4
+        },
+        "mbpp_easy": {
+          "n": 91,
+          "correct": 4,
+          "syntax_invalid": 14,
+          "repeated_code_line_5plus_heuristic": 1,
+          "identifier_length_ge_80_heuristic": 0,
+          "whitespace_block_ge_200_heuristic": 6,
+          "any_code_degeneration_heuristic": 7,
+          "full_execution/SyntaxError": 7,
+          "execution_drift": 0,
+          "visible_test_pass": 7,
+          "visible_pass_full_fail": 3,
+          "visible_test_count": 91,
+          "raw_captured": 91,
+          "raw_stop/token_limit": 9,
+          "original_failures_with_raw_token_limit": 9,
+          "raw_long_digit_run_heuristic": 0,
+          "raw_long_whitespace_run_heuristic": 6,
+          "raw_code_fence": 91,
+          "raw_multiple_fenced_blocks": 0,
+          "syntax_valid": 77,
+          "expected_top_level_function": 77,
+          "no_return_statement": 0,
+          "full_execution/AssertionError": 47,
+          "raw_stop/terminal_token": 82,
+          "full_execution/IndentationError": 7,
+          "full_execution/ValueError": 1,
+          "full_execution/NameError": 2,
+          "full_execution/pass": 4,
+          "full_execution/TypeError": 19,
+          "full_execution/IndexError": 3,
+          "full_execution/RecursionError": 1
+        }
+      },
+      "difficulty_groups": {
+        "arithmetic/1dc": {
+          "n": 13,
+          "correct": 1,
+          "accuracy": 0.07692307692307693
+        },
+        "arithmetic/2da": {
+          "n": 39,
+          "correct": 2,
+          "accuracy": 0.05128205128205128
+        },
+        "arithmetic/2dm": {
+          "n": 43,
+          "correct": 3,
+          "accuracy": 0.06976744186046512
+        },
+        "arithmetic/2ds": {
+          "n": 37,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "arithmetic/3da": {
+          "n": 35,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "arithmetic/3ds": {
+          "n": 33,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "arithmetic/reference_negative": {
+          "n": 25,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "arithmetic/reference_nonnegative": {
+          "n": 175,
+          "correct": 6,
+          "accuracy": 0.03428571428571429
+        },
+        "gsm8k/numeric_literal_count_3": {
+          "n": 62,
+          "correct": 6,
+          "accuracy": 0.0967741935483871
+        },
+        "gsm8k/numeric_literal_count_<=2": {
+          "n": 58,
+          "correct": 6,
+          "accuracy": 0.10344827586206896
+        },
+        "gsm8k/numeric_literal_count_>=4": {
+          "n": 27,
+          "correct": 1,
+          "accuracy": 0.037037037037037035
+        },
+        "mbpp/expanded_input_harness": {
+          "n": 62,
+          "correct": 3,
+          "accuracy": 0.04838709677419355
+        },
+        "mbpp/other_test_harness": {
+          "n": 29,
+          "correct": 1,
+          "accuracy": 0.034482758620689655
+        },
+        "python_math/operator_proxy/addition": {
+          "n": 39,
+          "correct": 7,
+          "accuracy": 0.1794871794871795
+        },
+        "python_math/operator_proxy/divide_first_second": {
+          "n": 20,
+          "correct": 8,
+          "accuracy": 0.4
+        },
+        "python_math/operator_proxy/divide_second_first": {
+          "n": 24,
+          "correct": 12,
+          "accuracy": 0.5
+        },
+        "python_math/operator_proxy/multiplication": {
+          "n": 18,
+          "correct": 12,
+          "accuracy": 0.6666666666666666
+        },
+        "python_math/operator_proxy/other_or_more_than_two_numeric_literals": {
+          "n": 8,
+          "correct": 2,
+          "accuracy": 0.25
+        },
+        "python_math/operator_proxy/subtract_first_second": {
+          "n": 58,
+          "correct": 31,
+          "accuracy": 0.5344827586206896
+        },
+        "python_math/operator_proxy/subtract_second_first": {
+          "n": 33,
+          "correct": 8,
+          "accuracy": 0.24242424242424243
+        }
+      },
+      "raw_capture_count": 638,
+      "raw_replay_correctness_flips": 0,
+      "limits": "Syntax and parser properties are not semantic correctness. Numeric operator/prompt-length/test-harness strata are proxies, not gold difficulty. Raw repetition flags are heuristics. Number present somewhere is not proof of format-only failure. Raw analysis concerns faithful replay and reports drift."
+    }
+  },
+  "code_execution_rows": 582,
+  "diagnostic_source": "/tmp/cs433-erroraudit-metrics-a01",
+  "state": "full raw diagnostics available"
+}

@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "id": "20261201-vagrawal-erroraudit-profile-02-diagnostic-a01",
+  "recipe": {
+    "version": 1,
+    "owner": "vagrawal",
+    "track": "smoke",
+    "hypothesis": "Complete the fixed-SFT token/mask/padding profile after the original Unicode JSONL reader failure; analysis only, no training.",
+    "control": "20261201-vagrawal-erroraudit-01-diagnostic-a01 (successful inference/code stages retained)",
+    "changes": [
+      "Read JSONL by physical ASCII newline rather than str.splitlines; preserve Unicode source text.",
+      "Supply the original grad_accum_steps=16 to the isolated unmodified trusted generator. No training, protected source or input data changes.",
+      "Only retry the failed SFT profile, using original hash-pinned tokenizer and SFT data. No repeated inference."
+    ],
+    "selection_rule": "No candidate selection or new training result. Preserve all diagnostics, report evaluation replay drift, failures, unknowns and category denominators; diagnostic replay is not a training replicate.",
+    "inputs": [
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02/base/tokenizer",
+        "destination": "tokenizer",
+        "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+        "producer_run": "20261201-vagrawal-mixprep-01-prep-a02",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02/base/data/sft",
+        "destination": "data/sft",
+        "sha256": "b6bfa32605ada8e084801f72e77a9d3a2c0733a3cc8a39fa60966dbb416bdbd5",
+        "producer_run": "20261201-vagrawal-mixprep-01-prep-a02",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02"
+      }
+    ],
+    "stages": [
+      {
+        "name": "sft-data-profile",
+        "module": "scripts.sft_forensics",
+        "distributed": false,
+        "args": [
+          "--out={run_dir}/metrics/sft_profile.json"
+        ]
+      }
+    ]
+  },
+  "commands": [
+    {
+      "name": "sft-data-profile",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.sft_forensics",
+        "--out=/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-erroraudit-profile-02-diagnostic-a01/metrics/sft_profile.json"
+      ]
+    }
+  ],
+  "commit": "700abb372f3aede7397529892398908d13f4a3e2",
+  "started_at": "2026-12-01T21:44:10+00:00",
+  "status": "executed",
+  "python": "3.10.21 (main, Sep 29 2026, 14:59:52) [Clang 22.1.3 ]",
+  "executable": "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+  "platform": "Linux-5.14.0-427.42.1.el9_4.x86_64-x86_64-with-glibc2.34",
+  "host": "kl010",
+  "nproc": 1,
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "WANDB_MODE": "online",
+    "WANDB_RUN_GROUP": "20261201-vagrawal-erroraudit-profile-02-diagnostic-a01",
+    "WANDB_DIR": "/home/vagrawal/cs433-llm/telemetry/20261201-vagrawal-erroraudit-profile-02-diagnostic-a01",
+    "SLURM_JOB_ID": "5167029",
+    "SLURM_JOB_NODELIST": "kl010",
+    "SLURM_JOB_ACCOUNT": "cs-433",
+    "SLURM_JOB_PARTITION": "l40s",
+    "SLURM_CPUS_PER_TASK": "8",
+    "SLURM_JOB_QOS": "academic",
+    "PYTHONUNBUFFERED": "1",
+    "HF_HOME": "/scratch/vagrawal/cs433-llm/cache/huggingface",
+    "UV_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/uv",
+    "UV_PROJECT_ENVIRONMENT": "/home/vagrawal/cs433-llm/environment/.venv",
+    "KUMA_HOME_ROOT": "/home/vagrawal/cs433-llm",
+    "KUMA_RUN_ROOT": "/scratch/vagrawal/cs433-llm",
+    "KUMA_ARCHIVE_ROOT": "/scratch/vagrawal/cs433-llm/archives",
+    "KUMA_ARCHIVE_POLICY": "scratch",
+    "KUMA_QUOTA_SNAPSHOT": "/home/vagrawal/cs433-llm/storage/home-quota.json",
+    "TORCHINDUCTOR_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/torchinductor",
+    "TRITON_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/triton",
+    "CUDA_CACHE_PATH": "/scratch/vagrawal/cs433-llm/cache/cuda",
+    "XDG_CACHE_HOME": "/scratch/vagrawal/cs433-llm/cache/xdg",
+    "WANDB_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/wandb",
+    "WANDB_DATA_DIR": "/scratch/vagrawal/cs433-llm/cache/wandb-data",
+    "TMPDIR": "/scratch/vagrawal/cs433-llm/tmp",
+    "UV_LINK_MODE": "copy"
+  },
+  "base_dir": "/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-erroraudit-profile-02-diagnostic-a01/base",
+  "stages": [
+    {
+      "name": "sft-data-profile",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.sft_forensics",
+        "--out=/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-erroraudit-profile-02-diagnostic-a01/metrics/sft_profile.json"
+      ],
+      "started_at": "2026-12-01T21:44:20+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-01T21:45:18+00:00",
+      "seconds": 58.557673369999975
+    }
+  ],
+  "finished_at": "2026-12-01T21:45:18+00:00"
+}
