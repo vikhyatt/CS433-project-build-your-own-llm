@@ -1,7 +1,7 @@
 # Targeted pretraining scaling and basic FineWeb filtering
 
 Owner: vagrawal, data track. User authorization: 2026-12-01. Two experiments only,
-plus shared smoke and filter preparation. Status: design, no measured new quality.
+plus shared smoke and filter preparation. Status: submitted; smoke5167940 pending priority, scale855167942 awaits smoke, filter-prep5167941 awaits smoke and filter5167943 awaits prep. No measured new quality.
 Read original README/handout rules and original control review. No protected file,
 training loop, optimizer implementation, evaluation setting or SFT source changes.
 

@@ -290,3 +290,18 @@ Raw replay drift is explicitly reported. Separate analysis checkout/base/archive
 W&B online and pinned environment reused. CPU observer tests precede submission.
 Full training smoke is not rerun for these analysis-only wrappers; their relevant
 integration gate is an inference-only smoke using the exact saved policy.
+
+## Scale85/basicfilter submitted, 2026-12-01
+
+[Launch receipt](../launches/20261201-vagrawal-pretrain-next-01.json), sourceaad8953.
+Smoke5167940 pending priority -> scale855167942 and filter-prep5167941;
+filter model5167943 awaits successful filter prep. All l40s/cs-433/academic,
+one GPU each, W&B online per recorded attempt. This is two full model experiments,
+one shared smoke and one data-only preparation. Full new smoke not yet complete.
+52 checks passed locally and pinned Kuma; plans below nominal budget. Protected
+source/original training/packing/model/lockfile match control, original SFT flags
+match except parent step. Prior capacity-proof source fingerprints also match.
+No new model quality or filter retention/capacity measurement exists yet.
+Scale85 total84.9986% (web40/math33.85/code10 plus1.15 SFT),6200 updates;
+filter total71.1500%,5176 updates,4:2:1 source shares. Original85-step SFT only.
+Record both negative and positive outcomes; independent scientific review pending.
