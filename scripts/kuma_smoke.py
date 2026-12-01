@@ -31,9 +31,8 @@ if __name__ == "__main__":
         subprocess.run(command, check=True)
         if args.mixture_unit == "packed":
             import os
-            from scripts.check_source_allocation import audit_checkpoint
-            from scripts.experiments import write_json
+            from scripts.check_source_allocation import audit_checkpoint, write_audit
             if not args.allocation_audit_output:
                 raise ValueError("Packed smoke requires a recorded allocation audit output")
             meta = json.loads((Path(os.environ["NANOCHAT_BASE_DIR"])/"base_checkpoints/smoke/meta_000100.json").read_text())
-            write_json(Path(args.allocation_audit_output),audit_checkpoint(meta,{"finemath":0.8,"codeparrot":0.2},100,16,256))
+            write_audit(args.allocation_audit_output,audit_checkpoint(meta,{"finemath":0.8,"codeparrot":0.2},100,16,256))

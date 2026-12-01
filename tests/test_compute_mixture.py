@@ -70,6 +70,16 @@ class SourceAllocationAuditTests(unittest.TestCase):
         return dict(step=2,batch_size=2,max_seq_len=8,source_tokens_consumed=counts,
                     compute_ledger=dict(stages=[dict(stage='base_train',tokens=32,flops=3200,source_tokens=dict(counts),mixture_unit='packed',init_from=None)]))
 
+    def test_audit_writer_creates_missing_metrics_directory(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from scripts.check_source_allocation import write_audit
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/'metrics/source_allocation.json'
+            write_audit(path,{'completed_steps':100})
+            self.assertEqual(json.loads(path.read_text()),{'completed_steps':100})
+
     def test_source_flops_sum_to_measured_pretraining_term(self):
         from scripts.check_source_allocation import audit_checkpoint
         result=audit_checkpoint(self.fixture(),{'a':1,'b':1},2,2,8)

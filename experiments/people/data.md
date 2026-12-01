@@ -192,3 +192,10 @@ Submitted: smoke **5162715** -> shared prep **5162716** -> model jobs
 source commit, exact per-job checkout, dependencies and compute allocations.
 At submission smoke was queued and all other jobs awaited dependencies. Existing
 eight-shard FineWeb job **5160635** remained running.
+
+Smoke 5162715 failed after all model/evaluation commands completed: audit output
+parent directory was missing (`metrics/source_allocation.json.tmp`). Slurm
+cancelled dependent jobs 5162716/17/18; no full model started. Evidence retained
+in its sealed scratch archive and compact home record. Fix creates output parents
+for both smoke and model audit, with a regression test. Retry uses fresh `a02`
+attempt IDs and an independently recorded launch.

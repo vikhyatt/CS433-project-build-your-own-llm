@@ -12,11 +12,11 @@ import subprocess
 from scripts.experiments import ROOT, git
 
 HOME=Path('/home/vagrawal/cs433-llm')
-STUDY='20261201-vagrawal-parallel-mixtures-01'
-PREP='20261201-vagrawal-mixprep-01-prep-a01'
-SMOKE='20261201-vagrawal-mixprep-01-smoke-a01'
-SMOKE_RECIPE='configs/experiments/kuma_compute_mix_smoke_v1.json'
-MODELS=[('webmath','20261201-vagrawal-webmath-01-data-a01'),('webmathcode','20261201-vagrawal-webmathcode-01-data-a01')]
+STUDY='20261201-vagrawal-parallel-mixtures-02'
+PREP='20261201-vagrawal-mixprep-01-prep-a02'
+SMOKE='20261201-vagrawal-mixprep-01-smoke-a02'
+SMOKE_RECIPE='configs/experiments/kuma_compute_mix_smoke_v2.json'
+MODELS=[('webmath','20261201-vagrawal-webmath-01-data-a02'),('webmathcode','20261201-vagrawal-webmathcode-01-data-a02')]
 
 
 def main():

@@ -31,7 +31,7 @@ run_phase() {
     child=
     return "$status"
 }
-TRAIN_RECIPE="configs/experiments/${ATTEMPT_ID%-data-a01}-data.json"
+TRAIN_RECIPE="configs/experiments/${ATTEMPT_ID%-data-a*}-data.json"
 python -m scripts.kuma_mixture_recipe --prepared-run "$KUMA_RUN_ROOT/attempts/$PREP_ID" \
     --archive "$KUMA_ARCHIVE_ROOT/$PREP_ID" --allocation "$ALLOCATION" --out "$TRAIN_RECIPE"
 # The exact executable commit passed smoke; only immutable asset hashes are added.

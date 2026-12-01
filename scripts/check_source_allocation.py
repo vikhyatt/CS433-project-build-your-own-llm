@@ -35,6 +35,12 @@ def audit_checkpoint(meta, weights, steps, batch_size, sequence_len):
                 accounting='Consumed source-homogeneous rows, excluding prefetched batches; BOS/cropped positions included as compute positions.')
 
 
+def write_audit(path, result):
+    path=Path(path)
+    path.parent.mkdir(parents=True,exist_ok=True)
+    write_json(path,result)
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--run-dir',required=True);p.add_argument('--allocation',required=True);p.add_argument('--output',required=True);args=p.parse_args()
     run=Path(args.run_dir);plan=json.loads(Path(args.allocation).read_text())
@@ -43,7 +49,7 @@ def main():
     if not math.isclose(result['pretraining_flops'],plan['pretraining_flops'],rel_tol=1e-12):
         raise ValueError('Measured pretraining FLOPs differ from the declared design')
     result['requested_source_budget_percent']=plan['requested_source_budget_percent']
-    write_json(Path(args.output),result);print(json.dumps(result,indent=2))
+    write_audit(args.output,result);print(json.dumps(result,indent=2))
 
 
 if __name__=='__main__':main()
