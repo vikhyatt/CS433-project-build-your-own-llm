@@ -11,6 +11,15 @@ Highest measured final score: FineWeb-8 8.371%; independent review pending. Tota
 
 ### Latest handoff
 
+**Deduplication assessment:** [evidence and audit plan](../analysis/20261201-dedup/report.md).
+The standard pipeline already removed whitespace-normalized whole-document
+duplicates across each source's shards: 4070/4188430 (0.0972%) for baseline,
+16565/8363014 (0.1981%) for FineWeb-8. Remaining near-duplicate/consumed-token
+burden is unmeasured. Worth a cost-bounded profile before another training run;
+no deduplication benefit or remaining token fraction is claimed. Audit only active
+training sources, not overlapping tokenizer-only aliases. Preserve original text,
+fixed tokenizer, official evaluation and protected pipeline.
+
 **Scaling audit:** [full assessment](../analysis/20261201-scaling/report.md) and
 [loss/schedule graph](../analysis/20261201-scaling/loss_and_schedule.png). Both
 models: 286.26M total /110.10M repository scaling params; 12->24 positions per

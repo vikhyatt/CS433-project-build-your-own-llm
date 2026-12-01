@@ -1,0 +1,81 @@
+{
+  "runs": [
+    {
+      "run_id": "20261130-vagrawal-baseline-04-baseline-a01",
+      "active_pretraining_source": "fineweb",
+      "source_spec": {
+        "registry": "fineweb",
+        "num_shards": 4
+      },
+      "counts": {
+        "raw": 4188430,
+        "empty": 0,
+        "filtered": 0,
+        "duplicates": 4070,
+        "contaminated": 0,
+        "train": 4182360,
+        "val": 2000
+      },
+      "exact_removed_document_percent": 0.09717244886508787,
+      "train_characters": 12798934151,
+      "manifest_sha256": "981ba5c77614c3a10077054c75887ddd189392f47104b4aa473b95aa6b1a2cda",
+      "source_fingerprint": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98",
+      "trained_positions": 1321205760,
+      "trained_flops": 1.0224174872553062e+18,
+      "last_source_epoch": 1,
+      "remaining_near_duplicate_document_percent": null,
+      "remaining_redundant_consumed_token_percent": null,
+      "status": "Existing exact-dedup manifest evidence; no new full-corpus near-duplicate measurement or training comparison."
+    },
+    {
+      "run_id": "20261201-vagrawal-fineweb8-01-data-a01",
+      "active_pretraining_source": "fineweb_expanded",
+      "source_spec": {
+        "registry": "fineweb",
+        "num_shards": 8
+      },
+      "counts": {
+        "raw": 8363014,
+        "empty": 0,
+        "filtered": 0,
+        "duplicates": 16565,
+        "contaminated": 0,
+        "train": 8344449,
+        "val": 2000
+      },
+      "exact_removed_document_percent": 0.19807452193670846,
+      "train_characters": 25605607304,
+      "manifest_sha256": "d8af930b51d556c5a1859faf7cfa08cf47e1bfb76836c74811d0766ac3002a2f",
+      "source_fingerprint": "e7901abc0de73ce0cb9e727cea9086aa39a8470f700911fea54f57b3153b43b1",
+      "trained_positions": 2642411520,
+      "trained_flops": 2.0448349745106125e+18,
+      "last_source_epoch": 1,
+      "remaining_near_duplicate_document_percent": null,
+      "remaining_redundant_consumed_token_percent": null,
+      "status": "Existing exact-dedup manifest evidence; no new full-corpus near-duplicate measurement or training comparison."
+    }
+  ],
+  "exact_method": "SHA1 of whitespace-collapsed complete document; a single seen set across all input shards of each source build.",
+  "scope": "Per built source, not globally across source aliases or separate runs. Only active pretraining mixtures count toward model exposure.",
+  "measured_removed_token_fraction": null,
+  "opportunity_scenarios": [
+    {
+      "assumed_zero_value_redundant_token_percent": 1.0,
+      "idealized_novelty_increase_percent": 1.0101010101010166
+    },
+    {
+      "assumed_zero_value_redundant_token_percent": 5.0,
+      "idealized_novelty_increase_percent": 5.263157894736836
+    },
+    {
+      "assumed_zero_value_redundant_token_percent": 10.0,
+      "idealized_novelty_increase_percent": 11.111111111111116
+    },
+    {
+      "assumed_zero_value_redundant_token_percent": 20.0,
+      "idealized_novelty_increase_percent": 25.0
+    }
+  ],
+  "scenario_limit": "Illustrative only: assumes removed tokens have zero marginal value and equally good, nonredundant replacements. Not measured rates, accuracy predictions or a local scaling law.",
+  "scientific_review": "awaiting independent review"
+}

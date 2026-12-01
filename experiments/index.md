@@ -123,3 +123,5 @@ Parallel mixtures authorized 2026-12-01: [design and execution gates](studies/pa
 [Mixture retry 02](launches/20261201-vagrawal-parallel-mixtures-02.json): smoke 5162776 -> shared prep 5162777 -> independent web/math 5162778 and web/math/code 5162779. Fresh a02 attempts; model results pending.
 
 [2026-12-01 scaling-law audit](analysis/20261201-scaling/report.md): parameter conventions, actual tokens/compute/batches, loss and LR curves, missing measurements and controlled SFT/data next steps. No measured capacity ceiling or locally fitted frontier.
+
+[2026-12-01 deduplication assessment](analysis/20261201-dedup/report.md): existing exact-dedup counts, unknown residual near/partial duplication, exposure-weighted profiling protocol and same-compute experiment requirements. Analysis only; no new corpus or training.
