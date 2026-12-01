@@ -10,3 +10,8 @@ uncertainty and limitations. [Audit JSON](../../analysis/20261201-fineweb8/compa
 
 Final score 8.370748%, +2.405612 pp versus baseline-04. This changes corpus size
 and training duration; it is not an equal-compute data-quality comparison.
+
+Interpretation update: downstream benefit from doubling compute is inconclusive.
+The 8.37% result falls within the README baseline examples (5.95%, 8.87%) at
+35.2% of B. The paired problem bootstrap excludes training-run variability and
+cannot establish a repeatable scaling gain. See the revised full comparison.

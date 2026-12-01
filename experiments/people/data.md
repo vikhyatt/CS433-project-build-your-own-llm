@@ -11,6 +11,13 @@ Highest measured final score: FineWeb-8 8.371%; independent review pending. Tota
 
 ### Latest handoff
 
+**Interpretation update:** the 8.371% FineWeb-8 score falls inside the README's
+5.95%/8.87% baseline examples at half the compute. The pure-web scaling study is
+**inconclusive on downstream compute benefit**: one local baseline/variant pair
+and a problem-level bootstrap do not establish training repeatability. Preserve
+the observed score/loss changes; await the current mixtures before further web
+scaling. [Revised assessment](../analysis/20261201-fineweb8/report.md).
+
 **Current launch:** [parallel mixture retry 02](../launches/20261201-vagrawal-parallel-mixtures-02.json). Smoke 5162776 -> shared prep 5162777 -> independent model jobs 5162778 (web/math) and 5162779 (web/math/code). Attempt suffix a02; smoke passed in 5m30s, shared prep released, model results pending. First smoke failed on metric-directory creation; fixed with a regression test (41 tests pass in the pinned environment). Eight-shard job 5160635 completed: 8.371% final (+2.406 pp). Shared prep 5162777 completed; both mixture model jobs are training. [Study](../studies/parallel_mixtures_2026-12-01.md).
 
 **Earlier user decision:** replace the interrupted fixed-corpus run with

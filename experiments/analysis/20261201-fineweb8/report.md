@@ -24,6 +24,32 @@ loading match control. BF16 and PyTorch SDPA fallback are recorded in logs.
 Pretraining ledger: 5040 steps, 2642411520 positions, 2.044835e18 FLOPs, no parent
 policy; SFT 85 steps, 44564480 padded positions, 3.448630e16 FLOPs. RL/data FLOPs 0.
 
+## Revised interpretation: downstream compute benefit is inconclusive
+
+The README reports baseline scores **8.87% and 5.95% at 35.2% of B**, explicitly
+warning that repeated training can differ by a few percentage points. Our 8.37%
+result at 69.31% of B is within those two reported baseline examples and 0.50 pp
+below the headline. The +2.41 pp change versus our single 5.97% local baseline
+does **not establish a repeatable downstream return on doubling compute**.
+Calling it a successful scaling treatment would overstate the evidence. The
+observations also do not establish that the true effect is zero or entirely noise.
+
+Those two external baseline examples do not define a variance estimate or a
+confidence interval. Their settings/hardware are not a locally matched replicated
+control. Our problem-bootstrap interval below conditions on the two fixed models;
+it excludes training variability and cannot resolve this objection. Lower loss on
+an identical web holdout supports improved web modeling in these checkpoints,
+but it does not establish a reliable gain on math/code tasks across training runs.
+
+Record the data-scale outcome as **inconclusive on downstream benefit**, preserving
+all measured scores and loss changes. Prioritize the already-running mixture
+comparisons before deciding on additional pure-web compute. A robust scaling claim
+would require a predeclared, repeated-training comparison at both budgets on the
+same environment, with any training-seed control explicitly implemented/recorded
+(the starter fixes a seed internally and exposes no training-seed CLI). Re-evaluating
+one fixed checkpoint estimates neither training-run nor initialization variability.
+No extra training jobs are authorized or launched by this interpretation update.
+
 ## What improved and what did not
 
 Same web holdout content hash was verified. Final pretraining bpb fell from
