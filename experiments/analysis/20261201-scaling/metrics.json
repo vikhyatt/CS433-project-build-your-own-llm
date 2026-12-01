@@ -1,0 +1,308 @@
+{
+  "runs": [
+    {
+      "id": "20261130-vagrawal-baseline-04-baseline-a01",
+      "parameter_counts": {
+        "wte": 25165824,
+        "value_embeds": 150994944,
+        "lm_head": 25165824,
+        "transformer_matrices": 84935088,
+        "scalars": 50,
+        "total": 286261730
+      },
+      "repository_scaling_parameters": 110100912,
+      "training_steps": 2520,
+      "batch_sequences": 512,
+      "context": 1024,
+      "batch_tokens": 524288,
+      "microbatch_sequences": 32,
+      "gradient_accumulation": 16,
+      "training_positions": 1321205760,
+      "encoded_source_counter": 2005620235,
+      "positions_per_repository_scaling_parameter": 11.99995291592135,
+      "positions_per_total_parameter": 4.615376844120938,
+      "pretraining_flops": 1.0224174872553062e+18,
+      "flops_per_position": 773851824.0,
+      "web_validation_bpb": [
+        [
+          0,
+          3.3195
+        ],
+        [
+          250,
+          1.277615
+        ],
+        [
+          500,
+          1.18651
+        ],
+        [
+          750,
+          1.148511
+        ],
+        [
+          1000,
+          1.123641
+        ],
+        [
+          1250,
+          1.098664
+        ],
+        [
+          1500,
+          1.07695
+        ],
+        [
+          1750,
+          1.058262
+        ],
+        [
+          2000,
+          1.041039
+        ],
+        [
+          2250,
+          1.026548
+        ],
+        [
+          2500,
+          1.016124
+        ],
+        [
+          2520,
+          1.015591
+        ]
+      ],
+      "last_smoothed_train_ce_nats": 3.150495,
+      "median_tokens_per_second": 152586.5,
+      "median_bf16_mfu_percent": 32.62,
+      "pretraining_logged_seconds": 8622.070052146912,
+      "pretraining_stage_seconds": 9048.27854573913,
+      "peak_pretraining_memory_mib": [
+        "15885.52"
+      ],
+      "sft_steps": 85,
+      "sft_compute_positions": 44564480,
+      "sft_flops": 3.448630413361152e+16,
+      "sft_validation_start_bpb": 0.8555,
+      "sft_validation_final_bpb": 0.4336758485249352,
+      "sft_final_smoothed_train_ce_nats": 1.215594,
+      "sft_400_problem_diagnostic_percent": 6.37,
+      "final_638_problem_percent": 5.965136054421769,
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 1.0224174872553062e+18,
+        "sft_flops": 3.448630413361152e+16,
+        "rl_flops": 0.0,
+        "total_flops": 1.0569037913889178e+18,
+        "fraction_of_budget": 0.35230126379630594,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "mbpp": {
+        "invalid_syntax": 33,
+        "valid_syntax": 58,
+        "valid_syntax_with_expected_function_name": 56
+      },
+      "pretraining_schedule": {
+        "warmup_steps": 40,
+        "warmdown_steps": 1638,
+        "warmdown_start_step": 882,
+        "final_lr_fraction": 0.05,
+        "matrix_peak_lr": 0.02,
+        "embedding_peak_lr": 0.3,
+        "unembedding_peak_lr": 0.008,
+        "scalar_peak_lr": 0.5,
+        "initial_muon_weight_decay": 0.28,
+        "nominal_target_tokens_used_by_hyperparameter_heuristics": 1321210944,
+        "lr_multiplier_at_step_2500": 0.0615995115995116
+      },
+      "tokenizer_sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+      "input_sha256": {
+        "logs/pretrain.log": "844727f763f044279f6dac85e18200bacfe89c650911240ee49db375629b172a",
+        "logs/sft.log": "ed467634bc8e16bf006f020be7ba09d4c711f83e836e646b73143f56a5350b88",
+        "metrics/final_outputs.jsonl": "53ca03677059396d346b317f4e63b7a50dddb8011f093c21df54e59c220836c8"
+      }
+    },
+    {
+      "id": "20261201-vagrawal-fineweb8-01-data-a01",
+      "parameter_counts": {
+        "wte": 25165824,
+        "value_embeds": 150994944,
+        "lm_head": 25165824,
+        "transformer_matrices": 84935088,
+        "scalars": 50,
+        "total": 286261730
+      },
+      "repository_scaling_parameters": 110100912,
+      "training_steps": 5040,
+      "batch_sequences": 512,
+      "context": 1024,
+      "batch_tokens": 524288,
+      "microbatch_sequences": 32,
+      "gradient_accumulation": 16,
+      "training_positions": 2642411520,
+      "encoded_source_counter": 4012612570,
+      "positions_per_repository_scaling_parameter": 23.9999058318427,
+      "positions_per_total_parameter": 9.230753688241876,
+      "pretraining_flops": 2.0448349745106125e+18,
+      "flops_per_position": 773851824.0,
+      "web_validation_bpb": [
+        [
+          0,
+          3.3195
+        ],
+        [
+          250,
+          1.277338
+        ],
+        [
+          500,
+          1.18679
+        ],
+        [
+          750,
+          1.152199
+        ],
+        [
+          1000,
+          1.134415
+        ],
+        [
+          1250,
+          1.124079
+        ],
+        [
+          1500,
+          1.11452
+        ],
+        [
+          1750,
+          1.109541
+        ],
+        [
+          2000,
+          1.097411
+        ],
+        [
+          2250,
+          1.085152
+        ],
+        [
+          2500,
+          1.07491
+        ],
+        [
+          2750,
+          1.063714
+        ],
+        [
+          3000,
+          1.05403
+        ],
+        [
+          3250,
+          1.044437
+        ],
+        [
+          3500,
+          1.035001
+        ],
+        [
+          3750,
+          1.02569
+        ],
+        [
+          4000,
+          1.016884
+        ],
+        [
+          4250,
+          1.007927
+        ],
+        [
+          4500,
+          1.000436
+        ],
+        [
+          4750,
+          0.993495
+        ],
+        [
+          5000,
+          0.987814
+        ],
+        [
+          5040,
+          0.987182
+        ]
+      ],
+      "last_smoothed_train_ce_nats": 3.084721,
+      "median_tokens_per_second": 157534.5,
+      "median_bf16_mfu_percent": 33.68,
+      "pretraining_logged_seconds": 16756.2555038929,
+      "pretraining_stage_seconds": 17419.831799649168,
+      "peak_pretraining_memory_mib": [
+        "15887.02"
+      ],
+      "sft_steps": 85,
+      "sft_compute_positions": 44564480,
+      "sft_flops": 3.448630413361152e+16,
+      "sft_validation_start_bpb": 0.8059,
+      "sft_validation_final_bpb": 0.4191236943348272,
+      "sft_final_smoothed_train_ce_nats": 1.166352,
+      "sft_400_problem_diagnostic_percent": 7.41,
+      "final_638_problem_percent": 8.370748299319727,
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.0448349745106125e+18,
+        "sft_flops": 3.448630413361152e+16,
+        "rl_flops": 0.0,
+        "total_flops": 2.079321278644224e+18,
+        "fraction_of_budget": 0.693107092881408,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "mbpp": {
+        "invalid_syntax": 22,
+        "valid_syntax": 69,
+        "valid_syntax_with_expected_function_name": 65
+      },
+      "pretraining_schedule": {
+        "warmup_steps": 40,
+        "warmdown_steps": 3276,
+        "warmdown_start_step": 1764,
+        "final_lr_fraction": 0.05,
+        "matrix_peak_lr": 0.02,
+        "embedding_peak_lr": 0.3,
+        "unembedding_peak_lr": 0.008,
+        "scalar_peak_lr": 0.5,
+        "initial_muon_weight_decay": 0.28,
+        "nominal_target_tokens_used_by_hyperparameter_heuristics": 1321210944,
+        "lr_multiplier_at_step_2500": 0.7865689865689867
+      },
+      "tokenizer_sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+      "input_sha256": {
+        "logs/pretrain.log": "2b08954a15d9ff14db8cbd744954badb19f34454e7008c4dc2c1e4b065ecc574",
+        "logs/sft.log": "7bdccfdd4eb12c551d630727e1ca9d0d46d96ddd5ddc4dfea39bc10a8b3ba8e7",
+        "metrics/final_outputs.jsonl": "a23db55d0ead03168bd18c9b3e8505fa91ded4c00aa7d4bed4372611f8289409"
+      }
+    }
+  ],
+  "loss_reduction_percent": 2.7972874907319922,
+  "descriptive_gross_loss_compute_exponent": 0.040931521086483055,
+  "exponent_limit": "Two endpoints at one model size; includes irreducible/model loss. Not a fitted Chinchilla data exponent or a frontier test.",
+  "illustrative_data_term_factor_for_doubling_at_beta_point28": 0.8235910172675731,
+  "illustrative_batch_factor_for_doubling_data_at_exponent_point383": 1.3040507352585602,
+  "remaining_same_architecture_token_capacity_under_3e18_after_baseline_sft": 3832146677,
+  "unmeasured": [
+    "gradient noise scale",
+    "batch-size optimum",
+    "training-replicate variance",
+    "per-source SFT supervised-token counts",
+    "SFT truncation/padding fractions",
+    "full task scores before SFT or at intermediate SFT steps",
+    "irreducible loss/model-size loss decomposition"
+  ],
+  "status": "descriptive research audit; independent scientific review pending; no new training"
+}

@@ -11,6 +11,15 @@ Highest measured final score: FineWeb-8 8.371%; independent review pending. Tota
 
 ### Latest handoff
 
+**Scaling audit:** [full assessment](../analysis/20261201-scaling/report.md) and
+[loss/schedule graph](../analysis/20261201-scaling/loss_and_schedule.png). Both
+models: 286.26M total /110.10M repository scaling params; 12->24 positions per
+scaling param (4.62->9.23 per total param), batch 524288, updates 2520->5040.
+Web bpb falls 2.8% with 2x pretraining; no observed plateau, no measured frontier.
+Batch optimum/gradient noise and SFT label density/truncation are unmeasured.
+Prioritize domain-mixture results and SFT diagnostics before more pure-web scale;
+SFT/pretraining optimization changes belong to their owners. No new jobs started.
+
 **Interpretation update:** the 8.371% FineWeb-8 score falls inside the README's
 5.95%/8.87% baseline examples at half the compute. The pure-web scaling study is
 **inconclusive on downstream compute benefit**: one local baseline/variant pair
