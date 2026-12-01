@@ -2,21 +2,24 @@
 
 Owner for the explicitly authorized scaling study: **Vikhyat Agrawal**, slug `vagrawal`.
 Scope: SFT data and optimization from the fixed base checkpoint; see [ownership contract](../baseline.md).
-Last updated: 2026-12-01. Two six-source SFT scaling experiments authorized; revised to20% chat at user request.
+Last updated: 2026-12-02. Both six-source SFT scaling runs completed; independent review pending.
 
 ## Current findings
 
-[Study](../studies/sft_scaling_2026-12-01.md):384/768 SFT updates from the same
-Web+Math+Code pretraining step5176, targeting75.1937%/80.3869% total budget.
-All six catalog SFT sources;20% chat, five task-source proportions reduced proportionally; exact parent optimizer shared.
-Original85-step control scored14.0598%, independent review pending. Prior
-[answer/SFT audit](../analysis/20261201-answer-forensics/report.md) found semantic
-failures and nominal chat-target dominance; this motivates reallocation but does
-not prove its benefit. No new model-quality result. New mixture versus old control
-is a joint mixture/duration change;384vs768 is the controlled scaling comparison.
-Smoke and shared preparation (including exact CPU horizon/source audit) gate both
-model jobs. Preserve full official638 evaluation, final-step selection and all
-negative outcomes. Estimated runtime/storage and exact budget terms are in study.
+[Completed comparison](../analysis/20261202-sft-scaling/report.md): final scores
+**23.047% (384 updates)** and **25.951% (768 updates)**, versus14.060% original
+85-step SFT. All638 official problems, same pretraining step5176 weights/optimizer.
+Total budgets75.1937%/80.3869%; model job allocations31m06s/58m05s. New mixture
+and duration jointly differ from old control;384vs768 holds source mix fixed.
+The768 advantage+2.90pp is inconclusive (paired-problem95% interval-0.42..+6.23pp,
+excluding training variance). Highest observed score25.951%, not independently
+verified. MBPP remains6/91; GSM41->40 is flat between new horizons.
+
+Held-out new-mixture bpb worsens after200 in768 run (0.3804->0.4305), while
+training loss falls. This supports checking existing intermediate checkpoints
+before further SFT scaling, not assuming more training is always better. No
+additional jobs launched by this report. All four subsets, hashes, source
+allocation, budget and limitations are recorded in the full comparison.
 
 ## Experiment history
 
@@ -47,3 +50,12 @@ model-quality result exists. W&B online starts per attempt when scheduled.
 [Superseded smoke review](../records/20261201-vagrawal-sftscale-01-smoke-a01/review.md):
 user-directed cancellation,105 allocated GPU-seconds, before full-model training;
 three pending descendants cancelled with zero allocation. Evidence retained.
+
+## Completed revision02, 2026-12-02
+
+- [384-step review](../records/20261201-vagrawal-sftscale-384-sft-a02/review.md): arithmetic15/200, GSM41/147, Python107/200, MBPP3/91; final23.047%; SFT1.557970e17 /lineage2.255810e18 FLOPs.
+- [768-step review](../records/20261201-vagrawal-sftscale-768-sft-a02/review.md): arithmetic23/200, GSM40/147, Python117/200, MBPP6/91; final25.951%; SFT3.115939e17 /lineage2.411607e18 FLOPs.
+- Shared smoke and preparation passed; sealed destinations verified by wrapper,
+  compact evidence/log/output hashes and parent/data inventories checked locally.
+  Entire SFT study allocation incl cancelled smoke1.789167 GPU-hours; no new
+  pretraining executed. All results awaiting independent scientific review.

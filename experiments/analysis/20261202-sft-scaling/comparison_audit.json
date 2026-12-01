@@ -1,0 +1,469 @@
+{
+  "models": {
+    "control": {
+      "run_id": "20261201-vagrawal-webmathcode-01-data-a02",
+      "source_commit": "d0a7b3eb730c0df48bee80412aacfe1a87ded230",
+      "selected_step": 85,
+      "selected_model_sha256": "0206b204921458c690d09892b859c33a9582be17598062493db7203203adc778",
+      "final_percent": 14.059785452642595,
+      "families_percent": {
+        "code": 22.1978021978022,
+        "math": 5.921768707482993
+      },
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 6,
+          "n": 200,
+          "accuracy_percent": 3.0
+        },
+        "math/gsm8k_easy": {
+          "correct": 13,
+          "n": 147,
+          "accuracy_percent": 8.843537414965986
+        },
+        "code/python_math": {
+          "correct": 80,
+          "n": 200,
+          "accuracy_percent": 40.0
+        },
+        "code/mbpp_easy": {
+          "correct": 4,
+          "n": 91,
+          "accuracy_percent": 4.395604395604396
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.448630413361152e+16,
+        "rl_flops": 0.0,
+        "total_flops": 2.1344993652580024e+18,
+        "fraction_of_budget": 0.7114997884193341,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "sft_final_bpb": 0.40676716912172123,
+      "bpb_curve": [
+        {
+          "step": 0,
+          "bpb": 0.6073
+        },
+        {
+          "step": 85,
+          "bpb": 0.4068
+        }
+      ],
+      "last_smoothed_training_loss": 1.12262,
+      "training_minutes": 4.21,
+      "wandb_url": "https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-llm-sft/runs/g5oug4ss"
+    },
+    "384": {
+      "run_id": "20261201-vagrawal-sftscale-384-sft-a02",
+      "source_commit": "48fc520115442630fa9b8583e6e21ee60fdb9595",
+      "selected_step": 384,
+      "selected_model_sha256": "de3da3202f28c5a522f97a6e44d9b37058070996119124a27da9718506c17339",
+      "final_percent": 23.046964939822086,
+      "families_percent": {
+        "code": 28.39835164835165,
+        "math": 17.695578231292515
+      },
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 15,
+          "n": 200,
+          "accuracy_percent": 7.5
+        },
+        "math/gsm8k_easy": {
+          "correct": 41,
+          "n": 147,
+          "accuracy_percent": 27.891156462585034
+        },
+        "code/python_math": {
+          "correct": 107,
+          "n": 200,
+          "accuracy_percent": 53.5
+        },
+        "code/mbpp_easy": {
+          "correct": 3,
+          "n": 91,
+          "accuracy_percent": 3.2967032967032965
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 1.557969504389038e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.2558100115632947e+18,
+        "fraction_of_budget": 0.7519366705210982,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "sft_final_bpb": 0.3700912359746474,
+      "bpb_curve": [
+        {
+          "step": 0,
+          "bpb": 0.561
+        },
+        {
+          "step": 200,
+          "bpb": 0.3746
+        },
+        {
+          "step": 384,
+          "bpb": 0.3701
+        }
+      ],
+      "last_smoothed_training_loss": 0.364094,
+      "training_minutes": 20.94,
+      "wandb_url": "https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-llm-sft/runs/fk9nu4o1"
+    },
+    "768": {
+      "run_id": "20261201-vagrawal-sftscale-768-sft-a02",
+      "source_commit": "ed07f5a88fc9f29ccd361b15202e8e6fff562f2a",
+      "selected_step": 768,
+      "selected_model_sha256": "1671be4b514054ee18a04f62d5b86d76ec646a52cce12ef2c5e8caea9b4e90af",
+      "final_percent": 25.951072736787022,
+      "families_percent": {
+        "code": 32.54670329670329,
+        "math": 19.35544217687075
+      },
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 23,
+          "n": 200,
+          "accuracy_percent": 11.5
+        },
+        "math/gsm8k_easy": {
+          "correct": 40,
+          "n": 147,
+          "accuracy_percent": 27.210884353741495
+        },
+        "code/python_math": {
+          "correct": 117,
+          "n": 200,
+          "accuracy_percent": 58.5
+        },
+        "code/mbpp_easy": {
+          "correct": 6,
+          "n": 91,
+          "accuracy_percent": 6.593406593406593
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.115939008778076e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.4116069620021985e+18,
+        "fraction_of_budget": 0.8038689873340662,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "sft_final_bpb": 0.430486982338353,
+      "bpb_curve": [
+        {
+          "step": 0,
+          "bpb": 0.561
+        },
+        {
+          "step": 200,
+          "bpb": 0.3804
+        },
+        {
+          "step": 400,
+          "bpb": 0.3917
+        },
+        {
+          "step": 600,
+          "bpb": 0.4071
+        },
+        {
+          "step": 768,
+          "bpb": 0.4305
+        }
+      ],
+      "last_smoothed_training_loss": 0.215845,
+      "training_minutes": 42.34,
+      "wandb_url": "https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-llm-sft/runs/7qxph3f4"
+    }
+  },
+  "comparisons": {
+    "control -> 384": {
+      "final_change_pp": 8.98717948717949,
+      "paired": {
+        "math/arithmetic": {
+          "newly_correct": 13,
+          "regressed": 4,
+          "unchanged": 183
+        },
+        "math/gsm8k_easy": {
+          "newly_correct": 36,
+          "regressed": 8,
+          "unchanged": 103
+        },
+        "code/python_math": {
+          "newly_correct": 49,
+          "regressed": 22,
+          "unchanged": 129
+        },
+        "code/mbpp_easy": {
+          "newly_correct": 2,
+          "regressed": 3,
+          "unchanged": 86
+        }
+      },
+      "paired_problem_bootstrap_95_pp": [
+        5.716771323914181,
+        12.221284667713238
+      ],
+      "replicates": 10000,
+      "analysis_seed": 0,
+      "limits": "Fixed checkpoints/problem sampling only; excludes SFT/pretraining variance. Old control differs in mixture and duration. No training replicas or multiplicity correction."
+    },
+    "control -> 768": {
+      "final_change_pp": 11.891287284144427,
+      "paired": {
+        "math/arithmetic": {
+          "newly_correct": 19,
+          "regressed": 2,
+          "unchanged": 179
+        },
+        "math/gsm8k_easy": {
+          "newly_correct": 34,
+          "regressed": 7,
+          "unchanged": 106
+        },
+        "code/python_math": {
+          "newly_correct": 65,
+          "regressed": 28,
+          "unchanged": 107
+        },
+        "code/mbpp_easy": {
+          "newly_correct": 5,
+          "regressed": 3,
+          "unchanged": 83
+        }
+      },
+      "paired_problem_bootstrap_95_pp": [
+        8.381017791732077,
+        15.42922553636839
+      ],
+      "replicates": 10000,
+      "analysis_seed": 0,
+      "limits": "Fixed checkpoints/problem sampling only; excludes SFT/pretraining variance. Old control differs in mixture and duration. No training replicas or multiplicity correction."
+    },
+    "384 -> 768": {
+      "final_change_pp": 2.9041077969649365,
+      "paired": {
+        "math/arithmetic": {
+          "newly_correct": 14,
+          "regressed": 6,
+          "unchanged": 180
+        },
+        "math/gsm8k_easy": {
+          "newly_correct": 16,
+          "regressed": 17,
+          "unchanged": 114
+        },
+        "code/python_math": {
+          "newly_correct": 42,
+          "regressed": 32,
+          "unchanged": 126
+        },
+        "code/mbpp_easy": {
+          "newly_correct": 5,
+          "regressed": 2,
+          "unchanged": 84
+        }
+      },
+      "paired_problem_bootstrap_95_pp": [
+        -0.4200680272108843,
+        6.234105180533753
+      ],
+      "replicates": 10000,
+      "analysis_seed": 0,
+      "limits": "Fixed checkpoints/problem sampling only; excludes SFT/pretraining variance. Old control differs in mixture and duration. No training replicas or multiplicity correction."
+    }
+  },
+  "checks": {
+    "control": "All638 IDs/counts/aggregates, source/retained metadata/log/output hashes, official eval config, architecture, resolved batch/context, actual steps/finite losses, optimizer loading, precision/backend and cumulative lineage checked.",
+    "384": "All638 IDs/counts/aggregates, source/retained metadata/log/output hashes, official eval config, architecture, resolved batch/context, actual steps/finite losses, optimizer loading, precision/backend and cumulative lineage checked.",
+    "768": "All638 IDs/counts/aggregates, source/retained metadata/log/output hashes, official eval config, architecture, resolved batch/context, actual steps/finite losses, optimizer loading, precision/backend and cumulative lineage checked."
+  },
+  "allocation": {
+    "mixture": "gsm8k:16.982711267606,mbpp:15.005044843049,tinygsm_scale:4.414992500000,metamathqa:6.619212500000,magicoder:7.853762500000,smoltalk:2.932309782609",
+    "desired_occupied_position_shares": {
+      "gsm8k": 0.044321329639889204,
+      "mbpp": 0.00221606648199446,
+      "tinygsm_scale": 0.221606648199446,
+      "metamathqa": 0.3102493074792244,
+      "magicoder": 0.221606648199446,
+      "smoltalk": 0.2
+    },
+    "nominal_tokens": {
+      "gsm8k": 21415531,
+      "mbpp": 1070856,
+      "tinygsm_scale": 107076840,
+      "metamathqa": 149907540,
+      "magicoder": 107076936,
+      "smoltalk": 96637008
+    },
+    "source_profiles": {
+      "gsm8k": {
+        "unique_documents": 7100,
+        "truncated_documents": 0,
+        "full_targets": 740907,
+        "retained_targets": 740907,
+        "zero_retained_targets": 0,
+        "fingerprint": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+        "retained_tokens": 1260993
+      },
+      "mbpp": {
+        "unique_documents": 446,
+        "truncated_documents": 0,
+        "full_targets": 43184,
+        "retained_targets": 43184,
+        "zero_retained_targets": 0,
+        "fingerprint": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+        "retained_tokens": 71360
+      },
+      "tinygsm_scale": {
+        "unique_documents": 100000,
+        "truncated_documents": 2,
+        "full_targets": 17254614,
+        "retained_targets": 17254111,
+        "zero_retained_targets": 0,
+        "fingerprint": "1e588306dbfcdf35939fd451e33324cb1809d8bf2c10fe7f75b6c98045d0c9ac",
+        "retained_tokens": 24255330
+      },
+      "metamathqa": {
+        "unique_documents": 100000,
+        "truncated_documents": 0,
+        "full_targets": 16115131,
+        "retained_targets": 16115131,
+        "zero_retained_targets": 0,
+        "fingerprint": "ce4347d319f2772cd54b536eefbaa89942d691c6203f67ac5eec80e575659e18",
+        "retained_tokens": 22647266
+      },
+      "magicoder": {
+        "unique_documents": 20000,
+        "truncated_documents": 1942,
+        "full_targets": 7256547,
+        "retained_targets": 6865578,
+        "zero_retained_targets": 58,
+        "fingerprint": "703b9fa86ea500a40d72a1adab5a92d47fe7276c60fa38d723e0e4fd7368ca4d",
+        "retained_tokens": 13635171
+      },
+      "smoltalk": {
+        "unique_documents": 46000,
+        "truncated_documents": 19581,
+        "full_targets": 31053966,
+        "retained_targets": 25921266,
+        "zero_retained_targets": 626,
+        "fingerprint": "68317451f44f37d45d52f12f55f98c65e91dac25763859561b9896b30c74a0bb",
+        "retained_tokens": 32962018
+      }
+    },
+    "packing": {
+      "384": {
+        "totals": {
+          "compute_positions": 201326592,
+          "supervised_positions": 132620660,
+          "padding_positions": 5000521
+        },
+        "per_source": {
+          "smoltalk": {
+            "conversations": 54835,
+            "target_positions": 39206956,
+            "supervised_positions": 30855674
+          },
+          "magicoder": {
+            "conversations": 64009,
+            "target_positions": 43593963,
+            "supervised_positions": 22048752
+          },
+          "metamathqa": {
+            "conversations": 269205,
+            "target_positions": 60898109,
+            "supervised_positions": 43370521
+          },
+          "gsm8k": {
+            "conversations": 48945,
+            "target_positions": 8677618,
+            "supervised_positions": 5099702
+          },
+          "tinygsm_scale": {
+            "conversations": 179706,
+            "target_positions": 43513689,
+            "supervised_positions": 30982052
+          },
+          "mbpp": {
+            "conversations": 2725,
+            "target_positions": 435736,
+            "supervised_positions": 263959
+          }
+        },
+        "occupied_position_shares": {
+          "gsm8k": 0.04420002883875774,
+          "mbpp": 0.0022194505181127983,
+          "tinygsm_scale": 0.22163989111767027,
+          "metamathqa": 0.3101885994550362,
+          "magicoder": 0.22204877211646537,
+          "smoltalk": 0.19970325795395763
+        }
+      },
+      "768": {
+        "totals": {
+          "compute_positions": 402653184,
+          "supervised_positions": 265219720,
+          "padding_positions": 9980653
+        },
+        "per_source": {
+          "smoltalk": {
+            "conversations": 109901,
+            "target_positions": 78655528,
+            "supervised_positions": 61901982
+          },
+          "magicoder": {
+            "conversations": 127700,
+            "target_positions": 86940667,
+            "supervised_positions": 43867789
+          },
+          "metamathqa": {
+            "conversations": 538443,
+            "target_positions": 121847318,
+            "supervised_positions": 86775339
+          },
+          "gsm8k": {
+            "conversations": 98068,
+            "target_positions": 17402758,
+            "supervised_positions": 10227213
+          },
+          "tinygsm_scale": {
+            "conversations": 358776,
+            "target_positions": 86950615,
+            "supervised_positions": 61917894
+          },
+          "mbpp": {
+            "conversations": 5469,
+            "target_positions": 875645,
+            "supervised_positions": 529503
+          }
+        },
+        "occupied_position_shares": {
+          "gsm8k": 0.04431875577260585,
+          "mbpp": 0.002229962451842602,
+          "tinygsm_scale": 0.22143289416900924,
+          "metamathqa": 0.31030262720363294,
+          "magicoder": 0.22140756008216933,
+          "smoltalk": 0.20030820032074004
+        }
+      }
+    },
+    "tokenizer_sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+    "training_source_sha256": "c2c54ae49f43175dbe5d79f5e62a696821bc8fa713a081c735e8f03d395c13c5",
+    "limitations": "CPU replay of unchanged generator, not a quality measurement. Source compute attribution uses occupied target positions with padding separate; attention spans packed conversations. Runtime checkpoint steps/ledger must also be verified."
+  },
+  "review_status": "awaiting independent scientific review"
+}

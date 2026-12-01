@@ -7,9 +7,16 @@ Last updated: 2026-12-01. Baseline 20261130-vagrawal-baseline-04-baseline-a01 ha
 ## Current findings
 
 Measured baseline: `20261130-vagrawal-baseline-04-baseline-a01`. Shared control promotion awaits independent review.
-Highest measured final score: Web+Math+Code 14.060%; Web+Math leads math at 7.852% family score. Independent review pending. Total allocated GPU time through baseline-04: 3.92056 hours.
+Highest measured data-track score with original SFT: Web+Math+Code 14.060%; Web+Math leads math at 7.852% family score. Independent review pending. Total allocated GPU time through baseline-04: 3.92056 hours.
 
 ### Latest handoff
+
+**Completed separate SFT study:** [report](../analysis/20261202-sft-scaling/report.md).
+384/768 new SFT updates score23.047%/25.951% from the same three-source pretraining
+parent, total75.19%/80.39% B. Old14.060% comparison changes mixture+duration;
+new-horizon gap+2.90pp remains inconclusive. MBPP still weak; held-out bpb worsens
+late in768. Keep original SFT fixed in active scale85/filter DATA experiments.
+No new training jobs launched from this results report.
 
 **New authorized data study:** [scale85 and basic filtering](../studies/pretrain_scale_filter_2026-12-01.md). Both use original85-step four-source SFT, not the six-source SFT study. Scale85 adds FineMath exposure with web/code positions held approximately fixed, total 84.9986%; basicfilter changes only FineWeb selection at matched71.1500% total. Design/launch preparation; no measured new quality.
 
