@@ -134,3 +134,5 @@ Parallel mixtures authorized 2026-12-01: [design and execution gates](studies/pa
 [User-authorized six-source SFT scaling](studies/sft_scaling_2026-12-01.md): shared Web+Math+Code pretraining parent,384/768 new SFT updates,75.1937%/80.3869% total budget. Same new source proportions; fresh smoke/preparation gates; no measured new quality result.
 
 SFT revision02: user requested20% chat (up from9.75% proposal); task-source ratios preserved proportionally. Initial model/prep jobs cancelled pending; initial smoke stopped after105 allocated seconds, no new full model trained. Fresh smoke/prep/model IDs required.
+
+[SFT revision02 launch](launches/20261201-vagrawal-sftscale-02.json): smoke5167793 pending resources; prep5167794 then models5167795/5167796 pending dependencies. Chat20%, total budget75.1937%/80.3869%. 48 checks pass; no new training/evaluation result. Superseded first smoke interrupted at user request, evidence retained.

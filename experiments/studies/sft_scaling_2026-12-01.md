@@ -1,7 +1,7 @@
 # Six-source proportional SFT scaling
 
 Owner: vagrawal; separate user-authorized SFT study, 2026-12-01.
-Status: revised to20% chat at user request; first submission superseded before model/prep execution. No measured quality result.
+Status: revision02 submitted with20% chat; smoke5167793 -> prep5167794 -> SFT5167795/5167796. At submission smoke pending resources and descendants pending dependencies. First submission superseded before model/prep execution. No measured quality result.
 
 ## Hypothesis and controls
 

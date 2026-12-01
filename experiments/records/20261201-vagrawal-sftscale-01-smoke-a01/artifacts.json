@@ -1,0 +1,54 @@
+{
+  "base/data/codeparrot.spill/kept": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "base/data/finemath/manifest.json": {
+    "bytes": 1460,
+    "sha256": "bb08bfbcfbee4a3003aebd6f06c3f783090268c1e5be5ea23c8a2c6168bd2738"
+  },
+  "base/data/finemath/train/part_00000.parquet": {
+    "bytes": 130776462,
+    "sha256": "5da2026b68bd46a337d02c073174f00f4865c9a2b6fb8515030f2e3327cbd9e3"
+  },
+  "base/data/finemath/val/part_00000.parquet": {
+    "bytes": 4936127,
+    "sha256": "16d5bd0f9bbc2331c12cdb1affcb24c6eeb9140460e1eb231ede0d2593b7000c"
+  },
+  "environment.json": {
+    "bytes": 6297,
+    "sha256": "10ec830989c4968ac830baa381efcd8a46faf87ab71cda2951ab73419eab7fec"
+  },
+  "events.jsonl": {
+    "bytes": 2322,
+    "sha256": "9c867411ab236d84e18a6d452a90b49413c617aae64a09da22abf8b231037253"
+  },
+  "logs/flops-baseline.log": {
+    "bytes": 231,
+    "sha256": "a004d394cd7b805fd8a830064d3960cb9150d54e58ca2b12286607992d52cb37"
+  },
+  "logs/flops-small.log": {
+    "bytes": 231,
+    "sha256": "52a1e6ec71441fdd93b1d193e93c7a4ba49c73b4ac6f682596549e58d50feca8"
+  },
+  "logs/smoke.log": {
+    "bytes": 571,
+    "sha256": "ebc0eef6fbcfe223f1779536d68f2d3c8d8a02a175d20f0c2438c9fa684a8fbf"
+  },
+  "recipe.json": {
+    "bytes": 1807,
+    "sha256": "8b1c24e5a7ee1f134e733b42131044cdb9ff7206e754596886f54bd133282a17"
+  },
+  "run.json": {
+    "bytes": 6376,
+    "sha256": "954287951a8b492e2763b153b8a8018eaca4c0d36602f8b39d8b843f6a13ce88"
+  },
+  "source.tar": {
+    "bytes": 6164480,
+    "sha256": "d996a0cd70b5daa9c8eb23d1a5294b3b4fceb3e59ba0e4f187f880c75ba1fa6f"
+  },
+  "source_hashes.json": {
+    "bytes": 90526,
+    "sha256": "cc7667d03011ef9f15382d784d015e57d744828c3017f0651b33faf4eb79bef1"
+  }
+}

@@ -33,3 +33,17 @@ negative outcomes. Estimated runtime/storage and exact budget terms are in study
 Keep this file concise. Append history for every attempt, including failures;
 link detailed reviews and archives. Record dates and uncertainty; don't replace
 old results with the latest winner.
+
+## Revision02 submitted, 2026-12-01
+
+[Launch receipt](../launches/20261201-vagrawal-sftscale-02.json), source343a09f.
+Smoke5167793 pending resources -> prep5167794 pending dependency -> independent
+SFT jobs5167795 (384 updates) /5167796 (768 updates), both pending dependency.
+20% chat; task shares reduced proportionally; exact six-source allocation resolves
+after prep token profiling. 48 checks passed locally and pinned Kuma environment;
+both plans below nominal budget. Full new smoke not yet complete, and no new
+model-quality result exists. W&B online starts per attempt when scheduled.
+
+[Superseded smoke review](../records/20261201-vagrawal-sftscale-01-smoke-a01/review.md):
+user-directed cancellation,105 allocated GPU-seconds, before full-model training;
+three pending descendants cancelled with zero allocation. Evidence retained.
