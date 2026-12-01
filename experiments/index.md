@@ -101,3 +101,14 @@ retained. The replacement expands FineWeb 4 -> 8 shards at the same 5040-step
 compute target and enforces one source pass. Tokenizer bytes and SFT stay fixed.
 This changes corpus size and duration jointly relative to the baseline; it is
 not an isolated repetition-versus-diversity comparison.
+
+## Expanded-unique-data submission: 2026-12-01
+
+[Launch receipt](launches/20261201-vagrawal-fineweb8-01.json): source
+`78093b6`, branch `data/fineweb8-unique`. Smoke **5160634** running on `kl002`;
+eight-shard preparation/training pipeline **5160635** pending smoke success at
+submission check. Both use `cs-433` / `l40s` / `academic`, one GPU. All 32 tests
+passed locally and on Kuma. Planned 5040 steps / 2.642B tokens, 69.31% B;
+first-pass-only guard enabled, fixed tokenizer and baseline SFT. Preparation
+will measure actual unique counts and validate held-out/SFT/tokenizer identity.
+No new quality result is available; old cancelled model weights are not reused.
