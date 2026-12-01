@@ -8,6 +8,14 @@ from collections import Counter
 from scripts.experiments import ROOT,digest
 
 
+def read_conversations(path):
+    # JSONL records end at ASCII newlines; Unicode separators can occur in source text.
+    with Path(path).open("rb") as stream:
+        for line in stream:
+            if line.strip():
+                yield json.loads(line)
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',required=True);a=p.parse_args()
     import torch
@@ -17,8 +25,7 @@ def main():
     tokenizer=get_tokenizer();stats={};root=Path(get_base_dir())/'data/sft'
     for source,weight in [('gsm8k',4),('mbpp',8),('tinygsm',1),('smoltalk',1)]:
         c=Counter()
-        for line in (root/source/'train.jsonl').read_text().splitlines():
-            doc=json.loads(line)
+        for doc in read_conversations(root/source/'train.jsonl'):
             if 'messages' not in doc:doc={'messages':[{'role':'user','content':doc['question']},{'role':'assistant','content':doc['answer']}]}
             ids,mask=tokenizer.render_conversation(doc,max_tokens=10**9)
             c['unique_documents']+=1;c['full_tokens']+=len(ids);c['retained_tokens']+=min(len(ids),1025)
@@ -30,7 +37,7 @@ def main():
     node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='sft_data_generator_bos_bestfit')
     train,val,_=build_sft_mixture('gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1')
     ns=dict(torch=torch,args=SimpleNamespace(max_seq_len=1024,device_batch_size=32,num_iterations=-1),train_dataset=train,val_dataset=val,
-        ddp_rank=0,ddp_world_size=1,device=torch.device('cpu'),device_type='cpu',tokenizer=tokenizer,last_step=False,approx_progress=0.,current_epoch=1)
+        ddp_rank=0,ddp_world_size=1,grad_accum_steps=16,device=torch.device('cpu'),device_type='cpu',tokenizer=tokenizer,last_step=False,approx_progress=0.,current_epoch=1)
     exec(compile(ast.Module(body=[node],type_ignores=[]),str(source_path),'exec'),ns)
     loader=ns['sft_data_generator_bos_bestfit']('train');x,y=next(loader);c=Counter();step=0
     while not ns['last_step']:
