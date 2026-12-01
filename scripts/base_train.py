@@ -80,6 +80,8 @@ parser.add_argument("--scalar-lr", type=float, default=0.5, help="learning rate 
 parser.add_argument("--warmup-steps", type=int, default=40, help="number of steps for LR warmup")
 parser.add_argument("--warmdown-ratio", type=float, default=0.65, help="ratio of iterations for LR warmdown")
 parser.add_argument("--final-lr-frac", type=float, default=0.05, help="final LR as fraction of initial LR")
+parser.add_argument("--warmdown-shape", type=str, default="linear", choices=["linear", "sqrt"], help="LR warmdown shape: linear (default, original behaviour) or sqrt = 1-sqrt cooldown of Hagele et al. 2024 (arXiv:2405.18392). Same start, end and length; the Muon momentum schedule is unchanged")
+parser.add_argument("--grad-clip", type=float, default=0.0, help="clip the global gradient L2 norm to this value before the optimizer step (0 = off, the original behaviour). Single GPU, bf16/fp32 only")
 parser.add_argument("--resume-from-step", type=int, default=-1, help="resume training from this step (-1 = disable)")
 # Evaluation
 parser.add_argument("--eval-every", type=int, default=250, help="evaluate val bpb every N steps (-1 = disable)")
@@ -359,6 +361,13 @@ if resuming:
 scaler = torch.amp.GradScaler() if COMPUTE_DTYPE == torch.float16 else None
 if scaler is not None:
     print0("GradScaler enabled for fp16 training")
+clipped_steps = 0 # steps whose gradient norm exceeded --grad-clip (counted from this process start)
+if args.grad_clip > 0:
+    assert ddp_world_size == 1, "--grad-clip needs 1 GPU: gradients are averaged inside the optimizer step, so a per-rank norm is not the global norm"
+    assert scaler is None, "--grad-clip is not implemented for fp16 (GradScaler) training"
+    print0(f"Gradient clipping enabled: global L2 norm <= {args.grad_clip}")
+if args.warmdown_shape != "linear":
+    print0(f"LR warmdown shape: {args.warmdown_shape}")
 
 # -----------------------------------------------------------------------------
 # Initialize the DataLoaders for train/val
@@ -393,6 +402,9 @@ def get_lr_multiplier(it):
         return 1.0
     else:
         progress = (num_iterations - it) / warmdown_iters
+        if args.warmdown_shape == "sqrt":
+            # 1-sqrt cooldown: multiplier = 1 - sqrt(fraction of warmdown elapsed), rescaled to end at final_lr_frac
+            return args.final_lr_frac + (1 - args.final_lr_frac) * (1 - math.sqrt(1 - progress))
         return progress * 1.0 + (1 - progress) * args.final_lr_frac
 
 # Momentum scheduler for Muon optimizer (warms up to 0.97, warms down to 0.90 during LR warmdown)
@@ -534,6 +546,11 @@ while True:
         else:
             loss.backward()
         x, y, dataloader_state_dict = next(train_loader) # prefetch the next batch while the GPU is busy with forward/backward
+    if args.grad_clip > 0:
+        # gradients are averaged across ranks inside the optimizer step, so a local norm is the global one only on 1 GPU
+        grad_norm = torch.nn.utils.clip_grad_norm_(model.parameters(), args.grad_clip)
+        grad_norm_f = grad_norm.item()
+        clipped_steps += int(grad_norm_f > args.grad_clip)
     # step the optimizer
     lrm = get_lr_multiplier(step)
     muon_momentum = get_muon_momentum(step)
@@ -582,7 +599,8 @@ while True:
     else:
         eta_str = ""
     epoch = " ".join(f"{name}={s['epoch']}" for name, s in dataloader_state_dict["sources"].items())
-    print0(f"step {step:05d}/{num_iterations:05d} ({pct_done:.2f}%) | loss: {debiased_smooth_loss:.6f} | lrm: {lrm:.2f} | dt: {dt * 1000:.2f}ms | tok/sec: {tok_per_sec:,} | bf16_mfu: {mfu:.2f} | epoch: {epoch} | total time: {total_training_time/60:.2f}m{eta_str}")
+    clip_str = f" | grad_norm: {grad_norm_f:.3f} | clipped: {clipped_steps}" if args.grad_clip > 0 else ""
+    print0(f"step {step:05d}/{num_iterations:05d} ({pct_done:.2f}%) | loss: {debiased_smooth_loss:.6f} | lrm: {lrm:.2f} | dt: {dt * 1000:.2f}ms | tok/sec: {tok_per_sec:,} | bf16_mfu: {mfu:.2f} | epoch: {epoch} | total time: {total_training_time/60:.2f}m{eta_str}{clip_str}")
     if step % 100 == 0:
         log_data = {
             "step": step,

@@ -1,0 +1,28 @@
+{
+  "note": "pt01_d14_fullbudget: estimate, not a measured result. Pretraining 4936 steps at d14; SFT 85 steps is the baseline's one-pass estimate (reconcile with actual metadata).",
+  "models": {
+    "policy": {
+      "depth": 14,
+      "aspect_ratio": 64,
+      "head_dim": 128,
+      "max_seq_len": 1024,
+      "window_pattern": "L",
+      "vocab_size": 32768
+    }
+  },
+  "train": [
+    {
+      "model": "policy",
+      "stage": "pretraining",
+      "steps": 4936,
+      "batch_size": 512
+    },
+    {
+      "model": "policy",
+      "stage": "sft",
+      "steps": 85,
+      "batch_size": 512
+    }
+  ],
+  "data": []
+}
