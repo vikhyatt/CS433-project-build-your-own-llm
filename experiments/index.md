@@ -139,4 +139,4 @@ SFT revision02: user requested20% chat (up from9.75% proposal); task-source rati
 
 [New pretraining scale/filter study](studies/pretrain_scale_filter_2026-12-01.md): scale85 targeted math exposure at84.9986% total, basic FineWeb selection at matched71.15%; ORIGINAL85-step SFT remains fixed. Fresh smoke and filtered-capacity gates; launch preparation, no new scores.
 
-[Scale85/basicfilter launch](launches/20261201-vagrawal-pretrain-next-01.json): smoke5167940 pending priority; scale855167942 awaits smoke; filter-prep5167941 awaits smoke and filter model5167943 awaits prep. Two models, original85-step SFT, totals84.9986%/71.1500%;52 checks pass. No new quality result.
+[Scale85/basicfilter launch](launches/20261201-vagrawal-pretrain-next-01.json): smoke 5167940 pending priority; scale85 5167942 awaits smoke; filter-prep 5167941 awaits smoke and filter model5167943 awaits prep. Two models, original85-step SFT, totals84.9986%/71.1500%;52 checks pass. No new quality result.

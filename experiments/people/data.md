@@ -11,7 +11,7 @@ Highest measured final score: Web+Math+Code 14.060%; Web+Math leads math at 7.85
 
 ### Latest handoff
 
-**New authorized data study:** [scale85 and basic filtering](../studies/pretrain_scale_filter_2026-12-01.md). Both use original85-step four-source SFT, not the six-source SFT study. Scale85 adds FineMath exposure with web/code positions held approximately fixed, total84.9986%; basicfilter changes only FineWeb selection at matched71.1500% total. Design/launch preparation; no measured new quality.
+**New authorized data study:** [scale85 and basic filtering](../studies/pretrain_scale_filter_2026-12-01.md). Both use original85-step four-source SFT, not the six-source SFT study. Scale85 adds FineMath exposure with web/code positions held approximately fixed, total 84.9986%; basicfilter changes only FineWeb selection at matched71.1500% total. Design/launch preparation; no measured new quality.
 
 **Separate user-authorized SFT study:** [six-source scaling](../studies/sft_scaling_2026-12-01.md), owned by vagrawal under SFT rather than the fixed-SFT data track. Two horizons384/768 from the same Web+Math+Code pretraining parent. This does not alter historical data-study controls.
 
@@ -293,8 +293,8 @@ integration gate is an inference-only smoke using the exact saved policy.
 
 ## Scale85/basicfilter submitted, 2026-12-01
 
-[Launch receipt](../launches/20261201-vagrawal-pretrain-next-01.json), sourceaad8953.
-Smoke5167940 pending priority -> scale855167942 and filter-prep5167941;
+[Launch receipt](../launches/20261201-vagrawal-pretrain-next-01.json), source aad8953.
+Smoke5167940 pending priority -> scale85 5167942 and filter-prep 5167941;
 filter model5167943 awaits successful filter prep. All l40s/cs-433/academic,
 one GPU each, W&B online per recorded attempt. This is two full model experiments,
 one shared smoke and one data-only preparation. Full new smoke not yet complete.
@@ -302,6 +302,6 @@ one shared smoke and one data-only preparation. Full new smoke not yet complete.
 source/original training/packing/model/lockfile match control, original SFT flags
 match except parent step. Prior capacity-proof source fingerprints also match.
 No new model quality or filter retention/capacity measurement exists yet.
-Scale85 total84.9986% (web40/math33.85/code10 plus1.15 SFT),6200 updates;
-filter total71.1500%,5176 updates,4:2:1 source shares. Original85-step SFT only.
+Scale85 total 84.9986% (web40/math33.85/code10 plus1.15 SFT),6200 updates;
+filter total 71.1500%,5176 updates,4:2:1 source shares. Original85-step SFT only.
 Record both negative and positive outcomes; independent scientific review pending.
