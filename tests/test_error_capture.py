@@ -1,0 +1,15 @@
+import unittest
+from scripts.capture_eval import capture_rows
+
+class CaptureTests(unittest.TestCase):
+    def test_terminal_excluded_and_cap_exhaustion(self):
+        completions=[[[1,2]],[[3,4,5]], [[]]]
+        rows=capture_rows([[9],[9],[9]],['a','b','c'],completions,[4,3,0],[3,3],lambda ids:str(ids))
+        self.assertEqual([r['inferred_stop_reason'] for r in rows],['terminal_token','token_limit','no_generation_budget'])
+        self.assertEqual(completions,[[[1,2]],[[3,4,5]],[[]]])
+    def test_alignment_fails_closed(self):
+        with self.assertRaises(ValueError):capture_rows([[1]],['a'],[[[2]]],[3],[],str)
+    def test_samples_fail_closed(self):
+        with self.assertRaises(ValueError):capture_rows([[1]],['a'],[[[],[]]],[3],[1],str)
+
+if __name__=='__main__':unittest.main()

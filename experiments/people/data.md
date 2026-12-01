@@ -254,3 +254,17 @@ steps. More corpus and longer training are joint changes. Paired problem interva
 Slurm 5160635 allocated 6.735278 GPU-hours. No new run launched from this review.
 Live training: [web/math](https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-llm/runs/fs996d6j),
 [web/math/code](https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-llm/runs/hzabzwev).
+
+## Authorized answer forensics, 2026-12-01
+
+The user requested reasoning/instruction/format/difficulty diagnosis and authorized
+Kuma jobs if needed. Existing math answers discard raw reasoning and code fences
+are normalized away. Diagnostic recipe `20261201-vagrawal-erroraudit-01` captures
+unchanged official inference for both final step85 checkpoints, after a two-item
+inference smoke; re-executes saved code with original tests/sandbox; and profiles
+fixed SFT truncation and exact target-mask/padding counts without model training.
+No training/inference settings, prompts, protected code or original scores change.
+Raw replay drift is explicitly reported. Separate analysis checkout/base/archive;
+W&B online and pinned environment reused. CPU observer tests precede submission.
+Full training smoke is not rerun for these analysis-only wrappers; their relevant
+integration gate is an inference-only smoke using the exact saved policy.
