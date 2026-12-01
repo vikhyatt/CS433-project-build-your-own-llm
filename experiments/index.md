@@ -130,3 +130,5 @@ Parallel mixtures authorized 2026-12-01: [design and execution gates](studies/pa
 [2026-12-01 deduplication assessment](analysis/20261201-dedup/report.md): existing exact-dedup counts, unknown residual near/partial duplication, exposure-weighted profiling protocol and same-compute experiment requirements. Analysis only; no new corpus or training.
 
 [2026-12-01 answer forensics](analysis/20261201-answer-forensics/report.md): all 1276 original answers audited for parser/AST/difficulty properties, with curated semantic and degeneration examples. Full raw replay and all 582 original code executions reproduce without drift. Raw formatting is largely present; reasoning/contract failures dominate. Job 5166637 failed only in the SFT profiler; profile-only retry 5167029 completed. Supervision 74.31%, padding 1.334%; nominal SFT targets 78.90% chat /1.05% MBPP. No new training.
+
+[User-authorized six-source SFT scaling](studies/sft_scaling_2026-12-01.md): shared Web+Math+Code pretraining parent,384/768 new SFT updates,75.1937%/80.3869% total budget. Same new source proportions; fresh smoke/preparation gates; no measured new quality result.

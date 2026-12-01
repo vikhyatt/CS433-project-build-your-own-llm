@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "track": "sft",
+  "control": "20261201-vagrawal-webmathcode-01-data-a02",
+  "selection_rule": "Predeclare final SFT checkpoint only: step384 /step768. Original full official evaluation, all638, one GPU, batch256; report all outcomes including failures; no checkpoint cherry-picking. Independent review pending.",
+  "hypothesis": "Prepare all six catalog SFT sources and audit proportional occupied-position allocations before two authorized horizon comparisons.",
+  "changes": [
+    "User explicitly authorizes a separate SFT study from the fixed Web+Math+Code pretraining parent. No new pretraining or RL.",
+    "Preserve original GSM/MBPP/SmolTalk assets and tokenizer by hash. Add TinyGSM100K alias, MetaMathQA GSM-derived100K, Magicoder Python20K via unmodified standard pipeline. Reuse hash-pinned TinyGSM raw cache.",
+    "Resolve one common shuffled source pool with 20% headroom above768 updates. Target occupied-position shares: GSM5%, MBPP0.25%, TinyGSM25%, MetaMath35%, Magicoder25%, SmolTalk9.75%. Preserve all source text.",
+    "CPU observation of unchanged SFT generator must reproduce384/768 steps, all six sources, exact supervised/padding accounting, and source shares within2.5 percentage points. This is not a model-quality result."
+  ],
+  "inputs": [
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02/base/data/sft",
+      "destination": "data/sft",
+      "sha256": "b6bfa32605ada8e084801f72e77a9d3a2c0733a3cc8a39fa60966dbb416bdbd5",
+      "producer_run": "20261201-vagrawal-mixprep-01-prep-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02/base/tokenizer",
+      "destination": "tokenizer",
+      "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+      "producer_run": "20261201-vagrawal-mixprep-01-prep-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02"
+    },
+    {
+      "source": "/home/vagrawal/cs433-llm/archives/20261130-vagrawal-baseline-03-prep-a01/base/task_data/TinyGSM--TinyGSM",
+      "destination": "task_data/TinyGSM--TinyGSM",
+      "sha256": "4c36cb3f4972adbff7b979acd9902b4d9b01053c26f06f836db1d4c3aba7aa9a",
+      "producer_run": "20261130-vagrawal-baseline-03-prep-a01",
+      "uri": "file:///home/vagrawal/cs433-llm/archives/20261130-vagrawal-baseline-03-prep-a01"
+    }
+  ],
+  "stages": [
+    {
+      "name": "data",
+      "module": "scripts.prepare_data",
+      "distributed": false,
+      "args": [
+        "--config=configs/data/20261201-sftscale-six-v1.json",
+        "--only=tinygsm_scale,metamathqa,magicoder",
+        "--num-workers=8"
+      ]
+    },
+    {
+      "name": "source-profile-and-horizon-audit",
+      "module": "scripts.sft_scale_study",
+      "distributed": false,
+      "args": [
+        "resolve",
+        "--output={run_dir}/metrics/sft_allocation.json"
+      ]
+    }
+  ]
+}

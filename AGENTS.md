@@ -198,3 +198,22 @@ baseline SFT and fixed tokenizer. The code variant has ~70% pretraining plus
 Use independent checkouts per model and shared smoke/preparation gates. Reuse the
 pinned environment without syncing it while any job is running. Never change the
 active FineWeb-only checkout. Export failures and keep independent review pending.
+
+### User-authorized SFT scaling study, 2026-12-01
+
+The user explicitly authorizes Vikhyat (`vagrawal`) to run a separate SFT study
+from the fixed Web+Math+Code pretraining checkpoint at step5176. This overrides
+SFT-fixed restrictions **only for this study**; it does not redefine the data
+track. Read `experiments/studies/sft_scaling_2026-12-01.md`. Two new SFT lineages
+use384/768 updates (~5.19%/~10.39% B, total~75.19%/~80.39%). The old85-step SFT
+is not an ancestor. Use all six catalog sources with one shared, profiled mixture;
+never interpret epoch weights as compute shares. Standard pipeline builds new
+subsets, CPU data replay verifies source attribution/horizons before training,
+and a fresh full provided smoke at the exact executable commit gates preparation.
+Keep parent weights/optimizer/tokenizer, model/training code, baseline optimizer
+settings, schedule ratios and official evaluation unchanged. Changing the
+normalized LR horizon is intrinsic to duration scaling and must be disclosed.
+Only the two requested model jobs are authorized, with shared smoke/preparation.
+Do not add an unrequested sweep or claim a pure duration comparison against the
+old four-source85-step result. Final checkpoints are preselected; independent
+scientific review remains required.

@@ -11,6 +11,8 @@ Highest measured final score: Web+Math+Code 14.060%; Web+Math leads math at 7.85
 
 ### Latest handoff
 
+**Separate user-authorized SFT study:** [six-source scaling](../studies/sft_scaling_2026-12-01.md), owned by vagrawal under SFT rather than the fixed-SFT data track. Two horizons384/768 from the same Web+Math+Code pretraining parent. This does not alter historical data-study controls.
+
 **Answer forensics:** [saved-answer analysis](../analysis/20261201-answer-forensics/report.md).
 Both models produce parseable numbers on all 347 math items and the expected
 function on every syntactically valid code item. Syntax failures account for only

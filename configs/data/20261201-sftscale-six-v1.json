@@ -1,0 +1,31 @@
+{
+  "comment": "User-authorized SFT scaling; preserve existing GSM/MBPP/SmolTalk and original TinyGSM, add larger independent TinyGSM alias and catalog MetaMathQA/Magicoder subsets. No text rewriting.",
+  "sft": {
+    "gsm8k": {
+      "registry": "gsm8k"
+    },
+    "mbpp": {
+      "registry": "mbpp"
+    },
+    "smoltalk": {
+      "registry": "smoltalk",
+      "max_docs": 46000
+    },
+    "tinygsm": {
+      "registry": "tinygsm",
+      "max_docs": 21000
+    },
+    "tinygsm_scale": {
+      "registry": "tinygsm",
+      "max_docs": 100000
+    },
+    "metamathqa": {
+      "registry": "metamathqa",
+      "max_docs": 100000
+    },
+    "magicoder": {
+      "registry": "magicoder",
+      "max_docs": 20000
+    }
+  }
+}

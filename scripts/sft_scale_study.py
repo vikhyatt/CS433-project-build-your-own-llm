@@ -1,0 +1,193 @@
+"""Resolve and audit the authorized six-source SFT scaling study; training stays unmodified."""
+import argparse
+import ast
+import bisect
+from collections import Counter, defaultdict
+import copy
+import json
+import math
+from pathlib import Path
+from types import SimpleNamespace
+
+from scripts.experiments import ROOT, digest, load_recipe, tree_hash, verify
+from scripts.sft_forensics import read_conversations
+
+SOURCES = {'gsm8k': .05, 'mbpp': .0025, 'tinygsm_scale': .25,
+           'metamathqa': .35, 'magicoder': .25, 'smoltalk': .0975}
+HORIZONS = (384, 768)
+PARENT = '20261201-vagrawal-webmathcode-01-data-a02'
+PREP = '20261201-vagrawal-sftscale-01-prep-a01'
+TOK_HASH = 'a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db'
+
+
+def epoch_weight(lengths, target):
+    """Represent a token-sized source allocation using standard full epochs + prefix."""
+    total = sum(lengths)
+    if not total or not lengths: raise ValueError('Empty source')
+    full = int(target // total)
+    cumulative = [0]
+    for n in lengths: cumulative.append(cumulative[-1] + n)
+    prefix = bisect.bisect_left(cumulative, target - full * total)
+    if prefix == len(lengths): full += 1; prefix = 0
+    weight = full + ((prefix + .25) / len(lengths) if prefix else 0)
+    if weight <= 0: raise ValueError('Every source must be present')
+    return weight, full * total + cumulative[prefix]
+
+
+def audit_packing(mixture, tokenizer, horizons=HORIZONS):
+    """Observe the original CPU generator; __iter__ records only actually packed docs."""
+    import torch
+    from tasks.registry import build_sft_mixture
+    train, val, _ = build_sft_mixture(mixture)
+    current = [None]; packed = []
+    original_get = train.get_example
+    def get(index):
+        position = int(train.order[index]); j = bisect.bisect_right(train.starts, position) - 1
+        task = train.tasks[j]
+        while not hasattr(task, 'filepath'): task = task.task
+        current[0] = Path(task.filepath).parent.name
+        return original_get(index)
+    train.get_example = get
+    class ObservedTokens(list):
+        def __init__(self, ids, source, mask):
+            super().__init__(ids); self.source = source; self.targets = sum(mask)
+        def __iter__(self):
+            packed.append((self.source, len(self), self.targets))
+            return super().__iter__()
+    class Observer:
+        def get_bos_token_id(self): return tokenizer.get_bos_token_id()
+        def render_conversation(self, conversation, max_tokens):
+            ids, mask = tokenizer.render_conversation(conversation, max_tokens=max_tokens)
+            return ObservedTokens(ids, current[0], mask), mask
+    source = ROOT / 'scripts/chat_sft.py'
+    node = next(n for n in ast.parse(source.read_text()).body
+                if isinstance(n, ast.FunctionDef) and n.name == 'sft_data_generator_bos_bestfit')
+    ns = dict(torch=torch, args=SimpleNamespace(max_seq_len=1024, device_batch_size=32,
+              num_iterations=max(horizons)), train_dataset=train, val_dataset=val,
+              ddp_rank=0, ddp_world_size=1, grad_accum_steps=16, device=torch.device('cpu'),
+              device_type='cpu', tokenizer=Observer(), last_step=False,
+              approx_progress=0., current_epoch=1)
+    exec(compile(ast.Module(body=[node], type_ignores=[]), str(source), 'exec'), ns)
+    loader = ns['sft_data_generator_bos_bestfit']('train')
+    totals = Counter(); per_source = defaultdict(Counter); reports = {}
+    def fetch():
+        packed.clear(); xy = next(loader)
+        lengths = loader.gi_frame.f_locals['row_lengths']; i = 0; counts = defaultdict(Counter)
+        for length in lengths:
+            position = 0
+            while position < length:
+                name, n, labels = packed[i]; i += 1
+                counts[name]['conversations'] += 1
+                counts[name]['target_positions'] += n - (position == 0)
+                counts[name]['supervised_positions'] += labels
+                position += n
+            if position != length: raise ValueError('Observer row alignment failure')
+        if i != len(packed): raise ValueError('Observer conversation alignment failure')
+        return xy, counts, sum(1025 - n for n in lengths)
+    (x, y), counts, padding = fetch()
+    for step in range(1, max(horizons) + 1):
+        if ns['last_step']: raise ValueError('Mixture exhausted before requested horizon')
+        for micro in range(16):
+            totals['compute_positions'] += y.numel()
+            totals['supervised_positions'] += int((y != -1).sum())
+            totals['padding_positions'] += padding
+            for name, c in counts.items(): per_source[name].update(c)
+            if sum(c['supervised_positions'] for c in counts.values()) != int((y != -1).sum()):
+                raise ValueError('Observer loss-mask count mismatch')
+            (x, y), counts, padding = fetch()  # next prefetched batch is not counted
+        if step in horizons:
+            if totals['compute_positions'] != step * 512 * 1024: raise ValueError('Step budget mismatch')
+            if sum(c['target_positions'] for c in per_source.values()) + totals['padding_positions'] != totals['compute_positions']:
+                raise ValueError('Source/padding accounting mismatch')
+            if any(per_source[s]['conversations'] <= 0 for s in SOURCES):
+                raise ValueError('A required source is absent')
+            occupied = totals['compute_positions'] - totals['padding_positions']
+            shares = {s: per_source[s]['target_positions']/occupied for s in SOURCES}
+            if any(abs(shares[s] - SOURCES[s]) > .025 for s in SOURCES):
+                raise ValueError('Realized source allocation deviates by >2.5 percentage points')
+            reports[str(step)] = dict(totals=copy.deepcopy(dict(totals)),
+                per_source={s:dict(c) for s,c in per_source.items()}, occupied_position_shares=shares)
+            print('Packing audit:', step, shares, flush=True)
+    return reports
+
+
+def resolve(output):
+    from nanochat.common import get_base_dir
+    from nanochat.tokenizer import get_tokenizer
+    base = Path(get_base_dir()); tokenizer = get_tokenizer()
+    if tree_hash(base/'tokenizer') != TOK_HASH: raise ValueError('Fixed tokenizer mismatch')
+    stats={}; weights={}; nominal={}
+    # One common shuffled pool has 20% headroom beyond the longer run. Both jobs
+    # consume the same deterministic stream, differing only in horizon/LR progress.
+    pool_positions=max(HORIZONS)*512*1024*1.2
+    for name,share in SOURCES.items():
+        lengths=[]; c=Counter(); manifest=json.loads((base/'data/sft'/name/'manifest.json').read_text())
+        for doc in read_conversations(base/'data/sft'/name/'train.jsonl'):
+            if 'messages' not in doc: doc={'messages':[{'role':'user','content':doc['question']},{'role':'assistant','content':doc['answer']}]}
+            ids,mask=tokenizer.render_conversation(doc,max_tokens=10**9)
+            lengths.append(min(len(ids),1025)); c['unique_documents']+=1
+            c['truncated_documents']+=len(ids)>1025; c['full_targets']+=sum(mask[1:])
+            c['retained_targets']+=sum(mask[1:1025]);c['zero_retained_targets']+=not any(mask[1:1025])
+        weights[name],nominal[name]=epoch_weight(lengths,pool_positions*share)
+        stats[name]={**dict(c),'fingerprint':manifest['fingerprint'],'retained_tokens':sum(lengths)}
+        print('Profile:',name,stats[name],flush=True)
+    mixture=','.join(f'{s}:{w:.12f}' for s,w in weights.items())
+    report=dict(mixture=mixture,desired_occupied_position_shares=SOURCES,nominal_tokens=nominal,
+                source_profiles=stats,packing=audit_packing(mixture,tokenizer),
+                tokenizer_sha256=TOK_HASH,training_source_sha256=digest(ROOT/'scripts/chat_sft.py'),
+                limitations='CPU replay of unchanged generator, not a quality measurement. Source compute attribution uses occupied target positions with padding separate; attention spans packed conversations. Runtime checkpoint steps/ledger must also be verified.')
+    out=Path(output);out.parent.mkdir(parents=True,exist_ok=True)
+    with out.open('x') as f:json.dump(report,f,indent=2);f.write('\n')
+
+
+def make_recipe(prepared,archive,steps,out):
+    prepared,archive=Path(prepared),Path(archive);verify(prepared);verify(archive)
+    rec=json.loads((prepared/'run.json').read_text())
+    if rec['id']!=PREP or rec['status']!='executed' or digest(prepared/'artifacts.json')!=digest(archive/'artifacts.json'):
+        raise ValueError('Preparation is not successfully archived')
+    if rec['recipe']!=load_recipe(ROOT/'configs/experiments/20261201-vagrawal-sftscale-01-prep.json'):
+        raise ValueError('Unexpected preparation recipe')
+    source_hashes=json.loads((prepared/'source_hashes.json').read_text())
+    # Generated recipe commits may differ; all executable/protected inputs must match.
+    for name,h in source_hashes.items():
+        if name.endswith('.py') or name=='uv.lock' or name.startswith('data/val/'):
+            if digest(ROOT/name)!=h: raise ValueError('Executable/input drift: '+name)
+    allocation=json.loads((prepared/'metrics/sft_allocation.json').read_text())
+    if steps not in HORIZONS or str(steps) not in allocation['packing']:raise ValueError('Unaudited horizon')
+    template=load_recipe(ROOT/f'configs/experiments/20261201-vagrawal-sftscale-{steps}-template.json')
+    template['inputs']=[dict(source=str(archive/'base'/n),destination=n,
+        sha256=tree_hash(archive/'base'/n),producer_run=PREP,uri=archive.as_uri())
+        for n in ['data/sft','tokenizer']]
+    template['inputs']+=json.loads((ROOT/'configs/sft/20261201-parent-inputs.json').read_text())
+    for stage in template['stages']:
+        if stage['module']=='scripts.chat_sft':
+            stage['args']=[a.replace('--mixture=RESOLVED', '--mixture='+allocation['mixture']) for a in stage['args']]
+    with Path(out).open('x') as f:json.dump(template,f,indent=2);f.write('\n')
+
+
+def check_run(run_dir,steps):
+    run=Path(run_dir);meta_path=run/'base/chatsft_checkpoints'/run.name/f'meta_{steps:06d}.json'
+    meta=json.loads(meta_path.read_text());parent=json.loads((run/'base/base_checkpoints'/PARENT/'meta_005176.json').read_text())
+    from nanochat.compute import ledger_from_meta
+    actual=ledger_from_meta(meta);prior=ledger_from_meta(parent)
+    expected=prior['train_flops']+steps*512*1024*773851824
+    if meta['step']!=steps or not math.isclose(actual['train_flops'],expected,rel_tol=1e-12):raise ValueError('Actual SFT steps or lineage compute differs')
+    result=json.loads((run/'metrics/final.json').read_text())
+    if sum(s['n'] for s in result['summary']['subsets'].values())!=638:raise ValueError('Incomplete official evaluation')
+    report=dict(steps=steps,parent_step=5176,expected_cumulative_flops=expected,
+                selected_model_sha256=digest(meta_path.with_name(f'model_{steps:06d}.pt')),
+                status='mechanical checks passed; independent scientific review pending')
+    (run/'metrics/sft_execution_audit.json').write_text(json.dumps(report,indent=2)+'\n')
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(dest='command',required=True)
+    q=sub.add_parser('resolve');q.add_argument('--output',required=True)
+    q=sub.add_parser('recipe');q.add_argument('--prepared',required=True);q.add_argument('--archive',required=True);q.add_argument('--steps',type=int,required=True);q.add_argument('--out',required=True)
+    q=sub.add_parser('check');q.add_argument('--run-dir',required=True);q.add_argument('--steps',type=int,required=True)
+    a=p.parse_args()
+    if a.command=='resolve':resolve(a.output)
+    elif a.command=='recipe':make_recipe(a.prepared,a.archive,a.steps,a.out)
+    else:check_run(a.run_dir,a.steps)
+
+if __name__=='__main__':main()
