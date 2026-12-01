@@ -1,0 +1,28 @@
+{
+  "note": "Parallel webmath compute-allocation study. Pretraining source shares are defined on consumed packed rows; SFT unchanged. See configs/allocations/20261201-webmath-v1.json.",
+  "models": {
+    "policy": {
+      "depth": 12,
+      "aspect_ratio": 64,
+      "head_dim": 128,
+      "max_seq_len": 1024,
+      "window_pattern": "L",
+      "vocab_size": 32768
+    }
+  },
+  "train": [
+    {
+      "model": "policy",
+      "stage": "pretraining",
+      "steps": 5040,
+      "batch_size": 512
+    },
+    {
+      "model": "policy",
+      "stage": "sft",
+      "steps": 85,
+      "batch_size": 512
+    }
+  ],
+  "data": []
+}

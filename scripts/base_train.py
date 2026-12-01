@@ -60,6 +60,8 @@ parser.add_argument("--fp8-recipe", type=str, default="tensorwise", choices=["ro
 # Data
 parser.add_argument("--mixture", type=str, default="configs/mixtures/baseline.json", help="data mixture: json file, inline json, or 'source:weight,...'")
 parser.add_argument("--max-source-epochs", type=int, default=0, help="Stop before reading a source beyond this many passes (0 = unrestricted; validation unaffected)")
+parser.add_argument("--mixture-unit", choices=("encoded", "packed"), default="encoded", help="Source shares before packing (legacy) or equal-cost source-homogeneous packed rows")
+parser.add_argument("--repeat-sources", default="", help="Comma-separated sources allowed to cycle after all their catalog data are read; packed mode only")
 # Model architecture
 parser.add_argument("--depth", type=int, default=12, help="depth of the Transformer model")
 parser.add_argument("--aspect-ratio", type=int, default=64, help="model_dim = depth * aspect_ratio")
@@ -367,7 +369,15 @@ mixture = load_mixture(args.mixture)
 print0(f"Data mixture (token proportions): {format_mixture(mixture)}")
 print0(f"Training source pass limit: {args.max_source_epochs or 'unrestricted'}")
 dataloader_resume_state_dict = None if not resuming else meta_data["dataloader_state_dict"]
-train_loader = tokenizing_distributed_data_loader_with_state_bos_bestfit(tokenizer, args.device_batch_size, args.max_seq_len, split="train", mixture=mixture, device=device, resume_state_dict=dataloader_resume_state_dict, max_source_epochs=args.max_source_epochs)
+if args.mixture_unit == "packed":
+    from nanochat.compute_mixture import compute_mixture_loader
+    train_loader = compute_mixture_loader(tokenizer, args.device_batch_size, args.max_seq_len, mixture,
+        device=device, resume_state_dict=dataloader_resume_state_dict, max_source_epochs=args.max_source_epochs,
+        repeat_sources=tuple(n for n in args.repeat_sources.split(",") if n))
+else:
+    if args.repeat_sources:
+        raise ValueError("--repeat-sources requires --mixture-unit=packed")
+    train_loader = tokenizing_distributed_data_loader_with_state_bos_bestfit(tokenizer, args.device_batch_size, args.max_seq_len, split="train", mixture=mixture, device=device, resume_state_dict=dataloader_resume_state_dict, max_source_epochs=args.max_source_epochs)
 build_val_loader = lambda: tokenizing_distributed_data_loader_bos_bestfit(tokenizer, args.device_batch_size, args.max_seq_len, split="val", mixture=mixture, device=device)
 x, y, dataloader_state_dict = next(train_loader) # kick off load of the very first batch of data
 
@@ -432,6 +442,10 @@ else:
     smooth_train_loss = loop_state["smooth_train_loss"]
     total_training_time = loop_state["total_training_time"]
 
+consumed_source_tokens = None
+if args.mixture_unit == "packed":
+    consumed_source_tokens = dict(meta_data["source_tokens_consumed"]) if resuming else {name:0 for name,_ in mixture}
+
 # Figure out the needed gradient accumulation micro-steps to reach the desired total batch size per step
 tokens_per_fwdbwd = args.device_batch_size * args.max_seq_len # tokens per iteration for a single rank
 world_tokens_per_fwdbwd = tokens_per_fwdbwd * ddp_world_size # total tokens per iteration for all ranks
@@ -485,12 +499,16 @@ while True:
             print0(tokenizer.decode(sample[0]))
         model.train()
 
+    if consumed_source_tokens is not None and sum(consumed_source_tokens.values()) != total_batch_size * step:
+        raise ValueError("Consumed source-token ledger differs from completed updates")
+
     # save checkpoint: at the end of the run, or every save_every steps, except at the first step or the resume step
     if last_step or (step > 0 and step != args.resume_from_step and args.save_every > 0 and step % args.save_every == 0):
         ledger = ledger_add_stage(ledger_from_meta({"compute_ledger": parent_ledger}), "base_train", flops_so_far,
                                   run=args.run, model_tag=output_dirname, step=step, tokens=total_batch_size * step,
                                   mixture=dict(mixture), init_from=args.init_from,
-                                  data={"pretrain": fingerprints([name for name, _ in mixture], "pretrain")})
+                                  data={"pretrain": fingerprints([name for name, _ in mixture], "pretrain")},
+                                  **({"source_tokens":dict(consumed_source_tokens), "mixture_unit":"packed"} if consumed_source_tokens is not None else {}))
         save_checkpoint(
             checkpoint_dir,
             step,
@@ -506,6 +524,7 @@ while True:
                 "batch_size": batch_size, # sequences per step
                 "total_batch_size": total_batch_size, # tokens per step
                 "dataloader_state_dict": dataloader_state_dict,
+                **({"source_tokens_consumed":dict(consumed_source_tokens)} if consumed_source_tokens is not None else {}),
                 "mixture": dict(mixture),
                 "compute_ledger": ledger, # cumulative training compute of this checkpoint (incl. parents)
                 "parent_ledger": parent_ledger, # compute of the parent checkpoint (needed to resume)
@@ -527,7 +546,11 @@ while True:
     # evaluate the gradient
     synchronize()
     t0 = time.time()
+    step_source_tokens = {name:0 for name,_ in mixture} if consumed_source_tokens is not None else None
     for micro_step in range(grad_accum_steps):
+        if step_source_tokens is not None:
+            for name,tokens in dataloader_state_dict["batch_source_tokens"].items():
+                step_source_tokens[name] += tokens
         loss = model(x, y)
         train_loss = loss.detach() # for logging
         loss = loss / grad_accum_steps # each .backward() is a grad sum => normalize loss here
@@ -557,6 +580,9 @@ while True:
         scaler.update()
     else:
         optimizer.step()
+    if consumed_source_tokens is not None:
+        for name,tokens in step_source_tokens.items():
+            consumed_source_tokens[name] += tokens
     model.zero_grad(set_to_none=True)
     train_loss_f = train_loss.item() # .item() is a CPU-GPU sync point
     synchronize()
@@ -597,6 +623,11 @@ while True:
             "train/mfu": mfu,
             **{f"train/epoch/{name}": s["epoch"] for name, s in dataloader_state_dict["sources"].items()},
         }
+        if consumed_source_tokens is not None:
+            log_data["train/completed_updates"] = step + 1
+            for name,tokens in consumed_source_tokens.items():
+                log_data[f"train/source_tokens/{name}"] = tokens
+                log_data[f"train/source_budget_percent/{name}"] = 100 * tokens * num_flops_per_token / TOTAL_BUDGET_FLOPS
         wandb_run.log(log_data)
 
     # state update

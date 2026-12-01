@@ -7,13 +7,19 @@
 #   bash runs/smoke_cpu.sh
 # =============================================================================
 set -e
+REUSE_ENVIRONMENT=0
+if [ "${1:-}" = --reuse-environment ]; then REUSE_ENVIRONMENT=1; shift; fi
 export NANOCHAT_BASE_DIR="${NANOCHAT_BASE_DIR:-$HOME/.cache/nanochat_smoke}"
 mkdir -p "$NANOCHAT_BASE_DIR"
-command -v uv &> /dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
 PROJECT_ENV="${UV_PROJECT_ENVIRONMENT:-.venv}"
-[ -d "$PROJECT_ENV" ] || uv venv "$PROJECT_ENV"
-# the CPU build of PyTorch on a laptop; on a GPU machine keep the CUDA build (the cpu and gpu extras replace each other)
-if command -v nvidia-smi &> /dev/null; then uv sync --frozen --extra gpu; else uv sync --frozen --extra cpu; fi
+if [ "$REUSE_ENVIRONMENT" = 1 ]; then
+    test -x "$PROJECT_ENV/bin/python"
+    echo 'Reusing the pinned environment without dependency synchronization.'
+else
+    command -v uv &> /dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
+    [ -d "$PROJECT_ENV" ] || uv venv "$PROJECT_ENV"
+    if command -v nvidia-smi &> /dev/null; then uv sync --frozen --extra gpu; else uv sync --frozen --extra cpu; fi
+fi
 source "$PROJECT_ENV/bin/activate"
 PRETRAIN_RUN=dummy
 SFT_RUN=dummy

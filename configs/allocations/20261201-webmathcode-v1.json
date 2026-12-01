@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "track": "data",
+  "control": "20261130-vagrawal-baseline-04-baseline-a01",
+  "pretraining_steps": 5176,
+  "batch_size": 512,
+  "sequence_len": 1024,
+  "source_weights": {
+    "fineweb": 4,
+    "finemath": 2,
+    "codeparrot": 1
+  },
+  "requested_source_budget_percent": {
+    "fineweb": 40,
+    "finemath": 20,
+    "codeparrot": 10
+  },
+  "source_row_tolerance": 1,
+  "allow_repeat_after_catalog_exhaustion": [
+    "codeparrot"
+  ],
+  "pretraining_flops": 2100013061124390912,
+  "sft_flops": 34486304133611520,
+  "total_flops": 2134499365258002432,
+  "total_budget_percent": 71.14997884193342,
+  "planned_gpu_hours": [
+    5,
+    5.75
+  ],
+  "initialization": "random; no parent policy import",
+  "selection": "final SFT checkpoint only",
+  "plan": "configs/plans/20261201-webmathcode-v1.json",
+  "mixture": "configs/mixtures/20261201-webmathcode-v1.json",
+  "hypothesis": "At ~71.15% total model compute, allocate ~40% B to FineWeb, 20% to FineMath and 10% to CodeParrot, then baseline SFT, to test math/code specialization tradeoffs.",
+  "limitations": [
+    "Packed source-homogeneous rows are used to realize compute proportions. Single-source packing is unit-tested identical to baseline; cross-source document packing boundaries differ.",
+    "Same d12, optimizer, normalized LR schedule rule and baseline SFT. Total pretraining horizon differs from the measured baseline.",
+    "The second study is ~71.15%, rather than exactly iso-FLOP with ~69.31% runs, because the requested 40+20+10 excludes the unchanged SFT cost.",
+    "CodeParrot may cycle only after all ten available catalog shards are read; record actual epochs. FineWeb and FineMath are first-pass guarded."
+  ]
+}

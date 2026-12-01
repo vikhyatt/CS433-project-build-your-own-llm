@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "track": "data",
+  "hypothesis": "Prepare immutable domain datasets once for two parallel compute-allocation experiments, preserving the fixed tokenizer and baseline SFT assets.",
+  "control": "20261130-vagrawal-baseline-04-baseline-a01",
+  "changes": [
+    "Reuse original four-shard FineWeb/SFT data and tokenizer by hash; import raw FineMath/CodeParrot cached first shards; build only FineMath-4+ (32 shards) and CodeParrot-clean (all 10 catalog shards) through the fixed pipeline."
+  ],
+  "selection_rule": "Both domain source builds finish with exact declared shard counts, unchanged tokenizer/SFT/FineWeb fingerprints, and archived inputs. No model-quality selection occurs in this preparation.",
+  "inputs": [
+    {
+      "source": "/scratch/vagrawal/cs433-llm/attempts/20261130-vagrawal-baseline-03-prep-a01/base/data",
+      "destination": "data",
+      "sha256": "1c77eca30d53f268e76a9a8fe66382d77882d1ebdd506ed832482d2b011a90e0",
+      "producer_run": "20261130-vagrawal-baseline-03-prep-a01",
+      "uri": "file:///home/vagrawal/cs433-llm/archives/20261130-vagrawal-baseline-03-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/attempts/20261130-vagrawal-baseline-03-prep-a01/base/tokenizer",
+      "destination": "tokenizer",
+      "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+      "producer_run": "20261130-vagrawal-baseline-03-prep-a01",
+      "uri": "file:///home/vagrawal/cs433-llm/archives/20261130-vagrawal-baseline-03-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-fineweb8-01-smoke-a01/base/raw/HuggingFaceTB--finemath",
+      "destination": "raw/HuggingFaceTB--finemath",
+      "sha256": "918ea6ffd9a195af2d860887ece3d92394f005b44b7540f4d326265c7b17b290",
+      "producer_run": "20261201-vagrawal-fineweb8-01-smoke-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-fineweb8-01-smoke-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-fineweb8-01-smoke-a01/base/raw/codeparrot--codeparrot-clean",
+      "destination": "raw/codeparrot--codeparrot-clean",
+      "sha256": "b038b2be5146adb3aa711528cb0d8ec2938626c5f721fdd35af0db467dd5a5df",
+      "producer_run": "20261201-vagrawal-fineweb8-01-smoke-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-fineweb8-01-smoke-a01"
+    }
+  ],
+  "stages": [
+    {
+      "name": "data",
+      "module": "scripts.prepare_data",
+      "distributed": false,
+      "args": [
+        "--config=configs/data/20261201-math-code-v1.json",
+        "--only=finemath,codeparrot",
+        "--num-workers=8"
+      ]
+    }
+  ]
+}

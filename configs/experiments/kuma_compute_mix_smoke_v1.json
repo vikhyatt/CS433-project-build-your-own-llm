@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "track": "smoke",
+  "hypothesis": "Validate packed-row compute shares, completed-update counters, unchanged model/evaluation and environment reuse before concurrent mixture studies.",
+  "control": "none: diagnostic tiny-model run, never a submission candidate",
+  "changes": [
+    "Enable --mixture-unit=packed, first-pass guard, and reuse the already-pinned shared environment without syncing dependencies. Audit actual source counts after the original end-to-end smoke.",
+    "Import canonical immutable first-shard raw caches by hash, avoiding repeated domain downloads. Smoke tokenizer remains diagnostic only."
+  ],
+  "selection_rule": "Both official FLOP checks pass at the default 5% threshold and all original smoke commands succeed; scores remain diagnostic.",
+  "inputs": [
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-fineweb8-01-smoke-a01/base/raw/HuggingFaceTB--finemath",
+      "destination": "raw/HuggingFaceTB--finemath",
+      "sha256": "918ea6ffd9a195af2d860887ece3d92394f005b44b7540f4d326265c7b17b290",
+      "producer_run": "20261201-vagrawal-fineweb8-01-smoke-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-fineweb8-01-smoke-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-fineweb8-01-smoke-a01/base/raw/codeparrot--codeparrot-clean",
+      "destination": "raw/codeparrot--codeparrot-clean",
+      "sha256": "b038b2be5146adb3aa711528cb0d8ec2938626c5f721fdd35af0db467dd5a5df",
+      "producer_run": "20261201-vagrawal-fineweb8-01-smoke-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-fineweb8-01-smoke-a01"
+    }
+  ],
+  "stages": [
+    {
+      "name": "flops-small",
+      "module": "scripts.check_flops",
+      "distributed": false,
+      "args": [
+        "--depth=4",
+        "--max-seq-len=256"
+      ]
+    },
+    {
+      "name": "flops-baseline",
+      "module": "scripts.check_flops",
+      "distributed": false,
+      "args": [
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "smoke",
+      "module": "scripts.kuma_smoke",
+      "distributed": false,
+      "args": [
+        "--max-source-epochs=1",
+        "--mixture-unit=packed",
+        "--reuse-environment",
+        "--allocation-audit-output={run_dir}/metrics/source_allocation.json"
+      ]
+    }
+  ]
+}

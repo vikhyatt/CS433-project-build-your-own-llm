@@ -22,7 +22,7 @@ Existing tokenizer/SFT stay fixed; no cancelled weights are reused.
   match, but the headline score is not reproduced. Math and MBPP remain weak.
 - Held-out web loss is still improving late; no completed source repeat observed.
   This motivates the user-authorized 5040-step exposure study, with all other
-  training/evaluation settings fixed. More unique documents are not being added.
+  training/evaluation settings fixed. The replacement eight-shard study adds unique documents; see its override below.
 - User accepted scratch bulk storage on 2026-12-01. Retain home/Git logs and compact
   records; scratch weights/data are temporary and not backed up. Existing home
   backups remain unchanged. New run status is recorded in its launch receipt.
@@ -175,3 +175,13 @@ passed locally and on Kuma. Planned 5040 steps / 2.642B tokens, 69.31% B;
 first-pass-only guard enabled, fixed tokenizer and baseline SFT. Preparation
 will measure actual unique counts and validate held-out/SFT/tokenizer identity.
 No new quality result is available; old cancelled model weights are not reused.
+
+## Authorized parallel mixtures, 2026-12-01
+
+[Predeclared study](../studies/parallel_mixtures_2026-12-01.md): two additional
+random-initialized models use original FineWeb four shards, FineMath 32 shards,
+and (code variant only) all ten catalog CodeParrot shards. Packed compute shares:
+web/math 34.08%/34.08% plus baseline SFT =69.31%; web/math/code 40%/20%/10%
+plus baseline SFT =71.15%. Shared smoke and preparation gate both model jobs;
+separate checkouts protect the active eight-shard comparator. Results pending.
+No improvement claim; source-accounting tests are infrastructure evidence only.

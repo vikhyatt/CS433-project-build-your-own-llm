@@ -183,3 +183,18 @@ exhausted. Validation may still cycle. This jointly changes available corpus and
 exposure versus the baseline, so do not attribute results solely to data diversity.
 A new guard-enabled end-to-end smoke precedes preparation and model training;
 the generated prepared-input recipe is committed between recorders only.
+
+### Authorized parallel mixture study, 2026-12-01
+
+Read `experiments/studies/parallel_mixtures_2026-12-01.md` and the immutable
+`configs/allocations/20261201-{webmath,webmathcode}-v1.json` before touching these
+jobs. User authorized two additional random-initialized models, not a sweep.
+Both use original FineWeb four shards and FineMath 32 shards; code variant uses
+all ten catalog CodeParrot shards. Use packed-row compute shares, never interpret
+these weights as dataset percentages. FineWeb/FineMath must remain first-pass
+only; only CodeParrot may repeat after exhausting its full catalog pool. Keep
+baseline SFT and fixed tokenizer. The code variant has ~70% pretraining plus
+~1.15% SFT, explicitly ~71.15% total. Run the source-allocation audit before SFT.
+Use independent checkouts per model and shared smoke/preparation gates. Reuse the
+pinned environment without syncing it while any job is running. Never change the
+active FineWeb-only checkout. Export failures and keep independent review pending.

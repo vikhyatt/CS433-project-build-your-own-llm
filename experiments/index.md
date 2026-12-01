@@ -112,3 +112,5 @@ passed locally and on Kuma. Planned 5040 steps / 2.642B tokens, 69.31% B;
 first-pass-only guard enabled, fixed tokenizer and baseline SFT. Preparation
 will measure actual unique counts and validate held-out/SFT/tokenizer identity.
 No new quality result is available; old cancelled model weights are not reused.
+
+Parallel mixtures authorized 2026-12-01: [design and execution gates](studies/parallel_mixtures_2026-12-01.md). No measured scores yet.

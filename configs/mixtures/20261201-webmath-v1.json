@@ -1,0 +1,7 @@
+{
+  "comment": "Weights apply to equal-cost source-homogeneous pretraining rows; baseline tokenizer and SFT unchanged.",
+  "sources": {
+    "fineweb": 1,
+    "finemath": 1
+  }
+}

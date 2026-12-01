@@ -103,7 +103,7 @@ def main():
                     dashboard.summary[f"budget/{name}"] = value
             evidence = wandb.Artifact(args.id, type="experiment-evidence", metadata={"execution_exit_code": code})
             for name in ("run.json", "recipe.json", "artifacts.json", "environment.json", "events.jsonl",
-                         "metrics/final.json", "metrics/final_outputs.jsonl"):
+                         "metrics/final.json", "metrics/final_outputs.jsonl", "metrics/source_allocation.json"):
                 path = run_dir / name
                 if path.exists():
                     evidence.add_file(str(path), name=name)
