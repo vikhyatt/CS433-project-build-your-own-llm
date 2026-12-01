@@ -2,12 +2,12 @@
 
 Owner: **Vikhyat Agrawal**. Stable owner slug: `vagrawal`.
 Scope: pretraining data; see [ownership contract](../baseline.md).
-Last updated: 2026-11-30. No training result has been measured yet.
+Last updated: 2026-11-30. Baseline 20261130-vagrawal-baseline-04-baseline-a01 has been measured; independent review pending.
 
 ## Current findings
 
-No measured findings. Shared control: pending first verified baseline.
-Best supported variant: none. Exploration compute / GPU-hours: not measured.
+Measured baseline: `20261130-vagrawal-baseline-04-baseline-a01`. Shared control promotion awaits independent review.
+Best supported variant: baseline only. See the linked analysis for training compute; record scheduler GPU-hours separately.
 
 ## Experiment history
 
@@ -30,8 +30,7 @@ old results with the latest winner.
 See [cluster runbook](../kuma.md) and [study plan](../studies/data_scaling_2026-11-30.md).
 First: debug smoke, exact baseline data/tokenizer preparation, baseline model and
 full official evaluation, all under `cs-433` / `l40s` / `academic` and logged to
-W&B. Next: 2x pretraining exposure, conditional on baseline findings. No scores
-or training-quality conclusions are available until those jobs finish.
+W&B. Next: 2x pretraining exposure, conditional on baseline findings. The baseline's measured result and pending review are linked below.
 
 Submission snapshot: [launch receipt](../launches/20261130-vagrawal-baseline-01.json).
 Smoke `5134410` and dependent baseline `5134411` were accepted by Slurm on
@@ -121,3 +120,8 @@ cache could avoid repeated tokenization, but speedup and corpus token counts
 are not measured; preserve baseline execution and benchmark any future cache
 with equivalence checks. Data source selection/filter/mixture may change within
 the catalog, so cache identity must include source and tokenizer hashes.
+## Measured baseline: 20261130-vagrawal-baseline-04-baseline-a01
+
+[Audited result](../records/20261130-vagrawal-baseline-04-baseline-a01/analysis.md): final 5.965%; lineage training 1.056904e+18 FLOPs. Independent review pending.
+
+Next: review the saved outputs, validation-loss trend and source repetition, then evaluate the predeclared 2x-exposure study.
