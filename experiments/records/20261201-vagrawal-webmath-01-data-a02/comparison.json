@@ -1,0 +1,11 @@
+{
+  "control": "20261130-vagrawal-baseline-04-baseline-a01",
+  "final_change_percentage_points": 7.235609628466771,
+  "subset_change_percentage_points": {
+    "code/mbpp_easy": 1.098901098901099,
+    "code/python_math": 16.499999999999996,
+    "math/arithmetic": 2.5,
+    "math/gsm8k_easy": 8.843537414965986
+  },
+  "status": "awaiting independent review; inspect paired saved answers before interpretation"
+}

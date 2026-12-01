@@ -7,9 +7,18 @@ Last updated: 2026-12-01. Baseline 20261130-vagrawal-baseline-04-baseline-a01 ha
 ## Current findings
 
 Measured baseline: `20261130-vagrawal-baseline-04-baseline-a01`. Shared control promotion awaits independent review.
-Highest measured final score: FineWeb-8 8.371%; independent review pending. Total allocated GPU time through baseline-04: 3.92056 hours.
+Highest measured final score: Web+Math+Code 14.060%; Web+Math leads math at 7.852% family score. Independent review pending. Total allocated GPU time through baseline-04: 3.92056 hours.
 
 ### Latest handoff
+
+**Completed mixtures:** [full report](../analysis/20261201-mixtures/report.md).
+Web+Math **13.201%**, Web+Math+Code **14.060%**, versus FineWeb-8 8.371%.
+Both improve every subset against the web-only scale run; actual budgets 69.31%
+and 71.15%. Source allocations match plans; all sources stayed in epoch 1.
+Web+Math leads math; code-including recipe leads code/overall. Their 0.859 pp
+overall gap is inconclusive (paired-problem interval -2.19..+3.86 pp, excluding
+training variability). Same tokenizer/model/SFT and full 638 official evaluation.
+Final SFT step 85 selected for both; independent review pending.
 
 **Deduplication assessment:** [evidence and audit plan](../analysis/20261201-dedup/report.md).
 The standard pipeline already removed whitespace-normalized whole-document
@@ -36,7 +45,7 @@ and a problem-level bootstrap do not establish training repeatability. Preserve
 the observed score/loss changes; await the current mixtures before further web
 scaling. [Revised assessment](../analysis/20261201-fineweb8/report.md).
 
-**Current launch:** [parallel mixture retry 02](../launches/20261201-vagrawal-parallel-mixtures-02.json). Smoke 5162776 -> shared prep 5162777 -> independent model jobs 5162778 (web/math) and 5162779 (web/math/code). Attempt suffix a02; smoke passed in 5m30s, shared prep released, model results pending. First smoke failed on metric-directory creation; fixed with a regression test (41 tests pass in the pinned environment). Eight-shard job 5160635 completed: 8.371% final (+2.406 pp). Shared prep 5162777 completed; both mixture model jobs are training. [Study](../studies/parallel_mixtures_2026-12-01.md).
+**Current launch:** [parallel mixture retry 02](../launches/20261201-vagrawal-parallel-mixtures-02.json). Smoke 5162776 -> shared prep 5162777 -> independent model jobs 5162778 (web/math) and 5162779 (web/math/code). Attempt suffix a02; smoke passed in 5m30s, shared prep released, model results pending. First smoke failed on metric-directory creation; fixed with a regression test (41 tests pass in the pinned environment). Eight-shard job 5160635 completed: 8.371% final (+2.406 pp). Shared prep 5162777 completed; both mixture model jobs completed successfully (13.201% and 14.060%). [Study](../studies/parallel_mixtures_2026-12-01.md).
 
 **Earlier user decision:** replace the interrupted fixed-corpus run with
 `20261201-vagrawal-fineweb8-01`: eight shards, 5040 steps, first pass only.

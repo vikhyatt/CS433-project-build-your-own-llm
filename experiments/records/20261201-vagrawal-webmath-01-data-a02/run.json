@@ -1,0 +1,484 @@
+{
+  "version": 1,
+  "id": "20261201-vagrawal-webmath-01-data-a02",
+  "recipe": {
+    "version": 1,
+    "owner": "vagrawal",
+    "track": "data",
+    "hypothesis": "At the same ~69.31% total model compute as the FineWeb-only scale study, replacing half the pretraining compute with FineMath improves math transfer; code may regress.",
+    "control": "20261130-vagrawal-baseline-04-baseline-a01",
+    "changes": [
+      "User-authorized interleaved pretraining compute allocation, not dataset percentages. Allocation plan: configs/allocations/20261201-webmath-v1.json",
+      "Source-homogeneous BOS/best-fit/cropped rows realize source compute shares within one row. Completed-update counters exclude prefetch and are stored in checkpoint ledger and W&B.",
+      "FineWeb uses the original four-shard baseline source; FineMath-4+ uses 32 shards; CodeParrot uses all ten catalog shards when present. FineWeb/FineMath first-pass guarded; CodeParrot can repeat only after catalog exhaustion.",
+      "Fresh random initialization. Same architecture, optimizer settings, normalized LR schedule rule, fixed tokenizer, baseline SFT and official full evaluation. SFT source step follows the declared pretraining horizon.",
+      "Temporary scratch bulk archives, home/Git compact evidence. Separate source checkout per concurrently running experiment; shared pinned environment is reused without dependency installation."
+    ],
+    "selection_rule": "Use the final SFT checkpoint for the initial control. Later checkpoint sweeps must predeclare candidate steps, select highest full validation final_score, break ties by lower cumulative FLOPs then earlier step.",
+    "inputs": [
+      {
+        "source": "/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-mixprep-01-prep-a02/base/data",
+        "destination": "data",
+        "sha256": "11a46ac55991ab20d4a20073a44f927e4a9a3a76f260566d74fe89e9642eeae5",
+        "producer_run": "20261201-vagrawal-mixprep-01-prep-a02",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-mixprep-01-prep-a02/base/tokenizer",
+        "destination": "tokenizer",
+        "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+        "producer_run": "20261201-vagrawal-mixprep-01-prep-a02",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02"
+      }
+    ],
+    "stages": [
+      {
+        "name": "budget",
+        "module": "scripts.experiment_budget",
+        "distributed": false,
+        "args": [
+          "--plan=configs/plans/20261201-webmath-v1.json"
+        ]
+      },
+      {
+        "name": "budget-detail",
+        "module": "scripts.plan_budget",
+        "distributed": false,
+        "args": [
+          "--plan=configs/plans/20261201-webmath-v1.json"
+        ]
+      },
+      {
+        "name": "flops",
+        "module": "scripts.check_flops",
+        "distributed": false,
+        "args": [
+          "--depth=12",
+          "--aspect-ratio=64",
+          "--head-dim=128",
+          "--max-seq-len=1024",
+          "--window-pattern=L"
+        ]
+      },
+      {
+        "name": "pretrain",
+        "module": "scripts.base_train",
+        "distributed": true,
+        "args": [
+          "--depth=12",
+          "--aspect-ratio=64",
+          "--head-dim=128",
+          "--max-seq-len=1024",
+          "--window-pattern=L",
+          "--mixture=configs/mixtures/20261201-webmath-v1.json",
+          "--num-iterations=5040",
+          "--batch-size=512",
+          "--device-batch-size=32",
+          "--embedding-lr=0.3",
+          "--unembedding-lr=0.008",
+          "--matrix-lr=0.02",
+          "--scalar-lr=0.5",
+          "--weight-decay=0.28",
+          "--warmup-steps=40",
+          "--warmdown-ratio=0.65",
+          "--final-lr-frac=0.05",
+          "--eval-every=250",
+          "--eval-tokens=10485760",
+          "--sample-every=2000",
+          "--save-every=250",
+          "--resume-from-step=-1",
+          "--device-type=cuda",
+          "--model-tag={run_id}",
+          "--run={run_id}-pretrain",
+          "--mixture-unit=packed",
+          "--max-source-epochs=1"
+        ]
+      },
+      {
+        "name": "source-allocation",
+        "module": "scripts.check_source_allocation",
+        "distributed": false,
+        "args": [
+          "--run-dir={run_dir}",
+          "--allocation=configs/allocations/20261201-webmath-v1.json",
+          "--output={run_dir}/metrics/source_allocation.json"
+        ]
+      },
+      {
+        "name": "sft",
+        "module": "scripts.chat_sft",
+        "distributed": true,
+        "args": [
+          "--source=base",
+          "--model-tag={run_id}",
+          "--model-step=5040",
+          "--output-tag={run_id}",
+          "--load-optimizer=1",
+          "--mixture=gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1",
+          "--num-iterations=-1",
+          "--max-seq-len=1024",
+          "--batch-size=512",
+          "--device-batch-size=32",
+          "--embedding-lr=0.3",
+          "--unembedding-lr=0.008",
+          "--matrix-lr=0.02",
+          "--init-lr-frac=0.8",
+          "--warmup-ratio=0.0",
+          "--warmdown-ratio=0.5",
+          "--final-lr-frac=0.0",
+          "--eval-every=200",
+          "--eval-tokens=5242880",
+          "--val-every=0",
+          "--val-max-problems=400",
+          "--val-suite=data/val",
+          "--save-every=25",
+          "--device-type=cuda",
+          "--run={run_id}-sft"
+        ]
+      },
+      {
+        "name": "evaluate",
+        "module": "scripts.evaluate",
+        "distributed": false,
+        "args": [
+          "--model=sft:{run_id}",
+          "--suite=data/val",
+          "--families=math,code",
+          "--max-problems=-1",
+          "--batch-size=256",
+          "--data-flops=0",
+          "--device-type=cuda",
+          "--output={run_dir}/metrics/final.json",
+          "--save-outputs={run_dir}/metrics/final_outputs.jsonl"
+        ]
+      }
+    ]
+  },
+  "commands": [
+    {
+      "name": "budget",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.experiment_budget",
+        "--plan=configs/plans/20261201-webmath-v1.json"
+      ]
+    },
+    {
+      "name": "budget-detail",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.plan_budget",
+        "--plan=configs/plans/20261201-webmath-v1.json"
+      ]
+    },
+    {
+      "name": "flops",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.check_flops",
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "pretrain",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.base_train",
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L",
+        "--mixture=configs/mixtures/20261201-webmath-v1.json",
+        "--num-iterations=5040",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--scalar-lr=0.5",
+        "--weight-decay=0.28",
+        "--warmup-steps=40",
+        "--warmdown-ratio=0.65",
+        "--final-lr-frac=0.05",
+        "--eval-every=250",
+        "--eval-tokens=10485760",
+        "--sample-every=2000",
+        "--save-every=250",
+        "--resume-from-step=-1",
+        "--device-type=cuda",
+        "--model-tag=20261201-vagrawal-webmath-01-data-a02",
+        "--run=20261201-vagrawal-webmath-01-data-a02-pretrain",
+        "--mixture-unit=packed",
+        "--max-source-epochs=1"
+      ]
+    },
+    {
+      "name": "source-allocation",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.check_source_allocation",
+        "--run-dir=/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-webmath-01-data-a02",
+        "--allocation=configs/allocations/20261201-webmath-v1.json",
+        "--output=/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-webmath-01-data-a02/metrics/source_allocation.json"
+      ]
+    },
+    {
+      "name": "sft",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.chat_sft",
+        "--source=base",
+        "--model-tag=20261201-vagrawal-webmath-01-data-a02",
+        "--model-step=5040",
+        "--output-tag=20261201-vagrawal-webmath-01-data-a02",
+        "--load-optimizer=1",
+        "--mixture=gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1",
+        "--num-iterations=-1",
+        "--max-seq-len=1024",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--init-lr-frac=0.8",
+        "--warmup-ratio=0.0",
+        "--warmdown-ratio=0.5",
+        "--final-lr-frac=0.0",
+        "--eval-every=200",
+        "--eval-tokens=5242880",
+        "--val-every=0",
+        "--val-max-problems=400",
+        "--val-suite=data/val",
+        "--save-every=25",
+        "--device-type=cuda",
+        "--run=20261201-vagrawal-webmath-01-data-a02-sft"
+      ]
+    },
+    {
+      "name": "evaluate",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.evaluate",
+        "--model=sft:20261201-vagrawal-webmath-01-data-a02",
+        "--suite=data/val",
+        "--families=math,code",
+        "--max-problems=-1",
+        "--batch-size=256",
+        "--data-flops=0",
+        "--device-type=cuda",
+        "--output=/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-webmath-01-data-a02/metrics/final.json",
+        "--save-outputs=/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-webmath-01-data-a02/metrics/final_outputs.jsonl"
+      ]
+    }
+  ],
+  "commit": "66a9f3a96ca596c50d44f67065931c85d127f521",
+  "started_at": "2026-12-01T15:03:17+00:00",
+  "status": "executed",
+  "python": "3.10.21 (main, Sep 29 2026, 14:59:52) [Clang 22.1.3 ]",
+  "executable": "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+  "platform": "Linux-5.14.0-427.42.1.el9_4.x86_64-x86_64-with-glibc2.34",
+  "host": "kl007",
+  "nproc": 1,
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "WANDB_MODE": "online",
+    "WANDB_RUN_GROUP": "20261201-vagrawal-webmath-01-data-a02",
+    "WANDB_DIR": "/home/vagrawal/cs433-llm/telemetry/20261201-vagrawal-webmath-01-data-a02",
+    "SLURM_JOB_ID": "5162778",
+    "SLURM_JOB_NODELIST": "kl007",
+    "SLURM_JOB_ACCOUNT": "cs-433",
+    "SLURM_JOB_PARTITION": "l40s",
+    "SLURM_CPUS_PER_TASK": "8",
+    "SLURM_JOB_QOS": "academic",
+    "PYTHONUNBUFFERED": "1",
+    "HF_HOME": "/scratch/vagrawal/cs433-llm/cache/huggingface",
+    "UV_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/uv",
+    "UV_PROJECT_ENVIRONMENT": "/home/vagrawal/cs433-llm/environment/.venv",
+    "KUMA_HOME_ROOT": "/home/vagrawal/cs433-llm",
+    "KUMA_RUN_ROOT": "/scratch/vagrawal/cs433-llm",
+    "KUMA_ARCHIVE_ROOT": "/scratch/vagrawal/cs433-llm/archives",
+    "KUMA_ARCHIVE_POLICY": "scratch",
+    "KUMA_QUOTA_SNAPSHOT": "/home/vagrawal/cs433-llm/storage/home-quota.json",
+    "TORCHINDUCTOR_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/torchinductor",
+    "TRITON_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/triton",
+    "CUDA_CACHE_PATH": "/scratch/vagrawal/cs433-llm/cache/cuda",
+    "XDG_CACHE_HOME": "/scratch/vagrawal/cs433-llm/cache/xdg",
+    "WANDB_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/wandb",
+    "WANDB_DATA_DIR": "/scratch/vagrawal/cs433-llm/cache/wandb-data",
+    "TMPDIR": "/scratch/vagrawal/cs433-llm/tmp",
+    "UV_LINK_MODE": "copy"
+  },
+  "base_dir": "/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-webmath-01-data-a02/base",
+  "stages": [
+    {
+      "name": "budget",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.experiment_budget",
+        "--plan=configs/plans/20261201-webmath-v1.json"
+      ],
+      "started_at": "2026-12-01T15:04:32+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-01T15:04:35+00:00",
+      "seconds": 3.239679836202413
+    },
+    {
+      "name": "budget-detail",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.plan_budget",
+        "--plan=configs/plans/20261201-webmath-v1.json"
+      ],
+      "started_at": "2026-12-01T15:04:35+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-01T15:04:38+00:00",
+      "seconds": 2.9490770562551916
+    },
+    {
+      "name": "flops",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.check_flops",
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ],
+      "started_at": "2026-12-01T15:04:38+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-01T15:04:51+00:00",
+      "seconds": 13.654286101926118
+    },
+    {
+      "name": "pretrain",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.base_train",
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L",
+        "--mixture=configs/mixtures/20261201-webmath-v1.json",
+        "--num-iterations=5040",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--scalar-lr=0.5",
+        "--weight-decay=0.28",
+        "--warmup-steps=40",
+        "--warmdown-ratio=0.65",
+        "--final-lr-frac=0.05",
+        "--eval-every=250",
+        "--eval-tokens=10485760",
+        "--sample-every=2000",
+        "--save-every=250",
+        "--resume-from-step=-1",
+        "--device-type=cuda",
+        "--model-tag=20261201-vagrawal-webmath-01-data-a02",
+        "--run=20261201-vagrawal-webmath-01-data-a02-pretrain",
+        "--mixture-unit=packed",
+        "--max-source-epochs=1"
+      ],
+      "started_at": "2026-12-01T15:04:51+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-01T19:55:33+00:00",
+      "seconds": 17441.592010827735
+    },
+    {
+      "name": "source-allocation",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.check_source_allocation",
+        "--run-dir=/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-webmath-01-data-a02",
+        "--allocation=configs/allocations/20261201-webmath-v1.json",
+        "--output=/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-webmath-01-data-a02/metrics/source_allocation.json"
+      ],
+      "started_at": "2026-12-01T19:55:33+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-01T19:55:34+00:00",
+      "seconds": 0.7982794833369553
+    },
+    {
+      "name": "sft",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.chat_sft",
+        "--source=base",
+        "--model-tag=20261201-vagrawal-webmath-01-data-a02",
+        "--model-step=5040",
+        "--output-tag=20261201-vagrawal-webmath-01-data-a02",
+        "--load-optimizer=1",
+        "--mixture=gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1",
+        "--num-iterations=-1",
+        "--max-seq-len=1024",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--init-lr-frac=0.8",
+        "--warmup-ratio=0.0",
+        "--warmdown-ratio=0.5",
+        "--final-lr-frac=0.0",
+        "--eval-every=200",
+        "--eval-tokens=5242880",
+        "--val-every=0",
+        "--val-max-problems=400",
+        "--val-suite=data/val",
+        "--save-every=25",
+        "--device-type=cuda",
+        "--run=20261201-vagrawal-webmath-01-data-a02-sft"
+      ],
+      "started_at": "2026-12-01T19:55:34+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-01T20:01:59+00:00",
+      "seconds": 384.7457342320122
+    },
+    {
+      "name": "evaluate",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.evaluate",
+        "--model=sft:20261201-vagrawal-webmath-01-data-a02",
+        "--suite=data/val",
+        "--families=math,code",
+        "--max-problems=-1",
+        "--batch-size=256",
+        "--data-flops=0",
+        "--device-type=cuda",
+        "--output=/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-webmath-01-data-a02/metrics/final.json",
+        "--save-outputs=/scratch/vagrawal/cs433-llm/attempts/20261201-vagrawal-webmath-01-data-a02/metrics/final_outputs.jsonl"
+      ],
+      "started_at": "2026-12-01T20:01:59+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-01T20:03:09+00:00",
+      "seconds": 70.3811841160059
+    }
+  ],
+  "finished_at": "2026-12-01T20:03:09+00:00"
+}

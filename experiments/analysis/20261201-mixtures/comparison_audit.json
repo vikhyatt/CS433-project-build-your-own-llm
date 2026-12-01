@@ -1,0 +1,797 @@
+{
+  "models": {
+    "baseline": {
+      "run_id": "20261130-vagrawal-baseline-04-baseline-a01",
+      "source_commit": "344f0019e27129db2bf02719a218d45b401427c6",
+      "selected_sft_step": 85,
+      "selected_sft_sha256": "0735a02d41bbc5ff1243a725f6d9178ed4cd07b4fbf91e96cafb5e42dc84654e",
+      "final_percent": 5.965136054421769,
+      "families_percent": {
+        "code": 9.75,
+        "math": 2.1802721088435373
+      },
+      "subsets": {
+        "math/arithmetic": {
+          "n": 200,
+          "correct": 6,
+          "percent": 3.0
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "correct": 2,
+          "percent": 1.3605442176870748
+        },
+        "code/python_math": {
+          "n": 200,
+          "correct": 39,
+          "percent": 19.5
+        },
+        "code/mbpp_easy": {
+          "n": 91,
+          "correct": 0,
+          "percent": 0.0
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 1.0224174872553062e+18,
+        "sft_flops": 3.448630413361152e+16,
+        "rl_flops": 0.0,
+        "total_flops": 1.0569037913889178e+18,
+        "fraction_of_budget": 0.35230126379630594,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "source_allocation": null,
+      "final_source_epochs": {
+        "fineweb": 1
+      },
+      "steps": 2520,
+      "last_smoothed_train_loss": 3.150495,
+      "native_pretraining_val_bpb": [
+        [
+          "00000",
+          "3.319500"
+        ],
+        [
+          "00250",
+          "1.277615"
+        ],
+        [
+          "00500",
+          "1.186510"
+        ],
+        [
+          "00750",
+          "1.148511"
+        ],
+        [
+          "01000",
+          "1.123641"
+        ],
+        [
+          "01250",
+          "1.098664"
+        ],
+        [
+          "01500",
+          "1.076950"
+        ],
+        [
+          "01750",
+          "1.058262"
+        ],
+        [
+          "02000",
+          "1.041039"
+        ],
+        [
+          "02250",
+          "1.026548"
+        ],
+        [
+          "02500",
+          "1.016124"
+        ],
+        [
+          "02520",
+          "1.015591"
+        ]
+      ],
+      "sft_validation_bpb": 0.4336758485249352,
+      "sft_initial_bpb": 0.8555,
+      "sft_400_problem_diagnostic_percent": 6.37,
+      "syntax": {
+        "python_math/valid_syntax": 180,
+        "python_math/expected_function_present": 180,
+        "python_math/invalid_syntax": 20,
+        "mbpp_easy/invalid_syntax": 33,
+        "mbpp_easy/valid_syntax": 58,
+        "mbpp_easy/expected_function_present": 56
+      },
+      "training_wandb_url": "https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-llm/runs/te9ucavd"
+    },
+    "fineweb8": {
+      "run_id": "20261201-vagrawal-fineweb8-01-data-a01",
+      "source_commit": "f728c39b638fd12ca1070b0b81bacdc19ea72f5f",
+      "selected_sft_step": 85,
+      "selected_sft_sha256": "846400c64c7a47ca75897e16510128641d8d977b53a9ae8a56315f0ee8e317bf",
+      "final_percent": 8.370748299319727,
+      "families_percent": {
+        "code": 12.5,
+        "math": 4.241496598639456
+      },
+      "subsets": {
+        "math/arithmetic": {
+          "n": 200,
+          "correct": 2,
+          "percent": 1.0
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "correct": 11,
+          "percent": 7.482993197278912
+        },
+        "code/python_math": {
+          "n": 200,
+          "correct": 50,
+          "percent": 25.0
+        },
+        "code/mbpp_easy": {
+          "n": 91,
+          "correct": 0,
+          "percent": 0.0
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.0448349745106125e+18,
+        "sft_flops": 3.448630413361152e+16,
+        "rl_flops": 0.0,
+        "total_flops": 2.079321278644224e+18,
+        "fraction_of_budget": 0.693107092881408,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "source_allocation": null,
+      "final_source_epochs": {
+        "fineweb_expanded": 1
+      },
+      "steps": 5040,
+      "last_smoothed_train_loss": 3.084721,
+      "native_pretraining_val_bpb": [
+        [
+          "00000",
+          "3.319500"
+        ],
+        [
+          "00250",
+          "1.277338"
+        ],
+        [
+          "00500",
+          "1.186790"
+        ],
+        [
+          "00750",
+          "1.152199"
+        ],
+        [
+          "01000",
+          "1.134415"
+        ],
+        [
+          "01250",
+          "1.124079"
+        ],
+        [
+          "01500",
+          "1.114520"
+        ],
+        [
+          "01750",
+          "1.109541"
+        ],
+        [
+          "02000",
+          "1.097411"
+        ],
+        [
+          "02250",
+          "1.085152"
+        ],
+        [
+          "02500",
+          "1.074910"
+        ],
+        [
+          "02750",
+          "1.063714"
+        ],
+        [
+          "03000",
+          "1.054030"
+        ],
+        [
+          "03250",
+          "1.044437"
+        ],
+        [
+          "03500",
+          "1.035001"
+        ],
+        [
+          "03750",
+          "1.025690"
+        ],
+        [
+          "04000",
+          "1.016884"
+        ],
+        [
+          "04250",
+          "1.007927"
+        ],
+        [
+          "04500",
+          "1.000436"
+        ],
+        [
+          "04750",
+          "0.993495"
+        ],
+        [
+          "05000",
+          "0.987814"
+        ],
+        [
+          "05040",
+          "0.987182"
+        ]
+      ],
+      "sft_validation_bpb": 0.4191236943348272,
+      "sft_initial_bpb": 0.8059,
+      "sft_400_problem_diagnostic_percent": 7.41,
+      "syntax": {
+        "python_math/valid_syntax": 182,
+        "python_math/expected_function_present": 182,
+        "python_math/invalid_syntax": 18,
+        "mbpp_easy/invalid_syntax": 22,
+        "mbpp_easy/valid_syntax": 69,
+        "mbpp_easy/expected_function_present": 65
+      },
+      "training_wandb_url": "https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-llm/runs/nieujh1t"
+    },
+    "webmath": {
+      "run_id": "20261201-vagrawal-webmath-01-data-a02",
+      "source_commit": "66a9f3a96ca596c50d44f67065931c85d127f521",
+      "selected_sft_step": 85,
+      "selected_sft_sha256": "1bd43da21a1b512033d219b75ecffb999c44cddfd1a0dc84210cb7702bd6e9a7",
+      "final_percent": 13.20074568288854,
+      "families_percent": {
+        "code": 18.54945054945055,
+        "math": 7.8520408163265305
+      },
+      "subsets": {
+        "math/arithmetic": {
+          "n": 200,
+          "correct": 11,
+          "percent": 5.5
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "correct": 15,
+          "percent": 10.204081632653061
+        },
+        "code/python_math": {
+          "n": 200,
+          "correct": 72,
+          "percent": 36.0
+        },
+        "code/mbpp_easy": {
+          "n": 91,
+          "correct": 1,
+          "percent": 1.098901098901099
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.0448349745106125e+18,
+        "sft_flops": 3.448630413361152e+16,
+        "rl_flops": 0.0,
+        "total_flops": 2.079321278644224e+18,
+        "fraction_of_budget": 0.693107092881408,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "source_allocation": {
+        "completed_steps": 5040,
+        "source_tokens": {
+          "fineweb": 1321205760,
+          "finemath": 1321205760
+        },
+        "source_flops": {
+          "fineweb": 1.0224174872553062e+18,
+          "finemath": 1.0224174872553062e+18
+        },
+        "source_budget_percent": {
+          "fineweb": 34.08058290851021,
+          "finemath": 34.08058290851021
+        },
+        "pretraining_flops": 2.0448349745106125e+18,
+        "row_rounding_tolerance_tokens": 1024,
+        "accounting": "Consumed source-homogeneous rows, excluding prefetched batches; BOS/cropped positions included as compute positions."
+      },
+      "final_source_epochs": {
+        "fineweb": 1,
+        "finemath": 1
+      },
+      "steps": 5040,
+      "last_smoothed_train_loss": 2.339394,
+      "native_pretraining_val_bpb": [
+        [
+          "00000",
+          "3.754342"
+        ],
+        [
+          "00250",
+          "1.237062"
+        ],
+        [
+          "00500",
+          "1.141776"
+        ],
+        [
+          "00750",
+          "1.102496"
+        ],
+        [
+          "01000",
+          "1.084210"
+        ],
+        [
+          "01250",
+          "1.071921"
+        ],
+        [
+          "01500",
+          "1.062750"
+        ],
+        [
+          "01750",
+          "1.055560"
+        ],
+        [
+          "02000",
+          "1.042533"
+        ],
+        [
+          "02250",
+          "1.028608"
+        ],
+        [
+          "02500",
+          "1.017454"
+        ],
+        [
+          "02750",
+          "1.006345"
+        ],
+        [
+          "03000",
+          "0.995500"
+        ],
+        [
+          "03250",
+          "0.985052"
+        ],
+        [
+          "03500",
+          "0.974526"
+        ],
+        [
+          "03750",
+          "0.964039"
+        ],
+        [
+          "04000",
+          "0.954316"
+        ],
+        [
+          "04250",
+          "0.945033"
+        ],
+        [
+          "04500",
+          "0.936580"
+        ],
+        [
+          "04750",
+          "0.928959"
+        ],
+        [
+          "05000",
+          "0.923055"
+        ],
+        [
+          "05040",
+          "0.922289"
+        ]
+      ],
+      "sft_validation_bpb": 0.40590783252386536,
+      "sft_initial_bpb": 0.6193,
+      "sft_400_problem_diagnostic_percent": 11.86,
+      "syntax": {
+        "python_math/valid_syntax": 198,
+        "python_math/expected_function_present": 198,
+        "python_math/invalid_syntax": 2,
+        "mbpp_easy/invalid_syntax": 16,
+        "mbpp_easy/valid_syntax": 75,
+        "mbpp_easy/expected_function_present": 75
+      },
+      "training_wandb_url": "https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-llm/runs/fs996d6j"
+    },
+    "webmathcode": {
+      "run_id": "20261201-vagrawal-webmathcode-01-data-a02",
+      "source_commit": "d0a7b3eb730c0df48bee80412aacfe1a87ded230",
+      "selected_sft_step": 85,
+      "selected_sft_sha256": "0206b204921458c690d09892b859c33a9582be17598062493db7203203adc778",
+      "final_percent": 14.059785452642595,
+      "families_percent": {
+        "code": 22.1978021978022,
+        "math": 5.921768707482993
+      },
+      "subsets": {
+        "math/arithmetic": {
+          "n": 200,
+          "correct": 6,
+          "percent": 3.0
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "correct": 13,
+          "percent": 8.843537414965986
+        },
+        "code/python_math": {
+          "n": 200,
+          "correct": 80,
+          "percent": 40.0
+        },
+        "code/mbpp_easy": {
+          "n": 91,
+          "correct": 4,
+          "percent": 4.395604395604396
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.448630413361152e+16,
+        "rl_flops": 0.0,
+        "total_flops": 2.1344993652580024e+18,
+        "fraction_of_budget": 0.7114997884193341,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "source_allocation": {
+        "completed_steps": 5176,
+        "source_tokens": {
+          "fineweb": 1550694400,
+          "finemath": 775347200,
+          "codeparrot": 387673088
+        },
+        "source_flops": {
+          "fineweb": 1.2000076899065856e+18,
+          "finemath": 6.000038449532928e+17,
+          "codeparrot": 3.000015262645125e+17
+        },
+        "source_budget_percent": {
+          "fineweb": 40.00025633021952,
+          "finemath": 20.00012816510976,
+          "codeparrot": 10.000050875483751
+        },
+        "pretraining_flops": 2.100013061124391e+18,
+        "row_rounding_tolerance_tokens": 1024,
+        "accounting": "Consumed source-homogeneous rows, excluding prefetched batches; BOS/cropped positions included as compute positions."
+      },
+      "final_source_epochs": {
+        "fineweb": 1,
+        "finemath": 1,
+        "codeparrot": 1
+      },
+      "steps": 5176,
+      "last_smoothed_train_loss": 2.380595,
+      "native_pretraining_val_bpb": [
+        [
+          "00000",
+          "3.630644"
+        ],
+        [
+          "00250",
+          "1.280836"
+        ],
+        [
+          "00500",
+          "1.177687"
+        ],
+        [
+          "00750",
+          "1.139389"
+        ],
+        [
+          "01000",
+          "1.118944"
+        ],
+        [
+          "01250",
+          "1.107693"
+        ],
+        [
+          "01500",
+          "1.098808"
+        ],
+        [
+          "01750",
+          "1.090894"
+        ],
+        [
+          "02000",
+          "1.079592"
+        ],
+        [
+          "02250",
+          "1.067623"
+        ],
+        [
+          "02500",
+          "1.055985"
+        ],
+        [
+          "02750",
+          "1.044907"
+        ],
+        [
+          "03000",
+          "1.033863"
+        ],
+        [
+          "03250",
+          "1.024162"
+        ],
+        [
+          "03500",
+          "1.013499"
+        ],
+        [
+          "03750",
+          "1.003670"
+        ],
+        [
+          "04000",
+          "0.992775"
+        ],
+        [
+          "04250",
+          "0.983878"
+        ],
+        [
+          "04500",
+          "0.975312"
+        ],
+        [
+          "04750",
+          "0.967364"
+        ],
+        [
+          "05000",
+          "0.960604"
+        ],
+        [
+          "05176",
+          "0.956835"
+        ]
+      ],
+      "sft_validation_bpb": 0.40676716912172123,
+      "sft_initial_bpb": 0.6073,
+      "sft_400_problem_diagnostic_percent": 14.38,
+      "syntax": {
+        "python_math/valid_syntax": 196,
+        "python_math/expected_function_present": 196,
+        "python_math/invalid_syntax": 4,
+        "mbpp_easy/invalid_syntax": 14,
+        "mbpp_easy/valid_syntax": 77,
+        "mbpp_easy/expected_function_present": 77
+      },
+      "training_wandb_url": "https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-llm/runs/hzabzwev"
+    }
+  },
+  "comparisons": {
+    "baseline -> webmath": {
+      "final_change_pp": 7.235609628466771,
+      "paired": {
+        "code/mbpp_easy": {
+          "newly_correct": 1,
+          "regressed": 0,
+          "unchanged": 90,
+          "n": 91
+        },
+        "code/python_math": {
+          "newly_correct": 53,
+          "regressed": 20,
+          "unchanged": 127,
+          "n": 200
+        },
+        "math/arithmetic": {
+          "newly_correct": 10,
+          "regressed": 5,
+          "unchanged": 185,
+          "n": 200
+        },
+        "math/gsm8k_easy": {
+          "newly_correct": 15,
+          "regressed": 2,
+          "unchanged": 130,
+          "n": 147
+        }
+      },
+      "paired_problem_bootstrap_95_pp": [
+        4.690476190476191,
+        9.895538984824698
+      ],
+      "bootstrap_replicates": 10000,
+      "analysis_seed": 0,
+      "limits": "Fixed-checkpoint stratified paired problem resampling; not training-run variance, no multiplicity correction or training-replicate evidence."
+    },
+    "baseline -> webmathcode": {
+      "final_change_pp": 8.094649398220827,
+      "paired": {
+        "code/mbpp_easy": {
+          "newly_correct": 4,
+          "regressed": 0,
+          "unchanged": 87,
+          "n": 91
+        },
+        "code/python_math": {
+          "newly_correct": 59,
+          "regressed": 18,
+          "unchanged": 123,
+          "n": 200
+        },
+        "math/arithmetic": {
+          "newly_correct": 4,
+          "regressed": 4,
+          "unchanged": 192,
+          "n": 200
+        },
+        "math/gsm8k_easy": {
+          "newly_correct": 13,
+          "regressed": 2,
+          "unchanged": 132,
+          "n": 147
+        }
+      },
+      "paired_problem_bootstrap_95_pp": [
+        5.409994767137625,
+        10.740057561486132
+      ],
+      "bootstrap_replicates": 10000,
+      "analysis_seed": 0,
+      "limits": "Fixed-checkpoint stratified paired problem resampling; not training-run variance, no multiplicity correction or training-replicate evidence."
+    },
+    "fineweb8 -> webmath": {
+      "final_change_pp": 4.829997383568813,
+      "paired": {
+        "code/mbpp_easy": {
+          "newly_correct": 1,
+          "regressed": 0,
+          "unchanged": 90,
+          "n": 91
+        },
+        "code/python_math": {
+          "newly_correct": 45,
+          "regressed": 23,
+          "unchanged": 132,
+          "n": 200
+        },
+        "math/arithmetic": {
+          "newly_correct": 10,
+          "regressed": 1,
+          "unchanged": 189,
+          "n": 200
+        },
+        "math/gsm8k_easy": {
+          "newly_correct": 13,
+          "regressed": 9,
+          "unchanged": 125,
+          "n": 147
+        }
+      },
+      "paired_problem_bootstrap_95_pp": [
+        2.135204081632653,
+        7.495748299319727
+      ],
+      "bootstrap_replicates": 10000,
+      "analysis_seed": 0,
+      "limits": "Fixed-checkpoint stratified paired problem resampling; not training-run variance, no multiplicity correction or training-replicate evidence."
+    },
+    "fineweb8 -> webmathcode": {
+      "final_change_pp": 5.689037153322868,
+      "paired": {
+        "code/mbpp_easy": {
+          "newly_correct": 4,
+          "regressed": 0,
+          "unchanged": 87,
+          "n": 91
+        },
+        "code/python_math": {
+          "newly_correct": 53,
+          "regressed": 23,
+          "unchanged": 124,
+          "n": 200
+        },
+        "math/arithmetic": {
+          "newly_correct": 4,
+          "regressed": 0,
+          "unchanged": 196,
+          "n": 200
+        },
+        "math/gsm8k_easy": {
+          "newly_correct": 12,
+          "regressed": 10,
+          "unchanged": 125,
+          "n": 147
+        }
+      },
+      "paired_problem_bootstrap_95_pp": [
+        2.893903715332287,
+        8.473966509680796
+      ],
+      "bootstrap_replicates": 10000,
+      "analysis_seed": 0,
+      "limits": "Fixed-checkpoint stratified paired problem resampling; not training-run variance, no multiplicity correction or training-replicate evidence."
+    },
+    "webmath -> webmathcode": {
+      "final_change_pp": 0.8590397697540553,
+      "paired": {
+        "code/mbpp_easy": {
+          "newly_correct": 3,
+          "regressed": 0,
+          "unchanged": 88,
+          "n": 91
+        },
+        "code/python_math": {
+          "newly_correct": 44,
+          "regressed": 36,
+          "unchanged": 120,
+          "n": 200
+        },
+        "math/arithmetic": {
+          "newly_correct": 2,
+          "regressed": 7,
+          "unchanged": 191,
+          "n": 200
+        },
+        "math/gsm8k_easy": {
+          "newly_correct": 12,
+          "regressed": 14,
+          "unchanged": 121,
+          "n": 147
+        }
+      },
+      "paired_problem_bootstrap_95_pp": [
+        -2.1860282574568286,
+        3.86492673992674
+      ],
+      "bootstrap_replicates": 10000,
+      "analysis_seed": 0,
+      "limits": "Fixed-checkpoint stratified paired problem resampling; not training-run variance, no multiplicity correction or training-replicate evidence."
+    }
+  },
+  "checks": {
+    "baseline": "All 638 scores/counts, retained artifacts, raw log/output hashes, protected source/suite, model geometry, tokenizer, SFT data/optimizer loading, ledger fingerprints and finite first-pass steps passed.",
+    "fineweb8": "All 638 scores/counts, retained artifacts, raw log/output hashes, protected source/suite, model geometry, tokenizer, SFT data/optimizer loading, ledger fingerprints and finite first-pass steps passed.",
+    "webmath": "All 638 scores/counts, retained artifacts, raw log/output hashes, protected source/suite, model geometry, tokenizer, SFT data/optimizer loading, ledger fingerprints and finite first-pass steps passed.",
+    "webmathcode": "All 638 scores/counts, retained artifacts, raw log/output hashes, protected source/suite, model geometry, tokenizer, SFT data/optimizer loading, ledger fingerprints and finite first-pass steps passed."
+  },
+  "status": "executed and mechanically audited; independent scientific review pending"
+}

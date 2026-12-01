@@ -17,6 +17,9 @@ A baseline has been measured. See the linked raw evidence and analysis; independ
 | [20261201-vagrawal-mixprep-01-smoke-a01](records/20261201-vagrawal-mixprep-01-smoke-a01/review.md) | vagrawal | smoke | baseline-04 geometry check | failed / retained | diagnostic only | 0.00000661 | Audit output parent missing; dependent full runs cancelled. Retry a02. |
 | [20261201-vagrawal-mixprep-01-smoke-a02](records/20261201-vagrawal-mixprep-01-smoke-a02/review.md) | vagrawal | smoke | a01 fix retry | executed / diagnostic gate passed | partial diagnostic only | 0.00000661 | All 41 tests, original smoke and source-count audit passed; full models pending. |
 | [20261201-vagrawal-fineweb8-01-data-a01](analysis/20261201-fineweb8/report.md) | vagrawal | data / corpus+exposure | baseline-04 | executed / awaiting review | 8.371 | 0.6931 | Observed +2.406 pp vs one local control; within README baseline examples. Downstream compute benefit inconclusive. |
+| [20261201-vagrawal-mixprep-01-prep-a02](records/20261201-vagrawal-mixprep-01-prep-a02/review.md) | vagrawal | data prep | baseline-04 assets | executed / awaiting review | N/A | no model training | Shared FineMath32/CodeParrot10 data, fixed tokenizer/SFT; downstream hashes checked. |
+| [20261201-vagrawal-webmath-01-data-a02](analysis/20261201-mixtures/report.md) | vagrawal | data mixture | baseline-04; FineWeb-8 comparator | executed / awaiting review | 13.201 | 0.6931 | +4.830pp vs FineWeb-8; highest observed math score. |
+| [20261201-vagrawal-webmathcode-01-data-a02](analysis/20261201-mixtures/report.md) | vagrawal | data mixture | baseline-04; FineWeb-8 comparator | executed / awaiting review | 14.060 | 0.7115 | +5.689pp vs FineWeb-8; highest observed code/overall. Mixture ranking unconfirmed. |
 
 Append one linked row per attempt, including failures. Use `unknown` for missing
 metrics and `diagnostic` for partial evaluations. Keep all four subset scores,
