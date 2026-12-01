@@ -8,6 +8,7 @@ from scripts.experiments import ROOT, git, load_recipe, verify
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--verify-run")
+    p.add_argument("--max-source-epochs", type=int)
     p.add_argument("--recipe", default="configs/experiments/kuma_smoke_v1.json")
     args = p.parse_args()
     if args.verify_run:
@@ -17,4 +18,7 @@ if __name__ == "__main__":
         if record["status"] != "executed" or record["commit"] != git("rev-parse", "HEAD") or record["recipe"] != load_recipe(ROOT / args.recipe):
             raise SystemExit("Require a successful smoke test at this exact source commit")
     else:
-        subprocess.run(["bash", "runs/smoke_cpu.sh"], check=True)
+        command = ["bash", "runs/smoke_cpu.sh"]
+        if args.max_source_epochs is not None:
+            command.append(f"--max-source-epochs={args.max_source_epochs}")
+        subprocess.run(command, check=True)

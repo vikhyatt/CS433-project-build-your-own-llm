@@ -168,3 +168,18 @@ recoverable versions, and evidence archives until grading is complete.
 - Baseline first; then audit full evaluation, loss trends and incorrect outputs,
   record findings and uncertainties, and design the next study from that evidence.
   Do not auto-submit an unbounded sweep or guess the baseline's results.
+
+### Latest data-study override: more unique FineWeb, 2026-12-01
+
+The user explicitly replaced the four-shard fixed-corpus 2x run with a larger
+unique corpus. Job 5160499 was interrupted at their request, with evidence
+retained; do not resume its checkpoint. New pipeline:
+`20261201-vagrawal-fineweb8-01`. Build `fineweb_expanded` from eight FineWeb
+sample-10BT shards through the standard pipeline; keep original `fineweb` at four
+shards for fixed-tokenizer identity. Reuse the exact existing tokenizer and SFT
+assets. Train from random initialization for 5040 steps on 100% expanded source,
+with `--max-source-epochs=1`; stop instead of repeating if its first pass is
+exhausted. Validation may still cycle. This jointly changes available corpus and
+exposure versus the baseline, so do not attribute results solely to data diversity.
+A new guard-enabled end-to-end smoke precedes preparation and model training;
+the generated prepared-input recipe is committed between recorders only.

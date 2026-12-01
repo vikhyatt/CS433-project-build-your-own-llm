@@ -66,7 +66,7 @@ def tokenizing_distributed_data_loader_with_state_bos_bestfit(
     tokenizer, B, T, split, mixture,
     tokenizer_threads=4, tokenizer_batch_size=128,
     device="cuda", resume_state_dict=None,
-    buffer_size=1000
+    buffer_size=1000, max_source_epochs=0
 ):
     """
     BOS-aligned dataloader with Best-Fit Cropping over a mixture of sources.
@@ -82,6 +82,8 @@ def tokenizing_distributed_data_loader_with_state_bos_bestfit(
     Yields (inputs, targets, state_dict); state_dict can be passed back as resume_state_dict.
     """
     assert split in ["train", "val"], "split must be 'train' or 'val'"
+    if max_source_epochs < 0:
+        raise ValueError("max_source_epochs must be nonnegative")
     if split == "val":
         mixture = [(name, w) for name, w in mixture if list_parquet_files(name, "val")]
         assert mixture, "None of the sources in the mixture has validation files"
@@ -103,6 +105,8 @@ def tokenizing_distributed_data_loader_with_state_bos_bestfit(
         total_tokens = sum(source_tokens.values())
         name = max(mixture, key=lambda nw: nw[1] * (total_tokens + 1) - source_tokens[nw[0]])[0]
         doc_batch, source_states[name] = next(iterators[name])
+        if split == "train" and max_source_epochs and source_states[name]["epoch"] > max_source_epochs:
+            raise RuntimeError(f"Source {name} exhausted its allowed {max_source_epochs} pass(es); refusing repeated training documents")
         token_lists = tokenizer.encode(doc_batch, prepend=bos_token, num_threads=tokenizer_threads)
         for tokens in token_lists:
             doc_buffer.append(tokens)

@@ -11,6 +11,10 @@ Best supported variant: baseline only; independent review pending. Total allocat
 
 ### Latest handoff
 
+**Latest user decision:** replace the interrupted fixed-corpus run with
+`20261201-vagrawal-fineweb8-01`: eight shards, 5040 steps, first pass only.
+Existing tokenizer/SFT stay fixed; no cancelled weights are reused.
+
 - **Measured baseline: 5.965%**, all 638 problems; 1.056904e18 FLOPs (35.23% B).
   [Full assessment](../analysis/20261201-baseline04/report.md) includes README
   comparison, lineage/score audit, loss curves, error analysis and uncertainty.
@@ -150,3 +154,13 @@ one L40S, `cs-433` / `academic`. Planned training 2.079321e18 FLOPs (69.31% B),
 evaluation. All 28 local and pinned-Kuma checks passed. Bulk artifacts use the
 user-authorized temporary scratch policy, with home/Git compact evidence.
 No scale quality result exists yet. No additional experiment is auto-submitted.
+
+## User-directed replacement: 2026-12-01
+
+[Fixed-corpus attempt](../records/20261201-vagrawal-web2x-01-data-a01/review.md)
+was interrupted at the user’s request after 1210 allocated GPU-seconds, before
+SFT/evaluation. No quality result exists; evidence and the last checkpoint are
+retained. The replacement expands FineWeb 4 -> 8 shards at the same 5040-step
+compute target and enforces one source pass. Tokenizer bytes and SFT stay fixed.
+This changes corpus size and duration jointly relative to the baseline; it is
+not an isolated repetition-versus-diversity comparison.

@@ -12,6 +12,8 @@ A baseline has been measured. See the linked raw evidence and analysis; independ
 | [20261130-vagrawal-baseline-03-prep-a01](records/20261130-vagrawal-baseline-03-prep-a01/review.md) | vagrawal | prep | none | executed / awaiting review | N/A | N/A | Baseline data and default tokenizer prepared and archived. |
 | [20261130-vagrawal-baseline-03-baseline-a01](records/20261130-vagrawal-baseline-03-baseline-a01/review.md) | vagrawal | baseline | none | failed / awaiting review | N/A | N/A | Prefill FLOP validation failed before training; no score. |
 | [20261130-vagrawal-baseline-04-smoke-a01](records/20261130-vagrawal-baseline-04-smoke-a01/review.md) | vagrawal | smoke | none | executed / awaiting review | diagnostic only | N/A | Corrected FLOP checks and full end-to-end smoke passed; 303 seconds. |
+| [20261201-vagrawal-web2x-01-smoke-a01](records/20261201-vagrawal-web2x-01-smoke-a01/review.md) | vagrawal | smoke | none | executed / awaiting review | diagnostic only | N/A | Passed before user-directed experiment replacement. |
+| [20261201-vagrawal-web2x-01-data-a01](records/20261201-vagrawal-web2x-01-data-a01/review.md) | vagrawal | data / exposure | baseline-04 | interrupted / user-cancelled | N/A | incomplete attempt | Replaced with eight-shard unique corpus; no SFT or quality evaluation. |
 
 Append one linked row per attempt, including failures. Use `unknown` for missing
 metrics and `diagnostic` for partial evaluations. Keep all four subset scores,
@@ -89,3 +91,13 @@ one L40S, `cs-433` / `academic`. Planned training 2.079321e18 FLOPs (69.31% B),
 evaluation. All 28 local and pinned-Kuma checks passed. Bulk artifacts use the
 user-authorized temporary scratch policy, with home/Git compact evidence.
 No scale quality result exists yet. No additional experiment is auto-submitted.
+
+## User-directed replacement: 2026-12-01
+
+[Fixed-corpus attempt](records/20261201-vagrawal-web2x-01-data-a01/review.md)
+was interrupted at the user’s request after 1210 allocated GPU-seconds, before
+SFT/evaluation. No quality result exists; evidence and the last checkpoint are
+retained. The replacement expands FineWeb 4 -> 8 shards at the same 5040-step
+compute target and enforces one source pass. Tokenizer bytes and SFT stay fixed.
+This changes corpus size and duration jointly relative to the baseline; it is
+not an isolated repetition-versus-diversity comparison.

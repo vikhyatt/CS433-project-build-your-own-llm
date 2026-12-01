@@ -1,0 +1,28 @@
+{
+  "note": "User replacement: 5040 steps on expanded unique FineWeb (8 shards), first pass only, same d12 and baseline SFT. Corpus expansion and exposure both differ from baseline; not an isolated repetition ablation.",
+  "models": {
+    "policy": {
+      "depth": 12,
+      "aspect_ratio": 64,
+      "head_dim": 128,
+      "max_seq_len": 1024,
+      "window_pattern": "L",
+      "vocab_size": 32768
+    }
+  },
+  "train": [
+    {
+      "model": "policy",
+      "stage": "pretraining",
+      "steps": 5040,
+      "batch_size": 512
+    },
+    {
+      "model": "policy",
+      "stage": "sft",
+      "steps": 85,
+      "batch_size": 512
+    }
+  ],
+  "data": []
+}

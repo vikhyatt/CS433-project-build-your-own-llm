@@ -59,6 +59,7 @@ parser.add_argument("--fp8", action="store_true", help="enable FP8 training (req
 parser.add_argument("--fp8-recipe", type=str, default="tensorwise", choices=["rowwise", "tensorwise"], help="FP8 scaling recipe: tensorwise (faster, recommended) or rowwise (more accurate but slower)")
 # Data
 parser.add_argument("--mixture", type=str, default="configs/mixtures/baseline.json", help="data mixture: json file, inline json, or 'source:weight,...'")
+parser.add_argument("--max-source-epochs", type=int, default=0, help="Stop before reading a source beyond this many passes (0 = unrestricted; validation unaffected)")
 # Model architecture
 parser.add_argument("--depth", type=int, default=12, help="depth of the Transformer model")
 parser.add_argument("--aspect-ratio", type=int, default=64, help="model_dim = depth * aspect_ratio")
@@ -364,8 +365,9 @@ if scaler is not None:
 # Initialize the DataLoaders for train/val
 mixture = load_mixture(args.mixture)
 print0(f"Data mixture (token proportions): {format_mixture(mixture)}")
+print0(f"Training source pass limit: {args.max_source_epochs or 'unrestricted'}")
 dataloader_resume_state_dict = None if not resuming else meta_data["dataloader_state_dict"]
-train_loader = tokenizing_distributed_data_loader_with_state_bos_bestfit(tokenizer, args.device_batch_size, args.max_seq_len, split="train", mixture=mixture, device=device, resume_state_dict=dataloader_resume_state_dict)
+train_loader = tokenizing_distributed_data_loader_with_state_bos_bestfit(tokenizer, args.device_batch_size, args.max_seq_len, split="train", mixture=mixture, device=device, resume_state_dict=dataloader_resume_state_dict, max_source_epochs=args.max_source_epochs)
 build_val_loader = lambda: tokenizing_distributed_data_loader_bos_bestfit(tokenizer, args.device_batch_size, args.max_seq_len, split="val", mixture=mixture, device=device)
 x, y, dataloader_state_dict = next(train_loader) # kick off load of the very first batch of data
 

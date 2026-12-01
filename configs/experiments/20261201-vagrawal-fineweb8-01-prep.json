@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "track": "data",
+  "control": "20261130-vagrawal-baseline-04-baseline-a01",
+  "hypothesis": "Prepare eight standard FineWeb shards while preserving fixed tokenizer and baseline SFT data, for a first-pass-only 5040-step study.",
+  "changes": [
+    "Import hash-pinned original data/tokenizer and four raw FineWeb shards; build only a new fineweb_expanded eight-shard alias through the protected standard pipeline. No tokenizer training or SFT rebuild."
+  ],
+  "selection_rule": "Preparation completes with eight input shards, more unique train documents than baseline, and unchanged tokenizer/SFT fingerprints; quality selection occurs only after the later full model evaluation.",
+  "inputs": [
+    {
+      "source": "/scratch/vagrawal/cs433-llm/attempts/20261130-vagrawal-baseline-03-prep-a01/base/data",
+      "destination": "data",
+      "sha256": "1c77eca30d53f268e76a9a8fe66382d77882d1ebdd506ed832482d2b011a90e0",
+      "producer_run": "20261130-vagrawal-baseline-03-prep-a01",
+      "uri": "file:///home/vagrawal/cs433-llm/archives/20261130-vagrawal-baseline-03-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/attempts/20261130-vagrawal-baseline-03-prep-a01/base/tokenizer",
+      "destination": "tokenizer",
+      "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+      "producer_run": "20261130-vagrawal-baseline-03-prep-a01",
+      "uri": "file:///home/vagrawal/cs433-llm/archives/20261130-vagrawal-baseline-03-prep-a01"
+    },
+    {
+      "source": "/home/vagrawal/cs433-llm/archives/20261130-vagrawal-baseline-03-prep-a01/base/raw/HuggingFaceFW--fineweb/sample-10BT/train",
+      "destination": "raw/HuggingFaceFW--fineweb/sample-10BT/train",
+      "sha256": "76ae23a8cabf4cf024b3ce59b3492e7a6d8176778a3f97d3644ead539e7b6cb2",
+      "producer_run": "20261130-vagrawal-baseline-03-prep-a01",
+      "uri": "file:///home/vagrawal/cs433-llm/archives/20261130-vagrawal-baseline-03-prep-a01"
+    }
+  ],
+  "stages": [
+    {
+      "name": "data",
+      "module": "scripts.prepare_data",
+      "distributed": false,
+      "args": [
+        "--config=configs/data/20261201-fineweb8-v1.json",
+        "--only=fineweb_expanded",
+        "--num-workers=4"
+      ]
+    }
+  ]
+}

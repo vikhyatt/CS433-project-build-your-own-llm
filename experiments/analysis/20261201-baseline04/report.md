@@ -178,3 +178,12 @@ python -m scripts.report_baseline \
 
 The report tool needs matplotlib for the standalone figure; the recorder and
 training environment are unchanged. Input hashes are in diagnostics.json.
+
+## Later user decision, 2026-12-01
+
+The original fixed-corpus web2x-01 design above was interrupted at the user’s
+request after 1210 allocated seconds. It has no SFT/evaluation score. The user
+chose more unique FineWeb before repetition: replacement fineweb8-01 expands
+four to eight shards at 5040 steps, with a first-pass-only guard and fixed
+tokenizer/SFT/evaluation. Both corpus size and duration now differ from baseline.
+See the latest runbook and shared index for active job IDs and immutable evidence.

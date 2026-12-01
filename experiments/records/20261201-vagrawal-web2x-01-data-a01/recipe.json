@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "track": "data",
+  "hypothesis": "At fixed prepared corpus, tokenizer, architecture and SFT procedure, doubling pretraining token exposure improves full validation performance. Held-out pretraining bpb was still decreasing at the baseline endpoint; generic-web scaling may not solve domain-specific math/code failures.",
+  "control": "20261130-vagrawal-baseline-04-baseline-a01",
+  "changes": [
+    "Pretraining steps 2520 -> 5040; trained tokens 1,321,205,760 -> 2,642,411,520. Same normalized LR schedule rule, so absolute warmdown timing changes. This is a duration/compute study, not twice as many unique documents or an iso-FLOP data-quality study.",
+    "Random initialization; no baseline model/optimizer import. Same standard prepared corpus and fixed tokenizer by hash; same SFT warm-start procedure from the new step-5040 parent, all evaluation settings unchanged.",
+    "User-authorized temporary scratch bulk storage on 2026-12-01; retain code, logs and compact evidence in home/Git. Scratch has no backup and can be deleted before 30 days at high occupancy. All generated checkpoints are retained; save cadence unchanged."
+  ],
+  "selection_rule": "Use the final SFT checkpoint for the initial control. Later checkpoint sweeps must predeclare candidate steps, select highest full validation final_score, break ties by lower cumulative FLOPs then earlier step.",
+  "inputs": [
+    {
+      "source": "/scratch/vagrawal/cs433-llm/attempts/20261130-vagrawal-baseline-03-prep-a01/base/data",
+      "destination": "data",
+      "sha256": "1c77eca30d53f268e76a9a8fe66382d77882d1ebdd506ed832482d2b011a90e0",
+      "producer_run": "20261130-vagrawal-baseline-03-prep-a01",
+      "uri": "file:///home/vagrawal/cs433-llm/archives/20261130-vagrawal-baseline-03-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/attempts/20261130-vagrawal-baseline-03-prep-a01/base/tokenizer",
+      "destination": "tokenizer",
+      "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+      "producer_run": "20261130-vagrawal-baseline-03-prep-a01",
+      "uri": "file:///home/vagrawal/cs433-llm/archives/20261130-vagrawal-baseline-03-prep-a01"
+    }
+  ],
+  "stages": [
+    {
+      "name": "budget",
+      "module": "scripts.experiment_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/kuma_web_2x_v1.json"
+      ]
+    },
+    {
+      "name": "budget-detail",
+      "module": "scripts.plan_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/kuma_web_2x_v1.json"
+      ]
+    },
+    {
+      "name": "flops",
+      "module": "scripts.check_flops",
+      "distributed": false,
+      "args": [
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "pretrain",
+      "module": "scripts.base_train",
+      "distributed": true,
+      "args": [
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L",
+        "--mixture=configs/mixtures/baseline.json",
+        "--num-iterations=5040",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--scalar-lr=0.5",
+        "--weight-decay=0.28",
+        "--warmup-steps=40",
+        "--warmdown-ratio=0.65",
+        "--final-lr-frac=0.05",
+        "--eval-every=250",
+        "--eval-tokens=10485760",
+        "--sample-every=2000",
+        "--save-every=250",
+        "--resume-from-step=-1",
+        "--device-type=cuda",
+        "--model-tag={run_id}",
+        "--run={run_id}-pretrain"
+      ]
+    },
+    {
+      "name": "sft",
+      "module": "scripts.chat_sft",
+      "distributed": true,
+      "args": [
+        "--source=base",
+        "--model-tag={run_id}",
+        "--model-step=5040",
+        "--output-tag={run_id}",
+        "--load-optimizer=1",
+        "--mixture=gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1",
+        "--num-iterations=-1",
+        "--max-seq-len=1024",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--init-lr-frac=0.8",
+        "--warmup-ratio=0.0",
+        "--warmdown-ratio=0.5",
+        "--final-lr-frac=0.0",
+        "--eval-every=200",
+        "--eval-tokens=5242880",
+        "--val-every=0",
+        "--val-max-problems=400",
+        "--val-suite=data/val",
+        "--save-every=25",
+        "--device-type=cuda",
+        "--run={run_id}-sft"
+      ]
+    },
+    {
+      "name": "evaluate",
+      "module": "scripts.evaluate",
+      "distributed": false,
+      "args": [
+        "--model=sft:{run_id}",
+        "--suite=data/val",
+        "--families=math,code",
+        "--max-problems=-1",
+        "--batch-size=256",
+        "--data-flops=0",
+        "--device-type=cuda",
+        "--output={run_dir}/metrics/final.json",
+        "--save-outputs={run_dir}/metrics/final_outputs.jsonl"
+      ]
+    }
+  ]
+}

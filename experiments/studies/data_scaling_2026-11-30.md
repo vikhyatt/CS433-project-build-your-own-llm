@@ -98,3 +98,17 @@ reference/compute plan change. User also authorized temporary bulk scratch
 retention for this project; that operational change is recorded separately.
 Use `runs/kuma/submit_scale.sh` for a fresh smoke-gated scale attempt. Existing
 home baseline backups remain intact. Independent scientific review is pending.
+
+## User replacement decision: first-pass unique data
+
+The later 2026-12-01 instruction supersedes the fixed-corpus design above. The
+user chose to interrupt web2x-01 and replace it with `fineweb8-01`: eight input
+FineWeb shards, a separate alias so fixed tokenizer source stays unchanged,
+5040 steps with a first-pass-only guard, baseline SFT/evaluation. Larger available
+corpus and longer exposure both differ from the measured baseline. The original
+fixed-corpus 2x run ended before SFT/evaluation and supplies no quality comparison.
+Cancelled evidence remains linked in the shared index. No cancelled weights
+are imported. The larger-data preparation reports actual unique counts and
+preserves the canonical data manifests; tokenization/packing behavior otherwise
+stays at baseline. Any first-pass exhaustion fails the run rather than enabling
+repetition or silently changing the experiment during execution.

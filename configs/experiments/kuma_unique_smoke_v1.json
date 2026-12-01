@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "track": "smoke",
+  "hypothesis": "Validate model and pipeline with the first-pass-only training guard enabled before the expanded-unique-data experiment.",
+  "control": "none: diagnostic tiny-model run, never a submission candidate",
+  "changes": [
+    "Original smoke procedure, with --max-source-epochs=1 on its pretraining stage; default guard-disabled behavior has separate unit coverage."
+  ],
+  "selection_rule": "Both official FLOP checks pass at the default 5% threshold and all original smoke commands succeed; scores remain diagnostic.",
+  "inputs": [],
+  "stages": [
+    {
+      "name": "flops-small",
+      "module": "scripts.check_flops",
+      "distributed": false,
+      "args": [
+        "--depth=4",
+        "--max-seq-len=256"
+      ]
+    },
+    {
+      "name": "flops-baseline",
+      "module": "scripts.check_flops",
+      "distributed": false,
+      "args": [
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "smoke",
+      "module": "scripts.kuma_smoke",
+      "distributed": false,
+      "args": [
+        "--max-source-epochs=1"
+      ]
+    }
+  ]
+}

@@ -5,6 +5,39 @@ Every job uses **`--account=cs-433 --partition=l40s --qos=academic`**, one L40S,
 eight CPU cores and the site's default RAM per core. The live account requires
 one GPU even for preparation-only jobs (`QOSMinGRES` for a CPU-only request).
 
+## Latest experiment: expanded unique FineWeb, 2026-12-01
+
+The user replaced the original fixed-corpus 2x study. Preserve cancelled run
+`20261201-vagrawal-web2x-01-data-a01` and do not reuse its weights.
+New ID `20261201-vagrawal-fineweb8-01` uses a separate eight-shard source,
+`fineweb_expanded`, at 5040 steps / 2,642,411,520 processed tokens. It does not
+mean consuming the whole FineWeb collection or changing the tokenizer corpus.
+
+```bash
+SMOKE_RECIPE=configs/experiments/kuma_unique_smoke_v1.json \
+  bash runs/kuma/submit_scale.sh 20261201-vagrawal-fineweb8-01 \
+  configs/experiments/20261201-vagrawal-fineweb8-01-prep.json \
+  runs/kuma/unique.sbatch
+```
+
+The guard-enabled smoke is followed by a pipeline that imports the original
+prepared data/tokenizer and hash-checked four-shard raw cache, builds only the
+eight-shard alias (downloads the four missing shards), verifies SFT/tokenizer
+identity, generates and commits the final input hashes, then plans/trains/SFTs/
+evaluates the model. All stages use fresh attempt IDs and temporary scratch bulk
+storage. The new source must have more unique training documents than baseline.
+The exact retained count is measured by preparation, not assumed from shard count.
+
+`--max-source-epochs=1` refuses to encode any training batch from source pass 2;
+it leaves validation cycling and default guard-disabled behavior unchanged.
+The model stops rather than silently repeating data if the first pass is not
+large enough. Eight shards provide headroom based on baseline first-pass
+coverage, not a proof of corpus token size. Same optimizer, architecture, final
+SFT selection and official evaluation. Relative to baseline both corpus size and
+duration change; there is no completed four-shard 5040-step control for an
+iso-FLOP diversity comparison. Subsequent historical sections describe the prior
+fixed-corpus study and should not be used to resubmit its cancelled ID.
+
 ## Current policy: scratch bulk storage, 2026-12-01
 
 The user explicitly chose temporary scratch retention because the project finishes

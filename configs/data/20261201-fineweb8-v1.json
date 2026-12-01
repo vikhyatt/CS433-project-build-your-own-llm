@@ -1,0 +1,29 @@
+{
+  "comment": "Expanded unique FineWeb study: retain the fixed four-shard fineweb source for tokenizer identity; train on the separate eight-shard fineweb_expanded alias. SFT unchanged.",
+  "pretrain": {
+    "fineweb": {
+      "registry": "fineweb",
+      "num_shards": 4
+    },
+    "fineweb_expanded": {
+      "registry": "fineweb",
+      "num_shards": 8
+    }
+  },
+  "sft": {
+    "gsm8k": {
+      "registry": "gsm8k"
+    },
+    "mbpp": {
+      "registry": "mbpp"
+    },
+    "tinygsm": {
+      "registry": "tinygsm",
+      "max_docs": 21000
+    },
+    "smoltalk": {
+      "registry": "smoltalk",
+      "max_docs": 46000
+    }
+  }
+}

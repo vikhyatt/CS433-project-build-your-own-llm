@@ -33,7 +33,7 @@ python -m scripts.check_flops --depth 4 --max-seq-len 256
 python -m scripts.base_train --depth=4 --head-dim=64 --max-seq-len=256 --window-pattern=L \
     --mixture="$MIX" --device-batch-size=8 --batch-size=16 \
     --num-iterations=100 --eval-every=50 --eval-tokens=32768 --sample-every=-1 --model-tag=smoke \
-    --run="$PRETRAIN_RUN"
+    --run="$PRETRAIN_RUN" "$@"
 python -m scripts.chat_sft --model-tag=smoke --mixture="gsm8k:0.2,mbpp:1" --max-seq-len=256 \
     --device-batch-size=8 --batch-size=16 --num-iterations=40 \
     --eval-every=20 --eval-tokens=16384 --val-every=-1 --run="$SFT_RUN"

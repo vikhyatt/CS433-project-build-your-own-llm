@@ -1,0 +1,6 @@
+{
+  "comment": "100% eight-shard FineWeb source; original four-shard source is not mixed in separately, avoiding overlap. Guard first pass only.",
+  "sources": {
+    "fineweb_expanded": 1.0
+  }
+}

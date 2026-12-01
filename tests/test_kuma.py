@@ -90,6 +90,18 @@ class ClusterContractTests(unittest.TestCase):
             expected = [a.replace("configs/plans/team_baseline_v1.json", "configs/plans/kuma_web_2x_v1.json").replace("--num-iterations=2520", "--num-iterations=5040").replace("--model-step=2520", "--model-step=5040") for a in before["args"]]
             self.assertEqual(expected, after["args"], before["name"])
 
+    def test_unique_corpus_retains_fixed_tokenizer_source_and_only_expands_pretraining(self):
+        import json
+        baseline=json.loads((ROOT/'configs/data/baseline.json').read_text())
+        expanded=json.loads((ROOT/'configs/data/20261201-fineweb8-v1.json').read_text())
+        self.assertEqual(expanded['pretrain']['fineweb'],baseline['pretrain']['fineweb'])
+        self.assertEqual(expanded['sft'],baseline['sft'])
+        self.assertEqual(expanded['pretrain']['fineweb_expanded'],{'registry':'fineweb','num_shards':8})
+        mixture=json.loads((ROOT/'configs/mixtures/20261201-fineweb8-v1.json').read_text())
+        self.assertEqual(mixture['sources'],{'fineweb_expanded':1.0})
+        smoke=load_recipe(ROOT/'configs/experiments/kuma_unique_smoke_v1.json')
+        self.assertEqual(smoke['stages'][-1]['args'],['--max-source-epochs=1'])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -37,5 +37,16 @@
     "smoke_dashboard": "https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-experiments/runs/hfqc1dhd",
     "tests": "28 local and pinned-Kuma checks passed",
     "budget_estimate_flops": 2079321278644224000
+  },
+  "outcome": {
+    "user_cancelled": true,
+    "reason": "User explicitly chose replacement with more unique FineWeb documents before repetition.",
+    "slurm_state": "FAILED",
+    "exit_code": "10:0",
+    "allocated_seconds": 1210,
+    "raw_execution_status": "interrupted",
+    "last_checkpoint_step": 250,
+    "quality_result": null,
+    "replacement_pipeline": "20261201-vagrawal-fineweb8-01"
   }
 }
