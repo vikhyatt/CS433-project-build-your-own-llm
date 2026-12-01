@@ -1,7 +1,7 @@
 # Six-source proportional SFT scaling
 
 Owner: vagrawal; separate user-authorized SFT study, 2026-12-01.
-Status: design and launch preparation, no measured quality result.
+Status: revised to20% chat at user request; first submission superseded before model/prep execution. No measured quality result.
 
 ## Hypothesis and controls
 
@@ -39,16 +39,18 @@ and duration; it cannot isolate duration alone. No training replicates are claim
 
 | Source | Prepared training pool | Target share of occupied SFT positions | Rationale |
 |---|---|---:|---|
-| GSM8K | existing7,100 examples | 5% | Retain tool-enabled worked math; limited unique pool |
-| MBPP | existing446 examples | 0.25% | Retain function contracts without dozens of unnecessary repetitions |
-| TinyGSM | new100K cap via separate `tinygsm_scale` alias | 25% | More unique math-to-Python solutions rather than repeated21K pool |
-| MetaMathQA | GSM-derived catalog subset,100K cap | 35% | Diverse math relations/reasoning and recognized answer format |
-| Magicoder | Python-only catalog subset,20K cap | 25% | Broader instruction/function coverage than small MBPP pool |
-| SmolTalk | existing46K pool, partial/fractional epochs permitted | 9.75% | Keep general instruction competence without dominating labels |
+| GSM8K | existing7,100 examples | 4.4321% | Retain tool-enabled worked math; limited unique pool |
+| MBPP | existing446 examples | 0.2216% | Retain function contracts without dozens of unnecessary repetitions |
+| TinyGSM | new100K cap via separate `tinygsm_scale` alias | 22.1607% | More unique math-to-Python solutions rather than repeated21K pool |
+| MetaMathQA | GSM-derived catalog subset,100K cap | 31.0249% | Diverse math relations/reasoning and recognized answer format |
+| Magicoder | Python-only catalog subset,20K cap | 22.1607% | Broader instruction/function coverage than small MBPP pool |
+| SmolTalk | existing46K pool, partial/fractional epochs permitted | 20% | Keep general instruction competence without dominating labels |
 
 These are **position/compute allocation targets**, not example or assistant-label
-percentages. The grouping is40% prose math (GSM+MetaMath),50.25%
-math-programming/general Python (TinyGSM+Magicoder+MBPP),9.75% general chat.
+percentages. The grouping is35.4571% prose math (GSM+MetaMath),44.5429%
+math-programming/general Python (TinyGSM+Magicoder+MBPP),20% general chat.
+The user requested more chat after the initial9.75% proposal: all five task-source
+shares were multiplied by80/90.25 to preserve their relative balance.
 They are evidence-informed initial choices, not an optimized mixture.
 
 The unmodified standard pipeline handles catalog formatting, deduplication,
@@ -120,3 +122,11 @@ loss curves and failure modes. Paired-problem uncertainty excludes training
 variance. Independent review is pending until a collaborator checks evidence;
 never invent a reviewer. Exploration imports are not a from-scratch submission
 runner; retain the complete parent lineage for final rebuilding.
+
+## User revision and superseded submission
+
+The initial launch receipt is `experiments/launches/20261201-vagrawal-sftscale-01.json`.
+Jobs5167749/5167750/5167752 were cancelled while pending; the running old smoke
+5167748 was stopped with evidence retained. Revision02 uses fresh checkouts,
+source commit, smoke/prep IDs and model attempt suffixa02. Never reuse a cancelled
+attempt ID or edit its source/recipe/archive. Original configs remain in Git.

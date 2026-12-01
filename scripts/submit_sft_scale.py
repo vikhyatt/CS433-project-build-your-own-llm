@@ -7,19 +7,19 @@ import subprocess
 from scripts.experiments import ROOT, git
 
 HOME=Path('/home/vagrawal/cs433-llm')
-STUDY='20261201-vagrawal-sftscale-01'
+STUDY='20261201-vagrawal-sftscale-02'
 SMOKE=STUDY+'-smoke-a01'; PREP=STUDY+'-prep-a01'
-SMOKE_RECIPE='configs/experiments/20261201-vagrawal-sftscale-01-smoke.json'
+SMOKE_RECIPE='configs/experiments/20261201-vagrawal-sftscale-02-smoke.json'
 
 
 def main():
     if os.environ.get('SLURM_JOB_ID'):raise RuntimeError('Submit from frontend')
     commit=git('rev-parse','HEAD')
     if git('status','--porcelain','--untracked-files=all'):raise RuntimeError('Dirty submit checkout')
-    checkouts={s:HOME/'checkouts'/f'sftscale-{s}-01' for s in [384,768]}
+    checkouts={s:HOME/'checkouts'/f'sftscale-{s}-02' for s in [384,768]}
     for s,path in checkouts.items():
         if subprocess.check_output(['git','-C',str(path),'rev-parse','HEAD'],text=True).strip()!=commit or subprocess.check_output(['git','-C',str(path),'status','--porcelain'],text=True).strip():raise RuntimeError('Model checkout drift')
-    for rid in [SMOKE,PREP]+[f'20261201-vagrawal-sftscale-{s}-sft-a01' for s in checkouts]:
+    for rid in [SMOKE,PREP]+[f'20261201-vagrawal-sftscale-{s}-sft-a02' for s in checkouts]:
         for root in [Path(os.environ['KUMA_RUN_ROOT'])/'attempts',Path(os.environ['KUMA_ARCHIVE_ROOT']),HOME/'telemetry',HOME/'records']:
             if (root/rid).exists():raise FileExistsError(rid)
     path=HOME/'launches'/(STUDY+'.json')
@@ -35,9 +35,9 @@ def main():
         temp=path.with_suffix('.tmp');temp.write_text(json.dumps(receipt,indent=2)+'\n');temp.replace(path)
         print(name+': '+ids[0],flush=True);return ids[0]
     smoke=submit('smoke',SMOKE,ROOT,'runs/kuma/smoke.sbatch',{})
-    prep=submit('prepare',PREP,ROOT,'runs/kuma/sft_scale_prepare.sbatch',{},smoke)
+    prep=submit('prepare',PREP,ROOT,'runs/kuma/sft_scale_prepare_v2.sbatch',{},smoke)
     for s,checkout in checkouts.items():
-        submit(str(s),f'20261201-vagrawal-sftscale-{s}-sft-a01',checkout,'runs/kuma/sft_scale_train.sbatch',{'STEPS':str(s)},prep)
+        submit(str(s),f'20261201-vagrawal-sftscale-{s}-sft-a02',checkout,'runs/kuma/sft_scale_train.sbatch',{'STEPS':str(s)},prep)
     print(path)
 
 if __name__=='__main__':main()

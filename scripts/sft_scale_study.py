@@ -12,11 +12,15 @@ from types import SimpleNamespace
 from scripts.experiments import ROOT, digest, load_recipe, tree_hash, verify
 from scripts.sft_forensics import read_conversations
 
-SOURCES = {'gsm8k': .05, 'mbpp': .0025, 'tinygsm_scale': .25,
-           'metamathqa': .35, 'magicoder': .25, 'smoltalk': .0975}
+# User revision: chat20%; preserve all five task sources' relative proportions.
+_TASK_FACTOR = .8 / .9025
+SOURCES = {s: v * _TASK_FACTOR for s, v in
+           {'gsm8k': .05, 'mbpp': .0025, 'tinygsm_scale': .25,
+            'metamathqa': .35, 'magicoder': .25}.items()}
+SOURCES['smoltalk'] = .2
 HORIZONS = (384, 768)
 PARENT = '20261201-vagrawal-webmathcode-01-data-a02'
-PREP = '20261201-vagrawal-sftscale-01-prep-a01'
+PREP = '20261201-vagrawal-sftscale-02-prep-a01'
 TOK_HASH = 'a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db'
 
 
@@ -145,7 +149,7 @@ def make_recipe(prepared,archive,steps,out):
     rec=json.loads((prepared/'run.json').read_text())
     if rec['id']!=PREP or rec['status']!='executed' or digest(prepared/'artifacts.json')!=digest(archive/'artifacts.json'):
         raise ValueError('Preparation is not successfully archived')
-    if rec['recipe']!=load_recipe(ROOT/'configs/experiments/20261201-vagrawal-sftscale-01-prep.json'):
+    if rec['recipe']!=load_recipe(ROOT/'configs/experiments/20261201-vagrawal-sftscale-02-prep.json'):
         raise ValueError('Unexpected preparation recipe')
     source_hashes=json.loads((prepared/'source_hashes.json').read_text())
     # Generated recipe commits may differ; all executable/protected inputs must match.
@@ -154,7 +158,7 @@ def make_recipe(prepared,archive,steps,out):
             if digest(ROOT/name)!=h: raise ValueError('Executable/input drift: '+name)
     allocation=json.loads((prepared/'metrics/sft_allocation.json').read_text())
     if steps not in HORIZONS or str(steps) not in allocation['packing']:raise ValueError('Unaudited horizon')
-    template=load_recipe(ROOT/f'configs/experiments/20261201-vagrawal-sftscale-{steps}-template.json')
+    template=load_recipe(ROOT/f'configs/experiments/20261201-vagrawal-sftscale-{steps}-v2-template.json')
     template['inputs']=[dict(source=str(archive/'base'/n),destination=n,
         sha256=tree_hash(archive/'base'/n),producer_run=PREP,uri=archive.as_uri())
         for n in ['data/sft','tokenizer']]

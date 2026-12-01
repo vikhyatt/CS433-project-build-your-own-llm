@@ -217,3 +217,8 @@ Only the two requested model jobs are authorized, with shared smoke/preparation.
 Do not add an unrequested sweep or claim a pure duration comparison against the
 old four-source85-step result. Final checkpoints are preselected; independent
 scientific review remains required.
+
+User revision for SFT study: SmolTalk is20% of occupied SFT positions; the other
+five sources shrink proportionally, preserving their relative task balance.
+Use revision02 smoke/prep recipes, v2 model templates and fresh a02 model attempts;
+revision01 jobs were superseded, not quality results.

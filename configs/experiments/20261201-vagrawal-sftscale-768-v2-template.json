@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "track": "sft",
+  "control": "20261201-vagrawal-webmathcode-01-data-a02",
+  "selection_rule": "Predeclare final SFT checkpoint only: step384 /step768. Original full official evaluation, all638, one GPU, batch256; report all outcomes including failures; no checkpoint cherry-picking. Independent review pending.",
+  "hypothesis": "Scale task-balanced six-source SFT to768 updates from the exact Web+Math+Code pretraining weights/optimizer. Compare384vs768 using the same source stream/proportions.",
+  "changes": [
+    "User-authorized SFT study; pretraining held fixed. Versus original85-step control, both mixture/unique source coverage and duration change, so this is not a pure duration ablation against that control.",
+    "384vs768 differs only in horizon and normalized LR progress over that horizon; all source pools, mixture weights, parent optimizer bytes, batches, context, architecture and evaluation are identical.",
+    "Use --num-iterations positive with a preflight-verified pool longer than768 updates; do not let the one-mixture-pass limit silently shorten training. Preserve baseline optimizer loading/LR values and schedule ratios, bpb interval200, checkpoint interval25.",
+    "Final checkpoint only; all intermediate checkpoints retained. Existing baseline400-problem internal diagnostic remains separate from full638 final evaluation.",
+    "Inputs are resolved by the committed recipe generator only after successful sealed preparation; never execute this RESOLVED template directly.",
+    "User revision: chat20% in both horizons; all other source shares reduced proportionally. First design cancelled before any model/prep ran."
+  ],
+  "inputs": [],
+  "stages": [
+    {
+      "name": "budget",
+      "module": "scripts.experiment_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261201-sftscale-768.json"
+      ]
+    },
+    {
+      "name": "budget-detail",
+      "module": "scripts.plan_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261201-sftscale-768.json"
+      ]
+    },
+    {
+      "name": "flops",
+      "module": "scripts.check_flops",
+      "distributed": false,
+      "args": [
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "sft",
+      "module": "scripts.chat_sft",
+      "distributed": true,
+      "args": [
+        "--source=base",
+        "--model-tag=20261201-vagrawal-webmathcode-01-data-a02",
+        "--model-step=5176",
+        "--output-tag={run_id}",
+        "--load-optimizer=1",
+        "--mixture=RESOLVED",
+        "--num-iterations=768",
+        "--max-seq-len=1024",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--init-lr-frac=0.8",
+        "--warmup-ratio=0.0",
+        "--warmdown-ratio=0.5",
+        "--final-lr-frac=0.0",
+        "--eval-every=200",
+        "--eval-tokens=5242880",
+        "--val-every=0",
+        "--val-max-problems=400",
+        "--val-suite=data/val",
+        "--save-every=25",
+        "--device-type=cuda",
+        "--run={run_id}-sft"
+      ]
+    },
+    {
+      "name": "evaluate",
+      "module": "scripts.evaluate",
+      "distributed": false,
+      "args": [
+        "--model=sft:{run_id}",
+        "--suite=data/val",
+        "--families=math,code",
+        "--max-problems=-1",
+        "--batch-size=256",
+        "--data-flops=0",
+        "--device-type=cuda",
+        "--output={run_dir}/metrics/final.json",
+        "--save-outputs={run_dir}/metrics/final_outputs.jsonl"
+      ]
+    },
+    {
+      "name": "execution-audit",
+      "module": "scripts.sft_scale_study",
+      "distributed": false,
+      "args": [
+        "check",
+        "--run-dir={run_dir}",
+        "--steps=768"
+      ]
+    }
+  ]
+}
