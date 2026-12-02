@@ -13,6 +13,10 @@ A baseline has been measured. See the linked raw evidence and analysis; independ
 | [20261130-vagrawal-baseline-03-baseline-a01](records/20261130-vagrawal-baseline-03-baseline-a01/review.md) | vagrawal | baseline | none | failed / awaiting review | N/A | N/A | Prefill FLOP validation failed before training; no score. |
 | [20261130-vagrawal-baseline-04-smoke-a01](records/20261130-vagrawal-baseline-04-smoke-a01/review.md) | vagrawal | smoke | none | executed / awaiting review | diagnostic only | N/A | Corrected FLOP checks and full end-to-end smoke passed; 303 seconds. |
 
+| [20261202-achkrou-sft-control-a02](records/20261202-achkrou-sft-control-a02/review.md) | achkrou | sft | 20261130-vagrawal-baseline-04-baseline-a01 | executed / awaiting review | 6.8503 | 0.3523 | Baseline SFT reproduction; difference inconclusive. |
+| [20261202-achkrou-sft-math-a01](records/20261202-achkrou-sft-math-a01/review.md) | achkrou | sft | 20261202-achkrou-sft-control-a02 | executed / awaiting review | 10.2501 | 0.3523 | Math-focused mixture; +3.400 pp vs SFT control. |
+| [20261202-achkrou-sft-code-a01](records/20261202-achkrou-sft-code-a01/review.md) | achkrou | sft | 20261202-achkrou-sft-control-a02 | executed / awaiting review | 6.4245 | 0.3523 | Code-focused mixture; -0.426 pp vs SFT control. |
+
 Append one linked row per attempt, including failures. Use `unknown` for missing
 metrics and `diagnostic` for partial evaluations. Keep all four subset scores,
 stage FLOPs, and selected checkpoint identity in the linked review. Add measured
