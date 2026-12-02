@@ -1,8 +1,8 @@
 # Independent Python-focused data and SFT experiments
 
 Owner: Vikhyat Agrawal (`vagrawal`). Authorized 2026-12-02. Design version 1.
-Status: submitted; fresh smoke running at submission, preparation and three
-training jobs gated by dependencies. No new measured performance. Independent
+Status: submitted; fresh smoke completed4m31s exit0, preparation running, three
+training jobs gated by successful preparation. No new measured performance. Independent
 review pending. [Launch receipt](../launches/20261202-vagrawal-codefocus-01.json).
 
 The README and the current project PDF were reread, including fixed tokenizer,
@@ -176,3 +176,8 @@ allocated cancellations. New allocations will be added after execution; imported
 parent FLOPs are not newly executed exploration training. This is a windowed
 scheduler accounting snapshot, not a claim that every historical allocation or
 training FLOP has been independently reconstructed.
+
+Fresh smoke5172549 subsequently completed4m31s/exit0. Both FLOP checks and the
+complete provided pipeline passed;55 destination files reverified before
+preparation5172551 started. [Smoke record](../records/20261202-vagrawal-codefocus-01-smoke-a01/review.md).
+All three main training jobs remain pending preparation; no new quality scores.

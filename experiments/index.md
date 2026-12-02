@@ -148,3 +148,7 @@ SFT revision02: user requested20% chat (up from9.75% proposal); task-source rati
 [Independent code-focus study, 2026-12-02](studies/code_focus_independent_2026-12-02.md): three authorized treatments; fresh30/20/20 pretraining +original SFT85, and Python-focused SFT384/768 from original parent. Fixed source pools, matched controls, smoke/capacity/packing gates; launch preparation, no new results.
 
 [Code-focus submission](launches/20261202-vagrawal-codefocus-01.json): source589eae8; smoke5172549, prep5172551, exactly three model experiments5172552/5172553/5172555.57 tests and all budget/command checks pass; fresh runtime gates precede training. No new performance claim.
+
+Code-focus fresh smoke5172549 completed4m31s/exit0; both FLOP checks and full
+provided pipeline passed. [Smoke evidence](records/20261202-vagrawal-codefocus-01-smoke-a01/review.md).
+Preparation5172551 running; three main jobs remain gated, no new quality results.

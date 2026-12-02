@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "id": "20261202-vagrawal-codefocus-01-smoke-a01",
+  "recipe": {
+    "version": 1,
+    "owner": "vagrawal",
+    "track": "smoke",
+    "hypothesis": "Fresh full smoke and actual d12 FLOP checks before three independent code-focused training experiments",
+    "control": "none: diagnostic tiny-model run, never a submission candidate",
+    "changes": [
+      "Pinned environment reused without installing/syncing; separate tiny-model diagnostic directory. No smoke tokenizer/model is imported by real experiments."
+    ],
+    "selection_rule": "Both official FLOP checks pass at the default 5% threshold and all original smoke commands succeed; scores remain diagnostic.",
+    "inputs": [
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-smoke-a01/base/raw",
+        "destination": "raw",
+        "sha256": "b48e5df7c92f07e63677d2a26c25106e8421a93c78019313ba4611ca65ee29f3",
+        "producer_run": "20261201-vagrawal-mixprep-01-smoke-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-smoke-a01"
+      }
+    ],
+    "stages": [
+      {
+        "name": "flops-small",
+        "module": "scripts.check_flops",
+        "distributed": false,
+        "args": [
+          "--depth=4",
+          "--max-seq-len=256"
+        ]
+      },
+      {
+        "name": "flops-baseline",
+        "module": "scripts.check_flops",
+        "distributed": false,
+        "args": [
+          "--depth=12",
+          "--aspect-ratio=64",
+          "--head-dim=128",
+          "--max-seq-len=1024",
+          "--window-pattern=L"
+        ]
+      },
+      {
+        "name": "smoke",
+        "module": "scripts.kuma_smoke",
+        "distributed": false,
+        "args": [
+          "--max-source-epochs=1",
+          "--mixture-unit=packed",
+          "--reuse-environment",
+          "--allocation-audit-output={run_dir}/metrics/source_allocation.json"
+        ]
+      }
+    ]
+  },
+  "commands": [
+    {
+      "name": "flops-small",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.check_flops",
+        "--depth=4",
+        "--max-seq-len=256"
+      ]
+    },
+    {
+      "name": "flops-baseline",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.check_flops",
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "smoke",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.kuma_smoke",
+        "--max-source-epochs=1",
+        "--mixture-unit=packed",
+        "--reuse-environment",
+        "--allocation-audit-output=/scratch/vagrawal/cs433-llm/attempts/20261202-vagrawal-codefocus-01-smoke-a01/metrics/source_allocation.json"
+      ]
+    }
+  ],
+  "commit": "589eae88373416ef513fe8efdb50ab1f95680d2d",
+  "started_at": "2026-12-02T10:19:10+00:00",
+  "status": "executed",
+  "python": "3.10.21 (main, Sep 29 2026, 14:59:52) [Clang 22.1.3 ]",
+  "executable": "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+  "platform": "Linux-5.14.0-427.42.1.el9_4.x86_64-x86_64-with-glibc2.34",
+  "host": "kl010",
+  "nproc": 1,
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "WANDB_MODE": "online",
+    "WANDB_RUN_GROUP": "20261202-vagrawal-codefocus-01-smoke-a01",
+    "WANDB_DIR": "/home/vagrawal/cs433-llm/telemetry/20261202-vagrawal-codefocus-01-smoke-a01",
+    "SLURM_JOB_ID": "5172549",
+    "SLURM_JOB_NODELIST": "kl010",
+    "SLURM_JOB_ACCOUNT": "cs-433",
+    "SLURM_JOB_PARTITION": "l40s",
+    "SLURM_CPUS_PER_TASK": "8",
+    "SLURM_JOB_QOS": "academic",
+    "PYTHONUNBUFFERED": "1",
+    "HF_HOME": "/scratch/vagrawal/cs433-llm/cache/huggingface",
+    "UV_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/uv",
+    "UV_PROJECT_ENVIRONMENT": "/home/vagrawal/cs433-llm/environment/.venv",
+    "KUMA_HOME_ROOT": "/home/vagrawal/cs433-llm",
+    "KUMA_RUN_ROOT": "/scratch/vagrawal/cs433-llm",
+    "KUMA_ARCHIVE_ROOT": "/scratch/vagrawal/cs433-llm/archives",
+    "KUMA_ARCHIVE_POLICY": "scratch",
+    "KUMA_QUOTA_SNAPSHOT": "/home/vagrawal/cs433-llm/storage/home-quota.json",
+    "TORCHINDUCTOR_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/torchinductor",
+    "TRITON_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/triton",
+    "CUDA_CACHE_PATH": "/scratch/vagrawal/cs433-llm/cache/cuda",
+    "XDG_CACHE_HOME": "/scratch/vagrawal/cs433-llm/cache/xdg",
+    "WANDB_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/wandb",
+    "WANDB_DATA_DIR": "/scratch/vagrawal/cs433-llm/cache/wandb-data",
+    "TMPDIR": "/scratch/vagrawal/cs433-llm/tmp",
+    "UV_LINK_MODE": "copy"
+  },
+  "base_dir": "/scratch/vagrawal/cs433-llm/attempts/20261202-vagrawal-codefocus-01-smoke-a01/base",
+  "stages": [
+    {
+      "name": "flops-small",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.check_flops",
+        "--depth=4",
+        "--max-seq-len=256"
+      ],
+      "started_at": "2026-12-02T10:19:25+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-02T10:19:37+00:00",
+      "seconds": 12.077597710769624
+    },
+    {
+      "name": "flops-baseline",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.check_flops",
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ],
+      "started_at": "2026-12-02T10:19:37+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-02T10:19:50+00:00",
+      "seconds": 12.294044117908925
+    },
+    {
+      "name": "smoke",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.kuma_smoke",
+        "--max-source-epochs=1",
+        "--mixture-unit=packed",
+        "--reuse-environment",
+        "--allocation-audit-output=/scratch/vagrawal/cs433-llm/attempts/20261202-vagrawal-codefocus-01-smoke-a01/metrics/source_allocation.json"
+      ],
+      "started_at": "2026-12-02T10:19:50+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-02T10:23:13+00:00",
+      "seconds": 203.02553739398718
+    }
+  ],
+  "finished_at": "2026-12-02T10:23:14+00:00"
+}

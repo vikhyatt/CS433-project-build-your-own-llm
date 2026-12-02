@@ -336,3 +336,7 @@ Submitted [receipt](../launches/20261202-vagrawal-codefocus-01.json):
 smoke5172549 running at submission; prep5172551 gated; pretraining5172552,
 SFT3845172553 and SFT7685172555 pending dependencies. Source589eae8,57 checks
 pass on laptop/Kuma; all plans below nominal budget. No new quality result.
+
+Update: [fresh smoke](../records/20261202-vagrawal-codefocus-01-smoke-a01/review.md)
+completed4m31s exit0, both FLOP checks and full provided pipeline passed.
+Prep5172551 running; all three model jobs still pending successful preparation.

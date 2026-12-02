@@ -78,7 +78,11 @@
       "python768"
     ],
     "expanded_plans_passed": true,
-    "all_import_paths_exist": true
+    "all_import_paths_exist": true,
+    "fresh_smoke_passed": true,
+    "actual_d12_flops_passed": true,
+    "smoke_destination_indexed_files_reverified": 55,
+    "smoke_compact_indexed_files_checked_locally": 18
   },
   "initial_states": {
     "5172549": "RUNNING",
@@ -87,5 +91,13 @@
     "5172553": "PENDING Dependency",
     "5172555": "PENDING Dependency"
   },
-  "limits": "Scheduler snapshot at submission; fresh smoke and CPU admission are not yet reported as passed. No new quality measurements."
+  "limits": "Snapshot: smoke passed, preparation running, full model jobs awaiting successful preparation; no new model-quality measurements.",
+  "latest_state_checked_at_utc": "2026-12-02T10:26:24.990784+00:00",
+  "latest_states": {
+    "5172549": "COMPLETED 0:0 elapsed00:04:31",
+    "5172551": "RUNNING",
+    "5172552": "PENDING Dependency",
+    "5172553": "PENDING Dependency",
+    "5172555": "PENDING Dependency"
+  }
 }
