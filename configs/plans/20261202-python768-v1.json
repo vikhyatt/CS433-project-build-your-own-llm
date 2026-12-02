@@ -1,0 +1,28 @@
+{
+  "note": "Fixed original40/20/10 parent step5176 +new Python-focused SFT; old SFT is not an ancestor",
+  "models": {
+    "policy": {
+      "depth": 12,
+      "aspect_ratio": 64,
+      "head_dim": 128,
+      "max_seq_len": 1024,
+      "window_pattern": "L",
+      "vocab_size": 32768
+    }
+  },
+  "train": [
+    {
+      "model": "policy",
+      "stage": "pretraining",
+      "steps": 5176,
+      "batch_size": 512
+    },
+    {
+      "model": "policy",
+      "stage": "sft",
+      "steps": 768,
+      "batch_size": 512
+    }
+  ],
+  "data": []
+}

@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "track": "data",
+  "control": "20261201-vagrawal-webmathcode-01-data-a02",
+  "pretraining_steps": 5176,
+  "batch_size": 512,
+  "sequence_len": 1024,
+  "source_weights": {
+    "fineweb": 3,
+    "finemath": 2,
+    "codeparrot": 2
+  },
+  "requested_source_budget_percent": {
+    "fineweb": 30,
+    "finemath": 20,
+    "codeparrot": 20
+  },
+  "source_row_tolerance": 1,
+  "allow_repeat_after_catalog_exhaustion": [
+    "codeparrot"
+  ],
+  "pretraining_flops": 2100013061124390912,
+  "sft_flops": 34486304133611520,
+  "total_flops": 2134499365258002432,
+  "total_budget_percent": 71.14997884193342,
+  "planned_gpu_hours": [
+    5,
+    6.5
+  ],
+  "initialization": "random; no parent policy import",
+  "selection": "final SFT checkpoint only",
+  "plan": "configs/plans/20261202-codefocus-v1.json",
+  "mixture": "configs/mixtures/20261202-codefocus-v1.json",
+  "hypothesis": "Replace10 percentage points of total-budget web exposure with Python code, preserving math and all original SFT settings",
+  "limitations": [
+    "Same5176 steps, architecture, batches, schedule and original SFT as40/20/10 control; only pretraining mixture changes.",
+    "Catalog CodeParrot repeats only after all ten exported files; capacity audit and source epoch checks recorded. FineWeb/FineMath first-pass guarded.",
+    "No Python-focused SFT treatment is applied to this new parent in this study."
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "track": "data",
+  "hypothesis": "Replace10 percentage points of total-budget web exposure with Python code, preserving math and all original SFT settings",
+  "control": "20261201-vagrawal-webmathcode-01-data-a02",
+  "changes": [
+    "Same5176 steps, architecture, batches, schedule and original SFT as40/20/10 control; only pretraining mixture changes.",
+    "Catalog CodeParrot repeats only after all ten exported files; capacity audit and source epoch checks recorded. FineWeb/FineMath first-pass guarded.",
+    "No Python-focused SFT treatment is applied to this new parent in this study."
+  ],
+  "selection_rule": "Preselected final original-SFT checkpoint85 only; all638 original evaluation; all intermediates retained; independent review pending",
+  "inputs": [
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02/base/data",
+      "destination": "data",
+      "sha256": "11a46ac55991ab20d4a20073a44f927e4a9a3a76f260566d74fe89e9642eeae5",
+      "producer_run": "20261201-vagrawal-mixprep-01-prep-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02/base/tokenizer",
+      "destination": "tokenizer",
+      "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+      "producer_run": "20261201-vagrawal-mixprep-01-prep-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02"
+    }
+  ],
+  "stages": [
+    {
+      "name": "input-admission",
+      "module": "scripts.code_focus_study",
+      "distributed": false,
+      "args": [
+        "admission",
+        "--run-dir={run_dir}",
+        "--kind=pretrain"
+      ]
+    },
+    {
+      "name": "budget",
+      "module": "scripts.experiment_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261202-codefocus-v1.json"
+      ]
+    },
+    {
+      "name": "budget-detail",
+      "module": "scripts.plan_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261202-codefocus-v1.json"
+      ]
+    },
+    {
+      "name": "flops",
+      "module": "scripts.check_flops",
+      "distributed": false,
+      "args": [
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "pretrain",
+      "module": "scripts.base_train",
+      "distributed": true,
+      "args": [
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L",
+        "--mixture=configs/mixtures/20261202-codefocus-v1.json",
+        "--num-iterations=5176",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--scalar-lr=0.5",
+        "--weight-decay=0.28",
+        "--warmup-steps=40",
+        "--warmdown-ratio=0.65",
+        "--final-lr-frac=0.05",
+        "--eval-every=250",
+        "--eval-tokens=10485760",
+        "--sample-every=2000",
+        "--save-every=250",
+        "--resume-from-step=-1",
+        "--device-type=cuda",
+        "--model-tag={run_id}",
+        "--run={run_id}-pretrain",
+        "--mixture-unit=packed",
+        "--max-source-epochs=1",
+        "--repeat-sources=codeparrot"
+      ]
+    },
+    {
+      "name": "source-allocation",
+      "module": "scripts.check_source_allocation",
+      "distributed": false,
+      "args": [
+        "--run-dir={run_dir}",
+        "--allocation=configs/allocations/20261202-codefocus-v1.json",
+        "--output={run_dir}/metrics/source_allocation.json"
+      ]
+    },
+    {
+      "name": "sft",
+      "module": "scripts.chat_sft",
+      "distributed": true,
+      "args": [
+        "--source=base",
+        "--model-tag={run_id}",
+        "--model-step=5176",
+        "--output-tag={run_id}",
+        "--load-optimizer=1",
+        "--mixture=gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1",
+        "--num-iterations=-1",
+        "--max-seq-len=1024",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--init-lr-frac=0.8",
+        "--warmup-ratio=0.0",
+        "--warmdown-ratio=0.5",
+        "--final-lr-frac=0.0",
+        "--eval-every=200",
+        "--eval-tokens=5242880",
+        "--val-every=0",
+        "--val-max-problems=400",
+        "--val-suite=data/val",
+        "--save-every=25",
+        "--device-type=cuda",
+        "--run={run_id}-sft"
+      ]
+    },
+    {
+      "name": "evaluate",
+      "module": "scripts.evaluate",
+      "distributed": false,
+      "args": [
+        "--model=sft:{run_id}",
+        "--suite=data/val",
+        "--families=math,code",
+        "--max-problems=-1",
+        "--batch-size=256",
+        "--data-flops=0",
+        "--device-type=cuda",
+        "--output={run_dir}/metrics/final.json",
+        "--save-outputs={run_dir}/metrics/final_outputs.jsonl"
+      ]
+    },
+    {
+      "name": "final-protocol-audit",
+      "module": "scripts.code_focus_study",
+      "distributed": false,
+      "args": [
+        "check-pretrain",
+        "--run-dir={run_dir}"
+      ]
+    }
+  ]
+}

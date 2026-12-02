@@ -38,9 +38,10 @@ def epoch_weight(lengths, target):
     return weight, full * total + cumulative[prefix]
 
 
-def audit_packing(mixture, tokenizer, horizons=HORIZONS):
+def audit_packing(mixture, tokenizer, horizons=HORIZONS, source_shares=None):
     """Observe the original CPU generator; __iter__ records only actually packed docs."""
     import torch
+    desired = SOURCES if source_shares is None else source_shares
     from tasks.registry import build_sft_mixture
     train, val, _ = build_sft_mixture(mixture)
     current = [None]; packed = []
@@ -103,11 +104,11 @@ def audit_packing(mixture, tokenizer, horizons=HORIZONS):
             if totals['compute_positions'] != step * 512 * 1024: raise ValueError('Step budget mismatch')
             if sum(c['target_positions'] for c in per_source.values()) + totals['padding_positions'] != totals['compute_positions']:
                 raise ValueError('Source/padding accounting mismatch')
-            if any(per_source[s]['conversations'] <= 0 for s in SOURCES):
+            if any(per_source[s]['conversations'] <= 0 for s in desired):
                 raise ValueError('A required source is absent')
             occupied = totals['compute_positions'] - totals['padding_positions']
-            shares = {s: per_source[s]['target_positions']/occupied for s in SOURCES}
-            if any(abs(shares[s] - SOURCES[s]) > .025 for s in SOURCES):
+            shares = {s: per_source[s]['target_positions']/occupied for s in desired}
+            if any(abs(shares[s] - desired[s]) > .025 for s in desired):
                 raise ValueError('Realized source allocation deviates by >2.5 percentage points')
             reports[str(step)] = dict(totals=copy.deepcopy(dict(totals)),
                 per_source={s:dict(c) for s,c in per_source.items()}, occupied_position_shares=shares)
@@ -115,16 +116,19 @@ def audit_packing(mixture, tokenizer, horizons=HORIZONS):
     return reports
 
 
-def resolve(output):
+def resolve(output, source_shares=None):
     from nanochat.common import get_base_dir
     from nanochat.tokenizer import get_tokenizer
     base = Path(get_base_dir()); tokenizer = get_tokenizer()
     if tree_hash(base/'tokenizer') != TOK_HASH: raise ValueError('Fixed tokenizer mismatch')
+    desired = SOURCES if source_shares is None else source_shares
+    if set(desired) != set(SOURCES) or any(v <= 0 for v in desired.values()) or not math.isclose(sum(desired.values()), 1):
+        raise ValueError('Require all six sources with positive shares summing to one')
     stats={}; weights={}; nominal={}
     # One common shuffled pool has 20% headroom beyond the longer run. Both jobs
     # consume the same deterministic stream, differing only in horizon/LR progress.
     pool_positions=max(HORIZONS)*512*1024*1.2
-    for name,share in SOURCES.items():
+    for name,share in desired.items():
         lengths=[]; c=Counter(); manifest=json.loads((base/'data/sft'/name/'manifest.json').read_text())
         for doc in read_conversations(base/'data/sft'/name/'train.jsonl'):
             if 'messages' not in doc: doc={'messages':[{'role':'user','content':doc['question']},{'role':'assistant','content':doc['answer']}]}
@@ -136,8 +140,8 @@ def resolve(output):
         stats[name]={**dict(c),'fingerprint':manifest['fingerprint'],'retained_tokens':sum(lengths)}
         print('Profile:',name,stats[name],flush=True)
     mixture=','.join(f'{s}:{w:.12f}' for s,w in weights.items())
-    report=dict(mixture=mixture,desired_occupied_position_shares=SOURCES,nominal_tokens=nominal,
-                source_profiles=stats,packing=audit_packing(mixture,tokenizer),
+    report=dict(mixture=mixture,desired_occupied_position_shares=desired,nominal_tokens=nominal,
+                source_profiles=stats,packing=audit_packing(mixture,tokenizer,source_shares=desired),
                 tokenizer_sha256=TOK_HASH,training_source_sha256=digest(ROOT/'scripts/chat_sft.py'),
                 limitations='CPU replay of unchanged generator, not a quality measurement. Source compute attribution uses occupied target positions with padding separate; attention spans packed conversations. Runtime checkpoint steps/ledger must also be verified.')
     out=Path(output);out.parent.mkdir(parents=True,exist_ok=True)
@@ -186,11 +190,11 @@ def check_run(run_dir,steps):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(dest='command',required=True)
-    q=sub.add_parser('resolve');q.add_argument('--output',required=True)
+    q=sub.add_parser('resolve');q.add_argument('--output',required=True);q.add_argument('--shares',help='JSON object of six occupied-position share targets; default retains original study')
     q=sub.add_parser('recipe');q.add_argument('--prepared',required=True);q.add_argument('--archive',required=True);q.add_argument('--steps',type=int,required=True);q.add_argument('--out',required=True)
     q=sub.add_parser('check');q.add_argument('--run-dir',required=True);q.add_argument('--steps',type=int,required=True)
     a=p.parse_args()
-    if a.command=='resolve':resolve(a.output)
+    if a.command=='resolve':resolve(a.output, json.loads(Path(a.shares).read_text()) if a.shares else None)
     elif a.command=='recipe':make_recipe(a.prepared,a.archive,a.steps,a.out)
     else:check_run(a.run_dir,a.steps)
 

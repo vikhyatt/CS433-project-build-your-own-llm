@@ -323,3 +323,11 @@ No new model quality or filter retention/capacity measurement exists yet.
 Scale85 total 84.9986% (web40/math33.85/code10 plus1.15 SFT),6200 updates;
 filter total 71.1500%,5176 updates,4:2:1 source shares. Original85-step SFT only.
 Record both negative and positive outcomes; independent scientific review pending.
+
+## Independent code-focus study, 2026-12-02
+
+[Design](../studies/code_focus_independent_2026-12-02.md): three authorized
+experiments, one new30/20/20 pretraining parent with original SFT85 and two
+Python-focused SFT384/768 from the existing40/20/10 parent. Source pools fixed;
+new SFT not applied to new parent. Budgets71.15%/75.19%/80.39%.
+Fresh smoke and CPU admission gates; launch preparation, no new quality scores.

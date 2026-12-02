@@ -1,0 +1,8 @@
+{
+  "gsm8k": 0.05,
+  "mbpp": 0.003,
+  "tinygsm_scale": 0.15,
+  "metamathqa": 0.25,
+  "magicoder": 0.347,
+  "smoltalk": 0.2
+}

@@ -69,3 +69,11 @@ three pending descendants cancelled with zero allocation. Evidence retained.
   compact evidence/log/output hashes and parent/data inventories checked locally.
   Entire SFT study allocation incl cancelled smoke1.789167 GPU-hours; no new
   pretraining executed. All results awaiting independent scientific review.
+
+## Independent code-focus study, 2026-12-02
+
+[Design](../studies/code_focus_independent_2026-12-02.md): three authorized
+experiments, one new30/20/20 pretraining parent with original SFT85 and two
+Python-focused SFT384/768 from the existing40/20/10 parent. Source pools fixed;
+new SFT not applied to new parent. Budgets71.15%/75.19%/80.39%.
+Fresh smoke and CPU admission gates; launch preparation, no new quality scores.

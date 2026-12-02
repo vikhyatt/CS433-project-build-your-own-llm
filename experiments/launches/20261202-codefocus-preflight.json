@@ -1,0 +1,136 @@
+{
+  "status": "validated locally; pinned-environment validation and launch pending",
+  "local_tests_passed": 57,
+  "protected_and_training_hashes_match_control": true,
+  "pdf_reread": true,
+  "pdf_sha256": "0d2c46a841e614041ccc4f5f746c422fcd61579bc5f4adaa90b65659f8c73445",
+  "home_available_gib": 25.5,
+  "scratch_available_tib_approx": 115,
+  "prior_exploration": {
+    "source": "sacct -u vagrawal -S2026-11-29 -X; all returned llm-prefixed allocated jobs, one L40S each; includes failures and allocated cancellations",
+    "jobs": [
+      {
+        "job_id": 5134410,
+        "elapsed_seconds": 288
+      },
+      {
+        "job_id": 5134411,
+        "elapsed_seconds": 177
+      },
+      {
+        "job_id": 5135091,
+        "elapsed_seconds": 14
+      },
+      {
+        "job_id": 5135215,
+        "elapsed_seconds": 1
+      },
+      {
+        "job_id": 5135945,
+        "elapsed_seconds": 336
+      },
+      {
+        "job_id": 5135946,
+        "elapsed_seconds": 2923
+      },
+      {
+        "job_id": 5139186,
+        "elapsed_seconds": 303
+      },
+      {
+        "job_id": 5139187,
+        "elapsed_seconds": 10072
+      },
+      {
+        "job_id": 5160498,
+        "elapsed_seconds": 258
+      },
+      {
+        "job_id": 5160499,
+        "elapsed_seconds": 1210
+      },
+      {
+        "job_id": 5160634,
+        "elapsed_seconds": 258
+      },
+      {
+        "job_id": 5160635,
+        "elapsed_seconds": 24247
+      },
+      {
+        "job_id": 5162715,
+        "elapsed_seconds": 289
+      },
+      {
+        "job_id": 5162776,
+        "elapsed_seconds": 330
+      },
+      {
+        "job_id": 5162777,
+        "elapsed_seconds": 2476
+      },
+      {
+        "job_id": 5162778,
+        "elapsed_seconds": 18824
+      },
+      {
+        "job_id": 5162779,
+        "elapsed_seconds": 19636
+      },
+      {
+        "job_id": 5166637,
+        "elapsed_seconds": 251
+      },
+      {
+        "job_id": 5167029,
+        "elapsed_seconds": 85
+      },
+      {
+        "job_id": 5167748,
+        "elapsed_seconds": 105
+      },
+      {
+        "job_id": 5167793,
+        "elapsed_seconds": 266
+      },
+      {
+        "job_id": 5167794,
+        "elapsed_seconds": 719
+      },
+      {
+        "job_id": 5167795,
+        "elapsed_seconds": 1866
+      },
+      {
+        "job_id": 5167796,
+        "elapsed_seconds": 3485
+      },
+      {
+        "job_id": 5167940,
+        "elapsed_seconds": 255
+      },
+      {
+        "job_id": 5167941,
+        "elapsed_seconds": 2360
+      },
+      {
+        "job_id": 5167942,
+        "elapsed_seconds": 22876
+      },
+      {
+        "job_id": 5167943,
+        "elapsed_seconds": 19430
+      },
+      {
+        "job_id": 5171641,
+        "elapsed_seconds": 586
+      }
+    ],
+    "allocated_gpu_hours": 37.20166666666667,
+    "limits": "Windowed scheduler snapshot; pending cancellations with zero allocation not charged. Not a conversion to training FLOPs."
+  },
+  "estimated_incremental_gpu_hours": [
+    6.8,
+    10.2
+  ]
+}
