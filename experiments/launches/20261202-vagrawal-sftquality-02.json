@@ -93,7 +93,21 @@
   },
   "limits": "Four unique model experiments, no duplicate references. afterok gates enforce fresh smoke and preparation. New results unknown; independent review pending.",
   "initial_squeue": "             JOBID    PARTITION                     NAME    STATE       TIME NODELIST(REASON)\n           5180931         l40s              llm-scale90  PENDING       0:00 (Dependency)\n           5180930         l40s           llm-codeparent  PENDING       0:00 (Dependency)\n           5180929         l40s         llm-codecomplete  PENDING       0:00 (Dependency)\n           5180928         l40s         llm-chatcomplete  PENDING       0:00 (Dependency)\n           5180927         l40s         llm-quality-prep  PENDING       0:00 (Dependency)\n           5180926         l40s        llm-quality-smoke  PENDING       0:00 (None)\n",
-  "status": "queued_smoke_running",
+  "status": "smoke_interrupted_dependents_cancelled",
   "supersedes": "20261202-vagrawal-sftquality-01.json",
-  "smoke_wandb": "https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-experiments/runs/qyz21oet"
+  "smoke_wandb": "https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-experiments/runs/qyz21oet",
+  "outcome": {
+    "smoke_job": "5180926",
+    "state": "FAILED",
+    "elapsed_seconds": 885,
+    "wrapper_exit_code": -2,
+    "wrapper_received_signals": [
+      10
+    ],
+    "cause": "SLURM SIGUSR1 warning:30-minute request inherited15-minute warning; wrapper forwarded SIGTERM before smoke completed. Both FLOP checks passed.",
+    "remaining_jobs": "5180927-5180931 cancelled by afterok/kill-on-invalid-dep; zero full-model training",
+    "destination_verified_archive_files": 40,
+    "archive": "file:///scratch/vagrawal/cs433-llm/archives/20261202-vagrawal-sftquality-02-smoke-a01",
+    "replacement": "Fresh smoke03 and a03 model attempts; scientific designs unchanged."
+  }
 }

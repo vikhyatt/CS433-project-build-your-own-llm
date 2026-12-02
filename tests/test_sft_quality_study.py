@@ -13,6 +13,11 @@ class FakeTokenizer:
 
 
 class QualityTests(unittest.TestCase):
+    def test_smoke_warning_leaves_training_time_at_short_walltime(self):
+        script = (ROOT / 'runs/kuma/smoke.sbatch').read_text()
+        self.assertIn('#SBATCH --signal=B:USR1@300', script)
+        self.assertNotIn('#SBATCH --signal=B:USR1@900', script)
+
     def test_data_config_is_accepted_by_original_catalog_entrypoint(self):
         from scripts.prepare_data import build_config
         config = read(ROOT / read(SPEC)['data_config'])

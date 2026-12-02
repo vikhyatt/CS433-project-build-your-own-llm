@@ -221,11 +221,11 @@ def build_recipe(kind, proof=None, archive=None):
     return recipe
 
 
-def pin_recipe(archive, kind, output):
+def pin_recipe(archive, kind, output, prep_id=PREP):
     archive = Path(archive)
     verify(archive)
     run = read(archive / 'run.json')
-    if run['id'] != PREP or run['status'] != 'executed' or run['recipe'] != load_recipe(ROOT / 'configs/experiments/20261202-vagrawal-sftquality-02-prep.json'):
+    if run['id'] != prep_id or run['status'] != 'executed' or run['recipe'] != load_recipe(ROOT / 'configs/experiments/20261202-vagrawal-sftquality-02-prep.json'):
         raise ValueError('Require successful exact preparation')
     for name, sha in read(archive / 'source_hashes.json').items():
         if name.endswith('.py') or name == 'uv.lock' or name.startswith('data/val/'):
@@ -317,13 +317,13 @@ def main():
     sub = p.add_subparsers(dest='command', required=True)
     for name in ['profile', 'capacity']:
         q = sub.add_parser(name); q.add_argument('--output', required=True)
-    q = sub.add_parser('recipe'); q.add_argument('--archive', required=True); q.add_argument('--kind', required=True); q.add_argument('--output', required=True)
+    q = sub.add_parser('recipe'); q.add_argument('--archive', required=True); q.add_argument('--kind', required=True); q.add_argument('--output', required=True); q.add_argument('--prep-id', default=PREP)
     for name in ['admission', 'audit']:
         q = sub.add_parser(name); q.add_argument('--run-dir', required=True); q.add_argument('--kind', required=True)
     a = p.parse_args()
     if a.command == 'profile': profile(a.output)
     elif a.command == 'capacity': capacity(a.output)
-    elif a.command == 'recipe': pin_recipe(a.archive, a.kind, a.output)
+    elif a.command == 'recipe': pin_recipe(a.archive, a.kind, a.output, a.prep_id)
     elif a.command == 'admission': admission(a.run_dir, a.kind)
     else: audit(a.run_dir, a.kind)
 

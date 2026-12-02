@@ -121,3 +121,22 @@ model jobs allocated0. The recorder had not created an attempt directory; retain
 Slurm logs and the cancellation receipt rather than invent a recorder export.
 Revision02 source605f385 passes69 local and pinned checks; both nominal budgets
 pass. [Active launch receipt](../launches/20261202-vagrawal-sftquality-02.json).
+
+## Scheduler-warning retry, revision03
+
+Smoke5180926 was interrupted after885 seconds: its30-minute request inherited
+a15-minute warning (`SIGUSR1`, recorded signal10), and the wrapper deliberately
+terminated the recorder. Both FLOP checks passed, but no full end-to-end smoke
+success exists for revision02. Afterok cancelled preparation and all four model
+jobs with0 allocation; no full-size model training ran. The wrapper verified40
+archive files and exported the failed compact record.
+
+Retry uses a one-hour smoke request, five-minute warning, and hash-pinned raw
+task caches from the failed smoke to avoid repeated downloads. No smoke model
+or tokenizer is imported into production. The generic smoke sbatch warning is
+corrected to300 seconds. Preparation design stays unchanged but gets attempt
+`20261202-vagrawal-sftquality-02-prep-a02`; model attempt suffixes become a03.
+The recipe generator now accepts that exact successful retry ID explicitly; it
+still requires the frozen preparation recipe and unchanged executable hashes.
+All four scientific treatments, data caps/shares, horizons and budgets remain
+unchanged.70 regression tests pass locally; pinned checks/new full smoke pending.

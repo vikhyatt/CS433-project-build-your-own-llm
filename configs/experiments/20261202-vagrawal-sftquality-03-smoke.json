@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "track": "smoke",
+  "hypothesis": "Fresh end-to-end smoke and d12 FLOP checks gate four user-authorized SFT-quality/parent/90%-budget follow-ups; no smoke assets reused.",
+  "control": "none: diagnostic tiny-model run, never a submission candidate",
+  "changes": [
+    "Pinned environment reused without installing/syncing; separate tiny-model diagnostic directory. No smoke tokenizer/model is imported by real experiments.",
+    "Retry after scheduler SIGUSR1 interrupted previous smoke: one-hour request and five-minute warning. Import raw task_data cache by hash from sealed failed attempt to avoid downloading datasets again. No model/tokenizer/checkpoint reused."
+  ],
+  "selection_rule": "Both official FLOP checks pass at the default 5% threshold and all original smoke commands succeed; scores remain diagnostic.",
+  "inputs": [
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-smoke-a01/base/raw",
+      "destination": "raw",
+      "sha256": "b48e5df7c92f07e63677d2a26c25106e8421a93c78019313ba4611ca65ee29f3",
+      "producer_run": "20261201-vagrawal-mixprep-01-smoke-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-smoke-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261202-vagrawal-sftquality-02-smoke-a01/base/task_data",
+      "destination": "task_data",
+      "sha256": "4fdfac39bbd432fd8614f93f4c5f1e2759969314c29ec4472fa26aeea40295ab",
+      "producer_run": "20261202-vagrawal-sftquality-02-smoke-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261202-vagrawal-sftquality-02-smoke-a01"
+    }
+  ],
+  "stages": [
+    {
+      "name": "flops-small",
+      "module": "scripts.check_flops",
+      "distributed": false,
+      "args": [
+        "--depth=4",
+        "--max-seq-len=256"
+      ]
+    },
+    {
+      "name": "flops-baseline",
+      "module": "scripts.check_flops",
+      "distributed": false,
+      "args": [
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "smoke",
+      "module": "scripts.kuma_smoke",
+      "distributed": false,
+      "args": [
+        "--max-source-epochs=1",
+        "--mixture-unit=packed",
+        "--reuse-environment",
+        "--allocation-audit-output={run_dir}/metrics/source_allocation.json"
+      ]
+    }
+  ]
+}

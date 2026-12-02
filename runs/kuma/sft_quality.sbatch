@@ -21,7 +21,7 @@ if [ "$KIND" = prep ]; then
     export RECIPE=configs/experiments/20261202-vagrawal-sftquality-02-prep.json
 else
     RECIPE="configs/experiments/$ATTEMPT_ID.json"
-    python -m scripts.sft_quality_study recipe --archive "$KUMA_ARCHIVE_ROOT/${PREP_ID:?}" --kind "$KIND" --output "$RECIPE"
+    python -m scripts.sft_quality_study recipe --archive "$KUMA_ARCHIVE_ROOT/${PREP_ID:?}" --prep-id "$PREP_ID" --kind "$KIND" --output "$RECIPE"
     git add -- "$RECIPE"
     git -c commit.gpgsign=false commit -m "Pin admitted SFT quality recipe for $ATTEMPT_ID"
     export RECIPE
