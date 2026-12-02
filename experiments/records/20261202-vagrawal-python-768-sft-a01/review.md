@@ -18,4 +18,4 @@ Budget terms: {"budget_flops": 3e+18, "pretrain_flops": 2.100013061124391e+18, "
 
 Actual one-GPU batch512/micro32/context1024, bf16/SDPA, loaded optimizer, finite steps and exact model config agree with controls. All manifest fingerprints checked against stage ledgers and ancestors. No new training performed by this analysis. All original outputs retained, no reselection.
 
-[Analysis protocol](../../studies/codefocus_diagnostics_2026-12-02.md). Detailed raw/runtime/source coverage diagnosis in progress; no causal or independent-review claim.
+[Analysis protocol](../../studies/codefocus_diagnostics_2026-12-02.md). [Completed detailed analysis](../../analysis/20261202-codefocus-results/report.md) includes zero-drift raw/sandbox replay, paired uncertainty, matched source likelihood, coverage/cutoff audits and saved checkpoint diagnostics. No causal or independent-review claim.

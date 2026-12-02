@@ -1,0 +1,216 @@
+{
+  "sources": {
+    "magicoder": {
+      "counts": {
+        "documents": 20000,
+        "retained_tokens": 13635171,
+        "retained_supervised": 6865578,
+        "full_supervised": 7256547,
+        "truncated_documents": 1942,
+        "zero_retained_supervised": 58,
+        "assistant_code_parseable": 19312,
+        "assistant_fenced_code": 19744,
+        "code_has_function": 18060,
+        "code_nonempty_lines_le_10": 6397,
+        "code_ast_nodes_le_100": 11503,
+        "code_has_import": 10851,
+        "retained_tokens_from_truncated": 1990550,
+        "supervised_from_truncated": 937560,
+        "cut_inside_supervised_assistant_span": 1884,
+        "supervised_from_partial_assistant_conversations": 937560
+      },
+      "source_fingerprint": "703b9fa86ea500a40d72a1adab5a92d47fe7276c60fa38d723e0e4fd7368ca4d",
+      "retained_token_fraction_from_truncated": 0.1459864346402403,
+      "retained_supervised_fraction_from_truncated": 0.13655951472694652,
+      "import_counts": [
+        [
+          "typing",
+          1983
+        ],
+        [
+          "numpy",
+          1243
+        ],
+        [
+          "os",
+          1019
+        ],
+        [
+          "django",
+          879
+        ],
+        [
+          "re",
+          587
+        ],
+        [
+          "torch",
+          467
+        ],
+        [
+          "time",
+          382
+        ],
+        [
+          "json",
+          378
+        ],
+        [
+          "pandas",
+          370
+        ],
+        [
+          "random",
+          359
+        ],
+        [
+          "requests",
+          334
+        ],
+        [
+          "datetime",
+          332
+        ],
+        [
+          "logging",
+          331
+        ],
+        [
+          "matplotlib",
+          292
+        ],
+        [
+          "sys",
+          288
+        ],
+        [
+          "sklearn",
+          229
+        ],
+        [
+          "math",
+          223
+        ],
+        [
+          "unittest",
+          215
+        ],
+        [
+          "argparse",
+          213
+        ],
+        [
+          "tensorflow",
+          213
+        ]
+      ],
+      "call_counts": [
+        [
+          "print",
+          11097
+        ],
+        [
+          "len",
+          4131
+        ],
+        [
+          "range",
+          2766
+        ],
+        [
+          "open",
+          1606
+        ],
+        [
+          "int",
+          1342
+        ],
+        [
+          "isinstance",
+          1212
+        ],
+        [
+          "str",
+          1079
+        ],
+        [
+          "ValueError",
+          1028
+        ],
+        [
+          "input",
+          823
+        ],
+        [
+          "sum",
+          753
+        ],
+        [
+          "super",
+          618
+        ],
+        [
+          "max",
+          574
+        ],
+        [
+          "list",
+          565
+        ],
+        [
+          "set",
+          558
+        ],
+        [
+          "float",
+          532
+        ],
+        [
+          "main",
+          369
+        ],
+        [
+          "enumerate",
+          331
+        ],
+        [
+          "sorted",
+          277
+        ],
+        [
+          "min",
+          274
+        ],
+        [
+          "zip",
+          238
+        ]
+      ],
+      "literal_normalized_ast_templates": 19251,
+      "largest_template_count": 12
+    },
+    "smoltalk": {
+      "counts": {
+        "documents": 46000,
+        "retained_tokens": 32962018,
+        "retained_supervised": 25921266,
+        "full_supervised": 31053966,
+        "truncated_documents": 19581,
+        "zero_retained_supervised": 626,
+        "retained_tokens_from_truncated": 20070525,
+        "supervised_from_truncated": 16624274,
+        "cut_inside_supervised_assistant_span": 18231,
+        "supervised_from_partial_assistant_conversations": 16089104
+      },
+      "source_fingerprint": "68317451f44f37d45d52f12f55f98c65e91dac25763859561b9896b30c74a0bb",
+      "retained_token_fraction_from_truncated": 0.6088985510535186,
+      "retained_supervised_fraction_from_truncated": 0.6413372711039653,
+      "import_counts": [],
+      "call_counts": [],
+      "literal_normalized_ast_templates": 0,
+      "largest_template_count": 0
+    }
+  },
+  "tokenizer_sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+  "limits": "Unique-source pool audit, not realized stream weights or loss attribution. Long conversations are not inherently low-quality; truncation is a different issue. AST extraction uses first fenced block or whole assistant text; failures can be prose/multiple blocks. Imports can be valid standard library. Template counts are a lexical/AST proxy, not semantic duplicates. No generated program was executed and no source text changed."
+}

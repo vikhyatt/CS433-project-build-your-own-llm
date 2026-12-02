@@ -15,7 +15,8 @@
       "script": "runs/kuma/smoke.sbatch",
       "dependency_afterok": [],
       "walltime": "00:30:00",
-      "kind": "smoke"
+      "kind": "smoke",
+      "resolved_recipe_commit": "589eae88373416ef513fe8efdb50ab1f95680d2d"
     },
     {
       "name": "llm-codeprep",
@@ -27,7 +28,8 @@
         "5172549"
       ],
       "walltime": "02:00:00",
-      "kind": "prep"
+      "kind": "prep",
+      "resolved_recipe_commit": "589eae88373416ef513fe8efdb50ab1f95680d2d"
     },
     {
       "name": "llm-code302020",
@@ -40,7 +42,8 @@
         "5172551"
       ],
       "walltime": "08:00:00",
-      "kind": "pretrain"
+      "kind": "pretrain",
+      "resolved_recipe_commit": "de969d877d13bd081a25d2388ea28a64a24ad5bc"
     },
     {
       "name": "llm-pysft384",
@@ -53,7 +56,8 @@
         "5172551"
       ],
       "walltime": "02:00:00",
-      "kind": "sft384"
+      "kind": "sft384",
+      "resolved_recipe_commit": "1e47bb7c4afc80b23150112eace0f51f1d8f4b7c"
     },
     {
       "name": "llm-pysft768",
@@ -66,7 +70,8 @@
         "5172551"
       ],
       "walltime": "02:00:00",
-      "kind": "sft768"
+      "kind": "sft768",
+      "resolved_recipe_commit": "2dc29b5552e5bbd56947b0a2bb6b1cc2ebd67c52"
     }
   ],
   "status": "submitted",
@@ -91,13 +96,13 @@
     "5172553": "PENDING Dependency",
     "5172555": "PENDING Dependency"
   },
-  "limits": "Snapshot: smoke passed, preparation running, full model jobs awaiting successful preparation; no new model-quality measurements.",
-  "latest_state_checked_at_utc": "2026-12-02T10:26:24.990784+00:00",
+  "limits": "All three model experiments and gates completed. Original official scores retained; detailed comparison mechanically audited, awaiting independent scientific review.",
+  "latest_state_checked_at_utc": "2026-12-02T18:53:08.238312+00:00",
   "latest_states": {
-    "5172549": "COMPLETED 0:0 elapsed00:04:31",
-    "5172551": "RUNNING",
-    "5172552": "PENDING Dependency",
-    "5172553": "PENDING Dependency",
-    "5172555": "PENDING Dependency"
+    "5172549": "COMPLETED exit0:0",
+    "5172551": "COMPLETED exit0:0",
+    "5172552": "COMPLETED exit0:0",
+    "5172553": "COMPLETED exit0:0",
+    "5172555": "COMPLETED exit0:0"
   }
 }

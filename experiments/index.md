@@ -152,3 +152,11 @@ SFT revision02: user requested20% chat (up from9.75% proposal); task-source rati
 Code-focus fresh smoke5172549 completed4m31s/exit0; both FLOP checks and full
 provided pipeline passed. [Smoke evidence](records/20261202-vagrawal-codefocus-01-smoke-a01/review.md).
 Preparation5172551 running; three main jobs remain gated, no new quality results.
+
+[Completed code-focus analysis](analysis/20261202-codefocus-results/report.md),2026-12-02:
+all three new models complete; no reliable mixture gain. Code-heavy base improves
+heldout code bpb13.5% but not MBPP; source/target mismatch, incomplete supervision
+and task regressions motivate isolated SFT quality/transfer studies at80.39%B.
+Matched-total allocation framework and primary literature included. Diagnostics
+5179673/5179812 completed with no training, raw/code outcomes reproduce. Independent
+review pending; source/score/hash evidence and contributor summaries updated.

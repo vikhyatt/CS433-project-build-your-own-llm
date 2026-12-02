@@ -1,0 +1,158 @@
+[
+  {
+    "id": "mbpp_easy/173",
+    "note": "Return-type/character-selection failures across all three new models.",
+    "models": {
+      "webmathcode": {
+        "correct": false,
+        "program_sha256": "542d837e17e5e677788cb6ec11300ca8f45c30a3514d06b2ea095f903fb34553"
+      },
+      "sft768": {
+        "correct": false,
+        "program_sha256": "6d6b9adb264e8c5f6c7cab6f117d9064769a8ee1462ffd3ad5bf0080f6670694"
+      },
+      "codefocus": {
+        "correct": false,
+        "program_sha256": "f82de30a9f152ada437912271f0c58f35e3dc446aefa67dcb4bba82dffd7b931"
+      },
+      "python384": {
+        "correct": false,
+        "program_sha256": "6769ecf65b9a3aeb5ef8d3f4a889bcc303ada70c40a1441fa6a624d67b0f08b6"
+      },
+      "python768": {
+        "correct": false,
+        "program_sha256": "cfc8cd20fa970bf999b793454e7e9f7815099518f6c31bc6d5c7d0f4cf64682e"
+      }
+    }
+  },
+  {
+    "id": "mbpp_easy/418",
+    "note": "Longest-element contract broken by always-false comparison, incomplete output or max(integer).",
+    "models": {
+      "webmathcode": {
+        "correct": false,
+        "program_sha256": "af57969b2e062a1df25394a575110cd0153689989dd1b14eee842d58f014b1d4"
+      },
+      "sft768": {
+        "correct": false,
+        "program_sha256": "0ccdfba22c847b5f8890b2bf62e2e47dc49e79d970ca4a2360859a94f9448f40"
+      },
+      "codefocus": {
+        "correct": false,
+        "program_sha256": "bf2d2d7fb161c12dcea01a68731f57f777dd4d46da71f263662b2aa287ae5df9"
+      },
+      "python384": {
+        "correct": false,
+        "program_sha256": "a9d9dd916a2d312891976f4ce6bf9ca17a7bf4fdffb8d2a9f9eeae3c61ccf9e8"
+      },
+      "python768": {
+        "correct": false,
+        "program_sha256": "7dcc4a45564c5cdcc5ded8f1126519b80ac837a4aaaac5d40504559fce479ad2"
+      }
+    }
+  },
+  {
+    "id": "mbpp_easy/93",
+    "note": "Code-heavy/new SFT discover direct exponentiation; old models fail.",
+    "models": {
+      "webmathcode": {
+        "correct": false,
+        "program_sha256": "558d69d8c2416499318a863f270ff0927613cc4dfdc4079f9865604cc38f35bb"
+      },
+      "sft768": {
+        "correct": false,
+        "program_sha256": "981cf8ebe7fc7320db1ae995a347a4d82315acad54c8603a9ed1396ddc14842c"
+      },
+      "codefocus": {
+        "correct": true,
+        "program_sha256": "84eaf6f0349ed20898a03063493b7c4238c9a8d7f5fa6c26875b60e233bb4b1c"
+      },
+      "python384": {
+        "correct": true,
+        "program_sha256": "797b5e5d4d1c79df97e21326f248c29d8c277e99d510634c232c972b124a9f0a"
+      },
+      "python768": {
+        "correct": true,
+        "program_sha256": "70cdb22ced14459dd03ac7537202e9d4d1e90f32c809fe9197ea21b2c5a08997"
+      }
+    }
+  },
+  {
+    "id": "mbpp_easy/133",
+    "note": "New long SFT applies negative-number predicate; other models sum every item.",
+    "models": {
+      "webmathcode": {
+        "correct": false,
+        "program_sha256": "bf9ae44fb54e3f21210125e972e107c355edef2c5f15b271d995e826bc2d636d"
+      },
+      "sft768": {
+        "correct": false,
+        "program_sha256": "8159ad39c6379f21e1fb7cfe548488ebe55489bbccb8c5f726bc49f70eeafe89"
+      },
+      "codefocus": {
+        "correct": false,
+        "program_sha256": "f7e0c8bdb75e550970a19ab89b0046a6b6c0e1342d06b99d7e81835596972329"
+      },
+      "python384": {
+        "correct": false,
+        "program_sha256": "e5740faf11c2875bd38e0fc085cc421bfeec5819b50bccc76ad4dceb6b76ebca"
+      },
+      "python768": {
+        "correct": true,
+        "program_sha256": "6105e00ae56c973a2c6f4fad742a33a139cda778113621e50a1f547a12a08335"
+      }
+    }
+  },
+  {
+    "id": "mbpp_easy/281",
+    "note": "Code-heavy model returns correct boolean; long new SFT incorrectly initializes full seen set.",
+    "models": {
+      "webmathcode": {
+        "correct": false,
+        "program_sha256": "61b57b0a2df84875fb44c912b873de631f75aae15963df32d2793a2ff28f3798"
+      },
+      "sft768": {
+        "correct": false,
+        "program_sha256": "89f1d53b3dfd540b1e8f97b9eb8456f1147c888554dd26a3dcdf06456530431d"
+      },
+      "codefocus": {
+        "correct": true,
+        "program_sha256": "d7163a56cc8f2a9689989dd79361459566dcf1da55fcdc9d479b0058d2e56206"
+      },
+      "python384": {
+        "correct": false,
+        "program_sha256": "05f45441fb0e46b6468207991327ea89fcb694fbd11d5e632fd1adf7bd7207bf"
+      },
+      "python768": {
+        "correct": false,
+        "program_sha256": "524c45c040fd4051a3c8b34f7a97201ae905248a9586260725590e3553eec4b6"
+      }
+    }
+  },
+  {
+    "id": "mbpp_easy/470",
+    "note": "New384 correct zip-neighbors solution is lost to malformed syntax in new768.",
+    "models": {
+      "webmathcode": {
+        "correct": false,
+        "program_sha256": "6a12473c142af229b8e850fcffa531cf6bdc2c5e60f54a4d56c665cc90a7f33c"
+      },
+      "sft768": {
+        "correct": false,
+        "program_sha256": "03abf199afb2a9cff3ae286cae24923703ab35736c4f7c2a42ecdd3aa4281a64"
+      },
+      "codefocus": {
+        "correct": false,
+        "program_sha256": "a937c0ef61cdb288b08bf9e9c149feacdc72aaaa343e90ba383bc92c89e2261b"
+      },
+      "python384": {
+        "correct": true,
+        "program_sha256": "db7d36d5792e6ae42106e9a751bc22dbe5eb2d8398637b7592ae36bb6ef5cad9"
+      },
+      "python768": {
+        "correct": false,
+        "program_sha256": "c043de617b3117e809aaf2ba5fde92fd7e7426f53fcfb5a2e6964cc80e567205"
+      }
+    }
+  }
+]

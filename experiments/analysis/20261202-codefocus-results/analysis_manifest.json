@@ -1,0 +1,59 @@
+{
+  "models": {
+    "webmathcode": {
+      "run_id": "20261201-vagrawal-webmathcode-01-data-a02",
+      "archive_uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-webmathcode-01-data-a02",
+      "artifact_index_sha256": "7c449f0955b006d6d74ae81de55afb1d641b06b30a8561926d6f58b9e0f986b8",
+      "official_outputs_sha256": "e49d882028d10c1a810c6c75ad69f060b3018698eff1a85c3b9301a972d7815a"
+    },
+    "sft384": {
+      "run_id": "20261201-vagrawal-sftscale-384-sft-a02",
+      "archive_uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-384-sft-a02",
+      "artifact_index_sha256": "419cf76f25599ceaa5374234500f7c8c9182b850a879469090306a42e91a27ed",
+      "official_outputs_sha256": "beeb3cdded810330839ed76cd6df86a19a1537b72cce991971c25491efd9da6f"
+    },
+    "sft768": {
+      "run_id": "20261201-vagrawal-sftscale-768-sft-a02",
+      "archive_uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-768-sft-a02",
+      "artifact_index_sha256": "0fa6fd2011e4f813cacebc3b99877be986a6ff434666ffaa4e82f5823aed4f17",
+      "official_outputs_sha256": "356527e35fd96f6a0ddbeae9a502d07493554906e5610cb62508e1f0de72279d"
+    },
+    "scale85": {
+      "run_id": "20261201-vagrawal-scale85-01-data-a01",
+      "archive_uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-scale85-01-data-a01",
+      "artifact_index_sha256": "d77f7832aedc31cce1e324d9113a33f5c260465ab86d60b29d5f1aec5ca9214d",
+      "official_outputs_sha256": "44293db92e612b55a52284539d8173b35c87cb8f9854a19303fca43f8be097be"
+    },
+    "basicfilter": {
+      "run_id": "20261201-vagrawal-basicfilter-01-data-a01",
+      "archive_uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-basicfilter-01-data-a01",
+      "artifact_index_sha256": "b8fc3a93040af952ebcf0300ff593f94c2e6c8714c7aba61573d2d906df3d9b6",
+      "official_outputs_sha256": "4a2a57e8d68298ecd2b51def109e2514ed67db5bc767c037d7695f350458eba5"
+    },
+    "codefocus": {
+      "run_id": "20261202-vagrawal-codefocus-01-data-a01",
+      "archive_uri": "file:///scratch/vagrawal/cs433-llm/archives/20261202-vagrawal-codefocus-01-data-a01",
+      "artifact_index_sha256": "467513181667babb26bdb08631f5fbf12b670c8d90e329cb217c625cca2680ba",
+      "official_outputs_sha256": "45ebef7e1160c511591f36b4c91eb2d8bc631739d79c766744bc1a71a214d80e"
+    },
+    "python384": {
+      "run_id": "20261202-vagrawal-python-384-sft-a01",
+      "archive_uri": "file:///scratch/vagrawal/cs433-llm/archives/20261202-vagrawal-python-384-sft-a01",
+      "artifact_index_sha256": "de5b3926c599579131534ada310faa4cdbe376bdbb9971e84805eeef77d8c028",
+      "official_outputs_sha256": "a0ba80bf78c1b2024889220b3683abb4f9b9b7ecf4afd6d09c4e719aaa7bb9f4"
+    },
+    "python768": {
+      "run_id": "20261202-vagrawal-python-768-sft-a01",
+      "archive_uri": "file:///scratch/vagrawal/cs433-llm/archives/20261202-vagrawal-python-768-sft-a01",
+      "artifact_index_sha256": "5453d3ce2d37a6155ed7fadfcf72272953a283c46ec689a4f04b1ae81f1fa6a7",
+      "official_outputs_sha256": "80d75cdc8cbd6ec0d47731ef28a9d43bcb95f7f0c16a473c5a32ed713a285b6a"
+    }
+  },
+  "diagnostics": [
+    "20261201-vagrawal-erroraudit-01-diagnostic-a01",
+    "20261202-vagrawal-fourdiag-01-diagnostic-a01",
+    "20261202-vagrawal-codefocusdiag-01-diagnostic-a01",
+    "20261202-vagrawal-domainprobe-01-diagnostic-a01"
+  ],
+  "limits": "Restore producer logs and metrics under a local evidence root; record/source archives identify training lineage. Raw outputs retained outside Git."
+}

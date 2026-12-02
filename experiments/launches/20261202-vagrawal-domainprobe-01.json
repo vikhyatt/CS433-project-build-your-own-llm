@@ -1,0 +1,21 @@
+{
+  "id": "20261202-vagrawal-domainprobe-01-diagnostic-a01",
+  "job_id": "5179812",
+  "commit": "77afd7aea1a5a4e5892436f39369af61dffd0084",
+  "submitted_at_utc": "2026-12-02T18:32:02.423538+00:00",
+  "recipe": "configs/experiments/20261202-vagrawal-domainprobe-01.json",
+  "checkout": "/home/vagrawal/cs433-llm/checkouts/domainprobe-01",
+  "account": "cs-433",
+  "partition": "l40s",
+  "qos": "academic",
+  "gpus": 1,
+  "cpus": 8,
+  "time_limit": "00:30:00",
+  "purpose": "Matched validation likelihood and assistant-cutoff only; no training",
+  "pinned_tests_passed": 62,
+  "status": "COMPLETED",
+  "exit_code": "0:0",
+  "allocated_seconds": 462,
+  "allocated_gpu_hours": 0.12833333333333333,
+  "destination_verified_files": 92
+}

@@ -1,0 +1,1361 @@
+{
+  "models": {
+    "webmathcode": {
+      "run_id": "20261201-vagrawal-webmathcode-01-data-a02",
+      "source_commit": "d0a7b3eb730c0df48bee80412aacfe1a87ded230",
+      "selected_step": 85,
+      "selected_model_sha256": "0206b204921458c690d09892b859c33a9582be17598062493db7203203adc778",
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.448630413361152e+16,
+        "rl_flops": 0.0,
+        "total_flops": 2.1344993652580024e+18,
+        "fraction_of_budget": 0.7114997884193341,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "final_percent": 14.059785452642595,
+      "families_percent": {
+        "code": 22.1978021978022,
+        "math": 5.921768707482993
+      },
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 6,
+          "n": 200,
+          "percent": 3.0
+        },
+        "math/gsm8k_easy": {
+          "correct": 13,
+          "n": 147,
+          "percent": 8.843537414965986
+        },
+        "code/python_math": {
+          "correct": 80,
+          "n": 200,
+          "percent": 40.0
+        },
+        "code/mbpp_easy": {
+          "correct": 4,
+          "n": 91,
+          "percent": 4.395604395604396
+        }
+      },
+      "sft_bpb_curve": [
+        {
+          "step": 0,
+          "bpb": 0.6073
+        },
+        {
+          "step": 85,
+          "bpb": 0.4068
+        }
+      ],
+      "sft_last_smoothed_train_loss": 1.12262,
+      "pretraining": {
+        "steps": 5176,
+        "last_epoch": {
+          "fineweb": 1,
+          "finemath": 1,
+          "codeparrot": 1
+        },
+        "bpb_curve": [
+          {
+            "step": 0,
+            "bpb": 3.630644
+          },
+          {
+            "step": 250,
+            "bpb": 1.280836
+          },
+          {
+            "step": 500,
+            "bpb": 1.177687
+          },
+          {
+            "step": 750,
+            "bpb": 1.139389
+          },
+          {
+            "step": 1000,
+            "bpb": 1.118944
+          },
+          {
+            "step": 1250,
+            "bpb": 1.107693
+          },
+          {
+            "step": 1500,
+            "bpb": 1.098808
+          },
+          {
+            "step": 1750,
+            "bpb": 1.090894
+          },
+          {
+            "step": 2000,
+            "bpb": 1.079592
+          },
+          {
+            "step": 2250,
+            "bpb": 1.067623
+          },
+          {
+            "step": 2500,
+            "bpb": 1.055985
+          },
+          {
+            "step": 2750,
+            "bpb": 1.044907
+          },
+          {
+            "step": 3000,
+            "bpb": 1.033863
+          },
+          {
+            "step": 3250,
+            "bpb": 1.024162
+          },
+          {
+            "step": 3500,
+            "bpb": 1.013499
+          },
+          {
+            "step": 3750,
+            "bpb": 1.00367
+          },
+          {
+            "step": 4000,
+            "bpb": 0.992775
+          },
+          {
+            "step": 4250,
+            "bpb": 0.983878
+          },
+          {
+            "step": 4500,
+            "bpb": 0.975312
+          },
+          {
+            "step": 4750,
+            "bpb": 0.967364
+          },
+          {
+            "step": 5000,
+            "bpb": 0.960604
+          },
+          {
+            "step": 5176,
+            "bpb": 0.956835
+          }
+        ],
+        "last_train_loss": 2.380595
+      },
+      "checks": "638 scores/IDs, retained evidence/raw hashes, protected/model/train/lock/suite, actual architecture/batches/precision/backend/optimizer/steps, finite logs, stage fingerprints and cumulative ledgers passed"
+    },
+    "sft384": {
+      "run_id": "20261201-vagrawal-sftscale-384-sft-a02",
+      "source_commit": "48fc520115442630fa9b8583e6e21ee60fdb9595",
+      "selected_step": 384,
+      "selected_model_sha256": "de3da3202f28c5a522f97a6e44d9b37058070996119124a27da9718506c17339",
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 1.557969504389038e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.2558100115632947e+18,
+        "fraction_of_budget": 0.7519366705210982,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "final_percent": 23.046964939822086,
+      "families_percent": {
+        "code": 28.39835164835165,
+        "math": 17.695578231292515
+      },
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 15,
+          "n": 200,
+          "percent": 7.5
+        },
+        "math/gsm8k_easy": {
+          "correct": 41,
+          "n": 147,
+          "percent": 27.891156462585034
+        },
+        "code/python_math": {
+          "correct": 107,
+          "n": 200,
+          "percent": 53.5
+        },
+        "code/mbpp_easy": {
+          "correct": 3,
+          "n": 91,
+          "percent": 3.2967032967032965
+        }
+      },
+      "sft_bpb_curve": [
+        {
+          "step": 0,
+          "bpb": 0.561
+        },
+        {
+          "step": 200,
+          "bpb": 0.3746
+        },
+        {
+          "step": 384,
+          "bpb": 0.3701
+        }
+      ],
+      "sft_last_smoothed_train_loss": 0.364094,
+      "pretraining": null,
+      "checks": "638 scores/IDs, retained evidence/raw hashes, protected/model/train/lock/suite, actual architecture/batches/precision/backend/optimizer/steps, finite logs, stage fingerprints and cumulative ledgers passed"
+    },
+    "sft768": {
+      "run_id": "20261201-vagrawal-sftscale-768-sft-a02",
+      "source_commit": "ed07f5a88fc9f29ccd361b15202e8e6fff562f2a",
+      "selected_step": 768,
+      "selected_model_sha256": "1671be4b514054ee18a04f62d5b86d76ec646a52cce12ef2c5e8caea9b4e90af",
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.115939008778076e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.4116069620021985e+18,
+        "fraction_of_budget": 0.8038689873340662,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "final_percent": 25.951072736787022,
+      "families_percent": {
+        "code": 32.54670329670329,
+        "math": 19.35544217687075
+      },
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 23,
+          "n": 200,
+          "percent": 11.5
+        },
+        "math/gsm8k_easy": {
+          "correct": 40,
+          "n": 147,
+          "percent": 27.210884353741495
+        },
+        "code/python_math": {
+          "correct": 117,
+          "n": 200,
+          "percent": 58.5
+        },
+        "code/mbpp_easy": {
+          "correct": 6,
+          "n": 91,
+          "percent": 6.593406593406593
+        }
+      },
+      "sft_bpb_curve": [
+        {
+          "step": 0,
+          "bpb": 0.561
+        },
+        {
+          "step": 200,
+          "bpb": 0.3804
+        },
+        {
+          "step": 400,
+          "bpb": 0.3917
+        },
+        {
+          "step": 600,
+          "bpb": 0.4071
+        },
+        {
+          "step": 768,
+          "bpb": 0.4305
+        }
+      ],
+      "sft_last_smoothed_train_loss": 0.215845,
+      "pretraining": null,
+      "checks": "638 scores/IDs, retained evidence/raw hashes, protected/model/train/lock/suite, actual architecture/batches/precision/backend/optimizer/steps, finite logs, stage fingerprints and cumulative ledgers passed"
+    },
+    "scale85": {
+      "run_id": "20261201-vagrawal-scale85-01-data-a01",
+      "source_commit": "aad8953c356a7edc611c97dbc372d058342850bc",
+      "selected_step": 85,
+      "selected_model_sha256": "0904a345e14c9dfd4091c8b90769678f4e7826cbe66b15cd3d453f4703e5566a",
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.5154715956281344e+18,
+        "sft_flops": 3.448630413361152e+16,
+        "rl_flops": 0.0,
+        "total_flops": 2.549957899761746e+18,
+        "fraction_of_budget": 0.8499859665872487,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "final_percent": 14.529238618524335,
+      "families_percent": {
+        "code": 22.99725274725275,
+        "math": 6.061224489795918
+      },
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 12,
+          "n": 200,
+          "percent": 6.0
+        },
+        "math/gsm8k_easy": {
+          "correct": 9,
+          "n": 147,
+          "percent": 6.122448979591836
+        },
+        "code/python_math": {
+          "correct": 81,
+          "n": 200,
+          "percent": 40.5
+        },
+        "code/mbpp_easy": {
+          "correct": 5,
+          "n": 91,
+          "percent": 5.4945054945054945
+        }
+      },
+      "sft_bpb_curve": [
+        {
+          "step": 0,
+          "bpb": 0.5938
+        },
+        {
+          "step": 85,
+          "bpb": 0.4029
+        }
+      ],
+      "sft_last_smoothed_train_loss": 1.113371,
+      "pretraining": {
+        "steps": 6200,
+        "last_epoch": {
+          "fineweb": 1,
+          "finemath": 1,
+          "codeparrot": 1
+        },
+        "bpb_curve": [
+          {
+            "step": 0,
+            "bpb": 3.759903
+          },
+          {
+            "step": 250,
+            "bpb": 1.257918
+          },
+          {
+            "step": 500,
+            "bpb": 1.154655
+          },
+          {
+            "step": 750,
+            "bpb": 1.114898
+          },
+          {
+            "step": 1000,
+            "bpb": 1.095984
+          },
+          {
+            "step": 1250,
+            "bpb": 1.083616
+          },
+          {
+            "step": 1500,
+            "bpb": 1.075106
+          },
+          {
+            "step": 1750,
+            "bpb": 1.066707
+          },
+          {
+            "step": 2000,
+            "bpb": 1.06103
+          },
+          {
+            "step": 2250,
+            "bpb": 1.05446
+          },
+          {
+            "step": 2500,
+            "bpb": 1.043835
+          },
+          {
+            "step": 2750,
+            "bpb": 1.033341
+          },
+          {
+            "step": 3000,
+            "bpb": 1.024349
+          },
+          {
+            "step": 3250,
+            "bpb": 1.015198
+          },
+          {
+            "step": 3500,
+            "bpb": 1.0067
+          },
+          {
+            "step": 3750,
+            "bpb": 0.997078
+          },
+          {
+            "step": 4000,
+            "bpb": 0.988894
+          },
+          {
+            "step": 4250,
+            "bpb": 0.979405
+          },
+          {
+            "step": 4500,
+            "bpb": 0.971347
+          },
+          {
+            "step": 4750,
+            "bpb": 0.962554
+          },
+          {
+            "step": 5000,
+            "bpb": 0.954359
+          },
+          {
+            "step": 5250,
+            "bpb": 0.946731
+          },
+          {
+            "step": 5500,
+            "bpb": 0.939524
+          },
+          {
+            "step": 5750,
+            "bpb": 0.932894
+          },
+          {
+            "step": 6000,
+            "bpb": 0.926974
+          },
+          {
+            "step": 6200,
+            "bpb": 0.923311
+          }
+        ],
+        "last_train_loss": 2.25202
+      },
+      "checks": "638 scores/IDs, retained evidence/raw hashes, protected/model/train/lock/suite, actual architecture/batches/precision/backend/optimizer/steps, finite logs, stage fingerprints and cumulative ledgers passed"
+    },
+    "basicfilter": {
+      "run_id": "20261201-vagrawal-basicfilter-01-data-a01",
+      "source_commit": "2a2e2a3ff7eb24f9587ec5a77314085064d731e9",
+      "selected_step": 85,
+      "selected_model_sha256": "ff03f1c85ed018205841adf772d4405aaeb8def823bde24b71e9e4da1ae01c77",
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.448630413361152e+16,
+        "rl_flops": 0.0,
+        "total_flops": 2.1344993652580024e+18,
+        "fraction_of_budget": 0.7114997884193341,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "final_percent": 15.154304029304027,
+      "families_percent": {
+        "code": 20.296703296703296,
+        "math": 10.011904761904761
+      },
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 21,
+          "n": 200,
+          "percent": 10.5
+        },
+        "math/gsm8k_easy": {
+          "correct": 14,
+          "n": 147,
+          "percent": 9.523809523809524
+        },
+        "code/python_math": {
+          "correct": 68,
+          "n": 200,
+          "percent": 34.0
+        },
+        "code/mbpp_easy": {
+          "correct": 6,
+          "n": 91,
+          "percent": 6.593406593406593
+        }
+      },
+      "sft_bpb_curve": [
+        {
+          "step": 0,
+          "bpb": 0.6089
+        },
+        {
+          "step": 85,
+          "bpb": 0.4054
+        }
+      ],
+      "sft_last_smoothed_train_loss": 1.121431,
+      "pretraining": {
+        "steps": 5176,
+        "last_epoch": {
+          "fineweb_basic_v1": 1,
+          "finemath": 1,
+          "codeparrot": 1
+        },
+        "bpb_curve": [
+          {
+            "step": 0,
+            "bpb": 3.617895
+          },
+          {
+            "step": 250,
+            "bpb": 1.250809
+          },
+          {
+            "step": 500,
+            "bpb": 1.152389
+          },
+          {
+            "step": 750,
+            "bpb": 1.115847
+          },
+          {
+            "step": 1000,
+            "bpb": 1.097761
+          },
+          {
+            "step": 1250,
+            "bpb": 1.086765
+          },
+          {
+            "step": 1500,
+            "bpb": 1.078254
+          },
+          {
+            "step": 1750,
+            "bpb": 1.069333
+          },
+          {
+            "step": 2000,
+            "bpb": 1.057246
+          },
+          {
+            "step": 2250,
+            "bpb": 1.044793
+          },
+          {
+            "step": 2500,
+            "bpb": 1.033747
+          },
+          {
+            "step": 2750,
+            "bpb": 1.023162
+          },
+          {
+            "step": 3000,
+            "bpb": 1.013439
+          },
+          {
+            "step": 3250,
+            "bpb": 1.002939
+          },
+          {
+            "step": 3500,
+            "bpb": 0.993505
+          },
+          {
+            "step": 3750,
+            "bpb": 0.98376
+          },
+          {
+            "step": 4000,
+            "bpb": 0.973967
+          },
+          {
+            "step": 4250,
+            "bpb": 0.965256
+          },
+          {
+            "step": 4500,
+            "bpb": 0.956647
+          },
+          {
+            "step": 4750,
+            "bpb": 0.949207
+          },
+          {
+            "step": 5000,
+            "bpb": 0.942813
+          },
+          {
+            "step": 5176,
+            "bpb": 0.939214
+          }
+        ],
+        "last_train_loss": 2.382063
+      },
+      "checks": "638 scores/IDs, retained evidence/raw hashes, protected/model/train/lock/suite, actual architecture/batches/precision/backend/optimizer/steps, finite logs, stage fingerprints and cumulative ledgers passed"
+    },
+    "codefocus": {
+      "run_id": "20261202-vagrawal-codefocus-01-data-a01",
+      "source_commit": "de969d877d13bd081a25d2388ea28a64a24ad5bc",
+      "selected_step": 85,
+      "selected_model_sha256": "c022d89fbb21c27d332c42c2db40095feeb74c8e0b965e0488683d6c0b338c16",
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.448630413361152e+16,
+        "rl_flops": 0.0,
+        "total_flops": 2.1344993652580024e+18,
+        "fraction_of_budget": 0.7114997884193341,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "final_percent": 11.66437728937729,
+      "families_percent": {
+        "code": 17.697802197802197,
+        "math": 5.630952380952381
+      },
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 13,
+          "n": 200,
+          "percent": 6.5
+        },
+        "math/gsm8k_easy": {
+          "correct": 7,
+          "n": 147,
+          "percent": 4.761904761904762
+        },
+        "code/python_math": {
+          "correct": 62,
+          "n": 200,
+          "percent": 31.0
+        },
+        "code/mbpp_easy": {
+          "correct": 4,
+          "n": 91,
+          "percent": 4.395604395604396
+        }
+      },
+      "sft_bpb_curve": [
+        {
+          "step": 0,
+          "bpb": 0.6137
+        },
+        {
+          "step": 85,
+          "bpb": 0.4131
+        }
+      ],
+      "sft_last_smoothed_train_loss": 1.142229,
+      "pretraining": {
+        "steps": 5176,
+        "last_epoch": {
+          "fineweb": 1,
+          "finemath": 1,
+          "codeparrot": 2
+        },
+        "bpb_curve": [
+          {
+            "step": 0,
+            "bpb": 3.789146
+          },
+          {
+            "step": 250,
+            "bpb": 1.264091
+          },
+          {
+            "step": 500,
+            "bpb": 1.162333
+          },
+          {
+            "step": 750,
+            "bpb": 1.124623
+          },
+          {
+            "step": 1000,
+            "bpb": 1.105288
+          },
+          {
+            "step": 1250,
+            "bpb": 1.092101
+          },
+          {
+            "step": 1500,
+            "bpb": 1.082942
+          },
+          {
+            "step": 1750,
+            "bpb": 1.075045
+          },
+          {
+            "step": 2000,
+            "bpb": 1.063057
+          },
+          {
+            "step": 2250,
+            "bpb": 1.051342
+          },
+          {
+            "step": 2500,
+            "bpb": 1.039441
+          },
+          {
+            "step": 2750,
+            "bpb": 1.028516
+          },
+          {
+            "step": 3000,
+            "bpb": 1.01736
+          },
+          {
+            "step": 3250,
+            "bpb": 1.006468
+          },
+          {
+            "step": 3500,
+            "bpb": 0.995788
+          },
+          {
+            "step": 3750,
+            "bpb": 0.985198
+          },
+          {
+            "step": 4000,
+            "bpb": 0.974713
+          },
+          {
+            "step": 4250,
+            "bpb": 0.965691
+          },
+          {
+            "step": 4500,
+            "bpb": 0.956503
+          },
+          {
+            "step": 4750,
+            "bpb": 0.948275
+          },
+          {
+            "step": 5000,
+            "bpb": 0.941253
+          },
+          {
+            "step": 5176,
+            "bpb": 0.937468
+          }
+        ],
+        "last_train_loss": 2.009522
+      },
+      "checks": "638 scores/IDs, retained evidence/raw hashes, protected/model/train/lock/suite, actual architecture/batches/precision/backend/optimizer/steps, finite logs, stage fingerprints and cumulative ledgers passed"
+    },
+    "python384": {
+      "run_id": "20261202-vagrawal-python-384-sft-a01",
+      "source_commit": "1e47bb7c4afc80b23150112eace0f51f1d8f4b7c",
+      "selected_step": 384,
+      "selected_model_sha256": "8bf603478dcbcc085ace3685f55b4817d9a67a8e15b26897a91718e2d5aa873b",
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 1.557969504389038e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.2558100115632947e+18,
+        "fraction_of_budget": 0.7519366705210982,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "final_percent": 21.901491365777083,
+      "families_percent": {
+        "code": 29.8489010989011,
+        "math": 13.954081632653063
+      },
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 15,
+          "n": 200,
+          "percent": 7.5
+        },
+        "math/gsm8k_easy": {
+          "correct": 30,
+          "n": 147,
+          "percent": 20.408163265306122
+        },
+        "code/python_math": {
+          "correct": 115,
+          "n": 200,
+          "percent": 57.5
+        },
+        "code/mbpp_easy": {
+          "correct": 2,
+          "n": 91,
+          "percent": 2.197802197802198
+        }
+      },
+      "sft_bpb_curve": [
+        {
+          "step": 0,
+          "bpb": 0.561
+        },
+        {
+          "step": 200,
+          "bpb": 0.3811
+        },
+        {
+          "step": 384,
+          "bpb": 0.3884
+        }
+      ],
+      "sft_last_smoothed_train_loss": 0.375371,
+      "pretraining": null,
+      "checks": "638 scores/IDs, retained evidence/raw hashes, protected/model/train/lock/suite, actual architecture/batches/precision/backend/optimizer/steps, finite logs, stage fingerprints and cumulative ledgers passed"
+    },
+    "python768": {
+      "run_id": "20261202-vagrawal-python-768-sft-a01",
+      "source_commit": "2dc29b5552e5bbd56947b0a2bb6b1cc2ebd67c52",
+      "selected_step": 768,
+      "selected_model_sha256": "d36315690235d473d130262d0dd15030a51e067ef3b4bede1baaf762520dc8d8",
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.115939008778076e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.4116069620021985e+18,
+        "fraction_of_budget": 0.8038689873340662,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "final_percent": 25.55572998430141,
+      "families_percent": {
+        "code": 32.59615384615384,
+        "math": 18.51530612244898
+      },
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 21,
+          "n": 200,
+          "percent": 10.5
+        },
+        "math/gsm8k_easy": {
+          "correct": 39,
+          "n": 147,
+          "percent": 26.53061224489796
+        },
+        "code/python_math": {
+          "correct": 115,
+          "n": 200,
+          "percent": 57.5
+        },
+        "code/mbpp_easy": {
+          "correct": 7,
+          "n": 91,
+          "percent": 7.6923076923076925
+        }
+      },
+      "sft_bpb_curve": [
+        {
+          "step": 0,
+          "bpb": 0.561
+        },
+        {
+          "step": 200,
+          "bpb": 0.38
+        },
+        {
+          "step": 400,
+          "bpb": 0.4059
+        },
+        {
+          "step": 600,
+          "bpb": 0.4241
+        },
+        {
+          "step": 768,
+          "bpb": 0.4446
+        }
+      ],
+      "sft_last_smoothed_train_loss": 0.285629,
+      "pretraining": null,
+      "checks": "638 scores/IDs, retained evidence/raw hashes, protected/model/train/lock/suite, actual architecture/batches/precision/backend/optimizer/steps, finite logs, stage fingerprints and cumulative ledgers passed"
+    }
+  },
+  "comparisons": {
+    "webmathcode -> sft384": {
+      "final_change_pp": 8.98717948717949,
+      "paired": {
+        "math/arithmetic": {
+          "newly_correct": 13,
+          "regressed": 4,
+          "unchanged": 183
+        },
+        "math/gsm8k_easy": {
+          "newly_correct": 36,
+          "regressed": 8,
+          "unchanged": 103
+        },
+        "code/python_math": {
+          "newly_correct": 49,
+          "regressed": 22,
+          "unchanged": 129
+        },
+        "code/mbpp_easy": {
+          "newly_correct": 2,
+          "regressed": 3,
+          "unchanged": 86
+        }
+      },
+      "paired_problem_bootstrap_95_pp": [
+        5.716771323914181,
+        12.221284667713238
+      ],
+      "resamples": 10000,
+      "analysis_seed": 0,
+      "limits": "Fixed checkpoints/problem sampling only; no training variance. Mixture/duration and source/horizon confounds stated in study; no multiplicity correction."
+    },
+    "webmathcode -> sft768": {
+      "final_change_pp": 11.891287284144427,
+      "paired": {
+        "math/arithmetic": {
+          "newly_correct": 19,
+          "regressed": 2,
+          "unchanged": 179
+        },
+        "math/gsm8k_easy": {
+          "newly_correct": 34,
+          "regressed": 7,
+          "unchanged": 106
+        },
+        "code/python_math": {
+          "newly_correct": 65,
+          "regressed": 28,
+          "unchanged": 107
+        },
+        "code/mbpp_easy": {
+          "newly_correct": 5,
+          "regressed": 3,
+          "unchanged": 83
+        }
+      },
+      "paired_problem_bootstrap_95_pp": [
+        8.381017791732077,
+        15.42922553636839
+      ],
+      "resamples": 10000,
+      "analysis_seed": 0,
+      "limits": "Fixed checkpoints/problem sampling only; no training variance. Mixture/duration and source/horizon confounds stated in study; no multiplicity correction."
+    },
+    "webmathcode -> scale85": {
+      "final_change_pp": 0.46945316588174,
+      "paired": {
+        "math/arithmetic": {
+          "newly_correct": 6,
+          "regressed": 0,
+          "unchanged": 194
+        },
+        "math/gsm8k_easy": {
+          "newly_correct": 7,
+          "regressed": 11,
+          "unchanged": 129
+        },
+        "code/python_math": {
+          "newly_correct": 38,
+          "regressed": 37,
+          "unchanged": 125
+        },
+        "code/mbpp_easy": {
+          "newly_correct": 3,
+          "regressed": 2,
+          "unchanged": 86
+        }
+      },
+      "paired_problem_bootstrap_95_pp": [
+        -2.346023024594453,
+        3.3052721088435377
+      ],
+      "resamples": 10000,
+      "analysis_seed": 0,
+      "limits": "Fixed checkpoints/problem sampling only; no training variance. Mixture/duration and source/horizon confounds stated in study; no multiplicity correction."
+    },
+    "webmathcode -> basicfilter": {
+      "final_change_pp": 1.0945185766614323,
+      "paired": {
+        "math/arithmetic": {
+          "newly_correct": 15,
+          "regressed": 0,
+          "unchanged": 185
+        },
+        "math/gsm8k_easy": {
+          "newly_correct": 11,
+          "regressed": 10,
+          "unchanged": 126
+        },
+        "code/python_math": {
+          "newly_correct": 37,
+          "regressed": 49,
+          "unchanged": 114
+        },
+        "code/mbpp_easy": {
+          "newly_correct": 5,
+          "regressed": 3,
+          "unchanged": 83
+        }
+      },
+      "paired_problem_bootstrap_95_pp": [
+        -2.130821559392988,
+        4.270473574045002
+      ],
+      "resamples": 10000,
+      "analysis_seed": 0,
+      "limits": "Fixed checkpoints/problem sampling only; no training variance. Mixture/duration and source/horizon confounds stated in study; no multiplicity correction."
+    },
+    "webmathcode -> codefocus": {
+      "final_change_pp": -2.395408163265305,
+      "paired": {
+        "math/arithmetic": {
+          "newly_correct": 9,
+          "regressed": 2,
+          "unchanged": 189
+        },
+        "math/gsm8k_easy": {
+          "newly_correct": 7,
+          "regressed": 13,
+          "unchanged": 127
+        },
+        "code/python_math": {
+          "newly_correct": 23,
+          "regressed": 41,
+          "unchanged": 136
+        },
+        "code/mbpp_easy": {
+          "newly_correct": 3,
+          "regressed": 3,
+          "unchanged": 85
+        }
+      },
+      "paired_problem_bootstrap_95_pp": [
+        -5.2501308215593925,
+        0.44911041339612773
+      ],
+      "resamples": 10000,
+      "analysis_seed": 0,
+      "limits": "Fixed checkpoints/problem sampling only; no training variance. Mixture/duration and source/horizon confounds stated in study; no multiplicity correction."
+    },
+    "webmathcode -> python384": {
+      "final_change_pp": 7.841705913134488,
+      "paired": {
+        "math/arithmetic": {
+          "newly_correct": 13,
+          "regressed": 4,
+          "unchanged": 183
+        },
+        "math/gsm8k_easy": {
+          "newly_correct": 25,
+          "regressed": 8,
+          "unchanged": 114
+        },
+        "code/python_math": {
+          "newly_correct": 52,
+          "regressed": 17,
+          "unchanged": 131
+        },
+        "code/mbpp_easy": {
+          "newly_correct": 2,
+          "regressed": 4,
+          "unchanged": 85
+        }
+      },
+      "paired_problem_bootstrap_95_pp": [
+        4.712192569335427,
+        10.956632653061224
+      ],
+      "resamples": 10000,
+      "analysis_seed": 0,
+      "limits": "Fixed checkpoints/problem sampling only; no training variance. Mixture/duration and source/horizon confounds stated in study; no multiplicity correction."
+    },
+    "webmathcode -> python768": {
+      "final_change_pp": 11.495944531658816,
+      "paired": {
+        "math/arithmetic": {
+          "newly_correct": 18,
+          "regressed": 3,
+          "unchanged": 179
+        },
+        "math/gsm8k_easy": {
+          "newly_correct": 35,
+          "regressed": 9,
+          "unchanged": 103
+        },
+        "code/python_math": {
+          "newly_correct": 57,
+          "regressed": 22,
+          "unchanged": 121
+        },
+        "code/mbpp_easy": {
+          "newly_correct": 6,
+          "regressed": 3,
+          "unchanged": 82
+        }
+      },
+      "paired_problem_bootstrap_95_pp": [
+        8.036499215070643,
+        15.049843014128731
+      ],
+      "resamples": 10000,
+      "analysis_seed": 0,
+      "limits": "Fixed checkpoints/problem sampling only; no training variance. Mixture/duration and source/horizon confounds stated in study; no multiplicity correction."
+    },
+    "sft384 -> sft768": {
+      "final_change_pp": 2.9041077969649365,
+      "paired": {
+        "math/arithmetic": {
+          "newly_correct": 14,
+          "regressed": 6,
+          "unchanged": 180
+        },
+        "math/gsm8k_easy": {
+          "newly_correct": 16,
+          "regressed": 17,
+          "unchanged": 114
+        },
+        "code/python_math": {
+          "newly_correct": 42,
+          "regressed": 32,
+          "unchanged": 126
+        },
+        "code/mbpp_easy": {
+          "newly_correct": 5,
+          "regressed": 2,
+          "unchanged": 84
+        }
+      },
+      "paired_problem_bootstrap_95_pp": [
+        -0.4200680272108843,
+        6.234105180533753
+      ],
+      "resamples": 10000,
+      "analysis_seed": 0,
+      "limits": "Fixed checkpoints/problem sampling only; no training variance. Mixture/duration and source/horizon confounds stated in study; no multiplicity correction."
+    },
+    "sft384 -> python384": {
+      "final_change_pp": -1.1454735740450026,
+      "paired": {
+        "math/arithmetic": {
+          "newly_correct": 9,
+          "regressed": 9,
+          "unchanged": 182
+        },
+        "math/gsm8k_easy": {
+          "newly_correct": 9,
+          "regressed": 20,
+          "unchanged": 118
+        },
+        "code/python_math": {
+          "newly_correct": 29,
+          "regressed": 21,
+          "unchanged": 150
+        },
+        "code/mbpp_easy": {
+          "newly_correct": 2,
+          "regressed": 3,
+          "unchanged": 86
+        }
+      },
+      "paired_problem_bootstrap_95_pp": [
+        -4.041012558869702,
+        1.7993851386708528
+      ],
+      "resamples": 10000,
+      "analysis_seed": 0,
+      "limits": "Fixed checkpoints/problem sampling only; no training variance. Mixture/duration and source/horizon confounds stated in study; no multiplicity correction."
+    },
+    "sft768 -> python768": {
+      "final_change_pp": -0.395342752485611,
+      "paired": {
+        "math/arithmetic": {
+          "newly_correct": 5,
+          "regressed": 7,
+          "unchanged": 188
+        },
+        "math/gsm8k_easy": {
+          "newly_correct": 19,
+          "regressed": 20,
+          "unchanged": 108
+        },
+        "code/python_math": {
+          "newly_correct": 38,
+          "regressed": 40,
+          "unchanged": 122
+        },
+        "code/mbpp_easy": {
+          "newly_correct": 4,
+          "regressed": 3,
+          "unchanged": 84
+        }
+      },
+      "paired_problem_bootstrap_95_pp": [
+        -3.7951334379905806,
+        3.023417059131345
+      ],
+      "resamples": 10000,
+      "analysis_seed": 0,
+      "limits": "Fixed checkpoints/problem sampling only; no training variance. Mixture/duration and source/horizon confounds stated in study; no multiplicity correction."
+    },
+    "python384 -> python768": {
+      "final_change_pp": 3.654238618524328,
+      "paired": {
+        "math/arithmetic": {
+          "newly_correct": 9,
+          "regressed": 3,
+          "unchanged": 188
+        },
+        "math/gsm8k_easy": {
+          "newly_correct": 21,
+          "regressed": 12,
+          "unchanged": 114
+        },
+        "code/python_math": {
+          "newly_correct": 27,
+          "regressed": 27,
+          "unchanged": 146
+        },
+        "code/mbpp_easy": {
+          "newly_correct": 6,
+          "regressed": 1,
+          "unchanged": 84
+        }
+      },
+      "paired_problem_bootstrap_95_pp": [
+        0.5887624280481424,
+        6.7545787545787555
+      ],
+      "resamples": 10000,
+      "analysis_seed": 0,
+      "limits": "Fixed checkpoints/problem sampling only; no training variance. Mixture/duration and source/horizon confounds stated in study; no multiplicity correction."
+    }
+  },
+  "python_math_transitions": {
+    "sft384": {
+      "newly_solved_original_structure": {
+        "valid_function_with_return": 46,
+        "invalid_syntax": 3
+      },
+      "regressed_new_structure": {
+        "valid_function_with_return": 19,
+        "no_return": 1,
+        "invalid_syntax": 2
+      },
+      "newly_solved_old_execution_error": {
+        "AssertionError": 45,
+        "SyntaxError": 3,
+        "UnboundLocalError": 1
+      }
+    },
+    "sft768": {
+      "newly_solved_original_structure": {
+        "valid_function_with_return": 61,
+        "no_return": 1,
+        "invalid_syntax": 3
+      },
+      "regressed_new_structure": {
+        "invalid_syntax": 3,
+        "valid_function_with_return": 25
+      },
+      "newly_solved_old_execution_error": {
+        "AssertionError": 59,
+        "TypeError": 1,
+        "UnboundLocalError": 2,
+        "SyntaxError": 3
+      }
+    },
+    "scale85": {
+      "newly_solved_original_structure": {
+        "valid_function_with_return": 35,
+        "invalid_syntax": 3
+      },
+      "regressed_new_structure": {
+        "valid_function_with_return": 33,
+        "no_return": 4
+      },
+      "newly_solved_old_execution_error": {
+        "AssertionError": 34,
+        "UnboundLocalError": 1,
+        "SyntaxError": 3
+      }
+    },
+    "basicfilter": {
+      "newly_solved_original_structure": {
+        "valid_function_with_return": 33,
+        "no_return": 1,
+        "invalid_syntax": 3
+      },
+      "regressed_new_structure": {
+        "valid_function_with_return": 46,
+        "no_return": 3
+      },
+      "newly_solved_old_execution_error": {
+        "AssertionError": 33,
+        "NameError": 1,
+        "SyntaxError": 3
+      }
+    },
+    "codefocus": {
+      "newly_solved_original_structure": {
+        "valid_function_with_return": 20,
+        "invalid_syntax": 3
+      },
+      "regressed_new_structure": {
+        "valid_function_with_return": 38,
+        "invalid_syntax": 1,
+        "no_return": 2
+      },
+      "newly_solved_old_execution_error": {
+        "AssertionError": 20,
+        "SyntaxError": 3
+      }
+    },
+    "python384": {
+      "newly_solved_original_structure": {
+        "valid_function_with_return": 48,
+        "no_return": 1,
+        "invalid_syntax": 3
+      },
+      "regressed_new_structure": {
+        "invalid_syntax": 1,
+        "no_return": 1,
+        "valid_function_with_return": 15
+      },
+      "newly_solved_old_execution_error": {
+        "AssertionError": 48,
+        "TypeError": 1,
+        "SyntaxError": 3
+      }
+    },
+    "python768": {
+      "newly_solved_original_structure": {
+        "valid_function_with_return": 53,
+        "invalid_syntax": 4
+      },
+      "regressed_new_structure": {
+        "valid_function_with_return": 17,
+        "invalid_syntax": 4,
+        "no_return": 1
+      },
+      "newly_solved_old_execution_error": {
+        "AssertionError": 51,
+        "UnboundLocalError": 2,
+        "SyntaxError": 4
+      }
+    }
+  },
+  "review_status": "awaiting independent scientific review"
+}

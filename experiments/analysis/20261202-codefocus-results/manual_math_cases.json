@@ -1,0 +1,23 @@
+[
+  {
+    "model": "python384",
+    "id": "gsm8k_easy/1127",
+    "description": "Confuses speed relationships and asserts120*1.25=160; final marker present but answer960 instead of750.",
+    "raw_text_sha256": "dddd84f98ed07bb28e1320639f33b2c07f16f68620aeac91159974155d2a29ea",
+    "inferred_stop_reason": "terminal_token"
+  },
+  {
+    "model": "python768",
+    "id": "gsm8k_easy/1018",
+    "description": "Replaces3 pages/10min with18pages/10min, then miscomputes1.8*10=16; answer16 instead of60.",
+    "raw_text_sha256": "fd348d5ae88295c371921173133fd795797b46acf8dcbc27964d9edf3f88381e",
+    "inferred_stop_reason": "terminal_token"
+  },
+  {
+    "model": "codefocus",
+    "id": "gsm8k_easy/1232",
+    "description": "Calculator accurately evaluates the wrong remaining-fraction expression20-1/4, then divides again; answer4.9375 instead of15.",
+    "raw_text_sha256": "6c03bceac99f08321a8f0863083c440ebbe57bcbe313e67c7103b4e354d04dea",
+    "inferred_stop_reason": "terminal_token"
+  }
+]

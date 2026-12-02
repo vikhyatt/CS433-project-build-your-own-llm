@@ -1,0 +1,40 @@
+{
+  "checked_at_utc": "2026-12-02T18:58:40.668770+00:00",
+  "models": 8,
+  "full_saved_outputs": 5104,
+  "merged_code_rows": 2328,
+  "new_raw_replay_outputs": 1914,
+  "new_original_code_executions": 873,
+  "new_visible_mbpp_executions": 273,
+  "new_intermediate_full_evaluations": 4,
+  "new_raw_output_drift": 0,
+  "new_raw_correctness_flips": 0,
+  "new_execution_drift": 0,
+  "protected_training_model_loader_lock_hashes_match": true,
+  "diagnostic_jobs": [
+    {
+      "job_id": 5179673,
+      "elapsed_seconds": 602,
+      "exit_code": "0:0",
+      "destination_verified_files": 82,
+      "local_compact_indexed_files": 32
+    },
+    {
+      "job_id": 5179812,
+      "elapsed_seconds": 462,
+      "exit_code": "0:0",
+      "destination_verified_files": 92,
+      "local_compact_indexed_files": 23
+    }
+  ],
+  "local_and_pinned_regression_tests": [
+    60,
+    62
+  ],
+  "exposure_and_merged_diagnostics_reproduced_exactly": true,
+  "plots_rendered_and_inspected": true,
+  "new_policy_training": false,
+  "training_smoke_rerun": false,
+  "inference_smoke_passed": true,
+  "review_status": "awaiting independent scientific review"
+}

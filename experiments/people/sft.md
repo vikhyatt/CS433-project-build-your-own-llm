@@ -6,6 +6,19 @@ Last updated: 2026-12-02. Both six-source SFT scaling runs completed; independen
 
 ## Current findings
 
+**Latest completed code-focus analysis:** [report](../analysis/20261202-codefocus-results/report.md).
+Code-heavy30/20/20+originalSFT scores11.664%; new Python-focused384/768 score
+21.901%/25.556%, versus matched14.060%/23.047%/25.951%; all mixture deltas
+inconclusive under paired-problem uncertainty. Raw-code heldout bpb improves
+0.48747->0.42180, so pretraining is not proven saturated: transfer is unresolved.
+New SFT data contain partial assistant spans in9.42% Magicoder/39.63% chat rows;
+wrong results/runtime behavior dominate MBPP failures. Prioritize isolated target-
+completeness ablations and strong SFT on cached parents, then a matched-total
+4792pretrain+768SFT versus5176+384 allocation study. All are proposals; no new
+training submitted. Two diagnostics completed, all replay outcomes reproduce;
+independent scientific review pending. Original balanced768 remains best25.951%.
+
+
 [Four-model diagnostic comparison](../analysis/20261202-four-model-diagnostics/report.md):
 SFT gains largely repair numeric behavior (59/65 newly solved Python items in768
 were old assertion failures), not missing syntax/wrappers.768 still0/68 on3-digit

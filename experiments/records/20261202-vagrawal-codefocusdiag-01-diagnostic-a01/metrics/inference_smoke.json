@@ -1,0 +1,42 @@
+{
+  "model": "/scratch/vagrawal/cs433-llm/attempts/20261202-vagrawal-codefocusdiag-01-diagnostic-a01/base/models/python384",
+  "config": {
+    "num_samples": 1,
+    "temperature": 0.0,
+    "top_k": 50,
+    "max_new_tokens": 512,
+    "math_aggregation": "first",
+    "code_selection": "first"
+  },
+  "suite": "data/val",
+  "summary": {
+    "subsets": {
+      "code/python_math": {
+        "n": 2,
+        "accuracy": 0.5
+      }
+    },
+    "families": {
+      "code": 0.5
+    },
+    "final_score": 0.5,
+    "num_problems": 2,
+    "inference_tokens_per_problem": {
+      "mean": 392.5,
+      "max": 568,
+      "allowance": 16384,
+      "over_allowance": 0
+    },
+    "inference_flops_per_problem": 89906984520.0
+  },
+  "budget": {
+    "budget_flops": 3e+18,
+    "pretrain_flops": 2.100013061124391e+18,
+    "sft_flops": 1.557969504389038e+17,
+    "rl_flops": 0.0,
+    "total_flops": 2.2558100115632947e+18,
+    "fraction_of_budget": 0.7519366705210982,
+    "within_budget": true,
+    "data_flops": 0.0
+  }
+}

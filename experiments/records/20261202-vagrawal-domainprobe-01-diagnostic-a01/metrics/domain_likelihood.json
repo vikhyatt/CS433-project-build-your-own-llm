@@ -1,0 +1,293 @@
+{
+  "models": {
+    "base_control": {
+      "mode": "base",
+      "step": 5176,
+      "compute_dtype": "torch.bfloat16",
+      "sources": {
+        "fineweb": {
+          "bpb": 1.010755758005048,
+          "batch_sha256": "69b4da493ee0580e30ed2d7a03c77fe02ca0a996c48b0464af771d2ee0ff6384",
+          "batches": 16,
+          "positions": 524288,
+          "supervised_positions": 524288,
+          "documents": 0,
+          "maximum_reader_epoch": 2
+        },
+        "finemath": {
+          "bpb": 0.7372175276359165,
+          "batch_sha256": "7539520290ee4a94be1a99f1b87b88d68199c72f4c415556c1245bc4098a0ae7",
+          "batches": 16,
+          "positions": 524288,
+          "supervised_positions": 524288,
+          "documents": 0,
+          "maximum_reader_epoch": 2
+        },
+        "codeparrot": {
+          "bpb": 0.4874707242279918,
+          "batch_sha256": "8519056df0a825a009737e751aaed82ebe89e5be3f1a9c96a9c217c42c502c8e",
+          "batches": 16,
+          "positions": 524288,
+          "supervised_positions": 524288,
+          "documents": 0,
+          "maximum_reader_epoch": 1
+        }
+      }
+    },
+    "base_codefocus": {
+      "mode": "base",
+      "step": 5176,
+      "compute_dtype": "torch.bfloat16",
+      "sources": {
+        "fineweb": {
+          "bpb": 1.0295573978664918,
+          "batch_sha256": "69b4da493ee0580e30ed2d7a03c77fe02ca0a996c48b0464af771d2ee0ff6384",
+          "batches": 16,
+          "positions": 524288,
+          "supervised_positions": 524288,
+          "documents": 0,
+          "maximum_reader_epoch": 2
+        },
+        "finemath": {
+          "bpb": 0.7368978086630877,
+          "batch_sha256": "7539520290ee4a94be1a99f1b87b88d68199c72f4c415556c1245bc4098a0ae7",
+          "batches": 16,
+          "positions": 524288,
+          "supervised_positions": 524288,
+          "documents": 0,
+          "maximum_reader_epoch": 2
+        },
+        "codeparrot": {
+          "bpb": 0.42179978863236295,
+          "batch_sha256": "8519056df0a825a009737e751aaed82ebe89e5be3f1a9c96a9c217c42c502c8e",
+          "batches": 16,
+          "positions": 524288,
+          "supervised_positions": 524288,
+          "documents": 0,
+          "maximum_reader_epoch": 1
+        }
+      }
+    },
+    "sft384": {
+      "mode": "sft",
+      "step": 384,
+      "compute_dtype": "torch.bfloat16",
+      "sources": {
+        "gsm8k": {
+          "bpb": 0.6437618267304075,
+          "batch_sha256": "0f27a30bfbfdaa589733586374ca78d018dc1ec016b1605e513f64e0ba8e62fe",
+          "batches": 4,
+          "positions": 131072,
+          "supervised_positions": 13221,
+          "documents": 128
+        },
+        "mbpp": {
+          "bpb": 0.6692861397289617,
+          "batch_sha256": "6ce134c49e2cb8976c425e7a8445339032b1106c1c5cabaf277d2c4a7ac3f182",
+          "batches": 1,
+          "positions": 23552,
+          "supervised_positions": 2591,
+          "documents": 23
+        },
+        "tinygsm_scale": {
+          "bpb": 0.08803304057749306,
+          "batch_sha256": "761e9cd1c723fed0d9795d88a971411fe3b3be1c2ae776c558d117fe21da9794",
+          "batches": 4,
+          "positions": 131072,
+          "supervised_positions": 22493,
+          "documents": 128
+        },
+        "metamathqa": {
+          "bpb": 0.09619267556275117,
+          "batch_sha256": "2604412538b8a7e220e4e21d924d703410159a8fe1284e0f63b5e0f9ed2ec3dc",
+          "batches": 4,
+          "positions": 131072,
+          "supervised_positions": 21666,
+          "documents": 128
+        },
+        "magicoder": {
+          "bpb": 0.31719875827178023,
+          "batch_sha256": "711cf09978f26224faaefb68ae5386387a41392abff6e96faa63b308823f4ea7",
+          "batches": 4,
+          "positions": 131072,
+          "supervised_positions": 42672,
+          "documents": 128
+        },
+        "smoltalk": {
+          "bpb": 0.48315452608547643,
+          "batch_sha256": "18aab6051ed810c0555ed23aa3a3bf98547c71ee02e9455131a477abc4cc63a0",
+          "batches": 4,
+          "positions": 131072,
+          "supervised_positions": 71147,
+          "documents": 128
+        }
+      }
+    },
+    "sft768": {
+      "mode": "sft",
+      "step": 768,
+      "compute_dtype": "torch.bfloat16",
+      "sources": {
+        "gsm8k": {
+          "bpb": 0.8632119311428311,
+          "batch_sha256": "0f27a30bfbfdaa589733586374ca78d018dc1ec016b1605e513f64e0ba8e62fe",
+          "batches": 4,
+          "positions": 131072,
+          "supervised_positions": 13221,
+          "documents": 128
+        },
+        "mbpp": {
+          "bpb": 0.9069518758246984,
+          "batch_sha256": "6ce134c49e2cb8976c425e7a8445339032b1106c1c5cabaf277d2c4a7ac3f182",
+          "batches": 1,
+          "positions": 23552,
+          "supervised_positions": 2591,
+          "documents": 23
+        },
+        "tinygsm_scale": {
+          "bpb": 0.10138282064081014,
+          "batch_sha256": "761e9cd1c723fed0d9795d88a971411fe3b3be1c2ae776c558d117fe21da9794",
+          "batches": 4,
+          "positions": 131072,
+          "supervised_positions": 22493,
+          "documents": 128
+        },
+        "metamathqa": {
+          "bpb": 0.11467270574961394,
+          "batch_sha256": "2604412538b8a7e220e4e21d924d703410159a8fe1284e0f63b5e0f9ed2ec3dc",
+          "batches": 4,
+          "positions": 131072,
+          "supervised_positions": 21666,
+          "documents": 128
+        },
+        "magicoder": {
+          "bpb": 0.45381606256782775,
+          "batch_sha256": "711cf09978f26224faaefb68ae5386387a41392abff6e96faa63b308823f4ea7",
+          "batches": 4,
+          "positions": 131072,
+          "supervised_positions": 42672,
+          "documents": 128
+        },
+        "smoltalk": {
+          "bpb": 0.5221924284082567,
+          "batch_sha256": "18aab6051ed810c0555ed23aa3a3bf98547c71ee02e9455131a477abc4cc63a0",
+          "batches": 4,
+          "positions": 131072,
+          "supervised_positions": 71147,
+          "documents": 128
+        }
+      }
+    },
+    "python384": {
+      "mode": "sft",
+      "step": 384,
+      "compute_dtype": "torch.bfloat16",
+      "sources": {
+        "gsm8k": {
+          "bpb": 0.6850998932188258,
+          "batch_sha256": "0f27a30bfbfdaa589733586374ca78d018dc1ec016b1605e513f64e0ba8e62fe",
+          "batches": 4,
+          "positions": 131072,
+          "supervised_positions": 13221,
+          "documents": 128
+        },
+        "mbpp": {
+          "bpb": 0.8097683659917486,
+          "batch_sha256": "6ce134c49e2cb8976c425e7a8445339032b1106c1c5cabaf277d2c4a7ac3f182",
+          "batches": 1,
+          "positions": 23552,
+          "supervised_positions": 2591,
+          "documents": 23
+        },
+        "tinygsm_scale": {
+          "bpb": 0.089264397123527,
+          "batch_sha256": "761e9cd1c723fed0d9795d88a971411fe3b3be1c2ae776c558d117fe21da9794",
+          "batches": 4,
+          "positions": 131072,
+          "supervised_positions": 22493,
+          "documents": 128
+        },
+        "metamathqa": {
+          "bpb": 0.10008197648921713,
+          "batch_sha256": "2604412538b8a7e220e4e21d924d703410159a8fe1284e0f63b5e0f9ed2ec3dc",
+          "batches": 4,
+          "positions": 131072,
+          "supervised_positions": 21666,
+          "documents": 128
+        },
+        "magicoder": {
+          "bpb": 0.4015083388327559,
+          "batch_sha256": "711cf09978f26224faaefb68ae5386387a41392abff6e96faa63b308823f4ea7",
+          "batches": 4,
+          "positions": 131072,
+          "supervised_positions": 42672,
+          "documents": 128
+        },
+        "smoltalk": {
+          "bpb": 0.4869023647518169,
+          "batch_sha256": "18aab6051ed810c0555ed23aa3a3bf98547c71ee02e9455131a477abc4cc63a0",
+          "batches": 4,
+          "positions": 131072,
+          "supervised_positions": 71147,
+          "documents": 128
+        }
+      }
+    },
+    "python768": {
+      "mode": "sft",
+      "step": 768,
+      "compute_dtype": "torch.bfloat16",
+      "sources": {
+        "gsm8k": {
+          "bpb": 0.8796372172878784,
+          "batch_sha256": "0f27a30bfbfdaa589733586374ca78d018dc1ec016b1605e513f64e0ba8e62fe",
+          "batches": 4,
+          "positions": 131072,
+          "supervised_positions": 13221,
+          "documents": 128
+        },
+        "mbpp": {
+          "bpb": 1.0315667515174634,
+          "batch_sha256": "6ce134c49e2cb8976c425e7a8445339032b1106c1c5cabaf277d2c4a7ac3f182",
+          "batches": 1,
+          "positions": 23552,
+          "supervised_positions": 2591,
+          "documents": 23
+        },
+        "tinygsm_scale": {
+          "bpb": 0.09179316957319153,
+          "batch_sha256": "761e9cd1c723fed0d9795d88a971411fe3b3be1c2ae776c558d117fe21da9794",
+          "batches": 4,
+          "positions": 131072,
+          "supervised_positions": 22493,
+          "documents": 128
+        },
+        "metamathqa": {
+          "bpb": 0.10505114292521822,
+          "batch_sha256": "2604412538b8a7e220e4e21d924d703410159a8fe1284e0f63b5e0f9ed2ec3dc",
+          "batches": 4,
+          "positions": 131072,
+          "supervised_positions": 21666,
+          "documents": 128
+        },
+        "magicoder": {
+          "bpb": 0.5481218934063768,
+          "batch_sha256": "711cf09978f26224faaefb68ae5386387a41392abff6e96faa63b308823f4ea7",
+          "batches": 4,
+          "positions": 131072,
+          "supervised_positions": 42672,
+          "documents": 128
+        },
+        "smoltalk": {
+          "bpb": 0.5200388412699529,
+          "batch_sha256": "18aab6051ed810c0555ed23aa3a3bf98547c71ee02e9455131a477abc4cc63a0",
+          "batches": 4,
+          "positions": 131072,
+          "supervised_positions": 71147,
+          "documents": 128
+        }
+      }
+    }
+  },
+  "limits": "Matched held-out likelihood probes, not official benchmark scores or training.\n\nBase models: identical source-only pretraining val batches, 524288 positions/source.\nSFT models: same first128 validation conversations/source (or all if fewer), each\nindependently rendered/truncated at1025 and padded; assistant-only loss, no repeats.\nThese per-conversation probes intentionally differ from native mixed packing.\n Paired batches checked byte-for-byte within each mode. No optimization, no policy selection and no claim that likelihood implies task correctness."
+}
