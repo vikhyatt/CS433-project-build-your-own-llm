@@ -1,0 +1,6 @@
+{
+  "count": 2,
+  "output_drift_ids": [],
+  "correctness_flip_ids": [],
+  "limits": "Same checkpoint/settings replay; any drift is reported, original scores remain authoritative. Raw traces characterize the replay, not an unobserved original generation."
+}

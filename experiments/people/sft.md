@@ -10,8 +10,11 @@ Last updated: 2026-12-02. Both six-source SFT scaling runs completed; independen
 SFT gains largely repair numeric behavior (59/65 newly solved Python items in768
 were old assertion failures), not missing syntax/wrappers.768 still0/68 on3-digit
 arithmetic groups and1/25 negative arithmetic; MBPP contracts and task retention
-remain unreliable. Preserve20% chat when varying next factors. Raw new math/tool/
-cap/sandbox causes and intermediate steps are queued as5171641; not measured yet.
+remain unreliable. Preserve20% chat when varying next factors. [Completed raw/sandbox/checkpoint diagnostics](../analysis/20261202-four-model-diagnostics/completed_diagnostics.md)
+reproduce every final answer and code outcome. GSM calculator outputs fall137
+->12 while correct answers rise13 ->40; formatting/caps are secondary. MBPP
+has73/85 wrong-result/runtime failures. Aggregate768-run score rises20.36%
+->25.95% across200 ->768 despite worsening bpb; MBPP fluctuates7/1/3/6.
 
 [Completed comparison](../analysis/20261202-sft-scaling/report.md): final scores
 **23.047% (384 updates)** and **25.951% (768 updates)**, versus14.060% original

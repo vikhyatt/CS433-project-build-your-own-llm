@@ -1,0 +1,26 @@
+{
+  "checked_at_utc": "2026-12-02T10:04:39.387100+00:00",
+  "archive_destination_verified_files": 67,
+  "local_compact_indexed_files": 27,
+  "merged_code_executions": 1455,
+  "new_final_raw_responses": 2552,
+  "new_code_executions": 1164,
+  "new_visible_mbpp_tests": 364,
+  "new_intermediate_full_evaluations": 4,
+  "replay_output_drift": 0,
+  "replay_correctness_flips": 0,
+  "execution_correctness_drift": 0,
+  "checks": [
+    "Artifact-index and downloaded metric hashes",
+    "Original producer output hashes in failure analysis",
+    "All full-suite IDs, subset counts and equal-subset final scores",
+    "Identical evaluation configs across saved checkpoint curve",
+    "Five error-capture tests and recorder test suite",
+    "Analysis script compilation and git diff --check",
+    "Updated report links and visual inspection of checkpoint plot"
+  ],
+  "training_run": false,
+  "training_smoke_run": false,
+  "inference_smoke_passed": true,
+  "independent_scientific_review": "pending"
+}

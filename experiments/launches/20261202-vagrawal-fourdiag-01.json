@@ -13,5 +13,15 @@
   "time_limit": "00:30:00",
   "purpose": "Four final-model raw replays, original-code sandbox diagnoses, four predeclared intermediate full-suite evaluations. No training or reselection.",
   "effective_time_limit": "00:15:00",
-  "scheduling_adjustment": "Shortened queued inference-only walltime for backfill; original recipe/settings unchanged. Original30m sbatch source retained."
+  "scheduling_adjustment": "Shortened queued inference-only walltime for backfill; original recipe/settings unchanged. Original30m sbatch source retained.",
+  "status": "COMPLETED",
+  "exit_code": "0:0",
+  "allocated_elapsed_seconds": 586,
+  "allocated_gpu_hours": 0.16277777777777777,
+  "archive_destination_verification": {
+    "checked_at_utc": "2026-12-02T10:03:37.605718+00:00",
+    "files_verified": 67,
+    "command": "python -m scripts.experiments verify /scratch/vagrawal/cs433-llm/archives/20261202-vagrawal-fourdiag-01-diagnostic-a01",
+    "result": "Verified 67 files. This checks integrity, not scientific validity."
+  }
 }

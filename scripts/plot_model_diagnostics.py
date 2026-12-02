@@ -1,4 +1,4 @@
-"""Render the two static diagnostic figures from audited JSON; no model execution."""
+"""Render diagnostic figures from audited JSON; no model execution."""
 import argparse
 import json
 from pathlib import Path
@@ -24,5 +24,21 @@ def main():
     for label in ['sft384','sft768']:
         curve=scores['models'][label]['sft_bpb_curve'];axes[1].plot([v['step'] for v in curve],[v['bpb'] for v in curve],marker='o',label=label,color=colors[labels.index(label)])
     axes[1].set_xlabel('SFT update');axes[1].set_ylabel('Held-out bits per byte');axes[1].set_title('Identical six-source holdout\nLower is better');axes[1].legend();axes[1].grid(alpha=.2);fig.tight_layout();fig.savefig(out/'difficulty_and_loss.png',dpi=180);plt.close(fig)
+    completed=out/'completed_diagnostics.json'
+    if completed.exists():
+        curves=json.loads(completed.read_text())['checkpoint_curve']
+        fig,axes=plt.subplots(1,2,figsize=(11,4.5))
+        for horizon,steps in [(384,[200,384]),(768,[200,400,600,768])]:
+            rows=[curves[f'sft{horizon}' if step==horizon else f'checkpoint_sft{horizon}_s{step}'] for step in steps]
+            color=colors[labels.index(f'sft{horizon}')]
+            axes[0].plot(steps,[r['final_percent'] for r in rows],marker='o',color=color,label=f'{horizon}-update schedule')
+            axes[1].plot(steps,[r['correct']['code/mbpp_easy'] for r in rows],marker='o',color=color,label=f'{horizon}-update schedule')
+        axes[0].set_ylabel('Official final score (%)');axes[1].set_ylabel('MBPP correct / 91')
+        axes[0].set_title('Aggregate improves late in the longer run');axes[1].set_title('General-code performance fluctuates')
+        for ax in axes:
+            ax.set_xlabel('SFT update');ax.legend(fontsize=8);ax.grid(alpha=.2)
+        axes[1].set_ylim(0,10)
+        fig.suptitle('Saved checkpoint diagnostics; schedules differ, no training replicates',fontsize=11)
+        fig.tight_layout();fig.savefig(out/'checkpoint_diagnostics.png',dpi=180);plt.close(fig)
 
 if __name__=='__main__':main()

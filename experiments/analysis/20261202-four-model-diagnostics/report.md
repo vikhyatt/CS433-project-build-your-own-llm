@@ -1,10 +1,14 @@
 # What the new SFT and pretraining experiments changed
 
 Owner: vagrawal. Analysis date: 2026-12-02, Europe/Zurich.
-Status: **saved-answer, lineage, difficulty, paired-outcome and training-loss analysis
-completed; new raw-replay/sandbox/intermediate-checkpoint diagnostics queued** as
-Slurm5171641. Latest scheduler estimate around14:17CET is provisional. Independent
-scientific review pending. This report does not present queued measurements as done.
+Status: **completed**: saved-answer, lineage, difficulty, paired-outcome,
+training-loss, raw replay, sandbox execution and intermediate-checkpoint analysis.
+Slurm 5171641 completed all stages; destination archive verified (67 files).
+Independent scientific review pending.
+
+**Read the [completed diagnostic findings](completed_diagnostics.md)** for raw
+calculator/format/cap evidence, execution categories and the full checkpoint
+curve. All four final-model replays match original outputs without drift.
 
 ## Main assessment
 
@@ -27,7 +31,7 @@ Their task trade-offs and held-out modeling losses change; both remain condition
 on a weak post-training procedure. Applying the same stronger SFT to these saved
 pretraining parents is needed to test complementarity.
 
-## Evidence levels and missing diagnostics
+## Evidence coverage
 
 | Evidence | Current state |
 |---|---|
@@ -36,21 +40,20 @@ pretraining parents is needed to test complementarity.
 | Static code syntax/function/return/repetition, numeric parsing and benchmark strata | Measured on all3190 outputs |
 | Selected program comparisons and regressions | Agent-reviewed; illustrative, not population labels |
 | Original control's raw completions and execution causes | Available from previous faithful replay, zero drift |
-| Four new models' raw reasoning, cap/EOS counts, calculator behavior, parser ambiguity | Queued, not measured yet |
-| Four new models' detailed sandbox exception and visible/full-test counts | Queued; original official correctness is already known |
-| Existing intermediate SFT checkpoint task scores | Queued, not measured yet |
+| Four new models' raw reasoning, cap/EOS counts, calculator behavior | Complete; 2552 responses, zero output/correctness drift |
+| Four new models' detailed sandbox exception and visible/full-test counts | Complete; all 1164 execution outcomes reproduce |
+| Existing intermediate SFT checkpoint task scores | Complete; four full-suite evaluations, original selections preserved |
 
-An inference-only two-problem smoke gates the new diagnostic job. It then runs
+An inference-only two-problem smoke passed. The completed diagnostic job ran
 1164 original programs and364 visible MBPP tests in the unchanged Linux sandbox,
 full raw official inference for all four final models, and full official evaluation
 of SFT384 step200 and SFT768 steps200/400/600. Original final checkpoints remain
 preselected; this is a new diagnostic protocol, not original checkpoint selection.
 No new training, prompt changes, scoring changes or protected edits occur.
 
-All usable L40S GPUs were allocated when checked; the job has normal academic
-priority and a shortened15-minute request for backfill. Do not infer that a
-scheduler estimate is a guaranteed start. Source/recipe/inputs are committed;
-raw outputs and archive evidence will remain authoritative when available.
+The job subsequently completed in 9m46s of allocated L40S time. The original
+queued scheduling estimate was provisional. Raw outputs, indexed archive hashes
+and the exported compact record are now available; see the completed supplement.
 
 ## Comparison at a glance
 
@@ -259,10 +262,10 @@ illustrative nonexecuted counterexample is not added to evaluation or training,
 and the official success is preserved. Some successes are brittle under properties
 not covered by the supplied tests; accuracy is not a proof of complete competence.
 
-New detailed exception/timeout and visible-pass/full-fail counts are queued.
-Their original official pass/fail labels are already known. We do not guess the
-missing runtime category from syntax alone or execute generated programs on the
-local macOS machine, whose sandbox protections differ from the original Linux one.
+Detailed exceptions/timeouts and visible-pass/full-fail counts are now measured
+in the unchanged Kuma Linux sandbox and reported in the completed supplement.
+All1164 new outcomes reproduce official correctness. Generated programs were
+not executed locally on macOS, whose sandbox protections differ.
 
 ## Degeneration and completion
 
@@ -278,8 +281,8 @@ These are review indicators, not human coherence labels. SFT768 reduces some
 Python-math degeneration and no-return programs; SFT384 does not uniformly do so.
 Scale85/Filter each still have10 valid Python-math functions with no return.
 Whitespace loops and unfinished quoted text occur in the selected examples.
-Whether a specific new trace exhausted512 decode steps, ended early, misused a
-calculator or chose an ambiguous final number requires the queued raw capture.
+The completed raw capture now identifies stopping reasons and calculator
+behavior; see the supplement for counts and agent-reviewed examples.
 Metered total tokens include prompts/tools and cannot answer that question alone.
 
 ## Training losses and why more compute is not a complete diagnosis
@@ -292,10 +295,10 @@ at600 ->0.4305 at768. Training loss keeps falling, with last smoothed CE0.3641
 versus0.2158. CE and bpb are distinct units and should not be directly compared.
 
 This divergence is consistent with next-token overfitting or a task/distribution
-trade-off, not proof of a particular failure mechanism. Exact-task scores could
-peak earlier, rise throughout, or trade tasks off. That is why steps200/400/600
-and384-run200 are explicitly queued for full official evaluation. They have not
-yet been scored; no intermediate quality claim is made from stale metadata bpb.
+trade-off, not proof of a particular failure mechanism. The completed full-suite checkpoint curve now shows overall score rising
+20.355% ->20.637% ->23.207% ->25.951% at steps200/400/600/768 despite
+worsening bpb. MBPP counts fluctuate7 ->1 ->3 ->6. See the supplement;
+next-token validation alone would have given a misleading early-stop signal.
 
 ### Pretraining did not necessarily stop learning
 
@@ -325,9 +328,11 @@ other pretraining sources and original SFT stayed fixed. Removal of that magnitu
 still yields no reliable aggregate gain here, so more aggressive filtering is
 not justified by this score alone.
 
-## What to test next, after pending diagnostics
+## Initial proposals and updates after completed diagnostics
 
-These are proposed bounded studies, not newly submitted training jobs.
+These were initial bounded proposals. The [completed supplement](completed_diagnostics.md)
+updates their priorities using the raw and checkpoint evidence. No new training
+was submitted.
 
 1. **Use the saved checkpoint curves first.** Inspect exact task scores, fixes,
    regressions, cap behavior and raw examples at the declared intermediate steps.

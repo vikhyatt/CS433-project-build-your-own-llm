@@ -1,0 +1,295 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "track": "smoke",
+  "hypothesis": "Diagnose what changed with six-source SFT versus targeted pretraining/filtering using unchanged official raw inference and original sandbox; evaluate existing intermediate SFT checkpoints, no training.",
+  "control": "Original webmathcode final85 plus the four predeclared new final checkpoints",
+  "changes": [
+    "User authorizes detailed analysis and Kuma diagnostics. Unchanged generation observer, official evaluator/solver/prompts/decoding/full638/batch256; no protected edits.",
+    "Generalize existing sandbox wrapper to four named model references without altering programs/tests/limits. Original outputs/metrics remain authoritative; record replay drift explicitly.",
+    "Four final checkpoints only for primary comparison. Secondary diagnostic SFT checkpoints:384run step200;768run steps200/400/600. This is newly declared evaluation, not original selection or a training replicate.",
+    "Inference-only two-problem smoke gates all work. CPU observer/wrapper tests precede job. No training-pipeline changes or full training smoke; no new SFT/pretraining weights or datasets.",
+    "Thin model/meta imports and fixed original tokenizer pinned against sealed producer indexes. Fresh diagnostic base/archive, pinned existing environment and W&B online."
+  ],
+  "selection_rule": "No final-candidate reselection. Preserve every diagnostic score and any drift/error; intermediate results are secondary and do not replace preselected published final checkpoints. Independent review pending.",
+  "inputs": [
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02/base/tokenizer",
+      "destination": "tokenizer",
+      "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+      "producer_run": "20261201-vagrawal-mixprep-01-prep-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-384-sft-a02/base/chatsft_checkpoints/20261201-vagrawal-sftscale-384-sft-a02/model_000384.pt",
+      "destination": "models/sft384/model_000384.pt",
+      "sha256": "24d67a266478ecbcb1a9a22470287c34c9f9259c21968540f5794a45f49d1d43",
+      "producer_run": "20261201-vagrawal-sftscale-384-sft-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-384-sft-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-384-sft-a02/base/chatsft_checkpoints/20261201-vagrawal-sftscale-384-sft-a02/meta_000384.json",
+      "destination": "models/sft384/meta_000384.json",
+      "sha256": "86111a6e9d427f405408afc9d81af87b589a8cbf11af40bef4a724d8dd56d9f4",
+      "producer_run": "20261201-vagrawal-sftscale-384-sft-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-384-sft-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-384-sft-a02/metrics/final_outputs.jsonl",
+      "destination": "references/sft384/final_outputs.jsonl",
+      "sha256": "313e4db0e1336da0251fc3a75113e1799b23c186be487039de8b4350236c94f7",
+      "producer_run": "20261201-vagrawal-sftscale-384-sft-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-384-sft-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-768-sft-a02/base/chatsft_checkpoints/20261201-vagrawal-sftscale-768-sft-a02/model_000768.pt",
+      "destination": "models/sft768/model_000768.pt",
+      "sha256": "59c91e08e94c589fcc64a6437a358f933c2b50ea895679a58daa57eff05a5b4c",
+      "producer_run": "20261201-vagrawal-sftscale-768-sft-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-768-sft-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-768-sft-a02/base/chatsft_checkpoints/20261201-vagrawal-sftscale-768-sft-a02/meta_000768.json",
+      "destination": "models/sft768/meta_000768.json",
+      "sha256": "ec3c1342ecd474ed6bc71ecd88bae6f0f22232f28ba08b5cfd9db80f078af477",
+      "producer_run": "20261201-vagrawal-sftscale-768-sft-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-768-sft-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-768-sft-a02/metrics/final_outputs.jsonl",
+      "destination": "references/sft768/final_outputs.jsonl",
+      "sha256": "636349718f4e6fab02b08f8440e9398c2083a1b496331986288174a0b6083d42",
+      "producer_run": "20261201-vagrawal-sftscale-768-sft-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-768-sft-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-scale85-01-data-a01/base/chatsft_checkpoints/20261201-vagrawal-scale85-01-data-a01/model_000085.pt",
+      "destination": "models/scale85/model_000085.pt",
+      "sha256": "8a9afc4337cfdbf876c20a0cdf1bbee91606d051381951632c6825ad7970ce1a",
+      "producer_run": "20261201-vagrawal-scale85-01-data-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-scale85-01-data-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-scale85-01-data-a01/base/chatsft_checkpoints/20261201-vagrawal-scale85-01-data-a01/meta_000085.json",
+      "destination": "models/scale85/meta_000085.json",
+      "sha256": "143f1117ec39c2a633b3c37216725ba28d809271cf97226f29e1b7f072a16706",
+      "producer_run": "20261201-vagrawal-scale85-01-data-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-scale85-01-data-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-scale85-01-data-a01/metrics/final_outputs.jsonl",
+      "destination": "references/scale85/final_outputs.jsonl",
+      "sha256": "eb5435f64c1230a1158a122dc1982af9b5f0548efcc22c509a20fc782bd89958",
+      "producer_run": "20261201-vagrawal-scale85-01-data-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-scale85-01-data-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-basicfilter-01-data-a01/base/chatsft_checkpoints/20261201-vagrawal-basicfilter-01-data-a01/model_000085.pt",
+      "destination": "models/basicfilter/model_000085.pt",
+      "sha256": "64c4c1f781235d44802dc2f02445c6682173f78ecc1b9afd93c8be69eb59dfba",
+      "producer_run": "20261201-vagrawal-basicfilter-01-data-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-basicfilter-01-data-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-basicfilter-01-data-a01/base/chatsft_checkpoints/20261201-vagrawal-basicfilter-01-data-a01/meta_000085.json",
+      "destination": "models/basicfilter/meta_000085.json",
+      "sha256": "57c1cb9b37449039bc10e95f96bdda89555f3bce1d946672d23ba5639d00ffec",
+      "producer_run": "20261201-vagrawal-basicfilter-01-data-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-basicfilter-01-data-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-basicfilter-01-data-a01/metrics/final_outputs.jsonl",
+      "destination": "references/basicfilter/final_outputs.jsonl",
+      "sha256": "2ab147b05900540f50e6d78309b818a10faa618d2fc641312f7ebbcb9b3fed63",
+      "producer_run": "20261201-vagrawal-basicfilter-01-data-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-basicfilter-01-data-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-384-sft-a02/base/chatsft_checkpoints/20261201-vagrawal-sftscale-384-sft-a02/model_000200.pt",
+      "destination": "models/sft384_s200/model_000200.pt",
+      "sha256": "69b07f3e893cc3f0914acdba0775aa5fc68b62fef815d827d677827b52c77160",
+      "producer_run": "20261201-vagrawal-sftscale-384-sft-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-384-sft-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-384-sft-a02/base/chatsft_checkpoints/20261201-vagrawal-sftscale-384-sft-a02/meta_000200.json",
+      "destination": "models/sft384_s200/meta_000200.json",
+      "sha256": "60f110fdea0d5034298d5764326d7944b537f4ee099bb97a6d0732d940aefde9",
+      "producer_run": "20261201-vagrawal-sftscale-384-sft-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-384-sft-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-768-sft-a02/base/chatsft_checkpoints/20261201-vagrawal-sftscale-768-sft-a02/model_000200.pt",
+      "destination": "models/sft768_s200/model_000200.pt",
+      "sha256": "2f6ace613c4c20d3c9bcdb46b8862e388d09f096ec9699653a9f66887b128912",
+      "producer_run": "20261201-vagrawal-sftscale-768-sft-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-768-sft-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-768-sft-a02/base/chatsft_checkpoints/20261201-vagrawal-sftscale-768-sft-a02/meta_000200.json",
+      "destination": "models/sft768_s200/meta_000200.json",
+      "sha256": "f3e8a2e45e79ec665de7e3ed45f93adb93ec63d4b7f648c47542012a3ce644f1",
+      "producer_run": "20261201-vagrawal-sftscale-768-sft-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-768-sft-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-768-sft-a02/base/chatsft_checkpoints/20261201-vagrawal-sftscale-768-sft-a02/model_000400.pt",
+      "destination": "models/sft768_s400/model_000400.pt",
+      "sha256": "a04351cf858b90582cd8725b69469005d0d87711e2860b1be49082c169c8858b",
+      "producer_run": "20261201-vagrawal-sftscale-768-sft-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-768-sft-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-768-sft-a02/base/chatsft_checkpoints/20261201-vagrawal-sftscale-768-sft-a02/meta_000400.json",
+      "destination": "models/sft768_s400/meta_000400.json",
+      "sha256": "c8fc96be981003fb51f7c941076284d7e9d522967966aa256390ef66a32c07d2",
+      "producer_run": "20261201-vagrawal-sftscale-768-sft-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-768-sft-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-768-sft-a02/base/chatsft_checkpoints/20261201-vagrawal-sftscale-768-sft-a02/model_000600.pt",
+      "destination": "models/sft768_s600/model_000600.pt",
+      "sha256": "4117fc65f3f20e1f5348cbfe4d5a8556891ff9d182c1a0f5d65c35743f6f3ee5",
+      "producer_run": "20261201-vagrawal-sftscale-768-sft-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-768-sft-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-768-sft-a02/base/chatsft_checkpoints/20261201-vagrawal-sftscale-768-sft-a02/meta_000600.json",
+      "destination": "models/sft768_s600/meta_000600.json",
+      "sha256": "e879de075c714426c6cf64c3c347126f61579f5683db1fcf4bb91ae40bc37ebd",
+      "producer_run": "20261201-vagrawal-sftscale-768-sft-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-768-sft-a02"
+    }
+  ],
+  "stages": [
+    {
+      "name": "inference-smoke",
+      "module": "scripts.capture_eval",
+      "distributed": false,
+      "args": [
+        "--model={base_dir}/models/sft384",
+        "--reference={base_dir}/references/sft384/final_outputs.jsonl",
+        "--stem={run_dir}/metrics/inference_smoke",
+        "--max-problems=2"
+      ]
+    },
+    {
+      "name": "saved-code-forensics",
+      "module": "scripts.code_forensics",
+      "distributed": false,
+      "args": [
+        "--references={base_dir}/references",
+        "--labels=sft384,sft768,scale85,basicfilter",
+        "--out={run_dir}/metrics/code_failures.jsonl"
+      ]
+    },
+    {
+      "name": "raw-sft384",
+      "module": "scripts.capture_eval",
+      "distributed": false,
+      "args": [
+        "--model={base_dir}/models/sft384",
+        "--reference={base_dir}/references/sft384/final_outputs.jsonl",
+        "--stem={run_dir}/metrics/sft384",
+        "--max-problems=-1"
+      ]
+    },
+    {
+      "name": "raw-sft768",
+      "module": "scripts.capture_eval",
+      "distributed": false,
+      "args": [
+        "--model={base_dir}/models/sft768",
+        "--reference={base_dir}/references/sft768/final_outputs.jsonl",
+        "--stem={run_dir}/metrics/sft768",
+        "--max-problems=-1"
+      ]
+    },
+    {
+      "name": "raw-scale85",
+      "module": "scripts.capture_eval",
+      "distributed": false,
+      "args": [
+        "--model={base_dir}/models/scale85",
+        "--reference={base_dir}/references/scale85/final_outputs.jsonl",
+        "--stem={run_dir}/metrics/scale85",
+        "--max-problems=-1"
+      ]
+    },
+    {
+      "name": "raw-basicfilter",
+      "module": "scripts.capture_eval",
+      "distributed": false,
+      "args": [
+        "--model={base_dir}/models/basicfilter",
+        "--reference={base_dir}/references/basicfilter/final_outputs.jsonl",
+        "--stem={run_dir}/metrics/basicfilter",
+        "--max-problems=-1"
+      ]
+    },
+    {
+      "name": "checkpoint-sft384_s200",
+      "module": "scripts.evaluate",
+      "distributed": false,
+      "args": [
+        "--model={base_dir}/models/sft384_s200",
+        "--suite=data/val",
+        "--families=math,code",
+        "--max-problems=-1",
+        "--batch-size=256",
+        "--data-flops=0",
+        "--device-type=cuda",
+        "--output={run_dir}/metrics/checkpoint_sft384_s200.json",
+        "--save-outputs={run_dir}/metrics/checkpoint_sft384_s200_outputs.jsonl"
+      ]
+    },
+    {
+      "name": "checkpoint-sft768_s200",
+      "module": "scripts.evaluate",
+      "distributed": false,
+      "args": [
+        "--model={base_dir}/models/sft768_s200",
+        "--suite=data/val",
+        "--families=math,code",
+        "--max-problems=-1",
+        "--batch-size=256",
+        "--data-flops=0",
+        "--device-type=cuda",
+        "--output={run_dir}/metrics/checkpoint_sft768_s200.json",
+        "--save-outputs={run_dir}/metrics/checkpoint_sft768_s200_outputs.jsonl"
+      ]
+    },
+    {
+      "name": "checkpoint-sft768_s400",
+      "module": "scripts.evaluate",
+      "distributed": false,
+      "args": [
+        "--model={base_dir}/models/sft768_s400",
+        "--suite=data/val",
+        "--families=math,code",
+        "--max-problems=-1",
+        "--batch-size=256",
+        "--data-flops=0",
+        "--device-type=cuda",
+        "--output={run_dir}/metrics/checkpoint_sft768_s400.json",
+        "--save-outputs={run_dir}/metrics/checkpoint_sft768_s400_outputs.jsonl"
+      ]
+    },
+    {
+      "name": "checkpoint-sft768_s600",
+      "module": "scripts.evaluate",
+      "distributed": false,
+      "args": [
+        "--model={base_dir}/models/sft768_s600",
+        "--suite=data/val",
+        "--families=math,code",
+        "--max-problems=-1",
+        "--batch-size=256",
+        "--data-flops=0",
+        "--device-type=cuda",
+        "--output={run_dir}/metrics/checkpoint_sft768_s600.json",
+        "--save-outputs={run_dir}/metrics/checkpoint_sft768_s600_outputs.jsonl"
+      ]
+    }
+  ]
+}

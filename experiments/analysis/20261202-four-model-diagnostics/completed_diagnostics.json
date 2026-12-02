@@ -1,0 +1,544 @@
+{
+  "overview": {
+    "webmathcode": {
+      "token_limit_total": 33,
+      "failed_token_limit_total": 33,
+      "gsm_calculator_output": 137,
+      "gsm_answer_marker": 131,
+      "math_no_extractable_number": 0,
+      "code_fences": 291,
+      "execution": {
+        "python_math": {
+          "passed": 80,
+          "syntax": 4,
+          "wrong_result": 110,
+          "other_runtime": 6,
+          "errors": {
+            "AssertionError": 110,
+            "pass": 80,
+            "UnboundLocalError": 3,
+            "TypeError": 1,
+            "NameError": 2,
+            "SyntaxError": 4
+          },
+          "visible_pass": null,
+          "visible_pass_full_fail": null
+        },
+        "mbpp_easy": {
+          "passed": 4,
+          "syntax": 14,
+          "wrong_result": 47,
+          "other_runtime": 26,
+          "errors": {
+            "SyntaxError": 7,
+            "AssertionError": 47,
+            "IndentationError": 7,
+            "ValueError": 1,
+            "NameError": 2,
+            "pass": 4,
+            "TypeError": 19,
+            "IndexError": 3,
+            "RecursionError": 1
+          },
+          "visible_pass": 7,
+          "visible_pass_full_fail": 3
+        }
+      }
+    },
+    "scale85": {
+      "token_limit_total": 30,
+      "failed_token_limit_total": 29,
+      "gsm_calculator_output": 130,
+      "gsm_answer_marker": 131,
+      "math_no_extractable_number": 0,
+      "code_fences": 291,
+      "execution": {
+        "python_math": {
+          "passed": 81,
+          "syntax": 1,
+          "wrong_result": 106,
+          "other_runtime": 12,
+          "errors": {
+            "pass": 81,
+            "AssertionError": 106,
+            "NameError": 3,
+            "UnboundLocalError": 1,
+            "TypeError": 8,
+            "SyntaxError": 1
+          },
+          "visible_pass": null,
+          "visible_pass_full_fail": null
+        },
+        "mbpp_easy": {
+          "passed": 5,
+          "syntax": 9,
+          "wrong_result": 48,
+          "other_runtime": 29,
+          "errors": {
+            "AssertionError": 48,
+            "pass": 5,
+            "TypeError": 14,
+            "SyntaxError": 8,
+            "AttributeError": 3,
+            "NameError": 8,
+            "IndexError": 2,
+            "IndentationError": 1,
+            "UnboundLocalError": 1,
+            "KeyError": 1
+          },
+          "visible_pass": 10,
+          "visible_pass_full_fail": 5
+        }
+      }
+    },
+    "basicfilter": {
+      "token_limit_total": 37,
+      "failed_token_limit_total": 37,
+      "gsm_calculator_output": 130,
+      "gsm_answer_marker": 124,
+      "math_no_extractable_number": 0,
+      "code_fences": 291,
+      "execution": {
+        "python_math": {
+          "passed": 68,
+          "syntax": 0,
+          "wrong_result": 114,
+          "other_runtime": 18,
+          "errors": {
+            "pass": 68,
+            "AssertionError": 114,
+            "NameError": 7,
+            "TypeError": 7,
+            "UnboundLocalError": 3,
+            "ZeroDivisionError": 1
+          },
+          "visible_pass": null,
+          "visible_pass_full_fail": null
+        },
+        "mbpp_easy": {
+          "passed": 6,
+          "syntax": 7,
+          "wrong_result": 46,
+          "other_runtime": 32,
+          "errors": {
+            "ZeroDivisionError": 1,
+            "AssertionError": 46,
+            "TypeError": 20,
+            "pass": 6,
+            "AttributeError": 2,
+            "NameError": 7,
+            "SyntaxError": 6,
+            "IndentationError": 1,
+            "IndexError": 1,
+            "re.error": 1
+          },
+          "visible_pass": 12,
+          "visible_pass_full_fail": 6
+        }
+      }
+    },
+    "sft384": {
+      "token_limit_total": 30,
+      "failed_token_limit_total": 30,
+      "gsm_calculator_output": 13,
+      "gsm_answer_marker": 144,
+      "math_no_extractable_number": 0,
+      "code_fences": 291,
+      "execution": {
+        "python_math": {
+          "passed": 107,
+          "syntax": 7,
+          "wrong_result": 82,
+          "other_runtime": 4,
+          "errors": {
+            "SyntaxError": 7,
+            "AssertionError": 82,
+            "pass": 107,
+            "UnboundLocalError": 2,
+            "TypeError": 2
+          },
+          "visible_pass": null,
+          "visible_pass_full_fail": null
+        },
+        "mbpp_easy": {
+          "passed": 3,
+          "syntax": 8,
+          "wrong_result": 52,
+          "other_runtime": 28,
+          "errors": {
+            "AssertionError": 52,
+            "pass": 3,
+            "SyntaxError": 5,
+            "NameError": 5,
+            "TypeError": 19,
+            "UnboundLocalError": 1,
+            "Execution timed out (process killed)": 2,
+            "IndentationError": 3,
+            "IndexError": 1
+          },
+          "visible_pass": 11,
+          "visible_pass_full_fail": 8
+        }
+      }
+    },
+    "sft768": {
+      "token_limit_total": 15,
+      "failed_token_limit_total": 14,
+      "gsm_calculator_output": 12,
+      "gsm_answer_marker": 142,
+      "math_no_extractable_number": 0,
+      "code_fences": 291,
+      "execution": {
+        "python_math": {
+          "passed": 117,
+          "syntax": 5,
+          "wrong_result": 74,
+          "other_runtime": 4,
+          "errors": {
+            "pass": 117,
+            "AssertionError": 74,
+            "SyntaxError": 5,
+            "NameError": 2,
+            "TypeError": 2
+          },
+          "visible_pass": null,
+          "visible_pass_full_fail": null
+        },
+        "mbpp_easy": {
+          "passed": 6,
+          "syntax": 12,
+          "wrong_result": 42,
+          "other_runtime": 31,
+          "errors": {
+            "NameError": 8,
+            "AssertionError": 42,
+            "SyntaxError": 10,
+            "TypeError": 15,
+            "AttributeError": 1,
+            "IndexError": 5,
+            "Execution timed out (process killed)": 1,
+            "pass": 6,
+            "IndentationError": 2,
+            "ValueError": 1
+          },
+          "visible_pass": 11,
+          "visible_pass_full_fail": 5
+        }
+      }
+    }
+  },
+  "checkpoint_curve": {
+    "checkpoint_sft384_s200": {
+      "final_percent": 21.445185766614337,
+      "correct": {
+        "math/arithmetic": 17,
+        "math/gsm8k_easy": 31,
+        "code/python_math": 97,
+        "code/mbpp_easy": 7
+      },
+      "n": {
+        "math/arithmetic": 200,
+        "math/gsm8k_easy": 147,
+        "code/python_math": 200,
+        "code/mbpp_easy": 91
+      },
+      "evaluation_config": {
+        "num_samples": 1,
+        "temperature": 0.0,
+        "top_k": 50,
+        "max_new_tokens": 512,
+        "math_aggregation": "first",
+        "code_selection": "first"
+      }
+    },
+    "sft384": {
+      "final_percent": 23.046964939822086,
+      "correct": {
+        "math/arithmetic": 15,
+        "math/gsm8k_easy": 41,
+        "code/python_math": 107,
+        "code/mbpp_easy": 3
+      },
+      "n": {
+        "math/arithmetic": 200,
+        "math/gsm8k_easy": 147,
+        "code/python_math": 200,
+        "code/mbpp_easy": 91
+      },
+      "evaluation_config": {
+        "num_samples": 1,
+        "temperature": 0.0,
+        "top_k": 50,
+        "max_new_tokens": 512,
+        "math_aggregation": "first",
+        "code_selection": "first"
+      }
+    },
+    "checkpoint_sft768_s200": {
+      "final_percent": 20.355049712192567,
+      "correct": {
+        "math/arithmetic": 18,
+        "math/gsm8k_easy": 29,
+        "code/python_math": 90,
+        "code/mbpp_easy": 7
+      },
+      "n": {
+        "math/arithmetic": 200,
+        "math/gsm8k_easy": 147,
+        "code/python_math": 200,
+        "code/mbpp_easy": 91
+      },
+      "evaluation_config": {
+        "num_samples": 1,
+        "temperature": 0.0,
+        "top_k": 50,
+        "max_new_tokens": 512,
+        "math_aggregation": "first",
+        "code_selection": "first"
+      }
+    },
+    "checkpoint_sft768_s400": {
+      "final_percent": 20.636970172684457,
+      "correct": {
+        "math/arithmetic": 13,
+        "math/gsm8k_easy": 33,
+        "code/python_math": 105,
+        "code/mbpp_easy": 1
+      },
+      "n": {
+        "math/arithmetic": 200,
+        "math/gsm8k_easy": 147,
+        "code/python_math": 200,
+        "code/mbpp_easy": 91
+      },
+      "evaluation_config": {
+        "num_samples": 1,
+        "temperature": 0.0,
+        "top_k": 50,
+        "max_new_tokens": 512,
+        "math_aggregation": "first",
+        "code_selection": "first"
+      }
+    },
+    "checkpoint_sft768_s600": {
+      "final_percent": 23.206828885400316,
+      "correct": {
+        "math/arithmetic": 15,
+        "math/gsm8k_easy": 39,
+        "code/python_math": 111,
+        "code/mbpp_easy": 3
+      },
+      "n": {
+        "math/arithmetic": 200,
+        "math/gsm8k_easy": 147,
+        "code/python_math": 200,
+        "code/mbpp_easy": 91
+      },
+      "evaluation_config": {
+        "num_samples": 1,
+        "temperature": 0.0,
+        "top_k": 50,
+        "max_new_tokens": 512,
+        "math_aggregation": "first",
+        "code_selection": "first"
+      }
+    },
+    "sft768": {
+      "final_percent": 25.951072736787022,
+      "correct": {
+        "math/arithmetic": 23,
+        "math/gsm8k_easy": 40,
+        "code/python_math": 117,
+        "code/mbpp_easy": 6
+      },
+      "n": {
+        "math/arithmetic": 200,
+        "math/gsm8k_easy": 147,
+        "code/python_math": 200,
+        "code/mbpp_easy": 91
+      },
+      "evaluation_config": {
+        "num_samples": 1,
+        "temperature": 0.0,
+        "top_k": 50,
+        "max_new_tokens": 512,
+        "math_aggregation": "first",
+        "code_selection": "first"
+      }
+    }
+  },
+  "verification": {
+    "new_execution_status": "executed",
+    "allow_partial": false,
+    "checked": [
+      {
+        "archive": "/tmp/cs433-fourdiag-download",
+        "path": "metrics/sft384_raw.jsonl",
+        "sha256": "b57a45c48fcb88cea3a34d62982fdc863a4bb5edcc7e235e9ec60e835a587956"
+      },
+      {
+        "archive": "/tmp/cs433-fourdiag-download",
+        "path": "metrics/sft384.json",
+        "sha256": "7337ee73effc6a8053b870db09e4d094dfd3292f7ebec73f0faf32b3b2d76e2d"
+      },
+      {
+        "archive": "/tmp/cs433-fourdiag-download",
+        "path": "metrics/basicfilter.json",
+        "sha256": "a6e3fb96443f4a95144e712e1f6f881d9b982708bce75134bc3145e082535a24"
+      },
+      {
+        "archive": "/tmp/cs433-fourdiag-download",
+        "path": "metrics/basicfilter_raw.jsonl",
+        "sha256": "e538dac3f1ff8230ad78f909771855af2ddbb724a75f102496870c7d86775687"
+      },
+      {
+        "archive": "/tmp/cs433-fourdiag-download",
+        "path": "metrics/scale85_raw.jsonl",
+        "sha256": "4b2116470dcbe1fff3324f2b05afe912092e55514d17047273f7d3113e52ba4e"
+      },
+      {
+        "archive": "/tmp/cs433-fourdiag-download",
+        "path": "metrics/sft768_raw.jsonl",
+        "sha256": "80ab7c31f249bdce176e41a0fb77dbd0bbd2e709b696d80ac697911b9087ae6e"
+      },
+      {
+        "archive": "/tmp/cs433-fourdiag-download",
+        "path": "metrics/sft768_outputs.jsonl",
+        "sha256": "356527e35fd96f6a0ddbeae9a502d07493554906e5610cb62508e1f0de72279d"
+      },
+      {
+        "archive": "/tmp/cs433-fourdiag-download",
+        "path": "metrics/basicfilter_outputs.jsonl",
+        "sha256": "4a2a57e8d68298ecd2b51def109e2514ed67db5bc767c037d7695f350458eba5"
+      },
+      {
+        "archive": "/tmp/cs433-fourdiag-download",
+        "path": "metrics/checkpoint_sft768_s200_outputs.jsonl",
+        "sha256": "7b60fd6f1d2c6af5613fd0a51e6e9a16af7f66925f8824e0bac2ef86dd8a8ca3"
+      },
+      {
+        "archive": "/tmp/cs433-fourdiag-download",
+        "path": "metrics/sft384_outputs.jsonl",
+        "sha256": "beeb3cdded810330839ed76cd6df86a19a1537b72cce991971c25491efd9da6f"
+      },
+      {
+        "archive": "/tmp/cs433-fourdiag-download",
+        "path": "metrics/inference_smoke_outputs.jsonl",
+        "sha256": "0d9e1ab6a106db71ba78c9f386d584ef38df5ed0e9fb62ef6da78576e8efc586"
+      },
+      {
+        "archive": "/tmp/cs433-fourdiag-download",
+        "path": "metrics/basicfilter_alignment.json",
+        "sha256": "cd1554e4515086e8e7cb42890725a3cdffb128e6350ba2b1e8d82c8a21d80ce3"
+      },
+      {
+        "archive": "/tmp/cs433-fourdiag-download",
+        "path": "metrics/checkpoint_sft768_s400_outputs.jsonl",
+        "sha256": "13ff949f81d488b65b822f811345bc09f9bf44dd8713f1e6c16e86a7a07fd61a"
+      },
+      {
+        "archive": "/tmp/cs433-fourdiag-download",
+        "path": "metrics/scale85_alignment.json",
+        "sha256": "cd1554e4515086e8e7cb42890725a3cdffb128e6350ba2b1e8d82c8a21d80ce3"
+      },
+      {
+        "archive": "/tmp/cs433-fourdiag-download",
+        "path": "metrics/inference_smoke_raw.jsonl",
+        "sha256": "560ee7ad34519d405c01915e012d548713d7c81deaacf280f6b1ea02d7a15ebf"
+      },
+      {
+        "archive": "/tmp/cs433-fourdiag-download",
+        "path": "metrics/scale85_outputs.jsonl",
+        "sha256": "44293db92e612b55a52284539d8173b35c87cb8f9854a19303fca43f8be097be"
+      },
+      {
+        "archive": "/tmp/cs433-fourdiag-download",
+        "path": "metrics/sft768.json",
+        "sha256": "a86870a73b4420ee4c7af11c35c9f28ebfe35f4bbd962d80e6610129fcbd9d8d"
+      },
+      {
+        "archive": "/tmp/cs433-fourdiag-download",
+        "path": "metrics/checkpoint_sft768_s200.json",
+        "sha256": "12a3a85b01c2df762ba36bcbe10f21adf6534f8b03832fb29d699c875985031e"
+      },
+      {
+        "archive": "/tmp/cs433-fourdiag-download",
+        "path": "metrics/sft768_alignment.json",
+        "sha256": "cd1554e4515086e8e7cb42890725a3cdffb128e6350ba2b1e8d82c8a21d80ce3"
+      },
+      {
+        "archive": "/tmp/cs433-fourdiag-download",
+        "path": "metrics/code_failures.jsonl",
+        "sha256": "2564c1130e3e3eee5891173f739cd995433b7d0b5a916f8904735bb2624a6982"
+      },
+      {
+        "archive": "/tmp/cs433-fourdiag-download",
+        "path": "metrics/checkpoint_sft768_s600_outputs.jsonl",
+        "sha256": "2c21e8fc2879049149545e9ac0d0c01a1977fe976637171116949f78ac31cf8a"
+      },
+      {
+        "archive": "/tmp/cs433-fourdiag-download",
+        "path": "metrics/inference_smoke.json",
+        "sha256": "ec3142f58e62042217845ef8e3ba3f8e0110aac5f834ce264661bef9c21f925f"
+      },
+      {
+        "archive": "/tmp/cs433-fourdiag-download",
+        "path": "metrics/inference_smoke_alignment.json",
+        "sha256": "35e6d91a76ee22803ed9819b98106377ca79d356f5c39b4f4b3c4233a6de497c"
+      },
+      {
+        "archive": "/tmp/cs433-fourdiag-download",
+        "path": "metrics/sft384_alignment.json",
+        "sha256": "cd1554e4515086e8e7cb42890725a3cdffb128e6350ba2b1e8d82c8a21d80ce3"
+      },
+      {
+        "archive": "/tmp/cs433-fourdiag-download",
+        "path": "metrics/checkpoint_sft384_s200.json",
+        "sha256": "e3e572f3ed12a05dff8a35e91d618ff6d572d4be471c7901ee185709667a9df9"
+      },
+      {
+        "archive": "/tmp/cs433-fourdiag-download",
+        "path": "metrics/scale85.json",
+        "sha256": "069c92d9c9fa94882445b25b2db06c6cc1f4cc888a66b407e8c490272cad2622"
+      },
+      {
+        "archive": "/tmp/cs433-fourdiag-download",
+        "path": "metrics/checkpoint_sft768_s400.json",
+        "sha256": "37251684bff6a358184ba95f910488fa0e4a939c57bcc0db85dbc3ca4b42e5b4"
+      },
+      {
+        "archive": "/tmp/cs433-fourdiag-download",
+        "path": "metrics/checkpoint_sft384_s200_outputs.jsonl",
+        "sha256": "785e48032972d1c176d03dae7d54fa5c0819b9e14842c821cca78d81f5043caa"
+      },
+      {
+        "archive": "/tmp/cs433-fourdiag-download",
+        "path": "metrics/checkpoint_sft768_s600.json",
+        "sha256": "3d0aa5d7de9506120be53df599c8e2f58e3a3ef5aacdcbca2b95f44804c10889"
+      },
+      {
+        "archive": "/tmp/cs433-fourdiag-old-download",
+        "path": "metrics/webmathcode_raw.jsonl",
+        "sha256": "897039b124cfe97d7c66cc34c0d7f09db0c02d8e2f43d3267f22a4ac8bb4a3e5"
+      },
+      {
+        "archive": "/tmp/cs433-fourdiag-old-download",
+        "path": "metrics/webmathcode_outputs.jsonl",
+        "sha256": "e49d882028d10c1a810c6c75ad69f060b3018698eff1a85c3b9301a972d7815a"
+      },
+      {
+        "archive": "/tmp/cs433-fourdiag-old-download",
+        "path": "metrics/webmathcode_alignment.json",
+        "sha256": "cd1554e4515086e8e7cb42890725a3cdffb128e6350ba2b1e8d82c8a21d80ce3"
+      },
+      {
+        "archive": "/tmp/cs433-fourdiag-old-download",
+        "path": "metrics/code_failures.jsonl",
+        "sha256": "605d3b86982fcdaa587c88698ec40e7426c1290d08917a6e768454b17844da17"
+      }
+    ],
+    "code_rows": 1455
+  },
+  "limits": "Fixed-checkpoint replays; no training replicates. Exception labels do not identify unique cognitive causes. Visible/full tests are unchanged official diagnostics; no repaired scoring. Intermediate checkpoints are secondary, with original final selections preserved.",
+  "review_status": "awaiting independent scientific review"
+}

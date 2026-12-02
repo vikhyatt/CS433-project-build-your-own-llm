@@ -15,8 +15,11 @@ Highest observed data-track score with original SFT: basic filtering15.154% (gai
 Scale85/Filter finished14.529%/15.154%, gains inconclusive. SFT768 newly solves65
 old Python-math failures,59 previously wrong numeric assertions; gains largely
 semantic rather than syntax. Three-digit arithmetic and general-code contracts
-remain weak; many individual successes regress. Job5171641 queues raw/calc/code
-cause and saved SFT checkpoint diagnostics; latest estimate14:17CET, provisional.
+remain weak; many individual successes regress. Job5171641 completed all stages (9m46s); zero final-replay drift and all code
+results reproduced. [Completed diagnostics](../analysis/20261202-four-model-diagnostics/completed_diagnostics.md):
+SFT768 has only15/638 cap hits; MBPP73/85 failures are wrong results/runtime
+errors. Its aggregate score rises20.36% ->25.95% across200 ->768 despite
+worsening held-out bpb. General-code checkpoint counts fluctuate7/1/3/6.
 No new training. Independent scientific review pending.
 
 **Completed separate SFT study:** [report](../analysis/20261202-sft-scaling/report.md).
