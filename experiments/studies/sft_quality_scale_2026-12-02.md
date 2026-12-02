@@ -192,3 +192,12 @@ recipe, data/optimizer/model change, unrecorded resume, node exclusion or stale
 Slurm dependency is introduced. A bounded retry restores the authorized study;
 root cancellation information would require cluster-side scheduler logs if it
 recurs. [Receipt](../launches/20261203-vagrawal-sftquality-05.json).
+
+## Code-parent result, 2026-12-03
+
+Job5181022 completed all768 SFT steps, full638 evaluation, protocol audit and
+archive verification,1h10m37s/exit0. [Review](../records/20261202-vagrawal-codeparent-01-sft-a03/review.md).
+Overall25.9351% vs matched25.9511%; arithmetic7.00 vs11.50%, GSM25.85 vs27.21%,
+Python61.00 vs58.50%, MBPP9.89 vs6.59%. Code gains offset by math regressions.
+Overall paired-problem interval includes0; no training replicates. Final768
+selected in advance; all artifacts retained and independent review pending.

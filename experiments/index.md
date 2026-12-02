@@ -182,3 +182,13 @@ chat5181570 scheduler-cancelled by0 after112 seconds, no batch logs or recorder.
 Underlying cause remains unknown; nodekl017 not reported failed/drained. New
 chat5181659/a05 pending Priority, same frozen source/config/gates. Magicoder
 5181571 healthy PENDING Priority with no dependency; kept unchanged.
+
+### Code-heavy parent +balanced SFT768 completed, 2026-12-03
+
+[Review](records/20261202-vagrawal-codeparent-01-sft-a03/review.md),
+[mechanical comparison](analysis/20261203-codeparent-result.json). Job5181022
+COMPLETED1h10m37s, all stages exit0. Overall25.9351% versus matched25.9511%;
+arithmetic14/200, GSM38/147, Python122/200, MBPP9/91. All638 official outputs,
+selected final768/ledger/source/runtime checks pass;80.3869%B. Observed code/math
+trade-off, no established overall gain. Archive181 files verified; awaiting
+independent scientific review.
