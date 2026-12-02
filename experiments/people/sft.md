@@ -6,7 +6,7 @@ Last updated: 2026-12-02. Both six-source SFT scaling runs completed; independen
 
 ## Current findings
 
-**Authorized follow-up:** [four-experiment protocol](../studies/sft_quality_scale_2026-12-02.md). Separate chat/code completeness, exact balanced SFT on the saved code-heavy parent, and fresh75%+15% scaling. [Revision02 submitted](../launches/20261202-vagrawal-sftquality-02.json): smoke5180926 running; prep5180927 and four models5180928–5180931 gated. Source605f385,69 tests pass locally/pinned. No new model result. Revision01 cancelled before recorder/model training; receipt retains35 GPU-seconds.
+**Authorized follow-up:** [four-experiment protocol](../studies/sft_quality_scale_2026-12-02.md). Separate chat/code completeness, exact balanced SFT on the saved code-heavy parent, and fresh75%+15% scaling. [Revision03 retry submitted](../launches/20261202-vagrawal-sftquality-03.json): smoke5181018 pending resources; prep5181019 and four models5181020–5181023 dependency-gated. Source871fe38,70 checks pass locally/pinned; smoke one hour/five-minute warning, raw caches reused. Revision02 smoke was interrupted by its early scheduler warning after885 seconds; all descendants cancelled before full-model training. Failed record and earlier35-second cancellation retained. No new model result.
 
 **Latest completed code-focus analysis:** [report](../analysis/20261202-codefocus-results/report.md).
 Code-heavy30/20/20+originalSFT scores11.664%; new Python-focused384/768 score

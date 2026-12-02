@@ -15,10 +15,10 @@ Their old 85-step SFT descendants are not ancestors of any new SFT run.
 
 | Kind / attempt ID | Treatment versus balanced control | Track | P/S steps | Cumulative %B |
 |---|---|---|---|---:|
-| chat / `20261202-vagrawal-chatcomplete-01-sft-a02` | Only SmolTalk whole-conversation selection; preserve 46K training cap and nominal occupied share | SFT | 5176/768 | 80.3869 |
-| code / `20261202-vagrawal-codecomplete-01-sft-a02` | Only Magicoder whole-conversation selection; preserve 20K training cap and nominal occupied share | SFT | 5176/768 | 80.3869 |
-| codeparent / `20261202-vagrawal-codeparent-01-sft-a02` | Only pretraining parent changes to code-heavy; exact original SFT mixture and stream | Integration/parent transfer | 5176/768 | 80.3869 |
-| scale90 / `20261202-vagrawal-scale90-01-integration-a02` | Fresh native 75% pretraining +15% SFT; original source proportions and unique pools | Integration/scaling | 5545/1109 | 89.9890 |
+| chat / `20261202-vagrawal-chatcomplete-01-sft-a03` | Only SmolTalk whole-conversation selection; preserve 46K training cap and nominal occupied share | SFT | 5176/768 | 80.3869 |
+| code / `20261202-vagrawal-codecomplete-01-sft-a03` | Only Magicoder whole-conversation selection; preserve 20K training cap and nominal occupied share | SFT | 5176/768 | 80.3869 |
+| codeparent / `20261202-vagrawal-codeparent-01-sft-a03` | Only pretraining parent changes to code-heavy; exact original SFT mixture and stream | Integration/parent transfer | 5176/768 | 80.3869 |
+| scale90 / `20261202-vagrawal-scale90-01-integration-a03` | Fresh native 75% pretraining +15% SFT; original source proportions and unique pools | Integration/scaling | 5545/1109 | 89.9890 |
 
 Per update: 512 sequences ×1024 positions ×773851824 FLOPs/position =
 405721225101312 FLOPs. Existing-parent experiments add 3.115939e17 FLOPs each.
@@ -73,9 +73,9 @@ serves preparation and all four models. Only resolved hash-pinned execution
 recipes are generated, in each worker's isolated checkout, then committed before
 the recorder runs; do not create four copied training implementations/templates.
 
-Fresh smoke attempt `20261202-vagrawal-sftquality-02-smoke-a01` runs the provided
+Fresh smoke attempt `20261202-vagrawal-sftquality-03-smoke-a01` runs the provided
 full smoke plus small/d12 FLOP checks. Successful smoke gates shared preparation
-`20261202-vagrawal-sftquality-02-prep-a01`, then the four independent jobs. The
+`20261202-vagrawal-sftquality-02-prep-a02`, then the four independent jobs. The
 scaled job's capacity gate is inside its own recorder, so an admission failure
 there does not block the other three. Generated-recipe commits may differ; no
 executable/config/lock/suite changes after smoke/preparation.
@@ -139,4 +139,12 @@ corrected to300 seconds. Preparation design stays unchanged but gets attempt
 The recipe generator now accepts that exact successful retry ID explicitly; it
 still requires the frozen preparation recipe and unchanged executable hashes.
 All four scientific treatments, data caps/shares, horizons and budgets remain
-unchanged.70 regression tests pass locally; pinned checks/new full smoke pending.
+unchanged.70 regression tests pass locally and in the pinned Kuma environment; new full smoke pending.
+
+Retry submitted at source871fe38: smoke5181018 pending resources, prep5181019
+and models5181020–5181023 afterok-gated.70 local/pinned checks and both nominal
+budgets pass. Controller confirms smoke TimeLimit01:00:00.
+[Revision03 receipt](../launches/20261202-vagrawal-sftquality-03.json). Known
+prior windowed exploration allocation including the two failed/cancelled gates
+is44.95056 L40S GPU-hours before revision03 starts; this is allocation, not GPU
+utilization or a complete historical FLOP reconstruction.

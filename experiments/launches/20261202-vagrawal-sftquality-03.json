@@ -1,0 +1,113 @@
+{
+  "source_commit": "871fe38a4f30f842a88be311b23ac89f6a8ed64b",
+  "submitted_at_utc": "2026-12-02T20:48:36.605378+00:00",
+  "account": "cs-433",
+  "partition": "l40s",
+  "qos": "academic",
+  "gpus_per_job": 1,
+  "cpus_per_job": 8,
+  "jobs": [
+    {
+      "kind": "smoke",
+      "name": "llm-quality-smoke",
+      "job_id": "5181018",
+      "attempt_id": "20261202-vagrawal-sftquality-03-smoke-a01",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/sftquality-smoke-03",
+      "script": "runs/kuma/smoke.sbatch",
+      "dependency_afterok": [],
+      "walltime": "01:00:00"
+    },
+    {
+      "kind": "prep",
+      "name": "llm-quality-prep",
+      "job_id": "5181019",
+      "attempt_id": "20261202-vagrawal-sftquality-02-prep-a02",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/sftquality-prep-03",
+      "script": "runs/kuma/sft_quality.sbatch",
+      "dependency_afterok": [
+        "5181018"
+      ],
+      "walltime": "02:00:00"
+    },
+    {
+      "kind": "chat",
+      "name": "llm-chatcomplete",
+      "job_id": "5181020",
+      "attempt_id": "20261202-vagrawal-chatcomplete-01-sft-a03",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/sftquality-chat-03",
+      "script": "runs/kuma/sft_quality.sbatch",
+      "dependency_afterok": [
+        "5181018",
+        "5181019"
+      ],
+      "walltime": "02:00:00"
+    },
+    {
+      "kind": "code",
+      "name": "llm-codecomplete",
+      "job_id": "5181021",
+      "attempt_id": "20261202-vagrawal-codecomplete-01-sft-a03",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/sftquality-code-03",
+      "script": "runs/kuma/sft_quality.sbatch",
+      "dependency_afterok": [
+        "5181018",
+        "5181019"
+      ],
+      "walltime": "02:00:00"
+    },
+    {
+      "kind": "codeparent",
+      "name": "llm-codeparent",
+      "job_id": "5181022",
+      "attempt_id": "20261202-vagrawal-codeparent-01-sft-a03",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/sftquality-parent-03",
+      "script": "runs/kuma/sft_quality.sbatch",
+      "dependency_afterok": [
+        "5181018",
+        "5181019"
+      ],
+      "walltime": "02:00:00"
+    },
+    {
+      "kind": "scale90",
+      "name": "llm-scale90",
+      "job_id": "5181023",
+      "attempt_id": "20261202-vagrawal-scale90-01-integration-a03",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/sftquality-scale90-03",
+      "script": "runs/kuma/sft_quality.sbatch",
+      "dependency_afterok": [
+        "5181018",
+        "5181019"
+      ],
+      "walltime": "10:00:00"
+    }
+  ],
+  "validation": {
+    "pinned_tests_passed": 70,
+    "local_tests_passed": 70,
+    "budget_plans_passed": [
+      "existing-parent-sft768",
+      "scale90"
+    ],
+    "protected_training_loader_model_lock_unchanged": true
+  },
+  "limits": "Four unique model experiments, no duplicate references. afterok gates enforce fresh smoke and preparation. New results unknown; independent review pending.",
+  "initial_squeue": "             JOBID    PARTITION                     NAME    STATE       TIME NODELIST(REASON)\n           5181023         l40s              llm-scale90  PENDING       0:00 (Dependency)\n           5181022         l40s           llm-codeparent  PENDING       0:00 (Dependency)\n           5181021         l40s         llm-codecomplete  PENDING       0:00 (Dependency)\n           5181020         l40s         llm-chatcomplete  PENDING       0:00 (Dependency)\n           5181019         l40s         llm-quality-prep  PENDING       0:00 (Dependency)\n           5181018         l40s        llm-quality-smoke  PENDING       0:00 (Resources)\n",
+  "status": "queued_smoke_pending_resources",
+  "supersedes": "20261202-vagrawal-sftquality-02.json",
+  "retry_changes": {
+    "smoke_walltime": "01:00:00",
+    "warning_seconds_before_limit": 300,
+    "raw_task_cache_sha256": "4fdfac39bbd432fd8614f93f4c5f1e2759969314c29ec4472fa26aeea40295ab",
+    "preparation_retry_id": "20261202-vagrawal-sftquality-02-prep-a02",
+    "scientific_design_changes": []
+  },
+  "latest_states": {
+    "5181018": "PENDING Resources",
+    "5181019": "PENDING Dependency",
+    "5181020": "PENDING Dependency",
+    "5181021": "PENDING Dependency",
+    "5181022": "PENDING Dependency",
+    "5181023": "PENDING Dependency"
+  }
+}
