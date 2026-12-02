@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "owner": "pretraining",
+  "track": "pretraining",
+  "hypothesis": "nanochat scales weight decay for a horizon of 12 tokens/param, but d16 trains 7.7 (1.82B vs 2.82B tokens). Following Wang & Aitchison 2024 (arXiv 2405.13698; lambda proportional to 1/D at fixed LR and batch), weight decay corrected for the actual horizon lowers FineWeb val bpb vs PT02B. Expected effect: small (bpb -0.001 to -0.005); Muon was not studied in the paper.",
+  "control": "PT02B, 20261202-pretraining-pt02b-a01 (configs/experiments/pt02b_d16_fullbudget.json: d16, 3,467 steps, FineWeb val bpb 0.9626, final 10.76, Kuma L40S). Kuma control 20261202-pretraining-control-kuma-a02 as the baseline reference.",
+  "changes": [
+    "Status: personal exploration, not yet reviewed by a teammate.",
+    "Identical to PT02B except: pretrain --weight-decay=0.434 (0.28 x 2.819B/1.818B tokens = 0.28 x 1.551).",
+    "SFT arguments (including its own LRs) unchanged; data, tokenizer, evaluation unchanged. Budget identical to PT02B (2.999e18).",
+    "pretrain: --save-every=-1 (final checkpoint only, as in team_baseline_v1b) instead of 1000: no effect on training; fewer large writes to scratch after the PT02A-a01 checkpoint-write failure, and ~10 GB less disk."
+  ],
+  "selection_rule": "Final SFT checkpoint (same rule as the control). No checkpoint sweep.",
+  "inputs": [],
+  "stages": [
+    {
+      "name": "budget",
+      "module": "scripts.experiment_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/pt05a_d16_wd_horizon.json"
+      ]
+    },
+    {
+      "name": "budget-detail",
+      "module": "scripts.plan_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/pt05a_d16_wd_horizon.json"
+      ]
+    },
+    {
+      "name": "flops",
+      "module": "scripts.check_flops",
+      "distributed": false,
+      "args": [
+        "--depth=16",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=256",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "data",
+      "module": "scripts.prepare_data",
+      "distributed": false,
+      "args": [
+        "--config=configs/data/baseline.json",
+        "--num-workers=4"
+      ]
+    },
+    {
+      "name": "tokenizer",
+      "module": "scripts.tok_train",
+      "distributed": false,
+      "args": []
+    },
+    {
+      "name": "pretrain",
+      "module": "scripts.base_train",
+      "distributed": true,
+      "args": [
+        "--depth=16",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L",
+        "--mixture=configs/mixtures/baseline.json",
+        "--num-iterations=3467",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--scalar-lr=0.5",
+        "--weight-decay=0.434",
+        "--warmup-steps=40",
+        "--warmdown-ratio=0.65",
+        "--final-lr-frac=0.05",
+        "--eval-every=250",
+        "--eval-tokens=10485760",
+        "--sample-every=2000",
+        "--save-every=-1",
+        "--resume-from-step=-1",
+        "--device-type=cuda",
+        "--model-tag={run_id}",
+        "--run=dummy"
+      ]
+    },
+    {
+      "name": "sft",
+      "module": "scripts.chat_sft",
+      "distributed": true,
+      "args": [
+        "--source=base",
+        "--model-tag={run_id}",
+        "--model-step=3467",
+        "--output-tag={run_id}",
+        "--load-optimizer=1",
+        "--mixture=gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1",
+        "--num-iterations=-1",
+        "--max-seq-len=1024",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--init-lr-frac=0.8",
+        "--warmup-ratio=0.0",
+        "--warmdown-ratio=0.5",
+        "--final-lr-frac=0.0",
+        "--eval-every=200",
+        "--eval-tokens=5242880",
+        "--val-every=0",
+        "--val-max-problems=400",
+        "--val-suite=data/val",
+        "--save-every=25",
+        "--device-type=cuda",
+        "--run=dummy"
+      ]
+    },
+    {
+      "name": "evaluate",
+      "module": "scripts.evaluate",
+      "distributed": false,
+      "args": [
+        "--model=sft:{run_id}",
+        "--suite=data/val",
+        "--families=math,code",
+        "--max-problems=-1",
+        "--batch-size=256",
+        "--data-flops=0",
+        "--device-type=cuda",
+        "--output={run_dir}/metrics/final.json",
+        "--save-outputs={run_dir}/metrics/final_outputs.jsonl"
+      ]
+    }
+  ]
+}

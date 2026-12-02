@@ -1,0 +1,28 @@
+{
+  "note": "pt06a_d14_70pct: d14 pretraining 3429 steps (~69.98% of B with SFT). Estimate, not a measured result.",
+  "models": {
+    "policy": {
+      "depth": 14,
+      "aspect_ratio": 64,
+      "head_dim": 128,
+      "max_seq_len": 1024,
+      "window_pattern": "L",
+      "vocab_size": 32768
+    }
+  },
+  "train": [
+    {
+      "model": "policy",
+      "stage": "pretraining",
+      "steps": 3429,
+      "batch_size": 512
+    },
+    {
+      "model": "policy",
+      "stage": "sft",
+      "steps": 85,
+      "batch_size": 512
+    }
+  ],
+  "data": []
+}

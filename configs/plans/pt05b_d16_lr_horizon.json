@@ -1,0 +1,28 @@
+{
+  "note": "pt05b_d16_lr_horizon: same compute as pt02b_d16_fullbudget (only LR changes). Estimate, not a measured result.",
+  "models": {
+    "policy": {
+      "depth": 16,
+      "aspect_ratio": 64,
+      "head_dim": 128,
+      "max_seq_len": 1024,
+      "window_pattern": "L",
+      "vocab_size": 32768
+    }
+  },
+  "train": [
+    {
+      "model": "policy",
+      "stage": "pretraining",
+      "steps": 3467,
+      "batch_size": 512
+    },
+    {
+      "model": "policy",
+      "stage": "sft",
+      "steps": 85,
+      "batch_size": 512
+    }
+  ],
+  "data": []
+}
