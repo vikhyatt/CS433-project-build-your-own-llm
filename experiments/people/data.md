@@ -6,7 +6,7 @@ Last updated: 2026-12-02. Baseline 20261130-vagrawal-baseline-04-baseline-a01 ha
 
 ## Current findings
 
-**Authorized follow-up:** [four-experiment protocol](../studies/sft_quality_scale_2026-12-02.md). Separate chat/code completeness, exact balanced SFT on the saved code-heavy parent, and fresh75%+15% scaling. [Revision03 retry submitted](../launches/20261202-vagrawal-sftquality-03.json): smoke5181018 pending resources; prep5181019 and four models5181020–5181023 dependency-gated. Source871fe38,70 checks pass locally/pinned; smoke one hour/five-minute warning, raw caches reused. Revision02 smoke was interrupted by its early scheduler warning after885 seconds; all descendants cancelled before full-model training. Failed record and earlier35-second cancellation retained. No new model result.
+**Current follow-up status (23:43 CET, 2026-12-02):** [receipt/snapshot](../launches/20261202-vagrawal-sftquality-04.json). Smoke5181018 completed17m49s and prep5181019 completed51m25s, all stages exit0. Code-parent SFT5181022 at482/768 (loss0.35147); scale90 pretraining5181023 logged402/5545 (loss3.09238); no final task scores. Selected pools retain46K chat/20K Magicoder with0 clipped or zero-target rows. Scheduler cancelled selection jobs5181020/5181021 as `CANCELLED by0 /Dependency` before records/logs appeared. Replacements5181570/5181571 are pending Resources/Priority, same scientific designs and frozen source871fe38; completed gates are verified by worker code without stale SLURM dependencies. Running checkouts unchanged; prior cancellations/failures retained.
 
 **Latest completed code-focus analysis:** [report](../analysis/20261202-codefocus-results/report.md).
 Code-heavy30/20/20+originalSFT scores11.664%; new Python-focused384/768 score

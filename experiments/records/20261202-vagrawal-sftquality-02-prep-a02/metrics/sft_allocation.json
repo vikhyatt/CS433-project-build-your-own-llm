@@ -1,0 +1,305 @@
+{
+  "profiles": {
+    "gsm8k": {
+      "train_documents": 7100,
+      "fingerprint": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+      "clipped_documents": 0,
+      "zero_target_documents": 0,
+      "retained_tokens": 1260993
+    },
+    "mbpp": {
+      "train_documents": 446,
+      "fingerprint": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+      "clipped_documents": 0,
+      "zero_target_documents": 0,
+      "retained_tokens": 71360
+    },
+    "tinygsm_scale": {
+      "train_documents": 100000,
+      "fingerprint": "1e588306dbfcdf35939fd451e33324cb1809d8bf2c10fe7f75b6c98045d0c9ac",
+      "clipped_documents": 2,
+      "zero_target_documents": 0,
+      "retained_tokens": 24255330
+    },
+    "metamathqa": {
+      "train_documents": 100000,
+      "fingerprint": "ce4347d319f2772cd54b536eefbaa89942d691c6203f67ac5eec80e575659e18",
+      "clipped_documents": 0,
+      "zero_target_documents": 0,
+      "retained_tokens": 22647266
+    },
+    "magicoder": {
+      "train_documents": 20000,
+      "fingerprint": "703b9fa86ea500a40d72a1adab5a92d47fe7276c60fa38d723e0e4fd7368ca4d",
+      "clipped_documents": 1942,
+      "zero_target_documents": 58,
+      "retained_tokens": 13635171
+    },
+    "smoltalk": {
+      "train_documents": 46000,
+      "fingerprint": "68317451f44f37d45d52f12f55f98c65e91dac25763859561b9896b30c74a0bb",
+      "clipped_documents": 19581,
+      "zero_target_documents": 626,
+      "retained_tokens": 32962018
+    },
+    "smoltalk_complete": {
+      "train_documents": 46000,
+      "fingerprint": "e7024e92bbe1264faca5a2698a49fc52c2ef24b183373e137fc0b9a0d6560919",
+      "clipped_documents": 0,
+      "zero_target_documents": 0,
+      "retained_tokens": 22605893
+    },
+    "magicoder_complete": {
+      "train_documents": 20000,
+      "fingerprint": "1b269bab78e5048304689947a18b058f269b54353024f62fce11f669154a998a",
+      "clipped_documents": 0,
+      "zero_target_documents": 0,
+      "retained_tokens": 12901570
+    }
+  },
+  "designs": {
+    "chat": {
+      "mixture": "gsm8k:16.982711267606,mbpp:15.005044843049,tinygsm_scale:4.414992500000,metamathqa:6.619212500000,magicoder:7.853762500000,smoltalk_complete:4.276527173913",
+      "desired_shares": {
+        "gsm8k": 0.044321329639889204,
+        "mbpp": 0.00221606648199446,
+        "tinygsm_scale": 0.221606648199446,
+        "metamathqa": 0.3102493074792244,
+        "magicoder": 0.221606648199446,
+        "smoltalk_complete": 0.2
+      },
+      "packing": {
+        "768": {
+          "totals": {
+            "compute_positions": 402653184,
+            "supervised_positions": 259161676,
+            "padding_positions": 11337110
+          },
+          "per_source": {
+            "magicoder": {
+              "conversations": 127171,
+              "target_positions": 86594031,
+              "supervised_positions": 43686160
+            },
+            "smoltalk_complete": {
+              "conversations": 159710,
+              "target_positions": 78365392,
+              "supervised_positions": 56537305
+            },
+            "tinygsm_scale": {
+              "conversations": 357606,
+              "target_positions": 86668228,
+              "supervised_positions": 61714592
+            },
+            "metamathqa": {
+              "conversations": 536763,
+              "target_positions": 121464804,
+              "supervised_positions": 86499307
+            },
+            "gsm8k": {
+              "conversations": 97777,
+              "target_positions": 17351156,
+              "supervised_positions": 10196599
+            },
+            "mbpp": {
+              "conversations": 5451,
+              "target_positions": 872463,
+              "supervised_positions": 527713
+            }
+          },
+          "occupied_position_shares": {
+            "gsm8k": 0.0443405143638439,
+            "mbpp": 0.002229560853664294,
+            "tinygsm_scale": 0.22147883452393013,
+            "metamathqa": 0.3104007529217928,
+            "magicoder": 0.22128922565036263,
+            "smoltalk_complete": 0.20026111168640623
+          }
+        }
+      }
+    },
+    "code": {
+      "mixture": "gsm8k:16.982711267606,mbpp:15.005044843049,tinygsm_scale:4.414992500000,metamathqa:6.619212500000,magicoder_complete:8.300812500000,smoltalk:2.932309782609",
+      "desired_shares": {
+        "gsm8k": 0.044321329639889204,
+        "mbpp": 0.00221606648199446,
+        "tinygsm_scale": 0.221606648199446,
+        "metamathqa": 0.3102493074792244,
+        "magicoder_complete": 0.221606648199446,
+        "smoltalk": 0.2
+      },
+      "packing": {
+        "768": {
+          "totals": {
+            "compute_positions": 402653184,
+            "supervised_positions": 265390733,
+            "padding_positions": 10429412
+          },
+          "per_source": {
+            "smoltalk": {
+              "conversations": 109756,
+              "target_positions": 78530414,
+              "supervised_positions": 61828227
+            },
+            "magicoder_complete": {
+              "conversations": 134798,
+              "target_positions": 86831509,
+              "supervised_positions": 44265434
+            },
+            "gsm8k": {
+              "conversations": 97974,
+              "target_positions": 17386156,
+              "supervised_positions": 10217370
+            },
+            "tinygsm_scale": {
+              "conversations": 358442,
+              "target_positions": 86870869,
+              "supervised_positions": 61860203
+            },
+            "metamathqa": {
+              "conversations": 537928,
+              "target_positions": 121730089,
+              "supervised_positions": 86690542
+            },
+            "mbpp": {
+              "conversations": 5464,
+              "target_positions": 874735,
+              "supervised_positions": 528957
+            }
+          },
+          "occupied_position_shares": {
+            "gsm8k": 0.04432713476632416,
+            "mbpp": 0.002230193737466785,
+            "tinygsm_scale": 0.22148292684309812,
+            "metamathqa": 0.31035877397048744,
+            "magicoder_complete": 0.2213825759648245,
+            "smoltalk": 0.200218394717799
+          }
+        }
+      }
+    },
+    "codeparent": {
+      "mixture": "gsm8k:16.982711267606,mbpp:15.005044843049,tinygsm_scale:4.414992500000,metamathqa:6.619212500000,magicoder:7.853762500000,smoltalk:2.932309782609",
+      "desired_shares": {
+        "gsm8k": 0.044321329639889204,
+        "mbpp": 0.00221606648199446,
+        "tinygsm_scale": 0.221606648199446,
+        "metamathqa": 0.3102493074792244,
+        "magicoder": 0.221606648199446,
+        "smoltalk": 0.2
+      },
+      "packing": {
+        "768": {
+          "totals": {
+            "compute_positions": 402653184,
+            "supervised_positions": 265219720,
+            "padding_positions": 9980653
+          },
+          "per_source": {
+            "smoltalk": {
+              "conversations": 109901,
+              "target_positions": 78655528,
+              "supervised_positions": 61901982
+            },
+            "magicoder": {
+              "conversations": 127700,
+              "target_positions": 86940667,
+              "supervised_positions": 43867789
+            },
+            "metamathqa": {
+              "conversations": 538443,
+              "target_positions": 121847318,
+              "supervised_positions": 86775339
+            },
+            "gsm8k": {
+              "conversations": 98068,
+              "target_positions": 17402758,
+              "supervised_positions": 10227213
+            },
+            "tinygsm_scale": {
+              "conversations": 358776,
+              "target_positions": 86950615,
+              "supervised_positions": 61917894
+            },
+            "mbpp": {
+              "conversations": 5469,
+              "target_positions": 875645,
+              "supervised_positions": 529503
+            }
+          },
+          "occupied_position_shares": {
+            "gsm8k": 0.04431875577260585,
+            "mbpp": 0.002229962451842602,
+            "tinygsm_scale": 0.22143289416900924,
+            "metamathqa": 0.31030262720363294,
+            "magicoder": 0.22140756008216933,
+            "smoltalk": 0.20030820032074004
+          }
+        }
+      }
+    },
+    "scale90": {
+      "mixture": "gsm8k:24.521021126761,mbpp:21.677690582960,tinygsm_scale:6.375092500000,metamathqa:9.558542500000,magicoder:11.338312500000,smoltalk:4.233135869565",
+      "desired_shares": {
+        "gsm8k": 0.044321329639889204,
+        "mbpp": 0.00221606648199446,
+        "tinygsm_scale": 0.221606648199446,
+        "metamathqa": 0.3102493074792244,
+        "magicoder": 0.221606648199446,
+        "smoltalk": 0.2
+      },
+      "packing": {
+        "1109": {
+          "totals": {
+            "compute_positions": 581435392,
+            "supervised_positions": 382937550,
+            "padding_positions": 14404073
+          },
+          "per_source": {
+            "smoltalk": {
+              "conversations": 158441,
+              "target_positions": 113470148,
+              "supervised_positions": 89303614
+            },
+            "magicoder": {
+              "conversations": 184373,
+              "target_positions": 125547359,
+              "supervised_positions": 63306188
+            },
+            "tinygsm_scale": {
+              "conversations": 518256,
+              "target_positions": 125574996,
+              "supervised_positions": 89411156
+            },
+            "metamathqa": {
+              "conversations": 778049,
+              "target_positions": 176058890,
+              "supervised_positions": 125388755
+            },
+            "gsm8k": {
+              "conversations": 141561,
+              "target_positions": 25122332,
+              "supervised_positions": 14767919
+            },
+            "mbpp": {
+              "conversations": 7879,
+              "target_positions": 1257594,
+              "supervised_positions": 759918
+            }
+          },
+          "occupied_position_shares": {
+            "gsm8k": 0.04430501659821016,
+            "mbpp": 0.002217856329731233,
+            "tinygsm_scale": 0.22146042342327832,
+            "metamathqa": 0.3104923557141294,
+            "magicoder": 0.22141168361107758,
+            "smoltalk": 0.20011266432357327
+          }
+        }
+      }
+    }
+  },
+  "tokenizer_sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+  "selection_code_sha256": "adf6e064ad755bea9ae4c801ec2afb811e2b336dc362285864c4e2ec4a96b92d",
+  "limits": "CPU replay, not training quality. Selected pools are refilled from identical raw catalog caches; selection changes source holdouts and shuffled stream. Long SFT uses a larger finite epoch pool and a new native LR horizon."
+}

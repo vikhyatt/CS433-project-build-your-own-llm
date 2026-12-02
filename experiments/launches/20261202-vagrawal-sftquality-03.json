@@ -93,7 +93,7 @@
   },
   "limits": "Four unique model experiments, no duplicate references. afterok gates enforce fresh smoke and preparation. New results unknown; independent review pending.",
   "initial_squeue": "             JOBID    PARTITION                     NAME    STATE       TIME NODELIST(REASON)\n           5181023         l40s              llm-scale90  PENDING       0:00 (Dependency)\n           5181022         l40s           llm-codeparent  PENDING       0:00 (Dependency)\n           5181021         l40s         llm-codecomplete  PENDING       0:00 (Dependency)\n           5181020         l40s         llm-chatcomplete  PENDING       0:00 (Dependency)\n           5181019         l40s         llm-quality-prep  PENDING       0:00 (Dependency)\n           5181018         l40s        llm-quality-smoke  PENDING       0:00 (Resources)\n",
-  "status": "queued_smoke_pending_resources",
+  "status": "gates_completed_two_models_running_two_scheduler_cancelled_replaced",
   "supersedes": "20261202-vagrawal-sftquality-02.json",
   "retry_changes": {
     "smoke_walltime": "01:00:00",
@@ -103,11 +103,13 @@
     "scientific_design_changes": []
   },
   "latest_states": {
-    "5181018": "PENDING Resources",
-    "5181019": "PENDING Dependency",
-    "5181020": "PENDING Dependency",
-    "5181021": "PENDING Dependency",
-    "5181022": "PENDING Dependency",
-    "5181023": "PENDING Dependency"
-  }
+    "5181018": "COMPLETED exit0:0,17m49s",
+    "5181019": "COMPLETED exit0:0,51m25s",
+    "5181020": "CANCELLED by0; reason Dependency;98s; no recorder/model results",
+    "5181021": "CANCELLED by0; reason Dependency;88s; no recorder/model results",
+    "5181022": "RUNNING SFT",
+    "5181023": "RUNNING pretraining"
+  },
+  "latest_checked_at_utc": "2026-12-02T22:43:11.712396+00:00",
+  "replacement_receipt": "20261202-vagrawal-sftquality-04.json"
 }

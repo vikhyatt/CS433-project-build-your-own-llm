@@ -164,3 +164,13 @@ review pending; source/score/hash evidence and contributor summaries updated.
 ## Authorized SFT quality/parent/90% follow-up, 2026-12-02
 
 [Protocol](studies/sft_quality_scale_2026-12-02.md): four distinct model experiments; shared smoke/preparation. [Revision03 receipt](launches/20261202-vagrawal-sftquality-03.json): smoke5181018 pending resources; prep5181019 and models5181020–5181023 gated. Source871fe38,70 local/pinned checks pass. [Revision02 smoke](records/20261202-vagrawal-sftquality-02-smoke-a01/review.md) interrupted by scheduler warning after885 seconds; descendants cancelled before full-model training. One-hour/five-minute-warning retry reuses raw caches. [Cancelled revision01](launches/20261202-vagrawal-sftquality-01.json) retained,35 GPU-seconds. No new performance result.
+
+### Follow-up status, 2026-12-02 23:43 CET
+
+[Snapshot and two-job retry receipt](launches/20261202-vagrawal-sftquality-04.json).
+[Smoke](records/20261202-vagrawal-sftquality-03-smoke-a01/review.md) and
+[preparation](records/20261202-vagrawal-sftquality-02-prep-a02/review.md) completed.
+Code-parent SFT5181022 at482/768, scale90 pretraining5181023 logged402/5545; no
+new full evaluation score. Selection jobs5181020/5181021 scheduler-cancelled
+by0/Dependency; replacements5181570/5181571 pending Resources/Priority after
+completed-gate checks. No hypothesis/source/config change, no new smoke needed.

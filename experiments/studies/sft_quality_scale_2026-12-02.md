@@ -148,3 +148,26 @@ budgets pass. Controller confirms smoke TimeLimit01:00:00.
 prior windowed exploration allocation including the two failed/cancelled gates
 is44.95056 L40S GPU-hours before revision03 starts; this is allocation, not GPU
 utilization or a complete historical FLOP reconstruction.
+
+## Completed gates and live model status, 23:43 CET
+
+Smoke5181018 completed17m49s; prep5181019 completed51m25s, all stages exit0.
+Local compact checks match18/20 indexed files respectively and both archive-index
+anchors. These are infrastructure/admission results, not performance evidence.
+Selected SmolTalk46K and Magicoder20K have0 clipped/zero-target training rows;
+all four requested packing horizons/source shares admitted.
+
+No new final evaluation exists: code-heavy-parent SFT5181022 at482/768, train
+loss0.351469, native held-out bpb0.5614/0.3758/0.3924 at0/200/400; scale90
+pretraining5181023 logged402/5545, loss3.092382, bpb3.630644->1.279274 at0->250.
+All logged losses finite at the snapshot. Loss/bpb are not benchmark accuracy.
+
+Selection jobs5181020/5181021 show `CANCELLED by0`, ReasonDependency, after
+98/88 allocated seconds; no batch logs or recorder/model results were produced.
+Both upstream gates succeeded. The underlying scheduler cancellation mechanism
+is not established; do not invent a Python/training failure. Source871fe38
+remains frozen. Only these two are retried as a04, jobs5181570/5181571, after
+checking completed gate records. Their unchanged worker still verifies the exact
+smoke commit and full sealed preparation/source hashes. No Slurm dependency is
+placed on the already completed jobs. Existing running checkouts stay untouched.
+[Receipt and timestamped snapshot](../launches/20261202-vagrawal-sftquality-04.json).
