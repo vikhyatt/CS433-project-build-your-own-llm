@@ -2,14 +2,22 @@
 
 Owner: **Vikhyat Agrawal**. Stable owner slug: `vagrawal`.
 Scope: pretraining data; see [ownership contract](../baseline.md).
-Last updated: 2026-12-01. Baseline 20261130-vagrawal-baseline-04-baseline-a01 has been measured; independent review pending.
+Last updated: 2026-12-02. Baseline 20261130-vagrawal-baseline-04-baseline-a01 has been measured; independent review pending.
 
 ## Current findings
 
 Measured baseline: `20261130-vagrawal-baseline-04-baseline-a01`. Shared control promotion awaits independent review.
-Highest measured data-track score with original SFT: Web+Math+Code 14.060%; Web+Math leads math at 7.852% family score. Independent review pending. Total allocated GPU time through baseline-04: 3.92056 hours.
+Highest observed data-track score with original SFT: basic filtering15.154% (gain inconclusive), versus original Web+Math+Code14.060%; Web+Math leads math at 7.852% family score. Independent review pending. Total allocated GPU time through baseline-04: 3.92056 hours.
 
 ### Latest handoff
+
+**Four-model diagnostics:** [detailed saved-evidence analysis](../analysis/20261202-four-model-diagnostics/report.md).
+Scale85/Filter finished14.529%/15.154%, gains inconclusive. SFT768 newly solves65
+old Python-math failures,59 previously wrong numeric assertions; gains largely
+semantic rather than syntax. Three-digit arithmetic and general-code contracts
+remain weak; many individual successes regress. Job5171641 queues raw/calc/code
+cause and saved SFT checkpoint diagnostics; latest estimate14:17CET, provisional.
+No new training. Independent scientific review pending.
 
 **Completed separate SFT study:** [report](../analysis/20261202-sft-scaling/report.md).
 384/768 new SFT updates score23.047%/25.951% from the same three-source pretraining

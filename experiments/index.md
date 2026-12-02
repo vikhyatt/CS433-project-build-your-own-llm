@@ -142,3 +142,5 @@ SFT revision02: user requested20% chat (up from9.75% proposal); task-source rati
 [Scale85/basicfilter launch](launches/20261201-vagrawal-pretrain-next-01.json): smoke 5167940 pending priority; scale85 5167942 awaits smoke; filter-prep 5167941 awaits smoke and filter model5167943 awaits prep. Two models, original85-step SFT, totals84.9986%/71.1500%;52 checks pass. No new quality result.
 
 [Completed SFT scaling, 2026-12-02](analysis/20261202-sft-scaling/report.md): official full638 scores23.047%/25.951% at384/768 updates, versus14.060% old SFT. Same pretraining parent, budgets75.19%/80.39%. All jobs passed, hashes/lineage checked; independent review pending. Extra768vs384 gain inconclusive; held-out loss worsens late.
+
+[Four-model diagnostics, 2026-12-02](analysis/20261202-four-model-diagnostics/report.md): saved answers/lineages/losses/difficulty and paired changes audited for original plus four new models. SFT primarily improves numeric program behavior; general contracts/3-digit/signed arithmetic remain weak. Raw/sandbox/intermediate diagnostics queued as5171641, no new training, independent review pending.

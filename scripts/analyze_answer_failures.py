@@ -26,6 +26,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--webmath');p.add_argument('--webmathcode');p.add_argument('--models',help='JSON mapping label to run_id/outputs; default preserves old two-model CLI')
     p.add_argument('--diagnostics');p.add_argument('--out',required=True);a=p.parse_args()
+    if not a.models and (not a.webmath or not a.webmathcode):p.error('Provide --models or both --webmath and --webmathcode')
     out=Path(a.out);out.mkdir(parents=True,exist_ok=False);suite={r['id']:r for r in load_suite('data/val')}
     diagnosis=Path(a.diagnostics) if a.diagnostics else None
     execution={}

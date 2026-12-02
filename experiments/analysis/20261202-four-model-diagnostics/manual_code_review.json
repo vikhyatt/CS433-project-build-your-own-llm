@@ -1,0 +1,291 @@
+{
+  "sampling": "Three historical example IDs; seed433 draws of two Python gains and two regressions, sorted pools; four illustrative MBPP contracts. Agent annotations, not independent frequency labels. No generated example used for training or official rescoring.",
+  "examples": [
+    {
+      "id": "python_math/xqNHNf18thgykLAa",
+      "note": "Control computes17/17, wrong1. SFT768,scale85,filter correctly multiply4*17. SFT384 emits unfinished quoted text/whitespace. Semantic improvements are not unique to SFT on every item.",
+      "models": {
+        "webmathcode": {
+          "correct": false,
+          "extracted_program_sha256": "8cb1df65eface4cab5bbfb463561b7dd84dbd08b3dd107efc0ca5333858c84b9"
+        },
+        "sft384": {
+          "correct": false,
+          "extracted_program_sha256": "181b0566b64245c956c387e97a8be7f24e4e5711de5f9ac4714e45449b6d4795"
+        },
+        "sft768": {
+          "correct": true,
+          "extracted_program_sha256": "e2138ad284693069b28b2338fad25f8b9546e70a973d628d0e0dc9a2b9a18662"
+        },
+        "scale85": {
+          "correct": true,
+          "extracted_program_sha256": "68903fd3289fa0be3de5ba3dfcbd79ec94e41c7590e3586c14a90718353c042e"
+        },
+        "basicfilter": {
+          "correct": true,
+          "extracted_program_sha256": "f9c2e541a9a587eb1e560f2e6ca2bb55609ba9ad80c885453e7779d26b7d9beb"
+        }
+      }
+    },
+    {
+      "id": "python_math/smjqv5PrRHuGja3W",
+      "note": "Control/SFT384 reverse211-65. SFT768/scale85 compute146. Filter overwrites the211 variable with65 and subtracts itself, returning0.",
+      "models": {
+        "webmathcode": {
+          "correct": false,
+          "extracted_program_sha256": "0812e5723ba76d215c5ae6c7d47c76d4b3bb1a27adb6a3759076aeee9e8d6b28"
+        },
+        "sft384": {
+          "correct": false,
+          "extracted_program_sha256": "f75b9f27eeb843fe5dc0ceef735fbf53997cad01c6856dd80927a45f0c550227"
+        },
+        "sft768": {
+          "correct": true,
+          "extracted_program_sha256": "3d3a6583ca9e4d57405293d36ab98c50cc59df7b3e977d7858ec88431d307197"
+        },
+        "scale85": {
+          "correct": true,
+          "extracted_program_sha256": "e328b75214fc9dc79a7f9d26e32ac193aa75e8ae1ac855fbefea6e4a1f97cb6d"
+        },
+        "basicfilter": {
+          "correct": false,
+          "extracted_program_sha256": "f32a2624e998c01db9ce2e6c6473a105bd188c96caea19dbc7761537c9db3a84"
+        }
+      }
+    },
+    {
+      "id": "python_math/4tM8rvfCSd6DwDBb",
+      "note": "Control/filter emit whitespace without useful computation; SFT384 computes74-44 instead of reconstructing initial count. SFT768 correctly74+44. Scale85 invents subtraction then multiplication by3.",
+      "models": {
+        "webmathcode": {
+          "correct": false,
+          "extracted_program_sha256": "b114357683fec98e1723ddb01853c41c294260636c12d879dc00a93f56f3b213"
+        },
+        "sft384": {
+          "correct": false,
+          "extracted_program_sha256": "0af38be194daa4bd6f3d8f5e34f663495517b37f0382adcb079fc78debac170d"
+        },
+        "sft768": {
+          "correct": true,
+          "extracted_program_sha256": "f1982beb2bf83b1dc5ee0a72e6cc24a3cbe47416882d53bbf15ebfa0048e38d5"
+        },
+        "scale85": {
+          "correct": false,
+          "extracted_program_sha256": "c9c30912a1ff1725c0ced3e458b984370d9f10f00c1d331f441596a5edb08b53"
+        },
+        "basicfilter": {
+          "correct": false,
+          "extracted_program_sha256": "b114357683fec98e1723ddb01853c41c294260636c12d879dc00a93f56f3b213"
+        }
+      }
+    },
+    {
+      "id": "python_math/RIzvChYLIQY4K40X",
+      "note": "SFT768/scale85 reconstruct initial quantity28+10=38; control overwrites quantities then self-subtracts, SFT384 doubles28, filter subtracts10. Correct return alone does not prove meaningful variable names (scale85 uses years).",
+      "models": {
+        "webmathcode": {
+          "correct": false,
+          "extracted_program_sha256": "1f4c8db6cc56f073c5c6cca5e96f701084a55f7e75a12e79016ae58335f688e5"
+        },
+        "sft384": {
+          "correct": false,
+          "extracted_program_sha256": "8863613e9a9881037cef4c69e5fba7e139df09d12974c925f7d08add207b1cd5"
+        },
+        "sft768": {
+          "correct": true,
+          "extracted_program_sha256": "d3421febc0bb604377623e3d567500ed67105f21d08f5b9ec2fbd2902719a05c"
+        },
+        "scale85": {
+          "correct": true,
+          "extracted_program_sha256": "169ab8bf4706a1ce8513f520bfa21bb617be9dbdd57e14b7f35989353f33cbdd"
+        },
+        "basicfilter": {
+          "correct": false,
+          "extracted_program_sha256": "da79b9d45d6cbe0e878462d7f4311acd2068cf14536e33617359d3f04058f3ce"
+        }
+      }
+    },
+    {
+      "id": "python_math/zU0yKmF6EAH18Ajx",
+      "note": "SFT768/scale85 correctly106-11=95. Control starts correct subtraction then overwrites with11 after extra operations. SFT384/filter simply return11.",
+      "models": {
+        "webmathcode": {
+          "correct": false,
+          "extracted_program_sha256": "b0b7dfdd429e61575d8025b6c75154a17a307684e85be0bd17cf0a12a10c1b55"
+        },
+        "sft384": {
+          "correct": false,
+          "extracted_program_sha256": "5ab5253b4d4e5fe1ec54f0ccf22c4ede85a8bf0f4fe4d05306e06914af0a6ee5"
+        },
+        "sft768": {
+          "correct": true,
+          "extracted_program_sha256": "878e9086bdbf6219f45d7a64463ec53cbe62372e2b30edadea7a12fe58827e3a"
+        },
+        "scale85": {
+          "correct": true,
+          "extracted_program_sha256": "95d5b86083623cb520764edec0a899404c364886c75b4d6c73fd6b88d161bcfc"
+        },
+        "basicfilter": {
+          "correct": false,
+          "extracted_program_sha256": "a99dd927e7f2982de364dcc08e76059ae6e07a884d3deacf67f9a0cda88781c4"
+        }
+      }
+    },
+    {
+      "id": "python_math/2acHOC5t7mQIOFXQ",
+      "note": "Regression: control/SFT384/filter use31/10=3.1; SFT768 floors to3. Scale85 refers to undefined total_tami. Integer-count priors do not satisfy the numerical reference contract.",
+      "models": {
+        "webmathcode": {
+          "correct": true,
+          "extracted_program_sha256": "a7684a69274d4f4880ddb761fd7d82aef9db29b70679e0b1fa452ea73499413f"
+        },
+        "sft384": {
+          "correct": true,
+          "extracted_program_sha256": "281da17ebde0c9049184003f5efcbcfb1e5c843065bc1121a38ac041b27f50f3"
+        },
+        "sft768": {
+          "correct": false,
+          "extracted_program_sha256": "2504fd47f5e9c66deac41ab5471789481fdf973b42187c3e1c0ee5fb7ed7a321"
+        },
+        "scale85": {
+          "correct": false,
+          "extracted_program_sha256": "f7f96afa200812385baced11e417fd1a2eee4a2cc1f32a01a022bbaacb525a4b"
+        },
+        "basicfilter": {
+          "correct": true,
+          "extracted_program_sha256": "e7c7d9f7af5ea88b38bfa8c4ae708793161fcfe7540574e54997ab81e8f368bf"
+        }
+      }
+    },
+    {
+      "id": "python_math/22YPoUZ4sPwaeQaT",
+      "note": "Regression: control192-88=104. SFT768 reverses subtraction, SFT384 averages quantities, scale85 returns88, filter self-subtracts. Higher aggregate scores are not monotonic per-problem improvement.",
+      "models": {
+        "webmathcode": {
+          "correct": true,
+          "extracted_program_sha256": "dc8ee82f47c7859671b963e25c4de13b61ef0fa60d7a7e8fcf6457b7fcca5488"
+        },
+        "sft384": {
+          "correct": false,
+          "extracted_program_sha256": "2d9344f312aad6ab5a845280a6a4c41243de374f435b4ba30e93eb55d7b05e95"
+        },
+        "sft768": {
+          "correct": false,
+          "extracted_program_sha256": "dbaff4376522474a9a43a4041ca2c9f411a1ca290226fdc0f7a268783f04434d"
+        },
+        "scale85": {
+          "correct": false,
+          "extracted_program_sha256": "0f3859057c8a7d73876300a6e39ae63f2d1b866ed8fa55dfbc6f16abcefcebee"
+        },
+        "basicfilter": {
+          "correct": false,
+          "extracted_program_sha256": "cf0384186d6aecdfdcfa0e017b52127d4e957285358a56989e8cb3f4506b556a"
+        }
+      }
+    },
+    {
+      "id": "mbpp_easy/173",
+      "note": "SFT768 retains control list-versus-string return error. SFT384 returns only first eligible character; filter prefixes backslash. Scale85 correctly accumulates a string and passes.",
+      "models": {
+        "webmathcode": {
+          "correct": false,
+          "extracted_program_sha256": "542d837e17e5e677788cb6ec11300ca8f45c30a3514d06b2ea095f903fb34553"
+        },
+        "sft384": {
+          "correct": false,
+          "extracted_program_sha256": "51924ea4746505b8414da44143c686071c283bb3d5e16c004a049a9e019eee8c"
+        },
+        "sft768": {
+          "correct": false,
+          "extracted_program_sha256": "6d6b9adb264e8c5f6c7cab6f117d9064769a8ee1462ffd3ad5bf0080f6670694"
+        },
+        "scale85": {
+          "correct": true,
+          "extracted_program_sha256": "b8348711fc778ddec6877eadbc3303605f0043290c49abbdd14478c0c7842116"
+        },
+        "basicfilter": {
+          "correct": false,
+          "extracted_program_sha256": "235d04b024377ac0b75c6ae298fa6a4b60fa34430d3f374086b0b841329dff0e"
+        }
+      }
+    },
+    {
+      "id": "mbpp_easy/127",
+      "note": "SFT384 returnsx*y and passes. SFT768 has malformed signature and undefined positive; scale85 mishandles negatives with recursive call on constants; filter unpacks scalarx. Basic tasks remain fragile.",
+      "models": {
+        "webmathcode": {
+          "correct": false,
+          "extracted_program_sha256": "89f13725f2230b15f9e521aad25a96d8984141fbaaaed0edb5d1b0e9a415d62f"
+        },
+        "sft384": {
+          "correct": true,
+          "extracted_program_sha256": "a7323bb5d71bd9c42e97f5b71df7a957e6af7bf640976f457a1c283668f2264b"
+        },
+        "sft768": {
+          "correct": false,
+          "extracted_program_sha256": "99b189a54b7a9a206580f96df2d27c80037723e71ee0c9873097142002a9bd0f"
+        },
+        "scale85": {
+          "correct": false,
+          "extracted_program_sha256": "6b17526ed3f32e461172bced3012ca322c3d01bf680298ed41a39d2bc4769528"
+        },
+        "basicfilter": {
+          "correct": false,
+          "extracted_program_sha256": "f360537d50e3d677f98c2bbe6bdc7342524828f8a73331216a9058c1d2aba77b"
+        }
+      }
+    },
+    {
+      "id": "mbpp_easy/201",
+      "note": "SFT768/filter pass official tests but test only existence of an equal adjacent pair, not equality of all elements. By inspection ['a','a','b'] returnsTrue although all-equal specification impliesFalse. This is an illustrative nonexecuted diagnostic counterexample, not a modified suite/score/training example.",
+      "models": {
+        "webmathcode": {
+          "correct": false,
+          "extracted_program_sha256": "4f2731027dec3bc97dda12928561d0790cf60eb752979e5eb0139295ada995b6"
+        },
+        "sft384": {
+          "correct": false,
+          "extracted_program_sha256": "5de2c83f78308294d0b7e95d8d4230e8020637641242be75d84be3be34b82c71"
+        },
+        "sft768": {
+          "correct": true,
+          "extracted_program_sha256": "59e4947f9c4c53b973ded10bc2a48db048f6f45e9317fccd761952e05046bec7"
+        },
+        "scale85": {
+          "correct": false,
+          "extracted_program_sha256": "ff7346af32c6c956e8af156521919857c70989499243b99050d8f75f41114b01"
+        },
+        "basicfilter": {
+          "correct": true,
+          "extracted_program_sha256": "5e847eae4ebcb6a0088246f37410d3cfefacfb15acf667bb4a40d36c06c13869"
+        }
+      }
+    },
+    {
+      "id": "mbpp_easy/418",
+      "note": "Maximum-length-element contract: control passes integer to max; SFT384 compares list to integer length; SFT768 emits len() without argument and no named function; scale85 returnsNone for positive maximum; filter returns length rather than element. Valid syntax is not semantic competence.",
+      "models": {
+        "webmathcode": {
+          "correct": false,
+          "extracted_program_sha256": "af57969b2e062a1df25394a575110cd0153689989dd1b14eee842d58f014b1d4"
+        },
+        "sft384": {
+          "correct": false,
+          "extracted_program_sha256": "6d961b487325727ef853b49ce901b604d44ba793199805e1caa50019ca4bc505"
+        },
+        "sft768": {
+          "correct": false,
+          "extracted_program_sha256": "0ccdfba22c847b5f8890b2bf62e2e47dc49e79d970ca4a2360859a94f9448f40"
+        },
+        "scale85": {
+          "correct": false,
+          "extracted_program_sha256": "db6259e46a425458f451528a6037af2fa55e71039910ccd64d191029bd00bd9d"
+        },
+        "basicfilter": {
+          "correct": false,
+          "extracted_program_sha256": "c1ade829e4c53b83bb5a3e94dcd50833ae3ad5a4d25d764267b2f5aabdfc4f77"
+        }
+      }
+    }
+  ]
+}

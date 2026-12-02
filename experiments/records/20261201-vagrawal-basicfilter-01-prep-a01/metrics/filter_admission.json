@@ -1,0 +1,23 @@
+{
+  "source": "fineweb_basic_v1",
+  "filter_code_sha256": "1584367895097c0cff8410a3841b29c33e2cb16fcde8112b1f28d4502c69b098",
+  "original_fingerprint": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98",
+  "filtered_fingerprint": "219114efd10faa5610751a0a46a8a5196d0cef9388e9c464264d6e61be21e0c4",
+  "counts": {
+    "raw": 4188430,
+    "empty": 0,
+    "filtered": 848959,
+    "duplicates": 3460,
+    "contaminated": 0,
+    "train": 3334011,
+    "val": 2000
+  },
+  "raw_document_rejection_fraction": 0.2026914619559119,
+  "first_pass_verified_positions": 1551218688,
+  "required_training_positions": 1550694400,
+  "encoded_tokens_in_capacity_audit": 2387233565,
+  "documents_encoded_in_capacity_audit": 3217280,
+  "tokenizer_sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+  "data_flops": 0,
+  "limitations": "Admission audit only. Length-only reproduction of existing best-fit/crop decisions; not training/quality evidence. Source holdout changes after filtering, so native web bpb is not directly comparable. No near-dedup or text rewriting."
+}

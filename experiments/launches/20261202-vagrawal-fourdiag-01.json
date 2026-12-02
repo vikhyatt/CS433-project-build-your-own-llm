@@ -1,0 +1,17 @@
+{
+  "id": "20261202-vagrawal-fourdiag-01-diagnostic-a01",
+  "commit": "990dc2e5994e233912e97b8145dabd343f6de52a",
+  "job_id": "5171641",
+  "submitted_at_utc": "2026-12-02T08:39:32.950673+00:00",
+  "recipe": "configs/experiments/20261202-vagrawal-fourdiag-01.json",
+  "checkout": "/home/vagrawal/cs433-llm/checkouts/fourdiag-01",
+  "account": "cs-433",
+  "partition": "l40s",
+  "qos": "academic",
+  "gpus": 1,
+  "cpus": 8,
+  "time_limit": "00:30:00",
+  "purpose": "Four final-model raw replays, original-code sandbox diagnoses, four predeclared intermediate full-suite evaluations. No training or reselection.",
+  "effective_time_limit": "00:15:00",
+  "scheduling_adjustment": "Shortened queued inference-only walltime for backfill; original recipe/settings unchanged. Original30m sbatch source retained."
+}

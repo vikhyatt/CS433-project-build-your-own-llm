@@ -6,6 +6,13 @@ Last updated: 2026-12-02. Both six-source SFT scaling runs completed; independen
 
 ## Current findings
 
+[Four-model diagnostic comparison](../analysis/20261202-four-model-diagnostics/report.md):
+SFT gains largely repair numeric behavior (59/65 newly solved Python items in768
+were old assertion failures), not missing syntax/wrappers.768 still0/68 on3-digit
+arithmetic groups and1/25 negative arithmetic; MBPP contracts and task retention
+remain unreliable. Preserve20% chat when varying next factors. Raw new math/tool/
+cap/sandbox causes and intermediate steps are queued as5171641; not measured yet.
+
 [Completed comparison](../analysis/20261202-sft-scaling/report.md): final scores
 **23.047% (384 updates)** and **25.951% (768 updates)**, versus14.060% original
 85-step SFT. All638 official problems, same pretraining step5176 weights/optimizer.
