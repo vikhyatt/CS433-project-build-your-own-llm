@@ -2,15 +2,23 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
+import re
 from pathlib import Path
 
 
+def parse_labels(value):
+    labels=value.split(',')
+    if len(set(labels))!=len(labels) or not labels or any(not re.fullmatch(r'[a-z0-9_]+', label) for label in labels):
+        raise ValueError('Require unique simple model labels')
+    return labels
+
+
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--references',required=True);p.add_argument('--out',required=True);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--references',required=True);p.add_argument('--out',required=True);p.add_argument('--labels',default='webmath,webmathcode');a=p.parse_args()
     from tasks.eval_suite import load_suite,build_program,CODE_TIMEOUT_SECONDS,CODE_MEMORY_BYTES
     from nanochat.execution import execute_code
     suite={r['id']:r for r in load_suite('data/val')};jobs=[]
-    for label in ('webmath','webmathcode'):
+    for label in parse_labels(a.labels):
         for line in (Path(a.references)/label/'final_outputs.jsonl').read_text().splitlines():
             r=json.loads(line)
             if r['family']=='code':jobs.append((label,r))

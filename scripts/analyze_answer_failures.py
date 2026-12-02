@@ -24,7 +24,7 @@ def numeric_operation(item):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--webmath',required=True);p.add_argument('--webmathcode',required=True)
+    p.add_argument('--webmath');p.add_argument('--webmathcode');p.add_argument('--models',help='JSON mapping label to run_id/outputs; default preserves old two-model CLI')
     p.add_argument('--diagnostics');p.add_argument('--out',required=True);a=p.parse_args()
     out=Path(a.out);out.mkdir(parents=True,exist_ok=False);suite={r['id']:r for r in load_suite('data/val')}
     diagnosis=Path(a.diagnostics) if a.diagnostics else None
@@ -32,8 +32,9 @@ def main():
     if diagnosis and (diagnosis/'code_failures.jsonl').exists():
         execution={(r['model'],r['id']):r for l in (diagnosis/'code_failures.jsonl').read_text().splitlines() if (r:=json.loads(l))}
     reports={};cases=[]
-    for label in ('webmath','webmathcode'):
-        path=Path(getattr(a,label));rows=[json.loads(l) for l in path.read_text().splitlines()];rid=f'20261201-vagrawal-{label}-01-data-a02'
+    specs=json.loads(Path(a.models).read_text()) if a.models else {label:dict(outputs=getattr(a,label),run_id=f'20261201-vagrawal-{label}-01-data-a02') for label in ('webmath','webmathcode')}
+    for label,spec in specs.items():
+        path=Path(spec['outputs']);rows=[json.loads(l) for l in path.read_text().splitlines()];rid=spec['run_id']
         assert len(rows)==len(suite)==638 and {r['id'] for r in rows}==set(suite), 'Incomplete or duplicate official outputs'
         idx=json.loads((ROOT/'experiments/records'/rid/'artifacts.json').read_text());assert digest(path)==idx['metrics/final_outputs.jsonl']['sha256']
         counters=defaultdict(Counter);groups=defaultdict(lambda:Counter(n=0,correct=0));raw_by={};replay={}

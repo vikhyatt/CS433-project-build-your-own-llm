@@ -4,6 +4,7 @@ from pathlib import Path
 import tempfile
 from scripts.sft_forensics import read_conversations
 from scripts.capture_eval import capture_rows
+from scripts.code_forensics import parse_labels
 
 class CaptureTests(unittest.TestCase):
     def test_terminal_excluded_and_cap_exhaustion(self):
@@ -15,6 +16,12 @@ class CaptureTests(unittest.TestCase):
         with self.assertRaises(ValueError):capture_rows([[1]],['a'],[[[2]]],[3],[],str)
     def test_samples_fail_closed(self):
         with self.assertRaises(ValueError):capture_rows([[1]],['a'],[[[],[]]],[3],[1],str)
+
+class ModelLabelTests(unittest.TestCase):
+    def test_labels_prevent_duplicate_or_ambiguous_names(self):
+        self.assertEqual(parse_labels('sft384,scale85'),['sft384','scale85'])
+        for value in ['a,a','../a','a,','']:
+            with self.assertRaises(ValueError):parse_labels(value)
 
 class ProfileReaderTests(unittest.TestCase):
     def test_unicode_separators_are_content_not_jsonl_boundaries(self):

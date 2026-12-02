@@ -1,0 +1,14 @@
+{
+  "source_target_positions": {
+    "fineweb": 1550694400,
+    "finemath": 1312218112,
+    "codeparrot": 387673088
+  },
+  "demonstrated_unfiltered_prefixes": {
+    "fineweb": 1550694400,
+    "finemath": 1321205760,
+    "codeparrot": 387673088
+  },
+  "original_sft_and_tokenizer_unchanged": true,
+  "limitations": "Unfiltered capacity derives from sealed completed single-source packing prefixes; filtered FineWeb has independent length-packing admission."
+}

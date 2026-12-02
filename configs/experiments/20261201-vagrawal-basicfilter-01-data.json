@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "track": "data",
+  "hypothesis": "At exactly the existing three-source compute, conservative FineWeb language/repeated-line selection improves useful exposure; preserve FineMath, CodeParrot and baseline SFT.",
+  "control": "20261201-vagrawal-webmathcode-01-data-a02",
+  "changes": [
+    "5176 updates, identical4:2:1 packed source proportions; replace only FineWeb training source with a new4-shard alias selected by filters.basic_web_v1:keep.",
+    "Original4-shard tokenizer bytes and original GSM8K4/MBPP8/TinyGSM1/SmolTalk1 SFT assets, optimizer loading, all SFT CLI arguments and evaluation unchanged, except parent pretraining step must follow this run. No ongoing six-source SFT settings imported.",
+    "Same d12 architecture, pretraining batch/context, optimizer/LRs and normalized LR schedule rule. Higher horizon stretches the LR trajectory; no optimizer/model/loader/protected code changes.",
+    "All sources first-pass guarded. Prior sealed per-source packed-prefix evidence checks unfiltered capacity; filtered web must pass independent token-length packing capacity audit before training.",
+    "Source counts audited from completed updates before SFT. Scratch bulk archives, home/Git compact evidence, online W&B; independent checkouts."
+  ],
+  "selection_rule": "Preselected final SFT step85 only; retain all intermediate checkpoints, all638 official outputs and every failed attempt. No retrospective checkpoint selection; independent review pending.",
+  "inputs": [
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-basicfilter-01-prep-a01/base/data",
+      "destination": "data",
+      "sha256": "c7ac429b295659afc70e1793ec4099800f12a0ebb3f7687aa0c0b2d8ddacff3a",
+      "producer_run": "20261201-vagrawal-basicfilter-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-basicfilter-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-basicfilter-01-prep-a01/base/tokenizer",
+      "destination": "tokenizer",
+      "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+      "producer_run": "20261201-vagrawal-basicfilter-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-basicfilter-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-basicfilter-01-prep-a01/metrics/filter_admission.json",
+      "destination": "audit/filter_admission.json",
+      "sha256": "df63e3851889aa06f6c89ecd65c0638050479cc7459b288d8077450ba273d5ab",
+      "producer_run": "20261201-vagrawal-basicfilter-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-basicfilter-01-prep-a01"
+    }
+  ],
+  "stages": [
+    {
+      "name": "input-admission",
+      "module": "scripts.pretrain_data_study",
+      "distributed": false,
+      "args": [
+        "admission",
+        "--run-dir={run_dir}",
+        "--allocation=configs/allocations/20261201-basicfilter-v1.json"
+      ]
+    },
+    {
+      "name": "budget",
+      "module": "scripts.experiment_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261201-basicfilter-v1.json"
+      ]
+    },
+    {
+      "name": "budget-detail",
+      "module": "scripts.plan_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261201-basicfilter-v1.json"
+      ]
+    },
+    {
+      "name": "flops",
+      "module": "scripts.check_flops",
+      "distributed": false,
+      "args": [
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "pretrain",
+      "module": "scripts.base_train",
+      "distributed": true,
+      "args": [
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L",
+        "--mixture=configs/mixtures/20261201-basicfilter-v1.json",
+        "--num-iterations=5176",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--scalar-lr=0.5",
+        "--weight-decay=0.28",
+        "--warmup-steps=40",
+        "--warmdown-ratio=0.65",
+        "--final-lr-frac=0.05",
+        "--eval-every=250",
+        "--eval-tokens=10485760",
+        "--sample-every=2000",
+        "--save-every=250",
+        "--resume-from-step=-1",
+        "--device-type=cuda",
+        "--model-tag={run_id}",
+        "--run={run_id}-pretrain",
+        "--mixture-unit=packed",
+        "--max-source-epochs=1"
+      ]
+    },
+    {
+      "name": "source-allocation",
+      "module": "scripts.check_source_allocation",
+      "distributed": false,
+      "args": [
+        "--run-dir={run_dir}",
+        "--allocation=configs/allocations/20261201-basicfilter-v1.json",
+        "--output={run_dir}/metrics/source_allocation.json"
+      ]
+    },
+    {
+      "name": "sft",
+      "module": "scripts.chat_sft",
+      "distributed": true,
+      "args": [
+        "--source=base",
+        "--model-tag={run_id}",
+        "--model-step=5176",
+        "--output-tag={run_id}",
+        "--load-optimizer=1",
+        "--mixture=gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1",
+        "--num-iterations=-1",
+        "--max-seq-len=1024",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--init-lr-frac=0.8",
+        "--warmup-ratio=0.0",
+        "--warmdown-ratio=0.5",
+        "--final-lr-frac=0.0",
+        "--eval-every=200",
+        "--eval-tokens=5242880",
+        "--val-every=0",
+        "--val-max-problems=400",
+        "--val-suite=data/val",
+        "--save-every=25",
+        "--device-type=cuda",
+        "--run={run_id}-sft"
+      ]
+    },
+    {
+      "name": "evaluate",
+      "module": "scripts.evaluate",
+      "distributed": false,
+      "args": [
+        "--model=sft:{run_id}",
+        "--suite=data/val",
+        "--families=math,code",
+        "--max-problems=-1",
+        "--batch-size=256",
+        "--data-flops=0",
+        "--device-type=cuda",
+        "--output={run_dir}/metrics/final.json",
+        "--save-outputs={run_dir}/metrics/final_outputs.jsonl"
+      ]
+    },
+    {
+      "name": "final-protocol-audit",
+      "module": "scripts.pretrain_data_study",
+      "distributed": false,
+      "args": [
+        "final-audit",
+        "--run-dir={run_dir}",
+        "--allocation=configs/allocations/20261201-basicfilter-v1.json"
+      ]
+    }
+  ]
+}

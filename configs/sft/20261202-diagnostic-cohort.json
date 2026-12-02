@@ -1,0 +1,18 @@
+{
+  "sft384": {
+    "run_id": "20261201-vagrawal-sftscale-384-sft-a02",
+    "step": 384
+  },
+  "sft768": {
+    "run_id": "20261201-vagrawal-sftscale-768-sft-a02",
+    "step": 768
+  },
+  "scale85": {
+    "run_id": "20261201-vagrawal-scale85-01-data-a01",
+    "step": 85
+  },
+  "basicfilter": {
+    "run_id": "20261201-vagrawal-basicfilter-01-data-a01",
+    "step": 85
+  }
+}
