@@ -163,4 +163,4 @@ review pending; source/score/hash evidence and contributor summaries updated.
 
 ## Authorized SFT quality/parent/90% follow-up, 2026-12-02
 
-[Protocol](studies/sft_quality_scale_2026-12-02.md): four distinct model experiments; shared smoke/preparation. Design/preflight in progress, no new performance result.
+[Protocol](studies/sft_quality_scale_2026-12-02.md): four distinct model experiments; shared smoke/preparation. [Revision02 receipt](launches/20261202-vagrawal-sftquality-02.json): smoke5180926 running; prep5180927, models5180928–5180931 dependency-gated. 69 tests pass, no new performance result. [Cancelled revision01](launches/20261202-vagrawal-sftquality-01.json) retained;35 GPU-seconds, recorder never started.

@@ -6,7 +6,7 @@ Last updated: 2026-12-02. Both six-source SFT scaling runs completed; independen
 
 ## Current findings
 
-**Authorized follow-up:** [four-experiment protocol](../studies/sft_quality_scale_2026-12-02.md). Separate chat/code completeness, exact balanced SFT on the saved code-heavy parent, and fresh75%+15% scaling. Design/preflight in progress; no new model result.
+**Authorized follow-up:** [four-experiment protocol](../studies/sft_quality_scale_2026-12-02.md). Separate chat/code completeness, exact balanced SFT on the saved code-heavy parent, and fresh75%+15% scaling. [Revision02 submitted](../launches/20261202-vagrawal-sftquality-02.json): smoke5180926 running; prep5180927 and four models5180928–5180931 gated. Source605f385,69 tests pass locally/pinned. No new model result. Revision01 cancelled before recorder/model training; receipt retains35 GPU-seconds.
 
 **Latest completed code-focus analysis:** [report](../analysis/20261202-codefocus-results/report.md).
 Code-heavy30/20/20+originalSFT scores11.664%; new Python-focused384/768 score

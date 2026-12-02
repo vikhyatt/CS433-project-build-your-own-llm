@@ -115,3 +115,9 @@ CLI. Revision02 separates data configuration from study metadata and adds a
 regression check invoking the unchanged config validator. Preserve original
 receipts and any smoke evidence; no full-size model training from revision01
 may proceed. Active model attempts use suffix a02 and new smoke/preparation IDs.
+
+Revision01 cancellation allocated35 GPU-seconds to smoke; preparation and all
+model jobs allocated0. The recorder had not created an attempt directory; retain
+Slurm logs and the cancellation receipt rather than invent a recorder export.
+Revision02 source605f385 passes69 local and pinned checks; both nominal budgets
+pass. [Active launch receipt](../launches/20261202-vagrawal-sftquality-02.json).
