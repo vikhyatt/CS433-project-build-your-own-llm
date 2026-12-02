@@ -1,0 +1,8 @@
+{
+  "last_reader_epochs": {
+    "fineweb": 1,
+    "finemath": 1,
+    "codeparrot": 2
+  },
+  "limits": "Reader state includes prefetch; source compute comes from consumed counters"
+}

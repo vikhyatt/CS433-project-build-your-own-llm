@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "id": "20261202-vagrawal-codefocus-01-prep-a01",
+  "recipe": {
+    "version": 1,
+    "owner": "vagrawal",
+    "track": "integration",
+    "hypothesis": "Admission only: audit increased raw-code exposure and independent Python SFT source allocation on existing immutable data",
+    "control": "20261201-vagrawal-webmathcode-01-data-a02",
+    "changes": [
+      "No policy training; imports exact pretraining source pools and the exact prior six-source SFT pools/tokenizer. Source caps/text/splits/fingerprints remain fixed.",
+      "Profile CodeParrot packed-length capacity through required exposure; repetition permitted only for CodeParrot after exhausting the standard catalog.",
+      "Resolve Python SFT targets50% Python-related/30% text math/20%chat on occupied positions; audit384/768 original-generator updates; padding reported separately."
+    ],
+    "selection_rule": "Capacity and full CPU packing audits must pass before any full-size training; not a model-quality result",
+    "inputs": [
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02/base/tokenizer",
+        "destination": "tokenizer",
+        "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+        "producer_run": "20261201-vagrawal-mixprep-01-prep-a02",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-02-prep-a01/base/data/sft",
+        "destination": "data/sft",
+        "sha256": "249caf20883f076ee6a487df8944b07681b0eee7c76c251ea36a3d68393cd3c7",
+        "producer_run": "20261201-vagrawal-sftscale-02-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-02-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02/base/data/fineweb",
+        "destination": "data/fineweb",
+        "sha256": "e8e62521ec735a70858ec29717ee6fd7a00ca09581fd0f08e0cdcfd48845b5b1",
+        "producer_run": "20261201-vagrawal-mixprep-01-prep-a02",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02/base/data/finemath",
+        "destination": "data/finemath",
+        "sha256": "aa070b70971179fa49cc47acaa18864194c4737dcea8f56c322868685debaf96",
+        "producer_run": "20261201-vagrawal-mixprep-01-prep-a02",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02/base/data/codeparrot",
+        "destination": "data/codeparrot",
+        "sha256": "fed5753f7e3580cd5c7c6e49a207bcfa456035a51ceae7cbdc8fd6743646a1b3",
+        "producer_run": "20261201-vagrawal-mixprep-01-prep-a02",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02"
+      }
+    ],
+    "stages": [
+      {
+        "name": "code-capacity",
+        "module": "scripts.code_focus_study",
+        "distributed": false,
+        "args": [
+          "capacity",
+          "--output={run_dir}/metrics/code_capacity.json"
+        ]
+      },
+      {
+        "name": "python-sft-packing",
+        "module": "scripts.sft_scale_study",
+        "distributed": false,
+        "args": [
+          "resolve",
+          "--shares=configs/sft/20261202-python-focus-v1.json",
+          "--output={run_dir}/metrics/sft_allocation.json"
+        ]
+      }
+    ]
+  },
+  "commands": [
+    {
+      "name": "code-capacity",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.code_focus_study",
+        "capacity",
+        "--output=/scratch/vagrawal/cs433-llm/attempts/20261202-vagrawal-codefocus-01-prep-a01/metrics/code_capacity.json"
+      ]
+    },
+    {
+      "name": "python-sft-packing",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.sft_scale_study",
+        "resolve",
+        "--shares=configs/sft/20261202-python-focus-v1.json",
+        "--output=/scratch/vagrawal/cs433-llm/attempts/20261202-vagrawal-codefocus-01-prep-a01/metrics/sft_allocation.json"
+      ]
+    }
+  ],
+  "commit": "589eae88373416ef513fe8efdb50ab1f95680d2d",
+  "started_at": "2026-12-02T10:23:35+00:00",
+  "status": "executed",
+  "python": "3.10.21 (main, Sep 29 2026, 14:59:52) [Clang 22.1.3 ]",
+  "executable": "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+  "platform": "Linux-5.14.0-427.42.1.el9_4.x86_64-x86_64-with-glibc2.34",
+  "host": "kl010",
+  "nproc": 1,
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "WANDB_MODE": "online",
+    "WANDB_RUN_GROUP": "20261202-vagrawal-codefocus-01-prep-a01",
+    "WANDB_DIR": "/home/vagrawal/cs433-llm/telemetry/20261202-vagrawal-codefocus-01-prep-a01",
+    "SLURM_JOB_ID": "5172551",
+    "SLURM_JOB_NODELIST": "kl010",
+    "SLURM_JOB_ACCOUNT": "cs-433",
+    "SLURM_JOB_PARTITION": "l40s",
+    "SLURM_CPUS_PER_TASK": "8",
+    "SLURM_JOB_QOS": "academic",
+    "PYTHONUNBUFFERED": "1",
+    "HF_HOME": "/scratch/vagrawal/cs433-llm/cache/huggingface",
+    "UV_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/uv",
+    "UV_PROJECT_ENVIRONMENT": "/home/vagrawal/cs433-llm/environment/.venv",
+    "KUMA_HOME_ROOT": "/home/vagrawal/cs433-llm",
+    "KUMA_RUN_ROOT": "/scratch/vagrawal/cs433-llm",
+    "KUMA_ARCHIVE_ROOT": "/scratch/vagrawal/cs433-llm/archives",
+    "KUMA_ARCHIVE_POLICY": "scratch",
+    "KUMA_QUOTA_SNAPSHOT": "/home/vagrawal/cs433-llm/storage/home-quota.json",
+    "TORCHINDUCTOR_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/torchinductor",
+    "TRITON_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/triton",
+    "CUDA_CACHE_PATH": "/scratch/vagrawal/cs433-llm/cache/cuda",
+    "XDG_CACHE_HOME": "/scratch/vagrawal/cs433-llm/cache/xdg",
+    "WANDB_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/wandb",
+    "WANDB_DATA_DIR": "/scratch/vagrawal/cs433-llm/cache/wandb-data",
+    "TMPDIR": "/scratch/vagrawal/cs433-llm/tmp",
+    "UV_LINK_MODE": "copy"
+  },
+  "base_dir": "/scratch/vagrawal/cs433-llm/attempts/20261202-vagrawal-codefocus-01-prep-a01/base",
+  "stages": [
+    {
+      "name": "code-capacity",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.code_focus_study",
+        "capacity",
+        "--output=/scratch/vagrawal/cs433-llm/attempts/20261202-vagrawal-codefocus-01-prep-a01/metrics/code_capacity.json"
+      ],
+      "started_at": "2026-12-02T10:25:03+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-02T10:29:42+00:00",
+      "seconds": 278.2216472150758
+    },
+    {
+      "name": "python-sft-packing",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.sft_scale_study",
+        "resolve",
+        "--shares=configs/sft/20261202-python-focus-v1.json",
+        "--output=/scratch/vagrawal/cs433-llm/attempts/20261202-vagrawal-codefocus-01-prep-a01/metrics/sft_allocation.json"
+      ],
+      "started_at": "2026-12-02T10:29:42+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-02T10:38:23+00:00",
+      "seconds": 521.1206574509852
+    }
+  ],
+  "finished_at": "2026-12-02T10:38:23+00:00"
+}

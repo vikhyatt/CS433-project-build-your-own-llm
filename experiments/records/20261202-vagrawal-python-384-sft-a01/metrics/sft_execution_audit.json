@@ -1,0 +1,7 @@
+{
+  "steps": 384,
+  "parent_step": 5176,
+  "expected_cumulative_flops": 2.2558100115632947e+18,
+  "selected_model_sha256": "8bf603478dcbcc085ace3685f55b4817d9a67a8e15b26897a91718e2d5aa873b",
+  "status": "mechanical checks passed; independent scientific review pending"
+}

@@ -1,0 +1,7 @@
+{
+  "parent_pretrain_step": 5176,
+  "sft_step": 85,
+  "selected_model_sha256": "c022d89fbb21c27d332c42c2db40095feeb74c8e0b965e0488683d6c0b338c16",
+  "cumulative_training_flops": 2.1344993652580024e+18,
+  "status": "mechanical checks passed; independent scientific review pending"
+}

@@ -3,6 +3,7 @@ import argparse
 import ast
 from collections import Counter
 import json
+import hashlib
 import math
 from pathlib import Path
 import random
@@ -28,6 +29,16 @@ def main():
         for name,e in idx.items():
             if (record/name).is_file():assert digest(record/name)==e['sha256'],(label,name)
         for name in ['logs/sft.log','metrics/final_outputs.jsonl']+(['logs/pretrain.log'] if (inputs/'logs/pretrain.log').exists() else []):assert digest(inputs/name)==idx[name]['sha256'],(label,name)
+        for item in recipe['inputs']:
+            producer=ROOT/'experiments/records'/item['producer_run']
+            pi=json.loads((producer/'artifacts.json').read_text());key='base/'+item['destination']
+            # Imported diagnostic admission evidence originates under metrics.
+            if item['destination'].startswith('audit/'):
+                key='metrics/'+Path(item['destination']).name
+            subset={name[len(key)+1:]:entry for name,entry in pi.items() if name.startswith(key+'/')}
+            if key in pi:subset={Path(key).name:pi[key]}
+            assert subset and hashlib.sha256(json.dumps(subset,sort_keys=True).encode()).hexdigest()==item['sha256'],(label,item['destination'])
+            assert json.loads((producer/'archive.json').read_text())['uri']==item['uri']
         result=json.loads((record/'metrics/final.json').read_text());data=[json.loads(l) for l in Path(spec['outputs']).read_text().splitlines()]
         counts,wins,_=audit(result,data,suite);rows[label]={r['id']:r for r in data}
         assert result['config']==json.loads((control/'metrics/final.json').read_text())['config']
@@ -40,7 +51,8 @@ def main():
         for stage in ledger['stages']:
             for kind,fps in stage['data'].items():
                 for name,fp in fps.items():
-                    owner=record if kind=='sft' or label not in ['sft384','sft768'] else control
+                    has_control_parent=any(a=='--model-tag='+CONTROL for s in recipe['stages'] if s['name']=='sft' for a in s['args'])
+                    owner=control if kind=='pretrain' and has_control_parent else record
                     f=owner/'base/data'/('sft' if kind=='sft' else '')/name/'manifest.json'
                     assert json.loads(f.read_text())['fingerprint']==fp,(label,kind,name)
         sft=(inputs/'logs/sft.log').read_text();loss=re.findall(r'step (\d+) .*?loss: ([\d.]+)',sft)
@@ -51,11 +63,15 @@ def main():
         if (inputs/'logs/pretrain.log').exists():
             text=(inputs/'logs/pretrain.log').read_text();pre_steps=re.findall(r'step (\d+)/(\d+) .*?loss: ([\d.]+).*?epoch: (.+?) \| total time',text)
             horizon=ledger['stages'][0]['step'];assert [int(s) for s,n,v,e in pre_steps]==list(range(horizon)) and all(math.isfinite(float(v)) for s,n,v,e in pre_steps)
-            epochs={k:int(v) for k,v in re.findall(r'(\w+)=(\d+)',pre_steps[-1][3])};assert all(e==1 for e in epochs.values())
+            epochs={k:int(v) for k,v in re.findall(r'(\w+)=(\d+)',pre_steps[-1][3])}
+            repeat={n for s in recipe['stages'] if s['name']=='pretrain' for arg in s['args'] if arg.startswith('--repeat-sources=') for n in arg.split('=',1)[1].split(',')}
+            assert all(e==1 or (name in repeat and e<=2) for name,e in epochs.items())
             pre=dict(steps=horizon,last_epoch=epochs,bpb_curve=[dict(step=int(s),bpb=float(v)) for s,v in re.findall(r'Step (\d+) \| Validation bpb: ([\d.]+)',text)],last_train_loss=float(pre_steps[-1][2]))
         reports[label]=dict(run_id=rid,source_commit=run['commit'],selected_step=step,selected_model_sha256=idx[f'base/chatsft_checkpoints/{rid}/model_{step:06d}.pt']['sha256'],budget=result['budget'],final_percent=100*result['summary']['final_score'],families_percent={k:100*v for k,v in result['summary']['families'].items()},subsets={k:dict(correct=wins[k],n=counts[k],percent=100*wins[k]/counts[k]) for k in counts},sft_bpb_curve=val,sft_last_smoothed_train_loss=float(loss[-1][1]),pretraining=pre,checks='638 scores/IDs, retained evidence/raw hashes, protected/model/train/lock/suite, actual architecture/batches/precision/backend/optimizer/steps, finite logs, stage fingerprints and cumulative ledgers passed')
     comparisons={}
-    for left,right in [('webmathcode',s) for s in models if s!='webmathcode']+[('sft384','sft768')]:
+    pairs=[('webmathcode',s) for s in models if s!='webmathcode']
+    pairs += [(a,b) for a,b in [('sft384','sft768'),('sft384','python384'),('sft768','python768'),('python384','python768')] if a in models and b in models]
+    for left,right in pairs:
         groups={};paired={}
         for key in reports[left]['subsets']:
             ids=[r['id'] for r in suite if r['family']+'/'+r['subset']==key];d=[int(rows[right][i]['correct'])-int(rows[left][i]['correct']) for i in ids]

@@ -1,0 +1,174 @@
+{
+  "mixture": "gsm8k:19.157640845070,mbpp:20.301008968610,tinygsm_scale:2.987942500000,metamathqa:5.333522500000,magicoder:12.295462500000,smoltalk:2.932309782609",
+  "desired_occupied_position_shares": {
+    "gsm8k": 0.05,
+    "mbpp": 0.003,
+    "tinygsm_scale": 0.15,
+    "metamathqa": 0.25,
+    "magicoder": 0.347,
+    "smoltalk": 0.2
+  },
+  "nominal_tokens": {
+    "gsm8k": 24159303,
+    "mbpp": 1449615,
+    "tinygsm_scale": 72477583,
+    "metamathqa": 120796030,
+    "magicoder": 167665057,
+    "smoltalk": 96637008
+  },
+  "source_profiles": {
+    "gsm8k": {
+      "unique_documents": 7100,
+      "truncated_documents": 0,
+      "full_targets": 740907,
+      "retained_targets": 740907,
+      "zero_retained_targets": 0,
+      "fingerprint": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+      "retained_tokens": 1260993
+    },
+    "mbpp": {
+      "unique_documents": 446,
+      "truncated_documents": 0,
+      "full_targets": 43184,
+      "retained_targets": 43184,
+      "zero_retained_targets": 0,
+      "fingerprint": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+      "retained_tokens": 71360
+    },
+    "tinygsm_scale": {
+      "unique_documents": 100000,
+      "truncated_documents": 2,
+      "full_targets": 17254614,
+      "retained_targets": 17254111,
+      "zero_retained_targets": 0,
+      "fingerprint": "1e588306dbfcdf35939fd451e33324cb1809d8bf2c10fe7f75b6c98045d0c9ac",
+      "retained_tokens": 24255330
+    },
+    "metamathqa": {
+      "unique_documents": 100000,
+      "truncated_documents": 0,
+      "full_targets": 16115131,
+      "retained_targets": 16115131,
+      "zero_retained_targets": 0,
+      "fingerprint": "ce4347d319f2772cd54b536eefbaa89942d691c6203f67ac5eec80e575659e18",
+      "retained_tokens": 22647266
+    },
+    "magicoder": {
+      "unique_documents": 20000,
+      "truncated_documents": 1942,
+      "full_targets": 7256547,
+      "retained_targets": 6865578,
+      "zero_retained_targets": 58,
+      "fingerprint": "703b9fa86ea500a40d72a1adab5a92d47fe7276c60fa38d723e0e4fd7368ca4d",
+      "retained_tokens": 13635171
+    },
+    "smoltalk": {
+      "unique_documents": 46000,
+      "truncated_documents": 19581,
+      "full_targets": 31053966,
+      "retained_targets": 25921266,
+      "zero_retained_targets": 626,
+      "fingerprint": "68317451f44f37d45d52f12f55f98c65e91dac25763859561b9896b30c74a0bb",
+      "retained_tokens": 32962018
+    }
+  },
+  "packing": {
+    "384": {
+      "totals": {
+        "compute_positions": 201326592,
+        "supervised_positions": 127369769,
+        "padding_positions": 4826017
+      },
+      "per_source": {
+        "magicoder": {
+          "conversations": 100229,
+          "target_positions": 68249646,
+          "supervised_positions": 34395593
+        },
+        "smoltalk": {
+          "conversations": 54905,
+          "target_positions": 39249450,
+          "supervised_positions": 30873614
+        },
+        "metamathqa": {
+          "conversations": 217211,
+          "target_positions": 49146721,
+          "supervised_positions": 34998462
+        },
+        "tinygsm_scale": {
+          "conversations": 121580,
+          "target_positions": 29475525,
+          "supervised_positions": 20989706
+        },
+        "gsm8k": {
+          "conversations": 55196,
+          "target_positions": 9789821,
+          "supervised_positions": 5757012
+        },
+        "mbpp": {
+          "conversations": 3703,
+          "target_positions": 589412,
+          "supervised_positions": 355382
+        }
+      },
+      "occupied_position_shares": {
+        "gsm8k": 0.0498208262240454,
+        "mbpp": 0.0029995433855600677,
+        "tinygsm_scale": 0.1500022328178938,
+        "metamathqa": 0.25010980756672085,
+        "magicoder": 0.347325426401424,
+        "smoltalk": 0.19974216360435587
+      }
+    },
+    "768": {
+      "totals": {
+        "compute_positions": 402653184,
+        "supervised_positions": 254817553,
+        "padding_positions": 9669065
+      },
+      "per_source": {
+        "magicoder": {
+          "conversations": 200070,
+          "target_positions": 136259802,
+          "supervised_positions": 68669106
+        },
+        "smoltalk": {
+          "conversations": 110144,
+          "target_positions": 78794058,
+          "supervised_positions": 62016284
+        },
+        "metamathqa": {
+          "conversations": 434412,
+          "target_positions": 98284298,
+          "supervised_positions": 69989820
+        },
+        "tinygsm_scale": {
+          "conversations": 242832,
+          "target_positions": 58825448,
+          "supervised_positions": 41885560
+        },
+        "gsm8k": {
+          "conversations": 110725,
+          "target_positions": 19647261,
+          "supervised_positions": 11546581
+        },
+        "mbpp": {
+          "conversations": 7326,
+          "target_positions": 1173252,
+          "supervised_positions": 710202
+        }
+      },
+      "occupied_position_shares": {
+        "gsm8k": 0.04999505081781689,
+        "mbpp": 0.002985494688654327,
+        "tinygsm_scale": 0.14968912267928058,
+        "metamathqa": 0.25009737861697157,
+        "magicoder": 0.3467310647227452,
+        "smoltalk": 0.20050188847453146
+      }
+    }
+  },
+  "tokenizer_sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+  "training_source_sha256": "c2c54ae49f43175dbe5d79f5e62a696821bc8fa713a081c735e8f03d395c13c5",
+  "limitations": "CPU replay of unchanged generator, not a quality measurement. Source compute attribution uses occupied target positions with padding separate; attention spans packed conversations. Runtime checkpoint steps/ledger must also be verified."
+}

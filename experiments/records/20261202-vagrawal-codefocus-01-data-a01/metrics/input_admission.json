@@ -1,0 +1,5 @@
+{
+  "kind": "pretrain",
+  "status": "passed",
+  "limits": "Pretraining/SFT factor separation and source identity, not quality verification"
+}
