@@ -43,3 +43,24 @@ Literature informs hypotheses, not externally validated numeric allocation rules
 for this286M model. Iso-total pretrain/SFT allocations require matched total
 positions and native pretraining schedule horizons; an early checkpoint from a
 longer run is a truncated schedule diagnostic, not a matched fresh shorter run.
+
+## Complementary likelihood and cutoff probes
+
+A second inference-only recipe `20261202-vagrawal-domainprobe-01.json` compares
+original/code-heavy base models on identical source-only validation batches and
+original/new SFT384/768 on the same128 catalog validation conversations/source
+(or all if fewer). The latter uses independent per-conversation padding and
+assistant masks, so its bpb is a distinct diagnostic from native mixed packing.
+Batch hashes must match within each mode. No repeated SFT validation examples.
+Base source-reader epochs are recorded if validation cycles. No benchmark score,
+training or parameter update occurs; estimated0.1–0.3GPU-hours,30-minute ceiling.
+
+The original data audit counts truncated conversations, which can still contain
+complete earlier assistant answers. A second read-only Magicoder/SmolTalk pass
+adds a cutoff flag only when labels at positions1024 and1025 both belong to an
+assistant span. This distinguishes conversation truncation from cutting through
+supervised output; it does not establish that the truncated prefix is false or
+that filtering it improves a model. No source text is edited or training code run.
+This new observation justifies the additional bounded pass. Dedicated checkout;
+new helper regression tests and source hash checks before submission. Preserve
+both diagnostic source versions and every result, including failures.

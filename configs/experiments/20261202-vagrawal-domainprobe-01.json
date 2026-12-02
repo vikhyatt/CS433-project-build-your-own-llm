@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "track": "smoke",
+  "hypothesis": "Separate raw-code modeling transfer from conditional SFT task learning using matched held-out likelihood and assistant cutoff diagnostics; no training",
+  "control": "Original40/20/10+SFT85 and original six-source384/768 final models; prior faithful diagnostics retained",
+  "changes": [
+    "No training. Two base models use identical source-only val batches(524288 positions each) across web/math/code; hash batches byte-for-byte.",
+    "Four SFT models(old/new384/768) use identical first128 catalog validation conversations/source(or all if fewer), independently rendered at1025, assistant-only loss. Diagnostic protocol differs from native packed mixed bpb, and is not official benchmark accuracy.",
+    "Reaudit only Magicoder/SmolTalk training pools with assistant-span cutoff flags: truncated conversation does not necessarily mean an incomplete assistant target. No source text is changed or code executed.",
+    "Fresh independent checkout/base, immutable imported weights/data, pinned environment and W&B online, cs-433/l40s/academic; no full training smoke because no training/model/loader changes. Prior inference-only smoke is recorded separately."
+  ],
+  "selection_rule": "Descriptive diagnostic only. No checkpoint selection or training; retain non-finite/failure evidence and all source results; independent review pending.",
+  "inputs": [
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02/base/tokenizer",
+      "destination": "tokenizer",
+      "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+      "producer_run": "20261201-vagrawal-mixprep-01-prep-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-webmathcode-01-data-a02/base/base_checkpoints/20261201-vagrawal-webmathcode-01-data-a02/model_005176.pt",
+      "destination": "models/base_control/model_005176.pt",
+      "sha256": "ab6064868abedc1aeb30fb59081d1e752c86d1063b94f58d718487a047f064ca",
+      "producer_run": "20261201-vagrawal-webmathcode-01-data-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-webmathcode-01-data-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-webmathcode-01-data-a02/base/base_checkpoints/20261201-vagrawal-webmathcode-01-data-a02/meta_005176.json",
+      "destination": "models/base_control/meta_005176.json",
+      "sha256": "8614801abec61ea36d4b66ad97392c2a2502f67fe72d5a17435ff64f23e0e018",
+      "producer_run": "20261201-vagrawal-webmathcode-01-data-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-webmathcode-01-data-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261202-vagrawal-codefocus-01-data-a01/base/base_checkpoints/20261202-vagrawal-codefocus-01-data-a01/model_005176.pt",
+      "destination": "models/base_codefocus/model_005176.pt",
+      "sha256": "3407e65b149f306607ec70e03574450dcdedd322b50edd7b2fa41bb5b65337ec",
+      "producer_run": "20261202-vagrawal-codefocus-01-data-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261202-vagrawal-codefocus-01-data-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261202-vagrawal-codefocus-01-data-a01/base/base_checkpoints/20261202-vagrawal-codefocus-01-data-a01/meta_005176.json",
+      "destination": "models/base_codefocus/meta_005176.json",
+      "sha256": "cbe2854eb462f090a067615d1b5e5149078a768c3bb4083d2c31f34e8988abbd",
+      "producer_run": "20261202-vagrawal-codefocus-01-data-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261202-vagrawal-codefocus-01-data-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-384-sft-a02/base/chatsft_checkpoints/20261201-vagrawal-sftscale-384-sft-a02/model_000384.pt",
+      "destination": "models/sft384/model_000384.pt",
+      "sha256": "24d67a266478ecbcb1a9a22470287c34c9f9259c21968540f5794a45f49d1d43",
+      "producer_run": "20261201-vagrawal-sftscale-384-sft-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-384-sft-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-384-sft-a02/base/chatsft_checkpoints/20261201-vagrawal-sftscale-384-sft-a02/meta_000384.json",
+      "destination": "models/sft384/meta_000384.json",
+      "sha256": "86111a6e9d427f405408afc9d81af87b589a8cbf11af40bef4a724d8dd56d9f4",
+      "producer_run": "20261201-vagrawal-sftscale-384-sft-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-384-sft-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-768-sft-a02/base/chatsft_checkpoints/20261201-vagrawal-sftscale-768-sft-a02/model_000768.pt",
+      "destination": "models/sft768/model_000768.pt",
+      "sha256": "59c91e08e94c589fcc64a6437a358f933c2b50ea895679a58daa57eff05a5b4c",
+      "producer_run": "20261201-vagrawal-sftscale-768-sft-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-768-sft-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-768-sft-a02/base/chatsft_checkpoints/20261201-vagrawal-sftscale-768-sft-a02/meta_000768.json",
+      "destination": "models/sft768/meta_000768.json",
+      "sha256": "ec3c1342ecd474ed6bc71ecd88bae6f0f22232f28ba08b5cfd9db80f078af477",
+      "producer_run": "20261201-vagrawal-sftscale-768-sft-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-768-sft-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261202-vagrawal-python-384-sft-a01/base/chatsft_checkpoints/20261202-vagrawal-python-384-sft-a01/model_000384.pt",
+      "destination": "models/python384/model_000384.pt",
+      "sha256": "e5f8616f0f481e63bf37a43080fe476c3b1614579ab002c819833c41ff513687",
+      "producer_run": "20261202-vagrawal-python-384-sft-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261202-vagrawal-python-384-sft-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261202-vagrawal-python-384-sft-a01/base/chatsft_checkpoints/20261202-vagrawal-python-384-sft-a01/meta_000384.json",
+      "destination": "models/python384/meta_000384.json",
+      "sha256": "54775677ff7dc56afe0306099e8c6e2e7b3f15dd1a8698ea686c4a1132dfc454",
+      "producer_run": "20261202-vagrawal-python-384-sft-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261202-vagrawal-python-384-sft-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261202-vagrawal-python-768-sft-a01/base/chatsft_checkpoints/20261202-vagrawal-python-768-sft-a01/model_000768.pt",
+      "destination": "models/python768/model_000768.pt",
+      "sha256": "f82aa026358cc3ea455cfccf29b8686ed7f4589e16206544ffd629f5833a5518",
+      "producer_run": "20261202-vagrawal-python-768-sft-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261202-vagrawal-python-768-sft-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261202-vagrawal-python-768-sft-a01/base/chatsft_checkpoints/20261202-vagrawal-python-768-sft-a01/meta_000768.json",
+      "destination": "models/python768/meta_000768.json",
+      "sha256": "6e8a1354faeb61c71adf65958e21be2e50bb5b8d143181bf3be0f04414a47328",
+      "producer_run": "20261202-vagrawal-python-768-sft-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261202-vagrawal-python-768-sft-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-02-prep-a01/base/data/sft",
+      "destination": "data/sft",
+      "sha256": "249caf20883f076ee6a487df8944b07681b0eee7c76c251ea36a3d68393cd3c7",
+      "producer_run": "20261201-vagrawal-sftscale-02-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-02-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02/base/data/fineweb",
+      "destination": "data/fineweb",
+      "sha256": "e8e62521ec735a70858ec29717ee6fd7a00ca09581fd0f08e0cdcfd48845b5b1",
+      "producer_run": "20261201-vagrawal-mixprep-01-prep-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02/base/data/finemath",
+      "destination": "data/finemath",
+      "sha256": "aa070b70971179fa49cc47acaa18864194c4737dcea8f56c322868685debaf96",
+      "producer_run": "20261201-vagrawal-mixprep-01-prep-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02/base/data/codeparrot",
+      "destination": "data/codeparrot",
+      "sha256": "fed5753f7e3580cd5c7c6e49a207bcfa456035a51ceae7cbdc8fd6743646a1b3",
+      "producer_run": "20261201-vagrawal-mixprep-01-prep-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02"
+    }
+  ],
+  "stages": [
+    {
+      "name": "matched-domain-likelihood",
+      "module": "scripts.probe_domain_likelihood",
+      "distributed": false,
+      "args": [
+        "--models=configs/diagnostics/20261202-domain-probes-v1.json",
+        "--out={run_dir}/metrics/domain_likelihood.json"
+      ]
+    },
+    {
+      "name": "assistant-cutoff-audit",
+      "module": "scripts.audit_sft_coverage",
+      "distributed": false,
+      "args": [
+        "--sources=magicoder,smoltalk",
+        "--out={run_dir}/metrics/assistant_cutoff.json"
+      ]
+    }
+  ]
+}

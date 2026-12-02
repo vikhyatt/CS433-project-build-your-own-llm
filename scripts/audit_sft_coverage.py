@@ -42,11 +42,11 @@ def code_properties(text):
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',required=True);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',required=True);p.add_argument('--sources',default='magicoder,mbpp,tinygsm_scale,gsm8k,metamathqa,smoltalk');a=p.parse_args()
     from nanochat.common import get_base_dir
     from nanochat.tokenizer import get_tokenizer
     base=Path(get_base_dir());tok=get_tokenizer();reports={}
-    for name in ['magicoder','mbpp','tinygsm_scale','gsm8k','metamathqa','smoltalk']:
+    for name in a.sources.split(','):
         c=Counter();imports=Counter();calls=Counter();templates=Counter()
         for row in read_conversations(base/'data/sft'/name/'train.jsonl'):
             doc=row if 'messages' in row else dict(messages=[dict(role='user',content=row['question']),dict(role='assistant',content=row['answer'])])
@@ -56,6 +56,9 @@ def main():
             c['truncated_documents']+=truncated;c['zero_retained_supervised']+=not any(mask[1:1025])
             if truncated:
                 c['retained_tokens_from_truncated']+=n;c['supervised_from_truncated']+=sum(mask[1:1025])
+                partial=bool(mask[1024] and mask[1025])
+                c['cut_inside_supervised_assistant_span']+=partial
+                if partial:c['supervised_from_partial_assistant_conversations']+=sum(mask[1:1025])
             if name in ['magicoder','mbpp','tinygsm_scale']:
                 text='\n'.join(m['content'] for m in doc['messages'] if m['role']=='assistant' and isinstance(m['content'],str))
                 prop=code_properties(text);c['assistant_code_parseable']+=prop['parseable'];c['assistant_fenced_code']+=prop['fenced']

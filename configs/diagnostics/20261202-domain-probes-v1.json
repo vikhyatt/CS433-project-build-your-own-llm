@@ -1,0 +1,26 @@
+{
+  "base_control": {
+    "directory": "models/base_control",
+    "mode": "base"
+  },
+  "base_codefocus": {
+    "directory": "models/base_codefocus",
+    "mode": "base"
+  },
+  "sft384": {
+    "directory": "models/sft384",
+    "mode": "sft"
+  },
+  "sft768": {
+    "directory": "models/sft768",
+    "mode": "sft"
+  },
+  "python384": {
+    "directory": "models/python384",
+    "mode": "sft"
+  },
+  "python768": {
+    "directory": "models/python768",
+    "mode": "sft"
+  }
+}
