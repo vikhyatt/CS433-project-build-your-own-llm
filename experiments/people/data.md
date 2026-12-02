@@ -331,3 +331,8 @@ experiments, one new30/20/20 pretraining parent with original SFT85 and two
 Python-focused SFT384/768 from the existing40/20/10 parent. Source pools fixed;
 new SFT not applied to new parent. Budgets71.15%/75.19%/80.39%.
 Fresh smoke and CPU admission gates; launch preparation, no new quality scores.
+
+Submitted [receipt](../launches/20261202-vagrawal-codefocus-01.json):
+smoke5172549 running at submission; prep5172551 gated; pretraining5172552,
+SFT3845172553 and SFT7685172555 pending dependencies. Source589eae8,57 checks
+pass on laptop/Kuma; all plans below nominal budget. No new quality result.

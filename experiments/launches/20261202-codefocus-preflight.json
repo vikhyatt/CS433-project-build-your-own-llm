@@ -1,5 +1,5 @@
 {
-  "status": "validated locally; pinned-environment validation and launch pending",
+  "status": "validated in pinned environment and submitted",
   "local_tests_passed": 57,
   "protected_and_training_hashes_match_control": true,
   "pdf_reread": true,
@@ -132,5 +132,9 @@
   "estimated_incremental_gpu_hours": [
     6.8,
     10.2
-  ]
+  ],
+  "pinned_tests_passed": 57,
+  "all_three_budget_plans_passed": true,
+  "all_expanded_plans_validated": true,
+  "protected_files_also_match_upstream_main": true
 }

@@ -1,7 +1,9 @@
 # Independent Python-focused data and SFT experiments
 
 Owner: Vikhyat Agrawal (`vagrawal`). Authorized 2026-12-02. Design version 1.
-Status: launch preparation; no new measured performance. Independent review pending.
+Status: submitted; fresh smoke running at submission, preparation and three
+training jobs gated by dependencies. No new measured performance. Independent
+review pending. [Launch receipt](../launches/20261202-vagrawal-codefocus-01.json).
 
 The README and the current project PDF were reread, including fixed tokenizer,
 catalog/stage boundaries, unchanged evaluation, cumulative FLOPs, allowed data
@@ -147,3 +149,30 @@ and `20261202-vagrawal-python-{384,768}-template.json`. Slurm entrypoints:
 `runs/kuma/code_focus_prepare.sbatch`, `runs/kuma/code_focus_train.sbatch` and the
 existing `runs/kuma/smoke.sbatch`. The launch receipt records exact submitted jobs,
 dependencies, source commit, frozen checkouts and effective walltimes.
+
+## Submitted jobs and implementation evidence
+
+Source commit `589eae88373416ef513fe8efdb50ab1f95680d2d`; isolated home checkouts
+and exact dependencies in the receipt. Smoke5172549 -> preparation5172551 ->
+pretraining5172552 /SFT3845172553 /SFT7685172555. All use cs-433/l40s/academic.
+Scheduler state is a dated snapshot; inspect actual logs before claiming success.
+
+57 tests passed locally and in the pinned cluster environment. All three
+cumulative budget gates/planners and expanded plans passed; source import paths
+exist. Protected files also have zero diff against `upstream/main`. The actual
+architecture FLOP check and provided full smoke remain runtime dependency gates.
+Estimated source allocations are not new model-quality results.
+
+Executable changes are confined to observer/planning wrappers:
+`sft_scale_study.py` accepts an explicit six-source target map while preserving
+its old defaults; `code_focus_study.py` adds capacity/admission/recipe checks;
+`experiments.py` whitelists that wrapper. New tests check factor separation,
+geometry, ancestry and source targets. Slurm wrappers only pin resolved recipes
+and invoke the existing recorder. No training/model/loader/protected files change.
+
+Prior allocated exploration in the scheduler window from2026-11-29 is37.20167
+L40S GPU-hours across29 allocated llm-prefixed jobs, including failures and
+allocated cancellations. New allocations will be added after execution; imported
+parent FLOPs are not newly executed exploration training. This is a windowed
+scheduler accounting snapshot, not a claim that every historical allocation or
+training FLOP has been independently reconstructed.
