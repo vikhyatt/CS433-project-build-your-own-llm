@@ -1,0 +1,68 @@
+{
+  "version": 2,
+  "owner": "vagrawal",
+  "control": "20261201-vagrawal-sftscale-768-sft-a02",
+  "designs": {
+    "chat": {
+      "track": "sft",
+      "sft_steps": 768,
+      "hypothesis": "At fixed original parent and balanced SFT768, selecting complete chat conversations improves response completion and instruction transfer.",
+      "changes": [
+        "Keep fixed tokenizer, d12 model, all training implementations, explicit optimizer/LR settings, batch/context, 20% occupied chat and original official evaluation. Final checkpoint only; no RL.",
+        "Fresh full smoke gates preparation; original-generator CPU allocation/finite-pool admission gates training. Keep immutable inputs/ancestors and cumulative ledger; no source text changes.",
+        "Only smoltalk selection changes: keep whole conversations with full fixed-tokenizer rendering<=1025 and nonzero supervised targets, ending in assistant; refill same cap from the exact original catalog cache. All other source pools/epoch weights remain exact. Changed source epoch weight is recalibrated to preserve nominal occupied tokens; shuffled order/holdout can change."
+      ],
+      "planned_gpu_hours": [
+        0.8,
+        1.3
+      ],
+      "selected_source": "smoltalk"
+    },
+    "code": {
+      "track": "sft",
+      "sft_steps": 768,
+      "hypothesis": "At fixed original parent and balanced SFT768, selecting complete code conversations improves function synthesis.",
+      "changes": [
+        "Keep fixed tokenizer, d12 model, all training implementations, explicit optimizer/LR settings, batch/context, 20% occupied chat and original official evaluation. Final checkpoint only; no RL.",
+        "Fresh full smoke gates preparation; original-generator CPU allocation/finite-pool admission gates training. Keep immutable inputs/ancestors and cumulative ledger; no source text changes.",
+        "Only magicoder selection changes: keep whole conversations with full fixed-tokenizer rendering<=1025 and nonzero supervised targets, ending in assistant; refill same cap from the exact original catalog cache. All other source pools/epoch weights remain exact. Changed source epoch weight is recalibrated to preserve nominal occupied tokens; shuffled order/holdout can change."
+      ],
+      "planned_gpu_hours": [
+        0.8,
+        1.3
+      ],
+      "selected_source": "magicoder"
+    },
+    "codeparent": {
+      "track": "integration",
+      "sft_steps": 768,
+      "hypothesis": "The saved code-heavy pretraining parent transfers its improved raw-code modeling under the exact successful balanced SFT768 procedure.",
+      "changes": [
+        "Keep fixed tokenizer, d12 model, all training implementations, explicit optimizer/LR settings, batch/context, 20% occupied chat and original official evaluation. Final checkpoint only; no RL.",
+        "Fresh full smoke gates preparation; original-generator CPU allocation/finite-pool admission gates training. Keep immutable inputs/ancestors and cumulative ledger; no source text changes.",
+        "Only base parent changes: import code-heavy step5176 model/metadata/all single-GPU optimizer shards; old SFT85 is a sibling, not an ancestor. Exact control SFT mixture/stream and768-step schedule."
+      ],
+      "planned_gpu_hours": [
+        0.8,
+        1.3
+      ]
+    },
+    "scale90": {
+      "track": "integration",
+      "sft_steps": 1109,
+      "hypothesis": "Jointly scale pretraining to75% B and original balanced SFT to15% B, preserving pretraining4:2:1 and six-source SFT proportions.",
+      "changes": [
+        "Keep fixed tokenizer, d12 model, all training implementations, explicit optimizer/LR settings, batch/context, 20% occupied chat and original official evaluation. Final checkpoint only; no RL.",
+        "Fresh full smoke gates preparation; original-generator CPU allocation/finite-pool admission gates training. Keep immutable inputs/ancestors and cumulative ledger; no source text changes.",
+        "Fresh random initialization, native5545-step pretraining horizon and1109-step SFT horizon. Pretraining source proportions4:2:1 imply42.852/21.426/10.713% B. Original corpora; FineWeb/FineMath first-pass only, CodeParrot may repeat after full catalog traversal. Admission stops if capacity insufficient.",
+        "SFT unique source pools and occupied-position shares stay fixed; extend finite epoch pool with20% headroom. This changes repetitions/shuffle and normalized LR horizon; not a one-factor ablation or matched-total allocation study."
+      ],
+      "planned_gpu_hours": [
+        6,
+        8
+      ],
+      "pretrain_steps": 5545
+    }
+  },
+  "data_config": "configs/data/20261202-sft-complete-v1.json"
+}

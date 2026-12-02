@@ -1,0 +1,17 @@
+{
+  "comment": "Whole-conversation selection only; original raw caches and catalog pipeline. Study metadata lives separately.",
+  "sft": {
+    "smoltalk_complete": {
+      "registry": "smoltalk",
+      "max_docs": 46000,
+      "filter": "scripts.sft_quality_study:complete_conversation",
+      "data_flops": 0
+    },
+    "magicoder_complete": {
+      "registry": "magicoder",
+      "max_docs": 20000,
+      "filter": "scripts.sft_quality_study:complete_conversation",
+      "data_flops": 0
+    }
+  }
+}

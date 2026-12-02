@@ -13,6 +13,12 @@ class FakeTokenizer:
 
 
 class QualityTests(unittest.TestCase):
+    def test_data_config_is_accepted_by_original_catalog_entrypoint(self):
+        from scripts.prepare_data import build_config
+        config = read(ROOT / read(SPEC)['data_config'])
+        self.assertEqual(build_config(config, only={'__skip_all_sources__'}), {})
+        self.assertEqual(set(config['sft']), {'smoltalk_complete', 'magicoder_complete'})
+
     def test_context_boundary_and_source_preservation(self):
         for length, keep in [(1024, True), (1025, True), (1026, False), (5000, False)]:
             doc = dict(messages=[dict(role='assistant', content='unchanged')], length=length)

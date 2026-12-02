@@ -14,11 +14,11 @@ import re
 from scripts.experiments import ROOT, digest, load_recipe, tree_hash, verify
 from scripts.sft_scale_study import SOURCES, TOK_HASH, audit_packing, epoch_weight
 
-SPEC = ROOT / 'configs/studies/20261202-sft-quality-v1.json'
+SPEC = ROOT / 'configs/studies/20261202-sft-quality-v2.json'
 CONTROL = '20261201-vagrawal-sftscale-768-sft-a02'
 PARENT = '20261201-vagrawal-webmathcode-01-data-a02'
 CODE_PARENT = '20261202-vagrawal-codefocus-01-data-a01'
-PREP = '20261202-vagrawal-sftquality-01-prep-a01'
+PREP = '20261202-vagrawal-sftquality-02-prep-a01'
 STEP_FLOPS = 405721225101312
 
 
@@ -81,7 +81,7 @@ def profile(output):
         if len(lengths[name]) != manifest['counts']['train']:
             raise ValueError('Manifest/document count mismatch')
         if name.endswith('_complete'):
-            spec = read(SPEC)['sft'][name]
+            spec = read(ROOT / read(SPEC)['data_config'])['sft'][name]
             if manifest['spec'] != spec or len(lengths[name]) != spec['max_docs']:
                 raise ValueError('Insufficient eligible pool or wrong selection: ' + name)
         else:
@@ -225,7 +225,7 @@ def pin_recipe(archive, kind, output):
     archive = Path(archive)
     verify(archive)
     run = read(archive / 'run.json')
-    if run['id'] != PREP or run['status'] != 'executed' or run['recipe'] != load_recipe(ROOT / 'configs/experiments/20261202-vagrawal-sftquality-01-prep.json'):
+    if run['id'] != PREP or run['status'] != 'executed' or run['recipe'] != load_recipe(ROOT / 'configs/experiments/20261202-vagrawal-sftquality-02-prep.json'):
         raise ValueError('Require successful exact preparation')
     for name, sha in read(archive / 'source_hashes.json').items():
         if name.endswith('.py') or name == 'uv.lock' or name.startswith('data/val/'):

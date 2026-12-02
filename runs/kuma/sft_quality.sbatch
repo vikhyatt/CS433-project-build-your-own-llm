@@ -18,7 +18,7 @@ source "$UV_PROJECT_ENVIRONMENT/bin/activate"
 : "${KIND:?prep,chat,code,codeparent,scale90}" "${ATTEMPT_ID:?}"
 python -m scripts.kuma_smoke --verify-run "$KUMA_RUN_ROOT/attempts/${SMOKE_RUN_ID:?}" --recipe "${SMOKE_RECIPE:?}"
 if [ "$KIND" = prep ]; then
-    export RECIPE=configs/experiments/20261202-vagrawal-sftquality-01-prep.json
+    export RECIPE=configs/experiments/20261202-vagrawal-sftquality-02-prep.json
 else
     RECIPE="configs/experiments/$ATTEMPT_ID.json"
     python -m scripts.sft_quality_study recipe --archive "$KUMA_ARCHIVE_ROOT/${PREP_ID:?}" --kind "$KIND" --output "$RECIPE"

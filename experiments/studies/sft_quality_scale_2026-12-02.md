@@ -15,10 +15,10 @@ Their old 85-step SFT descendants are not ancestors of any new SFT run.
 
 | Kind / attempt ID | Treatment versus balanced control | Track | P/S steps | Cumulative %B |
 |---|---|---|---|---:|
-| chat / `20261202-vagrawal-chatcomplete-01-sft-a01` | Only SmolTalk whole-conversation selection; preserve 46K training cap and nominal occupied share | SFT | 5176/768 | 80.3869 |
-| code / `20261202-vagrawal-codecomplete-01-sft-a01` | Only Magicoder whole-conversation selection; preserve 20K training cap and nominal occupied share | SFT | 5176/768 | 80.3869 |
-| codeparent / `20261202-vagrawal-codeparent-01-sft-a01` | Only pretraining parent changes to code-heavy; exact original SFT mixture and stream | Integration/parent transfer | 5176/768 | 80.3869 |
-| scale90 / `20261202-vagrawal-scale90-01-integration-a01` | Fresh native 75% pretraining +15% SFT; original source proportions and unique pools | Integration/scaling | 5545/1109 | 89.9890 |
+| chat / `20261202-vagrawal-chatcomplete-01-sft-a02` | Only SmolTalk whole-conversation selection; preserve 46K training cap and nominal occupied share | SFT | 5176/768 | 80.3869 |
+| code / `20261202-vagrawal-codecomplete-01-sft-a02` | Only Magicoder whole-conversation selection; preserve 20K training cap and nominal occupied share | SFT | 5176/768 | 80.3869 |
+| codeparent / `20261202-vagrawal-codeparent-01-sft-a02` | Only pretraining parent changes to code-heavy; exact original SFT mixture and stream | Integration/parent transfer | 5176/768 | 80.3869 |
+| scale90 / `20261202-vagrawal-scale90-01-integration-a02` | Fresh native 75% pretraining +15% SFT; original source proportions and unique pools | Integration/scaling | 5545/1109 | 89.9890 |
 
 Per update: 512 sequences ×1024 positions ×773851824 FLOPs/position =
 405721225101312 FLOPs. Existing-parent experiments add 3.115939e17 FLOPs each.
@@ -66,16 +66,16 @@ this a pure duration or iso-total allocation ablation.
 
 ## Shared infrastructure and gates
 
-One versioned study config contains four designs and the two allowed selection
-specs. One orchestration module reuses the existing epoch solver, exact-generator
+One versioned study config contains four designs and references a standard data
+config containing the two allowed selection specs. One orchestration module reuses the existing epoch solver, exact-generator
 CPU packing audit and measured control stage commands. One shared sbatch file
 serves preparation and all four models. Only resolved hash-pinned execution
 recipes are generated, in each worker's isolated checkout, then committed before
 the recorder runs; do not create four copied training implementations/templates.
 
-Fresh smoke attempt `20261202-vagrawal-sftquality-01-smoke-a01` runs the provided
+Fresh smoke attempt `20261202-vagrawal-sftquality-02-smoke-a01` runs the provided
 full smoke plus small/d12 FLOP checks. Successful smoke gates shared preparation
-`20261202-vagrawal-sftquality-01-prep-a01`, then the four independent jobs. The
+`20261202-vagrawal-sftquality-02-prep-a01`, then the four independent jobs. The
 scaled job's capacity gate is inside its own recorder, so an admission failure
 there does not block the other three. Generated-recipe commits may differ; no
 executable/config/lock/suite changes after smoke/preparation.
@@ -106,3 +106,12 @@ counts/reader epochs, finite losses, effective geometry/batches/optimizer loadin
 source fingerprints against ancestor ledger, model hashes, cumulative stage FLOPs
 and evaluation completeness. Record all four accuracies and uncertainty. Execution
 is not scientific verification; independent review remains pending.
+
+## Revision01 cancellation
+
+The first six-job dependency chain (5180915–5180920) was cancelled after a final
+contract check found study metadata sections were passed to the standard data
+CLI. Revision02 separates data configuration from study metadata and adds a
+regression check invoking the unchanged config validator. Preserve original
+receipts and any smoke evidence; no full-size model training from revision01
+may proceed. Active model attempts use suffix a02 and new smoke/preparation IDs.
