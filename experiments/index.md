@@ -13,6 +13,8 @@ A baseline has been measured. See the linked raw evidence and analysis; independ
 | [20261130-vagrawal-baseline-03-baseline-a01](records/20261130-vagrawal-baseline-03-baseline-a01/review.md) | vagrawal | baseline | none | failed / awaiting review | N/A | N/A | Prefill FLOP validation failed before training; no score. |
 | [20261130-vagrawal-baseline-04-smoke-a01](records/20261130-vagrawal-baseline-04-smoke-a01/review.md) | vagrawal | smoke | none | executed / awaiting review | diagnostic only | N/A | Corrected FLOP checks and full end-to-end smoke passed; 303 seconds. |
 
+| [20261202-achkrou-sft-control-a02](records/20261202-achkrou-sft-control-a02/review.md) | achkrou | sft | 20261130-vagrawal-baseline-04-baseline-a01 | executed / awaiting review | 6.8503 | 0.3523 | SFT control reproduction; +0.885 pp vs baseline, inconclusive. |
+
 Append one linked row per attempt, including failures. Use `unknown` for missing
 metrics and `diagnostic` for partial evaluations. Keep all four subset scores,
 stage FLOPs, and selected checkpoint identity in the linked review. Add measured
