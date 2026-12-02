@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "track": "integration",
+  "hypothesis": "Prepare complete whole-conversation catalog selections and audit original-balanced SFT768/1109 packing; no policy training.",
+  "control": "20261201-vagrawal-webmathcode-01-data-a02",
+  "changes": [
+    "Import immutable pretraining/six-source pools and tokenizer; all standard source data unchanged except two NEW selected aliases built by the standard pipeline.",
+    "Reuse exact sealed original SmolTalk/Magicoder raw caches; select only full conversations that fit1025 tokens. Keep46K/20K training caps after standard dedup/decontamination/split.",
+    "Profile four predeclared mixtures. Short parent treatment uses exact original epoch weights; selection treatments change only the selected source epoch weight; long study extends pool preserving original physical proportions. All six sources and20%chat mandatory.",
+    "Independent long-run first-pass pretraining capacity gate runs inside scale90 recorder, so its failure cannot block the three SFT-only experiments."
+  ],
+  "selection_rule": "Both selected pools meet unchanged caps; all CPU packing/identity checks pass. No quality claims.",
+  "inputs": [
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02/base/tokenizer",
+      "destination": "tokenizer",
+      "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+      "producer_run": "20261201-vagrawal-mixprep-01-prep-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-02-prep-a01/base/data/sft",
+      "destination": "data/sft",
+      "sha256": "249caf20883f076ee6a487df8944b07681b0eee7c76c251ea36a3d68393cd3c7",
+      "producer_run": "20261201-vagrawal-sftscale-02-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-02-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02/base/data/fineweb",
+      "destination": "data/fineweb",
+      "sha256": "e8e62521ec735a70858ec29717ee6fd7a00ca09581fd0f08e0cdcfd48845b5b1",
+      "producer_run": "20261201-vagrawal-mixprep-01-prep-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02/base/data/finemath",
+      "destination": "data/finemath",
+      "sha256": "aa070b70971179fa49cc47acaa18864194c4737dcea8f56c322868685debaf96",
+      "producer_run": "20261201-vagrawal-mixprep-01-prep-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02/base/data/codeparrot",
+      "destination": "data/codeparrot",
+      "sha256": "fed5753f7e3580cd5c7c6e49a207bcfa456035a51ceae7cbdc8fd6743646a1b3",
+      "producer_run": "20261201-vagrawal-mixprep-01-prep-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02"
+    },
+    {
+      "source": "/home/vagrawal/cs433-llm/archives/20261130-vagrawal-baseline-03-prep-a01/base/task_data/HuggingFaceTB--smol-smoltalk",
+      "destination": "task_data/HuggingFaceTB--smol-smoltalk",
+      "sha256": "0c1a28c672afba5636c5b6a4f6466ba37910aa9ef9d7659bbea23f7e83ddd161",
+      "producer_run": "20261130-vagrawal-baseline-03-prep-a01",
+      "uri": "file:///home/vagrawal/cs433-llm/archives/20261130-vagrawal-baseline-03-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-02-prep-a01/base/task_data/ise-uiuc--Magicoder-OSS-Instruct-75K",
+      "destination": "task_data/ise-uiuc--Magicoder-OSS-Instruct-75K",
+      "sha256": "d24dc3c21603a143fb3ec2eef65eae62e081066d9def99d249732395857a879e",
+      "producer_run": "20261201-vagrawal-sftscale-02-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-02-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-02-prep-a01/metrics/sft_allocation.json",
+      "destination": "reference/sft_allocation.json",
+      "sha256": "9a4de7f659d44ee98dc809f6103df2f637f91cfa2712b95bc19f308c384fd48d",
+      "producer_run": "20261201-vagrawal-sftscale-02-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-02-prep-a01"
+    }
+  ],
+  "stages": [
+    {
+      "name": "select-complete-conversations",
+      "module": "scripts.prepare_data",
+      "distributed": false,
+      "args": [
+        "--config=configs/studies/20261202-sft-quality-v1.json",
+        "--only=smoltalk_complete,magicoder_complete",
+        "--num-workers=8"
+      ]
+    },
+    {
+      "name": "profile-and-packing",
+      "module": "scripts.sft_quality_study",
+      "distributed": false,
+      "args": [
+        "profile",
+        "--output={run_dir}/metrics/sft_allocation.json"
+      ]
+    }
+  ]
+}

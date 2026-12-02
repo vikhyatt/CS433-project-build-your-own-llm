@@ -1,0 +1,108 @@
+# SFT completeness, parent transfer and 90% scaling
+
+Owner: Vikhyat Agrawal (`vagrawal`). Authorized 2026-12-02. These are four unique
+model experiments: the user's repeated references to the three recommendations
+do not authorize duplicate copies. No combined chat+code filter or LR experiment
+is included. Prior findings: [code-focus analysis](../analysis/20261202-codefocus-results/report.md).
+
+## Frozen comparisons
+
+Control: `20261201-vagrawal-sftscale-768-sft-a02`, final step 768, overall 25.9511%,
+awaiting independent review. Original parent is Web/Math/Code step 5176; code-heavy
+parent is `20261202-vagrawal-codefocus-01-data-a01`, pretraining step 5176. Import
+model, metadata and all single-GPU optimizer shards from their sealed inventories.
+Their old 85-step SFT descendants are not ancestors of any new SFT run.
+
+| Kind / attempt ID | Treatment versus balanced control | Track | P/S steps | Cumulative %B |
+|---|---|---|---|---:|
+| chat / `20261202-vagrawal-chatcomplete-01-sft-a01` | Only SmolTalk whole-conversation selection; preserve 46K training cap and nominal occupied share | SFT | 5176/768 | 80.3869 |
+| code / `20261202-vagrawal-codecomplete-01-sft-a01` | Only Magicoder whole-conversation selection; preserve 20K training cap and nominal occupied share | SFT | 5176/768 | 80.3869 |
+| codeparent / `20261202-vagrawal-codeparent-01-sft-a01` | Only pretraining parent changes to code-heavy; exact original SFT mixture and stream | Integration/parent transfer | 5176/768 | 80.3869 |
+| scale90 / `20261202-vagrawal-scale90-01-integration-a01` | Fresh native 75% pretraining +15% SFT; original source proportions and unique pools | Integration/scaling | 5545/1109 | 89.9890 |
+
+Per update: 512 sequences ×1024 positions ×773851824 FLOPs/position =
+405721225101312 FLOPs. Existing-parent experiments add 3.115939e17 FLOPs each.
+Scale90 pretraining costs 2.249724e18 (74.990806%B); SFT costs 4.499448e17
+(14.998161%B), total 2.699669e18. Nominal limits apply without spending tolerance.
+
+Interpret 40–20–10 as proportions 4:2:1 when pretraining grows to 75%: actual
+target contributions are approximately 42.852/21.426/10.713%B. Original four
+FineWeb shards, 32 FineMath shards and all ten CodeParrot catalog exports remain
+fixed. FineWeb/FineMath must stay first-pass; CodeParrot can repeat only after
+full traversal. The scaled job checks FineWeb first-pass capacity before training
+and reuses demonstrated longer math/code prefixes with unchanged loaders. Stop
+on insufficient capacity; do not silently change shards, mixture or guards.
+
+## Selection policy and SFT source balance
+
+Use the standard pipeline filter hook only. A conversation must end with an
+assistant message, its full fixed-tokenizer rendering must fit within 1025
+tokens (1024 shifted model positions), and at least one supervised target must
+survive. Never truncate/repair/rewrite the source, split off turns or manufacture
+EOS. Tokenize at 1026 to distinguish an exact-fit conversation from a longer one;
+the original renderer performs the work unchanged. No model selection calls;
+`data_flops=0`.
+
+Build `smoltalk_complete` and `magicoder_complete` separately using exact archived
+raw catalog caches through `scripts.prepare_data`. The pipeline refills caps
+after filtering, deduplication/decontamination and split; require exactly 46K/20K
+train rows. New aliases make changes explicit; unchanged sources preserve exact
+manifests. Selection changes source holdouts and example-length distribution,
+so native validation bpb is not automatically comparable.
+
+Original occupied SFT shares: GSM 4.432133%, MBPP 0.221607%, TinyGSM 22.160665%,
+MetaMath 31.024931%, Magicoder 22.160665%, chat 20%. Preserve the exact original
+epoch weights for every unchanged source in each selection treatment. Recalibrate
+only the selected source to its original nominal token allocation. The original
+CPU best-fit generator must complete 768 updates and reproduce source shares
+within max(0.05 percentage points, 5% of the source target), with padding and
+assistant targets counted separately. No silent cap reduction.
+
+Code-parent treatment uses the exact original epoch weights, including ordering.
+Long SFT keeps the same unique six-source pools and physical shares, but requires
+a larger finite epoch pool with 20% headroom above 1109 steps. This changes stream
+shuffle/repetitions and the normalized LR horizon; document it rather than call
+this a pure duration or iso-total allocation ablation.
+
+## Shared infrastructure and gates
+
+One versioned study config contains four designs and the two allowed selection
+specs. One orchestration module reuses the existing epoch solver, exact-generator
+CPU packing audit and measured control stage commands. One shared sbatch file
+serves preparation and all four models. Only resolved hash-pinned execution
+recipes are generated, in each worker's isolated checkout, then committed before
+the recorder runs; do not create four copied training implementations/templates.
+
+Fresh smoke attempt `20261202-vagrawal-sftquality-01-smoke-a01` runs the provided
+full smoke plus small/d12 FLOP checks. Successful smoke gates shared preparation
+`20261202-vagrawal-sftquality-01-prep-a01`, then the four independent jobs. The
+scaled job's capacity gate is inside its own recorder, so an admission failure
+there does not block the other three. Generated-recipe commits may differ; no
+executable/config/lock/suite changes after smoke/preparation.
+
+Use `cs-433/l40s/academic`, one GPU, eight CPUs. Expected new allocation: three
+SFT runs ~0.8–1.3 GPU-hours each; scale90 ~6–8 hours; smoke ~5 minutes; preparation
+~10–40 minutes depending on catalog filtering and CPU packing. Scheduling delay
+is extra. Known previous windowed exploration allocation: 44.695 L40S GPU-hours,
+not a full reconstruction of every historical FLOP. Record actual new use later.
+No dependency sync/install in the shared pinned environment.
+
+## Training/evaluation and failure contracts
+
+Model d12/width768/6heads/context1024, global512/micro32/accum16, bf16/SDPA,
+Muon/AdamW and all explicit original LR/schedule settings remain unchanged.
+SFT loads optimizer moments; pretraining horizon affects native schedule and
+inherited optimizer metadata. No optimizer reset or continuation from an SFT
+sibling. The long parent starts randomly with its own native schedule.
+
+Mandatory online W&B for every attempt. Bulk data/checkpoints/sealed archives
+remain on user-authorized temporary scratch; telemetry and compact records go
+to home/Git. Verify destination indexes and export even failures. Keep every
+intermediate checkpoint. Final step is preselected, not the best validation peak.
+
+Run unchanged official math+code evaluation, all638, one GPU, batch256, greedy
+single512-token answer; save per-problem outputs. Verify actual updates, source
+counts/reader epochs, finite losses, effective geometry/batches/optimizer loading,
+source fingerprints against ancestor ledger, model hashes, cumulative stage FLOPs
+and evaluation completeness. Record all four accuracies and uncertainty. Execution
+is not scientific verification; independent review remains pending.

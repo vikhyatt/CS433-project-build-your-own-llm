@@ -6,6 +6,8 @@ Last updated: 2026-12-02. Baseline 20261130-vagrawal-baseline-04-baseline-a01 ha
 
 ## Current findings
 
+**Authorized follow-up:** [four-experiment protocol](../studies/sft_quality_scale_2026-12-02.md). Separate chat/code completeness, exact balanced SFT on the saved code-heavy parent, and fresh75%+15% scaling. Design/preflight in progress; no new model result.
+
 **Latest completed code-focus analysis:** [report](../analysis/20261202-codefocus-results/report.md).
 Code-heavy30/20/20+originalSFT scores11.664%; new Python-focused384/768 score
 21.901%/25.556%, versus matched14.060%/23.047%/25.951%; all mixture deltas

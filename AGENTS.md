@@ -1,5 +1,13 @@
 # Repository instructions for people and coding agents
 
+Latest authorized follow-up (2026-12-02): read
+`experiments/studies/sft_quality_scale_2026-12-02.md` for four experiments:
+separate complete-chat/complete-code SFT768 selections, exact balanced SFT768 on
+the saved code-heavy pretraining parent, and fresh75% pretraining+15% balanced
+SFT. These explicitly authorize the described SFT/integration changes only.
+Consolidate repeated user references; do not launch duplicate experiments or a
+combined selection/LR sweep. Preserve20% chat and all protected implementations.
+
 ## Start here
 
 Read `README.md`, `experiments/README.md`, the relevant owner's file in

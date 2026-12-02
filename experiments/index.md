@@ -160,3 +160,7 @@ and task regressions motivate isolated SFT quality/transfer studies at80.39%B.
 Matched-total allocation framework and primary literature included. Diagnostics
 5179673/5179812 completed with no training, raw/code outcomes reproduce. Independent
 review pending; source/score/hash evidence and contributor summaries updated.
+
+## Authorized SFT quality/parent/90% follow-up, 2026-12-02
+
+[Protocol](studies/sft_quality_scale_2026-12-02.md): four distinct model experiments; shared smoke/preparation. Design/preflight in progress, no new performance result.
