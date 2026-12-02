@@ -171,3 +171,24 @@ checking completed gate records. Their unchanged worker still verifies the exact
 smoke commit and full sealed preparation/source hashes. No Slurm dependency is
 placed on the already completed jobs. Existing running checkouts stay untouched.
 [Receipt and timestamped snapshot](../launches/20261202-vagrawal-sftquality-04.json).
+
+## Chat-only startup retry, 2026-12-03
+
+Chat5181570/a04 again shows `CANCELLED by0`, elapsed112 seconds, ReasonNone,
+ExitCode0:0, nodekl017. Its batch step is CANCELLED and extern COMPLETED; no
+application log or recorder directory exists. Admin/System/Comment fields are
+empty. Nodekl017 is MIXED+PLANNED, no failed/drained state or reason reported.
+The exact cancellation mechanism is unknown. Earlier ReasonDependency fields
+were scheduler metadata, not proof of an application/dependency-code defect.
+
+Magicoder5181571 is PENDING Priority with Dependency(null), valid paths and the
+original2-hour/one-GPU cs-433/l40s/academic request. Do not discard its priority
+by restarting it merely because another job was cancelled. It is unchanged.
+
+Only chat is resubmitted as a05, job5181659, a fresh checkout at source871fe38.
+Both successful gate records are checked and the unchanged worker still verifies
+the full smoke/preparation evidence before recording/training. No new scientific
+recipe, data/optimizer/model change, unrecorded resume, node exclusion or stale
+Slurm dependency is introduced. A bounded retry restores the authorized study;
+root cancellation information would require cluster-side scheduler logs if it
+recurs. [Receipt](../launches/20261203-vagrawal-sftquality-05.json).

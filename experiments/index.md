@@ -174,3 +174,11 @@ Code-parent SFT5181022 at482/768, scale90 pretraining5181023 logged402/5545; no
 new full evaluation score. Selection jobs5181020/5181021 scheduler-cancelled
 by0/Dependency; replacements5181570/5181571 pending Resources/Priority after
 completed-gate checks. No hypothesis/source/config change, no new smoke needed.
+
+### Selection queue check, 2026-12-03
+
+[Fresh chat-only retry receipt](launches/20261203-vagrawal-sftquality-05.json):
+chat5181570 scheduler-cancelled by0 after112 seconds, no batch logs or recorder.
+Underlying cause remains unknown; nodekl017 not reported failed/drained. New
+chat5181659/a05 pending Priority, same frozen source/config/gates. Magicoder
+5181571 healthy PENDING Priority with no dependency; kept unchanged.

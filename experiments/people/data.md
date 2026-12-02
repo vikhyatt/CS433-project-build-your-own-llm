@@ -2,9 +2,11 @@
 
 Owner: **Vikhyat Agrawal**. Stable owner slug: `vagrawal`.
 Scope: pretraining data; see [ownership contract](../baseline.md).
-Last updated: 2026-12-02. Baseline 20261130-vagrawal-baseline-04-baseline-a01 has been measured; independent review pending.
+Last updated: 2026-12-03. Baseline 20261130-vagrawal-baseline-04-baseline-a01 has been measured; independent review pending.
 
 ## Current findings
+
+**Queue check, 2026-12-03 00:15 CET:** [receipt](../launches/20261203-vagrawal-sftquality-05.json). Chat5181570 again `CANCELLED by0` after112 seconds onkl017, without a recorder directory/batch output. Root cause unreported; node not marked failed/drained. Replaced only chat as5181659/a05 on the exact source871fe38 and already completed gates. Magicoder5181571 remains PENDING Priority, Dependency(null); retained without restart. Both original parent/scale models still RUNNING at this check. No scientific settings changed.
 
 **Current follow-up status (23:43 CET, 2026-12-02):** [receipt/snapshot](../launches/20261202-vagrawal-sftquality-04.json). Smoke5181018 completed17m49s and prep5181019 completed51m25s, all stages exit0. Code-parent SFT5181022 at482/768 (loss0.35147); scale90 pretraining5181023 logged402/5545 (loss3.09238); no final task scores. Selected pools retain46K chat/20K Magicoder with0 clipped or zero-target rows. Scheduler cancelled selection jobs5181020/5181021 as `CANCELLED by0 /Dependency` before records/logs appeared. Replacements5181570/5181571 are pending Resources/Priority, same scientific designs and frozen source871fe38; completed gates are verified by worker code without stale SLURM dependencies. Running checkouts unchanged; prior cancellations/failures retained.
 

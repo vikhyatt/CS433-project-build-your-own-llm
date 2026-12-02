@@ -94,5 +94,24 @@
     "sacct": "JobID                         JobName                                    State               Reason    Elapsed ExitCode \n------------ ------------------------ ---------------------------------------- -------------------- ---------- -------- \n5181018             llm-quality-smoke                                COMPLETED                 None   00:17:49      0:0 \n5181019              llm-quality-prep                                COMPLETED           Dependency   00:51:25      0:0 \n5181020              llm-chatcomplete                           CANCELLED by 0           Dependency   00:01:38      0:0 \n5181021              llm-codecomplete                           CANCELLED by 0           Dependency   00:01:28      0:0 \n5181022                llm-codeparent                                  RUNNING           Dependency   00:38:16      0:0 \n5181023                   llm-scale90                                  RUNNING           Dependency   00:38:16      0:0 \n5181570              llm-chatcomplete                                  PENDING                 None   00:00:00      0:0 \n5181571              llm-codecomplete                                  PENDING                 None   00:00:00      0:0 \n",
     "squeue": "             JOBID    PARTITION                     NAME    STATE       TIME NODELIST(REASON)\n           5181571         l40s         llm-codecomplete  PENDING       0:00 (Priority)\n           5181570         l40s         llm-chatcomplete  PENDING       0:00 (Resources)\n           5181022         l40s           llm-codeparent  RUNNING      38:16 kl007\n           5181023         l40s              llm-scale90  RUNNING      38:16 kl014\n"
   },
-  "limitations": "No new model has final evaluation metrics at this snapshot. Cancellation actor/reason are scheduler records; underlying mechanism is not established. Training losses are not task accuracy."
+  "limitations": "No new model has final evaluation metrics at this snapshot. Cancellation actor/reason are scheduler records; underlying mechanism is not established. Training losses are not task accuracy.",
+  "followup_20261203": {
+    "chat_job_5181570": {
+      "job_id": "5181570",
+      "state": "CANCELLED by0",
+      "reason": "None",
+      "elapsed_seconds": 112,
+      "exit_code": "0:0",
+      "node": "kl017",
+      "recorder_directory_exists": false,
+      "slurm_logs_exist": false,
+      "root_cause": "Unknown; no node health fault reported, no application traceback available"
+    },
+    "code_job_5181571": {
+      "job_id": "5181571",
+      "state_at_check": "PENDING|(Priority)",
+      "action": "Retained without relaunch or modification"
+    },
+    "replacement_receipt": "20261203-vagrawal-sftquality-05.json"
+  }
 }
