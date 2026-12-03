@@ -38,32 +38,36 @@ def epoch_weight(lengths, target):
     return weight, full * total + cumulative[prefix]
 
 
-def audit_packing(mixture, tokenizer, horizons=HORIZONS, source_shares=None):
+def audit_packing(mixture, tokenizer, horizons=HORIZONS, source_shares=None, coverage_limits=None):
     """Observe the original CPU generator; __iter__ records only actually packed docs."""
     import torch
     desired = SOURCES if source_shares is None else source_shares
     from tasks.registry import build_sft_mixture
     train, val, _ = build_sft_mixture(mixture)
-    current = [None]; packed = []
+    current = [None]; current_row = [None]; packed = []
+    coverage = CoverageCounter(coverage_limits) if coverage_limits is not None else None
     original_get = train.get_example
     def get(index):
         position = int(train.order[index]); j = bisect.bisect_right(train.starts, position) - 1
         task = train.tasks[j]
+        current_row[0] = position - int(train.starts[j])
+        if coverage is not None and hasattr(task, 'task'):
+            raise ValueError('Coverage audit requires full tasks, not fractional views')
         while not hasattr(task, 'filepath'): task = task.task
         current[0] = Path(task.filepath).parent.name
         return original_get(index)
     train.get_example = get
     class ObservedTokens(list):
-        def __init__(self, ids, source, mask):
-            super().__init__(ids); self.source = source; self.targets = sum(mask)
+        def __init__(self, ids, source, mask, row):
+            super().__init__(ids); self.source = source; self.targets = sum(mask); self.row = row
         def __iter__(self):
-            packed.append((self.source, len(self), self.targets))
+            packed.append((self.source, len(self), self.targets, self.row))
             return super().__iter__()
     class Observer:
         def get_bos_token_id(self): return tokenizer.get_bos_token_id()
         def render_conversation(self, conversation, max_tokens):
             ids, mask = tokenizer.render_conversation(conversation, max_tokens=max_tokens)
-            return ObservedTokens(ids, current[0], mask), mask
+            return ObservedTokens(ids, current[0], mask, current_row[0]), mask
     source = ROOT / 'scripts/chat_sft.py'
     node = next(n for n in ast.parse(source.read_text()).body
                 if isinstance(n, ast.FunctionDef) and n.name == 'sft_data_generator_bos_bestfit')
@@ -77,29 +81,32 @@ def audit_packing(mixture, tokenizer, horizons=HORIZONS, source_shares=None):
     totals = Counter(); per_source = defaultdict(Counter); reports = {}
     def fetch():
         packed.clear(); xy = next(loader)
-        lengths = loader.gi_frame.f_locals['row_lengths']; i = 0; counts = defaultdict(Counter)
+        lengths = loader.gi_frame.f_locals['row_lengths']; i = 0; counts = defaultdict(Counter); identities = []
         for length in lengths:
             position = 0
             while position < length:
-                name, n, labels = packed[i]; i += 1
+                name, n, labels, row = packed[i]; i += 1
+                identities.append((name, row))
                 counts[name]['conversations'] += 1
                 counts[name]['target_positions'] += n - (position == 0)
                 counts[name]['supervised_positions'] += labels
                 position += n
             if position != length: raise ValueError('Observer row alignment failure')
         if i != len(packed): raise ValueError('Observer conversation alignment failure')
-        return xy, counts, sum(1025 - n for n in lengths)
-    (x, y), counts, padding = fetch()
+        return xy, counts, sum(1025 - n for n in lengths), identities
+    (x, y), counts, padding, identities = fetch()
     for step in range(1, max(horizons) + 1):
         if ns['last_step']: raise ValueError('Mixture exhausted before requested horizon')
         for micro in range(16):
+            if coverage is not None:
+                for name, row in identities: coverage.observe(name, row, step)
             totals['compute_positions'] += y.numel()
             totals['supervised_positions'] += int((y != -1).sum())
             totals['padding_positions'] += padding
             for name, c in counts.items(): per_source[name].update(c)
             if sum(c['supervised_positions'] for c in counts.values()) != int((y != -1).sum()):
                 raise ValueError('Observer loss-mask count mismatch')
-            (x, y), counts, padding = fetch()  # next prefetched batch is not counted
+            (x, y), counts, padding, identities = fetch()  # next prefetched batch is not counted
         if step in horizons:
             if totals['compute_positions'] != step * 512 * 1024: raise ValueError('Step budget mismatch')
             if sum(c['target_positions'] for c in per_source.values()) + totals['padding_positions'] != totals['compute_positions']:
@@ -112,8 +119,35 @@ def audit_packing(mixture, tokenizer, horizons=HORIZONS, source_shares=None):
                 raise ValueError('Realized source allocation deviates by >2.5 percentage points')
             reports[str(step)] = dict(totals=copy.deepcopy(dict(totals)),
                 per_source={s:dict(c) for s,c in per_source.items()}, occupied_position_shares=shares)
+            if coverage is not None:
+                reports[str(step)]['coverage'] = coverage.summary()
             print('Packing audit:', step, shares, flush=True)
     return reports
+
+
+class CoverageCounter:
+    """Count consumed pipeline-row identities, independently of reader prefetch."""
+    def __init__(self, limits):
+        if not limits or any(type(v) is not int or v < 1 for v in limits.values()):
+            raise ValueError('Require explicit positive integer per-row presentation limits')
+        self.limits = limits
+        self.rows = {name: Counter() for name in limits}
+        self.first = {}
+
+    def observe(self, name, row, step):
+        counts = self.rows[name]
+        counts[row] += 1
+        if counts[row] > self.limits[name]:
+            raise ValueError(f'Coverage policy violation: {name} row {row} exceeds {self.limits[name]} presentations')
+        if counts[row] == 2 and name not in self.first:
+            self.first[name] = dict(step=step, unique_rows_so_far=len(counts))
+
+    def summary(self):
+        return {name: dict(unique_rows=len(rows), presentations=sum(rows.values()),
+                          repeated_presentations=sum(v - 1 for v in rows.values()),
+                          max_presentations=max(rows.values(), default=0),
+                          first_repeat=self.first.get(name), limit=self.limits[name])
+                for name, rows in self.rows.items()}
 
 
 def resolve(output, source_shares=None):

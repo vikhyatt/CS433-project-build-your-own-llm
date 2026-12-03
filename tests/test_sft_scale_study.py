@@ -1,7 +1,16 @@
 import unittest
-from scripts.sft_scale_study import epoch_weight, SOURCES
+from scripts.sft_scale_study import epoch_weight, SOURCES, CoverageCounter
 
 class AllocationTests(unittest.TestCase):
+    def test_coverage_counts_consumed_rows_and_rejects_large_source_repetition(self):
+        c=CoverageCounter({'large':1,'small':2})
+        c.observe('large',3,1);c.observe('small',7,1);c.observe('small',7,2)
+        s=c.summary()
+        self.assertEqual(s['large']['unique_rows'],1)
+        self.assertEqual(s['small']['repeated_presentations'],1)
+        self.assertEqual(s['small']['first_repeat'],dict(step=2,unique_rows_so_far=1))
+        with self.assertRaises(ValueError):c.observe('large',3,3)
+        with self.assertRaises(ValueError):c.observe('small',7,3)
     def test_full_epochs_and_prefix_map_to_standard_reader(self):
         lengths=[100,20,80]
         for target in [10,100,150,200,250,399,600]:

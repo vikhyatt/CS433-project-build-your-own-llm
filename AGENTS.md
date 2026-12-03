@@ -43,6 +43,27 @@ Changes that cross boundaries are integration experiments and must say so.
 
 ## Before an experiment
 
+**Coverage-first scaling (user requirement, 2026-12-03):** increasing training
+compute must increase coverage of the full eligible catalog before increasing
+row repetitions. Do not retain a `max_docs` cap and silently increase epoch
+multipliers. First build uncapped permitted sources with the standard pipeline;
+record raw/filtered/deduplicated/decontaminated/train/held-out counts. Full means
+the project catalog adapter's allowed subset, never validation/test training.
+Audit unique rows actually packed into training, not just downloaded pool size,
+mixture length, global epoch or reader prefetch. Before launching a correction,
+explicitly resolve whether the no-repeat boundary is global across sources or
+per source: global exhaustion can change realized mixture shares. Record unique
+coverage, repeated presentations and first-repeat position per source and global
+totals, alongside tokens/supervised targets and compute. Stop if the declared
+coverage policy fails. Preserve all old controls, recipes and negative results;
+label earlier capped-pool scaling as exposure/repetition, not unique-data scaling.
+The user clarified that small sources may repeat a little and larger sources may
+gain proportion to improve coverage. The first correction uses at most two copies
+of GSM8K/MBPP and one copy of each of TinyGSM/MetaMathQA/Magicoder/SmolTalk, with
+the unchanged native shuffle/packer. Do not promise the old source proportions.
+If an uncapped finite pool cannot support a horizon, stop before policy updates;
+any later repetition after full eligible coverage needs a declared, audited plan.
+
 1. Inspect the working tree and existing records. Preserve other collaborators'
    edits; use a branch/worktree per experiment. Do not reset, clean, rebase others'
    work, or change a running job's checkout. Search existing successes and failures

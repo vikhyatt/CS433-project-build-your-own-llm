@@ -2,6 +2,8 @@
 
 A baseline has been measured. See the linked raw evidence and analysis; independent scientific review remains pending.
 
+**Coverage-first correction:** [2026-12-03 study](studies/sft_coverage_correction_2026-12-03.md). Prior SFT scaling used capped repeated pools. New uncapped scaling controls are gated on full-catalog and actual packed-row novelty audits; no corrected quality result yet.
+
 Latest saved-evidence analysis: [SFT-quality/scaling basic diagnostics, 2026-12-03](analysis/20261203-sft-quality-basic-diagnostics.md). Four complete cohorts, output/log hashes checked; generalization gap, source repetition and task-level churn documented. No new model run, no final Magicoder result, independent scientific review pending.
 
 | Attempt / evidence | Owner | Track | Control | Execution / review | Final score (%) | C_total / B | Conclusion |

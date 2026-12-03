@@ -1,0 +1,111 @@
+# Coverage-first correction to SFT compute scaling
+
+Owner: vagrawal. User-authorized 2026-12-03; track SFT, with cached scale90
+parent integration comparison. No result or independent scientific review yet.
+
+## Diagnosis and interpretation
+
+The previous SFT studies expanded source pools relative to baseline85, but then
+scaled horizon by repeating those capped pools. `source:epochs` in the native
+mixture means actual repeated source rows, not a sampling probability. A global
+shuffle hides those repeats inside its first mixture epoch. Extending finite
+mixture headroom changed repetitions rather than increasing catalog coverage.
+This was the wrong design for the user's intended coverage-first scaling.
+
+Old prepared training rows: GSM7100, MBPP446, TinyGSM100000, MetaMath100000,
+Magicoder20000, SmolTalk46000. Raw-input dispositions in the old manifests imply
+uncapped eligible training pools of approximately679132 TinyGSM,233209 MetaMath,
+37784 Magicoder and459707 chat rows. These are projections from prior raw counts,
+not a substitute for fresh uncapped build/profile measurements. GSM/MBPP were
+already uncapped after required decontamination and held-out splits.
+
+Affected: balanced384/768; Python-focused384/768; code-heavy-parent+balanced768;
+complete-chat/code768; joint scale90 SFT1109. Their records and scores remain
+valid observations of their recorded exposure recipes, but do not answer the
+coverage-first hypothesis. The diagnostic generalization gaps concern those
+fixed pools; they do not establish a ceiling for unique-data scaling. Frozen
+baseline85 remains the official baseline procedure, not a correction target.
+No inference that more unique SFT examples will necessarily improve scores.
+
+## User clarification and first correction
+
+The user prioritizes unique coverage, permits a little repetition of small
+sources, and accepts changed source proportions to expose more larger-source
+rows. Use the original standard-pipeline catalog adapters with **no positive
+max_docs cap**. Full means the catalog's permitted subset (e.g. TinyGSM's first
+shard, MetaMath's GSM-derived subset, Python Magicoder), not every HF split.
+Never include pipeline holdouts, validation/test problems or synthetic text.
+
+Use the unchanged native mixture and shuffle:
+
+```
+gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1
+```
+
+All four larger pools appear once; GSM/MBPP at most twice. Source proportions
+now follow full-pool sizes and retained token lengths. Chat/TinyGSM will receive
+more exposure than under old20% chat proportions. Native shuffle can interleave
+the two permitted small-source copies; this is bounded small-source repetition,
+not a claim of global zero repetition. Distinct pipeline rows are not proof of
+semantic uniqueness across sources. No whole-conversation completeness filter
+is applied to these three main correction runs.
+
+The larger compute horizons consume longer prefixes of one common native
+shuffled mixture, rather than creating repeated short-source pools. Report
+actual source shares, supervised tokens, unique packed rows, coverage fractions,
+repeated presentations and first-repeat step. Reader prefetch is excluded. No
+larger-source row may repeat, even if the finite unique pool is too short for a
+requested horizon: the admission fails before policy updates rather than
+silently shortening training or adding repetitions. Completing an entire catalog
+within the budget is not guaranteed or required; unseen rows take priority.
+
+## First three redo experiments
+
+| Kind | Immutable base parent | SFT updates | SFT budget | Total budget | Exact old comparison |
+|---|---|---:|---:|---:|---|
+| balanced384 | webmathcode step5176 | 384 | 5.193% | 75.193% | sftscale384-a02 |
+| balanced768 | same step5176 | 768 | 10.387% | 80.387% | sftscale768-a02 |
+| scale90 | saved scale90 base step5545 | 1109 | 14.998% | 89.989% | scale90 integration-a03 |
+
+Full IDs and commands are in `scripts.sft_coverage_study.DESIGNS`. Reuse exact
+base weights, metadata and optimizer shards from the recorded ancestors; no new
+pretraining, no prior SFT policy weights. Preserve native model/trainer/packer,
+explicit LR flags, batch512/micro32/context1024, oneGPU bf16/SDPA and original
+full638/batch256 official evaluation. Final checkpoint only; retain intermediates.
+Horizon384 versus768 also changes native normalized LR progress as before.
+Versus old results, quantity/proportions/repetition change jointly: this is not
+an isolated source-quality or optimizer experiment.
+
+Follow-up parent, Python-mixture and completeness comparisons are **not silently
+relabelled or launched as corrected runs**. Establish this new coverage-first
+scaling reference before designing the rest of the sweep. Full eligible
+complete-chat/code pools are prepared separately for later controlled ablations.
+
+## Gates, evidence and execution
+
+- `configs/data/20261203-sft-full-catalog-v1.json`: six uncapped sources plus two
+  optional full-fit aliases, unchanged standard pipeline. Raw caches imported by
+  sealed hash; new source aliases avoid modifying old data. Selection C_data0.
+- Fresh official smoke and actual d12 FLOP checks at this committed source;
+  separate smoke base, no smoke assets become parents of candidate policies.
+- Full-catalog audit rejects positive caps and incomplete raw-row dispositions;
+  profiles token/supervision/clipping and source train/val hashes.
+- CPU replay of the original native packing function checks384/768 source
+  accounting and actually packed row identity limits. Scale1109 has an additional
+  admission before its budget/training stages. A smoke score is not a quality result.
+- All jobs cs-433/l40s/academic,1GPU/8CPU, pinned existing GPU environment,
+  independent clean checkouts/attempts, mandatory online W&B via kuma_run.
+- Generated hash-pinned recipes are committed before recorder plan/run. Original
+  model, protected source/evaluation, checkpoint loader and lock hashes match
+  the measured control; no protected file is edited.
+- Preserve failed attempts. Verify destination archives, export compact evidence,
+  audit final steps/hashes/lineage/fingerprints/actual compute and full638 outputs,
+  then update owners/index awaiting independent scientific review.
+
+Estimated allocated exploration: smoke0.3–1GPUh, full data/profile/packing prep
+1–4GPUh (CPU-heavy), corrected384/7680.5–1.3GPUh each and long1109 up to3GPUh
+including its CPU admission. These are planning ranges, not measured usage.
+Each candidate's ledger includes only its exact inherited pretraining plus its
+new SFT. Failed exploration and preparation are retained separately; inference
+and rule-based selection are not training-budget charges. Scratch retention is
+user-authorized for the project window and is not a durable backup.
