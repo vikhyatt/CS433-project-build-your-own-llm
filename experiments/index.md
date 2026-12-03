@@ -2,6 +2,8 @@
 
 A baseline has been measured. See the linked raw evidence and analysis; independent scientific review remains pending.
 
+Latest saved-evidence analysis: [SFT-quality/scaling basic diagnostics, 2026-12-03](analysis/20261203-sft-quality-basic-diagnostics.md). Four complete cohorts, output/log hashes checked; generalization gap, source repetition and task-level churn documented. No new model run, no final Magicoder result, independent scientific review pending.
+
 | Attempt / evidence | Owner | Track | Control | Execution / review | Final score (%) | C_total / B | Conclusion |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [20261130-vagrawal-baseline-04-smoke-a01](records/20261130-vagrawal-baseline-04-smoke-a01/review.md) | vagrawal | smoke | none | executed / awaiting review | diagnostic | not applicable | Pipeline infrastructure phase. |
