@@ -7,57 +7,47 @@
 **Track:** SFT and Evaluation
 
 ## Research question
-Can changing SFT dataset mixtures improve mathematical reasoning and code generation while respecting the compute budget?
+Can changing SFT data mixtures improve mathematical reasoning and code generation while respecting the compute budget?
 
 ## Current findings
-Three SFT configurations were evaluated using the same pretrained d12 checkpoint at step 2520 and 85 SFT steps.
+Four completed SFT variants started from the same d12 pretrained checkpoint at step 2520, loaded pretrained optimizer momentum, and ran 85 SFT steps with equal recorded training FLOPs. The **math-focused mixture (`8:4:2:1`) remains the best observed** at **10.2501%**, ahead of balanced (`6:6:2:1`, **7.0349%**), control (`4:8:1:1`, **6.8503%**) and code-focused (`4:12:1:1`, **6.4245%**).
 
-The **math-focused mixture achieved the best observed final score of 10.2501%**, compared with 6.8503% for the control and 6.4245% for the code-focused mixture.
-
-Increasing MBPP weight improved MBPP Easy slightly but decreased overall performance. The math-focused mixture improved GSM8K Easy and Python Math, although Arithmetic accuracy declined.
-
-All comparisons are preliminary; independent scientific review and uncertainty analysis remain pending.
+Balanced SFT recovered some Python Math accuracy compared with the original control (24% vs 19%) but fell behind the math-focused experiment on all four subsets. Increasing code-data weight did not consistently improve the overall score. These single-run comparisons are descriptive; independent review and uncertainty analysis are pending.
 
 ## Experiment history
 
-| Attempt | Mixture / Change | Final score | Outcome |
-|---|---|---:|---|
-| `20261201-achkrou-sft-control-a01` | Baseline reproduction | N/A | Failed: W&B authentication |
-| `20261202-achkrou-sft-control-a02` | `4:8:1:1` | 6.8503% | Executed, review pending |
-| `20261202-achkrou-sft-math-a01` | `8:4:2:1` | **10.2501%** | Executed, review pending |
-| `20261202-achkrou-sft-code-a01` | `4:12:1:1` | 6.4245% | Executed, review pending |
+| Attempt | Mixture / change | Final score | Outcome |
+| --- | --- | ---: | --- |
+| `20261201-achkrou-sft-control-a01` | Initial baseline reproduction | N/A | Failed: W&B authentication; GPU accounting pending |
+| `20261202-achkrou-sft-control-a02` | `4:8:1:1` | 6.8503% | Executed; awaiting review |
+| `20261202-achkrou-sft-math-a01` | `8:4:2:1` | **10.2501%** | Executed; awaiting review |
+| `20261202-achkrou-sft-code-a01` | `4:12:1:1` | 6.4245% | Executed; awaiting review |
+| `20261202-achkrou-sft-balanced-a01` | `6:6:2:1` | 7.0349% | Executed; awaiting review |
 
 Mixture order: GSM8K / MBPP / TinyGSM / SmolTalk.
 
 ## Evaluation comparison
 
-| Subset | Control | Math-focused | Code-focused |
-|---|---:|---:|---:|
-| Arithmetic | 5.00% | 2.00% | 2.50% |
-| GSM8K Easy | 3.40% | 6.80% | 3.40% |
-| Python Math | 19.00% | 30.00% | 16.50% |
-| MBPP Easy | 0.00% | 2.20% | 3.30% |
-| **Final score** | **6.8503%** | **10.2501%** | **6.4245%** |
+| Subset | Control | Math-focused | Code-focused | Balanced |
+| --- | ---: | ---: | ---: | ---: |
+| Arithmetic | 5.0000% | 2.0000% | 2.5000% | 1.0000% |
+| GSM8K Easy | 3.4014% | 6.8027% | 3.4014% | 2.0408% |
+| Python Math | 19.0000% | 30.0000% | 16.5000% | 24.0000% |
+| MBPP Easy | 0.0000% | 2.1978% | 3.2967% | 1.0989% |
+| **Final score** | **6.8503%** | **10.2501%** | **6.4245%** | **7.0349%** |
 
-## Compute and cost
-Each successful experiment used:
-- **SFT steps:** 85
-- **New SFT FLOPs:** `3.448630e16`
-- **Total lineage FLOPs:** `1.056904e18` (35.23% of budget)
-- **Parent checkpoint:** baseline-04, step 2520
-- **GPU:** 1 NVIDIA L40S
+## Compute and exploration cost
+Each completed model has 85 SFT steps, 44,564,480 SFT tokens, `3.448630413361152e16` new SFT FLOPs and `1.0569037913889178e18` total lineage FLOPs (**35.23% of the 3e18 budget**). Each used one L40S and the same parent checkpoint; do not sum inherited pretraining FLOPs across alternative models as if retrained each time.
 
-Allocated GPU-hours:
-- Control: 0.1533
-- Math-focused: 0.1547
-- Code-focused: 0.1681
-- **Successful runs combined:** 0.4761 GPU-hours
-- **Total exploration GPU-hours:** Pending failed `a01` allocation accounting
+| Completed attempt | Slurm time | GPU-hours |
+| --- | --- | ---: |
+| Control | 00:09:12 | 0.1533 |
+| Math-focused | 00:09:17 | 0.1547 |
+| Code-focused | 00:10:05 | 0.1681 |
+| Balanced | 00:09:19 | 0.1553 |
+| **Total, completed SFT attempts** | **00:37:53** | **0.6314** |
 
-## Next experiment
-Investigate why the math-focused configuration improved Python Math while the code-focused configuration did not. Compare per-question outputs, consider repeated runs, and predeclare the next controlled SFT experiment.
+**Total exploration GPU-hours:** at least 0.6314, plus the unmeasured failed W&B attempt and any other unrecorded allocated time.
 
-## Handoff
-The SFT pipeline is operational. The best observed model is `20261202-achkrou-sft-math-a01`, with a final score of **10.2501%**.
-
-Complete independent provenance reviews and uncertainty analysis before making a statistically reliable improvement claim. Preserve the same pretrained starting checkpoint and official evaluation settings for further comparisons.
+## Next experiment and handoff
+The current best observed model is `20261202-achkrou-sft-math-a01` (10.2501%), checkpoint `model_000085.pt`. Complete verification of the balanced archive, scientific review of all variants, paired per-question error analysis, and a controlled repeat of the best configuration before further searching across mixture weights. Do not treat the current ranking as statistically established from single runs.

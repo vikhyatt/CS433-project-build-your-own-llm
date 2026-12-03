@@ -17,6 +17,8 @@ A baseline has been measured. See the linked raw evidence and analysis; independ
 | [20261202-achkrou-sft-math-a01](records/20261202-achkrou-sft-math-a01/review.md) | achkrou | sft | 20261202-achkrou-sft-control-a02 | executed / awaiting review | 10.2501 | 0.3523 | Math-focused mixture; +3.400 pp vs SFT control. |
 | [20261202-achkrou-sft-code-a01](records/20261202-achkrou-sft-code-a01/review.md) | achkrou | sft | 20261202-achkrou-sft-control-a02 | executed / awaiting review | 6.4245 | 0.3523 | Code-focused mixture; -0.426 pp vs SFT control. |
 
+| [20261202-achkrou-sft-balanced-a01](records/20261202-achkrou-sft-balanced-a01/review.md) | achkrou | sft | 20261202-achkrou-sft-math-a01 | executed / awaiting review | 7.0349 | 0.3523 | Balanced mixture; −3.215 pp vs math-focused control; review pending. |
+
 Append one linked row per attempt, including failures. Use `unknown` for missing
 metrics and `diagnostic` for partial evaluations. Keep all four subset scores,
 stage FLOPs, and selected checkpoint identity in the linked review. Add measured
