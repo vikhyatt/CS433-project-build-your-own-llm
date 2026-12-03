@@ -294,3 +294,9 @@ remains unlaunched pending user green light.
 |---|---|---|---|---|---|---|---|
 | [20261203-vagrawal-coverage-codeparent-01-smoke-a01](records/20261203-vagrawal-coverage-codeparent-01-smoke-a01/review.md) | vagrawal | smoke | diagnostic | executed / awaiting review | diagnostic only | tiny smoke only | Job5188405 completed5m36s; all stages exit0. |
 | [20261203-vagrawal-coverage-codeparent-01-sft-a01](records/20261203-vagrawal-coverage-codeparent-01-sft-a01/review.md) | vagrawal | SFT parent transfer | coverage768 | failed admission / awaiting review | unavailable | zero policy updates | Job5188406 rejected stale packing observer; faithful a02 regenerates proof. |
+
+Faithful a02 [retry receipt](launches/20261203-vagrawal-coverage-codeparent-02.json):
+smoke5188525 then SFT5188526 afterok,source610028f. New current-observer CPU
+packing replay is mandatory before policy updates and must match control
+exposure. Pinned31 SFT+9 recorder checks passed. Scientific settings unchanged;
+no quality result yet.

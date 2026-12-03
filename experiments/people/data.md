@@ -1,5 +1,10 @@
 # Data contributor summary
 
+**Faithful transfer retry queued:** [receipt](../launches/20261203-vagrawal-coverage-codeparent-02.json).
+Smoke5188525 and SFT5188526 afterok smoke, fresh runtime packing-proof gate,
+unchanged scientific settings.31 SFT+9 recorder checks passed on Kuma; GPU gates
+and model quality pending.
+
 **Transfer failure diagnosed:** smoke5188405 passed; policy5188406 failed
 input admission on stale packing-observer provenance before any policy updates.
 [Failure/retry](../SUMMARY.md#parent-transfer-failure-and-faithful-retry2026-12-03).

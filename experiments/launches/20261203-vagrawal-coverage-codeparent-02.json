@@ -1,0 +1,82 @@
+{
+  "submitted_at_utc": "2026-12-03T18:26:24.725390+00:00",
+  "source_commit": "610028f5f45f5e51bef227e39da139805d862eb7",
+  "account": "cs-433",
+  "partition": "l40s",
+  "qos": "academic",
+  "preflight_log": "/home/vagrawal/cs433-llm/launches/20261203-coverage-codeparent-02-preflight.log",
+  "pinned_environment_tests": {
+    "sft": 31,
+    "recorder": 9,
+    "status": "passed"
+  },
+  "write_fsync_probe": "passed",
+  "free_bytes": 116999015366656,
+  "free_inodes": 11582135,
+  "jobs": [
+    {
+      "kind": "smoke",
+      "job_id": "5188525",
+      "attempt_id": "20261203-vagrawal-coverage-codeparent-01-smoke-a02",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/coverage-codeparent-smoke-02",
+      "recipe": "configs/experiments/20261203-vagrawal-coverage-codeparent-02-smoke.json",
+      "script": "runs/kuma/train.sbatch",
+      "dependency": null,
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--export=ALL",
+        "--account=cs-433",
+        "--partition=l40s",
+        "--qos=academic",
+        "--job-name=llm-cpcover-smoke2",
+        "--time=01:00:00",
+        "runs/kuma/train.sbatch"
+      ],
+      "walltime": "01:00:00"
+    },
+    {
+      "kind": "codeparent768",
+      "job_id": "5188526",
+      "attempt_id": "20261203-vagrawal-coverage-codeparent-01-sft-a02",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/coverage-codeparent-sft-02",
+      "recipe": "configs/experiments/20261203-vagrawal-coverage-codeparent-02-sft.json",
+      "script": "runs/kuma/train.sbatch",
+      "dependency": "5188525",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--export=ALL",
+        "--account=cs-433",
+        "--partition=l40s",
+        "--qos=academic",
+        "--job-name=llm-cpcover-sft2",
+        "--time=03:00:00",
+        "--dependency=afterok:5188525",
+        "--kill-on-invalid-dep=yes",
+        "runs/kuma/train.sbatch"
+      ],
+      "walltime": "03:00:00"
+    }
+  ],
+  "scientific_result": "not yet available; one policy experiment plus diagnostic smoke",
+  "prior_exploration_checkpoint_lower_bound": {
+    "flops": 2.1134424336752443e+19,
+    "unique_policy_stage_runs": 31,
+    "method": "Sum maximum saved stage FLOPs per (stage, run, model_tag) across committed compact checkpoint metadata. Shared ancestor stages counted once. Smoke excluded. Failed unsaved work and missing records are not included; this is a lower bound, not total exploration consumption.",
+    "total_exploration_gpu_hours": "unknown; per-cohort receipts retained, no complete consolidated scheduler ledger"
+  },
+  "initial_queue": "       JOBID                     NAME        STATE       TIME NODELIST(REASON)\n     5188526         llm-cpcover-sft2      PENDING       0:00 (Dependency)\n     5188525       llm-cpcover-smoke2      PENDING       0:00 (Priority)\n",
+  "retry_of": "20261203-vagrawal-coverage-codeparent-01-sft-a01",
+  "first_live_check": {
+    "5188525": {
+      "state": "PENDING",
+      "reason": "Priority"
+    },
+    "5188526": {
+      "state": "PENDING",
+      "reason": "Dependency"
+    },
+    "policy_training_started": false
+  }
+}

@@ -406,3 +406,10 @@ source files, geometry, flags, selected final768 and80.3869%B. No new pretrainin
 Expected model-job allocation1.3–2.2GPUh including extra CPU replay/evaluation.
 31 SFT checks and9 recorder checks passed locally; a regression rejects stale
 observer identity and changed packed exposure. Runtime GPU gates pending.
+
+Retry submitted: [actual receipt](launches/20261203-vagrawal-coverage-codeparent-02.json),
+source610028f. Fresh smoke**5188525** initially PENDING Priority; SFT768
+**5188526** PENDING afterok smoke. Both cs-433/l40s/academic, separate immutable
+checkouts.31 SFT and9 recorder checks passed in the pinned Kuma environment;
+actual budget/expanded-command/storage/archive preflight passed. Fresh GPU
+smoke, runtime packing replay and policy results remain pending.
