@@ -73,5 +73,51 @@
     },
     "other_jobs": "PENDING Dependency",
     "policy_training_started": false
-  }
+  },
+  "status_checks": [
+    {
+      "checked_at_utc": "2026-12-03T16:04:12.821800+00:00",
+      "gates": {
+        "5187076": {
+          "state": "COMPLETED",
+          "elapsed": "00:08:38",
+          "exit_code": "0:0",
+          "all_stages_exit_zero": true
+        },
+        "5187077": {
+          "state": "COMPLETED",
+          "elapsed": "00:25:51",
+          "exit_code": "0:0",
+          "all_stages_exit_zero": true
+        }
+      },
+      "training": {
+        "5187078": {
+          "kind": "long1109",
+          "state": "RUNNING",
+          "step": 490,
+          "target_steps": 1109,
+          "latest_bpb": {
+            "step": 400,
+            "value": 0.3364
+          }
+        },
+        "5187079": {
+          "kind": "metacode768",
+          "state": "RUNNING",
+          "step": 77,
+          "target_steps": 768
+        },
+        "5187080": {
+          "kind": "tiny768",
+          "state": "RUNNING",
+          "step": 76,
+          "target_steps": 768
+        }
+      },
+      "all_policy_startup_admission_budget_and_flop_checks_passed": true,
+      "new_official_accuracy_results": false,
+      "new_submissions": false
+    }
+  ]
 }

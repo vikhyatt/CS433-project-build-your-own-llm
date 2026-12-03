@@ -6,6 +6,8 @@ Last updated: 2026-12-03. Baseline 20261130-vagrawal-baseline-04-baseline-a01 ha
 
 ## Current findings
 
+**Follow-up progress (2026-12-03):** [snapshot](../launches/20261203-vagrawal-sftfollow-01.json). Smoke5187076 and mixture prep5187077 completed/exit0:0; actual source-share/row-coverage audits passed. All policy input/budget/FLOP gates passed. Running: long5187078 at490/1109, MetaMath/Magicoder5187079 at77/768, TinyGSM5187080 at76/768. No final official accuracy yet; long bpb0.3364 at400 is diagnostic only. No new jobs submitted.
+
 **Follow-ups submitted (16:15CET,2026-12-03):** [receipt](../launches/20261203-vagrawal-sftfollow-01.json). Three independent same-base SFT jobs:1109 steps5187078 (~85%B), MetaMath/Magicoder7685187079 and TinyGSM7685187080 (~80.39%B). Fresh smoke5187076 gates all; prep/actual fractional-packing audit5187077 gates the two variants.35 tests passed locally and on Kuma, sealed long proof and expanded commands validated. Initially PENDING Priority/Dependency; no new quality result or scientific sign-off.
 
 **Three authorized follow-ups (2026-12-03):** [design/protocol](../studies/sft_followup_2026-12-03.md). Same original base5176 weights+optimizer for independent1109-step exact coverage mixture (~85%B) and two768-step MetaMath/Magicoder or TinyGSM variants (~80.39%B). Fresh smoke gates all; separate actual native fractional-mixture/physical-row audits gate the two variants. Unchanged native training/optimizer/evaluation and source fingerprints. Large source rows<=1, GSM/MBPP<=2. Not a resume of the zero-LR768 SFT policy; native horizon changes LR normalization. No result yet; independent review pending.

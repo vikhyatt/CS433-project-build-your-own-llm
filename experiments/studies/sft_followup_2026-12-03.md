@@ -156,3 +156,15 @@ No protected/native model/training/evaluation file or lock changed.
 First live check: smoke5187076 RUNNING4m38s onkl009; flops-small and actual
 d12 flops-baseline stages exit0, original end-to-end smoke in progress. Other
 four jobs remain PENDING Dependency; no policy updates or quality result claimed.
+
+## Gates completed; three policies training
+
+Live check2026-12-03: smoke5187076 COMPLETED8m38s/exit0:0, both FLOP gates
+and original smoke exit0. Mixture prep5187077 COMPLETED25m51s/exit0:0, fresh
+smoke admission and actual fractional-mixture packing/coverage audits exit0.
+All three policy startup input-admission, budget/detail and FLOP stages passed.
+Long5187078 at490/1109; MetaMath/Magicoder5187079 at77/768; TinyGSM5187080
+at76/768. All RUNNING, finite logged losses and roughly3.3s/update. Long native
+held-out bpb0.3364 at400 is a likelihood diagnostic, not downstream accuracy.
+No final evaluation JSON exists for any candidate at this snapshot. No new
+accuracy result, scientific sign-off, cancellation or relaunch is claimed.
