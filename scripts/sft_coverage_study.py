@@ -123,7 +123,7 @@ def recipe(kind, archive, output):
     write(output, rec)
 
 
-def check(kind, run_dir, *, design=None, mixture=MIXTURE, proof=None):
+def check(kind, run_dir, *, design=None, mixture=MIXTURE, proof=None, source_aliases=None):
     from nanochat.compute import ledger_from_meta
     run = Path(run_dir); steps, parent, pstep, _ = DESIGNS[kind] if design is None else design
     meta = read(run/'base/chatsft_checkpoints'/run.name/f'meta_{steps:06d}.json')
@@ -138,12 +138,14 @@ def check(kind, run_dir, *, design=None, mixture=MIXTURE, proof=None):
         raise ValueError('Actual horizon/batch/context mismatch')
     if meta['model_config'] != prior['model_config'] or meta['user_config']['mixture'] != mixture or meta['user_config']['load_optimizer'] != 1:
         raise ValueError('Model/mixture/optimizer policy drift')
-    fingerprints = {s:read(run/'base/data/sft'/s/'manifest.json')['fingerprint'] for s in LIMITS}
+    aliases = source_aliases or {}
+    limits = {aliases.get(s,s):n for s,n in LIMITS.items()}
+    fingerprints = {s:read(run/'base/data/sft'/s/'manifest.json')['fingerprint'] for s in limits}
     if after['stages'][-1]['data']['sft'] != fingerprints: raise ValueError('SFT ledger mismatch')
     if proof is None:
         proof = read(run/('metrics/coverage_allocation.json' if steps == 1109 else 'base/audit/coverage_allocation.json'))
     coverage = proof['packing'][str(steps)]['coverage']
-    if any(c['max_presentations'] > LIMITS[s] for s,c in coverage.items()): raise ValueError('Novelty policy failed')
+    if set(coverage)!=set(limits) or any(c['max_presentations'] > limits[s] for s,c in coverage.items()): raise ValueError('Novelty policy failed')
     log = (run/'logs/sft.log').read_text(); losses = re.findall(r'step (\d+) .*?\| loss: ([^ ]+)',log)
     if [int(s) for s,_ in losses] != list(range(1,steps+1)) or any(not math.isfinite(float(v)) for _,v in losses):
         raise ValueError('Missing/nonfinite updates')

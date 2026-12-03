@@ -1,22 +1,16 @@
 # Repository instructions for people and coding agents
 
-Current execution status: the authorized parent-transfer a02 completed all768
-updates and full638 evaluation (30.164835%). See `experiments/SUMMARY.md` and
-its completed review. Do not submit duplicate transfer jobs; diversity/difficulty
-studies still await explicit authorization. Original32.154762% reference remains.
-
-Latest authorized experiment (2026-12-03): exactly one **code-heavy30/20/20
-pretrained parent + new coverage-first SFT768** cross-cell, with a fresh smoke
-and no new data preparation or pretraining. Read
-`configs/studies/20261203-vagrawal-coverage-codeparent-02.json` and the authorized
-transfer section in `experiments/SUMMARY.md`. Preserve the32.15% control's exact
-SFT inputs, mixture, native training/optimizer flags and official evaluation;
-change only base5176 model/metadata/optimizer parent. The a01 admission failed
-before policy updates on stale observer provenance; a02 must regenerate the
-native CPU packing proof with the current observer and match control exposure.
-Retain the a01 failure and never reuse its attempt ID. Prior SFT policies are not
-ancestors. Structural-diversity and difficulty analysis are awaiting the user's
-green light; do not launch those studies or additional training.
+Latest authorization,2026-12-04: submit exactly three independent Magicoder-only
+SFT768 selection experiments: complete targets, AST-template diversity, and
+modestly simpler examples. Read `configs/studies/20261204-sft-selection-v1.json`
+and the latest section of `experiments/SUMMARY.md`. Use the original40/20/10
+base5176 and frozen32.154762% control; no new pretraining, RL, optimization,
+curriculum or combined filters. Retain whole source conversations unchanged.
+Shared fresh smoke and preparation must pass, including three current-observer
+native packing/source-share/row-novelty proofs. Large-source rows<=1 and
+GSM8K/MBPP<=2; fail before policy updates instead of silently changing thresholds,
+source shares or repetitions. Use new attempt IDs and immutable checkouts.
+The previous code-heavy parent transfer is complete30.164835%; do not repeat it.
 
 ## Start here
 
@@ -24,10 +18,8 @@ Read `experiments/SUMMARY.md` for the reconciled cross-study results and
 `experiments/controls/working_reference_v2.json` for the current operational
 comparison reference. Earlier chronological progress notes may be superseded by
 completed records. This reference is awaiting independent scientific review;
-it is not a replacement for the original measured baseline. The selection,
-diversity proposals in the summary are designs only, not authorization to
-submit new jobs. The single parent-transfer cross-cell is now explicitly authorized
-as described above.
+it is not a replacement for the original measured baseline. The three selection
+arms above are now explicitly authorized; other proposals remain designs only.
 
 Read `README.md`, `experiments/README.md`, the relevant owner's file in
 `experiments/people/`, and the control run's `experiments/records/<id>/review.md`

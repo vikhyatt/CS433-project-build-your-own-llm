@@ -464,3 +464,59 @@ correctness or true semantic difficulty. Skip an admission failure rather than
 repeat rows or silently loosen rules. No optimizer/pretraining/RL changes.
 Projected1–2GPUh per candidate after preparation, queue wait unknown. Saved
 parent and full-fit pool are available; no new training or data audit launched.
+
+## Authorized three-arm SFT selection batch,2026-12-04
+
+The user approved all three arms. [Frozen execution design](../configs/studies/20261204-sft-selection-v1.json),
+[preparation](../configs/experiments/20261204-vagrawal-selection-01-prep.json),
+[smoke](../configs/experiments/20261204-vagrawal-selection-01-smoke.json).
+The previous proposal section is historical; these three arms are authorized.
+
+| Arm | Candidate ID | Changed Magicoder pool |
+|---|---|---|
+| Complete targets | 20261204-vagrawal-complete-01-sft-a01 | Existing33993-row full-fit pool |
+| Structural diversity | 20261204-vagrawal-diverse-01-sft-a01 | Whole original training rows, AST-template round-robin to>=80% retained token mass |
+| Moderate complexity | 20261204-vagrawal-moderate-01-sft-a01 | Whole original training rows, predeclared complexity ordering to>=80% retained token mass |
+
+Both new selections retain all extraction/parse-unknown rows and rebuild distinct
+aliases through original `scripts.prepare_data`; no text edits, generated data,
+external teacher or model scoring. Standard dedup/decontamination/heldout remains
+mandatory. Train-only allowlists are hashed; the original internal holdout cannot
+enter these two selections. New selected-source holdouts can differ; do not
+compare bpb as if they were identical. Selection reports parser coverage, template
+concentration, tagged structures, token/target density and structural-score sums.
+These are proxies, not correctness, semantic uniqueness or gold task difficulty.
+
+All candidates restart from exact original40/20/10 base5176 model/metadata/
+optimizer and preserve other five source bytes, fixed tokenizer, all native SFT
+flags except resolved source epochs,768 updates, oneGPU bf16/SDPA/global512/
+micro32/context1024 and original full638/batch256/default solver. Final768 is
+preselected. Native epoch fractions change to preserve all occupied shares,
+including4.5131% Magicoder; exact shuffled rows/ordering can change. No curriculum
+or optimizer changes. Independent result review remains pending.
+
+Fresh provided smoke gates a recorded shared preparation: original training-only
+Magicoder profile/selection, standard-pipeline rebuild of the two new aliases,
+then three **fresh current-observer** native768 packing proofs. Reuse only the
+sealed retained-row-length cache for unchanged sources, with producer hash,
+source fingerprints and capacity sums checked. No stale packing proof is accepted.
+Fail before policy updates if capacity, source share, zero-supervision or novelty
+checks fail. There is no quiet repeat, shortened run or threshold change.
+
+Total per candidate2.4116069620021985e18 FLOPs=80.386899%B, including inherited
+pretraining2.100013061124391e18 and new SFT3.115939008778076e17;RL0,C_data0.
+Across three sibling runs, new policy work9.34781702633422848e17, not three times
+the inherited pretraining. Estimated1–2GPUh per model, shared smoke/prep0.5–1.5GPUh;
+queue time unknown. Prior recorded policy-stage checkpoint lower bound is
+2.144601823763025e19 FLOPs (saved compact metadata, shared parents counted once;
+excludes smoke and unsaved failed work). Complete exploration GPUh unknown.
+
+No protected/native source, tokenizer, model, optimizer, evaluation or dependency
+lock changes. New selection/orchestration helper and recorder allowlist; backward-
+compatible alias support in the existing execution-audit wrapper only. New tests
+cover independent feature/selection outcomes, unknown retention, deterministic
+permutation, token-mass rather than row threshold, preserved source text, alias
+mapping and exact control command/parent/evaluation invariants. Runtime smoke
+and packing are gates, not quality results. Model recipes are hash-pinned and
+committed in each private checkout after successful preparation, then expanded
+and checked before recorder execution. Online W&B mandatory; cs-433/l40s/academic.

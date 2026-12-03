@@ -1,0 +1,15 @@
+{
+  "comment": "Whole original training conversations selected by hash through the standard catalog pipeline; fresh heldouts, no caps or text changes. Full-fit alias already prepared and imported.",
+  "sft": {
+    "magicoder_diverse_full": {
+      "registry": "magicoder",
+      "filter": "scripts.sft_selection_study:keep_diversity",
+      "data_flops": 0
+    },
+    "magicoder_moderate_full": {
+      "registry": "magicoder",
+      "filter": "scripts.sft_selection_study:keep_moderate",
+      "data_flops": 0
+    }
+  }
+}

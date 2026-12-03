@@ -1,5 +1,11 @@
 # Data contributor summary
 
+**Three selection arms authorized,2026-12-04:** [design](../configs/studies/20261204-sft-selection-v1.json).
+Original40/20/10 parent + SFT768; independently complete, template-diverse and
+moderate-complexity Magicoder selection. Whole source texts, all other source
+bytes/occupied shares and native training/evaluation fixed. Fresh smoke and
+three current-observer native packing/novelty gates; no result yet.
+
 **Parent transfer completed:** [review](../records/20261203-vagrawal-coverage-codeparent-01-sft-a02/review.md).
 Job5188526 COMPLETED/0:0, all768 updates/full638, fresh packing proof and final
 audit passed. Overall30.164835% vs32.154762% control (-1.9899pp):
