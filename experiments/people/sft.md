@@ -1,5 +1,12 @@
 # SFT contributor summary
 
+**Parent transfer completed:** [review](../records/20261203-vagrawal-coverage-codeparent-01-sft-a02/review.md).
+Job5188526 COMPLETED/0:0, all768 updates/full638, fresh packing proof and final
+audit passed. Overall30.164835% vs32.154762% control (-1.9899pp):
+arithmetic22/200,GSM42/147,Python138/200,MBPP11/91.80.3869%B; no clear reason to
+replace original40/20/10 parent reference. Both archive anchors and67 compact
+hashes checked; independent review pending. No new jobs submitted.
+
 **Faithful transfer retry queued:** [receipt](../launches/20261203-vagrawal-coverage-codeparent-02.json).
 Smoke5188525 and SFT5188526 afterok smoke, fresh runtime packing-proof gate,
 unchanged scientific settings.31 SFT+9 recorder checks passed on Kuma; GPU gates

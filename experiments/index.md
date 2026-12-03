@@ -1,6 +1,6 @@
 # Shared experiment index
 
-Current cross-study view: **[all21 completed candidate designs](SUMMARY.md)**.
+Current cross-study view: **[all22 completed candidate designs](SUMMARY.md)**.
 Use [working reference v2](controls/working_reference_v2.json) for prospective
 comparisons: original40/20/10 base5176 + coverage-first SFT768,32.1548% overall.
 Original baseline and all failed attempts remain below; independent scientific
@@ -300,3 +300,10 @@ smoke5188525 then SFT5188526 afterok,source610028f. New current-observer CPU
 packing replay is mandatory before policy updates and must match control
 exposure. Pinned31 SFT+9 recorder checks passed. Scientific settings unchanged;
 no quality result yet.
+
+## Completed parent-transfer retry
+
+| Attempt / evidence | Owner | Track | Control | Execution / review | Final score (%) | C_total/B | Conclusion |
+|---|---|---|---|---|---|---|---|
+| [20261203-vagrawal-coverage-codeparent-01-smoke-a02](records/20261203-vagrawal-coverage-codeparent-01-smoke-a02/review.md) | vagrawal | smoke | diagnostic | executed / awaiting review | diagnostic only | N/A | Job5188525 completed5m21s, all stages0. |
+| [20261203-vagrawal-coverage-codeparent-01-sft-a02](records/20261203-vagrawal-coverage-codeparent-01-sft-a02/review.md) | vagrawal | SFT parent transfer | coverage76832.1548% | executed / awaiting review | 30.164835 | 0.803869 | All768 updates/full638 and fresh packing proof pass; -1.9899pp vs original parent; keep existing reference. |

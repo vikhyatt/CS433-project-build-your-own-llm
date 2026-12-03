@@ -78,5 +78,28 @@
       "reason": "Dependency"
     },
     "policy_training_started": false
+  },
+  "completion_check": {
+    "smoke": {
+      "job_id": "5188525",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:05:21"
+    },
+    "model": {
+      "job_id": "5188526",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "01:07:17",
+      "steps": 768,
+      "num_problems": 638,
+      "overall_percent": 30.164835164835164
+    },
+    "all_stages_exit_zero": true,
+    "fresh_packing_proof_matches_control": true,
+    "compact_indexed_hashes_checked": 67,
+    "remote_archive_anchors_verified": true,
+    "independent_review": "pending",
+    "no_relaunch": true
   }
 }

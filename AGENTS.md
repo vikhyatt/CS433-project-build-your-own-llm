@@ -1,5 +1,10 @@
 # Repository instructions for people and coding agents
 
+Current execution status: the authorized parent-transfer a02 completed all768
+updates and full638 evaluation (30.164835%). See `experiments/SUMMARY.md` and
+its completed review. Do not submit duplicate transfer jobs; diversity/difficulty
+studies still await explicit authorization. Original32.154762% reference remains.
+
 Latest authorized experiment (2026-12-03): exactly one **code-heavy30/20/20
 pretrained parent + new coverage-first SFT768** cross-cell, with a fresh smoke
 and no new data preparation or pretraining. Read

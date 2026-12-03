@@ -5,7 +5,7 @@ current cross-study dashboard; [attempt index](index.md) retains failures,
 smokes, preparation and chronological history. Detailed contributor accounts:
 [data](people/data.md), [pretraining](people/pretraining.md), [SFT](people/sft.md).
 
-These are **21 completed candidate designs**, not 21 independent replications.
+These are **22 completed candidate designs**, not 22 independent replications.
 Every row links official aggregate JSON for all 638 problems. Execution/evidence
 checks are distinct from scientific review: **independent review is pending**.
 Historical failures and recoveries remain in their original records; no failed
@@ -87,6 +87,7 @@ again for each sibling. Original JSON preserves exact FLOPs and family scores.
 | [70% parent + coverage 1109](records/20261203-vagrawal-sftlong-01-sft-a01/metrics/final.json) | 33/200 | 50/147 | 137/200 | 9/91 | **32.23** | 70.00 / 15.00 / 85.00 |
 | [More MetaMath/Magicoder 768](records/20261203-vagrawal-sftmetacode-01-sft-a01/metrics/final.json) | 27/200 | 50/147 | 130/200 | 11/91 | **31.15** | 70.00 / 10.39 / 80.39 |
 | [More TinyGSM 768](records/20261203-vagrawal-sfttiny-01-sft-a01/metrics/final.json) | 23/200 | 41/147 | 136/200 | 7/91 | **28.77** | 70.00 / 10.39 / 80.39 |
+| [Code-heavy parent + coverage 768](records/20261203-vagrawal-coverage-codeparent-01-sft-a02/metrics/final.json) | 22/200 | 42/147 | 138/200 | 11/91 | **30.16** | 70.00 / 10.39 / 80.39 |
 
 ## What the comparisons establish—and what they do not
 
@@ -107,8 +108,8 @@ again for each sibling. Original JSON preserves exact FLOPs and family scores.
    are not proof that either source is generally harmful.
 4. **Code modeling and code problem solving differ.** The code-heavy parent
    improved held-out code modeling, but its original SFT 85 and old balanced 768
-   did not improve overall task accuracy. Code-heavy+**new coverage768** is
-   still missing. Do not relabel the old25.94% cross-parent run as this test.
+   did not improve overall task accuracy. Code-heavy+**new coverage768** now scores30.16%, below32.15% original-parent
+   control. The old25.94% capped-pool result remains a separate experiment.
 5. **Completeness is unproven, with negative historical evidence.** Old whole-fit
    Magicoder scored25.04%, versus old balanced 768 25.95%; whole-fit chat24.90%.
    These were capped/repeated-pool treatments. Neither result proves the same
@@ -192,11 +193,11 @@ integration, unless full-fit has already become an evidence-supported v3 control
 | Parent | Old capped balanced 768 | New coverage768 |
 |---|---:|---:|
 | Original40/20/10 | 25.95% | **32.15% control** |
-| Code-heavy 30/20/20 | 25.94% | **Not run** |
+| Code-heavy 30/20/20 | 25.94% | **30.16% completed** |
 
-Import saved `20261202-vagrawal-codefocus-01-data-a01` base step 5176 weights,
-metadata and optimizer, then run exactly the new coverage768 procedure and source
-files. No additional pretraining and no resume of an old SFT policy. Same total
+Completed: imported saved `20261202-vagrawal-codefocus-01-data-a01` base step
+5176 weights, metadata and optimizer, then ran exactly the new coverage768
+procedure and source files. This cross-cell needs no further launch. No additional pretraining and no resume of an old SFT policy. Same total
 budget about 80.39%B. The changed factor is the pretraining parent, including its
 optimizer moments and documented CodeParrot replay. It tests whether the stronger
 SFT procedure unlocks capabilities not transferred by old SFT; it is not a pure
@@ -234,7 +235,7 @@ required gains, **not a forecast or a validation-example training target**.
 One extra MBPP pass changes overall by about 0.275pp, so small gains are noisy.
 
 Prioritize usable complete targets and functional diversity audits, alongside
-the inexpensive missing parent cross-cell. Test one factor at a time against the
+the now-completed parent cross-cell (30.16%, below control). Test one factor at a time against the
 same reference; report gains/losses on all four subsets, paired intervals and
 actual source/target-token exposure. Add a new evidence-supported combination
 only after individual studies. Do not promise 40% from any one selection rule.
@@ -413,3 +414,34 @@ source610028f. Fresh smoke**5188525** initially PENDING Priority; SFT768
 checkouts.31 SFT and9 recorder checks passed in the pinned Kuma environment;
 actual budget/expanded-command/storage/archive preflight passed. Fresh GPU
 smoke, runtime packing replay and policy results remain pending.
+
+## Completed coverage-first parent transfer,2026-12-03
+
+SFT job**5188526 COMPLETED/exit0:0**,elapsed1:07:17; fresh smoke5188525
+COMPLETED/exit0:0,5m21s. Every recorder stage exited0: fresh smoke, input
+admission, current-observer native packing proof, budget, actual d12 FLOP check,
+all768 SFT updates, full official638 evaluation and final execution audit.
+The fresh packing proof matched control exposure exactly. No relaunch required.
+
+Official final**30.164835%** versus32.154762% original-parent coverage768:
+**-1.989927 percentage points**. Arithmetic22/200(11%), GSM42/147(28.5714%),
+Python-math138/200(69%), MBPP11/91(12.0879%). Python-math improves+2pp, while
+math and MBPP regress; aggregate code40.543956% is nearly unchanged versus
+40.642857% control. Math family19.785714%. This single-parent comparison does
+not show a benefit for the code-heavy parent. Keep working_reference_v2 fixed;
+no fresh paired uncertainty audit or training replicate was run in this check.
+
+Selected final768 SHA256
+`eb0160266a823bef1daf40c30f770a5412722017589601fef5586afc09ecdb98`.
+Pretraining2.100013061124391e18 + SFT3.115939008778076e17 =
+2.4116069620021985e18 FLOPs (**80.386899%B**); RL0,C_data0. Exact native
+geometry/batches, loaded optimizer, bf16/SDPA/world1 and source/ancestor
+fingerprints checked.67 compact indexed hashes across smoke/model checked on
+Kuma and locally; both remote destination artifact-index anchors match exported
+locators. Raw weight binaries/outputs were not downloaded or rehashed locally.
+Scratch remains user-authorized temporary retention, not durable backup.
+Independent scientific review pending.
+
+[Model review](records/20261203-vagrawal-coverage-codeparent-01-sft-a02/review.md),
+[official JSON](records/20261203-vagrawal-coverage-codeparent-01-sft-a02/metrics/final.json),
+[W&B](https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-experiments/runs/h4z4vlgx).
