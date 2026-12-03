@@ -1,0 +1,449 @@
+{
+  "version": 1,
+  "id": "20261203-vagrawal-coverage90-01-sft-a01",
+  "recipe": {
+    "version": 1,
+    "owner": "vagrawal",
+    "track": "integration",
+    "control": "20261202-vagrawal-scale90-01-integration-a03",
+    "selection_rule": "Predeclared final SFT step1109, all638 official problems, original solver/defaults/oneGPU/batch256. Retain failures and raw outputs; independent scientific review pending.",
+    "hypothesis": "Coverage-first correction at matched parent and SFT compute: expand all eligible catalog rows before large-source repetition.",
+    "changes": [
+      "User2026-12-03 prioritizes unique coverage and accepts changed proportions. Six uncapped standard catalog pools; GSM/MBPP at most2 presentations per row, all four larger sources at most1. Native shuffle/packing/training/evaluation unchanged.",
+      "Same immutable pretraining model/optimizer and same final horizon as the paired old exposure run. Scale90 reuses its saved base5545; no extra pretraining and no old SFT policy weights.",
+      "Source proportions intentionally change with uncapped pool sizes; actual occupied/supervised shares and packed unique/repeated rows are recorded. This jointly changes quantity/mixture/repetition, not an isolated optimizer or duration contrast.",
+      "Mandatory fresh smoke, full-catalog profile, actual native CPU packing/novelty gate, budget and FLOP checks. Fail closed if finite unique pool cannot sustain the requested horizon."
+    ],
+    "inputs": [
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/data/sft",
+        "destination": "data/sft",
+        "sha256": "d9c362e6971b3e25e731a55735984550941b73bd15fa0584039394f8f552b999",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/tokenizer",
+        "destination": "tokenizer",
+        "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/metrics/catalog_capacity.json",
+        "destination": "audit/catalog_capacity.json",
+        "sha256": "9d9396ff1c5f0b36f83f435b3e0704f53cd5c074fec0f2bb48b838f9ad5da583",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/metrics/coverage_allocation.json",
+        "destination": "audit/coverage_allocation.json",
+        "sha256": "0ce73846ee01817d9b3ed70675b3e756eef18c6a90001880400ff0930f72ce11",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261202-vagrawal-scale90-01-integration-a03/base/base_checkpoints/20261202-vagrawal-scale90-01-integration-a03/model_005545.pt",
+        "destination": "base_checkpoints/20261202-vagrawal-scale90-01-integration-a03/model_005545.pt",
+        "sha256": "a4c0f2e7eb933f5c8504ac471ca0b40fb55637dc33b0d468f9cf4d5912c75a9e",
+        "producer_run": "20261202-vagrawal-scale90-01-integration-a03",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261202-vagrawal-scale90-01-integration-a03"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261202-vagrawal-scale90-01-integration-a03/base/base_checkpoints/20261202-vagrawal-scale90-01-integration-a03/meta_005545.json",
+        "destination": "base_checkpoints/20261202-vagrawal-scale90-01-integration-a03/meta_005545.json",
+        "sha256": "32175931c11743051c443f21795eeb1dbff7e9761e85873d387fafdf44fc6098",
+        "producer_run": "20261202-vagrawal-scale90-01-integration-a03",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261202-vagrawal-scale90-01-integration-a03"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261202-vagrawal-scale90-01-integration-a03/base/base_checkpoints/20261202-vagrawal-scale90-01-integration-a03/optim_005545_rank0.pt",
+        "destination": "base_checkpoints/20261202-vagrawal-scale90-01-integration-a03/optim_005545_rank0.pt",
+        "sha256": "253f8d5eece353b2a461aa82b59ac009ac9bca0c6b4adb34fd00c025762fd395",
+        "producer_run": "20261202-vagrawal-scale90-01-integration-a03",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261202-vagrawal-scale90-01-integration-a03"
+      }
+    ],
+    "stages": [
+      {
+        "name": "long-coverage-admission",
+        "module": "scripts.sft_coverage_study",
+        "distributed": false,
+        "args": [
+          "audit",
+          "--profile={base_dir}/audit/catalog_capacity.json",
+          "--steps=1109",
+          "--output={run_dir}/metrics/coverage_allocation.json"
+        ]
+      },
+      {
+        "name": "budget",
+        "module": "scripts.experiment_budget",
+        "distributed": false,
+        "args": [
+          "--plan=configs/plans/20261202-scale90-v1.json"
+        ]
+      },
+      {
+        "name": "budget-detail",
+        "module": "scripts.plan_budget",
+        "distributed": false,
+        "args": [
+          "--plan=configs/plans/20261202-scale90-v1.json"
+        ]
+      },
+      {
+        "name": "flops",
+        "module": "scripts.check_flops",
+        "distributed": false,
+        "args": [
+          "--depth=12",
+          "--aspect-ratio=64",
+          "--head-dim=128",
+          "--max-seq-len=1024",
+          "--window-pattern=L"
+        ]
+      },
+      {
+        "name": "sft",
+        "module": "scripts.chat_sft",
+        "distributed": true,
+        "args": [
+          "--source=base",
+          "--model-tag=20261202-vagrawal-scale90-01-integration-a03",
+          "--model-step=5545",
+          "--output-tag={run_id}",
+          "--load-optimizer=1",
+          "--mixture=gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1",
+          "--num-iterations=1109",
+          "--max-seq-len=1024",
+          "--batch-size=512",
+          "--device-batch-size=32",
+          "--embedding-lr=0.3",
+          "--unembedding-lr=0.008",
+          "--matrix-lr=0.02",
+          "--init-lr-frac=0.8",
+          "--warmup-ratio=0.0",
+          "--warmdown-ratio=0.5",
+          "--final-lr-frac=0.0",
+          "--eval-every=200",
+          "--eval-tokens=5242880",
+          "--val-every=0",
+          "--val-max-problems=400",
+          "--val-suite=data/val",
+          "--save-every=25",
+          "--device-type=cuda",
+          "--run={run_id}-sft"
+        ]
+      },
+      {
+        "name": "evaluate",
+        "module": "scripts.evaluate",
+        "distributed": false,
+        "args": [
+          "--model=sft:{run_id}",
+          "--suite=data/val",
+          "--families=math,code",
+          "--max-problems=-1",
+          "--batch-size=256",
+          "--data-flops=0",
+          "--device-type=cuda",
+          "--output={run_dir}/metrics/final.json",
+          "--save-outputs={run_dir}/metrics/final_outputs.jsonl"
+        ]
+      },
+      {
+        "name": "execution-audit",
+        "module": "scripts.sft_coverage_study",
+        "distributed": false,
+        "args": [
+          "check",
+          "--kind=scale90",
+          "--run-dir={run_dir}"
+        ]
+      }
+    ]
+  },
+  "commands": [
+    {
+      "name": "long-coverage-admission",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.sft_coverage_study",
+        "audit",
+        "--profile=/scratch/vagrawal/cs433-llm/attempts/20261203-vagrawal-coverage90-01-sft-a01/base/audit/catalog_capacity.json",
+        "--steps=1109",
+        "--output=/scratch/vagrawal/cs433-llm/attempts/20261203-vagrawal-coverage90-01-sft-a01/metrics/coverage_allocation.json"
+      ]
+    },
+    {
+      "name": "budget",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.experiment_budget",
+        "--plan=configs/plans/20261202-scale90-v1.json"
+      ]
+    },
+    {
+      "name": "budget-detail",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.plan_budget",
+        "--plan=configs/plans/20261202-scale90-v1.json"
+      ]
+    },
+    {
+      "name": "flops",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.check_flops",
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "sft",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.chat_sft",
+        "--source=base",
+        "--model-tag=20261202-vagrawal-scale90-01-integration-a03",
+        "--model-step=5545",
+        "--output-tag=20261203-vagrawal-coverage90-01-sft-a01",
+        "--load-optimizer=1",
+        "--mixture=gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1",
+        "--num-iterations=1109",
+        "--max-seq-len=1024",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--init-lr-frac=0.8",
+        "--warmup-ratio=0.0",
+        "--warmdown-ratio=0.5",
+        "--final-lr-frac=0.0",
+        "--eval-every=200",
+        "--eval-tokens=5242880",
+        "--val-every=0",
+        "--val-max-problems=400",
+        "--val-suite=data/val",
+        "--save-every=25",
+        "--device-type=cuda",
+        "--run=20261203-vagrawal-coverage90-01-sft-a01-sft"
+      ]
+    },
+    {
+      "name": "evaluate",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.evaluate",
+        "--model=sft:20261203-vagrawal-coverage90-01-sft-a01",
+        "--suite=data/val",
+        "--families=math,code",
+        "--max-problems=-1",
+        "--batch-size=256",
+        "--data-flops=0",
+        "--device-type=cuda",
+        "--output=/scratch/vagrawal/cs433-llm/attempts/20261203-vagrawal-coverage90-01-sft-a01/metrics/final.json",
+        "--save-outputs=/scratch/vagrawal/cs433-llm/attempts/20261203-vagrawal-coverage90-01-sft-a01/metrics/final_outputs.jsonl"
+      ]
+    },
+    {
+      "name": "execution-audit",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.sft_coverage_study",
+        "check",
+        "--kind=scale90",
+        "--run-dir=/scratch/vagrawal/cs433-llm/attempts/20261203-vagrawal-coverage90-01-sft-a01"
+      ]
+    }
+  ],
+  "commit": "41d8a1600f586b349dc63b048c659cdbcbae9d8d",
+  "started_at": "2026-12-03T11:50:46+00:00",
+  "status": "executed",
+  "python": "3.10.21 (main, Sep 29 2026, 14:59:52) [Clang 22.1.3 ]",
+  "executable": "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+  "platform": "Linux-5.14.0-427.42.1.el9_4.x86_64-x86_64-with-glibc2.34",
+  "host": "kl013",
+  "nproc": 1,
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "WANDB_MODE": "online",
+    "WANDB_RUN_GROUP": "20261203-vagrawal-coverage90-01-sft-a01",
+    "WANDB_DIR": "/home/vagrawal/cs433-llm/telemetry/20261203-vagrawal-coverage90-01-sft-a01",
+    "SLURM_JOB_ID": "5185046",
+    "SLURM_JOB_NODELIST": "kl013",
+    "SLURM_JOB_ACCOUNT": "cs-433",
+    "SLURM_JOB_PARTITION": "l40s",
+    "SLURM_CPUS_PER_TASK": "8",
+    "SLURM_JOB_QOS": "academic",
+    "PYTHONUNBUFFERED": "1",
+    "HF_HOME": "/scratch/vagrawal/cs433-llm/cache/huggingface",
+    "UV_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/uv",
+    "UV_PROJECT_ENVIRONMENT": "/home/vagrawal/cs433-llm/environment/.venv",
+    "KUMA_HOME_ROOT": "/home/vagrawal/cs433-llm",
+    "KUMA_RUN_ROOT": "/scratch/vagrawal/cs433-llm",
+    "KUMA_ARCHIVE_ROOT": "/scratch/vagrawal/cs433-llm/archives",
+    "KUMA_ARCHIVE_POLICY": "scratch",
+    "KUMA_QUOTA_SNAPSHOT": "/home/vagrawal/cs433-llm/storage/home-quota.json",
+    "TORCHINDUCTOR_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/torchinductor",
+    "TRITON_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/triton",
+    "CUDA_CACHE_PATH": "/scratch/vagrawal/cs433-llm/cache/cuda",
+    "XDG_CACHE_HOME": "/scratch/vagrawal/cs433-llm/cache/xdg",
+    "WANDB_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/wandb",
+    "WANDB_DATA_DIR": "/scratch/vagrawal/cs433-llm/cache/wandb-data",
+    "TMPDIR": "/scratch/vagrawal/cs433-llm/tmp",
+    "UV_LINK_MODE": "copy"
+  },
+  "base_dir": "/scratch/vagrawal/cs433-llm/attempts/20261203-vagrawal-coverage90-01-sft-a01/base",
+  "stages": [
+    {
+      "name": "long-coverage-admission",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.sft_coverage_study",
+        "audit",
+        "--profile=/scratch/vagrawal/cs433-llm/attempts/20261203-vagrawal-coverage90-01-sft-a01/base/audit/catalog_capacity.json",
+        "--steps=1109",
+        "--output=/scratch/vagrawal/cs433-llm/attempts/20261203-vagrawal-coverage90-01-sft-a01/metrics/coverage_allocation.json"
+      ],
+      "started_at": "2026-12-03T11:51:36+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-03T12:04:30+00:00",
+      "seconds": 773.5912785979453
+    },
+    {
+      "name": "budget",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.experiment_budget",
+        "--plan=configs/plans/20261202-scale90-v1.json"
+      ],
+      "started_at": "2026-12-03T12:04:30+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-03T12:06:14+00:00",
+      "seconds": 104.01761184702627
+    },
+    {
+      "name": "budget-detail",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.plan_budget",
+        "--plan=configs/plans/20261202-scale90-v1.json"
+      ],
+      "started_at": "2026-12-03T12:06:14+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-03T12:06:18+00:00",
+      "seconds": 4.543223082786426
+    },
+    {
+      "name": "flops",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.check_flops",
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ],
+      "started_at": "2026-12-03T12:06:18+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-03T12:06:34+00:00",
+      "seconds": 15.917638683924451
+    },
+    {
+      "name": "sft",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.chat_sft",
+        "--source=base",
+        "--model-tag=20261202-vagrawal-scale90-01-integration-a03",
+        "--model-step=5545",
+        "--output-tag=20261203-vagrawal-coverage90-01-sft-a01",
+        "--load-optimizer=1",
+        "--mixture=gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1",
+        "--num-iterations=1109",
+        "--max-seq-len=1024",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--init-lr-frac=0.8",
+        "--warmup-ratio=0.0",
+        "--warmdown-ratio=0.5",
+        "--final-lr-frac=0.0",
+        "--eval-every=200",
+        "--eval-tokens=5242880",
+        "--val-every=0",
+        "--val-max-problems=400",
+        "--val-suite=data/val",
+        "--save-every=25",
+        "--device-type=cuda",
+        "--run=20261203-vagrawal-coverage90-01-sft-a01-sft"
+      ],
+      "started_at": "2026-12-03T12:06:34+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-03T13:13:08+00:00",
+      "seconds": 3993.673030422069
+    },
+    {
+      "name": "evaluate",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.evaluate",
+        "--model=sft:20261203-vagrawal-coverage90-01-sft-a01",
+        "--suite=data/val",
+        "--families=math,code",
+        "--max-problems=-1",
+        "--batch-size=256",
+        "--data-flops=0",
+        "--device-type=cuda",
+        "--output=/scratch/vagrawal/cs433-llm/attempts/20261203-vagrawal-coverage90-01-sft-a01/metrics/final.json",
+        "--save-outputs=/scratch/vagrawal/cs433-llm/attempts/20261203-vagrawal-coverage90-01-sft-a01/metrics/final_outputs.jsonl"
+      ],
+      "started_at": "2026-12-03T13:13:08+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-03T13:14:59+00:00",
+      "seconds": 111.09033771092072
+    },
+    {
+      "name": "execution-audit",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.sft_coverage_study",
+        "check",
+        "--kind=scale90",
+        "--run-dir=/scratch/vagrawal/cs433-llm/attempts/20261203-vagrawal-coverage90-01-sft-a01"
+      ],
+      "started_at": "2026-12-03T13:14:59+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-03T13:15:00+00:00",
+      "seconds": 0.7497913048136979
+    }
+  ],
+  "finished_at": "2026-12-03T13:15:04+00:00"
+}

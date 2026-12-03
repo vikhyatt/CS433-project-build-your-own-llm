@@ -1,0 +1,304 @@
+{
+  "sources": {
+    "gsm8k_full": {
+      "counts": {
+        "documents": 7100,
+        "retained_tokens": 1260993,
+        "retained_supervised": 740907,
+        "full_supervised": 740907,
+        "truncated_documents": 0,
+        "zero_retained_supervised": 0
+      },
+      "source_fingerprint": "4c3b4ec36023113555c862109f80c7e4e7dc9ee8f42d6828ecbfe9d9a128e7f7",
+      "registry": "gsm8k",
+      "source_spec": {
+        "registry": "gsm8k",
+        "data_flops": 0
+      },
+      "pipeline_counts": {
+        "raw": 7473,
+        "empty": 0,
+        "filtered": 0,
+        "duplicates": 0,
+        "contaminated": 0,
+        "train": 7100,
+        "val": 373
+      },
+      "train_jsonl_sha256": "7ff2337ba0f8be1bf39b094031250468a7850dcf8ca030a04e5e2b53ceb8bf78",
+      "val_jsonl_sha256": "5f9f9bb4eff05d85dbe396e9be0eb14fa5a0ea9f692297470e28964f4631e340",
+      "full_catalog_required": true,
+      "code_ast_profiled": false,
+      "retained_token_fraction_from_truncated": 0.0,
+      "retained_supervised_fraction_from_truncated": 0.0,
+      "import_counts": [],
+      "call_counts": [],
+      "literal_normalized_ast_templates": 0,
+      "largest_template_count": 0
+    },
+    "mbpp_full": {
+      "counts": {
+        "documents": 446,
+        "retained_tokens": 71360,
+        "retained_supervised": 43184,
+        "full_supervised": 43184,
+        "truncated_documents": 0,
+        "zero_retained_supervised": 0
+      },
+      "source_fingerprint": "4babcd09c4df9607b7f415c08bc08310cb47fe8a2f97815b0b553ba5f28f5d25",
+      "registry": "mbpp",
+      "source_spec": {
+        "registry": "mbpp",
+        "data_flops": 0
+      },
+      "pipeline_counts": {
+        "raw": 474,
+        "empty": 0,
+        "filtered": 0,
+        "duplicates": 0,
+        "contaminated": 5,
+        "train": 446,
+        "val": 23
+      },
+      "train_jsonl_sha256": "957ca1bd5c80aba6d56c7d413de8cd86c2ed11bf78cec74676ac80b4112a127f",
+      "val_jsonl_sha256": "7d5b25e80297e5db13fcc717cbdaa2d65b140bdcc8a6bfb44daddca04a715d28",
+      "full_catalog_required": true,
+      "code_ast_profiled": false,
+      "retained_token_fraction_from_truncated": 0.0,
+      "retained_supervised_fraction_from_truncated": 0.0,
+      "import_counts": [],
+      "call_counts": [],
+      "literal_normalized_ast_templates": 0,
+      "largest_template_count": 0
+    },
+    "tinygsm_full": {
+      "counts": {
+        "documents": 679132,
+        "retained_tokens": 164697713,
+        "retained_supervised": 117151483,
+        "full_supervised": 117158867,
+        "truncated_documents": 31,
+        "zero_retained_supervised": 0,
+        "retained_tokens_from_truncated": 31775,
+        "supervised_from_truncated": 25513,
+        "cut_inside_supervised_assistant_span": 31,
+        "supervised_from_partial_assistant_conversations": 25513
+      },
+      "source_fingerprint": "3fadca75e4abdb70c49313a40390ee95c67e384f1d815eae7cd1910e932b1711",
+      "registry": "tinygsm",
+      "source_spec": {
+        "registry": "tinygsm",
+        "data_flops": 0
+      },
+      "pipeline_counts": {
+        "raw": 696830,
+        "empty": 0,
+        "filtered": 0,
+        "duplicates": 17197,
+        "contaminated": 1,
+        "train": 679132,
+        "val": 500
+      },
+      "train_jsonl_sha256": "12872c5e40092ebaf5453f8e36d6a3a96c00ee7920d53a9a7dba3c40f535412a",
+      "val_jsonl_sha256": "da46997db666c8cad27fd34419066700950c343d2733186bc30389604fb22e9a",
+      "full_catalog_required": true,
+      "code_ast_profiled": false,
+      "retained_token_fraction_from_truncated": 0.0001929292120771586,
+      "retained_supervised_fraction_from_truncated": 0.00021777786628616558,
+      "import_counts": [],
+      "call_counts": [],
+      "literal_normalized_ast_templates": 0,
+      "largest_template_count": 0
+    },
+    "metamathqa_full": {
+      "counts": {
+        "documents": 233209,
+        "retained_tokens": 52850589,
+        "retained_supervised": 37606618,
+        "full_supervised": 37606706,
+        "truncated_documents": 1,
+        "zero_retained_supervised": 0,
+        "retained_tokens_from_truncated": 1025,
+        "supervised_from_truncated": 903,
+        "cut_inside_supervised_assistant_span": 1,
+        "supervised_from_partial_assistant_conversations": 903
+      },
+      "source_fingerprint": "bfe4304281d23f67b8b4cc98de471de944141767641584cffcebfa4cb47df6b6",
+      "registry": "metamathqa",
+      "source_spec": {
+        "registry": "metamathqa",
+        "data_flops": 0
+      },
+      "pipeline_counts": {
+        "raw": 240000,
+        "empty": 0,
+        "filtered": 0,
+        "duplicates": 6291,
+        "contaminated": 0,
+        "train": 233209,
+        "val": 500
+      },
+      "train_jsonl_sha256": "053bb6223df99f866fe15eb55972d0c3043415f5ffd0faa299bde17e3fc23202",
+      "val_jsonl_sha256": "21628c6932eca87c4275a75ebe84c8943445207c50fdc0521fdef15188c86e89",
+      "full_catalog_required": true,
+      "code_ast_profiled": false,
+      "retained_token_fraction_from_truncated": 1.9394296627422638e-05,
+      "retained_supervised_fraction_from_truncated": 2.4011731126686267e-05,
+      "import_counts": [],
+      "call_counts": [],
+      "literal_normalized_ast_templates": 0,
+      "largest_template_count": 0
+    },
+    "magicoder_full": {
+      "counts": {
+        "documents": 37784,
+        "retained_tokens": 25787904,
+        "retained_supervised": 12998982,
+        "full_supervised": 13769660,
+        "truncated_documents": 3744,
+        "zero_retained_supervised": 112,
+        "retained_tokens_from_truncated": 3837600,
+        "supervised_from_truncated": 1829355,
+        "cut_inside_supervised_assistant_span": 3632,
+        "supervised_from_partial_assistant_conversations": 1829355
+      },
+      "source_fingerprint": "41a05bfec644648c2c659a3b3457591f6f95a4fc7688621fd078e02889a723bc",
+      "registry": "magicoder",
+      "source_spec": {
+        "registry": "magicoder",
+        "data_flops": 0
+      },
+      "pipeline_counts": {
+        "raw": 38284,
+        "empty": 0,
+        "filtered": 0,
+        "duplicates": 0,
+        "contaminated": 0,
+        "train": 37784,
+        "val": 500
+      },
+      "train_jsonl_sha256": "45f7aa4cbdb248eb71207e59bfae6e1b702879ea8346bb99284aae3e1b9a0442",
+      "val_jsonl_sha256": "1cdbda6dce83eccd947481842d7777cb3acb76b771f58ec0a19d41bcd874d356",
+      "full_catalog_required": true,
+      "code_ast_profiled": false,
+      "retained_token_fraction_from_truncated": 0.1488139555661445,
+      "retained_supervised_fraction_from_truncated": 0.14073063567593216,
+      "import_counts": [],
+      "call_counts": [],
+      "literal_normalized_ast_templates": 0,
+      "largest_template_count": 0
+    },
+    "smoltalk_full": {
+      "counts": {
+        "documents": 459707,
+        "retained_tokens": 328572695,
+        "retained_supervised": 258076680,
+        "full_supervised": 308797548,
+        "truncated_documents": 193928,
+        "zero_retained_supervised": 6128,
+        "retained_tokens_from_truncated": 198776200,
+        "supervised_from_truncated": 164609957,
+        "cut_inside_supervised_assistant_span": 180524,
+        "supervised_from_partial_assistant_conversations": 159200559
+      },
+      "source_fingerprint": "ed33288a6cb6968d88763fadb919e94e43e6d9b76f420f84ade811ce5ae72b53",
+      "registry": "smoltalk",
+      "source_spec": {
+        "registry": "smoltalk",
+        "data_flops": 0
+      },
+      "pipeline_counts": {
+        "raw": 460341,
+        "empty": 0,
+        "filtered": 0,
+        "duplicates": 129,
+        "contaminated": 5,
+        "train": 459707,
+        "val": 500
+      },
+      "train_jsonl_sha256": "bf2212bbf3558becc07bae8c6ec6808e990007255e933e4ab91954c5e60f66de",
+      "val_jsonl_sha256": "7f84e27eccf6b7fc8cbb8e8d3d02ce03e1eef7c6ecaa5c6a0445f9899a5be94e",
+      "full_catalog_required": true,
+      "code_ast_profiled": false,
+      "retained_token_fraction_from_truncated": 0.604968711718422,
+      "retained_supervised_fraction_from_truncated": 0.6378335190920776,
+      "import_counts": [],
+      "call_counts": [],
+      "literal_normalized_ast_templates": 0,
+      "largest_template_count": 0
+    },
+    "magicoder_complete_full": {
+      "counts": {
+        "documents": 33993,
+        "retained_tokens": 21913080,
+        "retained_supervised": 11150132,
+        "full_supervised": 11150132,
+        "truncated_documents": 0,
+        "zero_retained_supervised": 0
+      },
+      "source_fingerprint": "c5802381fcb2fc3fa26542261f1bea81d966dfaf528c065ace123d05943858df",
+      "registry": "magicoder",
+      "source_spec": {
+        "registry": "magicoder",
+        "filter": "scripts.sft_quality_study:complete_conversation",
+        "data_flops": 0
+      },
+      "pipeline_counts": {
+        "raw": 38284,
+        "empty": 0,
+        "filtered": 3791,
+        "duplicates": 0,
+        "contaminated": 0,
+        "train": 33993,
+        "val": 500
+      },
+      "train_jsonl_sha256": "cc0ebac54c6ebd9b8db0718973e304cb222260a9b32e44129ac5b363074f4ad6",
+      "val_jsonl_sha256": "177ffcd724da90986d55e611da2483ae5e843690bf2464a71ddf6f49c5ec8ca1",
+      "full_catalog_required": true,
+      "code_ast_profiled": false,
+      "retained_token_fraction_from_truncated": 0.0,
+      "retained_supervised_fraction_from_truncated": 0.0,
+      "import_counts": [],
+      "call_counts": [],
+      "literal_normalized_ast_templates": 0,
+      "largest_template_count": 0
+    },
+    "smoltalk_complete_full": {
+      "counts": {
+        "documents": 265304,
+        "retained_tokens": 129656764,
+        "retained_supervised": 93371106,
+        "full_supervised": 93371106,
+        "truncated_documents": 0,
+        "zero_retained_supervised": 0
+      },
+      "source_fingerprint": "87ee1480be0805b7509e29fc1bf7680108d06434a99ce615aaf1898ffede7f76",
+      "registry": "smoltalk",
+      "source_spec": {
+        "registry": "smoltalk",
+        "filter": "scripts.sft_quality_study:complete_conversation",
+        "data_flops": 0
+      },
+      "pipeline_counts": {
+        "raw": 460341,
+        "empty": 0,
+        "filtered": 194407,
+        "duplicates": 129,
+        "contaminated": 1,
+        "train": 265304,
+        "val": 500
+      },
+      "train_jsonl_sha256": "4732b5fc49618a14d8b58cfcbf5467d316633173758fca4032e623741bfcae76",
+      "val_jsonl_sha256": "c9e6916b54a56bf667a45d74b088161632bee90dfce01a7d8c98723016a0f486",
+      "full_catalog_required": true,
+      "code_ast_profiled": false,
+      "retained_token_fraction_from_truncated": 0.0,
+      "retained_supervised_fraction_from_truncated": 0.0,
+      "import_counts": [],
+      "call_counts": [],
+      "literal_normalized_ast_templates": 0,
+      "largest_template_count": 0
+    }
+  },
+  "tokenizer_sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+  "limits": "Unique-source pool audit, not realized stream weights or loss attribution. Long conversations are not inherently low-quality; truncation is a different issue. AST extraction uses first fenced block or whole assistant text; failures can be prose/multiple blocks. Imports can be valid standard library. Template counts are a lexical/AST proxy, not semantic duplicates. No generated program was executed and no source text changed."
+}

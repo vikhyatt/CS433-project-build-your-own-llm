@@ -1,0 +1,254 @@
+{
+  "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1",
+  "presentation_limits": {
+    "gsm8k_full": 2,
+    "mbpp_full": 2,
+    "tinygsm_full": 1,
+    "metamathqa_full": 1,
+    "magicoder_full": 1,
+    "smoltalk_full": 1
+  },
+  "packing": {
+    "384": {
+      "totals": {
+        "compute_positions": 201326592,
+        "supervised_positions": 146641968,
+        "padding_positions": 4328966
+      },
+      "per_source": {
+        "smoltalk_full": {
+          "conversations": 157535,
+          "target_positions": 112592661,
+          "supervised_positions": 88499585
+        },
+        "magicoder_full": {
+          "conversations": 13113,
+          "target_positions": 8970291,
+          "supervised_positions": 4541714
+        },
+        "tinygsm_full": {
+          "conversations": 232877,
+          "target_positions": 56441630,
+          "supervised_positions": 40187972
+        },
+        "metamathqa_full": {
+          "conversations": 79925,
+          "target_positions": 18101151,
+          "supervised_positions": 12887416
+        },
+        "gsm8k_full": {
+          "conversations": 4808,
+          "target_positions": 848253,
+          "supervised_positions": 498734
+        },
+        "mbpp_full": {
+          "conversations": 277,
+          "target_positions": 43640,
+          "supervised_positions": 26547
+        }
+      },
+      "occupied_position_shares": {
+        "gsm8k_full": 0.00430590468130819,
+        "mbpp_full": 0.00022152551219069007,
+        "tinygsm_full": 0.2865091886944871,
+        "metamathqa_full": 0.09188512251411599,
+        "magicoder_full": 0.0455350208128904,
+        "smoltalk_full": 0.5715432377850076
+      },
+      "coverage": {
+        "gsm8k_full": {
+          "unique_rows": 4006,
+          "presentations": 4808,
+          "repeated_presentations": 802,
+          "max_presentations": 2,
+          "first_repeat": {
+            "step": 15,
+            "unique_rows_so_far": 194
+          },
+          "limit": 2,
+          "eligible_pool_rows": 7100,
+          "pool_coverage_fraction": 0.5642253521126761
+        },
+        "mbpp_full": {
+          "unique_rows": 231,
+          "presentations": 277,
+          "repeated_presentations": 46,
+          "max_presentations": 2,
+          "first_repeat": {
+            "step": 24,
+            "unique_rows_so_far": 17
+          },
+          "limit": 2,
+          "eligible_pool_rows": 446,
+          "pool_coverage_fraction": 0.5179372197309418
+        },
+        "tinygsm_full": {
+          "unique_rows": 232877,
+          "presentations": 232877,
+          "repeated_presentations": 0,
+          "max_presentations": 1,
+          "first_repeat": null,
+          "limit": 1,
+          "eligible_pool_rows": 679132,
+          "pool_coverage_fraction": 0.3429038831920746
+        },
+        "metamathqa_full": {
+          "unique_rows": 79925,
+          "presentations": 79925,
+          "repeated_presentations": 0,
+          "max_presentations": 1,
+          "first_repeat": null,
+          "limit": 1,
+          "eligible_pool_rows": 233209,
+          "pool_coverage_fraction": 0.34271833419807984
+        },
+        "magicoder_full": {
+          "unique_rows": 13113,
+          "presentations": 13113,
+          "repeated_presentations": 0,
+          "max_presentations": 1,
+          "first_repeat": null,
+          "limit": 1,
+          "eligible_pool_rows": 37784,
+          "pool_coverage_fraction": 0.347051662079187
+        },
+        "smoltalk_full": {
+          "unique_rows": 157535,
+          "presentations": 157535,
+          "repeated_presentations": 0,
+          "max_presentations": 1,
+          "first_repeat": null,
+          "limit": 1,
+          "eligible_pool_rows": 459707,
+          "pool_coverage_fraction": 0.34268566717496146
+        }
+      }
+    },
+    "768": {
+      "totals": {
+        "compute_positions": 402653184,
+        "supervised_positions": 293309990,
+        "padding_positions": 8639449
+      },
+      "per_source": {
+        "smoltalk_full": {
+          "conversations": 315525,
+          "target_positions": 225290355,
+          "supervised_positions": 177081572
+        },
+        "magicoder_full": {
+          "conversations": 26116,
+          "target_positions": 17782372,
+          "supervised_positions": 8984801
+        },
+        "tinygsm_full": {
+          "conversations": 465922,
+          "target_positions": 112907361,
+          "supervised_positions": 80385747
+        },
+        "metamathqa_full": {
+          "conversations": 159963,
+          "target_positions": 36226428,
+          "supervised_positions": 25794204
+        },
+        "gsm8k_full": {
+          "conversations": 9643,
+          "target_positions": 1711144,
+          "supervised_positions": 1005641
+        },
+        "mbpp_full": {
+          "conversations": 600,
+          "target_positions": 96075,
+          "supervised_positions": 58025
+        }
+      },
+      "occupied_position_shares": {
+        "gsm8k_full": 0.004342853682499165,
+        "mbpp_full": 0.0002438366774193798,
+        "tinygsm_full": 0.28655691660088956,
+        "metamathqa_full": 0.09194204359398792,
+        "magicoder_full": 0.045131350560660026,
+        "smoltalk_full": 0.571782998884544
+      },
+      "coverage": {
+        "gsm8k_full": {
+          "unique_rows": 6351,
+          "presentations": 9643,
+          "repeated_presentations": 3292,
+          "max_presentations": 2,
+          "first_repeat": {
+            "step": 15,
+            "unique_rows_so_far": 194
+          },
+          "limit": 2,
+          "eligible_pool_rows": 7100,
+          "pool_coverage_fraction": 0.8945070422535212
+        },
+        "mbpp_full": {
+          "unique_rows": 398,
+          "presentations": 600,
+          "repeated_presentations": 202,
+          "max_presentations": 2,
+          "first_repeat": {
+            "step": 24,
+            "unique_rows_so_far": 17
+          },
+          "limit": 2,
+          "eligible_pool_rows": 446,
+          "pool_coverage_fraction": 0.8923766816143498
+        },
+        "tinygsm_full": {
+          "unique_rows": 465922,
+          "presentations": 465922,
+          "repeated_presentations": 0,
+          "max_presentations": 1,
+          "first_repeat": null,
+          "limit": 1,
+          "eligible_pool_rows": 679132,
+          "pool_coverage_fraction": 0.686055140974067
+        },
+        "metamathqa_full": {
+          "unique_rows": 159963,
+          "presentations": 159963,
+          "repeated_presentations": 0,
+          "max_presentations": 1,
+          "first_repeat": null,
+          "limit": 1,
+          "eligible_pool_rows": 233209,
+          "pool_coverage_fraction": 0.6859212123031272
+        },
+        "magicoder_full": {
+          "unique_rows": 26116,
+          "presentations": 26116,
+          "repeated_presentations": 0,
+          "max_presentations": 1,
+          "first_repeat": null,
+          "limit": 1,
+          "eligible_pool_rows": 37784,
+          "pool_coverage_fraction": 0.6911920389582892
+        },
+        "smoltalk_full": {
+          "unique_rows": 315525,
+          "presentations": 315525,
+          "repeated_presentations": 0,
+          "max_presentations": 1,
+          "first_repeat": null,
+          "limit": 1,
+          "eligible_pool_rows": 459707,
+          "pool_coverage_fraction": 0.6863610952193462
+        }
+      }
+    }
+  },
+  "full_pool_nominal_shares": {
+    "gsm8k_full": 0.004389317520461743,
+    "mbpp_full": 0.0002483928921573316,
+    "tinygsm_full": 0.28664336647819605,
+    "metamathqa_full": 0.09198227756396057,
+    "magicoder_full": 0.04488181093915092,
+    "smoltalk_full": 0.5718548346060733
+  },
+  "tokenizer_sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+  "training_source_sha256": "c2c54ae49f43175dbe5d79f5e62a696821bc8fa713a081c735e8f03d395c13c5",
+  "limits": "Actual packed row identities exclude prefetch. Unique means distinct standard-pipeline source rows, not semantic deduplication across sources. Source proportions intentionally follow the uncapped one-pass pools, not the old repeated-source shares. Native shuffling may interleave the two allowed GSM/MBPP copies. No larger source may repeat. Stop rather than silently shorten training or add repeats."
+}

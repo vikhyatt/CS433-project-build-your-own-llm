@@ -54,5 +54,39 @@
       "walltime": "03:00:00"
     }
   ],
-  "initial_queue": "JOBID                      NAME        STATE       TIME NODELIST(REASON)\n     5185046         llm-cover-scale90      PENDING       0:00 (Dependency)\n     5185045     llm-cover-balanced768      PENDING       0:00 (Dependency)\n     5185044     llm-cover-balanced384      PENDING       0:00 (Dependency)\n     5185043            llm-cover-prep      PENDING       0:00 (Dependency)\n     5185042           llm-cover-smoke      PENDING       0:00 (Priority)"
+  "initial_queue": "JOBID                      NAME        STATE       TIME NODELIST(REASON)\n     5185046         llm-cover-scale90      PENDING       0:00 (Dependency)\n     5185045     llm-cover-balanced768      PENDING       0:00 (Dependency)\n     5185044     llm-cover-balanced384      PENDING       0:00 (Dependency)\n     5185043            llm-cover-prep      PENDING       0:00 (Dependency)\n     5185042           llm-cover-smoke      PENDING       0:00 (Priority)",
+  "completion_check": {
+    "checked_at_utc": "2026-12-03T13:58:33.259302+00:00",
+    "states": {
+      "5185042": {
+        "state": "COMPLETED",
+        "exit_code": "0:0",
+        "elapsed": "00:06:24"
+      },
+      "5185043": {
+        "state": "COMPLETED",
+        "exit_code": "0:0",
+        "elapsed": "00:30:36"
+      },
+      "5185044": {
+        "state": "COMPLETED",
+        "exit_code": "0:0",
+        "elapsed": "00:36:46"
+      },
+      "5185045": {
+        "state": "COMPLETED",
+        "exit_code": "0:0",
+        "elapsed": "01:03:00"
+      },
+      "5185046": {
+        "state": "COMPLETED",
+        "exit_code": "0:0",
+        "elapsed": "01:41:26"
+      }
+    },
+    "all_recorder_stages_exit_zero": true,
+    "all_wrappers_exit_zero": true,
+    "queue_empty_because_jobs_completed": true,
+    "new_submissions_by_status_check": false
+  }
 }

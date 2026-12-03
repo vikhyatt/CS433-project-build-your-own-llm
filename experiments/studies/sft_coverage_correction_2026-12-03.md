@@ -120,3 +120,36 @@ result is claimed yet. Local20 SFT/admission tests and9 recorder tests passed;
 the same20 SFT tests passed in the pinned cluster environment before submission.
 Trainer, architecture, protected pipeline/evaluation, checkpoint loader and lock
 hashes match the measured SFT768 control. Storage write/fsync passed.
+
+## Completed results,2026-12-03
+
+All five jobs COMPLETED/exit0:0. Smoke5185042 took6m24s; preparation5185043
+took30m36s. Every recorder stage and wrapper passed, including full evaluation
+and final execution audit. An empty squeue reflects successful completion.
+No new failure, cancellation or relaunch occurred in this batch/status check.
+
+| Job / candidate | Elapsed | Arithmetic /200 | GSM /147 | Python /200 | MBPP /91 | Overall | Total budget |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 5185044 / coverage384 | 36m46s | 21 | 34 | 116 | 9 | 25.3798% | 75.1937% |
+| 5185045 / coverage768 | 1h03m00s | 28 | 49 | 134 | 13 | 32.1548% | 80.3869% |
+| 5185046 / coverage1109 | 1h41m26s | 32 | 48 | 135 | 9 | 31.5108% | 89.9890% |
+
+[Completion evidence](../analysis/20261203-coverage-completion.json) and
+[full384](../records/20261203-vagrawal-coverage384-01-sft-a01/review.md),
+[full768](../records/20261203-vagrawal-coverage768-01-sft-a01/review.md),
+[full1109](../records/20261203-vagrawal-coverage90-01-sft-a01/review.md) reviews
+record selected weights, parent lineage and stage budgets. All638 evaluations
+are complete.181 indexed compact hashes were checked locally; destination
+archive-index anchors were checked on Kuma after the wrapper's full archive
+verification. Trainer/protected/model/loader/lock hashes match the original
+control. Independent scientific review and a fresh paired-problem statistical
+comparison remain pending; these are observed official aggregate scores.
+
+Native replay shows zero repeated presentations for TinyGSM, MetaMath, Magicoder
+and SmolTalk. Coverage is about34% at384,69% at768 and99% at1109 in those
+full eligible pools. GSM/MBPP remain within the declared two-copy limit. This
+is replay evidence tied to exact input/loader identities, not direct GPU row
+telemetry or proof of semantic uniqueness across sources. The original capped
+768 score25.9511% and new32.1548% are distinct observed outcomes; quantity,
+proportions and repetition changed jointly, so source-level causal attribution
+and robustness across actual training replicates are not established.

@@ -224,3 +224,15 @@ Code-completeness retry5183258 is RUNNING SFT; its previous attempt lacked768.
 -> corrected SFT384/768/1109 jobs5185044/5185045/5185046. Full eligible catalog
 coverage replaces capped repetition, with at most two GSM/MBPP copies. All quality
 claims pending gates/execution/evidence review; original exposure records retained.
+
+## Coverage-first completion,2026-12-03
+
+All five jobs completed; empty queue is expected. [Status/integrity evidence](analysis/20261203-coverage-completion.json).
+
+| Attempt | Execution / scientific review | Final score | C_total / B |
+|---|---|---:|---:|
+| [20261203-vagrawal-coverage-01-smoke-a01](records/20261203-vagrawal-coverage-01-smoke-a01/review.md) | executed / awaiting review | diagnostic / preparation | not a candidate |
+| [20261203-vagrawal-coverage-01-prep-a01](records/20261203-vagrawal-coverage-01-prep-a01/review.md) | executed / awaiting review | diagnostic / preparation | not a candidate |
+| [20261203-vagrawal-coverage384-01-sft-a01](records/20261203-vagrawal-coverage384-01-sft-a01/review.md) | executed / awaiting review | 25.3798% | 0.751937 |
+| [20261203-vagrawal-coverage768-01-sft-a01](records/20261203-vagrawal-coverage768-01-sft-a01/review.md) | executed / awaiting review | 32.1548% | 0.803869 |
+| [20261203-vagrawal-coverage90-01-sft-a01](records/20261203-vagrawal-coverage90-01-sft-a01/review.md) | executed / awaiting review | 31.5108% | 0.899890 |

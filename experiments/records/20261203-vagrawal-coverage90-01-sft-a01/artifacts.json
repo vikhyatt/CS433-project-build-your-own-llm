@@ -1,0 +1,734 @@
+{
+  "base/audit/catalog_capacity.json": {
+    "bytes": 11205,
+    "sha256": "faee695a20102e14f6b17e28459aa3d066b6ea398e71a674ec40050af6deb646"
+  },
+  "base/audit/coverage_allocation.json": {
+    "bytes": 8276,
+    "sha256": "3b7706b7bff293de69c47a8193a5f09de5c1968d9149d9a2223ec24f43846bc6"
+  },
+  "base/base_checkpoints/20261202-vagrawal-scale90-01-integration-a03/meta_005545.json": {
+    "bytes": 3731,
+    "sha256": "f432fa27bf2fa9ef63ab636bef5a4428185737c87493cffa0def63aa4c9f124f"
+  },
+  "base/base_checkpoints/20261202-vagrawal-scale90-01-integration-a03/model_005545.pt": {
+    "bytes": 792761399,
+    "sha256": "0cb8794c6d4042e123eb250d9e49a7d75da304c52c06efdd86201378c23d1c65"
+  },
+  "base/base_checkpoints/20261202-vagrawal-scale90-01-integration-a03/optim_005545_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "0d7c49a44d5aba6ca9ecf6bf2f1db77b73eebee415cfc8a38de37d2da7c50140"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000025.json": {
+    "bytes": 3530,
+    "sha256": "93c8c688fe1e31bd53902f6f37f070b33735e2e7adaf9d9de4247a9295514ff3"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000050.json": {
+    "bytes": 3530,
+    "sha256": "ed392a8da2902b11a80eff3ee8fe77cce7725e32ffb9bb8e21f23e86ec58b07d"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000075.json": {
+    "bytes": 3530,
+    "sha256": "fb6eade167e1dfb6de25f286016a3101c1fff67e41b674fae58fa9764f93968e"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000100.json": {
+    "bytes": 3532,
+    "sha256": "646196871bad1ec38276c2f114705e40a9727a3a8df8f0a1a3147ee7fd72ada8"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000125.json": {
+    "bytes": 3530,
+    "sha256": "059ed020c0d2ce5a111835fae26282736de6b62a45501ee605c6fd40ba9502c3"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000150.json": {
+    "bytes": 3531,
+    "sha256": "95c7b6949a7ca18f24bc06165844b9c05e8df9619adf064baaffc2e26f9724a8"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000175.json": {
+    "bytes": 3532,
+    "sha256": "076562c5faf5aa4f0c82b0d7b4d9b259f076f027eabee7fd8877c7fb31c87df0"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000200.json": {
+    "bytes": 3534,
+    "sha256": "314882f88169f49de767db44cbebe7abe70d8f088c18d32c611bdc8abf2772dc"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000225.json": {
+    "bytes": 3532,
+    "sha256": "285f074f1dfe49a5907f2e6f34cc8d1ec0f640823eda55920197d64748d549e5"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000250.json": {
+    "bytes": 3533,
+    "sha256": "be3262ec529e1aee231889dc8148921aec5ff459f272570797d3c4b92f6bfce4"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000275.json": {
+    "bytes": 3534,
+    "sha256": "fe2c8a3b78716abbf0487900b0490617c8dc0f01565ec5a04615018eaabd8dd0"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000300.json": {
+    "bytes": 3535,
+    "sha256": "aa83661d0733078d973fac8f4b03b036e18305e9860eb4f85a63e19413711b69"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000325.json": {
+    "bytes": 3535,
+    "sha256": "5e2e2ce573866cf47c56a7ffa23c2e1462e263a07c4d2f7dc0555ce2fd688904"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000350.json": {
+    "bytes": 3534,
+    "sha256": "1a06ef0d280f94ad89c2ee2676de578beaf9d4e9b1491ef3a7bd79118bb7cb6c"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000375.json": {
+    "bytes": 3533,
+    "sha256": "9751ef5ae28574255628f0c3c97d6c6614058c7fa3e67b3802040346269fdd91"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000400.json": {
+    "bytes": 3533,
+    "sha256": "765cf632c6b7f26abbc60d638aaa1cf2f290d48f5a445f42710f4082b7ba9c00"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000425.json": {
+    "bytes": 3536,
+    "sha256": "339b018fcbc8a42b1c394e934b6296fae809b78e3c77bb424657f39a272d47da"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000450.json": {
+    "bytes": 3536,
+    "sha256": "e365c4e6b34a55d79cc6468fe3fc4c53ac7cc7c4d8adce6c138c0c4bd17f7f4f"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000475.json": {
+    "bytes": 3535,
+    "sha256": "d9d977b4df200d011934931a6f90835b94f0173571739ebe1cf09d6a13dae7e0"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000500.json": {
+    "bytes": 3534,
+    "sha256": "089a27e7c048dc555d96fcdbcb5f8fd41f517dfc28f3c6ccb909b0e7d2aebb47"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000525.json": {
+    "bytes": 3535,
+    "sha256": "793d55429322d4fb62fb63f3bd78ec0294a9a0308b0265f72b78a4f0a5dfc44d"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000550.json": {
+    "bytes": 3536,
+    "sha256": "ecc467b5d0a2ddaf229cd6ce0bd52db4e9e7346e3d5e11b5102ab1611261c90d"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000575.json": {
+    "bytes": 3536,
+    "sha256": "3cfbdaab6a4792c6afa925530cc97ddb7b7ae8bb1bca95b20dbb0930ef25f127"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000600.json": {
+    "bytes": 3535,
+    "sha256": "7abe7ad71f5c462ab155adbf41c0e008d38de2c7ad8dc85f66782c7d0810429c"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000625.json": {
+    "bytes": 3533,
+    "sha256": "0cf16758796eddae162187419ce2c72fa95fdb38e284857d098c58b3f3a3beb1"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000650.json": {
+    "bytes": 3535,
+    "sha256": "84ded2a3064f4be37bc9ebd8ece48b96b28d533e34b36bda2784076652c70596"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000675.json": {
+    "bytes": 3536,
+    "sha256": "54050a974dc240d53c7372215ce094ee94241b8cace7ddbd3d0e286f334e95c3"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000700.json": {
+    "bytes": 3536,
+    "sha256": "16e8d938828ec5b20ccf781c36e9679b13d99a7af49849885cc36b371c1358b2"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000725.json": {
+    "bytes": 3535,
+    "sha256": "629aa322e014ed4a27b115d276109e07eff04dccd37105dcce8dd117d560661b"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000750.json": {
+    "bytes": 3534,
+    "sha256": "dc2fe0283f6864455362a713d6a6dec5622afcf4be4a36ecd652ed1408d98748"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000775.json": {
+    "bytes": 3535,
+    "sha256": "9a95357be44eb60a7b754d5b4c2898c35a4191b2db6df0efd510a82c04ac5366"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000800.json": {
+    "bytes": 3535,
+    "sha256": "ec2ce26f27849a9c8ba1754c17476742244ba5a7e8c7e892d2029f95f6d087f9"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000825.json": {
+    "bytes": 3535,
+    "sha256": "ed3b95b38b072625ba5907d32e40bc981c32568a2be8d912c5756e782bdd0e19"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000850.json": {
+    "bytes": 3533,
+    "sha256": "534cd775fe013e19f1bbf9478a68fcebb766eaac0b9a18c9f9f575f8edd8f1ba"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000875.json": {
+    "bytes": 3533,
+    "sha256": "425d5ceba926ea29ece9912f850702eb3fd8776bba5515dceb0189f153e96336"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000900.json": {
+    "bytes": 3534,
+    "sha256": "73de863e6463d0652e2cd306c6f8f87178a347f32b1ebfb385d67e2caa563103"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000925.json": {
+    "bytes": 3535,
+    "sha256": "5cc631c8b4973b7360f5ff830820499f760fe3c89851e7c610fc923e895e3508"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000950.json": {
+    "bytes": 3535,
+    "sha256": "2bd843b8539f5b2cf30aab4597eea6f319c437414d5781406e82a04de928dca5"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_000975.json": {
+    "bytes": 3534,
+    "sha256": "209a185e61861f15a354d2a03be147f0c9f7a4e8c9335b2aed9130a5aa602c8b"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_001000.json": {
+    "bytes": 3536,
+    "sha256": "a26aa1031962a9b5437b35bab707ca8ba54294a4f1f3686e7f13732c3fb8d972"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_001025.json": {
+    "bytes": 3536,
+    "sha256": "fc943ae7418ec42a76bb52a9ac041fad5990e04bf531e7f3d49aedf1ab5d082b"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_001050.json": {
+    "bytes": 3538,
+    "sha256": "a8ff7f8f8f8edcf1e3126f446474cac59cf01d859da103367dfe2d80e8c2d83e"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_001075.json": {
+    "bytes": 3538,
+    "sha256": "8c82c00364851f46362ab9120128d773552eb6edd384b253a1fd664498eadd18"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_001100.json": {
+    "bytes": 3537,
+    "sha256": "5512ceb7c2e578853eb218434a1976c0acca2608a5f9abdedbf50c18e01c99d9"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/meta_001109.json": {
+    "bytes": 3534,
+    "sha256": "325653ded292e742cfda7beab9f4180ac051cd0aeb88153b8b6376ccd71033bf"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000025.pt": {
+    "bytes": 792761399,
+    "sha256": "9f76c8fe2614949d98094ee9601c3d9dec4c84a42666e1dc406fa79f417ddccd"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000050.pt": {
+    "bytes": 792761399,
+    "sha256": "93d6e69f4e40ede9fae0eac4ea1e3fa9ff718ccd99a5603104423e2980e30a87"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000075.pt": {
+    "bytes": 792761399,
+    "sha256": "ec3e30fed38d73109ab43182c2181e919226261a7f4d73f44d1d265b6cf41c30"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000100.pt": {
+    "bytes": 792761399,
+    "sha256": "d3b09c7fdca056218d6b33e110e32b86e5c6a823925b82dd457cba54c25c4f08"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000125.pt": {
+    "bytes": 792761399,
+    "sha256": "ecfbd90228cc3317eca94e4b8869c555bd9ea42b77486c408d4a847937016f06"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000150.pt": {
+    "bytes": 792761399,
+    "sha256": "77f57426694ae22afa0f1d84fd16a2ef0ac7b8ad8d18bc4078cb10237dd6784d"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000175.pt": {
+    "bytes": 792761399,
+    "sha256": "1c184d9eee5fcbf6975f4ef4f124f6e1091d9138f69dff7f932be5feae444261"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000200.pt": {
+    "bytes": 792761399,
+    "sha256": "543442c24a03f0a4d6710b79b31a1cb8acda66206f7ae803225bfb03ca5a3e6b"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000225.pt": {
+    "bytes": 792761399,
+    "sha256": "9c76dac253a4d814b92296cebe5561bc6e0c9d3220bf135da4818fd5131467c9"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000250.pt": {
+    "bytes": 792761399,
+    "sha256": "142d2ec789abf6f44697ec5c81427f2a9cbca8f3cfa03d7b801ca2c7210f3953"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000275.pt": {
+    "bytes": 792761399,
+    "sha256": "15565de2cd775301429d7f9e58ec347868dca0a3ae27afc6775888fa75bc0ef1"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000300.pt": {
+    "bytes": 792761399,
+    "sha256": "c8e9b972f14f1821e5ca2bdd33b9fb5bc5a9cd3b114f0ab76a321c079876b068"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000325.pt": {
+    "bytes": 792761399,
+    "sha256": "70060eda210c35b1dabb98599a108dccf816db420d078162fd6696ffb93e2ff6"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000350.pt": {
+    "bytes": 792761399,
+    "sha256": "c7c1a1e447b9cfb3acc9efc2505d56268954666e7d2ca34faa1f3501111da6d0"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000375.pt": {
+    "bytes": 792761399,
+    "sha256": "8b45191fae08e0c968f55532b92af76d7f676e583bb2735d9fe5c0407dce8389"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000400.pt": {
+    "bytes": 792761399,
+    "sha256": "10326a6d91ccd0cff7b65c364af157e4dd17010ed6a2214b9521b0e0336238d6"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000425.pt": {
+    "bytes": 792761399,
+    "sha256": "d6897058a7d85a02aa9e7c69611995e3395ebd4010d961bcf848e6cf5020f32a"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000450.pt": {
+    "bytes": 792761399,
+    "sha256": "1eaa2468b24e1223c3e7750a3bf96aaa88d4927e5a74b7f14a8252e3d0434030"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000475.pt": {
+    "bytes": 792761399,
+    "sha256": "cb30f4931327ec44ab3f6d6b041614397e1183aad12afed46319fb71de48a375"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000500.pt": {
+    "bytes": 792761399,
+    "sha256": "431526d52c586d476a30fa973c6dc6a07289e9e8977010a8cae729bddeaa199e"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000525.pt": {
+    "bytes": 792761399,
+    "sha256": "6c16926f63e20aa00428a8fd3ea1ac1febf04cf09642ec97c66499d80ae4591e"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000550.pt": {
+    "bytes": 792761399,
+    "sha256": "d1d0493ecca6129a0e9f4b5d24a5bcee0ae12eae12ca1337558eef045a59f95f"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000575.pt": {
+    "bytes": 792761399,
+    "sha256": "5f0b2a3195d98fc2a790a66d0948f4c7d8220f65b954ec1bc346b339a2b35c8f"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000600.pt": {
+    "bytes": 792761399,
+    "sha256": "faa1cb307e9ff18ca733348c67193f3e2f0a94a0c03f9288091227c73ec634b8"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000625.pt": {
+    "bytes": 792761399,
+    "sha256": "47dbb9bbc7eea7d7e712126ae750e0569d8c22f26743d507f4333aa948c7e4ac"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000650.pt": {
+    "bytes": 792761399,
+    "sha256": "cc610c56ad67c7f949b542acaec6cb00042ce922cc9c9872bd217e5032ad4823"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000675.pt": {
+    "bytes": 792761399,
+    "sha256": "75b8c227c82afdba97ed3791952385e97e0a93131bbe9a8e5e4d0a4def30682f"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000700.pt": {
+    "bytes": 792761399,
+    "sha256": "b37da451f8bd5dfe73791373401ab9c383e942145706e2e7e42fa15d7c12f081"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000725.pt": {
+    "bytes": 792761399,
+    "sha256": "3b5b132deea83cf57858d4ddebc9c696effcf12d15610ad20509ccfa82d39dd4"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000750.pt": {
+    "bytes": 792761399,
+    "sha256": "cad48ae6f230fb25368002b2861816c51a111c081a5d4650dd64ee5ea73c1f3c"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000775.pt": {
+    "bytes": 792761399,
+    "sha256": "ca374eca61d09174a66e9fbf3278c965dbf9a3e527c35a6a5b0fb83a6267fc54"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000800.pt": {
+    "bytes": 792761399,
+    "sha256": "a08825db9c92cad1874cb4729c50f48d651e216a68b015aa809aca764a115181"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000825.pt": {
+    "bytes": 792761399,
+    "sha256": "aada2e9631f6063c3778fde2ded87f90561a2d47f167686947446a04793f20d5"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000850.pt": {
+    "bytes": 792761399,
+    "sha256": "e186716fbc63cd3b905aed9ef64d91368b59ff61febbad1fdc40cf3565ca824d"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000875.pt": {
+    "bytes": 792761399,
+    "sha256": "deff002ea24608e55be3a7f4ee7369827b14f41d32724dd80fbe3b1e22bd1154"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000900.pt": {
+    "bytes": 792761399,
+    "sha256": "dff04874c0fb0a95a01092b2e133dcdf29f92efa7e2e9fc59f51d27e960e31a2"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000925.pt": {
+    "bytes": 792761399,
+    "sha256": "150fdc2b8f8ccc06ea33cc4d896c0502fcd2675bda6fef391169c54befd19c68"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000950.pt": {
+    "bytes": 792761399,
+    "sha256": "85ec9856930fca3ec726c5c3baca60835688e4c59028e476a40bff0d09c4b4ee"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_000975.pt": {
+    "bytes": 792761399,
+    "sha256": "f79aedadf847efc2bb478e4b5cb481bda8dc563ec49f79e71a9cf274e7849e1f"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_001000.pt": {
+    "bytes": 792761399,
+    "sha256": "9639dc2c0b1116ba3832c17b651361e6f4980de1a28325f02c3ef5bd3a934996"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_001025.pt": {
+    "bytes": 792761399,
+    "sha256": "009260c39930552643cb993f8df503a93d0b0d66dabd33b63a65758b53bae22f"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_001050.pt": {
+    "bytes": 792761399,
+    "sha256": "c23ef276c10e213a2587c1212ef0d1f125dc1fc339a4cc172b2b14543f0b723b"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_001075.pt": {
+    "bytes": 792761399,
+    "sha256": "bdfcfafb7bd8477e458d16deda74ed61477d412240d93a0e24906651b2b6d1ed"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_001100.pt": {
+    "bytes": 792761399,
+    "sha256": "bf729e9d788b53383184f96abd990b4e1931e16648933dc3372b29383a89cfb9"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/model_001109.pt": {
+    "bytes": 792761399,
+    "sha256": "c91a2d4550c093257fee4fe3be508ad670e054bdcbb5cc70b17359b63da0bb08"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000025_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "2ab55d5acba7fd9fce973eb95e605e27d9745d9267f2c66db6090230fdcab20d"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000050_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "9cca82fe202b306ea2f2d3b4c5b058a72911daef629bb993864cde512c0bc79a"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000075_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "6ccc009f6a8a133dde07f1c179b944df57c4d0476e6aa0154996d6389d90d06e"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000100_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "4d7d29ece3e3082057417791fd5790196cdaf3fb07d7d54271e39372451d5d52"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000125_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "94634f3b3b718bb32b7ccd663d010886cb91eb69c595f8f9fac0c05492ba2265"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000150_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "78490c880d7bd99efc9aca4e975f1420c43d5df989818b49c0b4888479c5a28f"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000175_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "35c5d27b35d3fc29126be136608f4990d09ab7a4f17c2a7850c90926b5a26766"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000200_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "8ad0b1475a0eb71a27c9601075be0920369126e728a8ecefff241e28f5331770"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000225_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "b45f3217260145e23010ad9cc1116bb72d078bb7aca02d5ad0a4ed0bbad50878"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000250_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "0d1f1097cd0e6f3ec9ae8c4795a0c94e7c93f43dc972cc4fe84e582599aadae0"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000275_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "e2404a1711359444d59513eac4079668b3365f85ea718d6f1a0e6e27751d4b86"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000300_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "4d60ec6c4207efd390b05edb47c5bb041df8bb4b46079bb32bd853a22601c417"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000325_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "edc00e537aa49c5c5eaba9907d80963edc8e33cdc2794e8b3812711ba9ac922b"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000350_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "43d5022af982bda52ec7260e9faeecd69e387e7edb83b6701def5b2b56007762"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000375_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "1a0846bc01dcf9527b356d7be625f6771f88aac604f2299334a5935989711a79"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000400_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "47b2252b7ae236c19f5c0d0116027504bcc35ee0b55a471214bd7d21180df4d2"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000425_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "5327c5375626080544aea5092c81d23ace351004adce431217200c6bc204922b"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000450_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "c0a0005b4de42cd41ec1375941076503eef44dae131b448b886b8c36a21dfafe"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000475_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "33af9013fef55bfb952f780c25cbb81c3a0038286277b6444348f3f264289e21"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000500_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "21cf70ec70c1e4b4dccad72d7218c079caeb1a88ec628ef43a84ad3672e81522"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000525_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "027dbfb9785a83009f2f21797b4f68f47aa377b002b8e198f0ebbd1258cd0f40"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000550_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "636b7cd2b1839a5395d49c135be1c8dfef1ddfbd15db6241794915ac953028a6"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000575_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "e08cc0bd05e0ed17d168effb6756d9d72c890aed4395399fe5593c4ec99e0b6d"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000600_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "accc53f99e8c4d108e2c9f40262392c70f056022bead46e93b9c5d1ac2765251"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000625_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "a975b577e3ee27186b34865b61a652e72d35882c0de9d9220713a9a359e4fbad"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000650_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "ade16c925d45b0b16591cffd071ae46ffc6c2f375ec2cf2b44ebd782faa03214"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000675_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "847a5cf46fc52105ce4f0dea328231a233a9d048b1f60d46a6a6bad1155b2cae"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000700_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "75c4ee19c404e027da2e7255f595a8ad9972f2da01c4605d47e3b53b93268d7f"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000725_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "154e4f8e8625543518952b4370fd31783e010fd6b23ba27d4daf97b461b59576"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000750_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "ca4f5fd02181a7162b867e710f09d606a6abd50e1b1abf540f4da0cbcd84ea28"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000775_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "249581390804c8455943db80d9536e51127798ad6752fe848fb04404db3e73fd"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000800_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "90031a93210369e4cc38452e9b2d4c8d671d4a925fd3988766422803c6fac089"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000825_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "88b127c3fe2becef26f7fb12e25b927ac1c196e53c6c9154fae4cc6d68321ec6"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000850_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "84e396a720bf08359fb8138964c47c3cd2cb0967a7d896a90269647f864a77ea"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000875_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "37b2165aff78aa98acf7041c9749aa661330b1c04524d8dbd01dbc965814fa4b"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000900_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "c34cf936ebaad3824995f95e2aa245968b4373790376be59570f89250d5fa8e9"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000925_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "0546ec907b5e266afc145529bdf39cb7a2a1a5003b45bf9c4e14ca0cd2ba4de9"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000950_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "4b081cf3fe6aa96880a471d9fa2c513ea46e1589f093b3b71bf885221bf4b7ee"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_000975_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "be0910edff142f1c1024ab854aa08af90411110e5ee16a6f937d88b04a74bcfe"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_001000_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "39d0d7e5ec67f60b04a060d222add754082613bc34e50f980db63fdd21a81fb8"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_001025_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "e80601cccda37cb6e7509fa25ef1b004c5090d10ca29362cba46feb3f9bf1a48"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_001050_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "187392db5be7192cff9015871934946c9da926a6b9877e1131759363978d3947"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_001075_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "9ba6cde9bcf37fbc03c9c60bace85f9fbd29977c324911e590f4527d48ea0df0"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_001100_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "517ff1d594195298ddf34c8145def671049805d68d02949fba2d4320e6912687"
+  },
+  "base/chatsft_checkpoints/20261203-vagrawal-coverage90-01-sft-a01/optim_001109_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "05aa1d01b56959ec690229e2e8ad0e04cbb6c741d44c7b98a42663f00789be55"
+  },
+  "base/data/sft/gsm8k_full/manifest.json": {
+    "bytes": 1374,
+    "sha256": "87af841d03d68fd4fa9acd112ba3430ee0aa5e44e26c9c5e0adb2f0979683fd6"
+  },
+  "base/data/sft/gsm8k_full/train.jsonl": {
+    "bytes": 6711072,
+    "sha256": "7ff2337ba0f8be1bf39b094031250468a7850dcf8ca030a04e5e2b53ceb8bf78"
+  },
+  "base/data/sft/gsm8k_full/val.jsonl": {
+    "bytes": 347860,
+    "sha256": "5f9f9bb4eff05d85dbe396e9be0eb14fa5a0ea9f692297470e28964f4631e340"
+  },
+  "base/data/sft/magicoder_complete_full/manifest.json": {
+    "bytes": 1482,
+    "sha256": "e0ede6ffd984a9993620e43d09faa8536975536069657642902c81d771df2caa"
+  },
+  "base/data/sft/magicoder_complete_full/train.jsonl": {
+    "bytes": 75037696,
+    "sha256": "cc0ebac54c6ebd9b8db0718973e304cb222260a9b32e44129ac5b363074f4ad6"
+  },
+  "base/data/sft/magicoder_complete_full/val.jsonl": {
+    "bytes": 1115981,
+    "sha256": "177ffcd724da90986d55e611da2483ae5e843690bf2464a71ddf6f49c5ec8ca1"
+  },
+  "base/data/sft/magicoder_full/manifest.json": {
+    "bytes": 1405,
+    "sha256": "88db5d569557ee93ca0ab5fae02a4a7238f4fe38a128678799764fd2836f31e4"
+  },
+  "base/data/sft/magicoder_full/train.jsonl": {
+    "bytes": 88686619,
+    "sha256": "45f7aa4cbdb248eb71207e59bfae6e1b702879ea8346bb99284aae3e1b9a0442"
+  },
+  "base/data/sft/magicoder_full/val.jsonl": {
+    "bytes": 1148805,
+    "sha256": "1cdbda6dce83eccd947481842d7777cb3acb76b771f58ec0a19d41bcd874d356"
+  },
+  "base/data/sft/mbpp_full/manifest.json": {
+    "bytes": 2874,
+    "sha256": "3a08dd3006635e0c302f223719f7dda069363e5f3cc790891b4603bacee80582"
+  },
+  "base/data/sft/mbpp_full/train.jsonl": {
+    "bytes": 203494,
+    "sha256": "957ca1bd5c80aba6d56c7d413de8cd86c2ed11bf78cec74676ac80b4112a127f"
+  },
+  "base/data/sft/mbpp_full/val.jsonl": {
+    "bytes": 11448,
+    "sha256": "7d5b25e80297e5db13fcc717cbdaa2d65b140bdcc8a6bfb44daddca04a715d28"
+  },
+  "base/data/sft/metamathqa_full/manifest.json": {
+    "bytes": 1386,
+    "sha256": "c090bd4a8a993ef37a14fc9e3a3ebb68785b4ae2788871de8c650355dd184fb7"
+  },
+  "base/data/sft/metamathqa_full/train.jsonl": {
+    "bytes": 195608318,
+    "sha256": "053bb6223df99f866fe15eb55972d0c3043415f5ffd0faa299bde17e3fc23202"
+  },
+  "base/data/sft/metamathqa_full/val.jsonl": {
+    "bytes": 421781,
+    "sha256": "21628c6932eca87c4275a75ebe84c8943445207c50fdc0521fdef15188c86e89"
+  },
+  "base/data/sft/smoltalk_complete_full/manifest.json": {
+    "bytes": 1767,
+    "sha256": "441134715cad03c999d9da8935e74276e2d710ac9bd60918fc954bc71a863e84"
+  },
+  "base/data/sft/smoltalk_complete_full/train.jsonl": {
+    "bytes": 582769653,
+    "sha256": "4732b5fc49618a14d8b58cfcbf5467d316633173758fca4032e623741bfcae76"
+  },
+  "base/data/sft/smoltalk_complete_full/val.jsonl": {
+    "bytes": 1057276,
+    "sha256": "c9e6916b54a56bf667a45d74b088161632bee90dfce01a7d8c98723016a0f486"
+  },
+  "base/data/sft/smoltalk_full/manifest.json": {
+    "bytes": 2902,
+    "sha256": "39cf4f0c7f5e8e9a830c13dcc91487835afc70c7cae9b74e773c4ae87c1a70a6"
+  },
+  "base/data/sft/smoltalk_full/train.jsonl": {
+    "bytes": 1868754995,
+    "sha256": "bf2212bbf3558becc07bae8c6ec6808e990007255e933e4ab91954c5e60f66de"
+  },
+  "base/data/sft/smoltalk_full/val.jsonl": {
+    "bytes": 2061173,
+    "sha256": "7f84e27eccf6b7fc8cbb8e8d3d02ce03e1eef7c6ecaa5c6a0445f9899a5be94e"
+  },
+  "base/data/sft/tinygsm_full/manifest.json": {
+    "bytes": 1720,
+    "sha256": "b59a294b01f6149b1329aea37d160ecfc97b651027eab058a4c028745ab611cc"
+  },
+  "base/data/sft/tinygsm_full/train.jsonl": {
+    "bytes": 571589234,
+    "sha256": "12872c5e40092ebaf5453f8e36d6a3a96c00ee7920d53a9a7dba3c40f535412a"
+  },
+  "base/data/sft/tinygsm_full/val.jsonl": {
+    "bytes": 414671,
+    "sha256": "da46997db666c8cad27fd34419066700950c343d2733186bc30389604fb22e9a"
+  },
+  "base/tokenizer/token_bytes.pt": {
+    "bytes": 132649,
+    "sha256": "39a41bced1efd7f665e37c213136951d540daf04b0300e1387d85881fa85b996"
+  },
+  "base/tokenizer/tokenizer.pkl": {
+    "bytes": 405051,
+    "sha256": "38d623aecdf3741068dc96b41bb5c0bac837d480b99cb2c14268a7b0ce90e459"
+  },
+  "environment.json": {
+    "bytes": 6297,
+    "sha256": "0e7a887d1b0e3e067297a9e9da6aa9416a828068abf6bf040da997e35108ae64"
+  },
+  "events.jsonl": {
+    "bytes": 10653,
+    "sha256": "48ce95e3e09dcb8aa43b31a7d0021013d18d29c6804dea6639c654dedd23a34f"
+  },
+  "logs/budget-detail.log": {
+    "bytes": 1279,
+    "sha256": "4e6b13a3f2dffbecbe4cf74bb4dfc69aefd8742a3fcb98b79b97eb84b851d42d"
+  },
+  "logs/budget.log": {
+    "bytes": 101,
+    "sha256": "c812c5e4e6a0ad8704138fdf5095636ad461749497ad177bca218789faf5973e"
+  },
+  "logs/evaluate.log": {
+    "bytes": 2131,
+    "sha256": "16144a88930751c5c284c5ddd602195a963911609762c3b4d42fc38bc2266a1b"
+  },
+  "logs/execution-audit.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "logs/flops.log": {
+    "bytes": 231,
+    "sha256": "a004d394cd7b805fd8a830064d3960cb9150d54e58ca2b12286607992d52cb37"
+  },
+  "logs/long-coverage-admission.log": {
+    "bytes": 245,
+    "sha256": "28da222fa3dead51880e56f4e6b3700f139d741078a9124660e81e44b32db0f3"
+  },
+  "logs/sft.log": {
+    "bytes": 184282,
+    "sha256": "581f9e8cab8808d01f7d5af736e839f969425c5c006167f5ca558975044cca55"
+  },
+  "metrics/coverage_allocation.json": {
+    "bytes": 4713,
+    "sha256": "2bc60dc7914eaa64773e3bddb2b10ebaf479330ecb0e325c0ff97ce2a99c47fe"
+  },
+  "metrics/final.json": {
+    "bytes": 1287,
+    "sha256": "961456b4b964b5f2e6c5ce84431867ac61b638ef2599e9ec4ef2c97b92a76784"
+  },
+  "metrics/final_outputs.jsonl": {
+    "bytes": 307208,
+    "sha256": "628014bdd92697f1ba2b265da40657939d775249f5d69f09f81e7016a1381c6a"
+  },
+  "metrics/final_protocol_audit.json": {
+    "bytes": 2318,
+    "sha256": "f5d3c8b4f49dac13bd81f5a51ac62aa2aaf6292dfa04c553df9b3a8c95ec6d0c"
+  },
+  "recipe.json": {
+    "bytes": 7387,
+    "sha256": "0dbb76d0ec3606c09d82e231232c473b82c22bec75890ec59047e41dd2ed7aca"
+  },
+  "run.json": {
+    "bytes": 17661,
+    "sha256": "cd5bdaff5abaaa618d98ce1141d2b17331e61bf9d982f27892b8be29a2c7ff50"
+  },
+  "source.tar": {
+    "bytes": 17182720,
+    "sha256": "37dee68d07f05c7123dd3ff7942a231d9aca4e9e09a3d3c991e0129a6f7536dc"
+  },
+  "source_hashes.json": {
+    "bytes": 265401,
+    "sha256": "7e324b912ae6c00a9cb37234ddb59559216b4980bf55e91bd2e740bb9bcdf82a"
+  }
+}

@@ -1,0 +1,1321 @@
+{
+  "checked_at_utc": "2026-12-03T13:58:33.259302+00:00",
+  "runs": {
+    "20261203-vagrawal-coverage-01-smoke-a01": {
+      "status": "executed",
+      "stages": [
+        {
+          "name": "flops-small",
+          "exit_code": 0,
+          "seconds": 40.144546926021576
+        },
+        {
+          "name": "flops-baseline",
+          "exit_code": 0,
+          "seconds": 12.309792864136398
+        },
+        {
+          "name": "smoke",
+          "exit_code": 0,
+          "seconds": 231.8767631528899
+        }
+      ],
+      "wrapper": {
+        "exit_code": 0,
+        "signals": [],
+        "finished_at": "2026-12-03T11:15:52+00:00",
+        "dashboard": "https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-experiments/runs/3up6ye08"
+      },
+      "archive": {
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-smoke-a01",
+        "artifact_index_sha256": "0553e8dd308a814ee282dbe67bb53bdcd3334b6ac3cf9c06246bbbd099be2765",
+        "storage_policy": "scratch",
+        "durable_backup": false
+      },
+      "compact_hashes_checked": 18
+    },
+    "20261203-vagrawal-coverage-01-prep-a01": {
+      "status": "executed",
+      "stages": [
+        {
+          "name": "smoke-admission",
+          "exit_code": 0,
+          "seconds": 0.7419090317562222
+        },
+        {
+          "name": "data",
+          "exit_code": 0,
+          "seconds": 835.7965216711164
+        },
+        {
+          "name": "full-catalog-token-capacity",
+          "exit_code": 0,
+          "seconds": 250.11929912306368
+        },
+        {
+          "name": "native-packing-coverage-admission",
+          "exit_code": 0,
+          "seconds": 545.0925749363378
+        }
+      ],
+      "wrapper": {
+        "exit_code": 0,
+        "signals": [],
+        "finished_at": "2026-12-03T11:47:05+00:00",
+        "dashboard": "https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-experiments/runs/7n8phcjc"
+      },
+      "archive": {
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01",
+        "artifact_index_sha256": "07b8e930b043012dd2ed845c1f94bb14e06dd6f7d01c8b8911e2f342baa72a66",
+        "storage_policy": "scratch",
+        "durable_backup": false
+      },
+      "compact_hashes_checked": 22,
+      "coverage_allocation": {
+        "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1",
+        "presentation_limits": {
+          "gsm8k_full": 2,
+          "mbpp_full": 2,
+          "tinygsm_full": 1,
+          "metamathqa_full": 1,
+          "magicoder_full": 1,
+          "smoltalk_full": 1
+        },
+        "packing": {
+          "384": {
+            "totals": {
+              "compute_positions": 201326592,
+              "supervised_positions": 146641968,
+              "padding_positions": 4328966
+            },
+            "per_source": {
+              "smoltalk_full": {
+                "conversations": 157535,
+                "target_positions": 112592661,
+                "supervised_positions": 88499585
+              },
+              "magicoder_full": {
+                "conversations": 13113,
+                "target_positions": 8970291,
+                "supervised_positions": 4541714
+              },
+              "tinygsm_full": {
+                "conversations": 232877,
+                "target_positions": 56441630,
+                "supervised_positions": 40187972
+              },
+              "metamathqa_full": {
+                "conversations": 79925,
+                "target_positions": 18101151,
+                "supervised_positions": 12887416
+              },
+              "gsm8k_full": {
+                "conversations": 4808,
+                "target_positions": 848253,
+                "supervised_positions": 498734
+              },
+              "mbpp_full": {
+                "conversations": 277,
+                "target_positions": 43640,
+                "supervised_positions": 26547
+              }
+            },
+            "occupied_position_shares": {
+              "gsm8k_full": 0.00430590468130819,
+              "mbpp_full": 0.00022152551219069007,
+              "tinygsm_full": 0.2865091886944871,
+              "metamathqa_full": 0.09188512251411599,
+              "magicoder_full": 0.0455350208128904,
+              "smoltalk_full": 0.5715432377850076
+            },
+            "coverage": {
+              "gsm8k_full": {
+                "unique_rows": 4006,
+                "presentations": 4808,
+                "repeated_presentations": 802,
+                "max_presentations": 2,
+                "first_repeat": {
+                  "step": 15,
+                  "unique_rows_so_far": 194
+                },
+                "limit": 2,
+                "eligible_pool_rows": 7100,
+                "pool_coverage_fraction": 0.5642253521126761
+              },
+              "mbpp_full": {
+                "unique_rows": 231,
+                "presentations": 277,
+                "repeated_presentations": 46,
+                "max_presentations": 2,
+                "first_repeat": {
+                  "step": 24,
+                  "unique_rows_so_far": 17
+                },
+                "limit": 2,
+                "eligible_pool_rows": 446,
+                "pool_coverage_fraction": 0.5179372197309418
+              },
+              "tinygsm_full": {
+                "unique_rows": 232877,
+                "presentations": 232877,
+                "repeated_presentations": 0,
+                "max_presentations": 1,
+                "first_repeat": null,
+                "limit": 1,
+                "eligible_pool_rows": 679132,
+                "pool_coverage_fraction": 0.3429038831920746
+              },
+              "metamathqa_full": {
+                "unique_rows": 79925,
+                "presentations": 79925,
+                "repeated_presentations": 0,
+                "max_presentations": 1,
+                "first_repeat": null,
+                "limit": 1,
+                "eligible_pool_rows": 233209,
+                "pool_coverage_fraction": 0.34271833419807984
+              },
+              "magicoder_full": {
+                "unique_rows": 13113,
+                "presentations": 13113,
+                "repeated_presentations": 0,
+                "max_presentations": 1,
+                "first_repeat": null,
+                "limit": 1,
+                "eligible_pool_rows": 37784,
+                "pool_coverage_fraction": 0.347051662079187
+              },
+              "smoltalk_full": {
+                "unique_rows": 157535,
+                "presentations": 157535,
+                "repeated_presentations": 0,
+                "max_presentations": 1,
+                "first_repeat": null,
+                "limit": 1,
+                "eligible_pool_rows": 459707,
+                "pool_coverage_fraction": 0.34268566717496146
+              }
+            }
+          },
+          "768": {
+            "totals": {
+              "compute_positions": 402653184,
+              "supervised_positions": 293309990,
+              "padding_positions": 8639449
+            },
+            "per_source": {
+              "smoltalk_full": {
+                "conversations": 315525,
+                "target_positions": 225290355,
+                "supervised_positions": 177081572
+              },
+              "magicoder_full": {
+                "conversations": 26116,
+                "target_positions": 17782372,
+                "supervised_positions": 8984801
+              },
+              "tinygsm_full": {
+                "conversations": 465922,
+                "target_positions": 112907361,
+                "supervised_positions": 80385747
+              },
+              "metamathqa_full": {
+                "conversations": 159963,
+                "target_positions": 36226428,
+                "supervised_positions": 25794204
+              },
+              "gsm8k_full": {
+                "conversations": 9643,
+                "target_positions": 1711144,
+                "supervised_positions": 1005641
+              },
+              "mbpp_full": {
+                "conversations": 600,
+                "target_positions": 96075,
+                "supervised_positions": 58025
+              }
+            },
+            "occupied_position_shares": {
+              "gsm8k_full": 0.004342853682499165,
+              "mbpp_full": 0.0002438366774193798,
+              "tinygsm_full": 0.28655691660088956,
+              "metamathqa_full": 0.09194204359398792,
+              "magicoder_full": 0.045131350560660026,
+              "smoltalk_full": 0.571782998884544
+            },
+            "coverage": {
+              "gsm8k_full": {
+                "unique_rows": 6351,
+                "presentations": 9643,
+                "repeated_presentations": 3292,
+                "max_presentations": 2,
+                "first_repeat": {
+                  "step": 15,
+                  "unique_rows_so_far": 194
+                },
+                "limit": 2,
+                "eligible_pool_rows": 7100,
+                "pool_coverage_fraction": 0.8945070422535212
+              },
+              "mbpp_full": {
+                "unique_rows": 398,
+                "presentations": 600,
+                "repeated_presentations": 202,
+                "max_presentations": 2,
+                "first_repeat": {
+                  "step": 24,
+                  "unique_rows_so_far": 17
+                },
+                "limit": 2,
+                "eligible_pool_rows": 446,
+                "pool_coverage_fraction": 0.8923766816143498
+              },
+              "tinygsm_full": {
+                "unique_rows": 465922,
+                "presentations": 465922,
+                "repeated_presentations": 0,
+                "max_presentations": 1,
+                "first_repeat": null,
+                "limit": 1,
+                "eligible_pool_rows": 679132,
+                "pool_coverage_fraction": 0.686055140974067
+              },
+              "metamathqa_full": {
+                "unique_rows": 159963,
+                "presentations": 159963,
+                "repeated_presentations": 0,
+                "max_presentations": 1,
+                "first_repeat": null,
+                "limit": 1,
+                "eligible_pool_rows": 233209,
+                "pool_coverage_fraction": 0.6859212123031272
+              },
+              "magicoder_full": {
+                "unique_rows": 26116,
+                "presentations": 26116,
+                "repeated_presentations": 0,
+                "max_presentations": 1,
+                "first_repeat": null,
+                "limit": 1,
+                "eligible_pool_rows": 37784,
+                "pool_coverage_fraction": 0.6911920389582892
+              },
+              "smoltalk_full": {
+                "unique_rows": 315525,
+                "presentations": 315525,
+                "repeated_presentations": 0,
+                "max_presentations": 1,
+                "first_repeat": null,
+                "limit": 1,
+                "eligible_pool_rows": 459707,
+                "pool_coverage_fraction": 0.6863610952193462
+              }
+            }
+          }
+        },
+        "full_pool_nominal_shares": {
+          "gsm8k_full": 0.004389317520461743,
+          "mbpp_full": 0.0002483928921573316,
+          "tinygsm_full": 0.28664336647819605,
+          "metamathqa_full": 0.09198227756396057,
+          "magicoder_full": 0.04488181093915092,
+          "smoltalk_full": 0.5718548346060733
+        },
+        "tokenizer_sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+        "training_source_sha256": "c2c54ae49f43175dbe5d79f5e62a696821bc8fa713a081c735e8f03d395c13c5",
+        "limits": "Actual packed row identities exclude prefetch. Unique means distinct standard-pipeline source rows, not semantic deduplication across sources. Source proportions intentionally follow the uncapped one-pass pools, not the old repeated-source shares. Native shuffling may interleave the two allowed GSM/MBPP copies. No larger source may repeat. Stop rather than silently shorten training or add repeats."
+      },
+      "catalog_capacity": {
+        "sources": {
+          "gsm8k_full": {
+            "counts": {
+              "documents": 7100,
+              "retained_tokens": 1260993,
+              "retained_supervised": 740907,
+              "full_supervised": 740907,
+              "truncated_documents": 0,
+              "zero_retained_supervised": 0
+            },
+            "source_fingerprint": "4c3b4ec36023113555c862109f80c7e4e7dc9ee8f42d6828ecbfe9d9a128e7f7",
+            "registry": "gsm8k",
+            "source_spec": {
+              "registry": "gsm8k",
+              "data_flops": 0
+            },
+            "pipeline_counts": {
+              "raw": 7473,
+              "empty": 0,
+              "filtered": 0,
+              "duplicates": 0,
+              "contaminated": 0,
+              "train": 7100,
+              "val": 373
+            },
+            "train_jsonl_sha256": "7ff2337ba0f8be1bf39b094031250468a7850dcf8ca030a04e5e2b53ceb8bf78",
+            "val_jsonl_sha256": "5f9f9bb4eff05d85dbe396e9be0eb14fa5a0ea9f692297470e28964f4631e340",
+            "full_catalog_required": true,
+            "code_ast_profiled": false,
+            "retained_token_fraction_from_truncated": 0.0,
+            "retained_supervised_fraction_from_truncated": 0.0,
+            "import_counts": [],
+            "call_counts": [],
+            "literal_normalized_ast_templates": 0,
+            "largest_template_count": 0
+          },
+          "mbpp_full": {
+            "counts": {
+              "documents": 446,
+              "retained_tokens": 71360,
+              "retained_supervised": 43184,
+              "full_supervised": 43184,
+              "truncated_documents": 0,
+              "zero_retained_supervised": 0
+            },
+            "source_fingerprint": "4babcd09c4df9607b7f415c08bc08310cb47fe8a2f97815b0b553ba5f28f5d25",
+            "registry": "mbpp",
+            "source_spec": {
+              "registry": "mbpp",
+              "data_flops": 0
+            },
+            "pipeline_counts": {
+              "raw": 474,
+              "empty": 0,
+              "filtered": 0,
+              "duplicates": 0,
+              "contaminated": 5,
+              "train": 446,
+              "val": 23
+            },
+            "train_jsonl_sha256": "957ca1bd5c80aba6d56c7d413de8cd86c2ed11bf78cec74676ac80b4112a127f",
+            "val_jsonl_sha256": "7d5b25e80297e5db13fcc717cbdaa2d65b140bdcc8a6bfb44daddca04a715d28",
+            "full_catalog_required": true,
+            "code_ast_profiled": false,
+            "retained_token_fraction_from_truncated": 0.0,
+            "retained_supervised_fraction_from_truncated": 0.0,
+            "import_counts": [],
+            "call_counts": [],
+            "literal_normalized_ast_templates": 0,
+            "largest_template_count": 0
+          },
+          "tinygsm_full": {
+            "counts": {
+              "documents": 679132,
+              "retained_tokens": 164697713,
+              "retained_supervised": 117151483,
+              "full_supervised": 117158867,
+              "truncated_documents": 31,
+              "zero_retained_supervised": 0,
+              "retained_tokens_from_truncated": 31775,
+              "supervised_from_truncated": 25513,
+              "cut_inside_supervised_assistant_span": 31,
+              "supervised_from_partial_assistant_conversations": 25513
+            },
+            "source_fingerprint": "3fadca75e4abdb70c49313a40390ee95c67e384f1d815eae7cd1910e932b1711",
+            "registry": "tinygsm",
+            "source_spec": {
+              "registry": "tinygsm",
+              "data_flops": 0
+            },
+            "pipeline_counts": {
+              "raw": 696830,
+              "empty": 0,
+              "filtered": 0,
+              "duplicates": 17197,
+              "contaminated": 1,
+              "train": 679132,
+              "val": 500
+            },
+            "train_jsonl_sha256": "12872c5e40092ebaf5453f8e36d6a3a96c00ee7920d53a9a7dba3c40f535412a",
+            "val_jsonl_sha256": "da46997db666c8cad27fd34419066700950c343d2733186bc30389604fb22e9a",
+            "full_catalog_required": true,
+            "code_ast_profiled": false,
+            "retained_token_fraction_from_truncated": 0.0001929292120771586,
+            "retained_supervised_fraction_from_truncated": 0.00021777786628616558,
+            "import_counts": [],
+            "call_counts": [],
+            "literal_normalized_ast_templates": 0,
+            "largest_template_count": 0
+          },
+          "metamathqa_full": {
+            "counts": {
+              "documents": 233209,
+              "retained_tokens": 52850589,
+              "retained_supervised": 37606618,
+              "full_supervised": 37606706,
+              "truncated_documents": 1,
+              "zero_retained_supervised": 0,
+              "retained_tokens_from_truncated": 1025,
+              "supervised_from_truncated": 903,
+              "cut_inside_supervised_assistant_span": 1,
+              "supervised_from_partial_assistant_conversations": 903
+            },
+            "source_fingerprint": "bfe4304281d23f67b8b4cc98de471de944141767641584cffcebfa4cb47df6b6",
+            "registry": "metamathqa",
+            "source_spec": {
+              "registry": "metamathqa",
+              "data_flops": 0
+            },
+            "pipeline_counts": {
+              "raw": 240000,
+              "empty": 0,
+              "filtered": 0,
+              "duplicates": 6291,
+              "contaminated": 0,
+              "train": 233209,
+              "val": 500
+            },
+            "train_jsonl_sha256": "053bb6223df99f866fe15eb55972d0c3043415f5ffd0faa299bde17e3fc23202",
+            "val_jsonl_sha256": "21628c6932eca87c4275a75ebe84c8943445207c50fdc0521fdef15188c86e89",
+            "full_catalog_required": true,
+            "code_ast_profiled": false,
+            "retained_token_fraction_from_truncated": 1.9394296627422638e-05,
+            "retained_supervised_fraction_from_truncated": 2.4011731126686267e-05,
+            "import_counts": [],
+            "call_counts": [],
+            "literal_normalized_ast_templates": 0,
+            "largest_template_count": 0
+          },
+          "magicoder_full": {
+            "counts": {
+              "documents": 37784,
+              "retained_tokens": 25787904,
+              "retained_supervised": 12998982,
+              "full_supervised": 13769660,
+              "truncated_documents": 3744,
+              "zero_retained_supervised": 112,
+              "retained_tokens_from_truncated": 3837600,
+              "supervised_from_truncated": 1829355,
+              "cut_inside_supervised_assistant_span": 3632,
+              "supervised_from_partial_assistant_conversations": 1829355
+            },
+            "source_fingerprint": "41a05bfec644648c2c659a3b3457591f6f95a4fc7688621fd078e02889a723bc",
+            "registry": "magicoder",
+            "source_spec": {
+              "registry": "magicoder",
+              "data_flops": 0
+            },
+            "pipeline_counts": {
+              "raw": 38284,
+              "empty": 0,
+              "filtered": 0,
+              "duplicates": 0,
+              "contaminated": 0,
+              "train": 37784,
+              "val": 500
+            },
+            "train_jsonl_sha256": "45f7aa4cbdb248eb71207e59bfae6e1b702879ea8346bb99284aae3e1b9a0442",
+            "val_jsonl_sha256": "1cdbda6dce83eccd947481842d7777cb3acb76b771f58ec0a19d41bcd874d356",
+            "full_catalog_required": true,
+            "code_ast_profiled": false,
+            "retained_token_fraction_from_truncated": 0.1488139555661445,
+            "retained_supervised_fraction_from_truncated": 0.14073063567593216,
+            "import_counts": [],
+            "call_counts": [],
+            "literal_normalized_ast_templates": 0,
+            "largest_template_count": 0
+          },
+          "smoltalk_full": {
+            "counts": {
+              "documents": 459707,
+              "retained_tokens": 328572695,
+              "retained_supervised": 258076680,
+              "full_supervised": 308797548,
+              "truncated_documents": 193928,
+              "zero_retained_supervised": 6128,
+              "retained_tokens_from_truncated": 198776200,
+              "supervised_from_truncated": 164609957,
+              "cut_inside_supervised_assistant_span": 180524,
+              "supervised_from_partial_assistant_conversations": 159200559
+            },
+            "source_fingerprint": "ed33288a6cb6968d88763fadb919e94e43e6d9b76f420f84ade811ce5ae72b53",
+            "registry": "smoltalk",
+            "source_spec": {
+              "registry": "smoltalk",
+              "data_flops": 0
+            },
+            "pipeline_counts": {
+              "raw": 460341,
+              "empty": 0,
+              "filtered": 0,
+              "duplicates": 129,
+              "contaminated": 5,
+              "train": 459707,
+              "val": 500
+            },
+            "train_jsonl_sha256": "bf2212bbf3558becc07bae8c6ec6808e990007255e933e4ab91954c5e60f66de",
+            "val_jsonl_sha256": "7f84e27eccf6b7fc8cbb8e8d3d02ce03e1eef7c6ecaa5c6a0445f9899a5be94e",
+            "full_catalog_required": true,
+            "code_ast_profiled": false,
+            "retained_token_fraction_from_truncated": 0.604968711718422,
+            "retained_supervised_fraction_from_truncated": 0.6378335190920776,
+            "import_counts": [],
+            "call_counts": [],
+            "literal_normalized_ast_templates": 0,
+            "largest_template_count": 0
+          },
+          "magicoder_complete_full": {
+            "counts": {
+              "documents": 33993,
+              "retained_tokens": 21913080,
+              "retained_supervised": 11150132,
+              "full_supervised": 11150132,
+              "truncated_documents": 0,
+              "zero_retained_supervised": 0
+            },
+            "source_fingerprint": "c5802381fcb2fc3fa26542261f1bea81d966dfaf528c065ace123d05943858df",
+            "registry": "magicoder",
+            "source_spec": {
+              "registry": "magicoder",
+              "filter": "scripts.sft_quality_study:complete_conversation",
+              "data_flops": 0
+            },
+            "pipeline_counts": {
+              "raw": 38284,
+              "empty": 0,
+              "filtered": 3791,
+              "duplicates": 0,
+              "contaminated": 0,
+              "train": 33993,
+              "val": 500
+            },
+            "train_jsonl_sha256": "cc0ebac54c6ebd9b8db0718973e304cb222260a9b32e44129ac5b363074f4ad6",
+            "val_jsonl_sha256": "177ffcd724da90986d55e611da2483ae5e843690bf2464a71ddf6f49c5ec8ca1",
+            "full_catalog_required": true,
+            "code_ast_profiled": false,
+            "retained_token_fraction_from_truncated": 0.0,
+            "retained_supervised_fraction_from_truncated": 0.0,
+            "import_counts": [],
+            "call_counts": [],
+            "literal_normalized_ast_templates": 0,
+            "largest_template_count": 0
+          },
+          "smoltalk_complete_full": {
+            "counts": {
+              "documents": 265304,
+              "retained_tokens": 129656764,
+              "retained_supervised": 93371106,
+              "full_supervised": 93371106,
+              "truncated_documents": 0,
+              "zero_retained_supervised": 0
+            },
+            "source_fingerprint": "87ee1480be0805b7509e29fc1bf7680108d06434a99ce615aaf1898ffede7f76",
+            "registry": "smoltalk",
+            "source_spec": {
+              "registry": "smoltalk",
+              "filter": "scripts.sft_quality_study:complete_conversation",
+              "data_flops": 0
+            },
+            "pipeline_counts": {
+              "raw": 460341,
+              "empty": 0,
+              "filtered": 194407,
+              "duplicates": 129,
+              "contaminated": 1,
+              "train": 265304,
+              "val": 500
+            },
+            "train_jsonl_sha256": "4732b5fc49618a14d8b58cfcbf5467d316633173758fca4032e623741bfcae76",
+            "val_jsonl_sha256": "c9e6916b54a56bf667a45d74b088161632bee90dfce01a7d8c98723016a0f486",
+            "full_catalog_required": true,
+            "code_ast_profiled": false,
+            "retained_token_fraction_from_truncated": 0.0,
+            "retained_supervised_fraction_from_truncated": 0.0,
+            "import_counts": [],
+            "call_counts": [],
+            "literal_normalized_ast_templates": 0,
+            "largest_template_count": 0
+          }
+        },
+        "tokenizer_sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+        "limits": "Unique-source pool audit, not realized stream weights or loss attribution. Long conversations are not inherently low-quality; truncation is a different issue. AST extraction uses first fenced block or whole assistant text; failures can be prose/multiple blocks. Imports can be valid standard library. Template counts are a lexical/AST proxy, not semantic duplicates. No generated program was executed and no source text changed."
+      }
+    },
+    "20261203-vagrawal-coverage384-01-sft-a01": {
+      "status": "executed",
+      "stages": [
+        {
+          "name": "budget",
+          "exit_code": 0,
+          "seconds": 67.36097264010459
+        },
+        {
+          "name": "budget-detail",
+          "exit_code": 0,
+          "seconds": 9.78412032686174
+        },
+        {
+          "name": "flops",
+          "exit_code": 0,
+          "seconds": 14.477687413804233
+        },
+        {
+          "name": "sft",
+          "exit_code": 0,
+          "seconds": 1452.6797320568003
+        },
+        {
+          "name": "evaluate",
+          "exit_code": 0,
+          "seconds": 169.82341396808624
+        },
+        {
+          "name": "execution-audit",
+          "exit_code": 0,
+          "seconds": 0.8821869539096951
+        }
+      ],
+      "wrapper": {
+        "exit_code": 0,
+        "signals": [],
+        "finished_at": "2026-12-03T12:24:20+00:00",
+        "dashboard": "https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-experiments/runs/xnc4e305"
+      },
+      "archive": {
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage384-01-sft-a01",
+        "artifact_index_sha256": "5939616d76cb7d21f3f53d00d5f6fa1039408c5309e7cc975746e6ccc96e29e6",
+        "storage_policy": "scratch",
+        "durable_backup": false
+      },
+      "compact_hashes_checked": 32,
+      "final": {
+        "model": "sft:20261203-vagrawal-coverage384-01-sft-a01",
+        "config": {
+          "num_samples": 1,
+          "temperature": 0.0,
+          "top_k": 50,
+          "max_new_tokens": 512,
+          "math_aggregation": "first",
+          "code_selection": "first"
+        },
+        "suite": "data/val",
+        "summary": {
+          "subsets": {
+            "code/mbpp_easy": {
+              "n": 91,
+              "accuracy": 0.0989010989010989
+            },
+            "code/python_math": {
+              "n": 200,
+              "accuracy": 0.58
+            },
+            "math/arithmetic": {
+              "n": 200,
+              "accuracy": 0.105
+            },
+            "math/gsm8k_easy": {
+              "n": 147,
+              "accuracy": 0.23129251700680273
+            }
+          },
+          "families": {
+            "code": 0.3394505494505494,
+            "math": 0.16814625850340137
+          },
+          "final_score": 0.2537984039769754,
+          "num_problems": 638,
+          "inference_tokens_per_problem": {
+            "mean": 170.15203761755487,
+            "max": 802,
+            "allowance": 16384,
+            "over_allowance": 0
+          },
+          "inference_flops_per_problem": 38257702937.003136
+        },
+        "budget": {
+          "budget_flops": 3e+18,
+          "pretrain_flops": 2.100013061124391e+18,
+          "sft_flops": 1.557969504389038e+17,
+          "rl_flops": 0.0,
+          "total_flops": 2.2558100115632947e+18,
+          "fraction_of_budget": 0.7519366705210982,
+          "within_budget": true,
+          "data_flops": 0.0
+        }
+      },
+      "final_protocol_audit": {
+        "steps": 384,
+        "parent": "20261201-vagrawal-webmathcode-01-data-a02",
+        "parent_step": 5176,
+        "expected_cumulative_flops": 2255810011563294720,
+        "selected_checkpoint_sha256": "0723d2a479b902177186d3726112e0d271877f4e1203e7cf180d6cb0a7347165",
+        "coverage": {
+          "gsm8k_full": {
+            "unique_rows": 4006,
+            "presentations": 4808,
+            "repeated_presentations": 802,
+            "max_presentations": 2,
+            "first_repeat": {
+              "step": 15,
+              "unique_rows_so_far": 194
+            },
+            "limit": 2,
+            "eligible_pool_rows": 7100,
+            "pool_coverage_fraction": 0.5642253521126761
+          },
+          "mbpp_full": {
+            "unique_rows": 231,
+            "presentations": 277,
+            "repeated_presentations": 46,
+            "max_presentations": 2,
+            "first_repeat": {
+              "step": 24,
+              "unique_rows_so_far": 17
+            },
+            "limit": 2,
+            "eligible_pool_rows": 446,
+            "pool_coverage_fraction": 0.5179372197309418
+          },
+          "tinygsm_full": {
+            "unique_rows": 232877,
+            "presentations": 232877,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1,
+            "eligible_pool_rows": 679132,
+            "pool_coverage_fraction": 0.3429038831920746
+          },
+          "metamathqa_full": {
+            "unique_rows": 79925,
+            "presentations": 79925,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1,
+            "eligible_pool_rows": 233209,
+            "pool_coverage_fraction": 0.34271833419807984
+          },
+          "magicoder_full": {
+            "unique_rows": 13113,
+            "presentations": 13113,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1,
+            "eligible_pool_rows": 37784,
+            "pool_coverage_fraction": 0.347051662079187
+          },
+          "smoltalk_full": {
+            "unique_rows": 157535,
+            "presentations": 157535,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1,
+            "eligible_pool_rows": 459707,
+            "pool_coverage_fraction": 0.34268566717496146
+          }
+        },
+        "review_status": "awaiting independent scientific review",
+        "limits": "Novelty measured by deterministic CPU replay of the exact unchanged loader/inputs; runtime steps/mixture/fingerprints checked. Not an independent GPU scientific review."
+      }
+    },
+    "20261203-vagrawal-coverage768-01-sft-a01": {
+      "status": "executed",
+      "stages": [
+        {
+          "name": "budget",
+          "exit_code": 0,
+          "seconds": 50.37475354783237
+        },
+        {
+          "name": "budget-detail",
+          "exit_code": 0,
+          "seconds": 3.479809524025768
+        },
+        {
+          "name": "flops",
+          "exit_code": 0,
+          "seconds": 13.258190128020942
+        },
+        {
+          "name": "sft",
+          "exit_code": 0,
+          "seconds": 2782.0479181748815
+        },
+        {
+          "name": "evaluate",
+          "exit_code": 0,
+          "seconds": 153.8575605400838
+        },
+        {
+          "name": "execution-audit",
+          "exit_code": 0,
+          "seconds": 0.7891566911712289
+        }
+      ],
+      "wrapper": {
+        "exit_code": 0,
+        "signals": [],
+        "finished_at": "2026-12-03T12:52:35+00:00",
+        "dashboard": "https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-experiments/runs/jxn9r1hx"
+      },
+      "archive": {
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage768-01-sft-a01",
+        "artifact_index_sha256": "ab83f4a887ff8ccd6b377c9e13a2277a1c515e1045a047e867539f1c1ed1d4c5",
+        "storage_policy": "scratch",
+        "durable_backup": false
+      },
+      "compact_hashes_checked": 47,
+      "final": {
+        "model": "sft:20261203-vagrawal-coverage768-01-sft-a01",
+        "config": {
+          "num_samples": 1,
+          "temperature": 0.0,
+          "top_k": 50,
+          "max_new_tokens": 512,
+          "math_aggregation": "first",
+          "code_selection": "first"
+        },
+        "suite": "data/val",
+        "summary": {
+          "subsets": {
+            "code/mbpp_easy": {
+              "n": 91,
+              "accuracy": 0.14285714285714285
+            },
+            "code/python_math": {
+              "n": 200,
+              "accuracy": 0.67
+            },
+            "math/arithmetic": {
+              "n": 200,
+              "accuracy": 0.14
+            },
+            "math/gsm8k_easy": {
+              "n": 147,
+              "accuracy": 0.3333333333333333
+            }
+          },
+          "families": {
+            "code": 0.4064285714285715,
+            "math": 0.23666666666666666
+          },
+          "final_score": 0.3215476190476191,
+          "num_problems": 638,
+          "inference_tokens_per_problem": {
+            "mean": 153.65360501567397,
+            "max": 802,
+            "allowance": 16384,
+            "over_allowance": 0
+          },
+          "inference_flops_per_problem": 34465317777.02821
+        },
+        "budget": {
+          "budget_flops": 3e+18,
+          "pretrain_flops": 2.100013061124391e+18,
+          "sft_flops": 3.115939008778076e+17,
+          "rl_flops": 0.0,
+          "total_flops": 2.4116069620021985e+18,
+          "fraction_of_budget": 0.8038689873340662,
+          "within_budget": true,
+          "data_flops": 0.0
+        }
+      },
+      "final_protocol_audit": {
+        "steps": 768,
+        "parent": "20261201-vagrawal-webmathcode-01-data-a02",
+        "parent_step": 5176,
+        "expected_cumulative_flops": 2411606962002198528,
+        "selected_checkpoint_sha256": "872f66f7ce9237d0447ee30771ca37fc8b238ab1a25f958defbc2bd9dc52953b",
+        "coverage": {
+          "gsm8k_full": {
+            "unique_rows": 6351,
+            "presentations": 9643,
+            "repeated_presentations": 3292,
+            "max_presentations": 2,
+            "first_repeat": {
+              "step": 15,
+              "unique_rows_so_far": 194
+            },
+            "limit": 2,
+            "eligible_pool_rows": 7100,
+            "pool_coverage_fraction": 0.8945070422535212
+          },
+          "mbpp_full": {
+            "unique_rows": 398,
+            "presentations": 600,
+            "repeated_presentations": 202,
+            "max_presentations": 2,
+            "first_repeat": {
+              "step": 24,
+              "unique_rows_so_far": 17
+            },
+            "limit": 2,
+            "eligible_pool_rows": 446,
+            "pool_coverage_fraction": 0.8923766816143498
+          },
+          "tinygsm_full": {
+            "unique_rows": 465922,
+            "presentations": 465922,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1,
+            "eligible_pool_rows": 679132,
+            "pool_coverage_fraction": 0.686055140974067
+          },
+          "metamathqa_full": {
+            "unique_rows": 159963,
+            "presentations": 159963,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1,
+            "eligible_pool_rows": 233209,
+            "pool_coverage_fraction": 0.6859212123031272
+          },
+          "magicoder_full": {
+            "unique_rows": 26116,
+            "presentations": 26116,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1,
+            "eligible_pool_rows": 37784,
+            "pool_coverage_fraction": 0.6911920389582892
+          },
+          "smoltalk_full": {
+            "unique_rows": 315525,
+            "presentations": 315525,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1,
+            "eligible_pool_rows": 459707,
+            "pool_coverage_fraction": 0.6863610952193462
+          }
+        },
+        "review_status": "awaiting independent scientific review",
+        "limits": "Novelty measured by deterministic CPU replay of the exact unchanged loader/inputs; runtime steps/mixture/fingerprints checked. Not an independent GPU scientific review."
+      }
+    },
+    "20261203-vagrawal-coverage90-01-sft-a01": {
+      "status": "executed",
+      "stages": [
+        {
+          "name": "long-coverage-admission",
+          "exit_code": 0,
+          "seconds": 773.5912785979453
+        },
+        {
+          "name": "budget",
+          "exit_code": 0,
+          "seconds": 104.01761184702627
+        },
+        {
+          "name": "budget-detail",
+          "exit_code": 0,
+          "seconds": 4.543223082786426
+        },
+        {
+          "name": "flops",
+          "exit_code": 0,
+          "seconds": 15.917638683924451
+        },
+        {
+          "name": "sft",
+          "exit_code": 0,
+          "seconds": 3993.673030422069
+        },
+        {
+          "name": "evaluate",
+          "exit_code": 0,
+          "seconds": 111.09033771092072
+        },
+        {
+          "name": "execution-audit",
+          "exit_code": 0,
+          "seconds": 0.7497913048136979
+        }
+      ],
+      "wrapper": {
+        "exit_code": 0,
+        "signals": [],
+        "finished_at": "2026-12-03T13:30:59+00:00",
+        "dashboard": "https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-experiments/runs/19gm21pp"
+      },
+      "archive": {
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage90-01-sft-a01",
+        "artifact_index_sha256": "f83793b586804433a241ee14a60383350ca63a49d49d5ab3c7940f8dd1a70f61",
+        "storage_policy": "scratch",
+        "durable_backup": false
+      },
+      "compact_hashes_checked": 62,
+      "final": {
+        "model": "sft:20261203-vagrawal-coverage90-01-sft-a01",
+        "config": {
+          "num_samples": 1,
+          "temperature": 0.0,
+          "top_k": 50,
+          "max_new_tokens": 512,
+          "math_aggregation": "first",
+          "code_selection": "first"
+        },
+        "suite": "data/val",
+        "summary": {
+          "subsets": {
+            "code/mbpp_easy": {
+              "n": 91,
+              "accuracy": 0.0989010989010989
+            },
+            "code/python_math": {
+              "n": 200,
+              "accuracy": 0.675
+            },
+            "math/arithmetic": {
+              "n": 200,
+              "accuracy": 0.16
+            },
+            "math/gsm8k_easy": {
+              "n": 147,
+              "accuracy": 0.32653061224489793
+            }
+          },
+          "families": {
+            "code": 0.38695054945054946,
+            "math": 0.24326530612244895
+          },
+          "final_score": 0.3151079277864992,
+          "num_problems": 638,
+          "inference_tokens_per_problem": {
+            "mean": 169.2539184952978,
+            "max": 600,
+            "allowance": 16384,
+            "over_allowance": 0
+          },
+          "inference_flops_per_problem": 38009815176.82758
+        },
+        "budget": {
+          "budget_flops": 3e+18,
+          "pretrain_flops": 2.249724193186775e+18,
+          "sft_flops": 4.49944838637355e+17,
+          "rl_flops": 0.0,
+          "total_flops": 2.69966903182413e+18,
+          "fraction_of_budget": 0.89988967727471,
+          "within_budget": true,
+          "data_flops": 0.0
+        }
+      },
+      "final_protocol_audit": {
+        "steps": 1109,
+        "parent": "20261202-vagrawal-scale90-01-integration-a03",
+        "parent_step": 5545,
+        "expected_cumulative_flops": 2699669031824130048,
+        "selected_checkpoint_sha256": "c91a2d4550c093257fee4fe3be508ad670e054bdcbb5cc70b17359b63da0bb08",
+        "coverage": {
+          "gsm8k_full": {
+            "unique_rows": 7100,
+            "presentations": 14087,
+            "repeated_presentations": 6987,
+            "max_presentations": 2,
+            "first_repeat": {
+              "step": 15,
+              "unique_rows_so_far": 194
+            },
+            "limit": 2,
+            "eligible_pool_rows": 7100,
+            "pool_coverage_fraction": 1.0
+          },
+          "mbpp_full": {
+            "unique_rows": 446,
+            "presentations": 886,
+            "repeated_presentations": 440,
+            "max_presentations": 2,
+            "first_repeat": {
+              "step": 24,
+              "unique_rows_so_far": 17
+            },
+            "limit": 2,
+            "eligible_pool_rows": 446,
+            "pool_coverage_fraction": 1.0
+          },
+          "tinygsm_full": {
+            "unique_rows": 673296,
+            "presentations": 673296,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1,
+            "eligible_pool_rows": 679132,
+            "pool_coverage_fraction": 0.9914066779359535
+          },
+          "metamathqa_full": {
+            "unique_rows": 231132,
+            "presentations": 231132,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1,
+            "eligible_pool_rows": 233209,
+            "pool_coverage_fraction": 0.9910938257099855
+          },
+          "magicoder_full": {
+            "unique_rows": 37439,
+            "presentations": 37439,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1,
+            "eligible_pool_rows": 37784,
+            "pool_coverage_fraction": 0.9908691509633707
+          },
+          "smoltalk_full": {
+            "unique_rows": 455685,
+            "presentations": 455685,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1,
+            "eligible_pool_rows": 459707,
+            "pool_coverage_fraction": 0.9912509489740204
+          }
+        },
+        "review_status": "awaiting independent scientific review",
+        "limits": "Novelty measured by deterministic CPU replay of the exact unchanged loader/inputs; runtime steps/mixture/fingerprints checked. Not an independent GPU scientific review."
+      },
+      "coverage_allocation": {
+        "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1",
+        "presentation_limits": {
+          "gsm8k_full": 2,
+          "mbpp_full": 2,
+          "tinygsm_full": 1,
+          "metamathqa_full": 1,
+          "magicoder_full": 1,
+          "smoltalk_full": 1
+        },
+        "packing": {
+          "1109": {
+            "totals": {
+              "compute_positions": 581435392,
+              "supervised_positions": 423667541,
+              "padding_positions": 12439811
+            },
+            "per_source": {
+              "smoltalk_full": {
+                "conversations": 455685,
+                "target_positions": 325350595,
+                "supervised_positions": 255802408
+              },
+              "magicoder_full": {
+                "conversations": 37439,
+                "target_positions": 25521129,
+                "supervised_positions": 12879764
+              },
+              "tinygsm_full": {
+                "conversations": 673296,
+                "target_positions": 163135531,
+                "supervised_positions": 116148002
+              },
+              "metamathqa_full": {
+                "conversations": 231132,
+                "target_positions": 52344981,
+                "supervised_positions": 37280560
+              },
+              "gsm8k_full": {
+                "conversations": 14087,
+                "target_positions": 2501410,
+                "supervised_positions": 1470813
+              },
+              "mbpp_full": {
+                "conversations": 886,
+                "target_positions": 141935,
+                "supervised_positions": 85994
+              }
+            },
+            "occupied_position_shares": {
+              "gsm8k_full": 0.004396185284257946,
+              "mbpp_full": 0.0002494483344678208,
+              "tinygsm_full": 0.2867079050302853,
+              "metamathqa_full": 0.0919954086603003,
+              "magicoder_full": 0.044852947636512486,
+              "smoltalk_full": 0.5717981050541762
+            },
+            "coverage": {
+              "gsm8k_full": {
+                "unique_rows": 7100,
+                "presentations": 14087,
+                "repeated_presentations": 6987,
+                "max_presentations": 2,
+                "first_repeat": {
+                  "step": 15,
+                  "unique_rows_so_far": 194
+                },
+                "limit": 2,
+                "eligible_pool_rows": 7100,
+                "pool_coverage_fraction": 1.0
+              },
+              "mbpp_full": {
+                "unique_rows": 446,
+                "presentations": 886,
+                "repeated_presentations": 440,
+                "max_presentations": 2,
+                "first_repeat": {
+                  "step": 24,
+                  "unique_rows_so_far": 17
+                },
+                "limit": 2,
+                "eligible_pool_rows": 446,
+                "pool_coverage_fraction": 1.0
+              },
+              "tinygsm_full": {
+                "unique_rows": 673296,
+                "presentations": 673296,
+                "repeated_presentations": 0,
+                "max_presentations": 1,
+                "first_repeat": null,
+                "limit": 1,
+                "eligible_pool_rows": 679132,
+                "pool_coverage_fraction": 0.9914066779359535
+              },
+              "metamathqa_full": {
+                "unique_rows": 231132,
+                "presentations": 231132,
+                "repeated_presentations": 0,
+                "max_presentations": 1,
+                "first_repeat": null,
+                "limit": 1,
+                "eligible_pool_rows": 233209,
+                "pool_coverage_fraction": 0.9910938257099855
+              },
+              "magicoder_full": {
+                "unique_rows": 37439,
+                "presentations": 37439,
+                "repeated_presentations": 0,
+                "max_presentations": 1,
+                "first_repeat": null,
+                "limit": 1,
+                "eligible_pool_rows": 37784,
+                "pool_coverage_fraction": 0.9908691509633707
+              },
+              "smoltalk_full": {
+                "unique_rows": 455685,
+                "presentations": 455685,
+                "repeated_presentations": 0,
+                "max_presentations": 1,
+                "first_repeat": null,
+                "limit": 1,
+                "eligible_pool_rows": 459707,
+                "pool_coverage_fraction": 0.9912509489740204
+              }
+            }
+          }
+        },
+        "full_pool_nominal_shares": {
+          "gsm8k_full": 0.004389317520461743,
+          "mbpp_full": 0.0002483928921573316,
+          "tinygsm_full": 0.28664336647819605,
+          "metamathqa_full": 0.09198227756396057,
+          "magicoder_full": 0.04488181093915092,
+          "smoltalk_full": 0.5718548346060733
+        },
+        "tokenizer_sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+        "training_source_sha256": "c2c54ae49f43175dbe5d79f5e62a696821bc8fa713a081c735e8f03d395c13c5",
+        "limits": "Actual packed row identities exclude prefetch. Unique means distinct standard-pipeline source rows, not semantic deduplication across sources. Source proportions intentionally follow the uncapped one-pass pools, not the old repeated-source shares. Native shuffling may interleave the two allowed GSM/MBPP copies. No larger source may repeat. Stop rather than silently shorten training or add repeats."
+      }
+    }
+  },
+  "local_compact_hashes_checked": 181,
+  "scientific_review_status": "awaiting independent review",
+  "limits": "Status and official aggregate metrics checked. No fresh per-problem paired statistical comparison; no local weight-binary rehash. CPU replay novelty is not direct GPU row telemetry."
+}
