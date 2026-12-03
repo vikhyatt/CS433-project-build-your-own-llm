@@ -379,3 +379,30 @@ New model uses exactly the control's six source pools and source exposure proof.
 First live scheduler check: smoke5188405 RUNNING onkl008 at00:00:30,
 W&B dashboard metadata created; SFT5188406 PENDING Dependency. No policy updates
 yet. Queued does not mean GPU gates or scientific evaluation have passed.
+
+## Parent-transfer failure and faithful retry,2026-12-03
+
+Smoke5188405 completed/exit0 in5m36s; SFT5188406 FAILED/exit1 after1m49s.
+Its fresh-smoke stage passed, but input admission rejected **Native packing
+observer drift** before budget/FLOP/training stages. **Zero SFT updates and zero
+new policy-training FLOPs**. This is an orchestration/proof-provenance failure,
+not a model quality, memory, storage or training failure. Both destination
+archive anchors verified; compact exports retained. Independent review pending.
+
+Root cause: the reused proof came from619043d. Later observer changes added
+correct physical-row mapping for fractional views and a zero-supervision
+microbatch check. Native trainer, source files and full-integer mixture are
+unchanged, but the old proof's observer identity no longer matches. The launch
+preflight omitted this compatibility check. Do not bypass it by relabeling the
+old proof as current or removing provenance checks.
+
+Faithful retry [v2 design](../configs/studies/20261203-vagrawal-coverage-codeparent-02.json)
+uses new smoke/SFT a02 IDs and independent checkouts, fresh same-commit official
+smoke, then input admission and **new current-observer CPU replay** of native768
+packing before any policy update. Its counts/source shares/physical-row novelty
+must exactly match the original control proof; mismatch stops training. Final
+execution audit uses this fresh proof. Same scientific treatment, parent,
+source files, geometry, flags, selected final768 and80.3869%B. No new pretraining.
+Expected model-job allocation1.3–2.2GPUh including extra CPU replay/evaluation.
+31 SFT checks and9 recorder checks passed locally; a regression rejects stale
+observer identity and changed packed exposure. Runtime GPU gates pending.

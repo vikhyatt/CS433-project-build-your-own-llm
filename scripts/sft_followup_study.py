@@ -15,7 +15,7 @@ ARCHIVES = Path('/scratch/vagrawal/cs433-llm/archives')
 CONTROL = '20261203-vagrawal-coverage768-01-sft-a01'
 PARENT = '20261201-vagrawal-webmathcode-01-data-a02'
 STEP_FLOPS = 405721225101312
-TRANSFER_SPEC = ROOT/'configs/studies/20261203-vagrawal-coverage-codeparent-01.json'
+TRANSFER_SPEC = ROOT/'configs/studies/20261203-vagrawal-coverage-codeparent-02.json'
 
 
 def read(path): return json.loads(Path(path).read_text())
@@ -287,13 +287,15 @@ def transfer_recipe():
                   selection_rule=spec['selection_rule'], changes=[
         'Only the pretraining parent changes: saved code-heavy30/20/20 base5176 model, metadata and optimizer, instead of original40/20/10. Same geometry and inherited pretraining FLOPs; documented CodeParrot replay remains in lineage.',
         'Byte-identical uncapped SFT pools, tokenizer and native768 packing proof. Same mixture, horizon, loaded-optimizer policy, explicit LRs/schedule, batches/context, precision, solver and official evaluation. No new pretraining, RL, selection or ordering changes.',
-        'Fresh same-commit official smoke and actual d12 FLOP checks gate policy updates. Sealed parent/proof identities and complete prospective command diff are admitted before training; reuse of the model-independent packing proof avoids redundant data preparation.'])
+        'Faithful a02 retry: original attempt failed before any policy update because its packing observer hash was stale. Fresh same-commit smoke and d12 FLOP checks remain required. Regenerate the native CPU packing proof with the current observer; compare its actual counts to the original control, keeping data and scientific treatment fixed.'])
     result['inputs'] = [i for i in result['inputs'] if not i['destination'].startswith('base_checkpoints/')]
     result['inputs'] += [copy.deepcopy(i) for i in prior['inputs'] if i['destination'].startswith('base_checkpoints/')]
     stages = [dict(name='fresh-smoke', module='scripts.kuma_smoke', distributed=False,
                    args=['--verify-run=/scratch/vagrawal/cs433-llm/attempts/'+spec['smoke_id'], '--recipe='+spec['smoke_recipe']]),
               dict(name='input-admission', module='scripts.sft_followup_study', distributed=False,
-                   args=['transfer-admission', '--run-dir={run_dir}'])]
+                   args=['transfer-admission', '--run-dir={run_dir}']),
+              dict(name='packing-proof', module='scripts.sft_followup_study', distributed=False,
+                   args=['transfer-proof', '--run-dir={run_dir}'])]
     for stage in result['stages']:
         if stage['name']=='execution-audit': continue
         if stage['name'] in ('budget','budget-detail'): stage['args']=['--plan='+spec['plan']]
@@ -344,8 +346,8 @@ def transfer_admission(run_dir):
         raise ValueError('Packing proof drift')
     if proof['training_source_sha256']!=digest(ROOT/'scripts/chat_sft.py') or proof['tokenizer_sha256']!=TOK_HASH:
         raise ValueError('Packing implementation/tokenizer drift')
-    if read(archive/'source_hashes.json')['scripts/sft_scale_study.py']!=digest(ROOT/'scripts/sft_scale_study.py'):
-        raise ValueError('Native packing observer drift')
+    if spec.get('packing_proof_policy')!='regenerate_current_observer':
+        raise ValueError('Require a fresh current-observer proof, not the historical proof')
     profiles = read(base/'audit/catalog_capacity.json')['sources']
     if read(base/'audit/catalog_capacity.json')!=checked_json(archive,'metrics/catalog_capacity.json'):
         raise ValueError('Full-catalog profile drift')
@@ -360,12 +362,45 @@ def transfer_admission(run_dir):
           steps=768, cumulative_flops=(5176+768)*STEP_FLOPS,
           source_shares=proof['packing']['768']['occupied_position_shares'],
           coverage=proof['packing']['768']['coverage'],
-          checks='Exact parent bytes/ancestry, native executable identities, source fingerprints/content, packing proof and command/plan comparison passed; fresh smoke is a preceding recorder stage.'))
+          checks='Exact parent bytes/ancestry, native executable identities, source fingerprints/content and command/plan comparison passed. Historical packing is reference only; a subsequent fresh current-observer packing gate is required before policy updates.'))
+
+
+def validate_transfer_proof(proof, reference, profiles):
+    if proof['observer_source_sha256']!=digest(ROOT/'scripts/sft_scale_study.py'):
+        raise ValueError('Fresh packing observer hash mismatch')
+    if proof['training_source_sha256']!=digest(ROOT/'scripts/chat_sft.py') or proof['tokenizer_sha256']!=TOK_HASH:
+        raise ValueError('Fresh packing trainer/tokenizer drift')
+    if proof['mixture']!=MIXTURE or proof['presentation_limits']!=LIMITS:
+        raise ValueError('Fresh packing mixture/novelty policy drift')
+    validate_packing(proof['packing']['768'],reference['full_pool_nominal_shares'],768,profiles)
+    if proof['packing']['768']!=reference['packing']['768']:
+        raise ValueError('Current observer produces different packed exposure from control')
+
+
+def transfer_proof(run_dir):
+    """Recompute the original native CPU packing; never relax stale-proof admission."""
+    from nanochat.tokenizer import get_tokenizer
+    run=Path(run_dir);base=run/'base';reference=read(base/'audit/coverage_allocation.json')
+    if not (run/'metrics/input_admission.json').is_file():
+        raise ValueError('Sealed input admission must precede packing replay')
+    packing=audit_packing(MIXTURE,get_tokenizer(),horizons=(768,),
+                          source_shares=reference['full_pool_nominal_shares'],coverage_limits=LIMITS)
+    profiles=read(base/'audit/catalog_capacity.json')['sources']
+    validate_packing(packing['768'],reference['full_pool_nominal_shares'],768,profiles)
+    proof=dict(mixture=MIXTURE,presentation_limits=LIMITS,packing=packing,
+               full_pool_nominal_shares=reference['full_pool_nominal_shares'],tokenizer_sha256=TOK_HASH,
+               training_source_sha256=digest(ROOT/'scripts/chat_sft.py'),
+               observer_source_sha256=digest(ROOT/'scripts/sft_scale_study.py'))
+    validate_transfer_proof(proof,reference,profiles)
+    write(run/'metrics/coverage_allocation.json',proof)
 
 
 def transfer_check(run_dir):
     spec = read(TRANSFER_SPEC)
-    check_execution('codeparent768',run_dir,design=(768,spec['parent'],5176,CONTROL))
+    run=Path(run_dir);proof=read(run/'metrics/coverage_allocation.json')
+    validate_transfer_proof(proof,read(run/'base/audit/coverage_allocation.json'),
+                            read(run/'base/audit/catalog_capacity.json')['sources'])
+    check_execution('codeparent768',run_dir,design=(768,spec['parent'],5176,CONTROL),proof=proof)
 
 
 def main():
@@ -374,13 +409,14 @@ def main():
     p=sub.add_parser('recipe');p.add_argument('--kind',choices=read(SPEC)['designs'],required=True);p.add_argument('--archive-root',default=str(ARCHIVES));p.add_argument('--output',required=True)
     for command in ['admission','check']:
         p=sub.add_parser(command);p.add_argument('--kind',choices=read(SPEC)['designs'],required=True);p.add_argument('--run-dir',required=True)
-    for command in ['transfer-admission','transfer-check']:
+    for command in ['transfer-admission','transfer-proof','transfer-check']:
         p=sub.add_parser(command);p.add_argument('--run-dir',required=True)
     args=parser.parse_args()
     if args.command=='prepare':prepare(args.output)
     elif args.command=='recipe':recipe(args.kind,args.archive_root,args.output)
     elif args.command=='admission':admission(args.kind,args.run_dir)
     elif args.command=='transfer-admission':transfer_admission(args.run_dir)
+    elif args.command=='transfer-proof':transfer_proof(args.run_dir)
     elif args.command=='transfer-check':transfer_check(args.run_dir)
     else:check(args.kind,args.run_dir)
 

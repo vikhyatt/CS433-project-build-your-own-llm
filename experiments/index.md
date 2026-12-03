@@ -287,3 +287,10 @@ original-parent control. Smoke5188405 initially PENDING Priority; policy5188406
 PENDING afterok smoke. Source0cedcff, pinned30 SFT+9 recorder checks passed,
 80.3869%B. No new result or independent review. Structural/difficulty analysis
 remains unlaunched pending user green light.
+
+## Parent-transfer a01 failure
+
+| Attempt / evidence | Owner | Track | Control | Execution / review | Final score (%) | New training | Conclusion |
+|---|---|---|---|---|---|---|---|
+| [20261203-vagrawal-coverage-codeparent-01-smoke-a01](records/20261203-vagrawal-coverage-codeparent-01-smoke-a01/review.md) | vagrawal | smoke | diagnostic | executed / awaiting review | diagnostic only | tiny smoke only | Job5188405 completed5m36s; all stages exit0. |
+| [20261203-vagrawal-coverage-codeparent-01-sft-a01](records/20261203-vagrawal-coverage-codeparent-01-sft-a01/review.md) | vagrawal | SFT parent transfer | coverage768 | failed admission / awaiting review | unavailable | zero policy updates | Job5188406 rejected stale packing observer; faithful a02 regenerates proof. |

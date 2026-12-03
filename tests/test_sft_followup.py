@@ -9,7 +9,7 @@ from scripts.sft_scale_study import pipeline_row_identity, CoverageCounter
 from scripts.sft_coverage_study import LIMITS
 from scripts.sft_followup_study import (SPEC, CONTROL, TRANSFER_SPEC, resolve_epochs,
     validate_packing, build_recipe, assert_native_sources, transfer_recipe,
-    validate_transfer_recipe)
+    validate_transfer_recipe, validate_transfer_proof)
 
 
 class FollowupTests(unittest.TestCase):
@@ -49,6 +49,8 @@ class FollowupTests(unittest.TestCase):
         names = [s['name'] for s in recipe['stages']]
         self.assertLess(names.index('fresh-smoke'),names.index('input-admission'))
         self.assertLess(names.index('input-admission'),names.index('sft'))
+        self.assertLess(names.index('input-admission'),names.index('packing-proof'))
+        self.assertLess(names.index('packing-proof'),names.index('sft'))
         self.assertLess(names.index('flops'),names.index('sft'))
         self.assertNotIn('scripts.base_train',[s['module'] for s in recipe['stages']])
 
@@ -63,6 +65,21 @@ class FollowupTests(unittest.TestCase):
         self.assertEqual(spec['cumulative_flops'],(5176+768)*405721225101312)
         self.assertLess(spec['cumulative_flops'],3e18)
         self.assertEqual(load_recipe(ROOT/spec['recipe']),transfer_recipe())
+
+    def test_transfer_rejects_stale_observer_and_changed_exposure(self):
+        from scripts.experiments import digest
+        r=ROOT/'experiments/records/20261203-vagrawal-coverage-01-prep-a01'
+        reference=json.loads((r/'metrics/coverage_allocation.json').read_text())
+        profiles=json.loads((r/'metrics/catalog_capacity.json').read_text())['sources']
+        proof=copy.deepcopy(reference)
+        proof['observer_source_sha256']=digest(ROOT/'scripts/sft_scale_study.py')
+        validate_transfer_proof(proof,reference,profiles)
+        stale=copy.deepcopy(proof);stale['observer_source_sha256']='0'*64
+        with self.assertRaisesRegex(ValueError,'observer'):validate_transfer_proof(stale,reference,profiles)
+        changed=copy.deepcopy(proof)
+        changed['packing']['768']['coverage']['magicoder_full']['unique_rows']-=1
+        with self.assertRaisesRegex(ValueError,'different packed exposure'):
+            validate_transfer_proof(changed,reference,profiles)
 
     def test_fractional_views_preserve_physical_identity(self):
         base=SimpleNamespace(start=0,step=1,filepath='/tmp/data/sft/magicoder_full/train.jsonl')

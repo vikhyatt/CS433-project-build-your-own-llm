@@ -1,0 +1,40 @@
+{
+  "version": 2,
+  "owner": "vagrawal",
+  "track": "sft",
+  "control": "20261203-vagrawal-coverage768-01-sft-a01",
+  "parent": "20261202-vagrawal-codefocus-01-data-a01",
+  "parent_step": 5176,
+  "steps": 768,
+  "attempt_id": "20261203-vagrawal-coverage-codeparent-01-sft-a02",
+  "smoke_id": "20261203-vagrawal-coverage-codeparent-01-smoke-a02",
+  "smoke_recipe": "configs/experiments/20261203-vagrawal-coverage-codeparent-02-smoke.json",
+  "recipe": "configs/experiments/20261203-vagrawal-coverage-codeparent-02-sft.json",
+  "plan": "configs/plans/20261203-vagrawal-coverage-codeparent-01.json",
+  "packing_producer": "20261203-vagrawal-coverage-01-prep-a01",
+  "parent_input_reference": "20261202-vagrawal-codeparent-01-sft-a03",
+  "hypothesis": "The saved code-heavy 30/20/20 parent transfers better under the new coverage-first SFT768 procedure than the original 40/20/10 parent. Parent weights and optimizer moments change; SFT data, procedure, horizon and evaluation remain fixed.",
+  "expected_gpu_hours": {
+    "smoke": [
+      0.1,
+      0.35
+    ],
+    "sft_including_evaluation": [
+      1.3,
+      2.2
+    ]
+  },
+  "new_policy_flops": 311593900877807616,
+  "inherited_pretraining_flops": 2100013061124390912,
+  "cumulative_flops": 2411606962002198528,
+  "selection_rule": "Predeclared final768; full638 official evaluation; no retrospective checkpoint choice. Await independent scientific review.",
+  "prior_exploration_checkpoint_lower_bound": {
+    "flops": 2.1134424336752443e+19,
+    "unique_policy_stage_runs": 31,
+    "method": "Sum maximum saved stage FLOPs per (stage, run, model_tag) across committed compact checkpoint metadata. Shared ancestor stages counted once. Smoke excluded. Failed unsaved work and missing records are not included; this is a lower bound, not total exploration consumption.",
+    "total_exploration_gpu_hours": "unknown; per-cohort receipts retained, no complete consolidated scheduler ledger"
+  },
+  "packing_proof_policy": "regenerate_current_observer",
+  "retry_of": "20261203-vagrawal-coverage-codeparent-01-sft-a01",
+  "retry_reason": "Original admission correctly rejected stale packing-observer provenance before any policy update. Regenerate native CPU packing proof at current source; retain original scientific treatment."
+}

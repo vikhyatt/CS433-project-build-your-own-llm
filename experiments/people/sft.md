@@ -1,5 +1,11 @@
 # SFT contributor summary
 
+**Transfer failure diagnosed:** smoke5188405 passed; policy5188406 failed
+input admission on stale packing-observer provenance before any policy updates.
+[Failure/retry](../SUMMARY.md#parent-transfer-failure-and-faithful-retry2026-12-03).
+Faithful a02 keeps scientific settings unchanged and regenerates the native CPU
+packing proof; no stale proof waiver or old attempt overwrite.
+
 **Transfer submitted:** [receipt](../launches/20261203-vagrawal-coverage-codeparent-01.json).
 Fresh smoke5188405; SFT7685188406 afterok smoke, both l40s/cs-433.
 Single parent cross-cell at80.3869%B; no new accuracy yet.

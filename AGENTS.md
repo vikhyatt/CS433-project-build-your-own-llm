@@ -3,10 +3,13 @@
 Latest authorized experiment (2026-12-03): exactly one **code-heavy30/20/20
 pretrained parent + new coverage-first SFT768** cross-cell, with a fresh smoke
 and no new data preparation or pretraining. Read
-`configs/studies/20261203-vagrawal-coverage-codeparent-01.json` and the authorized
+`configs/studies/20261203-vagrawal-coverage-codeparent-02.json` and the authorized
 transfer section in `experiments/SUMMARY.md`. Preserve the32.15% control's exact
 SFT inputs, mixture, native training/optimizer flags and official evaluation;
-change only base5176 model/metadata/optimizer parent. Prior SFT policies are not
+change only base5176 model/metadata/optimizer parent. The a01 admission failed
+before policy updates on stale observer provenance; a02 must regenerate the
+native CPU packing proof with the current observer and match control exposure.
+Retain the a01 failure and never reuse its attempt ID. Prior SFT policies are not
 ancestors. Structural-diversity and difficulty analysis are awaiting the user's
 green light; do not launch those studies or additional training.
 

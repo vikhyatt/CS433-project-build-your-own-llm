@@ -81,5 +81,25 @@
       "reason": "Dependency"
     },
     "policy_training_started": false
+  },
+  "failure_check": {
+    "smoke": {
+      "job_id": "5188405",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:05:36"
+    },
+    "sft": {
+      "job_id": "5188406",
+      "state": "FAILED",
+      "exit_code": "1:0",
+      "elapsed": "00:01:49",
+      "stage": "input-admission",
+      "error": "ValueError: Native packing observer drift",
+      "policy_updates": 0,
+      "new_policy_flops": 0
+    },
+    "root_cause": "Saved proof observer619043d predates fractional physical-row mapping and zero-supervision admission. Scientific trainer/data unchanged; stale proof rejected.",
+    "recovery": "New a02 smoke/model attempts, regenerate native packing with current observer and require exact control exposure match."
   }
 }
