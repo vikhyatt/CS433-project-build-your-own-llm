@@ -63,7 +63,7 @@ within the budget is not guaranteed or required; unseen rows take priority.
 
 | Kind | Immutable base parent | SFT updates | SFT budget | Total budget | Exact old comparison |
 |---|---|---:|---:|---:|---|
-| balanced384 | webmathcode step5176 | 384 | 5.193% | 75.193% | sftscale384-a02 |
+| balanced384 | webmathcode step5176 | 384 | 5.193% | 75.194% | sftscale384-a02 |
 | balanced768 | same step5176 | 768 | 10.387% | 80.387% | sftscale768-a02 |
 | scale90 | saved scale90 base step5545 | 1109 | 14.998% | 89.989% | scale90 integration-a03 |
 
@@ -109,3 +109,14 @@ Each candidate's ledger includes only its exact inherited pretraining plus its
 new SFT. Failed exploration and preparation are retained separately; inference
 and rule-based selection are not training-budget charges. Scratch retention is
 user-authorized for the project window and is not a durable backup.
+
+## Submitted launch snapshot
+
+[Slurm receipt](../launches/20261203-vagrawal-coverage-01.json),2026-12-03
+12:08CET: source619043d, smoke5185042 PENDING Priority; prep5185043
+afterok smoke; SFT384/768/1109 jobs5185044/5185045/5185046 afterok prep.
+All are dependency-gated; no smoke, full-catalog admission or corrected quality
+result is claimed yet. Local20 SFT/admission tests and9 recorder tests passed;
+the same20 SFT tests passed in the pinned cluster environment before submission.
+Trainer, architecture, protected pipeline/evaluation, checkpoint loader and lock
+hashes match the measured SFT768 control. Storage write/fsync passed.

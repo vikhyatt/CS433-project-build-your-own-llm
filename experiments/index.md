@@ -217,3 +217,10 @@ because final save was prevented, last snapshot750. Failed evidence preserved.
 exact saved768/full638, no training:24.9016% overall, arith18/GSM40/Python118/
 MBPP4. No established gain against25.9511% control. Producer failure retained.
 Code-completeness retry5183258 is RUNNING SFT; its previous attempt lacked768.
+
+## Coverage correction launch,2026-12-03
+
+[Receipt](launches/20261203-vagrawal-coverage-01.json): smoke5185042 ->prep5185043
+-> corrected SFT384/768/1109 jobs5185044/5185045/5185046. Full eligible catalog
+coverage replaces capped repetition, with at most two GSM/MBPP copies. All quality
+claims pending gates/execution/evidence review; original exposure records retained.
