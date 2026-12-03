@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "status": "proposal only; awaiting selection-study authorization; no submitted jobs",
+  "owner": "vagrawal",
+  "track": "sft-data",
+  "control": "20261203-vagrawal-coverage768-01-sft-a01",
+  "parent": "20261201-vagrawal-webmathcode-01-data-a02",
+  "parent_step": 5176,
+  "sft_steps": 768,
+  "selected_checkpoint": "predeclared final768",
+  "budget": {
+    "budget_flops": 3e+18,
+    "pretrain_flops": 2.100013061124391e+18,
+    "sft_flops": 3.115939008778076e+17,
+    "rl_flops": 0.0,
+    "total_flops": 2.4116069620021985e+18,
+    "fraction_of_budget": 0.8038689873340662,
+    "within_budget": true,
+    "data_flops": 0.0
+  },
+  "changed_source_only": "magicoder",
+  "target_occupied_shares": {
+    "gsm8k_full": 0.004342853682499165,
+    "mbpp_full": 0.0002438366774193798,
+    "tinygsm_full": 0.28655691660088956,
+    "metamathqa_full": 0.09194204359398792,
+    "magicoder_full": 0.045131350560660026,
+    "smoltalk_full": 0.571782998884544
+  },
+  "unchanged": "Exact original parent model/meta/optimizer, other five SFT source bytes, fixed tokenizer, architecture, global512/micro32/context1024, all native optimizer/LR flags, oneGPU bf16/SDPA, original official full638/batch256/default solver evaluation. No new pretraining, RL, generated text, curriculum or combined selection rules.",
+  "designs": {
+    "complete_code": {
+      "hypothesis": "Complete assistant targets help function synthesis under the stronger coverage-first procedure.",
+      "selection": "Existing standard-pipeline magicoder_complete_full source: retain entire original conversations only if fixed-tokenizer rendering fits1025 shifted tokens and has assistant supervision.",
+      "known_capacity": {
+        "train_rows": 33993,
+        "retained_tokens": 21913080
+      },
+      "historical_limit": "Old capped/repeated complete-code25.04% did not beat old25.95% control; benefit is not established."
+    },
+    "diversity_code": {
+      "hypothesis": "Reducing dominance of repeated code structures improves general Python competence without increasing raw code share.",
+      "selection": "Training-only pool audit. AST literal-normalized template groups; keep unparseable/extraction-unknown rows unchanged. Traverse parseable template groups round-robin in stable-hash order, selecting stable-hash rows within each group, until total retained native token mass including unknown rows reaches at least80% of the original eligible training pool. A deterministic cluster-cap selection, not a claim of semantic deduplication. Rebuild a distinct alias through the standard pipeline; no text edits.",
+      "pool_token_retention_minimum": 0.8,
+      "limits": "Record parser coverage, group concentration and function-category shifts; fewer dominant templates may change other within-source properties. Do not force repeats or adjust source shares if capacity fails."
+    },
+    "moderate_code": {
+      "hypothesis": "A modest preference for portable, structurally simpler examples better matches this model and training budget.",
+      "selection": "Training-only pool audit. Keep extraction/parse-unknown rows unchanged. Sort parseable whole conversations ascending by the predeclared tuple: number of non-stdlib imports, class definitions, direct-recursion calls, maximum loop/conditional nesting, AST nodes, rendered response length, then stable row hash. Retain until native token mass including unknown rows reaches at least80% of the original pool. Rebuild separate standard-pipeline alias without editing text.",
+      "pool_token_retention_minimum": 0.8,
+      "limits": "Static proxies, not correctness or true difficulty labels. Report category shifts; preserve full conversations and avoid post-validation threshold tuning."
+    }
+  },
+  "admission": "Shared fresh official smoke, train-only profile/selection and standard-pipeline manifests; then independent current-observer native CPU replay for each exact new mixture. Re-resolve native epoch weights to preserve occupied shares; large rows<=1, GSM/MBPP<=2. Check positive supervised microbatches, source fingerprints, tokenizer/parent bytes, horizon and actual FLOPs. Stop before policy updates if selected unique capacity/shares fail; never silently repeat/change thresholds.",
+  "primary_outcome": "Official equal-four-subset overall score; report all four counts, paired checkpoint uncertainty and observed regressions. No40% promise.",
+  "expected_allocated_gpu_hours": {
+    "each_candidate_including_evaluation": [
+      1.0,
+      2.0
+    ],
+    "shared_smoke_and_preparation": [
+      0.5,
+      1.5
+    ]
+  },
+  "queue_note": "Parallel submission can reduce elapsed time, but partition queue delay and completion by morning are not guaranteed.",
+  "training_flops_if_all_three_execute": 934781702633422848
+}

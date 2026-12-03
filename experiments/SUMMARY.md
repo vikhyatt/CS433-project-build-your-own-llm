@@ -445,3 +445,22 @@ Independent scientific review pending.
 [Model review](records/20261203-vagrawal-coverage-codeparent-01-sft-a02/review.md),
 [official JSON](records/20261203-vagrawal-coverage-codeparent-01-sft-a02/metrics/final.json),
 [W&B](https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-experiments/runs/h4z4vlgx).
+
+## Proposed overnight selection batch,2026-12-04
+
+[Concrete proposal](../configs/studies/20261204-sft-selection-proposal-v1.json).
+Status: **awaiting batch choice; no jobs submitted**. Three independent
+Magicoder-only SFT768 selection arms: complete targets, reduced AST-template
+concentration, and a modest structural-complexity preference. The latter two
+retain at least80% of eligible training-pool native token mass; unknown code
+extraction/parse rows remain unchanged. Train-only profiling precedes selection;
+no validation-driven thresholds, text edits, model scorer or generated examples.
+Same original40/20/10 base5176 and exact other five sources, occupied shares,
+training flags and official evaluation as working_reference_v2;80.3869%B each.
+Shared fresh smoke and separate current-observer packing/capacity gates required.
+Report actual retained/packed rows, target density, template concentration,
+category shifts and changed internal holdouts; filtered pools are not proof of
+correctness or true semantic difficulty. Skip an admission failure rather than
+repeat rows or silently loosen rules. No optimizer/pretraining/RL changes.
+Projected1–2GPUh per candidate after preparation, queue wait unknown. Saved
+parent and full-fit pool are available; no new training or data audit launched.
