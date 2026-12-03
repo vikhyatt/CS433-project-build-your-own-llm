@@ -1,0 +1,301 @@
+{
+  "designs": {
+    "metacode768": {
+      "mixture": "gsm8k_full:1.422992957746,mbpp_full:1.408632286996,tinygsm_full:0.719907543747,metamathqa_full:0.939042875704,magicoder_full:0.932120738937,smoltalk_full:0.668319712339",
+      "steps": 768,
+      "target_shares": {
+        "gsm8k_full": 0.004342853682499165,
+        "mbpp_full": 0.0002438366774193798,
+        "tinygsm_full": 0.28655691660088956,
+        "metamathqa_full": 0.11994204359398791,
+        "magicoder_full": 0.058131350560660024,
+        "smoltalk_full": 0.5307829988845439
+      },
+      "nominal_pool_positions": 413714421.75,
+      "nominal_source_positions": {
+        "gsm8k_full": 1796715,
+        "mbpp_full": 100940,
+        "tinygsm_full": 118552769,
+        "metamathqa_full": 49621946,
+        "magicoder_full": 24049979,
+        "smoltalk_full": 219592599
+      },
+      "packing": {
+        "768": {
+          "totals": {
+            "compute_positions": 402653184,
+            "supervised_positions": 291033118,
+            "padding_positions": 8716475
+          },
+          "per_source": {
+            "smoltalk_full": {
+              "conversations": 292816,
+              "target_positions": 209014666,
+              "supervised_positions": 164338347
+            },
+            "metamathqa_full": {
+              "conversations": 208757,
+              "target_positions": 47268944,
+              "supervised_positions": 33662027
+            },
+            "magicoder_full": {
+              "conversations": 33595,
+              "target_positions": 22919571,
+              "supervised_positions": 11567041
+            },
+            "tinygsm_full": {
+              "conversations": 466106,
+              "target_positions": 112929059,
+              "supervised_positions": 80401953
+            },
+            "gsm8k_full": {
+              "conversations": 9612,
+              "target_positions": 1708866,
+              "supervised_positions": 1005649
+            },
+            "mbpp_full": {
+              "conversations": 596,
+              "target_positions": 95603,
+              "supervised_positions": 58101
+            }
+          },
+          "occupied_position_shares": {
+            "gsm8k_full": 0.004337920180980138,
+            "mbpp_full": 0.00024268619251728582,
+            "tinygsm_full": 0.28666802666516666,
+            "metamathqa_full": 0.1199912141216573,
+            "magicoder_full": 0.05818084599980755,
+            "smoltalk_full": 0.5305793068398711
+          },
+          "coverage": {
+            "gsm8k_full": {
+              "unique_rows": 6900,
+              "presentations": 9612,
+              "repeated_presentations": 2712,
+              "max_presentations": 2,
+              "first_repeat": {
+                "step": 14,
+                "unique_rows_so_far": 146
+              },
+              "limit": 2,
+              "eligible_pool_rows": 7100,
+              "pool_coverage_fraction": 0.971830985915493
+            },
+            "mbpp_full": {
+              "unique_rows": 433,
+              "presentations": 596,
+              "repeated_presentations": 163,
+              "max_presentations": 2,
+              "first_repeat": {
+                "step": 35,
+                "unique_rows_so_far": 19
+              },
+              "limit": 2,
+              "eligible_pool_rows": 446,
+              "pool_coverage_fraction": 0.9708520179372198
+            },
+            "tinygsm_full": {
+              "unique_rows": 466106,
+              "presentations": 466106,
+              "repeated_presentations": 0,
+              "max_presentations": 1,
+              "first_repeat": null,
+              "limit": 1,
+              "eligible_pool_rows": 679132,
+              "pool_coverage_fraction": 0.6863260750487387
+            },
+            "metamathqa_full": {
+              "unique_rows": 208757,
+              "presentations": 208757,
+              "repeated_presentations": 0,
+              "max_presentations": 1,
+              "first_repeat": null,
+              "limit": 1,
+              "eligible_pool_rows": 233209,
+              "pool_coverage_fraction": 0.8951498441312299
+            },
+            "magicoder_full": {
+              "unique_rows": 33595,
+              "presentations": 33595,
+              "repeated_presentations": 0,
+              "max_presentations": 1,
+              "first_repeat": null,
+              "limit": 1,
+              "eligible_pool_rows": 37784,
+              "pool_coverage_fraction": 0.8891329663349566
+            },
+            "smoltalk_full": {
+              "unique_rows": 292816,
+              "presentations": 292816,
+              "repeated_presentations": 0,
+              "max_presentations": 1,
+              "first_repeat": null,
+              "limit": 1,
+              "eligible_pool_rows": 459707,
+              "pool_coverage_fraction": 0.6369622389913575
+            }
+          }
+        }
+      }
+    },
+    "tiny768": {
+      "mixture": "gsm8k_full:1.422992957746,mbpp_full:1.408632286996,tinygsm_full:0.895767317694,metamathqa_full:0.719943269771,magicoder_full:0.724254975651,smoltalk_full:0.631842129878",
+      "steps": 768,
+      "target_shares": {
+        "gsm8k_full": 0.004342853682499165,
+        "mbpp_full": 0.0002438366774193798,
+        "tinygsm_full": 0.35655691660088956,
+        "metamathqa_full": 0.09194204359398792,
+        "magicoder_full": 0.045131350560660026,
+        "smoltalk_full": 0.5017829988845439
+      },
+      "nominal_pool_positions": 413714421.75,
+      "nominal_source_positions": {
+        "gsm8k_full": 1796715,
+        "mbpp_full": 100940,
+        "tinygsm_full": 147512799,
+        "metamathqa_full": 38037867,
+        "magicoder_full": 18671689,
+        "smoltalk_full": 207595050
+      },
+      "packing": {
+        "768": {
+          "totals": {
+            "compute_positions": 402653184,
+            "supervised_positions": 290698946,
+            "padding_positions": 9486758
+          },
+          "per_source": {
+            "smoltalk_full": {
+              "conversations": 276200,
+              "target_positions": 197284967,
+              "supervised_positions": 155100261
+            },
+            "magicoder_full": {
+              "conversations": 25982,
+              "target_positions": 17708679,
+              "supervised_positions": 8955537
+            },
+            "metamathqa_full": {
+              "conversations": 159702,
+              "target_positions": 36147892,
+              "supervised_positions": 25743308
+            },
+            "tinygsm_full": {
+              "conversations": 578892,
+              "target_positions": 140228864,
+              "supervised_positions": 99841155
+            },
+            "gsm8k_full": {
+              "conversations": 9585,
+              "target_positions": 1701535,
+              "supervised_positions": 1001428
+            },
+            "mbpp_full": {
+              "conversations": 590,
+              "target_positions": 94489,
+              "supervised_positions": 57257
+            }
+          },
+          "occupied_position_shares": {
+            "gsm8k_full": 0.0043277728907605145,
+            "mbpp_full": 0.00024032825223993057,
+            "tinygsm_full": 0.35666540865826624,
+            "metamathqa_full": 0.09194043440525107,
+            "magicoder_full": 0.045041178058270924,
+            "smoltalk_full": 0.5017848777352113
+          },
+          "coverage": {
+            "gsm8k_full": {
+              "unique_rows": 6866,
+              "presentations": 9585,
+              "repeated_presentations": 2719,
+              "max_presentations": 2,
+              "first_repeat": {
+                "step": 11,
+                "unique_rows_so_far": 111
+              },
+              "limit": 2,
+              "eligible_pool_rows": 7100,
+              "pool_coverage_fraction": 0.9670422535211267
+            },
+            "mbpp_full": {
+              "unique_rows": 429,
+              "presentations": 590,
+              "repeated_presentations": 161,
+              "max_presentations": 2,
+              "first_repeat": {
+                "step": 85,
+                "unique_rows_so_far": 53
+              },
+              "limit": 2,
+              "eligible_pool_rows": 446,
+              "pool_coverage_fraction": 0.9618834080717489
+            },
+            "tinygsm_full": {
+              "unique_rows": 578892,
+              "presentations": 578892,
+              "repeated_presentations": 0,
+              "max_presentations": 1,
+              "first_repeat": null,
+              "limit": 1,
+              "eligible_pool_rows": 679132,
+              "pool_coverage_fraction": 0.8523998280157613
+            },
+            "metamathqa_full": {
+              "unique_rows": 159702,
+              "presentations": 159702,
+              "repeated_presentations": 0,
+              "max_presentations": 1,
+              "first_repeat": null,
+              "limit": 1,
+              "eligible_pool_rows": 233209,
+              "pool_coverage_fraction": 0.6848020445180074
+            },
+            "magicoder_full": {
+              "unique_rows": 25982,
+              "presentations": 25982,
+              "repeated_presentations": 0,
+              "max_presentations": 1,
+              "first_repeat": null,
+              "limit": 1,
+              "eligible_pool_rows": 37784,
+              "pool_coverage_fraction": 0.6876455642600042
+            },
+            "smoltalk_full": {
+              "unique_rows": 276200,
+              "presentations": 276200,
+              "repeated_presentations": 0,
+              "max_presentations": 1,
+              "first_repeat": null,
+              "limit": 1,
+              "eligible_pool_rows": 459707,
+              "pool_coverage_fraction": 0.6008174772191852
+            }
+          }
+        }
+      }
+    }
+  },
+  "tokenizer_sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+  "presentation_limits": {
+    "gsm8k_full": 2,
+    "mbpp_full": 2,
+    "tinygsm_full": 1,
+    "metamathqa_full": 1,
+    "magicoder_full": 1,
+    "smoltalk_full": 1
+  },
+  "input_fingerprints": {
+    "gsm8k_full": "4c3b4ec36023113555c862109f80c7e4e7dc9ee8f42d6828ecbfe9d9a128e7f7",
+    "mbpp_full": "4babcd09c4df9607b7f415c08bc08310cb47fe8a2f97815b0b553ba5f28f5d25",
+    "tinygsm_full": "3fadca75e4abdb70c49313a40390ee95c67e384f1d815eae7cd1910e932b1711",
+    "metamathqa_full": "bfe4304281d23f67b8b4cc98de471de944141767641584cffcebfa4cb47df6b6",
+    "magicoder_full": "41a05bfec644648c2c659a3b3457591f6f95a4fc7688621fd078e02889a723bc",
+    "smoltalk_full": "ed33288a6cb6968d88763fadb919e94e43e6d9b76f420f84ade811ce5ae72b53"
+  },
+  "row_length_cache_sha256": "1d871fc141c8b81fd070f1e78640f9732f9e37d5cce9b9bb2bd89cd6be90553d",
+  "training_source_sha256": "c2c54ae49f43175dbe5d79f5e62a696821bc8fa713a081c735e8f03d395c13c5",
+  "observer_source_sha256": "478f663218c4e6cc6cee62f8e776551f4fa32ff95423d740961341187a8c3039",
+  "limits": "No policy updates. Exact native CPU packing replay excludes prefetch. Large-source rows at most once, GSM/MBPP at most twice; fractional views map to physical source rows. All source pools remain uncapped; prefixes set the finite native mixture, with5% headroom. Shares are occupied positions, not CLI epochs or exact independent source FLOPs. Zero-supervision microbatches fail admission."
+}

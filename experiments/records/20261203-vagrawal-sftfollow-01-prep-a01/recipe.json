@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "track": "sft",
+  "hypothesis": "Resolve two native finite SFT mixtures from the existing full catalog and prove their768-step source shares/unique-row constraints before policy updates.",
+  "control": "20261203-vagrawal-coverage768-01-sft-a01",
+  "changes": [
+    "Reuse exact sealed uncapped catalog data, held-out splits and tokenizer from completed coverage preparation. No downloads, dataset rewrites or new policy training.",
+    "Tokenize full training pools once with the fixed tokenizer to cache only retained row lengths for CPU allocation; native training tokenization/rendering remains unchanged. C_data=0.",
+    "Resolve a5% headroom finite pool to desired occupied-position shares. Large-source epoch fractions<=1, GSM/MBPP<=2; all six sources present. Actual native-packer replay, including fractional TaskView row identities and zero-supervision guards, must pass.",
+    "No changes to architecture, native training/packing/optimizer, tokenizer, protected code, official solver or evaluation. All failed gates retained under unique IDs."
+  ],
+  "selection_rule": "Infrastructure admission only: fresh smoke; exact full-pool fingerprints/tokenizer; both native768 packings satisfy per-row caps and declared source-share tolerance. No checkpoint or score selected.",
+  "inputs": [
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/data/sft",
+      "destination": "data/sft",
+      "sha256": "d9c362e6971b3e25e731a55735984550941b73bd15fa0584039394f8f552b999",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/tokenizer",
+      "destination": "tokenizer",
+      "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/metrics/catalog_capacity.json",
+      "destination": "audit/catalog_capacity.json",
+      "sha256": "9d9396ff1c5f0b36f83f435b3e0704f53cd5c074fec0f2bb48b838f9ad5da583",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/metrics/coverage_allocation.json",
+      "destination": "audit/coverage_allocation.json",
+      "sha256": "0ce73846ee01817d9b3ed70675b3e756eef18c6a90001880400ff0930f72ce11",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    }
+  ],
+  "stages": [
+    {
+      "name": "smoke-admission",
+      "module": "scripts.kuma_smoke",
+      "distributed": false,
+      "args": [
+        "--verify-run=/scratch/vagrawal/cs433-llm/attempts/20261203-vagrawal-sftfollow-01-smoke-a01",
+        "--recipe=configs/experiments/20261203-vagrawal-sftfollow-01-smoke.json"
+      ]
+    },
+    {
+      "name": "native-mixture-resolution-and-admission",
+      "module": "scripts.sft_followup_study",
+      "distributed": false,
+      "args": [
+        "prepare",
+        "--output={run_dir}/metrics/mixture_allocation.json"
+      ]
+    }
+  ]
+}

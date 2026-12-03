@@ -119,5 +119,48 @@
       "new_official_accuracy_results": false,
       "new_submissions": false
     }
-  ]
+  ],
+  "completion_check": {
+    "checked_at_utc": "2026-12-03T17:02:12.726467+00:00",
+    "all_five_completed_exit_zero": true,
+    "slurm": {
+      "20261203-vagrawal-sftfollow-01-smoke-a01": {
+        "job_id": "5187076",
+        "state": "COMPLETED",
+        "exit_code": "0:0",
+        "elapsed": "00:08:38",
+        "allocated_gpu_seconds": 518
+      },
+      "20261203-vagrawal-sftfollow-01-prep-a01": {
+        "job_id": "5187077",
+        "state": "COMPLETED",
+        "exit_code": "0:0",
+        "elapsed": "00:25:51",
+        "allocated_gpu_seconds": 1551
+      },
+      "20261203-vagrawal-sftlong-01-sft-a01": {
+        "job_id": "5187078",
+        "state": "COMPLETED",
+        "exit_code": "0:0",
+        "elapsed": "01:30:05",
+        "allocated_gpu_seconds": 5405
+      },
+      "20261203-vagrawal-sftmetacode-01-sft-a01": {
+        "job_id": "5187079",
+        "state": "COMPLETED",
+        "exit_code": "0:0",
+        "elapsed": "01:03:42",
+        "allocated_gpu_seconds": 3822
+      },
+      "20261203-vagrawal-sfttiny-01-sft-a01": {
+        "job_id": "5187080",
+        "state": "COMPLETED",
+        "exit_code": "0:0",
+        "elapsed": "01:01:40",
+        "allocated_gpu_seconds": 3700
+      }
+    },
+    "no_relaunch": true,
+    "evidence": "experiments/analysis/20261203-sft-followup-results.json"
+  }
 }

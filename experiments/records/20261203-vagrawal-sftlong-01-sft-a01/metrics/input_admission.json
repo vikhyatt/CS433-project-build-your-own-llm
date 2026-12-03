@@ -1,0 +1,85 @@
+{
+  "kind": "long1109",
+  "steps": 1109,
+  "parent": "20261201-vagrawal-webmathcode-01-data-a02",
+  "parent_step": 5176,
+  "expected_cumulative_flops": 2549957899761745920,
+  "source_shares": {
+    "gsm8k_full": 0.004396185284257946,
+    "mbpp_full": 0.0002494483344678208,
+    "tinygsm_full": 0.2867079050302853,
+    "metamathqa_full": 0.0919954086603003,
+    "magicoder_full": 0.044852947636512486,
+    "smoltalk_full": 0.5717981050541762
+  },
+  "coverage": {
+    "gsm8k_full": {
+      "unique_rows": 7100,
+      "presentations": 14087,
+      "repeated_presentations": 6987,
+      "max_presentations": 2,
+      "first_repeat": {
+        "step": 15,
+        "unique_rows_so_far": 194
+      },
+      "limit": 2,
+      "eligible_pool_rows": 7100,
+      "pool_coverage_fraction": 1.0
+    },
+    "mbpp_full": {
+      "unique_rows": 446,
+      "presentations": 886,
+      "repeated_presentations": 440,
+      "max_presentations": 2,
+      "first_repeat": {
+        "step": 24,
+        "unique_rows_so_far": 17
+      },
+      "limit": 2,
+      "eligible_pool_rows": 446,
+      "pool_coverage_fraction": 1.0
+    },
+    "tinygsm_full": {
+      "unique_rows": 673296,
+      "presentations": 673296,
+      "repeated_presentations": 0,
+      "max_presentations": 1,
+      "first_repeat": null,
+      "limit": 1,
+      "eligible_pool_rows": 679132,
+      "pool_coverage_fraction": 0.9914066779359535
+    },
+    "metamathqa_full": {
+      "unique_rows": 231132,
+      "presentations": 231132,
+      "repeated_presentations": 0,
+      "max_presentations": 1,
+      "first_repeat": null,
+      "limit": 1,
+      "eligible_pool_rows": 233209,
+      "pool_coverage_fraction": 0.9910938257099855
+    },
+    "magicoder_full": {
+      "unique_rows": 37439,
+      "presentations": 37439,
+      "repeated_presentations": 0,
+      "max_presentations": 1,
+      "first_repeat": null,
+      "limit": 1,
+      "eligible_pool_rows": 37784,
+      "pool_coverage_fraction": 0.9908691509633707
+    },
+    "smoltalk_full": {
+      "unique_rows": 455685,
+      "presentations": 455685,
+      "repeated_presentations": 0,
+      "max_presentations": 1,
+      "first_repeat": null,
+      "limit": 1,
+      "eligible_pool_rows": 459707,
+      "pool_coverage_fraction": 0.9912509489740204
+    }
+  },
+  "fresh_smoke": "20261203-vagrawal-sftfollow-01-smoke-a01",
+  "source_and_command_checks": "passed"
+}

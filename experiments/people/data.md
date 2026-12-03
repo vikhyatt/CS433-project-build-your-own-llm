@@ -6,6 +6,8 @@ Last updated: 2026-12-03. Baseline 20261130-vagrawal-baseline-04-baseline-a01 ha
 
 ## Current findings
 
+**Follow-ups completed (2026-12-03):** [results](../studies/sft_followup_2026-12-03.md#completed-results). All five jobs COMPLETED/exit0:0, all protocol/archive stages passed. Long1109 scores32.2259%, MetaMath/Magicoder768:31.1504%, TinyGSM768:28.7709%, versus32.1548% control. Long +0.071pp is inconclusive; both mixture point estimates lower. Full638 original outputs/logs/lineages checked;190 compact hashes verified; paired intervals recorded, training variance excluded. No relaunch; independent scientific review pending.
+
 **Follow-up progress (2026-12-03):** [snapshot](../launches/20261203-vagrawal-sftfollow-01.json). Smoke5187076 and mixture prep5187077 completed/exit0:0; actual source-share/row-coverage audits passed. All policy input/budget/FLOP gates passed. Running: long5187078 at490/1109, MetaMath/Magicoder5187079 at77/768, TinyGSM5187080 at76/768. No final official accuracy yet; long bpb0.3364 at400 is diagnostic only. No new jobs submitted.
 
 **Follow-ups submitted (16:15CET,2026-12-03):** [receipt](../launches/20261203-vagrawal-sftfollow-01.json). Three independent same-base SFT jobs:1109 steps5187078 (~85%B), MetaMath/Magicoder7685187079 and TinyGSM7685187080 (~80.39%B). Fresh smoke5187076 gates all; prep/actual fractional-packing audit5187077 gates the two variants.35 tests passed locally and on Kuma, sealed long proof and expanded commands validated. Initially PENDING Priority/Dependency; no new quality result or scientific sign-off.

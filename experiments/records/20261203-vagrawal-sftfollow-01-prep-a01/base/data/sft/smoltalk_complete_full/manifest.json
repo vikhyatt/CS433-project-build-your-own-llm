@@ -1,0 +1,66 @@
+{
+  "name": "smoltalk_complete_full",
+  "kind": "sft",
+  "pipeline_version": "1.1",
+  "spec": {
+    "registry": "smoltalk",
+    "filter": "scripts.sft_quality_study:complete_conversation",
+    "data_flops": 0
+  },
+  "inputs": [
+    {
+      "registry": "smoltalk",
+      "desc": "smol-smoltalk general chat (460K conversations; LLM-generated)"
+    }
+  ],
+  "counts": {
+    "raw": 460341,
+    "empty": 0,
+    "filtered": 194407,
+    "duplicates": 129,
+    "contaminated": 1,
+    "train": 265304,
+    "val": 500
+  },
+  "train_chars": 538884265,
+  "decontamination": {
+    "suites": [
+      {
+        "file": "code_val.jsonl",
+        "dir": "val",
+        "sha256": "2d8b9a099ac3cee47d71c8ca27f4958eeafb34da17b54eccdc84289b9f9909e1"
+      },
+      {
+        "file": "math_val.jsonl",
+        "dir": "val",
+        "sha256": "51f486f5817e0890d6d12718afe7f50489f28c8626777a0e3c5add9c2c014a32"
+      }
+    ],
+    "ngram": 13,
+    "ngram_short": 8,
+    "removed": 1,
+    "examples": [
+      {
+        "eval_items": [
+          "mbpp_easy/436"
+        ],
+        "text": "Write a Python function to return the negative index of a given number from the end of a sequence, where the sequence can be a string, a list, or a tuple. Also, handle the case where the number is not"
+      }
+    ]
+  },
+  "data_flops": 0.0,
+  "outputs": [
+    {
+      "file": "train.jsonl",
+      "bytes": 582769653,
+      "content_sha256": "4732b5fc49618a14d8b58cfcbf5467d316633173758fca4032e623741bfcae76"
+    },
+    {
+      "file": "val.jsonl",
+      "bytes": 1057276,
+      "content_sha256": "c9e6916b54a56bf667a45d74b088161632bee90dfce01a7d8c98723016a0f486"
+    }
+  ],
+  "fingerprint": "87ee1480be0805b7509e29fc1bf7680108d06434a99ce615aaf1898ffede7f76",
+  "built_at": "2026-12-03T11:32:52+00:00"
+}

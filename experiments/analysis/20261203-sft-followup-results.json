@@ -1,0 +1,1334 @@
+{
+  "checked_at_utc": "2026-12-03T17:02:12.726467+00:00",
+  "models": {
+    "control768": {
+      "run_id": "20261203-vagrawal-coverage768-01-sft-a01",
+      "selected_step": 768,
+      "selected_checkpoint_sha256": "872f66f7ce9237d0447ee30771ca37fc8b238ab1a25f958defbc2bd9dc52953b",
+      "final_percent": 32.154761904761905,
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 28,
+          "n": 200,
+          "percent": 14.0
+        },
+        "math/gsm8k_easy": {
+          "correct": 49,
+          "n": 147,
+          "percent": 33.333333333333336
+        },
+        "code/python_math": {
+          "correct": 134,
+          "n": 200,
+          "percent": 67.0
+        },
+        "code/mbpp_easy": {
+          "correct": 13,
+          "n": 91,
+          "percent": 14.285714285714286
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.115939008778076e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.4116069620021985e+18,
+        "fraction_of_budget": 0.8038689873340662,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "output_sha256": "d43b9e5748e245f6d8258df460f98b4013c97f64b5cd0bc9ec9339734bb3f9d8",
+      "bpb_curve": [
+        {
+          "step": 0,
+          "bpb": 0.561
+        },
+        {
+          "step": 200,
+          "bpb": 0.3461
+        },
+        {
+          "step": 400,
+          "bpb": 0.3357
+        },
+        {
+          "step": 600,
+          "bpb": 0.305
+        },
+        {
+          "step": 768,
+          "bpb": 0.2889
+        }
+      ]
+    },
+    "long1109": {
+      "run_id": "20261203-vagrawal-sftlong-01-sft-a01",
+      "selected_step": 1109,
+      "selected_checkpoint_sha256": "549da64720613b59e380a1b9055825af34d93a65359e25114efbbae34af8c144",
+      "final_percent": 32.22592883307169,
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 33,
+          "n": 200,
+          "percent": 16.5
+        },
+        "math/gsm8k_easy": {
+          "correct": 50,
+          "n": 147,
+          "percent": 34.01360544217687
+        },
+        "code/python_math": {
+          "correct": 137,
+          "n": 200,
+          "percent": 68.5
+        },
+        "code/mbpp_easy": {
+          "correct": 9,
+          "n": 91,
+          "percent": 9.89010989010989
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 4.49944838637355e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.549957899761746e+18,
+        "fraction_of_budget": 0.8499859665872487,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "output_sha256": "eff05e427407b7ec00503339f86169f24ff3841fc76487e674c40ebab0b4dfa7",
+      "bpb_curve": [
+        {
+          "step": 0,
+          "bpb": 0.561
+        },
+        {
+          "step": 200,
+          "bpb": 0.3465
+        },
+        {
+          "step": 400,
+          "bpb": 0.3364
+        },
+        {
+          "step": 600,
+          "bpb": 0.3219
+        },
+        {
+          "step": 800,
+          "bpb": 0.3016
+        },
+        {
+          "step": 1000,
+          "bpb": 0.2841
+        },
+        {
+          "step": 1109,
+          "bpb": 0.2788
+        }
+      ]
+    },
+    "metacode768": {
+      "run_id": "20261203-vagrawal-sftmetacode-01-sft-a01",
+      "selected_step": 768,
+      "selected_checkpoint_sha256": "77d1da10ba979bc33edfb7a1d45fa5b19a611fae2f3cc3cead61dec764614a66",
+      "final_percent": 31.150379382522242,
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 27,
+          "n": 200,
+          "percent": 13.5
+        },
+        "math/gsm8k_easy": {
+          "correct": 50,
+          "n": 147,
+          "percent": 34.01360544217687
+        },
+        "code/python_math": {
+          "correct": 130,
+          "n": 200,
+          "percent": 65.0
+        },
+        "code/mbpp_easy": {
+          "correct": 11,
+          "n": 91,
+          "percent": 12.087912087912088
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.115939008778076e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.4116069620021985e+18,
+        "fraction_of_budget": 0.8038689873340662,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "output_sha256": "3c2eed4631467d49654c225099e57e692602e80155496f68ed3bf368e96ca00d",
+      "bpb_curve": [
+        {
+          "step": 0,
+          "bpb": 0.561
+        },
+        {
+          "step": 200,
+          "bpb": 0.3467
+        },
+        {
+          "step": 400,
+          "bpb": 0.3339
+        },
+        {
+          "step": 600,
+          "bpb": 0.3051
+        },
+        {
+          "step": 768,
+          "bpb": 0.2888
+        }
+      ]
+    },
+    "tiny768": {
+      "run_id": "20261203-vagrawal-sfttiny-01-sft-a01",
+      "selected_step": 768,
+      "selected_checkpoint_sha256": "fe8ea1bd39490b0749231eca6fe5ff169cc0ee7ce63d73c4c641fb9be44aff0b",
+      "final_percent": 28.770866038723184,
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 23,
+          "n": 200,
+          "percent": 11.5
+        },
+        "math/gsm8k_easy": {
+          "correct": 41,
+          "n": 147,
+          "percent": 27.891156462585034
+        },
+        "code/python_math": {
+          "correct": 136,
+          "n": 200,
+          "percent": 68.0
+        },
+        "code/mbpp_easy": {
+          "correct": 7,
+          "n": 91,
+          "percent": 7.6923076923076925
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.115939008778076e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.4116069620021985e+18,
+        "fraction_of_budget": 0.8038689873340662,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "output_sha256": "072bb74d6321707f55ac1c92c6ff13de9e4696979f9b6f4bb0a5b05e949f6600",
+      "bpb_curve": [
+        {
+          "step": 0,
+          "bpb": 0.561
+        },
+        {
+          "step": 200,
+          "bpb": 0.3492
+        },
+        {
+          "step": 400,
+          "bpb": 0.3395
+        },
+        {
+          "step": 600,
+          "bpb": 0.3092
+        },
+        {
+          "step": 768,
+          "bpb": 0.2919
+        }
+      ]
+    }
+  },
+  "comparisons_vs_control768": {
+    "long1109": {
+      "change_pp": 0.07116692830978621,
+      "paired": {
+        "math/arithmetic": {
+          "newly_correct": 16,
+          "regressed": 11,
+          "unchanged": 173
+        },
+        "math/gsm8k_easy": {
+          "newly_correct": 14,
+          "regressed": 13,
+          "unchanged": 120
+        },
+        "code/python_math": {
+          "newly_correct": 25,
+          "regressed": 22,
+          "unchanged": 153
+        },
+        "code/mbpp_easy": {
+          "newly_correct": 1,
+          "regressed": 5,
+          "unchanged": 85
+        }
+      },
+      "paired_problem_95_pp": [
+        -2.9434850863422293,
+        3.0712977498691787
+      ],
+      "resamples": 10000,
+      "seed": 0,
+      "subset_order": [
+        "math/arithmetic",
+        "math/gsm8k_easy",
+        "code/python_math",
+        "code/mbpp_easy"
+      ],
+      "limits": "Fixed-checkpoint paired problem sampling only, equal subset weights; excludes training variance and no multiple-comparison correction. One training run per treatment."
+    },
+    "metacode768": {
+      "change_pp": -1.0043825222396627,
+      "paired": {
+        "math/arithmetic": {
+          "newly_correct": 12,
+          "regressed": 13,
+          "unchanged": 175
+        },
+        "math/gsm8k_easy": {
+          "newly_correct": 22,
+          "regressed": 21,
+          "unchanged": 104
+        },
+        "code/python_math": {
+          "newly_correct": 23,
+          "regressed": 27,
+          "unchanged": 150
+        },
+        "code/mbpp_easy": {
+          "newly_correct": 4,
+          "regressed": 6,
+          "unchanged": 81
+        }
+      },
+      "paired_problem_95_pp": [
+        -4.492804814233386,
+        2.5103349031920463
+      ],
+      "resamples": 10000,
+      "seed": 0,
+      "subset_order": [
+        "math/arithmetic",
+        "math/gsm8k_easy",
+        "code/python_math",
+        "code/mbpp_easy"
+      ],
+      "limits": "Fixed-checkpoint paired problem sampling only, equal subset weights; excludes training variance and no multiple-comparison correction. One training run per treatment."
+    },
+    "tiny768": {
+      "change_pp": -3.3838958660387206,
+      "paired": {
+        "math/arithmetic": {
+          "newly_correct": 7,
+          "regressed": 12,
+          "unchanged": 181
+        },
+        "math/gsm8k_easy": {
+          "newly_correct": 13,
+          "regressed": 21,
+          "unchanged": 113
+        },
+        "code/python_math": {
+          "newly_correct": 18,
+          "regressed": 16,
+          "unchanged": 166
+        },
+        "code/mbpp_easy": {
+          "newly_correct": 1,
+          "regressed": 7,
+          "unchanged": 83
+        }
+      },
+      "paired_problem_95_pp": [
+        -6.463893249607536,
+        -0.3590397697540553
+      ],
+      "resamples": 10000,
+      "seed": 0,
+      "subset_order": [
+        "math/arithmetic",
+        "math/gsm8k_easy",
+        "code/python_math",
+        "code/mbpp_easy"
+      ],
+      "limits": "Fixed-checkpoint paired problem sampling only, equal subset weights; excludes training variance and no multiple-comparison correction. One training run per treatment."
+    }
+  },
+  "completion": {
+    "20261203-vagrawal-sftfollow-01-smoke-a01": {
+      "status": "executed",
+      "stages": [
+        {
+          "name": "flops-small",
+          "exit_code": 0,
+          "seconds": 60.22027273289859
+        },
+        {
+          "name": "flops-baseline",
+          "exit_code": 0,
+          "seconds": 12.401495889760554
+        },
+        {
+          "name": "smoke",
+          "exit_code": 0,
+          "seconds": 278.5672327829525
+        }
+      ],
+      "wrapper": {
+        "exit_code": 0,
+        "signals": [],
+        "finished_at": "2026-12-03T15:26:02+00:00",
+        "dashboard": "https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-experiments/runs/ajyqxs4o"
+      },
+      "archive": {
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-sftfollow-01-smoke-a01",
+        "artifact_index_sha256": "3460e692baa15d5ee98f5a421c6c748f70fe66023b993da58acb47be8aa8e839",
+        "storage_policy": "scratch",
+        "durable_backup": false
+      },
+      "compact_hashes_checked": 18
+    },
+    "20261203-vagrawal-sftfollow-01-prep-a01": {
+      "status": "executed",
+      "stages": [
+        {
+          "name": "smoke-admission",
+          "exit_code": 0,
+          "seconds": 2.5076177990995347
+        },
+        {
+          "name": "native-mixture-resolution-and-admission",
+          "exit_code": 0,
+          "seconds": 1317.118562858086
+        }
+      ],
+      "wrapper": {
+        "exit_code": 0,
+        "signals": [],
+        "finished_at": "2026-12-03T15:51:53+00:00",
+        "dashboard": "https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-experiments/runs/cywen004"
+      },
+      "archive": {
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-sftfollow-01-prep-a01",
+        "artifact_index_sha256": "09a0ce2dc5746c26007337af2f53240981fb473e67aa9e59616ee6d04a539547",
+        "storage_policy": "scratch",
+        "durable_backup": false
+      },
+      "compact_hashes_checked": 14,
+      "mixture_allocation": {
+        "designs": {
+          "metacode768": {
+            "mixture": "gsm8k_full:1.422992957746,mbpp_full:1.408632286996,tinygsm_full:0.719907543747,metamathqa_full:0.939042875704,magicoder_full:0.932120738937,smoltalk_full:0.668319712339",
+            "steps": 768,
+            "target_shares": {
+              "gsm8k_full": 0.004342853682499165,
+              "mbpp_full": 0.0002438366774193798,
+              "tinygsm_full": 0.28655691660088956,
+              "metamathqa_full": 0.11994204359398791,
+              "magicoder_full": 0.058131350560660024,
+              "smoltalk_full": 0.5307829988845439
+            },
+            "nominal_pool_positions": 413714421.75,
+            "nominal_source_positions": {
+              "gsm8k_full": 1796715,
+              "mbpp_full": 100940,
+              "tinygsm_full": 118552769,
+              "metamathqa_full": 49621946,
+              "magicoder_full": 24049979,
+              "smoltalk_full": 219592599
+            },
+            "packing": {
+              "768": {
+                "totals": {
+                  "compute_positions": 402653184,
+                  "supervised_positions": 291033118,
+                  "padding_positions": 8716475
+                },
+                "per_source": {
+                  "smoltalk_full": {
+                    "conversations": 292816,
+                    "target_positions": 209014666,
+                    "supervised_positions": 164338347
+                  },
+                  "metamathqa_full": {
+                    "conversations": 208757,
+                    "target_positions": 47268944,
+                    "supervised_positions": 33662027
+                  },
+                  "magicoder_full": {
+                    "conversations": 33595,
+                    "target_positions": 22919571,
+                    "supervised_positions": 11567041
+                  },
+                  "tinygsm_full": {
+                    "conversations": 466106,
+                    "target_positions": 112929059,
+                    "supervised_positions": 80401953
+                  },
+                  "gsm8k_full": {
+                    "conversations": 9612,
+                    "target_positions": 1708866,
+                    "supervised_positions": 1005649
+                  },
+                  "mbpp_full": {
+                    "conversations": 596,
+                    "target_positions": 95603,
+                    "supervised_positions": 58101
+                  }
+                },
+                "occupied_position_shares": {
+                  "gsm8k_full": 0.004337920180980138,
+                  "mbpp_full": 0.00024268619251728582,
+                  "tinygsm_full": 0.28666802666516666,
+                  "metamathqa_full": 0.1199912141216573,
+                  "magicoder_full": 0.05818084599980755,
+                  "smoltalk_full": 0.5305793068398711
+                },
+                "coverage": {
+                  "gsm8k_full": {
+                    "unique_rows": 6900,
+                    "presentations": 9612,
+                    "repeated_presentations": 2712,
+                    "max_presentations": 2,
+                    "first_repeat": {
+                      "step": 14,
+                      "unique_rows_so_far": 146
+                    },
+                    "limit": 2,
+                    "eligible_pool_rows": 7100,
+                    "pool_coverage_fraction": 0.971830985915493
+                  },
+                  "mbpp_full": {
+                    "unique_rows": 433,
+                    "presentations": 596,
+                    "repeated_presentations": 163,
+                    "max_presentations": 2,
+                    "first_repeat": {
+                      "step": 35,
+                      "unique_rows_so_far": 19
+                    },
+                    "limit": 2,
+                    "eligible_pool_rows": 446,
+                    "pool_coverage_fraction": 0.9708520179372198
+                  },
+                  "tinygsm_full": {
+                    "unique_rows": 466106,
+                    "presentations": 466106,
+                    "repeated_presentations": 0,
+                    "max_presentations": 1,
+                    "first_repeat": null,
+                    "limit": 1,
+                    "eligible_pool_rows": 679132,
+                    "pool_coverage_fraction": 0.6863260750487387
+                  },
+                  "metamathqa_full": {
+                    "unique_rows": 208757,
+                    "presentations": 208757,
+                    "repeated_presentations": 0,
+                    "max_presentations": 1,
+                    "first_repeat": null,
+                    "limit": 1,
+                    "eligible_pool_rows": 233209,
+                    "pool_coverage_fraction": 0.8951498441312299
+                  },
+                  "magicoder_full": {
+                    "unique_rows": 33595,
+                    "presentations": 33595,
+                    "repeated_presentations": 0,
+                    "max_presentations": 1,
+                    "first_repeat": null,
+                    "limit": 1,
+                    "eligible_pool_rows": 37784,
+                    "pool_coverage_fraction": 0.8891329663349566
+                  },
+                  "smoltalk_full": {
+                    "unique_rows": 292816,
+                    "presentations": 292816,
+                    "repeated_presentations": 0,
+                    "max_presentations": 1,
+                    "first_repeat": null,
+                    "limit": 1,
+                    "eligible_pool_rows": 459707,
+                    "pool_coverage_fraction": 0.6369622389913575
+                  }
+                }
+              }
+            }
+          },
+          "tiny768": {
+            "mixture": "gsm8k_full:1.422992957746,mbpp_full:1.408632286996,tinygsm_full:0.895767317694,metamathqa_full:0.719943269771,magicoder_full:0.724254975651,smoltalk_full:0.631842129878",
+            "steps": 768,
+            "target_shares": {
+              "gsm8k_full": 0.004342853682499165,
+              "mbpp_full": 0.0002438366774193798,
+              "tinygsm_full": 0.35655691660088956,
+              "metamathqa_full": 0.09194204359398792,
+              "magicoder_full": 0.045131350560660026,
+              "smoltalk_full": 0.5017829988845439
+            },
+            "nominal_pool_positions": 413714421.75,
+            "nominal_source_positions": {
+              "gsm8k_full": 1796715,
+              "mbpp_full": 100940,
+              "tinygsm_full": 147512799,
+              "metamathqa_full": 38037867,
+              "magicoder_full": 18671689,
+              "smoltalk_full": 207595050
+            },
+            "packing": {
+              "768": {
+                "totals": {
+                  "compute_positions": 402653184,
+                  "supervised_positions": 290698946,
+                  "padding_positions": 9486758
+                },
+                "per_source": {
+                  "smoltalk_full": {
+                    "conversations": 276200,
+                    "target_positions": 197284967,
+                    "supervised_positions": 155100261
+                  },
+                  "magicoder_full": {
+                    "conversations": 25982,
+                    "target_positions": 17708679,
+                    "supervised_positions": 8955537
+                  },
+                  "metamathqa_full": {
+                    "conversations": 159702,
+                    "target_positions": 36147892,
+                    "supervised_positions": 25743308
+                  },
+                  "tinygsm_full": {
+                    "conversations": 578892,
+                    "target_positions": 140228864,
+                    "supervised_positions": 99841155
+                  },
+                  "gsm8k_full": {
+                    "conversations": 9585,
+                    "target_positions": 1701535,
+                    "supervised_positions": 1001428
+                  },
+                  "mbpp_full": {
+                    "conversations": 590,
+                    "target_positions": 94489,
+                    "supervised_positions": 57257
+                  }
+                },
+                "occupied_position_shares": {
+                  "gsm8k_full": 0.0043277728907605145,
+                  "mbpp_full": 0.00024032825223993057,
+                  "tinygsm_full": 0.35666540865826624,
+                  "metamathqa_full": 0.09194043440525107,
+                  "magicoder_full": 0.045041178058270924,
+                  "smoltalk_full": 0.5017848777352113
+                },
+                "coverage": {
+                  "gsm8k_full": {
+                    "unique_rows": 6866,
+                    "presentations": 9585,
+                    "repeated_presentations": 2719,
+                    "max_presentations": 2,
+                    "first_repeat": {
+                      "step": 11,
+                      "unique_rows_so_far": 111
+                    },
+                    "limit": 2,
+                    "eligible_pool_rows": 7100,
+                    "pool_coverage_fraction": 0.9670422535211267
+                  },
+                  "mbpp_full": {
+                    "unique_rows": 429,
+                    "presentations": 590,
+                    "repeated_presentations": 161,
+                    "max_presentations": 2,
+                    "first_repeat": {
+                      "step": 85,
+                      "unique_rows_so_far": 53
+                    },
+                    "limit": 2,
+                    "eligible_pool_rows": 446,
+                    "pool_coverage_fraction": 0.9618834080717489
+                  },
+                  "tinygsm_full": {
+                    "unique_rows": 578892,
+                    "presentations": 578892,
+                    "repeated_presentations": 0,
+                    "max_presentations": 1,
+                    "first_repeat": null,
+                    "limit": 1,
+                    "eligible_pool_rows": 679132,
+                    "pool_coverage_fraction": 0.8523998280157613
+                  },
+                  "metamathqa_full": {
+                    "unique_rows": 159702,
+                    "presentations": 159702,
+                    "repeated_presentations": 0,
+                    "max_presentations": 1,
+                    "first_repeat": null,
+                    "limit": 1,
+                    "eligible_pool_rows": 233209,
+                    "pool_coverage_fraction": 0.6848020445180074
+                  },
+                  "magicoder_full": {
+                    "unique_rows": 25982,
+                    "presentations": 25982,
+                    "repeated_presentations": 0,
+                    "max_presentations": 1,
+                    "first_repeat": null,
+                    "limit": 1,
+                    "eligible_pool_rows": 37784,
+                    "pool_coverage_fraction": 0.6876455642600042
+                  },
+                  "smoltalk_full": {
+                    "unique_rows": 276200,
+                    "presentations": 276200,
+                    "repeated_presentations": 0,
+                    "max_presentations": 1,
+                    "first_repeat": null,
+                    "limit": 1,
+                    "eligible_pool_rows": 459707,
+                    "pool_coverage_fraction": 0.6008174772191852
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tokenizer_sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+        "presentation_limits": {
+          "gsm8k_full": 2,
+          "mbpp_full": 2,
+          "tinygsm_full": 1,
+          "metamathqa_full": 1,
+          "magicoder_full": 1,
+          "smoltalk_full": 1
+        },
+        "input_fingerprints": {
+          "gsm8k_full": "4c3b4ec36023113555c862109f80c7e4e7dc9ee8f42d6828ecbfe9d9a128e7f7",
+          "mbpp_full": "4babcd09c4df9607b7f415c08bc08310cb47fe8a2f97815b0b553ba5f28f5d25",
+          "tinygsm_full": "3fadca75e4abdb70c49313a40390ee95c67e384f1d815eae7cd1910e932b1711",
+          "metamathqa_full": "bfe4304281d23f67b8b4cc98de471de944141767641584cffcebfa4cb47df6b6",
+          "magicoder_full": "41a05bfec644648c2c659a3b3457591f6f95a4fc7688621fd078e02889a723bc",
+          "smoltalk_full": "ed33288a6cb6968d88763fadb919e94e43e6d9b76f420f84ade811ce5ae72b53"
+        },
+        "row_length_cache_sha256": "1d871fc141c8b81fd070f1e78640f9732f9e37d5cce9b9bb2bd89cd6be90553d",
+        "training_source_sha256": "c2c54ae49f43175dbe5d79f5e62a696821bc8fa713a081c735e8f03d395c13c5",
+        "observer_source_sha256": "478f663218c4e6cc6cee62f8e776551f4fa32ff95423d740961341187a8c3039",
+        "limits": "No policy updates. Exact native CPU packing replay excludes prefetch. Large-source rows at most once, GSM/MBPP at most twice; fractional views map to physical source rows. All source pools remain uncapped; prefixes set the finite native mixture, with5% headroom. Shares are occupied positions, not CLI epochs or exact independent source FLOPs. Zero-supervision microbatches fail admission."
+      }
+    },
+    "20261203-vagrawal-sftlong-01-sft-a01": {
+      "status": "executed",
+      "stages": [
+        {
+          "name": "input-admission",
+          "exit_code": 0,
+          "seconds": 1.0045044631697237
+        },
+        {
+          "name": "budget",
+          "exit_code": 0,
+          "seconds": 132.53480381984264
+        },
+        {
+          "name": "budget-detail",
+          "exit_code": 0,
+          "seconds": 28.84723949059844
+        },
+        {
+          "name": "flops",
+          "exit_code": 0,
+          "seconds": 14.945388088002801
+        },
+        {
+          "name": "sft",
+          "exit_code": 0,
+          "seconds": 3982.462085302919
+        },
+        {
+          "name": "evaluate",
+          "exit_code": 0,
+          "seconds": 131.63639800716192
+        },
+        {
+          "name": "execution-audit",
+          "exit_code": 0,
+          "seconds": 1.4968186020851135
+        }
+      ],
+      "wrapper": {
+        "exit_code": 0,
+        "signals": [],
+        "finished_at": "2026-12-03T16:56:08+00:00",
+        "dashboard": "https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-experiments/runs/cnh1jyec"
+      },
+      "archive": {
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-sftlong-01-sft-a01",
+        "artifact_index_sha256": "daac44091ed7f03b5dc25bb4c940c4412e977a3694a5f29defef7741b5ad6925",
+        "storage_policy": "scratch",
+        "durable_backup": false
+      },
+      "compact_hashes_checked": 62,
+      "final": {
+        "model": "sft:20261203-vagrawal-sftlong-01-sft-a01",
+        "config": {
+          "num_samples": 1,
+          "temperature": 0.0,
+          "top_k": 50,
+          "max_new_tokens": 512,
+          "math_aggregation": "first",
+          "code_selection": "first"
+        },
+        "suite": "data/val",
+        "summary": {
+          "subsets": {
+            "code/mbpp_easy": {
+              "n": 91,
+              "accuracy": 0.0989010989010989
+            },
+            "code/python_math": {
+              "n": 200,
+              "accuracy": 0.685
+            },
+            "math/arithmetic": {
+              "n": 200,
+              "accuracy": 0.165
+            },
+            "math/gsm8k_easy": {
+              "n": 147,
+              "accuracy": 0.3401360544217687
+            }
+          },
+          "families": {
+            "code": 0.39195054945054947,
+            "math": 0.25256802721088434
+          },
+          "final_score": 0.32225928833071693,
+          "num_problems": 638,
+          "inference_tokens_per_problem": {
+            "mean": 156.15360501567397,
+            "max": 615,
+            "allowance": 16384,
+            "over_allowance": 0
+          },
+          "inference_flops_per_problem": 35073671433.47962
+        },
+        "budget": {
+          "budget_flops": 3e+18,
+          "pretrain_flops": 2.100013061124391e+18,
+          "sft_flops": 4.49944838637355e+17,
+          "rl_flops": 0.0,
+          "total_flops": 2.549957899761746e+18,
+          "fraction_of_budget": 0.8499859665872487,
+          "within_budget": true,
+          "data_flops": 0.0
+        }
+      },
+      "final_protocol_audit": {
+        "steps": 1109,
+        "parent": "20261201-vagrawal-webmathcode-01-data-a02",
+        "parent_step": 5176,
+        "expected_cumulative_flops": 2549957899761745920,
+        "selected_checkpoint_sha256": "549da64720613b59e380a1b9055825af34d93a65359e25114efbbae34af8c144",
+        "coverage": {
+          "gsm8k_full": {
+            "unique_rows": 7100,
+            "presentations": 14087,
+            "repeated_presentations": 6987,
+            "max_presentations": 2,
+            "first_repeat": {
+              "step": 15,
+              "unique_rows_so_far": 194
+            },
+            "limit": 2,
+            "eligible_pool_rows": 7100,
+            "pool_coverage_fraction": 1.0
+          },
+          "mbpp_full": {
+            "unique_rows": 446,
+            "presentations": 886,
+            "repeated_presentations": 440,
+            "max_presentations": 2,
+            "first_repeat": {
+              "step": 24,
+              "unique_rows_so_far": 17
+            },
+            "limit": 2,
+            "eligible_pool_rows": 446,
+            "pool_coverage_fraction": 1.0
+          },
+          "tinygsm_full": {
+            "unique_rows": 673296,
+            "presentations": 673296,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1,
+            "eligible_pool_rows": 679132,
+            "pool_coverage_fraction": 0.9914066779359535
+          },
+          "metamathqa_full": {
+            "unique_rows": 231132,
+            "presentations": 231132,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1,
+            "eligible_pool_rows": 233209,
+            "pool_coverage_fraction": 0.9910938257099855
+          },
+          "magicoder_full": {
+            "unique_rows": 37439,
+            "presentations": 37439,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1,
+            "eligible_pool_rows": 37784,
+            "pool_coverage_fraction": 0.9908691509633707
+          },
+          "smoltalk_full": {
+            "unique_rows": 455685,
+            "presentations": 455685,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1,
+            "eligible_pool_rows": 459707,
+            "pool_coverage_fraction": 0.9912509489740204
+          }
+        },
+        "review_status": "awaiting independent scientific review",
+        "limits": "Novelty measured by deterministic CPU replay of the exact unchanged loader/inputs; runtime steps/mixture/fingerprints checked. Not an independent GPU scientific review."
+      }
+    },
+    "20261203-vagrawal-sftmetacode-01-sft-a01": {
+      "status": "executed",
+      "stages": [
+        {
+          "name": "input-admission",
+          "exit_code": 0,
+          "seconds": 1.7093883641064167
+        },
+        {
+          "name": "budget",
+          "exit_code": 0,
+          "seconds": 63.296036422718316
+        },
+        {
+          "name": "budget-detail",
+          "exit_code": 0,
+          "seconds": 5.655601320322603
+        },
+        {
+          "name": "flops",
+          "exit_code": 0,
+          "seconds": 16.702174896840006
+        },
+        {
+          "name": "sft",
+          "exit_code": 0,
+          "seconds": 2799.9635885059834
+        },
+        {
+          "name": "evaluate",
+          "exit_code": 0,
+          "seconds": 118.81455663172528
+        },
+        {
+          "name": "execution-audit",
+          "exit_code": 0,
+          "seconds": 1.0091102039441466
+        }
+      ],
+      "wrapper": {
+        "exit_code": 0,
+        "signals": [],
+        "finished_at": "2026-12-03T16:55:36+00:00",
+        "dashboard": "https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-experiments/runs/ity87ezm"
+      },
+      "archive": {
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-sftmetacode-01-sft-a01",
+        "artifact_index_sha256": "2aff42f24a5ec900a1a01b15de5b1d512bd0f43a6aaf23d381afac16c7a24d20",
+        "storage_policy": "scratch",
+        "durable_backup": false
+      },
+      "compact_hashes_checked": 48,
+      "final": {
+        "model": "sft:20261203-vagrawal-sftmetacode-01-sft-a01",
+        "config": {
+          "num_samples": 1,
+          "temperature": 0.0,
+          "top_k": 50,
+          "max_new_tokens": 512,
+          "math_aggregation": "first",
+          "code_selection": "first"
+        },
+        "suite": "data/val",
+        "summary": {
+          "subsets": {
+            "code/mbpp_easy": {
+              "n": 91,
+              "accuracy": 0.12087912087912088
+            },
+            "code/python_math": {
+              "n": 200,
+              "accuracy": 0.65
+            },
+            "math/arithmetic": {
+              "n": 200,
+              "accuracy": 0.135
+            },
+            "math/gsm8k_easy": {
+              "n": 147,
+              "accuracy": 0.3401360544217687
+            }
+          },
+          "families": {
+            "code": 0.38543956043956046,
+            "math": 0.23756802721088435
+          },
+          "final_score": 0.3115037938252224,
+          "num_problems": 638,
+          "inference_tokens_per_problem": {
+            "mean": 164.58934169278996,
+            "max": 802,
+            "allowance": 16384,
+            "over_allowance": 0
+          },
+          "inference_flops_per_problem": 36931207608.97806
+        },
+        "budget": {
+          "budget_flops": 3e+18,
+          "pretrain_flops": 2.100013061124391e+18,
+          "sft_flops": 3.115939008778076e+17,
+          "rl_flops": 0.0,
+          "total_flops": 2.4116069620021985e+18,
+          "fraction_of_budget": 0.8038689873340662,
+          "within_budget": true,
+          "data_flops": 0.0
+        }
+      },
+      "final_protocol_audit": {
+        "steps": 768,
+        "parent": "20261201-vagrawal-webmathcode-01-data-a02",
+        "parent_step": 5176,
+        "expected_cumulative_flops": 2411606962002198528,
+        "selected_checkpoint_sha256": "77d1da10ba979bc33edfb7a1d45fa5b19a611fae2f3cc3cead61dec764614a66",
+        "coverage": {
+          "gsm8k_full": {
+            "unique_rows": 6900,
+            "presentations": 9612,
+            "repeated_presentations": 2712,
+            "max_presentations": 2,
+            "first_repeat": {
+              "step": 14,
+              "unique_rows_so_far": 146
+            },
+            "limit": 2,
+            "eligible_pool_rows": 7100,
+            "pool_coverage_fraction": 0.971830985915493
+          },
+          "mbpp_full": {
+            "unique_rows": 433,
+            "presentations": 596,
+            "repeated_presentations": 163,
+            "max_presentations": 2,
+            "first_repeat": {
+              "step": 35,
+              "unique_rows_so_far": 19
+            },
+            "limit": 2,
+            "eligible_pool_rows": 446,
+            "pool_coverage_fraction": 0.9708520179372198
+          },
+          "tinygsm_full": {
+            "unique_rows": 466106,
+            "presentations": 466106,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1,
+            "eligible_pool_rows": 679132,
+            "pool_coverage_fraction": 0.6863260750487387
+          },
+          "metamathqa_full": {
+            "unique_rows": 208757,
+            "presentations": 208757,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1,
+            "eligible_pool_rows": 233209,
+            "pool_coverage_fraction": 0.8951498441312299
+          },
+          "magicoder_full": {
+            "unique_rows": 33595,
+            "presentations": 33595,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1,
+            "eligible_pool_rows": 37784,
+            "pool_coverage_fraction": 0.8891329663349566
+          },
+          "smoltalk_full": {
+            "unique_rows": 292816,
+            "presentations": 292816,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1,
+            "eligible_pool_rows": 459707,
+            "pool_coverage_fraction": 0.6369622389913575
+          }
+        },
+        "review_status": "awaiting independent scientific review",
+        "limits": "Novelty measured by deterministic CPU replay of the exact unchanged loader/inputs; runtime steps/mixture/fingerprints checked. Not an independent GPU scientific review."
+      }
+    },
+    "20261203-vagrawal-sfttiny-01-sft-a01": {
+      "status": "executed",
+      "stages": [
+        {
+          "name": "input-admission",
+          "exit_code": 0,
+          "seconds": 0.7619394222274423
+        },
+        {
+          "name": "budget",
+          "exit_code": 0,
+          "seconds": 21.21336271101609
+        },
+        {
+          "name": "budget-detail",
+          "exit_code": 0,
+          "seconds": 5.651488597970456
+        },
+        {
+          "name": "flops",
+          "exit_code": 0,
+          "seconds": 16.70608226209879
+        },
+        {
+          "name": "sft",
+          "exit_code": 0,
+          "seconds": 2824.1936846929602
+        },
+        {
+          "name": "evaluate",
+          "exit_code": 0,
+          "seconds": 94.45855981297791
+        },
+        {
+          "name": "execution-audit",
+          "exit_code": 0,
+          "seconds": 1.1435800320468843
+        }
+      ],
+      "wrapper": {
+        "exit_code": 0,
+        "signals": [],
+        "finished_at": "2026-12-03T16:55:37+00:00",
+        "dashboard": "https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-experiments/runs/eaf12o5b"
+      },
+      "archive": {
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-sfttiny-01-sft-a01",
+        "artifact_index_sha256": "a73a23a420fffd50a0e11adea3fba057c65bd934bf82b91ced8e985908446b76",
+        "storage_policy": "scratch",
+        "durable_backup": false
+      },
+      "compact_hashes_checked": 48,
+      "final": {
+        "model": "sft:20261203-vagrawal-sfttiny-01-sft-a01",
+        "config": {
+          "num_samples": 1,
+          "temperature": 0.0,
+          "top_k": 50,
+          "max_new_tokens": 512,
+          "math_aggregation": "first",
+          "code_selection": "first"
+        },
+        "suite": "data/val",
+        "summary": {
+          "subsets": {
+            "code/mbpp_easy": {
+              "n": 91,
+              "accuracy": 0.07692307692307693
+            },
+            "code/python_math": {
+              "n": 200,
+              "accuracy": 0.68
+            },
+            "math/arithmetic": {
+              "n": 200,
+              "accuracy": 0.115
+            },
+            "math/gsm8k_easy": {
+              "n": 147,
+              "accuracy": 0.2789115646258503
+            }
+          },
+          "families": {
+            "code": 0.3784615384615385,
+            "math": 0.19695578231292515
+          },
+          "final_score": 0.28770866038723186,
+          "num_problems": 638,
+          "inference_tokens_per_problem": {
+            "mean": 155.9514106583072,
+            "max": 802,
+            "allowance": 16384,
+            "over_allowance": 0
+          },
+          "inference_flops_per_problem": 34993366434.13166
+        },
+        "budget": {
+          "budget_flops": 3e+18,
+          "pretrain_flops": 2.100013061124391e+18,
+          "sft_flops": 3.115939008778076e+17,
+          "rl_flops": 0.0,
+          "total_flops": 2.4116069620021985e+18,
+          "fraction_of_budget": 0.8038689873340662,
+          "within_budget": true,
+          "data_flops": 0.0
+        }
+      },
+      "final_protocol_audit": {
+        "steps": 768,
+        "parent": "20261201-vagrawal-webmathcode-01-data-a02",
+        "parent_step": 5176,
+        "expected_cumulative_flops": 2411606962002198528,
+        "selected_checkpoint_sha256": "fe8ea1bd39490b0749231eca6fe5ff169cc0ee7ce63d73c4c641fb9be44aff0b",
+        "coverage": {
+          "gsm8k_full": {
+            "unique_rows": 6866,
+            "presentations": 9585,
+            "repeated_presentations": 2719,
+            "max_presentations": 2,
+            "first_repeat": {
+              "step": 11,
+              "unique_rows_so_far": 111
+            },
+            "limit": 2,
+            "eligible_pool_rows": 7100,
+            "pool_coverage_fraction": 0.9670422535211267
+          },
+          "mbpp_full": {
+            "unique_rows": 429,
+            "presentations": 590,
+            "repeated_presentations": 161,
+            "max_presentations": 2,
+            "first_repeat": {
+              "step": 85,
+              "unique_rows_so_far": 53
+            },
+            "limit": 2,
+            "eligible_pool_rows": 446,
+            "pool_coverage_fraction": 0.9618834080717489
+          },
+          "tinygsm_full": {
+            "unique_rows": 578892,
+            "presentations": 578892,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1,
+            "eligible_pool_rows": 679132,
+            "pool_coverage_fraction": 0.8523998280157613
+          },
+          "metamathqa_full": {
+            "unique_rows": 159702,
+            "presentations": 159702,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1,
+            "eligible_pool_rows": 233209,
+            "pool_coverage_fraction": 0.6848020445180074
+          },
+          "magicoder_full": {
+            "unique_rows": 25982,
+            "presentations": 25982,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1,
+            "eligible_pool_rows": 37784,
+            "pool_coverage_fraction": 0.6876455642600042
+          },
+          "smoltalk_full": {
+            "unique_rows": 276200,
+            "presentations": 276200,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1,
+            "eligible_pool_rows": 459707,
+            "pool_coverage_fraction": 0.6008174772191852
+          }
+        },
+        "review_status": "awaiting independent scientific review",
+        "limits": "Novelty measured by deterministic CPU replay of the exact unchanged loader/inputs; runtime steps/mixture/fingerprints checked. Not an independent GPU scientific review."
+      }
+    }
+  },
+  "compact_indexed_hashes_checked": 190,
+  "review_status": "executed; mechanical checks passed; awaiting independent scientific review",
+  "limits": "No new training or inference. Raw official outputs/logs stay outside Git and remain in sealed archives. Weight binaries were not downloaded or rehashed locally; selected hashes match sealed indexes. Native CPU novelty replay is tied to checked inputs/configs; not direct GPU row telemetry or semantic deduplication.",
+  "slurm": {
+    "20261203-vagrawal-sftfollow-01-smoke-a01": {
+      "job_id": "5187076",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:08:38",
+      "allocated_gpu_seconds": 518
+    },
+    "20261203-vagrawal-sftfollow-01-prep-a01": {
+      "job_id": "5187077",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:25:51",
+      "allocated_gpu_seconds": 1551
+    },
+    "20261203-vagrawal-sftlong-01-sft-a01": {
+      "job_id": "5187078",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "01:30:05",
+      "allocated_gpu_seconds": 5405
+    },
+    "20261203-vagrawal-sftmetacode-01-sft-a01": {
+      "job_id": "5187079",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "01:03:42",
+      "allocated_gpu_seconds": 3822
+    },
+    "20261203-vagrawal-sfttiny-01-sft-a01": {
+      "job_id": "5187080",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "01:01:40",
+      "allocated_gpu_seconds": 3700
+    }
+  },
+  "allocated_gpu_hours_this_followup_cohort": 4.165555555555556,
+  "added_successful_policy_training_flops": 1.0731326403929702e+18
+}

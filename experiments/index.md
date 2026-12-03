@@ -247,3 +247,15 @@ All five jobs completed; empty queue is expected. [Status/integrity evidence](an
 long1109 policy5187078 and mixture prep5187077 -> MetaMath/Magicoder768 policy
 5187079 /TinyGSM768 policy5187080. Exactly three policy experiments; initial
 queue statuses pending, all actual gates and quality outcomes to be recorded.
+
+## SFT follow-up completion
+
+All five jobs completed/exit0:0; no failures or relaunches. [Completion and paired evidence](analysis/20261203-sft-followup-results.json).
+
+| Attempt | Execution / review | Final score | C_total / B |
+|---|---|---:|---:|
+| [20261203-vagrawal-sftfollow-01-smoke-a01](records/20261203-vagrawal-sftfollow-01-smoke-a01/review.md) | executed / awaiting independent review | diagnostic / preparation | not a candidate |
+| [20261203-vagrawal-sftfollow-01-prep-a01](records/20261203-vagrawal-sftfollow-01-prep-a01/review.md) | executed / awaiting independent review | diagnostic / preparation | not a candidate |
+| [20261203-vagrawal-sftlong-01-sft-a01](records/20261203-vagrawal-sftlong-01-sft-a01/review.md) | executed / awaiting independent review | 32.2259% | 0.849986 |
+| [20261203-vagrawal-sftmetacode-01-sft-a01](records/20261203-vagrawal-sftmetacode-01-sft-a01/review.md) | executed / awaiting independent review | 31.1504% | 0.803869 |
+| [20261203-vagrawal-sfttiny-01-sft-a01](records/20261203-vagrawal-sfttiny-01-sft-a01/review.md) | executed / awaiting independent review | 28.7709% | 0.803869 |

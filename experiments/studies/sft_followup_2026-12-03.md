@@ -168,3 +168,57 @@ at76/768. All RUNNING, finite logged losses and roughly3.3s/update. Long native
 held-out bpb0.3364 at400 is a likelihood diagnostic, not downstream accuracy.
 No final evaluation JSON exists for any candidate at this snapshot. No new
 accuracy result, scientific sign-off, cancellation or relaunch is claimed.
+
+## Completed results
+
+All five jobs completed/exit0:0: smoke8m38s, mixture preparation25m51s,
+long5187078 1h30m05s, MetaMath/Magicoder5187079 1h03m42s,
+TinyGSM5187080 1h01m40s. All training, evaluation, final protocol checks and
+archive wrappers passed. No cancellation, infrastructure failure or relaunch.
+
+| Candidate | Arithmetic /200 | GSM /147 | Python /200 | MBPP /91 | Overall | Total budget |
+|---|---:|---:|---:|---:|---:|---:|
+| Reference coverage768 | 28 | 49 | 134 | 13 | 32.1548% | 80.3869% |
+| Longer1109, same parent | 33 | 50 | 137 | 9 | 32.2259% | 84.9986% |
+| MetaMath/Magicoder768 | 27 | 50 | 130 | 11 | 31.1504% | 80.3869% |
+| TinyGSM768 | 23 | 41 | 136 | 7 | 28.7709% | 80.3869% |
+
+[Full aggregate, lineage and paired analysis](../analysis/20261203-sft-followup-results.json).
+[Long review](../records/20261203-vagrawal-sftlong-01-sft-a01/review.md),
+[MetaMath/Magicoder review](../records/20261203-vagrawal-sftmetacode-01-sft-a01/review.md),
+[TinyGSM review](../records/20261203-vagrawal-sfttiny-01-sft-a01/review.md).
+All four cohorts'638 original output IDs/scores, retained log/output hashes,
+actual geometry/batches/runtime/finite steps, inherited ledger and fingerprints
+were reconciled locally;190 new compact indexed hashes and destination archive
+anchors checked. Selected binary SHAs match sealed indexes; weights were not
+rehash-downloaded locally. Protected/native code and evaluation settings match
+control. Independent scientific review remains pending.
+
+| Versus coverage768 | Change | Paired-problem95% interval |
+|---|---:|---:|
+| Longer1109 | +0.0712pp | [-2.9435,+3.0713]pp |
+| MetaMath/Magicoder768 | -1.0044pp | [-4.4928,+2.5103]pp |
+| TinyGSM768 | -3.3839pp | [-6.4639,-0.3590]pp |
+
+Bootstrap uses10000 paired draws with replacement within each original subset,
+seed0, equal-subset aggregation; order arithmetic/GSM/Python/MBPP, matching the
+recorded analysis procedure. It excludes training variance and has no multiple-
+comparison correction. The longer run's observed aggregate is effectively tied;
+arithmetic/GSM/Python gains offset lost MBPP successes. MetaMath/Magicoder has
+no established improvement. TinyGSM's lower score is a conditional fixed-model
+signal and needs training robustness/multiple-comparison caution before broader
+claims. Source shares, selected finite prefixes and data order change together
+for mixture treatments, exactly as declared; results do not isolate a universal
+harm from one source or prove all SFT has saturated.
+
+All four larger sources retain zero replay under native CPU audit. The new
+mixture source-share gates passed; matched source fingerprints/parent bytes and
+full recorded steps exclude an infrastructure/protocol failure as the explanation
+for the observed scores. Keep the cheaper32.1548% control as the practical
+reference pending further analysis; do not promote32.2259% as a clear gain.
+No new policy/inference job was submitted by this completion check.
+
+Allocated GPU time for these five follow-up jobs totals4.16556GPUh, including
+smoke/CPU-heavy admission/startup/evaluation/archive overhead. Successful added
+policy training totals1.07313264039297024e18 FLOPs across three separate lineages;
+no new pretraining. This is this cohort's usage, not a reconciled all-project total.
