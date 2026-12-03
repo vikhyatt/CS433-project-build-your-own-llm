@@ -1,0 +1,13 @@
+{
+  "kind": "code",
+  "selected_step": 768,
+  "selected_model_sha256": "79669f24a781e0597754218fbc7c70dc913110ad9f83911a1a645dc3562b6881",
+  "cumulative_flops": 2411606962002198528,
+  "subset_counts": {
+    "code/mbpp_easy": 91,
+    "code/python_math": 200,
+    "math/arithmetic": 200,
+    "math/gsm8k_easy": 147
+  },
+  "status": "mechanical checks passed; independent scientific review pending"
+}

@@ -1,0 +1,276 @@
+# Shared experiment summary and comparison controls
+
+Last reconciled: **2026-12-03 (Europe/Zurich)**. Owner: vagrawal. This is the
+current cross-study dashboard; [attempt index](index.md) retains failures,
+smokes, preparation and chronological history. Detailed contributor accounts:
+[data](people/data.md), [pretraining](people/pretraining.md), [SFT](people/sft.md).
+
+These are **21 completed candidate designs**, not 21 independent replications.
+Every row links official aggregate JSON for all 638 problems. Execution/evidence
+checks are distinct from scientific review: **independent review is pending**.
+Historical failures and recoveries remain in their original records; no failed
+or partial evaluation is treated as a complete candidate score.
+
+## Fixed reference for the next comparisons
+
+Use [working_reference_v2.json](controls/working_reference_v2.json), frozen from
+recorded recipes, effective metadata, source manifests and artifact hashes.
+This is an operational comparison reference, not a replacement for the original
+[measured baseline](baseline.md) or an independently verified promotion.
+
+- **Pretraining:** `20261201-vagrawal-webmathcode-01-data-a02`, base step 5176,
+  random-initialized project lineage, FineWeb/FineMath/CodeParrot **40/20/10
+  percentage points of B** (normalized4:2:1), actual70.0004%B.
+- **SFT:** `20261203-vagrawal-coverage768-01-sft-a01`, final 768,
+  **32.154762% overall**, another 10.3865%B; total 80.3869%B. Selected model raw
+  SHA256 `872f66f7ce9237d0447ee30771ca37fc8b238ab1a25f958defbc2bd9dc52953b`.
+- Each new one-stage SFT treatment starts from the exact saved **base step 5176 model,
+  metadata and optimizer**. It does not append updates to this SFT checkpoint.
+  Use its exact six source files/manifests except the explicitly changed source.
+- Fix d12/width 768, context 1024, global 512/micro 32, one GPU bf16/SDPA,768 updates,
+  native Muon/AdamW with loaded optimizer, all explicit LRs/schedule flags,
+  tokenizer, original solver/decoding/full638/batch256 evaluation and final-step
+  selection. The card and original recipe pin exact values and hashes.
+- Native source mixture is `gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1`.
+  These are **source epochs**, not sampling probabilities. Actual occupied shares
+  are approximately 57.18% chat,28.66% TinyGSM,9.19% MetaMath,4.51% Magicoder,
+  0.43% GSM8K and 0.024% MBPP. Four larger sources have no physical-row replay;
+  small GSM8K/MBPP have at most two presentations, possibly interleaved.
+
+The 1,109-step point estimate 32.2259% is only 0.0712 percentage points higher and
+costs 84.9986%B. Its paired 95% interval versus768 is [-2.9435,+3.0713]pp,
+conditional on these checkpoints. Prefer 768 as the simpler, cheaper reference;
+there is no established quality advantage for 1,109. Never switch controls merely
+because another single noisy score is marginally higher.
+
+## Results
+
+Four subset columns show **correct/total**, with denominators 200/147/200/91.
+Overall is the **equal mean of the four accuracies**, not pooled correct/638.
+P/S/T are pretraining/SFT/total FLOPs as percentages of `B=3e18`. All rows have
+RL=0 and declared model-based selection C_data=0. These are per-candidate lineage
+costs, **not** additive exploration costs; shared parents must not be counted
+again for each sibling. Original JSON preserves exact FLOPs and family scores.
+
+### Pretraining studies, each followed by original SFT 85
+
+| Candidate / official evidence | Arithmetic | GSM8K | Python-math | MBPP | Overall % | P / S / T %B |
+|---|---:|---:|---:|---:|---:|---:|
+| [FineWeb 4 baseline](records/20261130-vagrawal-baseline-04-baseline-a01/metrics/final.json) | 6/200 | 2/147 | 39/200 | 0/91 | **5.97** | 34.08 / 1.15 / 35.23 |
+| [FineWeb 8; more corpus/exposure](records/20261201-vagrawal-fineweb8-01-data-a01/metrics/final.json) | 2/200 | 11/147 | 50/200 | 0/91 | **8.37** | 68.16 / 1.15 / 69.31 |
+| [FineWeb + FineMath](records/20261201-vagrawal-webmath-01-data-a02/metrics/final.json) | 11/200 | 15/147 | 72/200 | 1/91 | **13.20** | 68.16 / 1.15 / 69.31 |
+| [FineWeb/FineMath/CodeParrot 40/20/10](records/20261201-vagrawal-webmathcode-01-data-a02/metrics/final.json) | 6/200 | 13/147 | 80/200 | 4/91 | **14.06** | 70.00 / 1.15 / 71.15 |
+| [More FineMath; total ~85%](records/20261201-vagrawal-scale85-01-data-a01/metrics/final.json) | 12/200 | 9/147 | 81/200 | 5/91 | **14.53** | 83.85 / 1.15 / 85.00 |
+| [Basic FineWeb selection](records/20261201-vagrawal-basicfilter-01-data-a01/metrics/final.json) | 21/200 | 14/147 | 68/200 | 6/91 | **15.15** | 70.00 / 1.15 / 71.15 |
+| [Code-heavy 30/20/20](records/20261202-vagrawal-codefocus-01-data-a01/metrics/final.json) | 13/200 | 7/147 | 62/200 | 4/91 | **11.66** | 70.00 / 1.15 / 71.15 |
+
+### Historical SFT: capped pools and repeated exposure
+
+| Candidate / official evidence | Arithmetic | GSM8K | Python-math | MBPP | Overall % | P / S / T %B |
+|---|---:|---:|---:|---:|---:|---:|
+| [Old balanced 384](records/20261201-vagrawal-sftscale-384-sft-a02/metrics/final.json) | 15/200 | 41/147 | 107/200 | 3/91 | **23.05** | 70.00 / 5.19 / 75.19 |
+| [Old balanced 768](records/20261201-vagrawal-sftscale-768-sft-a02/metrics/final.json) | 23/200 | 40/147 | 117/200 | 6/91 | **25.95** | 70.00 / 10.39 / 80.39 |
+| [Python-focused 384](records/20261202-vagrawal-python-384-sft-a01/metrics/final.json) | 15/200 | 30/147 | 115/200 | 2/91 | **21.90** | 70.00 / 5.19 / 75.19 |
+| [Python-focused 768](records/20261202-vagrawal-python-768-sft-a01/metrics/final.json) | 21/200 | 39/147 | 115/200 | 7/91 | **25.56** | 70.00 / 10.39 / 80.39 |
+| [Code-heavy parent + old balanced 768](records/20261202-vagrawal-codeparent-01-sft-a03/metrics/final.json) | 14/200 | 38/147 | 122/200 | 9/91 | **25.94** | 70.00 / 10.39 / 80.39 |
+| [75% parent + old balanced 1109](records/20261202-vagrawal-scale90-01-integration-a03/metrics/final.json) | 25/200 | 44/147 | 106/200 | 6/91 | **25.51** | 74.99 / 15.00 / 89.99 |
+| [Whole-fit chat 768; evaluation recovery](records/20261203-vagrawal-chatcomplete-eval-01-sft-a01/metrics/final.json) | 18/200 | 40/147 | 118/200 | 4/91 | **24.90** | 70.00 / 10.39 / 80.39 |
+| [Whole-fit Magicoder 768; fresh retry](records/20261202-vagrawal-codecomplete-01-sft-a05/metrics/final.json) | 18/200 | 43/147 | 115/200 | 4/91 | **25.04** | 70.00 / 10.39 / 80.39 |
+
+### Coverage-first SFT and its controlled follow-ups
+
+| Candidate / official evidence | Arithmetic | GSM8K | Python-math | MBPP | Overall % | P / S / T %B |
+|---|---:|---:|---:|---:|---:|---:|
+| [Coverage 384](records/20261203-vagrawal-coverage384-01-sft-a01/metrics/final.json) | 21/200 | 34/147 | 116/200 | 9/91 | **25.38** | 70.00 / 5.19 / 75.19 |
+| [Coverage 768: working control](records/20261203-vagrawal-coverage768-01-sft-a01/metrics/final.json) | 28/200 | 49/147 | 134/200 | 13/91 | **32.15** | 70.00 / 10.39 / 80.39 |
+| [75% parent + coverage 1109](records/20261203-vagrawal-coverage90-01-sft-a01/metrics/final.json) | 32/200 | 48/147 | 135/200 | 9/91 | **31.51** | 74.99 / 15.00 / 89.99 |
+| [70% parent + coverage 1109](records/20261203-vagrawal-sftlong-01-sft-a01/metrics/final.json) | 33/200 | 50/147 | 137/200 | 9/91 | **32.23** | 70.00 / 15.00 / 85.00 |
+| [More MetaMath/Magicoder 768](records/20261203-vagrawal-sftmetacode-01-sft-a01/metrics/final.json) | 27/200 | 50/147 | 130/200 | 11/91 | **31.15** | 70.00 / 10.39 / 80.39 |
+| [More TinyGSM 768](records/20261203-vagrawal-sfttiny-01-sft-a01/metrics/final.json) | 23/200 | 41/147 | 136/200 | 7/91 | **28.77** | 70.00 / 10.39 / 80.39 |
+
+## What the comparisons establish—and what they do not
+
+1. **Coverage-first is our strongest observed procedural improvement.** Old
+   balanced 768 25.95% -> coverage 768 32.15% at the same parent/horizon/FLOPs.
+   Larger pools, source proportions, repetition and supervised-target density
+   changed together: supervised positions rose from 265.22M to 293.31M. Do not
+   attribute the full gain exclusively to unique rows or to chat weight.
+2. **More compute has not yet produced a clear gain near this reference.**
+   Same-parent 768 ->1109 yields +0.071pp overall, with MBPP 13 ->9 correct.
+   The 75%-parent/1109 cell scores 31.51%; it changes both parent and duration
+   relative to 768, while comparison against 70%-parent/1109 isolates the parent
+   recipe. Native duration changes normalized LR progress, even with fixed flags.
+3. **The two latest mixture changes did not improve their point estimates.**
+   More MetaMath/Magicoder 31.15%, more TinyGSM 28.77%. Paired95% difference
+   intervals vs control are [-4.4928,+2.5103]pp and[-6.4639,-0.3590]pp.
+   These exclude training variability and multiple-comparison adjustment; they
+   are not proof that either source is generally harmful.
+4. **Code modeling and code problem solving differ.** The code-heavy parent
+   improved held-out code modeling, but its original SFT 85 and old balanced 768
+   did not improve overall task accuracy. Code-heavy+**new coverage768** is
+   still missing. Do not relabel the old25.94% cross-parent run as this test.
+5. **Completeness is unproven, with negative historical evidence.** Old whole-fit
+   Magicoder scored25.04%, versus old balanced 768 25.95%; whole-fit chat24.90%.
+   These were capped/repeated-pool treatments. Neither result proves the same
+   selection will help or hurt the new32.15% control. Preserve these results
+   when proposing a new-context test, rather than calling filtering a known fix.
+6. **Pretraining audit:** seven of eight completed pretraining roots stayed in
+   source pass1. The30/20/20 code-heavy parent replayed CodeParrot after traversing
+   its full allowed 470278-file pool. Native cropping also discards tails of long
+   files. A first pass is not semantic deduplication or exposure to every raw token.
+
+Evidence: [latest comparisons/intervals](analysis/20261203-sft-followup-results.json),
+[coverage study](studies/sft_coverage_correction_2026-12-03.md),
+[pretraining replay audit](analysis/20261203-pretraining-repetition-and-sft-plan.json),
+[old-pool answer diagnostics](analysis/20261203-sft-quality-basic-diagnostics.md).
+The last diagnostic classifications concern older capped-pool models; do not
+silently apply them as measured failure rates for the new control.
+
+## Next isolated studies: design proposals, not launched jobs
+
+All proposals below compare against working_reference_v2, preserve the official
+evaluation and preselect final 768. Admit each source pool and exact native packing
+before policy updates. Freeze train-only rules before evaluating candidates. Repeated tuning on the same 638 validation
+problems can overfit model selection; report the number of comparisons and keep
+predeclared selection rules rather than claiming unseen-test generalization.
+
+### A. Complete Magicoder targets
+
+The full eligible Magicoder pool contains 37,784 conversations; 3,632 (9.61%) are cut
+inside a supervised assistant span under native 1024-context rendering. Another
+112 retain no supervised target tokens. Full-fit selection keeps an entire
+unchanged conversation only if its last message is assistant, rendering has at
+most 1,025 tokens and it supplies supervised targets. It never repairs, rewrites
+or trims a solution. Full-fit pool: 33,993 rows/21,913,080 retained tokens.
+
+Change Magicoder selection only; retain all other source files, training flags,
+horizon and target occupied shares (Magicoder 4.51%). Re-resolve finite native
+source epochs and prove their actual packed shares and row novelty. Pool capacity
+is approximately 5.56% of occupied positions at 768, enough for 4.51% but insufficient
+for stacking it blindly with the latest 5.81% Magicoder mixture. Record actual
+supervised tokens, row counts, parse coverage, imports and task features because
+selection can change them even at fixed occupied share. Changed filtering can
+also change the source's internal train/validation split; internal bpb across
+changed holdouts is not a matched quality comparison. Official638 stays fixed.
+
+Mechanism: more supervised examples include complete control flow, return logic,
+final answer and turn ending, rather than useful prefixes alone. Truncation does
+**not** label an incomplete program as correct or insert an early EOS; it simply
+removes supervision for the missing suffix. Removing long examples can also lose
+valuable instruction/algorithm diversity. This is a testable tradeoff, not a
+promised improvement. Full context fit also does not imply an assistant response
+fits the official 512-token generation cap; assess that separately.
+
+### B. Within-source functional diversity
+
+First audit training data only; the full-catalog capacity profile has **not** yet
+measured its AST/template diversity. Extract code blocks where possible, record
+extraction/parse failures separately, and multi-label operations: string/list/
+dictionary/scalar handling, indexing/slicing, loops/conditionals/comprehensions,
+function signatures, return structures, imports and code/response lengths.
+Parsing is a structural diagnostic, not proof of executable correctness.
+
+Compare distinct-row counts with literal-normalized AST/template clusters;
+optionally add careful local-identifier normalization and text near-duplicate
+clustering. Similar ASTs are proxies, not proof of semantic equivalence. Count
+concentration and token-weighted coverage, not just number of clusters. Audit
+existing source-provided tests only where available; the Magicoder adapter
+provides problem/solution pairs, not an authoritative test suite.
+
+Then test a deterministic whole-conversation selection rule within Magicoder:
+cap dominant template clusters and use modest, feasible minimum coverage for
+underrepresented function categories. Preserve the source's4.51% occupied share
+and all other sources. Predeclare quotas from training-pool statistics, never
+from matching validation solutions. Do not force uniform bins or upsample rare
+bad examples. If selected unique capacity cannot fill the budget, reject or
+redesign before training, rather than repeat or silently change shares. First
+compare this rule alone; combining it with full-fit selection is a later explicit
+integration, unless full-fit has already become an evidence-supported v3 control.
+
+### C. Code-heavy-parent transfer cross-cell
+
+| Parent | Old capped balanced 768 | New coverage768 |
+|---|---:|---:|
+| Original40/20/10 | 25.95% | **32.15% control** |
+| Code-heavy 30/20/20 | 25.94% | **Not run** |
+
+Import saved `20261202-vagrawal-codefocus-01-data-a01` base step 5176 weights,
+metadata and optimizer, then run exactly the new coverage768 procedure and source
+files. No additional pretraining and no resume of an old SFT policy. Same total
+budget about 80.39%B. The changed factor is the pretraining parent, including its
+optimizer moments and documented CodeParrot replay. It tests whether the stronger
+SFT procedure unlocks capabilities not transferred by old SFT; it is not a pure
+unique-code-dose experiment. Both math and code subsets must be reported.
+
+### D. Capacity-appropriate selection, then ordering
+
+SmolLM2's 135M/360M instruction models used capacity-filtered SmolTalk, excluding
+complex instruction tasks and hard examples. Our protected adapter already uses
+**smol-smoltalk**. The relevant new hypothesis is selection suited to our 1024
+context / 512 generation cap and training regime, not switching to that dataset.
+This literature motivates testing; it establishes neither our thresholds nor a
+particular score gain. [Primary paper, §6](https://arxiv.org/html/2502.02737v1#S6).
+
+Audit complete target length, nesting, dependency/import burden, multi-turn
+requirements and solution complexity using train-only structural proxies. Start
+with a separately declared response-fit or moderate-complexity selection within
+one source, with fixed source shares and adequate unique capacity. Avoid removing
+all hard examples: difficulty balance and generalization matter. Token length
+is not a correctness or reasoning-difficulty label. Keep entire original source
+conversations unchanged; no new teacher answers or synthetic repair text.
+
+Only later test curriculum ordering on the **same selected multiset**, counts,
+geometry, horizon and LR schedule rule as its shuffled control. Implementing a
+reproducible ordering wrapper is allowed only outside protected files and requires
+its own native-loader checks and fresh smoke. Order and selection are different
+factors; combining both in one initial experiment would obscure the cause.
+
+## Toward 40% without losing interpretability
+
+Current subset accuracies are 14.0% arithmetic,33.33% GSM,67.0% Python-math,
+14.29% MBPP. Illustratively, 40/200 arithmetic,59/147 GSM,150/200 Python-math and
+23/91 MBPP would yield 40.10% overall. This is a way to express the size of the
+required gains, **not a forecast or a validation-example training target**.
+One extra MBPP pass changes overall by about 0.275pp, so small gains are noisy.
+
+Prioritize usable complete targets and functional diversity audits, alongside
+the inexpensive missing parent cross-cell. Test one factor at a time against the
+same reference; report gains/losses on all four subsets, paired intervals and
+actual source/target-token exposure. Add a new evidence-supported combination
+only after individual studies. Do not promise 40% from any one selection rule.
+
+A fresh task-level error taxonomy for the new control should separate interface/
+format errors, syntax, runtime/dependency errors, wrong return types, edge cases,
+algorithm/reasoning errors and generation-cap truncation. Cross-tabulate failures
+by **training-independent** task features and model; do not turn validation
+solutions into training selection keys. Existing official saved outputs permit
+much of this without new policy training. Any altered decoding/sandbox probe is
+strictly diagnostic and never substitutes for official accuracy.
+
+LR strength, optimizer reset and schedule changes are legitimate separate SFT
+optimization studies under README, but cross the data-only study boundary and
+must be declared separately. Keep them out of the first selection ablations.
+More compute is currently a weak default hypothesis; saturation of all SFT or
+all pretraining has not been demonstrated.
+
+## Failure and recovery context
+
+[Attempt index](index.md) retains quota, prefill-estimator, admission, dependency,
+storage and evaluation failures. The earlier completeness jobs hit ENOSPC in
+code-evaluation temporary files. They are not valid full-evaluation results.
+Whole-fit chat was recovered by evaluating its saved final 768 checkpoint; whole-
+fit code required a fresh faithful retry (a05, job 5183258), since the predecessor
+had no saved final 768. Only the completed recovery/retry is counted above; raw
+failed evidence remains. Training weights were not declared corrupt merely
+because evaluation storage failed. Scratch archive availability and contents
+must be rechecked before reuse; it is not durable backup.
+
+## Maintenance contract
+
+After **every attempt**, update the attempt index and owner summary; reconcile
+this dashboard with measured JSON, failures/recoveries, comparison eligibility
+and current review status. Add completed candidate designs exactly once, not
+again for diagnostic rescoring. Never erase old scores after a protocol change.
+Keep the selected reference immutable; a new reference gets a new version and
+an explicit comparison contract. Record missing evidence as unknown. Source
+recipes and record JSON remain authoritative if prose becomes stale.

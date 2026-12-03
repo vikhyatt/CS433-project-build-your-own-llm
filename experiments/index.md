@@ -1,10 +1,15 @@
 # Shared experiment index
 
-A baseline has been measured. See the linked raw evidence and analysis; independent scientific review remains pending.
+Current cross-study view: **[all21 completed candidate designs](SUMMARY.md)**.
+Use [working reference v2](controls/working_reference_v2.json) for prospective
+comparisons: original40/20/10 base5176 + coverage-first SFT768,32.1548% overall.
+Original baseline and all failed attempts remain below; independent scientific
+review is pending. Older chronological progress notes are historical snapshots.
 
-**Coverage-first correction:** [2026-12-03 study](studies/sft_coverage_correction_2026-12-03.md). Prior SFT scaling used capped repeated pools. New uncapped scaling controls are gated on full-catalog and actual packed-row novelty audits; no corrected quality result yet.
-
-Latest saved-evidence analysis: [SFT-quality/scaling basic diagnostics, 2026-12-03](analysis/20261203-sft-quality-basic-diagnostics.md). Four complete cohorts, output/log hashes checked; generalization gap, source repetition and task-level churn documented. No new model run, no final Magicoder result, independent scientific review pending.
+Latest completed follow-ups: [duration and mixture results](studies/sft_followup_2026-12-03.md#completed-results).
+Coverage correction and all three follow-ups finished. The recovered old-pool
+[complete-Magicoder retry](records/20261202-vagrawal-codecomplete-01-sft-a05/review.md)
+scored25.0368%; it is not a full-fit test against the new32.15% control.
 
 | Attempt / evidence | Owner | Track | Control | Execution / review | Final score (%) | C_total / B | Conclusion |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -259,3 +264,16 @@ All five jobs completed/exit0:0; no failures or relaunches. [Completion and pair
 | [20261203-vagrawal-sftlong-01-sft-a01](records/20261203-vagrawal-sftlong-01-sft-a01/review.md) | executed / awaiting independent review | 32.2259% | 0.849986 |
 | [20261203-vagrawal-sftmetacode-01-sft-a01](records/20261203-vagrawal-sftmetacode-01-sft-a01/review.md) | executed / awaiting independent review | 31.1504% | 0.803869 |
 | [20261203-vagrawal-sfttiny-01-sft-a01](records/20261203-vagrawal-sfttiny-01-sft-a01/review.md) | executed / awaiting independent review | 28.7709% | 0.803869 |
+
+## Reconciled comparison dashboard,2026-12-03
+
+[SUMMARY.md](SUMMARY.md) reconciles21 completed designs, all four subset counts,
+P/SFT/total compute, old repeated versus coverage-first protocols, the fixed
+working reference and isolated next-study proposals. No new training submitted.
+The old complete-code a05 compact export was recovered: job5183258
+COMPLETED/0:0;49 local indexed hashes and remote archive anchor match; final768
+25.036826%, selected SHA recorded in its linked review. Awaiting independent review.
+
+| Attempt / evidence | Owner | Track | Control | Execution / review | Final score (%) | C_total / B | Conclusion |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [20261202-vagrawal-codecomplete-01-sft-a05](records/20261202-vagrawal-codecomplete-01-sft-a05/review.md) | vagrawal | SFT selection, old capped pools | old balanced768-a02 | executed / awaiting review | 25.0368 | 0.803869 | Complete Magicoder did not improve point estimate vs25.9511% old control; new coverage-control comparison remains missing. |

@@ -6,6 +6,12 @@ The implementation uses Python's standard library; training uses the existing
 project environment. Start with [the baseline contract](baseline.md) and
 [repository instructions](../AGENTS.md).
 
+For current measured comparisons, start with [the shared summary](SUMMARY.md)
+and [the frozen operational reference](controls/working_reference_v2.json).
+The reference is awaiting independent review. Keep the original baseline and
+all historical protocols/results; this reference defines prospective
+comparisons, not a retrospective change to previous experiments.
+
 ## What counts as a reproducible experiment?
 
 A recipe is necessary but insufficient. You also need the exact source commit,
@@ -24,7 +30,14 @@ There are two linked records:
 | `configs/experiments/<design>.json` and referenced configs | Hypothesis, control, explicit stage arguments, selection rule, hash-checked input dependencies | Commit before execution; new file for each design |
 | Shared storage `<archive>/<attempt-id>/` | Logs, source archive, environment, every checkpoint/optimizer shard, tokenizer, processed data, metrics and outputs, artifact hashes | Unique directory; retain successful and failed attempts |
 | `experiments/records/<attempt-id>/` | Exported compact provenance, manifests, checkpoint metadata, aggregate metrics, archive locator and review | Commit after each attempt; no model binaries or raw corpora |
-| `experiments/people/*.md`, `experiments/index.md` | Human-readable conclusions and navigation | Update after every attempt; link evidence rather than duplicate raw numbers without provenance |
+| `experiments/SUMMARY.md`, `experiments/people/*.md`, `experiments/index.md` | Cross-study comparison dashboard, owner conclusions and attempt navigation | Update all after every attempt; link measured evidence, retain negative results and protocol distinctions |
+
+The shared summary contains each completed candidate design once, its four
+subset counts, stage/total compute, exact evidence and comparison limitations.
+Keep failures/recoveries in the index and link them from the summary. Mark
+pending evidence as unknown, and keep review status explicit. Reference cards
+are immutable: a changed reference needs a new version and a declared reason.
+Plans in the summary do not authorize training submissions.
 
 Git is the discovery and review surface; the durable archive is the evidence
 store. W&B is an optional dashboard, not the only copy. Do not push full corpora,

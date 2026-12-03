@@ -72,3 +72,16 @@ Selected final SFT step 85, SHA256
 protected-file hashes, tokenizer identity, data fingerprints and effective settings.
 Mechanical checks passed; promotion to independently verified control is pending.
 The user authorized the 5040-step data/exposure comparison after this assessment.
+
+## Prospective working reference v2,2026-12-03
+
+For new comparisons use the [shared summary](SUMMARY.md) and immutable
+[reference card](controls/working_reference_v2.json): original40/20/10 pretraining
+base5176 (`20261201-vagrawal-webmathcode-01-data-a02`) and coverage-first SFT768
+(`20261203-vagrawal-coverage768-01-sft-a01`),32.154762% full official accuracy,
+80.3869%B. Exact parent model/metadata/optimizer bytes, tokenizer, source
+fingerprints, effective flags and selection SHA are pinned in the card.
+New SFT treatments restart from base5176, not the selected SFT weights.
+The original baseline above remains unchanged. This is an operational reference
+awaiting independent review, not verified promotion. Never overwrite this card
+when selecting another reference; create a new version and explain the change.

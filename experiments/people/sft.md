@@ -1,5 +1,15 @@
 # SFT contributor summary
 
+**Current cross-study state,2026-12-03:** [shared summary](../SUMMARY.md)
+reconciles21 completed candidates and negative results. Prospective reference:
+40/20/10 base5176 + coverage-first SFT768 (32.1548%,80.3869%B),
+[hash-pinned card](../controls/working_reference_v2.json). The earlier complete-code
+retry is now recovered:25.0368% vs25.9511% old capped control. Completeness,
+functional-diversity selection and code-parent+new-SFT remain proposals, not new
+submitted runs. Earlier progress paragraphs below are historical snapshots;
+independent scientific review remains pending.
+
+
 Owner for the explicitly authorized scaling study: **Vikhyat Agrawal**, slug `vagrawal`.
 Scope: SFT data and optimization from the fixed base checkpoint; see [ownership contract](../baseline.md).
 Last updated: 2026-12-03. Both six-source SFT scaling runs completed; independent review pending.

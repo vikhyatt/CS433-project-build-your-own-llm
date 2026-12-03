@@ -1,0 +1,371 @@
+{
+  "version": 2,
+  "id": "coverage_sft768_reference_v2",
+  "created_date": "2026-12-03",
+  "purpose": "Operational comparison reference for prospective SFT ablations; not an independently verified promotion or a from-scratch submission runner. Never edit retrospectively; create v3 for a new reference.",
+  "review_status": "executed; mechanical evidence checks passed; awaiting independent scientific review",
+  "pretraining": {
+    "run_id": "20261201-vagrawal-webmathcode-01-data-a02",
+    "selected_step": 5176,
+    "source_commit": "d0a7b3eb730c0df48bee80412aacfe1a87ded230",
+    "recipe": "experiments/records/20261201-vagrawal-webmathcode-01-data-a02/recipe.json",
+    "raw_file_sha256": {
+      "meta_005176.json": {
+        "bytes": 3713,
+        "sha256": "abeca61a7c892030165cd6ceb7fdfe58d698c1a14ffe95ed0d3dbbe842f85e66"
+      },
+      "model_005176.pt": {
+        "bytes": 792761399,
+        "sha256": "5da1a0e89d2b6c7c947e17a4469e91da370e482eccd1719b95f8a1d76c5f88c7"
+      },
+      "optim_005176_rank0.pt": {
+        "bytes": 1246165237,
+        "sha256": "e9cc347948081efd33bbb94a013d52669d5c4d85c40f65b18a27af94a8e62f4d"
+      }
+    },
+    "ledger_stage": {
+      "uid": "b2191509ecca445399d3ed2ea0da7b75",
+      "stage": "base_train",
+      "flops": 2.100013061124391e+18,
+      "finished_at": "2026-12-01T20:17:26+00:00",
+      "run": "20261201-vagrawal-webmathcode-01-data-a02-pretrain",
+      "model_tag": "20261201-vagrawal-webmathcode-01-data-a02",
+      "step": 5176,
+      "tokens": 2713714688,
+      "mixture": {
+        "fineweb": 0.5714285714285714,
+        "finemath": 0.2857142857142857,
+        "codeparrot": 0.14285714285714285
+      },
+      "init_from": null,
+      "data": {
+        "pretrain": {
+          "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98",
+          "finemath": "0e656ab4c196cc669cd9a791e7b58a0177ccc696edaa6480d24e6768b1b16651",
+          "codeparrot": "00fd9e700dc9febca5f55e59443b9e0109060ecc443e847066887c8254e02372"
+        }
+      },
+      "source_tokens": {
+        "fineweb": 1550694400,
+        "finemath": 775347200,
+        "codeparrot": 387673088
+      },
+      "mixture_unit": "packed"
+    },
+    "archive": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-webmathcode-01-data-a02"
+  },
+  "sft": {
+    "run_id": "20261203-vagrawal-coverage768-01-sft-a01",
+    "selected_step": 768,
+    "source_commit": "34fdaa252881d29f0f18c53a4237bed78a403d25",
+    "recipe": "experiments/records/20261203-vagrawal-coverage768-01-sft-a01/recipe.json",
+    "recipe_file_sha256": "fad6e84e8035b494be02b9d409fe15723a141c83163e5491ce07b0df2d79239c",
+    "selected_model_raw_sha256": "872f66f7ce9237d0447ee30771ca37fc8b238ab1a25f958defbc2bd9dc52953b",
+    "effective_model_config": {
+      "sequence_len": 1024,
+      "vocab_size": 32768,
+      "n_layer": 12,
+      "n_head": 6,
+      "n_kv_head": 6,
+      "n_embd": 768,
+      "window_pattern": "L"
+    },
+    "recorded_user_config": {
+      "run": "20261203-vagrawal-coverage768-01-sft-a01-sft",
+      "device_type": "cuda",
+      "source": "base",
+      "model_tag": "20261201-vagrawal-webmathcode-01-data-a02",
+      "model_step": 5176,
+      "output_tag": "20261203-vagrawal-coverage768-01-sft-a01",
+      "load_optimizer": 1,
+      "num_iterations": 768,
+      "max_seq_len": 1024,
+      "device_batch_size": 32,
+      "batch_size": 512,
+      "embedding_lr": 0.3,
+      "unembedding_lr": 0.008,
+      "matrix_lr": 0.02,
+      "init_lr_frac": 0.8,
+      "warmup_ratio": 0.0,
+      "warmdown_ratio": 0.5,
+      "final_lr_frac": 0.0,
+      "eval_every": 200,
+      "eval_tokens": 5242880,
+      "val_every": 0,
+      "val_max_problems": 400,
+      "val_suite": "data/val",
+      "save_every": 25,
+      "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1"
+    },
+    "ledger_stage": {
+      "uid": "bc80c86fdead4e0e8521d97dd490f3a5",
+      "stage": "sft",
+      "flops": 3.115939008778076e+17,
+      "finished_at": "2026-12-03T12:39:00+00:00",
+      "run": "20261203-vagrawal-coverage768-01-sft-a01-sft",
+      "model_tag": "20261203-vagrawal-coverage768-01-sft-a01",
+      "step": 768,
+      "tokens": 402653184,
+      "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1",
+      "parent": "base:20261201-vagrawal-webmathcode-01-data-a02:5176",
+      "data": {
+        "sft": {
+          "gsm8k_full": "4c3b4ec36023113555c862109f80c7e4e7dc9ee8f42d6828ecbfe9d9a128e7f7",
+          "mbpp_full": "4babcd09c4df9607b7f415c08bc08310cb47fe8a2f97815b0b553ba5f28f5d25",
+          "tinygsm_full": "3fadca75e4abdb70c49313a40390ee95c67e384f1d815eae7cd1910e932b1711",
+          "metamathqa_full": "bfe4304281d23f67b8b4cc98de471de944141767641584cffcebfa4cb47df6b6",
+          "magicoder_full": "41a05bfec644648c2c659a3b3457591f6f95a4fc7688621fd078e02889a723bc",
+          "smoltalk_full": "ed33288a6cb6968d88763fadb919e94e43e6d9b76f420f84ade811ce5ae72b53"
+        }
+      }
+    },
+    "world_size": 1,
+    "precision": "bf16",
+    "attention_backend": "SDPA",
+    "global_sequences_per_step": 512,
+    "device_sequences_per_microbatch": 32,
+    "sequence_length": 1024,
+    "source_manifests": {
+      "gsm8k_full": {
+        "spec": {
+          "registry": "gsm8k",
+          "data_flops": 0
+        },
+        "fingerprint": "4c3b4ec36023113555c862109f80c7e4e7dc9ee8f42d6828ecbfe9d9a128e7f7",
+        "counts": {
+          "raw": 7473,
+          "empty": 0,
+          "filtered": 0,
+          "duplicates": 0,
+          "contaminated": 0,
+          "train": 7100,
+          "val": 373
+        },
+        "outputs": [
+          {
+            "file": "train.jsonl",
+            "bytes": 6711072,
+            "content_sha256": "7ff2337ba0f8be1bf39b094031250468a7850dcf8ca030a04e5e2b53ceb8bf78"
+          },
+          {
+            "file": "val.jsonl",
+            "bytes": 347860,
+            "content_sha256": "5f9f9bb4eff05d85dbe396e9be0eb14fa5a0ea9f692297470e28964f4631e340"
+          }
+        ]
+      },
+      "magicoder_full": {
+        "spec": {
+          "registry": "magicoder",
+          "data_flops": 0
+        },
+        "fingerprint": "41a05bfec644648c2c659a3b3457591f6f95a4fc7688621fd078e02889a723bc",
+        "counts": {
+          "raw": 38284,
+          "empty": 0,
+          "filtered": 0,
+          "duplicates": 0,
+          "contaminated": 0,
+          "train": 37784,
+          "val": 500
+        },
+        "outputs": [
+          {
+            "file": "train.jsonl",
+            "bytes": 88686619,
+            "content_sha256": "45f7aa4cbdb248eb71207e59bfae6e1b702879ea8346bb99284aae3e1b9a0442"
+          },
+          {
+            "file": "val.jsonl",
+            "bytes": 1148805,
+            "content_sha256": "1cdbda6dce83eccd947481842d7777cb3acb76b771f58ec0a19d41bcd874d356"
+          }
+        ]
+      },
+      "mbpp_full": {
+        "spec": {
+          "registry": "mbpp",
+          "data_flops": 0
+        },
+        "fingerprint": "4babcd09c4df9607b7f415c08bc08310cb47fe8a2f97815b0b553ba5f28f5d25",
+        "counts": {
+          "raw": 474,
+          "empty": 0,
+          "filtered": 0,
+          "duplicates": 0,
+          "contaminated": 5,
+          "train": 446,
+          "val": 23
+        },
+        "outputs": [
+          {
+            "file": "train.jsonl",
+            "bytes": 203494,
+            "content_sha256": "957ca1bd5c80aba6d56c7d413de8cd86c2ed11bf78cec74676ac80b4112a127f"
+          },
+          {
+            "file": "val.jsonl",
+            "bytes": 11448,
+            "content_sha256": "7d5b25e80297e5db13fcc717cbdaa2d65b140bdcc8a6bfb44daddca04a715d28"
+          }
+        ]
+      },
+      "metamathqa_full": {
+        "spec": {
+          "registry": "metamathqa",
+          "data_flops": 0
+        },
+        "fingerprint": "bfe4304281d23f67b8b4cc98de471de944141767641584cffcebfa4cb47df6b6",
+        "counts": {
+          "raw": 240000,
+          "empty": 0,
+          "filtered": 0,
+          "duplicates": 6291,
+          "contaminated": 0,
+          "train": 233209,
+          "val": 500
+        },
+        "outputs": [
+          {
+            "file": "train.jsonl",
+            "bytes": 195608318,
+            "content_sha256": "053bb6223df99f866fe15eb55972d0c3043415f5ffd0faa299bde17e3fc23202"
+          },
+          {
+            "file": "val.jsonl",
+            "bytes": 421781,
+            "content_sha256": "21628c6932eca87c4275a75ebe84c8943445207c50fdc0521fdef15188c86e89"
+          }
+        ]
+      },
+      "smoltalk_full": {
+        "spec": {
+          "registry": "smoltalk",
+          "data_flops": 0
+        },
+        "fingerprint": "ed33288a6cb6968d88763fadb919e94e43e6d9b76f420f84ade811ce5ae72b53",
+        "counts": {
+          "raw": 460341,
+          "empty": 0,
+          "filtered": 0,
+          "duplicates": 129,
+          "contaminated": 5,
+          "train": 459707,
+          "val": 500
+        },
+        "outputs": [
+          {
+            "file": "train.jsonl",
+            "bytes": 1868754995,
+            "content_sha256": "bf2212bbf3558becc07bae8c6ec6808e990007255e933e4ab91954c5e60f66de"
+          },
+          {
+            "file": "val.jsonl",
+            "bytes": 2061173,
+            "content_sha256": "7f84e27eccf6b7fc8cbb8e8d3d02ce03e1eef7c6ecaa5c6a0445f9899a5be94e"
+          }
+        ]
+      },
+      "tinygsm_full": {
+        "spec": {
+          "registry": "tinygsm",
+          "data_flops": 0
+        },
+        "fingerprint": "3fadca75e4abdb70c49313a40390ee95c67e384f1d815eae7cd1910e932b1711",
+        "counts": {
+          "raw": 696830,
+          "empty": 0,
+          "filtered": 0,
+          "duplicates": 17197,
+          "contaminated": 1,
+          "train": 679132,
+          "val": 500
+        },
+        "outputs": [
+          {
+            "file": "train.jsonl",
+            "bytes": 571589234,
+            "content_sha256": "12872c5e40092ebaf5453f8e36d6a3a96c00ee7920d53a9a7dba3c40f535412a"
+          },
+          {
+            "file": "val.jsonl",
+            "bytes": 414671,
+            "content_sha256": "da46997db666c8cad27fd34419066700950c343d2733186bc30389604fb22e9a"
+          }
+        ]
+      }
+    },
+    "archive": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage768-01-sft-a01"
+  },
+  "tokenizer": {
+    "producer": "20261130-vagrawal-baseline-03-prep-a01",
+    "recorder_tree_hash": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+    "spec": "Unmodified default fineweb four-shard tokenizer; no changes"
+  },
+  "evaluation": {
+    "module": "scripts.evaluate",
+    "solver": "solvers.default",
+    "num_problems": 638,
+    "nproc": 1,
+    "batch_size": 256,
+    "config": {
+      "num_samples": 1,
+      "temperature": 0.0,
+      "top_k": 50,
+      "max_new_tokens": 512,
+      "math_aggregation": "first",
+      "code_selection": "first"
+    },
+    "selected_checkpoint_rule": "Predeclared final768; no retrospective best-subset choice",
+    "summary": {
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "accuracy": 0.14285714285714285
+        },
+        "code/python_math": {
+          "n": 200,
+          "accuracy": 0.67
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "accuracy": 0.14
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "accuracy": 0.3333333333333333
+        }
+      },
+      "families": {
+        "code": 0.4064285714285715,
+        "math": 0.23666666666666666
+      },
+      "final_score": 0.3215476190476191,
+      "num_problems": 638,
+      "inference_tokens_per_problem": {
+        "mean": 153.65360501567397,
+        "max": 802,
+        "allowance": 16384,
+        "over_allowance": 0
+      },
+      "inference_flops_per_problem": 34465317777.02821
+    }
+  },
+  "budget": {
+    "budget_flops": 3e+18,
+    "pretrain_flops": 2.100013061124391e+18,
+    "sft_flops": 3.115939008778076e+17,
+    "rl_flops": 0.0,
+    "total_flops": 2.4116069620021985e+18,
+    "fraction_of_budget": 0.8038689873340662,
+    "within_budget": true,
+    "data_flops": 0.0
+  },
+  "novelty_policy": {
+    "four_large_sources_max_presentations_per_row": 1,
+    "gsm8k_mbpp_max_presentations_per_row": 2,
+    "limits": "Per-source physical row identities from native packing replay; not semantic or cross-source deduplication; small-source copies may interleave."
+  },
+  "storage_limits": "Scratch is user-authorized temporary retention, not a durable backup. Raw data, weights and optimizer shards remain outside Git. Recheck archive availability and hashes before reuse.",
+  "hash_convention": "raw_file_sha256 hashes file bytes; recorder input sha256 fields use tree_hash, even for single-file imports. Do not compare the two conventions directly."
+}

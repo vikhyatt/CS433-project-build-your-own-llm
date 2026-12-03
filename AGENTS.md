@@ -13,6 +13,14 @@ run is authorized by this follow-up. Independent source checkouts are required.
 
 ## Start here
 
+Read `experiments/SUMMARY.md` for the reconciled cross-study results and
+`experiments/controls/working_reference_v2.json` for the current operational
+comparison reference. Earlier chronological progress notes may be superseded by
+completed records. This reference is awaiting independent scientific review;
+it is not a replacement for the original measured baseline. The selection,
+diversity and parent-transfer proposals in the summary are designs only,
+not authorization to submit new jobs.
+
 Read `README.md`, `experiments/README.md`, the relevant owner's file in
 `experiments/people/`, and the control run's `experiments/records/<id>/review.md`
 before designing or executing an experiment. The project PDF takes precedence over
@@ -134,8 +142,15 @@ any later repetition after full eligible coverage needs a declared, audited plan
    Mark missing evidence as unknown. Small changes are inconclusive without
    uncertainty analysis; repeated evaluation of one checkpoint is not a training
    replicate. The starter code has no configurable training seed; see the guide.
-6. Update the owner's Markdown summary and shared index with links, including
-   negative results. Have another collaborator or independently checking agent
+6. Update the owner's Markdown summary, shared index, and `experiments/SUMMARY.md`
+   with links, including negative results and failed/recovered attempts. The
+   shared summary must retain all completed candidate designs, all four subset
+   counts, stage/total budget, exact control and comparison limitations. Count
+   diagnostic rescoring once per candidate; never erase old-protocol scores.
+   Use the frozen operational reference for prospective one-factor comparisons;
+   preserve exact parent model/metadata/optimizer and unchanged source identities.
+   Changing reference requires a new versioned card and explanation, never edits
+   to the old reference. Have another collaborator or independently checking agent
    review the evidence before marking a result `verified`. Do not create an agent
    reviewer unless delegation is authorized. If no reviewer is available, leave
    `awaiting review`; never invent a sign-off. This is a verification gate, not a
