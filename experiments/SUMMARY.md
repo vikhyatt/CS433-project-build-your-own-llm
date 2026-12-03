@@ -274,3 +274,93 @@ again for diagnostic rescoring. Never erase old scores after a protocol change.
 Keep the selected reference immutable; a new reference gets a new version and
 an explicit comparison contract. Record missing evidence as unknown. Source
 recipes and record JSON remain authoritative if prose becomes stale.
+
+## Authorized parent-transfer cross-cell and source clarification,2026-12-03
+
+The user now authorizes exactly one missing cross-cell: code-heavy30/20/20
+base5176 + **unchanged new coverage-first SFT768**. This supersedes the proposal
+status for this cross-cell only. Structural-diversity/difficulty audits and
+selection experiments are **not launched**; the user requested source coverage
+answers before giving the audit green light.
+
+[Frozen design](../configs/studies/20261203-vagrawal-coverage-codeparent-01.json),
+[training recipe](../configs/experiments/20261203-vagrawal-coverage-codeparent-01-sft.json),
+[smoke recipe](../configs/experiments/20261203-vagrawal-coverage-codeparent-01-smoke.json).
+Control remains coverage76832.154762%. Hypothesis: the stronger SFT procedure
+transfers the saved code-heavy parent's capabilities more effectively. Changed
+factor: base weights, metadata/ledger and optimizer moments; all native SFT flags
+except model-tag, source files, mixture and official evaluation remain identical.
+CodeParrot replay remains explicitly recorded in the parent's lineage.
+
+Reuse the sealed model-independent768 packing proof because tokenizer, source
+bytes, native generator, geometry, mixture and horizon are unchanged. Fresh full
+provided smoke and actual d12 FLOP checks gate training. Startup checks reject
+source/parent byte drift, altered flags, partial catalog pools, a stale proof or
+invalid ancestry/plan. Same cumulative2.4116069620021985e18 FLOPs (80.3869%B),
+new policy training3.115939008778076e17 FLOPs. Expected smoke0.1–0.35 GPUh and
+SFT+evaluation1.0–1.5 GPUh, excluding queue wait. Original final768 selection;
+full638/oneGPU/batch256/default solver; no independent review claimed.
+Use the existing `runs/kuma/train.sbatch` in two independent immutable checkouts,
+accountcs-433/partitionl40s/qosacademic,oneGPU/8CPU, smoke1h and model3h limits.
+Mandatory online W&B and recorder/archive/compact export remain authoritative.
+No extra corpus download, data build or changed source proportions is needed.
+
+### Where structural-diversity analysis would start
+
+These are **SFT** sources. Prioritize Magicoder (general Python functions), MBPP
+(the small catalog training pool, never official validation), and TinyGSM
+(Python arithmetic solutions). MetaMathQA/GSM8K are useful comparison pools for
+math-solution difficulty; SmolTalk can later be audited for target length,
+conversation requirements and task complexity. CodeParrot is a pretraining source
+and would require a separate parent-training study, not this initial SFT audit.
+
+| Eligible standard-pipeline training source | Pool rows | Distinct packed rows at768 | Distinct packed rows at1109 | Row repetition |
+|---|---:|---:|---:|---|
+| Magicoder | 37,784 | 26,116 | 37,439 | None in either run |
+| TinyGSM | 679,132 | 465,922 | 673,296 | None in either run |
+| MetaMathQA | 233,209 | 159,963 | 231,132 | None in either run |
+| SmolTalk | 459,707 | 315,525 | 455,685 | None in either run |
+| GSM8K | 7,100 | 6,351 | 7,100 | At most2 presentations per physical row |
+| MBPP | 446 | 398 | 446 | At most2 presentations per physical row |
+
+At768 there are9643 GSM presentations and600 MBPP presentations; at1109 these
+are14087 and886. Repeats can interleave before every small-source row has appeared
+because this is the declared native shuffled two-copy mixture. Larger pools are
+uncapped but a budget-limited packed prefix consumes only about69%/99% of them.
+The standard seeded shuffle/packer is not a difficulty-ranked selection rule.
+Distinct source rows do not establish distinct algorithms or cross-source novelty.
+[768 evidence](records/20261203-vagrawal-coverage768-01-sft-a01/metrics/final_protocol_audit.json),
+[1109 evidence](records/20261203-vagrawal-sftlong-01-sft-a01/metrics/final_protocol_audit.json).
+
+The same-parent1109 mixture shares remain approximately the same as768: it adds
+both math and code exposure, rather than shifting to a math-heavier mixture.
+GSM49->50 and arithmetic28->33 improve while MBPP13->9 drops; Python-math134->137
+improves too. This does not identify math interference as the cause. Native LR
+progress also stretches with the horizon and all deltas have checkpoint/sample
+uncertainty. No clear overall gain or causal source diagnosis follows.
+
+### Proposed difficulty audit, awaiting authorization
+
+Use training-only signals to categorize conceptual scope, algorithmic structure
+and presentation burden **separately**. For Python: loops/nesting, state/data
+structures, recursion, external dependencies and interface complexity. For math:
+operations, numeric magnitude, fractions/negatives and dependencies between
+solution steps. Length and context clipping are usability dimensions, not gold
+labels for reasoning difficulty. Keep uncertain/unparseable examples explicit.
+
+A later audit could map these fixed proxies to simple/moderate/complex bins,
+measure distinct template/token capacity per bin and compare against the actual
+packed subset. Inspect reproducible train-only samples to calibrate rules without
+validation solutions or generated teacher data. Optional frozen-checkpoint
+teacher-forced loss on training rows can supplement these proxies, but high loss
+can signal noise and low loss can signal memorization; it is not an oracle for
+learning value. Account for any model-based selection as C_data and schedule it
+separately. Do not run this scoring without the requested green light.
+
+If supported by the audit, test a modest easy/moderate preference within a single
+source at fixed source share, horizon, geometry and novelty limits. Preserve
+functional coverage and enough nontrivial examples; do not keep only arithmetic
+templates or replay a tiny easy pool. Compare with the existing shuffled control.
+Selection and ordering/curriculum are separate experiments. SmolLM2 motivates
+capacity matching, but we already use smol-smoltalk and it does not establish
+our difficulty thresholds or guarantee a40% score.

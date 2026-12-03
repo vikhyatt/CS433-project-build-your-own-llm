@@ -1,5 +1,12 @@
 # SFT contributor summary
 
+**Authorized next cross-cell,2026-12-03:** code-heavy30/20/20 base5176 with
+unchanged new coverage-first SFT768. [Design and source clarification](../SUMMARY.md#authorized-parent-transfer-cross-cell-and-source-clarification2026-12-03).
+Exactly one policy run plus fresh smoke; no new pretraining. Source coverage and
+bounded small-source repetition are recorded there. Structural-diversity and
+difficulty audits remain unlaunched pending the user's green light. Launch status
+will be recorded separately; no result or independent sign-off claimed.
+
 **Current cross-study state,2026-12-03:** [shared summary](../SUMMARY.md)
 reconciles21 completed candidates and negative results. Prospective reference:
 40/20/10 base5176 + coverage-first SFT768 (32.1548%,80.3869%B),

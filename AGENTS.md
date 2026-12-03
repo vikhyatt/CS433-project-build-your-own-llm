@@ -1,15 +1,14 @@
 # Repository instructions for people and coding agents
 
-Latest authorized follow-up (2026-12-03): read
-`experiments/studies/sft_followup_2026-12-03.md`. Exactly three independent SFT
-experiments use the saved70%-compute pretrained parent: unchanged coverage-first
-mixture to1109 steps, More MetaMath/Magicoder768, and More TinyGSM768. Preserve
-native training/optimizer/LR rules and official evaluation. Source shares are
-occupied-position targets, not CLI epoch weights. Uncapped pools and actual
-packed-row novelty gates remain mandatory. Historical20% chat instructions apply
-to their original studies, not these explicitly authorized coverage-first
-follow-ups. No new pretraining, RL, combined filter/LR sweep, or duplicate policy
-run is authorized by this follow-up. Independent source checkouts are required.
+Latest authorized experiment (2026-12-03): exactly one **code-heavy30/20/20
+pretrained parent + new coverage-first SFT768** cross-cell, with a fresh smoke
+and no new data preparation or pretraining. Read
+`configs/studies/20261203-vagrawal-coverage-codeparent-01.json` and the authorized
+transfer section in `experiments/SUMMARY.md`. Preserve the32.15% control's exact
+SFT inputs, mixture, native training/optimizer flags and official evaluation;
+change only base5176 model/metadata/optimizer parent. Prior SFT policies are not
+ancestors. Structural-diversity and difficulty analysis are awaiting the user's
+green light; do not launch those studies or additional training.
 
 ## Start here
 
@@ -18,8 +17,9 @@ Read `experiments/SUMMARY.md` for the reconciled cross-study results and
 comparison reference. Earlier chronological progress notes may be superseded by
 completed records. This reference is awaiting independent scientific review;
 it is not a replacement for the original measured baseline. The selection,
-diversity and parent-transfer proposals in the summary are designs only,
-not authorization to submit new jobs.
+diversity proposals in the summary are designs only, not authorization to
+submit new jobs. The single parent-transfer cross-cell is now explicitly authorized
+as described above.
 
 Read `README.md`, `experiments/README.md`, the relevant owner's file in
 `experiments/people/`, and the control run's `experiments/records/<id>/review.md`

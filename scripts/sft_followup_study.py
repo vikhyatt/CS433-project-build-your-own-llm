@@ -1,4 +1,4 @@
-"""Three matched-parent SFT follow-ups; native data, trainer and solver unchanged."""
+"""Recorded SFT follow-ups and a parent-transfer cross-cell; native trainer unchanged."""
 import argparse
 import copy
 import hashlib
@@ -15,6 +15,7 @@ ARCHIVES = Path('/scratch/vagrawal/cs433-llm/archives')
 CONTROL = '20261203-vagrawal-coverage768-01-sft-a01'
 PARENT = '20261201-vagrawal-webmathcode-01-data-a02'
 STEP_FLOPS = 405721225101312
+TRANSFER_SPEC = ROOT/'configs/studies/20261203-vagrawal-coverage-codeparent-01.json'
 
 
 def read(path): return json.loads(Path(path).read_text())
@@ -277,16 +278,110 @@ def check(kind,run_dir):
     check_execution(kind,run,design=(design['steps'],PARENT,5176,CONTROL),mixture=proof['mixture'],proof=proof)
 
 
+def transfer_recipe():
+    """The missing parent cross-cell: identical SFT, different base and moments."""
+    spec = read(TRANSFER_SPEC)
+    result = copy.deepcopy(load_recipe(ROOT/'experiments/records'/CONTROL/'recipe.json'))
+    prior = load_recipe(ROOT/'experiments/records'/spec['parent_input_reference']/'recipe.json')
+    result.update(control=CONTROL, track='sft', hypothesis=spec['hypothesis'],
+                  selection_rule=spec['selection_rule'], changes=[
+        'Only the pretraining parent changes: saved code-heavy30/20/20 base5176 model, metadata and optimizer, instead of original40/20/10. Same geometry and inherited pretraining FLOPs; documented CodeParrot replay remains in lineage.',
+        'Byte-identical uncapped SFT pools, tokenizer and native768 packing proof. Same mixture, horizon, loaded-optimizer policy, explicit LRs/schedule, batches/context, precision, solver and official evaluation. No new pretraining, RL, selection or ordering changes.',
+        'Fresh same-commit official smoke and actual d12 FLOP checks gate policy updates. Sealed parent/proof identities and complete prospective command diff are admitted before training; reuse of the model-independent packing proof avoids redundant data preparation.'])
+    result['inputs'] = [i for i in result['inputs'] if not i['destination'].startswith('base_checkpoints/')]
+    result['inputs'] += [copy.deepcopy(i) for i in prior['inputs'] if i['destination'].startswith('base_checkpoints/')]
+    stages = [dict(name='fresh-smoke', module='scripts.kuma_smoke', distributed=False,
+                   args=['--verify-run=/scratch/vagrawal/cs433-llm/attempts/'+spec['smoke_id'], '--recipe='+spec['smoke_recipe']]),
+              dict(name='input-admission', module='scripts.sft_followup_study', distributed=False,
+                   args=['transfer-admission', '--run-dir={run_dir}'])]
+    for stage in result['stages']:
+        if stage['name']=='execution-audit': continue
+        if stage['name'] in ('budget','budget-detail'): stage['args']=['--plan='+spec['plan']]
+        if stage['name']=='sft':
+            stage['args'] = ['--model-tag='+spec['parent'] if a.startswith('--model-tag=') else a for a in stage['args']]
+        stages.append(stage)
+    stages.append(dict(name='execution-audit', module='scripts.sft_followup_study', distributed=False,
+                       args=['transfer-check','--run-dir={run_dir}']))
+    result['stages'] = stages
+    return result
+
+
+def validate_transfer_recipe(actual):
+    if actual != transfer_recipe():
+        raise ValueError('Transfer recipe differs from the single declared parent change')
+
+
+def transfer_admission(run_dir):
+    """Check archive bytes, ancestry, geometry and reusable native packing proof."""
+    from scripts.audit_sft_coverage import require_full_catalog
+    spec = read(TRANSFER_SPEC); run = Path(run_dir); base = run/'base'
+    assert_native_sources(); validate_transfer_recipe(read(run/'recipe.json'))
+    if run.name != spec['attempt_id']:
+        raise ValueError('Unrecorded attempt ID; revise the frozen design for a retry')
+    plan = read(ROOT/spec['plan']); reference = read(ROOT/'configs/plans/20261201-sftscale-768.json')
+    if {k:v for k,v in plan.items() if k!='note'} != {k:v for k,v in reference.items() if k!='note'}:
+        raise ValueError('Plan geometry/horizon differs from control')
+    parent_archive = anchored_archive(spec['parent'])
+    for item in read(run/'recipe.json')['inputs']:
+        if item['destination'].startswith('base_checkpoints/'):
+            path = base/item['destination']
+            expected = read(parent_archive/'artifacts.json')
+            entry = expected['base/'+item['destination']]
+            if digest(path)!=entry['sha256'] or path.stat().st_size!=entry['bytes']:
+                raise ValueError('Parent file bytes differ from sealed producer')
+    prior = read(base/'base_checkpoints'/spec['parent']/'meta_005176.json')
+    original = read(ROOT/'experiments/records'/CONTROL/'base/base_checkpoints'/PARENT/'meta_005176.json')
+    if prior['step']!=5176 or prior['model_config']!=original['model_config']:
+        raise ValueError('Changed parent architecture/step')
+    if prior['compute_ledger']['train_flops']!=5176*STEP_FLOPS or len(prior['compute_ledger']['stages'])!=1:
+        raise ValueError('Wrong pretraining-only ancestor ledger')
+    stage = prior['compute_ledger']['stages'][0]
+    if stage['stage']!='base_train' or stage['init_from'] is not None or stage['mixture']!={'fineweb':3/7,'finemath':2/7,'codeparrot':2/7}:
+        raise ValueError('Parent is not the random-initialized30/20/20 design')
+    archive = anchored_archive(spec['packing_producer'])
+    proof = checked_json(archive,'metrics/coverage_allocation.json')
+    if proof != read(base/'audit/coverage_allocation.json') or proof['mixture']!=MIXTURE:
+        raise ValueError('Packing proof drift')
+    if proof['training_source_sha256']!=digest(ROOT/'scripts/chat_sft.py') or proof['tokenizer_sha256']!=TOK_HASH:
+        raise ValueError('Packing implementation/tokenizer drift')
+    if read(archive/'source_hashes.json')['scripts/sft_scale_study.py']!=digest(ROOT/'scripts/sft_scale_study.py'):
+        raise ValueError('Native packing observer drift')
+    profiles = read(base/'audit/catalog_capacity.json')['sources']
+    if read(base/'audit/catalog_capacity.json')!=checked_json(archive,'metrics/catalog_capacity.json'):
+        raise ValueError('Full-catalog profile drift')
+    validate_packing(proof['packing']['768'],proof['full_pool_nominal_shares'],768,profiles)
+    for name in LIMITS:
+        manifest = read(base/'data/sft'/name/'manifest.json'); require_full_catalog(manifest)
+        if manifest['fingerprint']!=profiles[name]['source_fingerprint'] or digest(base/'data/sft'/name/'train.jsonl')!=profiles[name]['train_jsonl_sha256']:
+            raise ValueError('Full-catalog pool differs from admitted packing inputs')
+    if tree_hash(base/'tokenizer')!=TOK_HASH:
+        raise ValueError('Fixed tokenizer drift')
+    write(run/'metrics/input_admission.json',dict(parent=spec['parent'], parent_step=5176,
+          steps=768, cumulative_flops=(5176+768)*STEP_FLOPS,
+          source_shares=proof['packing']['768']['occupied_position_shares'],
+          coverage=proof['packing']['768']['coverage'],
+          checks='Exact parent bytes/ancestry, native executable identities, source fingerprints/content, packing proof and command/plan comparison passed; fresh smoke is a preceding recorder stage.'))
+
+
+def transfer_check(run_dir):
+    spec = read(TRANSFER_SPEC)
+    check_execution('codeparent768',run_dir,design=(768,spec['parent'],5176,CONTROL))
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__);sub=parser.add_subparsers(dest='command',required=True)
     p=sub.add_parser('prepare');p.add_argument('--output',required=True)
     p=sub.add_parser('recipe');p.add_argument('--kind',choices=read(SPEC)['designs'],required=True);p.add_argument('--archive-root',default=str(ARCHIVES));p.add_argument('--output',required=True)
     for command in ['admission','check']:
         p=sub.add_parser(command);p.add_argument('--kind',choices=read(SPEC)['designs'],required=True);p.add_argument('--run-dir',required=True)
+    for command in ['transfer-admission','transfer-check']:
+        p=sub.add_parser(command);p.add_argument('--run-dir',required=True)
     args=parser.parse_args()
     if args.command=='prepare':prepare(args.output)
     elif args.command=='recipe':recipe(args.kind,args.archive_root,args.output)
     elif args.command=='admission':admission(args.kind,args.run_dir)
+    elif args.command=='transfer-admission':transfer_admission(args.run_dir)
+    elif args.command=='transfer-check':transfer_check(args.run_dir)
     else:check(args.kind,args.run_dir)
 
 
