@@ -277,3 +277,13 @@ COMPLETED/0:0;49 local indexed hashes and remote archive anchor match; final768
 | Attempt / evidence | Owner | Track | Control | Execution / review | Final score (%) | C_total / B | Conclusion |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [20261202-vagrawal-codecomplete-01-sft-a05](records/20261202-vagrawal-codecomplete-01-sft-a05/review.md) | vagrawal | SFT selection, old capped pools | old balanced768-a02 | executed / awaiting review | 25.0368 | 0.803869 | Complete Magicoder did not improve point estimate vs25.9511% old control; new coverage-control comparison remains missing. |
+
+## Authorized coverage-first transfer,2026-12-03
+
+[Design](../configs/studies/20261203-vagrawal-coverage-codeparent-01.json) and
+[receipt](launches/20261203-vagrawal-coverage-codeparent-01.json): exactly one
+code-heavy30/20/20 base5176 + new coverage SFT768, compared against32.1548%
+original-parent control. Smoke5188405 initially PENDING Priority; policy5188406
+PENDING afterok smoke. Source0cedcff, pinned30 SFT+9 recorder checks passed,
+80.3869%B. No new result or independent review. Structural/difficulty analysis
+remains unlaunched pending user green light.

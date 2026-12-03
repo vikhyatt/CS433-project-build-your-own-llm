@@ -1,5 +1,9 @@
 # SFT contributor summary
 
+**Transfer submitted:** [receipt](../launches/20261203-vagrawal-coverage-codeparent-01.json).
+Fresh smoke5188405; SFT7685188406 afterok smoke, both l40s/cs-433.
+Single parent cross-cell at80.3869%B; no new accuracy yet.
+
 **Authorized next cross-cell,2026-12-03:** code-heavy30/20/20 base5176 with
 unchanged new coverage-first SFT768. [Design and source clarification](../SUMMARY.md#authorized-parent-transfer-cross-cell-and-source-clarification2026-12-03).
 Exactly one policy run plus fresh smoke; no new pretraining. Source coverage and

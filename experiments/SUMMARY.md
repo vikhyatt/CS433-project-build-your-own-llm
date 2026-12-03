@@ -364,3 +364,18 @@ templates or replay a tiny easy pool. Compare with the existing shuffled control
 Selection and ordering/curriculum are separate experiments. SmolLM2 motivates
 capacity matching, but we already use smol-smoltalk and it does not establish
 our difficulty thresholds or guarantee a40% score.
+
+### Transfer submission receipt
+
+Submitted2026-12-03,source0cedcff, [actual Slurm receipt](launches/20261203-vagrawal-coverage-codeparent-01.json).
+Fresh smoke**5188405** initially PENDING Priority; SFT768**5188406** initially
+PENDING Dependency afterok smoke. No new pretraining or structural/difficulty
+audit job. Both cs-433/l40s/academic,oneGPU/8CPU, independent immutable source
+checkouts; mandatory online W&B. Pinned environment passed30 SFT checks and9
+recorder checks; actual plan and ancestor budget agree, archive anchors and
+write/fsync preflight passed. Smoke/GPU checks and policy result remain pending.
+New model uses exactly the control's six source pools and source exposure proof.
+
+First live scheduler check: smoke5188405 RUNNING onkl008 at00:00:30,
+W&B dashboard metadata created; SFT5188406 PENDING Dependency. No policy updates
+yet. Queued does not mean GPU gates or scientific evaluation have passed.
