@@ -38,6 +38,17 @@ def epoch_weight(lengths, target):
     return weight, full * total + cumulative[prefix]
 
 
+def pipeline_row_identity(task, index):
+    """Map native full/fractional Task views to their physical catalog row."""
+    while True:
+        index = task.start + int(index) * task.step
+        if hasattr(task, 'filepath'):
+            return Path(task.filepath).parent.name, int(index)
+        if not hasattr(task, 'task'):
+            raise ValueError('Coverage observer requires a standard pipeline task/view')
+        task = task.task
+
+
 def audit_packing(mixture, tokenizer, horizons=HORIZONS, source_shares=None, coverage_limits=None):
     """Observe the original CPU generator; __iter__ records only actually packed docs."""
     import torch
@@ -50,11 +61,7 @@ def audit_packing(mixture, tokenizer, horizons=HORIZONS, source_shares=None, cov
     def get(index):
         position = int(train.order[index]); j = bisect.bisect_right(train.starts, position) - 1
         task = train.tasks[j]
-        current_row[0] = position - int(train.starts[j])
-        if coverage is not None and hasattr(task, 'task'):
-            raise ValueError('Coverage audit requires full tasks, not fractional views')
-        while not hasattr(task, 'filepath'): task = task.task
-        current[0] = Path(task.filepath).parent.name
+        current[0], current_row[0] = pipeline_row_identity(task, position - int(train.starts[j]))
         return original_get(index)
     train.get_example = get
     class ObservedTokens(list):
@@ -98,6 +105,8 @@ def audit_packing(mixture, tokenizer, horizons=HORIZONS, source_shares=None, cov
     for step in range(1, max(horizons) + 1):
         if ns['last_step']: raise ValueError('Mixture exhausted before requested horizon')
         for micro in range(16):
+            if not bool((y != -1).any()):
+                raise ValueError('Packing admission found a zero-supervision microbatch')
             if coverage is not None:
                 for name, row in identities: coverage.observe(name, row, step)
             totals['compute_positions'] += y.numel()

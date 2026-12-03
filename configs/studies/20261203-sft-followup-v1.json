@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "track": "sft",
+  "control": "20261203-vagrawal-coverage768-01-sft-a01",
+  "parent": "20261201-vagrawal-webmathcode-01-data-a02",
+  "parent_step": 5176,
+  "pool_producer": "20261203-vagrawal-coverage-01-prep-a01",
+  "prep_id": "20261203-vagrawal-sftfollow-01-prep-a01",
+  "smoke_id": "20261203-vagrawal-sftfollow-01-smoke-a01",
+  "candidate_pool_headroom": 1.05,
+  "max_share_absolute_error": 0.0005,
+  "max_share_relative_error": 0.01,
+  "designs": {
+    "long1109": {
+      "steps": 1109,
+      "hypothesis": "At the exact original70%-compute parent, expand the successful coverage-first SFT horizon768 to1109 with unchanged one-pass large pools and native schedule rule.",
+      "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1",
+      "proof_producer": "20261203-vagrawal-coverage90-01-sft-a01",
+      "secondary_control": "20261203-vagrawal-coverage90-01-sft-a01",
+      "plan": "configs/plans/20261203-sftfollow-1109.json"
+    },
+    "metacode768": {
+      "steps": 768,
+      "hypothesis": "Modestly replace chat exposure with unique MetaMath reasoning and Magicoder Python supervision at fixed parent/horizon/compute.",
+      "target_shares": {
+        "gsm8k_full": 0.004342853682499165,
+        "mbpp_full": 0.0002438366774193798,
+        "tinygsm_full": 0.28655691660088956,
+        "metamathqa_full": 0.11994204359398791,
+        "magicoder_full": 0.058131350560660024,
+        "smoltalk_full": 0.5307829988845439
+      },
+      "plan": "configs/plans/20261201-sftscale-768.json"
+    },
+    "tiny768": {
+      "steps": 768,
+      "hypothesis": "Replace7 percentage points of chat occupied-position share with unique TinyGSM exposure at fixed parent/horizon/compute.",
+      "target_shares": {
+        "gsm8k_full": 0.004342853682499165,
+        "mbpp_full": 0.0002438366774193798,
+        "tinygsm_full": 0.35655691660088956,
+        "metamathqa_full": 0.09194204359398792,
+        "magicoder_full": 0.045131350560660026,
+        "smoltalk_full": 0.5017829988845439
+      },
+      "plan": "configs/plans/20261201-sftscale-768.json"
+    }
+  }
+}

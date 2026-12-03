@@ -123,9 +123,9 @@ def recipe(kind, archive, output):
     write(output, rec)
 
 
-def check(kind, run_dir):
+def check(kind, run_dir, *, design=None, mixture=MIXTURE, proof=None):
     from nanochat.compute import ledger_from_meta
-    run = Path(run_dir); steps, parent, pstep, _ = DESIGNS[kind]
+    run = Path(run_dir); steps, parent, pstep, _ = DESIGNS[kind] if design is None else design
     meta = read(run/'base/chatsft_checkpoints'/run.name/f'meta_{steps:06d}.json')
     prior = read(run/'base/base_checkpoints'/parent/f'meta_{pstep:06d}.json')
     before, after = ledger_from_meta(prior), ledger_from_meta(meta)
@@ -136,11 +136,12 @@ def check(kind, run_dir):
         raise ValueError('Parent lineage mismatch')
     if meta['step'] != steps or meta['batch_size'] != 512 or meta['max_seq_len'] != 1024 or meta['device_batch_size'] != 32:
         raise ValueError('Actual horizon/batch/context mismatch')
-    if meta['model_config'] != prior['model_config'] or meta['user_config']['mixture'] != MIXTURE or meta['user_config']['load_optimizer'] != 1:
+    if meta['model_config'] != prior['model_config'] or meta['user_config']['mixture'] != mixture or meta['user_config']['load_optimizer'] != 1:
         raise ValueError('Model/mixture/optimizer policy drift')
     fingerprints = {s:read(run/'base/data/sft'/s/'manifest.json')['fingerprint'] for s in LIMITS}
     if after['stages'][-1]['data']['sft'] != fingerprints: raise ValueError('SFT ledger mismatch')
-    proof = read(run/('metrics/coverage_allocation.json' if steps == 1109 else 'base/audit/coverage_allocation.json'))
+    if proof is None:
+        proof = read(run/('metrics/coverage_allocation.json' if steps == 1109 else 'base/audit/coverage_allocation.json'))
     coverage = proof['packing'][str(steps)]['coverage']
     if any(c['max_presentations'] > LIMITS[s] for s,c in coverage.items()): raise ValueError('Novelty policy failed')
     log = (run/'logs/sft.log').read_text(); losses = re.findall(r'step (\d+) .*?\| loss: ([^ ]+)',log)

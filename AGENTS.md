@@ -1,12 +1,15 @@
 # Repository instructions for people and coding agents
 
-Latest authorized follow-up (2026-12-02): read
-`experiments/studies/sft_quality_scale_2026-12-02.md` for four experiments:
-separate complete-chat/complete-code SFT768 selections, exact balanced SFT768 on
-the saved code-heavy pretraining parent, and fresh75% pretraining+15% balanced
-SFT. These explicitly authorize the described SFT/integration changes only.
-Consolidate repeated user references; do not launch duplicate experiments or a
-combined selection/LR sweep. Preserve20% chat and all protected implementations.
+Latest authorized follow-up (2026-12-03): read
+`experiments/studies/sft_followup_2026-12-03.md`. Exactly three independent SFT
+experiments use the saved70%-compute pretrained parent: unchanged coverage-first
+mixture to1109 steps, More MetaMath/Magicoder768, and More TinyGSM768. Preserve
+native training/optimizer/LR rules and official evaluation. Source shares are
+occupied-position targets, not CLI epoch weights. Uncapped pools and actual
+packed-row novelty gates remain mandatory. Historical20% chat instructions apply
+to their original studies, not these explicitly authorized coverage-first
+follow-ups. No new pretraining, RL, combined filter/LR sweep, or duplicate policy
+run is authorized by this follow-up. Independent source checkouts are required.
 
 ## Start here
 

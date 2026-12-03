@@ -238,3 +238,5 @@ All five jobs completed; empty queue is expected. [Status/integrity evidence](an
 | [20261203-vagrawal-coverage90-01-sft-a01](records/20261203-vagrawal-coverage90-01-sft-a01/review.md) | executed / awaiting review | 31.5108% | 0.899890 |
 
 [Pretraining repetition audit and capacity-bounded SFT next-step proposals](studies/sft_coverage_correction_2026-12-03.md#pretraining-repetition-audit-and-next-step-proposals),2026-12-03: eight completed parents checked; CodeParrot cycling in the code-heavy parent is the one exception. No new jobs submitted.
+
+[Authorized matched-parent1109 and two768-step mixture follow-ups](studies/sft_followup_2026-12-03.md),2026-12-03. Exactly three policy experiments, separate smoke/preparation gates, source novelty and original full evaluation preserved. No follow-up results yet.

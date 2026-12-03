@@ -1,0 +1,28 @@
+{
+  "note": "Original archived base5176 (~70%B) plus independent native1109-step SFT, not a resume of a prior SFT policy. Exact ancestor ledger preserved; no new pretraining or RL.",
+  "models": {
+    "policy": {
+      "depth": 12,
+      "aspect_ratio": 64,
+      "head_dim": 128,
+      "max_seq_len": 1024,
+      "window_pattern": "L",
+      "vocab_size": 32768
+    }
+  },
+  "train": [
+    {
+      "model": "policy",
+      "stage": "pretraining",
+      "steps": 5176,
+      "batch_size": 512
+    },
+    {
+      "model": "policy",
+      "stage": "sft",
+      "steps": 1109,
+      "batch_size": 512
+    }
+  ],
+  "data": []
+}
