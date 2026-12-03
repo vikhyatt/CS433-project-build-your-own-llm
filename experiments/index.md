@@ -19,6 +19,8 @@ A baseline has been measured. See the linked raw evidence and analysis; independ
 
 | [20261202-achkrou-sft-balanced-a01](records/20261202-achkrou-sft-balanced-a01/review.md) | achkrou | sft | 20261202-achkrou-sft-math-a01 | executed / awaiting review | 7.0349 | 0.3523 | Balanced mixture; −3.215 pp vs math-focused control; review pending. |
 
+| [20261203-achkrou-sft-math-heavy-a01](records/20261203-achkrou-sft-math-heavy-a01/review.md) | achkrou | sft | 20261202-achkrou-sft-math-a01 | executed / awaiting review | 6.7850 | 0.3523 | Higher GSM8K weight; −3.465 pp vs math-focused control; not an improvement. |
+
 Append one linked row per attempt, including failures. Use `unknown` for missing
 metrics and `diagnostic` for partial evaluations. Keep all four subset scores,
 stage FLOPs, and selected checkpoint identity in the linked review. Add measured
