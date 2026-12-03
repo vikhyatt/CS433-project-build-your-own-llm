@@ -16,3 +16,5 @@ or fabricate a score. Preserve old evidence and use fresh attempts.
 Evaluation-only recovery imports exact768 weights/meta/tokenizer/source manifests; no training updates.
 Source871fe38 full smoke/data gates remain valid for unchanged executable files.
 Independent review pending.
+
+Recovery completed: [evaluation-only record](../20261203-vagrawal-chatcomplete-eval-01-sft-a01/review.md), job5183257, exact final768, full638 score24.901622%. Original failed status/evidence retained.

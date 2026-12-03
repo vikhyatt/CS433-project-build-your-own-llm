@@ -1,0 +1,72 @@
+{
+  "training_run": "20261202-vagrawal-chatcomplete-01-sft-a05",
+  "evaluation_run": "20261203-vagrawal-chatcomplete-eval-01-sft-a01",
+  "control": "20261201-vagrawal-sftscale-768-sft-a02",
+  "subsets": {
+    "math/arithmetic": {
+      "correct": 18,
+      "n": 200,
+      "percent": 9.0
+    },
+    "math/gsm8k_easy": {
+      "correct": 40,
+      "n": 147,
+      "percent": 27.210884353741495
+    },
+    "code/python_math": {
+      "correct": 118,
+      "n": 200,
+      "percent": 59.0
+    },
+    "code/mbpp_easy": {
+      "correct": 4,
+      "n": 91,
+      "percent": 4.395604395604396
+    }
+  },
+  "final_percent": 24.90162218733647,
+  "budget": {
+    "budget_flops": 3e+18,
+    "pretrain_flops": 2.100013061124391e+18,
+    "sft_flops": 3.115939008778076e+17,
+    "rl_flops": 0.0,
+    "total_flops": 2.4116069620021985e+18,
+    "fraction_of_budget": 0.8038689873340662,
+    "within_budget": true,
+    "data_flops": 0.0
+  },
+  "selected_step": 768,
+  "selected_model_sha256": "691a4fb48183e223f7d44045727e78149523436505be046bef90a0966a21ae02",
+  "change_pp": -1.0494505494505506,
+  "paired": {
+    "math/arithmetic": {
+      "newly_correct": 9,
+      "regressed": 14
+    },
+    "math/gsm8k_easy": {
+      "newly_correct": 17,
+      "regressed": 17
+    },
+    "code/python_math": {
+      "newly_correct": 42,
+      "regressed": 41
+    },
+    "code/mbpp_easy": {
+      "newly_correct": 3,
+      "regressed": 5
+    }
+  },
+  "paired_problem_95_pp": [
+    -4.545133437990581,
+    2.4694531658817374
+  ],
+  "resamples": 10000,
+  "analysis_seed": 0,
+  "limits": "Fixed-checkpoint stratified paired problem bootstrap, excludes training variance. Original SFT stage succeeded; failed old evaluation remains failed. New recovery evaluation performs no policy updates. Independent review pending.",
+  "additional_checks": {
+    "model_geometry_matches_control": true,
+    "exact_parent_model_metadata_optimizer_and_tokenizer_hashes_match": true,
+    "only_sft_mixture_argument_differs": true,
+    "original_768_finite_updates_and_runtime_verified": true
+  }
+}

@@ -233,3 +233,14 @@ policy lineage. No model/data/optimizer/evaluator/source implementation changes.
 Successful frozen-source smoke/data gates reused for identical executable files;
 fresh attempts/output directories, online W&B and existing budget/storage guards.
 Failure records, snapshots and archives preserved; no scientific sign-off.
+
+### Recovered chat score
+
+Evaluation-only5183257 completed4m20s, source checkpoint SHA identical to the
+original preselected768, no policy updates: arithmetic18/200, GSM40/147,
+Python118/200, MBPP4/91; overall24.9016%,80.3869%B. All638 saved outputs,
+original768 training steps/runtime/ledger and source hashes checked. Paired-problem
+95% difference interval[-4.545,+2.469]pp excludes training variance. No established
+benefit/harm. Original failed record is preserved; combined training/evaluation
+lineage explicit. [Review](../records/20261203-vagrawal-chatcomplete-eval-01-sft-a01/review.md).
+Code retry5183258 remains RUNNING, unchanged768-step design.

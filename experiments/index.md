@@ -205,3 +205,11 @@ areENOSPC creating official code-evaluator temporary files, not a fabricated0%
 score. [Recovery receipt](launches/20261203-vagrawal-sftquality-06.json):
 chat final768 evaluated only (5183257); code retrained faithfully for768 (5183258)
 because final save was prevented, last snapshot750. Failed evidence preserved.
+
+### Chat evaluation recovery completed, 2026-12-03
+
+[Review](records/20261203-vagrawal-chatcomplete-eval-01-sft-a01/review.md),
+[audit](analysis/20261203-chatcomplete-result.json). Job5183257 completed4m20s,
+exact saved768/full638, no training:24.9016% overall, arith18/GSM40/Python118/
+MBPP4. No established gain against25.9511% control. Producer failure retained.
+Code-completeness retry5183258 is RUNNING SFT; its previous attempt lacked768.

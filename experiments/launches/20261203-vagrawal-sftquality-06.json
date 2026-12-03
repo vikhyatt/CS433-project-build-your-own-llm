@@ -33,5 +33,9 @@
     }
   ],
   "reason": "Recover two ENOSPC attempts. Chat saved768: evaluation only, no training. Code lost768 before checkpoint save: faithful fresh768 SFT from original base, not750 substitution or reset-schedule continuation. Original evaluator/TMPDIR/data/model/optimizer settings unchanged.",
-  "initial_queue": "             JOBID    PARTITION                     NAME    STATE       TIME NODELIST(REASON)\n           5183258         l40s         llm-codecomplete  PENDING       0:00 (Priority)\n           5183257         l40s             llm-chateval  PENDING       0:00 (Priority)\n"
+  "initial_queue": "             JOBID    PARTITION                     NAME    STATE       TIME NODELIST(REASON)\n           5183258         l40s         llm-codecomplete  PENDING       0:00 (Priority)\n           5183257         l40s             llm-chateval  PENDING       0:00 (Priority)\n",
+  "outcomes": {
+    "5183257": "COMPLETED4m20s exit0; exact chat768 full638 score24.901622%; no training",
+    "5183258": "RUNNING SFT retry; admission/budget/FLOP checks passed"
+  }
 }
