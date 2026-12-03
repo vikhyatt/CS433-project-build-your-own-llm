@@ -1,0 +1,173 @@
+{
+  "submitted_at_utc": "2026-12-03T23:35:09.089415+00:00",
+  "source_commit": "a7de9c09f8e307a9f498149e0bdd29a7b8234995",
+  "account": "cs-433",
+  "partition": "l40s",
+  "qos": "academic",
+  "preflight_log": "/home/vagrawal/cs433-llm/launches/20261204-selection-preflight.log",
+  "pinned_environment_tests": {
+    "sft": 40,
+    "recorder": 9,
+    "status": "passed"
+  },
+  "write_fsync_probe": "passed",
+  "free_bytes": 113171100598272,
+  "free_inodes": 11018612,
+  "jobs": [
+    {
+      "kind": "smoke",
+      "job_id": "5190958",
+      "attempt_id": "20261204-vagrawal-selection-01-smoke-a01",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/selection-20261204-smoke",
+      "script": "runs/kuma/train.sbatch",
+      "recipe": "configs/experiments/20261204-vagrawal-selection-01-smoke.json",
+      "dependency": null,
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--export=ALL",
+        "--account=cs-433",
+        "--partition=l40s",
+        "--qos=academic",
+        "--job-name=llm-sel-smoke",
+        "--time=01:00:00",
+        "runs/kuma/train.sbatch"
+      ],
+      "walltime": "01:00:00"
+    },
+    {
+      "kind": "prep",
+      "job_id": "5190959",
+      "attempt_id": "20261204-vagrawal-selection-01-prep-a01",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/selection-20261204-prep",
+      "script": "runs/kuma/train.sbatch",
+      "recipe": "configs/experiments/20261204-vagrawal-selection-01-prep.json",
+      "dependency": "5190958",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--export=ALL",
+        "--account=cs-433",
+        "--partition=l40s",
+        "--qos=academic",
+        "--job-name=llm-sel-prep",
+        "--time=03:00:00",
+        "--dependency=afterok:5190958",
+        "--kill-on-invalid-dep=yes",
+        "runs/kuma/train.sbatch"
+      ],
+      "walltime": "03:00:00"
+    },
+    {
+      "kind": "complete_code",
+      "job_id": "5190960",
+      "attempt_id": "20261204-vagrawal-complete-01-sft-a01",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/selection-20261204-complete_code",
+      "script": "runs/kuma/sft_selection.sbatch",
+      "recipe": null,
+      "dependency": "5190959",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--export=ALL",
+        "--account=cs-433",
+        "--partition=l40s",
+        "--qos=academic",
+        "--job-name=llm-sel-complete_code",
+        "--time=03:00:00",
+        "--dependency=afterok:5190959",
+        "--kill-on-invalid-dep=yes",
+        "runs/kuma/sft_selection.sbatch"
+      ],
+      "walltime": "03:00:00"
+    },
+    {
+      "kind": "diversity_code",
+      "job_id": "5190961",
+      "attempt_id": "20261204-vagrawal-diverse-01-sft-a01",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/selection-20261204-diversity_code",
+      "script": "runs/kuma/sft_selection.sbatch",
+      "recipe": null,
+      "dependency": "5190959",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--export=ALL",
+        "--account=cs-433",
+        "--partition=l40s",
+        "--qos=academic",
+        "--job-name=llm-sel-diversity_code",
+        "--time=03:00:00",
+        "--dependency=afterok:5190959",
+        "--kill-on-invalid-dep=yes",
+        "runs/kuma/sft_selection.sbatch"
+      ],
+      "walltime": "03:00:00"
+    },
+    {
+      "kind": "moderate_code",
+      "job_id": "5190962",
+      "attempt_id": "20261204-vagrawal-moderate-01-sft-a01",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/selection-20261204-moderate_code",
+      "script": "runs/kuma/sft_selection.sbatch",
+      "recipe": null,
+      "dependency": "5190959",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--export=ALL",
+        "--account=cs-433",
+        "--partition=l40s",
+        "--qos=academic",
+        "--job-name=llm-sel-moderate_code",
+        "--time=03:00:00",
+        "--dependency=afterok:5190959",
+        "--kill-on-invalid-dep=yes",
+        "runs/kuma/sft_selection.sbatch"
+      ],
+      "walltime": "03:00:00"
+    }
+  ],
+  "scientific_result": "pending; three independent policy experiments, one shared smoke and one shared CPU-heavy preparation",
+  "prior_exploration_checkpoint_lower_bound": {
+    "flops": 2.144601823763025e+19,
+    "unique_policy_stage_runs": 32,
+    "method": "Sum maximum saved stage FLOPs per(stage,run,model_tag) across committed compact checkpoint metadata; shared ancestors counted once; excludes smoke and unsaved failed work.",
+    "complete_exploration_gpu_hours": "unknown; per-cohort receipts retained"
+  },
+  "initial_queue": "       JOBID                         NAME        STATE       TIME NODELIST(REASON)\n     5190962        llm-sel-moderate_code      PENDING       0:00 (Dependency)\n     5190961       llm-sel-diversity_code      PENDING       0:00 (Dependency)\n     5190960        llm-sel-complete_code      PENDING       0:00 (Dependency)\n     5190959                 llm-sel-prep      PENDING       0:00 (Dependency)\n     5190958                llm-sel-smoke      PENDING       0:00 (None)\n",
+  "first_live_check": {
+    "smoke": {
+      "job_id": "5190958",
+      "state": "RUNNING",
+      "elapsed": "00:00:40",
+      "node": "kl005",
+      "flops_small_exit_code": 0,
+      "flops_baseline": "running",
+      "wandb_url": "https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-experiments/runs/mo29p7b6"
+    },
+    "prep": {
+      "job_id": "5190959",
+      "state": "PENDING",
+      "reason": "Dependency"
+    },
+    "models": {
+      "complete_code": {
+        "job_id": "5190960",
+        "state": "PENDING",
+        "reason": "Dependency"
+      },
+      "diversity_code": {
+        "job_id": "5190961",
+        "state": "PENDING",
+        "reason": "Dependency"
+      },
+      "moderate_code": {
+        "job_id": "5190962",
+        "state": "PENDING",
+        "reason": "Dependency"
+      }
+    },
+    "policy_training_started": false
+  }
+}

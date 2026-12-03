@@ -520,3 +520,16 @@ mapping and exact control command/parent/evaluation invariants. Runtime smoke
 and packing are gates, not quality results. Model recipes are hash-pinned and
 committed in each private checkout after successful preparation, then expanded
 and checked before recorder execution. Online W&B mandatory; cs-433/l40s/academic.
+
+### Selection batch submitted
+
+[Actual receipt](launches/20261204-vagrawal-selection-01.json),2026-12-04
+00:35CET,sourcea7de9c0. Smoke**5190958**, preparation**5190959** afterok smoke;
+three model jobs**5190960 complete**,**5190961 diverse**,**5190962 moderate**
+afterok preparation. Same cs-433/l40s/academic,oneGPU/8CPU. Independent immutable
+checkouts. Pinned environment40 SFT+9 recorder checks passed; nominal actual
+geometry/ancestor budget, source archive anchors and storage write/fsync passed.
+First live check: smoke RUNNING onkl005 at00:00:40, small FLOP check passed,
+actual d12 check running; prep and all models PENDING Dependency. No policy
+updates/quality scores yet. W&B online smoke dashboard created; model dashboards
+will be created at model-job startup. No additional model experiments queued.

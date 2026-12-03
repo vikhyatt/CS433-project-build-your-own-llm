@@ -307,3 +307,13 @@ no quality result yet.
 |---|---|---|---|---|---|---|---|
 | [20261203-vagrawal-coverage-codeparent-01-smoke-a02](records/20261203-vagrawal-coverage-codeparent-01-smoke-a02/review.md) | vagrawal | smoke | diagnostic | executed / awaiting review | diagnostic only | N/A | Job5188525 completed5m21s, all stages0. |
 | [20261203-vagrawal-coverage-codeparent-01-sft-a02](records/20261203-vagrawal-coverage-codeparent-01-sft-a02/review.md) | vagrawal | SFT parent transfer | coverage76832.1548% | executed / awaiting review | 30.164835 | 0.803869 | All768 updates/full638 and fresh packing proof pass; -1.9899pp vs original parent; keep existing reference. |
+
+## Authorized selection batch submitted,2026-12-04
+
+[Receipt](launches/20261204-vagrawal-selection-01.json) and
+[design](../configs/studies/20261204-sft-selection-v1.json). Sourcea7de9c0;
+40 SFT+9 recorder checks passed in the pinned environment. Smoke5190958
+RUNNING; prep5190959 and model5190960/5190961/5190962 PENDING Dependency.
+Exactly three policy experiments, plus shared smoke/preparation. All l40s/
+cs-433/academic with mandatory W&B;80.3869%B per candidate. Current native
+packing/capacity proofs are pending, no quality result or independent sign-off.

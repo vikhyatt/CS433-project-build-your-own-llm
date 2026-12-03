@@ -1,5 +1,10 @@
 # SFT contributor summary
 
+**Selection jobs submitted:** [receipt](../launches/20261204-vagrawal-selection-01.json).
+Complete5190960,diverse5190961,moderate5190962 after prep5190959 and fresh
+smoke5190958. Smoke RUNNING; other jobs PENDING Dependency at first live check.
+49 workflow tests passed on Kuma; no SFT quality result yet.
+
 **Three selection arms authorized,2026-12-04:** [design](../configs/studies/20261204-sft-selection-v1.json).
 Original40/20/10 parent + SFT768; independently complete, template-diverse and
 moderate-complexity Magicoder selection. Whole source texts, all other source
