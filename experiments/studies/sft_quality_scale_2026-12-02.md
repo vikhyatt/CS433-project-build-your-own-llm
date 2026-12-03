@@ -201,3 +201,35 @@ Overall25.9351% vs matched25.9511%; arithmetic7.00 vs11.50%, GSM25.85 vs27.21%,
 Python61.00 vs58.50%, MBPP9.89 vs6.59%. Code gains offset by math regressions.
 Overall paired-problem interval includes0; no training replicates. Final768
 selected in advance; all artifacts retained and independent review pending.
+
+## Overnight results and ENOSPC recovery, 2026-12-03
+
+Scale90 job5181023 completed7h10m29s,5545pretraining+1109SFT, all stages0.
+Arithmetic25/200, GSM44/147, Python106/200, MBPP6/91; overall25.5063%,
+89.9889677%B. Both new parents/scaling experiments remain near the25.9511%
+original balanced control. [Mechanical audit](../analysis/20261203-scale90-result.json),
+paired-problem95% change interval[-3.939,+3.020]pp excludes training variation.
+
+Magicoder completeness job5181571 reached768 updates, but its final internal
+400-problem evaluation raised OSError28 creating`_program.py` under configured
+scratch TMPDIR before the final checkpoint save. Latest stored snapshot750 is
+not the predeclared768 result. Chat job5181659 saved768, then its full638
+evaluation failed on the same temporary-file error. No completed official score
+exists for either filter experiment. Do not report partial running accuracy.
+
+Read-only checks now show113TiB available and10.5M free inodes, user quota0
+(unlimited); TMPDIR15KiB. A new1.25MiB write/fsync probe passes. Failure-time
+shared-filesystem capacity/metadata conditions are unknown; do not claim a
+permanent repair or user-quota cause from these observations.
+
+[Recovery receipt](../launches/20261203-vagrawal-sftquality-06.json):5183257
+evaluates exact saved chat768 weights only, full original638/defaults, inherited
+80.3869%B ledger unchanged. Imports manifests only (evaluation needs no training
+text); full processed/raw data and optimizer remain in producer archive.
+5183258 repeats the exact code768 SFT from the original pretraining parent;
+failed750 is not an ancestor and no shortened/reset-schedule continuation is
+substituted. This adds exploration compute, not a second SFT stage to the new
+policy lineage. No model/data/optimizer/evaluator/source implementation changes.
+Successful frozen-source smoke/data gates reused for identical executable files;
+fresh attempts/output directories, online W&B and existing budget/storage guards.
+Failure records, snapshots and archives preserved; no scientific sign-off.

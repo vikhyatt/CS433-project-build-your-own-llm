@@ -20,5 +20,9 @@ Producer protocol audit verifies geometry/batches/optimizer load, finite updates
 lineage/source fingerprints and cumulative compute; pretraining readers remain
 first-pass through the selected horizon. Wrapper sealed/verified the temporary
 scratch destination; compact87 indexed files and archive-index anchor checked
-locally. Full raw-answer/log comparison is pending retrieval at this review
-version. Independent scientific review pending; no reviewer sign-off.
+locally. All638 raw IDs/counts/aggregate scores, raw log/output hashes, protected/model/
+training/loader/lock hashes, runtime geometry/batches/bf16/SDPA/optimizer, finite
+updates, ancestor inventory URIs/fingerprints and cumulative stage ledger passed
+the local mechanical comparison. Raw answers remain outside Git. Independent scientific review pending; no reviewer sign-off.
+
+[Comparison audit](../../analysis/20261203-scale90-result.json). Overall change-0.4447pp, paired-problem95% interval[-3.939,3.020]pp; includes0 and excludes training variance.

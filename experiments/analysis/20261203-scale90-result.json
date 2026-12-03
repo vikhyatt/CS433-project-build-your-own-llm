@@ -1,0 +1,284 @@
+{
+  "models": {
+    "sft768": {
+      "run_id": "20261201-vagrawal-sftscale-768-sft-a02",
+      "source_commit": "ed07f5a88fc9f29ccd361b15202e8e6fff562f2a",
+      "selected_step": 768,
+      "selected_model_sha256": "1671be4b514054ee18a04f62d5b86d76ec646a52cce12ef2c5e8caea9b4e90af",
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.115939008778076e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.4116069620021985e+18,
+        "fraction_of_budget": 0.8038689873340662,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "final_percent": 25.951072736787022,
+      "families_percent": {
+        "code": 32.54670329670329,
+        "math": 19.35544217687075
+      },
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 23,
+          "n": 200,
+          "percent": 11.5
+        },
+        "math/gsm8k_easy": {
+          "correct": 40,
+          "n": 147,
+          "percent": 27.210884353741495
+        },
+        "code/python_math": {
+          "correct": 117,
+          "n": 200,
+          "percent": 58.5
+        },
+        "code/mbpp_easy": {
+          "correct": 6,
+          "n": 91,
+          "percent": 6.593406593406593
+        }
+      },
+      "sft_bpb_curve": [
+        {
+          "step": 0,
+          "bpb": 0.561
+        },
+        {
+          "step": 200,
+          "bpb": 0.3804
+        },
+        {
+          "step": 400,
+          "bpb": 0.3917
+        },
+        {
+          "step": 600,
+          "bpb": 0.4071
+        },
+        {
+          "step": 768,
+          "bpb": 0.4305
+        }
+      ],
+      "sft_last_smoothed_train_loss": 0.215845,
+      "pretraining": null,
+      "checks": "638 scores/IDs, retained evidence/raw hashes, protected/model/train/lock/suite, actual architecture/batches/precision/backend/optimizer/steps, finite logs, stage fingerprints and cumulative ledgers passed"
+    },
+    "scale90": {
+      "run_id": "20261202-vagrawal-scale90-01-integration-a03",
+      "source_commit": "74bccfd8541597a65ccc0feb246f5aebdc7bab41",
+      "selected_step": 1109,
+      "selected_model_sha256": "6c48205cbfaa2447f8e4562963fa3af6331184555c2aedb19ed6f40571d99fc8",
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.249724193186775e+18,
+        "sft_flops": 4.49944838637355e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.69966903182413e+18,
+        "fraction_of_budget": 0.89988967727471,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "final_percent": 25.506344845630558,
+      "families_percent": {
+        "code": 29.7967032967033,
+        "math": 21.215986394557824
+      },
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 25,
+          "n": 200,
+          "percent": 12.5
+        },
+        "math/gsm8k_easy": {
+          "correct": 44,
+          "n": 147,
+          "percent": 29.931972789115648
+        },
+        "code/python_math": {
+          "correct": 106,
+          "n": 200,
+          "percent": 53.0
+        },
+        "code/mbpp_easy": {
+          "correct": 6,
+          "n": 91,
+          "percent": 6.593406593406593
+        }
+      },
+      "sft_bpb_curve": [
+        {
+          "step": 0,
+          "bpb": 0.5575
+        },
+        {
+          "step": 200,
+          "bpb": 0.3751
+        },
+        {
+          "step": 400,
+          "bpb": 0.3917
+        },
+        {
+          "step": 600,
+          "bpb": 0.4096
+        },
+        {
+          "step": 800,
+          "bpb": 0.4358
+        },
+        {
+          "step": 1000,
+          "bpb": 0.4815
+        },
+        {
+          "step": 1109,
+          "bpb": 0.4982
+        }
+      ],
+      "sft_last_smoothed_train_loss": 0.178961,
+      "pretraining": {
+        "steps": 5545,
+        "last_epoch": {
+          "fineweb": 1,
+          "finemath": 1,
+          "codeparrot": 1
+        },
+        "bpb_curve": [
+          {
+            "step": 0,
+            "bpb": 3.630644
+          },
+          {
+            "step": 250,
+            "bpb": 1.279274
+          },
+          {
+            "step": 500,
+            "bpb": 1.177726
+          },
+          {
+            "step": 750,
+            "bpb": 1.138684
+          },
+          {
+            "step": 1000,
+            "bpb": 1.119751
+          },
+          {
+            "step": 1250,
+            "bpb": 1.109193
+          },
+          {
+            "step": 1500,
+            "bpb": 1.099803
+          },
+          {
+            "step": 1750,
+            "bpb": 1.092893
+          },
+          {
+            "step": 2000,
+            "bpb": 1.084601
+          },
+          {
+            "step": 2250,
+            "bpb": 1.071882
+          },
+          {
+            "step": 2500,
+            "bpb": 1.062259
+          },
+          {
+            "step": 2750,
+            "bpb": 1.051707
+          },
+          {
+            "step": 3000,
+            "bpb": 1.041056
+          },
+          {
+            "step": 3250,
+            "bpb": 1.031436
+          },
+          {
+            "step": 3500,
+            "bpb": 1.021315
+          },
+          {
+            "step": 3750,
+            "bpb": 1.011624
+          },
+          {
+            "step": 4000,
+            "bpb": 1.001705
+          },
+          {
+            "step": 4250,
+            "bpb": 0.992544
+          },
+          {
+            "step": 4500,
+            "bpb": 0.983853
+          },
+          {
+            "step": 4750,
+            "bpb": 0.975448
+          },
+          {
+            "step": 5000,
+            "bpb": 0.967805
+          },
+          {
+            "step": 5250,
+            "bpb": 0.960908
+          },
+          {
+            "step": 5500,
+            "bpb": 0.955346
+          },
+          {
+            "step": 5545,
+            "bpb": 0.954578
+          }
+        ],
+        "last_train_loss": 2.413696
+      },
+      "checks": "638 scores/IDs, retained evidence/raw hashes, protected/model/train/lock/suite, actual architecture/batches/precision/backend/optimizer/steps, finite logs, stage fingerprints and cumulative ledgers passed"
+    }
+  },
+  "comparison": {
+    "change_pp": -0.4447278911564645,
+    "paired": {
+      "math/arithmetic": {
+        "newly_correct": 10,
+        "regressed": 8
+      },
+      "math/gsm8k_easy": {
+        "newly_correct": 20,
+        "regressed": 16
+      },
+      "code/python_math": {
+        "newly_correct": 34,
+        "regressed": 45
+      },
+      "code/mbpp_easy": {
+        "newly_correct": 4,
+        "regressed": 4
+      }
+    },
+    "paired_problem_95_pp": [
+      -3.939102564102564,
+      3.0204081632653064
+    ],
+    "resamples": 10000,
+    "analysis_seed": 0,
+    "limits": "Joint pretraining/SFT scale and finite-mixture shuffle change, not iso-total allocation. Paired fixed-checkpoint bootstrap excludes training variation; no multiplicity correction."
+  },
+  "compact_indexed_files_checked": 87,
+  "review_status": "awaiting independent scientific review"
+}

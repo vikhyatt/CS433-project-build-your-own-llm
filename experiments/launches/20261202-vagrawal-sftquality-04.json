@@ -113,5 +113,7 @@
       "action": "Retained without relaunch or modification"
     },
     "replacement_receipt": "20261203-vagrawal-sftquality-05.json"
-  }
+  },
+  "code_attempt_outcome": "Reached768; final internal evaluationENOSPC prevented final save; last750; faithful retry5183258",
+  "latest_recovery_receipt": "20261203-vagrawal-sftquality-06.json"
 }

@@ -192,3 +192,16 @@ arithmetic14/200, GSM38/147, Python122/200, MBPP9/91. All638 official outputs,
 selected final768/ledger/source/runtime checks pass;80.3869%B. Observed code/math
 trade-off, no established overall gain. Archive181 files verified; awaiting
 independent scientific review.
+
+### Overnight completed results and temporary-space recovery, 2026-12-03
+
+[Scale90](records/20261202-vagrawal-scale90-01-integration-a03/review.md)
+completed5545+1109 steps,25.5063% overall,89.989%B; all638 full evaluation
+and lineage checks pass. [Comparison audit](analysis/20261203-scale90-result.json).
+No established overall improvement against25.9511% balanced control.
+[Code completeness failure](records/20261202-vagrawal-codecomplete-01-sft-a04/review.md)
+and [chat evaluation failure](records/20261202-vagrawal-chatcomplete-01-sft-a05/review.md)
+areENOSPC creating official code-evaluator temporary files, not a fabricated0%
+score. [Recovery receipt](launches/20261203-vagrawal-sftquality-06.json):
+chat final768 evaluated only (5183257); code retrained faithfully for768 (5183258)
+because final save was prevented, last snapshot750. Failed evidence preserved.

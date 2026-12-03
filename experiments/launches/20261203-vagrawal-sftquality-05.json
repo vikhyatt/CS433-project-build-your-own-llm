@@ -47,5 +47,7 @@
     "root_cause": "Unknown; no node health fault reported, no application traceback available"
   },
   "scientific_changes": [],
-  "squeue": "             JOBID    PARTITION                     NAME    STATE       TIME NODELIST(REASON)\n           5181571         l40s         llm-codecomplete  PENDING       0:00 (Priority)\n           5181659         l40s         llm-chatcomplete  PENDING       0:00 (Priority)\n           5181022         l40s           llm-codeparent  RUNNING    1:09:56 kl007\n           5181023         l40s              llm-scale90  RUNNING    1:09:56 kl014\n"
+  "squeue": "             JOBID    PARTITION                     NAME    STATE       TIME NODELIST(REASON)\n           5181571         l40s         llm-codecomplete  PENDING       0:00 (Priority)\n           5181659         l40s         llm-chatcomplete  PENDING       0:00 (Priority)\n           5181022         l40s           llm-codeparent  RUNNING    1:09:56 kl007\n           5181023         l40s              llm-scale90  RUNNING    1:09:56 kl014\n",
+  "chat_attempt_outcome": "Training768 saved; full evaluation failedENOSPC; evaluation-only recovery5183257",
+  "latest_recovery_receipt": "20261203-vagrawal-sftquality-06.json"
 }

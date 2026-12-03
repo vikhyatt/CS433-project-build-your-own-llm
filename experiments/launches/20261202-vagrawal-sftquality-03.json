@@ -112,5 +112,7 @@
   },
   "latest_checked_at_utc": "2026-12-02T22:43:11.712396+00:00",
   "replacement_receipt": "20261202-vagrawal-sftquality-04.json",
-  "codeparent_completed_record": "20261202-vagrawal-codeparent-01-sft-a03"
+  "codeparent_completed_record": "20261202-vagrawal-codeparent-01-sft-a03",
+  "scale90_outcome": "COMPLETED exit0,25.5063%,89.989%B, all638/protocol checks passed",
+  "latest_recovery_receipt": "20261203-vagrawal-sftquality-06.json"
 }

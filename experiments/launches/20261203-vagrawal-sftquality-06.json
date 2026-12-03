@@ -1,0 +1,37 @@
+{
+  "submitted_at_utc": "2026-12-03T08:20:27.785670+00:00",
+  "account": "cs-433",
+  "partition": "l40s",
+  "qos": "academic",
+  "storage_probe": {
+    "write_fsync": "passed",
+    "free_bytes": 125081439174656,
+    "free_inodes": 10921999
+  },
+  "jobs": [
+    {
+      "kind": "chat-eval",
+      "job_id": "5183257",
+      "attempt_id": "20261203-vagrawal-chatcomplete-eval-01-sft-a01",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/sftquality-chat-eval-06",
+      "source_commit": "d90b4a0e6faf20df3df7fb5a8b92745a6bee89de",
+      "script": "runs/kuma/train.sbatch",
+      "walltime": "01:00:00",
+      "warning_seconds": 300,
+      "training_updates": 0
+    },
+    {
+      "kind": "code-retry",
+      "job_id": "5183258",
+      "attempt_id": "20261202-vagrawal-codecomplete-01-sft-a05",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/sftquality-code-retry-06",
+      "source_commit": "871fe38a4f30f842a88be311b23ac89f6a8ed64b",
+      "script": "runs/kuma/sft_quality.sbatch",
+      "walltime": "02:00:00",
+      "warning_seconds": 300,
+      "training_updates": 768
+    }
+  ],
+  "reason": "Recover two ENOSPC attempts. Chat saved768: evaluation only, no training. Code lost768 before checkpoint save: faithful fresh768 SFT from original base, not750 substitution or reset-schedule continuation. Original evaluator/TMPDIR/data/model/optimizer settings unchanged.",
+  "initial_queue": "             JOBID    PARTITION                     NAME    STATE       TIME NODELIST(REASON)\n           5183258         l40s         llm-codecomplete  PENDING       0:00 (Priority)\n           5183257         l40s             llm-chateval  PENDING       0:00 (Priority)\n"
+}
