@@ -240,3 +240,10 @@ All five jobs completed; empty queue is expected. [Status/integrity evidence](an
 [Pretraining repetition audit and capacity-bounded SFT next-step proposals](studies/sft_coverage_correction_2026-12-03.md#pretraining-repetition-audit-and-next-step-proposals),2026-12-03: eight completed parents checked; CodeParrot cycling in the code-heavy parent is the one exception. No new jobs submitted.
 
 [Authorized matched-parent1109 and two768-step mixture follow-ups](studies/sft_followup_2026-12-03.md),2026-12-03. Exactly three policy experiments, separate smoke/preparation gates, source novelty and original full evaluation preserved. No follow-up results yet.
+
+## SFT follow-up launch,2026-12-03
+
+[Receipt](launches/20261203-vagrawal-sftfollow-01.json): fresh smoke5187076 ->
+long1109 policy5187078 and mixture prep5187077 -> MetaMath/Magicoder768 policy
+5187079 /TinyGSM768 policy5187080. Exactly three policy experiments; initial
+queue statuses pending, all actual gates and quality outcomes to be recorded.

@@ -134,3 +134,25 @@ measurement tolerance is spent. Rule-based allocation/tokenization has C_data0.
 Estimated added allocation: policy runs roughly2.5–4.5GPUh combined; fresh smoke
 and CPU-heavy mixture admission roughly0.5–1.0GPUh. These are estimates;
 actual cumulative exploration usage must come from Slurm after execution.
+
+## Submitted launch snapshot
+
+[Slurm receipt](../launches/20261203-vagrawal-sftfollow-01.json),2026-12-03
+16:15CET, frozen sourceb18d0c6. Exactly three candidate policy jobs:
+long1109 **5187078**, MetaMath/Magicoder768 **5187079**, TinyGSM768 **5187080**.
+Separate smoke5187076 initially PENDING Priority; mixture prep5187077 depends
+on smoke. Long depends only on smoke; the two variants depend on prep.
+All use cs-433/l40s/academic and independent checkouts/bases. This is an initial
+queue snapshot, not a claim that training or its fresh smoke/admission is done.
+
+All26 SFT/admission tests plus9 recorder tests passed locally and in the pinned
+cluster environment before submission. Actual sealed1109 input proof and
+concrete duration recipe were validated on Kuma; expanded smoke/prep/long
+commands are retained in the receipt's frontend preflight log. Write/fsync
+probe passed; refreshed home quota publisher was ready. New mixture packing
+proofs/actual shares and fresh official smoke remain pending at submission.
+No protected/native model/training/evaluation file or lock changed.
+
+First live check: smoke5187076 RUNNING4m38s onkl009; flops-small and actual
+d12 flops-baseline stages exit0, original end-to-end smoke in progress. Other
+four jobs remain PENDING Dependency; no policy updates or quality result claimed.
