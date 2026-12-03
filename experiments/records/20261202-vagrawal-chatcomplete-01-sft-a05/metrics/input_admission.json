@@ -1,0 +1,54 @@
+{
+  "kind": "chat",
+  "status": "passed",
+  "sft_steps": 768,
+  "source_packing": {
+    "768": {
+      "totals": {
+        "compute_positions": 402653184,
+        "supervised_positions": 259161676,
+        "padding_positions": 11337110
+      },
+      "per_source": {
+        "magicoder": {
+          "conversations": 127171,
+          "target_positions": 86594031,
+          "supervised_positions": 43686160
+        },
+        "smoltalk_complete": {
+          "conversations": 159710,
+          "target_positions": 78365392,
+          "supervised_positions": 56537305
+        },
+        "tinygsm_scale": {
+          "conversations": 357606,
+          "target_positions": 86668228,
+          "supervised_positions": 61714592
+        },
+        "metamathqa": {
+          "conversations": 536763,
+          "target_positions": 121464804,
+          "supervised_positions": 86499307
+        },
+        "gsm8k": {
+          "conversations": 97777,
+          "target_positions": 17351156,
+          "supervised_positions": 10196599
+        },
+        "mbpp": {
+          "conversations": 5451,
+          "target_positions": 872463,
+          "supervised_positions": 527713
+        }
+      },
+      "occupied_position_shares": {
+        "gsm8k": 0.0443405143638439,
+        "mbpp": 0.002229560853664294,
+        "tinygsm_scale": 0.22147883452393013,
+        "metamathqa": 0.3104007529217928,
+        "magicoder": 0.22128922565036263,
+        "smoltalk_complete": 0.20026111168640623
+      }
+    }
+  }
+}

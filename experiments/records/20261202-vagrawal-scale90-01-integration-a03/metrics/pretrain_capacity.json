@@ -1,0 +1,27 @@
+{
+  "target_positions": {
+    "fineweb": 1661243978,
+    "finemath": 830621989,
+    "codeparrot": 415310995
+  },
+  "proofs": {
+    "finemath": {
+      "run_id": "20261201-vagrawal-webmath-01-data-a02",
+      "verified_positions": 1321205760,
+      "reader_epoch": 1
+    },
+    "codeparrot": {
+      "run_id": "20261202-vagrawal-codefocus-01-data-a01",
+      "verified_positions": 775347200,
+      "reader_epoch": 2
+    },
+    "fineweb": {
+      "verified_positions": 1661768704,
+      "reader_epoch": 1,
+      "encoded_tokens": 2522015628,
+      "documents_encoded": 3648256
+    }
+  },
+  "tokenizer_sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+  "limits": "Length-packing admission includes one global batch headroom; reader prefetch differs from consumed counters. No policy updates."
+}

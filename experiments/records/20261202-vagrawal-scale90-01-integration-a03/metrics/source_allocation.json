@@ -1,0 +1,26 @@
+{
+  "completed_steps": 5545,
+  "source_tokens": {
+    "fineweb": 1661244416,
+    "finemath": 830621696,
+    "codeparrot": 415310848
+  },
+  "source_flops": {
+    "fineweb": 1.2855570214314148e+18,
+    "finemath": 6.427781145035735e+17,
+    "codeparrot": 3.2138905725178675e+17
+  },
+  "source_budget_percent": {
+    "fineweb": 42.85190071438049,
+    "finemath": 21.42593715011912,
+    "codeparrot": 10.71296857505956
+  },
+  "pretraining_flops": 2.249724193186775e+18,
+  "row_rounding_tolerance_tokens": 1024,
+  "accounting": "Consumed source-homogeneous rows, excluding prefetched batches; BOS/cropped positions included as compute positions.",
+  "requested_source_budget_percent": {
+    "fineweb": 42.85188939403381,
+    "finemath": 21.425944697016906,
+    "codeparrot": 10.712972348508453
+  }
+}

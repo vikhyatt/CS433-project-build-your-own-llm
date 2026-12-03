@@ -1,0 +1,13 @@
+{
+  "kind": "scale90",
+  "selected_step": 1109,
+  "selected_model_sha256": "6c48205cbfaa2447f8e4562963fa3af6331184555c2aedb19ed6f40571d99fc8",
+  "cumulative_flops": 2699669031824130048,
+  "subset_counts": {
+    "code/mbpp_easy": 91,
+    "code/python_math": 200,
+    "math/arithmetic": 200,
+    "math/gsm8k_easy": 147
+  },
+  "status": "mechanical checks passed; independent scientific review pending"
+}

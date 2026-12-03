@@ -1,0 +1,54 @@
+{
+  "kind": "code",
+  "status": "passed",
+  "sft_steps": 768,
+  "source_packing": {
+    "768": {
+      "totals": {
+        "compute_positions": 402653184,
+        "supervised_positions": 265390733,
+        "padding_positions": 10429412
+      },
+      "per_source": {
+        "smoltalk": {
+          "conversations": 109756,
+          "target_positions": 78530414,
+          "supervised_positions": 61828227
+        },
+        "magicoder_complete": {
+          "conversations": 134798,
+          "target_positions": 86831509,
+          "supervised_positions": 44265434
+        },
+        "gsm8k": {
+          "conversations": 97974,
+          "target_positions": 17386156,
+          "supervised_positions": 10217370
+        },
+        "tinygsm_scale": {
+          "conversations": 358442,
+          "target_positions": 86870869,
+          "supervised_positions": 61860203
+        },
+        "metamathqa": {
+          "conversations": 537928,
+          "target_positions": 121730089,
+          "supervised_positions": 86690542
+        },
+        "mbpp": {
+          "conversations": 5464,
+          "target_positions": 874735,
+          "supervised_positions": 528957
+        }
+      },
+      "occupied_position_shares": {
+        "gsm8k": 0.04432713476632416,
+        "mbpp": 0.002230193737466785,
+        "tinygsm_scale": 0.22148292684309812,
+        "metamathqa": 0.31035877397048744,
+        "magicoder_complete": 0.2213825759648245,
+        "smoltalk": 0.200218394717799
+      }
+    }
+  }
+}

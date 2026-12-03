@@ -1,0 +1,100 @@
+{
+  "step": 375,
+  "val_bpb": 0.343092839116089,
+  "model_config": {
+    "sequence_len": 1024,
+    "vocab_size": 32768,
+    "n_layer": 12,
+    "n_head": 6,
+    "n_kv_head": 6,
+    "n_embd": 768,
+    "window_pattern": "L"
+  },
+  "user_config": {
+    "run": "20261202-vagrawal-chatcomplete-01-sft-a05-sft",
+    "device_type": "cuda",
+    "source": "base",
+    "model_tag": "20261201-vagrawal-webmathcode-01-data-a02",
+    "model_step": 5176,
+    "output_tag": "20261202-vagrawal-chatcomplete-01-sft-a05",
+    "load_optimizer": 1,
+    "num_iterations": 768,
+    "max_seq_len": 1024,
+    "device_batch_size": 32,
+    "batch_size": 512,
+    "embedding_lr": 0.3,
+    "unembedding_lr": 0.008,
+    "matrix_lr": 0.02,
+    "init_lr_frac": 0.8,
+    "warmup_ratio": 0.0,
+    "warmdown_ratio": 0.5,
+    "final_lr_frac": 0.0,
+    "eval_every": 200,
+    "eval_tokens": 5242880,
+    "val_every": 0,
+    "val_max_problems": 400,
+    "val_suite": "data/val",
+    "save_every": 25,
+    "mixture": "gsm8k:16.982711267606,mbpp:15.005044843049,tinygsm_scale:4.414992500000,metamathqa:6.619212500000,magicoder:7.853762500000,smoltalk_complete:4.276527173913"
+  },
+  "max_seq_len": 1024,
+  "device_batch_size": 32,
+  "batch_size": 512,
+  "total_batch_size": 524288,
+  "compute_ledger": {
+    "stages": [
+      {
+        "uid": "b2191509ecca445399d3ed2ea0da7b75",
+        "stage": "base_train",
+        "flops": 2.100013061124391e+18,
+        "finished_at": "2026-12-01T20:17:26+00:00",
+        "run": "20261201-vagrawal-webmathcode-01-data-a02-pretrain",
+        "model_tag": "20261201-vagrawal-webmathcode-01-data-a02",
+        "step": 5176,
+        "tokens": 2713714688,
+        "mixture": {
+          "fineweb": 0.5714285714285714,
+          "finemath": 0.2857142857142857,
+          "codeparrot": 0.14285714285714285
+        },
+        "init_from": null,
+        "data": {
+          "pretrain": {
+            "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98",
+            "finemath": "0e656ab4c196cc669cd9a791e7b58a0177ccc696edaa6480d24e6768b1b16651",
+            "codeparrot": "00fd9e700dc9febca5f55e59443b9e0109060ecc443e847066887c8254e02372"
+          }
+        },
+        "source_tokens": {
+          "fineweb": 1550694400,
+          "finemath": 775347200,
+          "codeparrot": 387673088
+        },
+        "mixture_unit": "packed"
+      },
+      {
+        "uid": "0d79d052e5ca4c1db6e203fe1e3ddc63",
+        "stage": "sft",
+        "flops": 1.52145459412992e+17,
+        "finished_at": "2026-12-03T00:02:35+00:00",
+        "run": "20261202-vagrawal-chatcomplete-01-sft-a05-sft",
+        "model_tag": "20261202-vagrawal-chatcomplete-01-sft-a05",
+        "step": 375,
+        "tokens": 196608000,
+        "mixture": "gsm8k:16.982711267606,mbpp:15.005044843049,tinygsm_scale:4.414992500000,metamathqa:6.619212500000,magicoder:7.853762500000,smoltalk_complete:4.276527173913",
+        "parent": "base:20261201-vagrawal-webmathcode-01-data-a02:5176",
+        "data": {
+          "sft": {
+            "gsm8k": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+            "mbpp": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+            "tinygsm_scale": "1e588306dbfcdf35939fd451e33324cb1809d8bf2c10fe7f75b6c98045d0c9ac",
+            "metamathqa": "ce4347d319f2772cd54b536eefbaa89942d691c6203f67ac5eec80e575659e18",
+            "magicoder": "703b9fa86ea500a40d72a1adab5a92d47fe7276c60fa38d723e0e4fd7368ca4d",
+            "smoltalk_complete": "e7024e92bbe1264faca5a2698a49fc52c2ef24b183373e137fc0b9a0d6560919"
+          }
+        }
+      }
+    ],
+    "train_flops": 2.252158520537383e+18
+  }
+}
