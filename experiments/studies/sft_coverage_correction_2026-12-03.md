@@ -153,3 +153,138 @@ telemetry or proof of semantic uniqueness across sources. The original capped
 768 score25.9511% and new32.1548% are distinct observed outcomes; quantity,
 proportions and repetition changed jointly, so source-level causal attribution
 and robustness across actual training replicates are not established.
+
+## Pretraining repetition audit and next-step proposals
+
+Analysis2026-12-03; no new training or inference jobs submitted. Eight completed
+candidate pretraining roots audited using selected checkpoint metadata checked
+against sealed artifact hashes. See the
+[machine-readable audit/design targets](../analysis/20261203-pretraining-repetition-and-sft-plan.json).
+Smoke policies and cancelled/failed incomplete attempts are not candidate results.
+Reusing the same corpus across independent from-scratch experiments is expected;
+this audit concerns repetition within each policy's lineage.
+
+| Pretraining root | Final step | Web reader pass | Math reader pass | Code reader pass |
+|---|---:|---:|---:|---:|
+| Baseline04 | 2520 | 1 | absent | absent |
+| FineWeb8 | 5040 | 1 | absent | absent |
+| Web+Math | 5040 | 1 | 1 | absent |
+| Web+Math+Code | 5176 | 1 | 1 | 1 |
+| Higher FineMath / scale85 | 6200 | 1 | 1 | 1 |
+| Basic FineWeb filter | 5176 | 1 | 1 | 1 |
+| Code-heavy30/20/20 | 5176 | 1 | 1 | **2** |
+| 75%-pretraining parent | 5545 | 1 | 1 | 1 |
+
+Pass1 excludes source-iterator wrap; it does not prove semantic uniqueness,
+absence of cross-source duplicates, or coverage of every token in a document.
+The native best-fit pretraining loader discards document tails when cropping.
+Code-heavy is the genuine exception: the dedicated length-packing capacity audit
+read all470278 training files in the ten-file allowed CodeParrot export before
+cycling. It entered pass2 around409139 emitted1024-position rows (~419M
+positions), well before the775347200 consumed code positions. Buffering/prefetch
+prevent identifying an exact repeated training-token fraction from these logs.
+Do not infer that all775M positions are novel just because the raw corpus has
+~2.38B tokenized tokens in its first traversal. No blanket pretraining redo is
+justified by this audit; under the new policy, additional code compute must
+respect first-pass capacity or explicitly change the data/packing design.
+
+### What the new SFT results establish and do not establish
+
+Coverage-first768 improves the observed official score25.9511 ->32.1548%, but
+unique coverage, source proportions and supervision density change together.
+At the same402653184 model positions, supervised targets increase265219720
+->293309990 (+10.59%). This is a successful recipe comparison, not isolated
+causal proof about novelty alone. Pipeline holdout JSONL hashes match for all
+six old/new sources.
+
+The current768/1109 scores32.1548/31.5108 differ by only-0.644pp, with no fresh
+paired interval or training replication. They also change parent5176 ->5545
+and normalized native LR horizon. The slightly lower aggregate mostly reflects
+MBPP13 ->9, while arithmetic28 ->32, GSM49 ->48, Python134 ->135. This is not
+uniform stagnation across tasks. Unlike old capped repetition, the new held-out
+SFT bpb continues improving:768 model0.3461 at200 ->0.2889 final;1109 model
+0.3454 at200 ->0.2776 final. Those values come from hash-checked checkpoint
+metadata. The old late-SFT overfitting diagnosis cannot simply be carried over.
+
+The1109 run covers about99% of every larger eligible pool. More SFT compute
+cannot keep buying novel catalog rows indefinitely. At768, approximate one-pass
+occupied-position share limits are TinyGSM41.8%, MetaMath13.4%, Magicoder6.54%,
+with at most two small-source copies GSM0.64% and MBPP0.036%. These retained-token
+bounds include approximation from BOS/packing and are necessary, not sufficient,
+admission conditions. The full-fit Magicoder pool has only21.913M retained tokens,
+so its analogous bound is5.56%. Combining a5.81% code mixture with that filter
+would require adjustment; do not stack them blindly. Full-fit SmolTalk has only
+129.657M retained tokens, insufficient to preserve the current57.18% chat share
+at768 under one-pass coverage. Whole-conversation filtering must be capacity-
+audited just like source weights.
+
+### Two controlled mixture proposals at768 updates
+
+These are percent of occupied SFT positions, not total-budget percentages,
+assistant-only token shares, dataset-row fractions or native CLI epoch weights.
+Keep exact parent5176 model/optimizer bytes, full catalog builds, model,
+optimizer/LRs/context/batches/official evaluation fixed. Candidate targets sum to
+one and fit approximate unique-pool bounds; exact native packing is not admitted
+and no executable training recipe or job is claimed.
+
+| Source | Observed current | More TinyGSM | More MetaMath/Magicoder |
+|---|---:|---:|---:|
+| SmolTalk | 57.18% | 50.18% | 53.08% |
+| TinyGSM | 28.66% | 35.66% | 28.66% |
+| MetaMath | 9.19% | 9.19% | 11.99% |
+| Magicoder | 4.51% | 4.51% | 5.81% |
+| GSM8K+MBPP | 0.46% | 0.46% | 0.46% |
+
+The second proposal is the first data bet: modest extra written reasoning and
+function-synthesis supervision, preserving most of the successful chat source.
+The first is a clean directional alternative for more Python-word-problem
+coverage. SmolTalk itself contains heterogeneous instruction data, not exclusively
+unrelated conversation; do not assume reducing it is automatically beneficial.
+The prepared full pools remain uncapped. Resolve finite fractional source epochs
+with no large-source repeats, keep GSM/MBPP per-row cap2, audit exact packing,
+first-repeat/unique counts, actual shares and supervised targets. Never pass
+these percentages directly as source:epochs values.
+
+### Recommended order of work
+
+1. Keep the32.1548% final768 checkpoint as the observed control, with scientific
+   promotion still pending. Diagnose new MBPP failures and evaluate a small
+   predeclared intermediate-checkpoint set before spending on full-grid training.
+2. Test the two mixture proposals independently at768; all four official subset
+   counts, final score and per-problem paired uncertainty must be reported.
+3. Fill the missing70%-parent+1109-SFT cell (~84.999% totalB) if determining
+   duration is a priority. The complementary75%-parent+768-SFT cell (~85.377%B)
+   completes the parent-by-horizon factorial. Neither cell exists yet. Native LR
+   normalization still changes with horizon as part of the fixed procedure.
+4. Test complete-code selection only against the current full-pool768 control,
+   preserving source occupied shares and all other pools, after capacity audit.
+   Do not rewrite solutions or conflate context fit with correctness. Within-source
+   function/type/operator diversity and curriculum ordering are later separate
+   data factors; select using catalog training data, not validation examples.
+5. Apply the exact new coverage768 procedure to the saved code-heavy parent as
+   a cheap transfer test if Python remains the main target. The earlier cached-
+   parent25.935% result used old capped balanced SFT, not this new procedure.
+6. After choosing a mixture, an iso-total allocation study can compare70%P+5.19%S
+   against64.81%P+10.39%S at~75.19%B. Proper fresh pretraining horizons are needed
+   for a clean native-schedule comparison; an intermediate checkpoint from a
+   longer warmdown schedule is a different treatment. Larger SFT allocations may
+   exhaust the finite unique pool and require explicit later repetition.
+
+No universal pretraining:SFT ratio follows from Chinchilla or these few runs.
+Data relevance, diversity, usable targets, model capacity and downstream metric
+must determine the empirical choice. LR, optimizer state and architecture changes
+are separate SFT/pretraining/integration studies, not silent Data-track changes.
+
+### Research context, not a source of promised gains
+
+[Muennighoff et al., Scaling Data-Constrained Language Models](https://arxiv.org/abs/2305.16264)
+finds that limited repetition need not hurt pretraining loss, with diminishing
+returns as repetition increases. This is not a justification for heavy SFT replay
+or a universal optimum for this project.
+[SmolLM2](https://arxiv.org/html/2502.02737v1#S6) explicitly curates easier
+instruction data for its135M/360M variants; this supports testing capacity/context
+fit, not copying its datasets, model weights or compute ratios.
+[Scaling Instruction-Finetuned Language Models](https://arxiv.org/abs/2210.11416)
+studies task diversity and reasoning supervision in addition to training scale.
+These are motivations for controlled selection/mixture tests, not direct evidence
+that our proposed percentages or any particular filtering threshold are optimal.

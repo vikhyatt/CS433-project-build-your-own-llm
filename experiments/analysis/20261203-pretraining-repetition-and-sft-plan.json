@@ -1,0 +1,292 @@
+{
+  "completed_pretraining": {
+    "baseline": {
+      "run_id": "20261130-vagrawal-baseline-04-baseline-a01",
+      "selected_meta": "base/base_checkpoints/20261130-vagrawal-baseline-04-baseline-a01/meta_002520.json",
+      "selected_meta_sha256": "e807fdce64a2e38b58f9d3b29c95cbdef96a06e5fad6a27725253cc22a840afd",
+      "steps": 2520,
+      "consumed_training_positions": {
+        "fineweb": 1321205760
+      },
+      "total_training_positions": 1321205760,
+      "reader_epochs": {
+        "fineweb": 1
+      },
+      "pretraining_flops": 1.0224174872553062e+18,
+      "repeat_sources_exception": null,
+      "max_source_epochs": null,
+      "limits": "Reader state includes prefetch; epoch1 proves no source-iterator wrap, not semantic uniqueness or full-document token coverage. Counts exclude prefetch and derive from consumed counters or the one-source stage ledger."
+    },
+    "fineweb8": {
+      "run_id": "20261201-vagrawal-fineweb8-01-data-a01",
+      "selected_meta": "base/base_checkpoints/20261201-vagrawal-fineweb8-01-data-a01/meta_005040.json",
+      "selected_meta_sha256": "aabf92ebbf8a2f94d7374804ad4543844eb05c2e822ad5bb86f93d08ce9e2aba",
+      "steps": 5040,
+      "consumed_training_positions": {
+        "fineweb_expanded": 2642411520
+      },
+      "total_training_positions": 2642411520,
+      "reader_epochs": {
+        "fineweb_expanded": 1
+      },
+      "pretraining_flops": 2.0448349745106125e+18,
+      "repeat_sources_exception": null,
+      "max_source_epochs": "1",
+      "limits": "Reader state includes prefetch; epoch1 proves no source-iterator wrap, not semantic uniqueness or full-document token coverage. Counts exclude prefetch and derive from consumed counters or the one-source stage ledger."
+    },
+    "webmath": {
+      "run_id": "20261201-vagrawal-webmath-01-data-a02",
+      "selected_meta": "base/base_checkpoints/20261201-vagrawal-webmath-01-data-a02/meta_005040.json",
+      "selected_meta_sha256": "8d44decd050dda291addad1c2af9ccb58f35a4fa8d58d7e2287892a98a0a7476",
+      "steps": 5040,
+      "consumed_training_positions": {
+        "fineweb": 1321205760,
+        "finemath": 1321205760
+      },
+      "total_training_positions": 2642411520,
+      "reader_epochs": {
+        "fineweb": 1,
+        "finemath": 1
+      },
+      "pretraining_flops": 2.0448349745106125e+18,
+      "repeat_sources_exception": null,
+      "max_source_epochs": "1",
+      "limits": "Reader state includes prefetch; epoch1 proves no source-iterator wrap, not semantic uniqueness or full-document token coverage. Counts exclude prefetch and derive from consumed counters or the one-source stage ledger."
+    },
+    "webmathcode": {
+      "run_id": "20261201-vagrawal-webmathcode-01-data-a02",
+      "selected_meta": "base/base_checkpoints/20261201-vagrawal-webmathcode-01-data-a02/meta_005176.json",
+      "selected_meta_sha256": "abeca61a7c892030165cd6ceb7fdfe58d698c1a14ffe95ed0d3dbbe842f85e66",
+      "steps": 5176,
+      "consumed_training_positions": {
+        "fineweb": 1550694400,
+        "finemath": 775347200,
+        "codeparrot": 387673088
+      },
+      "total_training_positions": 2713714688,
+      "reader_epochs": {
+        "fineweb": 1,
+        "finemath": 1,
+        "codeparrot": 1
+      },
+      "pretraining_flops": 2.100013061124391e+18,
+      "repeat_sources_exception": "codeparrot",
+      "max_source_epochs": "1",
+      "limits": "Reader state includes prefetch; epoch1 proves no source-iterator wrap, not semantic uniqueness or full-document token coverage. Counts exclude prefetch and derive from consumed counters or the one-source stage ledger."
+    },
+    "higher_math": {
+      "run_id": "20261201-vagrawal-scale85-01-data-a01",
+      "selected_meta": "base/base_checkpoints/20261201-vagrawal-scale85-01-data-a01/meta_006200.json",
+      "selected_meta_sha256": "df3480cca4029004585d73e1fc9eafa9fc48d67f74e4f676f310433c53de14a7",
+      "steps": 6200,
+      "consumed_training_positions": {
+        "fineweb": 1550694400,
+        "finemath": 1312218112,
+        "codeparrot": 387673088
+      },
+      "total_training_positions": 3250585600,
+      "reader_epochs": {
+        "fineweb": 1,
+        "finemath": 1,
+        "codeparrot": 1
+      },
+      "pretraining_flops": 2.5154715956281344e+18,
+      "repeat_sources_exception": null,
+      "max_source_epochs": "1",
+      "limits": "Reader state includes prefetch; epoch1 proves no source-iterator wrap, not semantic uniqueness or full-document token coverage. Counts exclude prefetch and derive from consumed counters or the one-source stage ledger."
+    },
+    "basic_filter": {
+      "run_id": "20261201-vagrawal-basicfilter-01-data-a01",
+      "selected_meta": "base/base_checkpoints/20261201-vagrawal-basicfilter-01-data-a01/meta_005176.json",
+      "selected_meta_sha256": "593dd1a689eedce4cf947ec90e586ac333c12a1ed9221a5682f576ff98ffe163",
+      "steps": 5176,
+      "consumed_training_positions": {
+        "fineweb_basic_v1": 1550694400,
+        "finemath": 775347200,
+        "codeparrot": 387673088
+      },
+      "total_training_positions": 2713714688,
+      "reader_epochs": {
+        "fineweb_basic_v1": 1,
+        "finemath": 1,
+        "codeparrot": 1
+      },
+      "pretraining_flops": 2.100013061124391e+18,
+      "repeat_sources_exception": null,
+      "max_source_epochs": "1",
+      "limits": "Reader state includes prefetch; epoch1 proves no source-iterator wrap, not semantic uniqueness or full-document token coverage. Counts exclude prefetch and derive from consumed counters or the one-source stage ledger."
+    },
+    "code_heavy": {
+      "run_id": "20261202-vagrawal-codefocus-01-data-a01",
+      "selected_meta": "base/base_checkpoints/20261202-vagrawal-codefocus-01-data-a01/meta_005176.json",
+      "selected_meta_sha256": "a452332d39b873bce9ffba9a9f075845886243ffb0512edf5a1390b179f314e3",
+      "steps": 5176,
+      "consumed_training_positions": {
+        "fineweb": 1163020288,
+        "finemath": 775347200,
+        "codeparrot": 775347200
+      },
+      "total_training_positions": 2713714688,
+      "reader_epochs": {
+        "fineweb": 1,
+        "finemath": 1,
+        "codeparrot": 2
+      },
+      "pretraining_flops": 2.100013061124391e+18,
+      "repeat_sources_exception": "codeparrot",
+      "max_source_epochs": "1",
+      "limits": "Reader state includes prefetch; epoch1 proves no source-iterator wrap, not semantic uniqueness or full-document token coverage. Counts exclude prefetch and derive from consumed counters or the one-source stage ledger."
+    },
+    "parent75": {
+      "run_id": "20261202-vagrawal-scale90-01-integration-a03",
+      "selected_meta": "base/base_checkpoints/20261202-vagrawal-scale90-01-integration-a03/meta_005545.json",
+      "selected_meta_sha256": "f432fa27bf2fa9ef63ab636bef5a4428185737c87493cffa0def63aa4c9f124f",
+      "steps": 5545,
+      "consumed_training_positions": {
+        "fineweb": 1661244416,
+        "finemath": 830621696,
+        "codeparrot": 415310848
+      },
+      "total_training_positions": 2907176960,
+      "reader_epochs": {
+        "fineweb": 1,
+        "finemath": 1,
+        "codeparrot": 1
+      },
+      "pretraining_flops": 2.249724193186775e+18,
+      "repeat_sources_exception": "codeparrot",
+      "max_source_epochs": "1",
+      "limits": "Reader state includes prefetch; epoch1 proves no source-iterator wrap, not semantic uniqueness or full-document token coverage. Counts exclude prefetch and derive from consumed counters or the one-source stage ledger."
+    }
+  },
+  "new_training_submitted": false,
+  "review_status": "mechanical audit executed; independent scientific review pending",
+  "code_heavy_capacity": {
+    "source_fingerprint": "00fd9e700dc9febca5f55e59443b9e0109060ecc443e847066887c8254e02372",
+    "tokenizer_sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+    "catalog_files": 10,
+    "unique_train_documents": 470278,
+    "source_epochs_read": {
+      "1": {
+        "documents": 470278,
+        "encoded_tokens": 2381840672
+      },
+      "2": {
+        "documents": 399808,
+        "encoded_tokens": 2018269815
+      }
+    },
+    "first_repeat_started_after_output_rows": 409139,
+    "target_training_positions": 775347054,
+    "verified_packed_positions": 775871488,
+    "maximum_allowed_code_epochs": 2,
+    "limits": "Length-only admission reproduces best-fit/crop decisions; reader enters next epoch with a buffered tail, so first-repeat row is not an exact corpus token boundary. No model training or quality result.",
+    "approx_emitted_positions_at_first_reader_wrap": 418958336,
+    "exact_repeated_training_token_fraction": "unknown; buffer/packing provenance required"
+  },
+  "sft768_occupied_shares": {
+    "gsm8k_full": 0.004342853682499165,
+    "mbpp_full": 0.0002438366774193798,
+    "tinygsm_full": 0.28655691660088956,
+    "metamathqa_full": 0.09194204359398792,
+    "magicoder_full": 0.045131350560660026,
+    "smoltalk_full": 0.571782998884544
+  },
+  "approx_sft768_single_pass_share_caps": {
+    "gsm8k_full": 0.006400756562458413,
+    "mbpp_full": 0.00036222087537126084,
+    "tinygsm_full": 0.41799992835275146,
+    "metamathqa_full": 0.1341338748000752,
+    "magicoder_full": 0.06544925140744141,
+    "smoltalk_full": 0.8339117797505207,
+    "magicoder_complete_full": 0.05561501555269387,
+    "smoltalk_complete_full": 0.3290666098226246
+  },
+  "proposed_occupied_shares": {
+    "more_tinygsm": {
+      "gsm8k_full": 0.004342853682499165,
+      "mbpp_full": 0.0002438366774193798,
+      "tinygsm_full": 0.35655691660088956,
+      "metamathqa_full": 0.09194204359398792,
+      "magicoder_full": 0.045131350560660026,
+      "smoltalk_full": 0.5017829988845439
+    },
+    "more_metamath_magicoder": {
+      "gsm8k_full": 0.004342853682499165,
+      "mbpp_full": 0.0002438366774193798,
+      "tinygsm_full": 0.28655691660088956,
+      "metamathqa_full": 0.11994204359398791,
+      "magicoder_full": 0.058131350560660024,
+      "smoltalk_full": 0.5307829988845439
+    }
+  },
+  "proposal_status": "Design targets only. Not native CLI epoch weights; not a packing-admitted recipe. Resolve fractional source epochs <=1 for large sources and <=2 for GSM/MBPP, audit exact native packing and actual source shares, then commit and submit only if authorized.",
+  "sft_bpb_curves_from_hash_checked_checkpoint_metadata": {
+    "20261203-vagrawal-coverage768-01-sft-a01": [
+      {
+        "step": 200,
+        "bpb": 0.346063452829137
+      },
+      {
+        "step": 400,
+        "bpb": 0.3356774495834042
+      },
+      {
+        "step": 600,
+        "bpb": 0.3049597245698616
+      },
+      {
+        "step": 768,
+        "bpb": 0.2888910319781145
+      }
+    ],
+    "20261203-vagrawal-coverage90-01-sft-a01": [
+      {
+        "step": 200,
+        "bpb": 0.3453544417491574
+      },
+      {
+        "step": 400,
+        "bpb": 0.33496355537929595
+      },
+      {
+        "step": 600,
+        "bpb": 0.32076927161844887
+      },
+      {
+        "step": 800,
+        "bpb": 0.3002273591721621
+      },
+      {
+        "step": 1000,
+        "bpb": 0.28289276300882005
+      },
+      {
+        "step": 1109,
+        "bpb": 0.2776103971238133
+      }
+    ]
+  },
+  "old_new_sft_source_holdout_hash_matches": {
+    "gsm8k": true,
+    "mbpp": true,
+    "tinygsm": true,
+    "metamathqa": true,
+    "magicoder": true,
+    "smoltalk": true
+  },
+  "sft768_supervision_comparison": {
+    "old": {
+      "compute_positions": 402653184,
+      "supervised_positions": 265219720,
+      "padding_positions": 9980653
+    },
+    "new": {
+      "compute_positions": 402653184,
+      "supervised_positions": 293309990,
+      "padding_positions": 8639449
+    },
+    "relative_supervised_position_increase": 0.10591320283423866
+  },
+  "limits": "Audit covers eight completed candidate pretraining roots, not smoke policies or cancelled/failed incomplete attempts. Existing archived metrics are mechanically hash checked, not new scientific replicates. New768 versus1109 changes pretraining parent and SFT native LR horizon. Coverage-first versus old SFT also changes mixture and supervision density. Proposed share caps are necessary approximate retained-position bounds, not sufficient native-packing proofs."
+}

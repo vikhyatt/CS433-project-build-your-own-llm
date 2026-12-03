@@ -236,3 +236,5 @@ All five jobs completed; empty queue is expected. [Status/integrity evidence](an
 | [20261203-vagrawal-coverage384-01-sft-a01](records/20261203-vagrawal-coverage384-01-sft-a01/review.md) | executed / awaiting review | 25.3798% | 0.751937 |
 | [20261203-vagrawal-coverage768-01-sft-a01](records/20261203-vagrawal-coverage768-01-sft-a01/review.md) | executed / awaiting review | 32.1548% | 0.803869 |
 | [20261203-vagrawal-coverage90-01-sft-a01](records/20261203-vagrawal-coverage90-01-sft-a01/review.md) | executed / awaiting review | 31.5108% | 0.899890 |
+
+[Pretraining repetition audit and capacity-bounded SFT next-step proposals](studies/sft_coverage_correction_2026-12-03.md#pretraining-repetition-audit-and-next-step-proposals),2026-12-03: eight completed parents checked; CodeParrot cycling in the code-heavy parent is the one exception. No new jobs submitted.
