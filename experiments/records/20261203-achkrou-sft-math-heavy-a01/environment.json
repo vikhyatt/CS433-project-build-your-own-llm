@@ -1,0 +1,16 @@
+{
+  "packages": {
+    "exit_code": 1,
+    "output": "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python: No module named pip\n"
+  },
+  "uv_packages": {
+    "unavailable": "[Errno 2] No such file or directory: 'uv'"
+  },
+  "gpu": {
+    "exit_code": 0,
+    "output": "Thu Dec  3 18:04:58 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 560.35.03              Driver Version: 560.35.03      CUDA Version: 12.6     |\n|-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA L40S                    On  |   00000000:01:00.0 Off |                    0 |\n| N/A   29C    P8             33W /  350W |       1MiB /  46068MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n                                                                                         \n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI        PID   Type   Process name                              GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+\n"
+  },
+  "torch": {
+    "unavailable": "Command '['/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python', '-c', 'import torch; print(torch.__version__); print(torch.version.cuda); print(torch.__config__.show())']' timed out after 45 seconds"
+  }
+}
