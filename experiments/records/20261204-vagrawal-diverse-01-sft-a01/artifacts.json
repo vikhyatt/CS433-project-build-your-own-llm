@@ -1,0 +1,538 @@
+{
+  "base/audit/selection_allocation.json": {
+    "bytes": 20492,
+    "sha256": "0d0a4fd29767dd39624ff6388fb08f5f392311b69337d2c63031492548efbdb4"
+  },
+  "base/base_checkpoints/20261201-vagrawal-webmathcode-01-data-a02/meta_005176.json": {
+    "bytes": 3713,
+    "sha256": "abeca61a7c892030165cd6ceb7fdfe58d698c1a14ffe95ed0d3dbbe842f85e66"
+  },
+  "base/base_checkpoints/20261201-vagrawal-webmathcode-01-data-a02/model_005176.pt": {
+    "bytes": 792761399,
+    "sha256": "5da1a0e89d2b6c7c947e17a4469e91da370e482eccd1719b95f8a1d76c5f88c7"
+  },
+  "base/base_checkpoints/20261201-vagrawal-webmathcode-01-data-a02/optim_005176_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "e9cc347948081efd33bbb94a013d52669d5c4d85c40f65b18a27af94a8e62f4d"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/meta_000025.json": {
+    "bytes": 3686,
+    "sha256": "e78b78404b53259d43244e2eef267c9c0ca1390976e98ab8e29a3a86d2e32cfd"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/meta_000050.json": {
+    "bytes": 3686,
+    "sha256": "a43219a1a2349b9a160ac5230e49b1cf8f7fea5f395673e24eb97d91b7273dd4"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/meta_000075.json": {
+    "bytes": 3686,
+    "sha256": "4e9226f0ff90a5f6cec754aa9016b47c2b173e9e75358c3e14d79c86e538db32"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/meta_000100.json": {
+    "bytes": 3687,
+    "sha256": "bfb8f0c5dab15a25a4b1a955df7c0460fd4c3e83acc945b523b39d7ecac38361"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/meta_000125.json": {
+    "bytes": 3686,
+    "sha256": "c5dbb6d27a7aadce05b98156dc0cdfbb0cb207b30c9d7c7c330248c418bd584b"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/meta_000150.json": {
+    "bytes": 3688,
+    "sha256": "0d75a630ccdb26b215c344725ce60b787034a4903d6815ec3f6705ce665283d4"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/meta_000175.json": {
+    "bytes": 3688,
+    "sha256": "ca89e28543159057b1d8cd1c121f1d425c778d13843b4cbfc5f276cc8475a79a"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/meta_000200.json": {
+    "bytes": 3689,
+    "sha256": "7428589c7541fb482c1674f687f4372108bbfbcc7a3e698155d263a7c274c4b9"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/meta_000225.json": {
+    "bytes": 3688,
+    "sha256": "2de1681857bd38fd84e40b6a1a7a24863b31eef0907bd1b2062e1cafbdb43953"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/meta_000250.json": {
+    "bytes": 3688,
+    "sha256": "3e11536dac0b44bc7d86b1877cc082fcfc0b4e417881ac08eee1fa0a8f816b7b"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/meta_000275.json": {
+    "bytes": 3690,
+    "sha256": "def42e25f77c8f112435a34b0bcb3650597cad540c0c6470a43faa1b81d00c2a"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/meta_000300.json": {
+    "bytes": 3690,
+    "sha256": "8a443cf54c779a7484e68e721bbd547ead22a91c2a41b7117eea4aad3cae8852"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/meta_000325.json": {
+    "bytes": 3690,
+    "sha256": "730f3830a4664169aecc1e5458df24d9c030d7d100e1b9522547192c7750b4ee"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/meta_000350.json": {
+    "bytes": 3688,
+    "sha256": "2c71ab6d8a421a06a172c2650fbfdb88ab96f14aceb02dc9b616ba4a6ab711c1"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/meta_000375.json": {
+    "bytes": 3688,
+    "sha256": "eec55fff6634975dcfc26b1d42fd484ed82cf76f5e370a5bfd0d3fbb331276bf"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/meta_000400.json": {
+    "bytes": 3691,
+    "sha256": "e681503a6665f16ac7b2b101cb7b72ccf689ee10357d53b47b0b0cc0ffa407f9"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/meta_000425.json": {
+    "bytes": 3691,
+    "sha256": "9c637f21cfa1638c34fdb7eac023375926c1ae136fa93d5d927578a9b109ae22"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/meta_000450.json": {
+    "bytes": 3691,
+    "sha256": "9f52e26b360e8c83036f0ebcc552ad431dfb552b2fc09a878c8f1c77a570cddf"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/meta_000475.json": {
+    "bytes": 3690,
+    "sha256": "8c2642a0a84906466d0dcb83e9ed2e8f443acdf933c9319acd7d09188421a49c"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/meta_000500.json": {
+    "bytes": 3689,
+    "sha256": "6eb3db033c19d089510dd8fc46d9b461e6066eebc8e06e66560ecc82497df8bc"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/meta_000525.json": {
+    "bytes": 3691,
+    "sha256": "e94c2d2bcb720388f113af50239c3f8e6c538f4e44c43fa415a70573dab811c8"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/meta_000550.json": {
+    "bytes": 3691,
+    "sha256": "e8a5c0be75d3c9a5c989fdffb2c84d203ffc1295b4413c1287803a7484733336"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/meta_000575.json": {
+    "bytes": 3691,
+    "sha256": "2034787e903d63fe18f607c7529de01212059bf94e1d1eb7970838b95822fd58"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/meta_000600.json": {
+    "bytes": 3690,
+    "sha256": "4a7a7d4426d23e099b64d99e6762dd2f3c9ef51dcb0585816e323ce8e22c65fb"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/meta_000625.json": {
+    "bytes": 3688,
+    "sha256": "7ec13472598742d22054a8be174b168fb931be17a14211bb3b5074676f5c2432"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/meta_000650.json": {
+    "bytes": 3691,
+    "sha256": "69adc5ae3a08f0d4c5fe06145d920d256c0eec1d899faedcff355523b1c396d0"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/meta_000675.json": {
+    "bytes": 3691,
+    "sha256": "733bc9b3dc98cbc9175c78807ebd68d5c7d597a72b47dc746d4cecc72d842588"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/meta_000700.json": {
+    "bytes": 3691,
+    "sha256": "54330162438742135bdf96f0391a14a0ed2720ba5dd17248e92f8f9dc3a7815b"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/meta_000725.json": {
+    "bytes": 3690,
+    "sha256": "cf3dd8fff96343016c4654847dd5f66286eeea64537da223da98b2dd42339a61"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/meta_000750.json": {
+    "bytes": 3689,
+    "sha256": "e8ed5152afeb1d119ebc3699310ed3b5db3a1c8f8483c0ea0419766c6829b4a5"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/meta_000768.json": {
+    "bytes": 3690,
+    "sha256": "f28c21d949da6297384f74646dee0f8d4afcc9313c0cf3fc62ece0f43a13fa6f"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/model_000025.pt": {
+    "bytes": 792761399,
+    "sha256": "f3656b60324a8856a94c19bb0b2d5915f46a590e953e9f56cdf3ee5740887f54"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/model_000050.pt": {
+    "bytes": 792761399,
+    "sha256": "a8fae1429df5351f20161d9aa785b53c09e8de3d7c8f99e3a5d55de70b1c6760"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/model_000075.pt": {
+    "bytes": 792761399,
+    "sha256": "bdcdaa67d0ead1dc27adb5afb576be4a13520601ff3ed697ed03f7ae0b191954"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/model_000100.pt": {
+    "bytes": 792761399,
+    "sha256": "503139b215ea6b058930222e23bdb5141ed919ec3e93abbe2254a26039f9a3d5"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/model_000125.pt": {
+    "bytes": 792761399,
+    "sha256": "f1086bb2c3decd5e61d82e23816623d09b880d74a3ab420767a150ad740283bd"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/model_000150.pt": {
+    "bytes": 792761399,
+    "sha256": "d0e1e0ba77cdd09e9cc7d3157c2de854478b0e79ad4968aa327acd78383b1850"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/model_000175.pt": {
+    "bytes": 792761399,
+    "sha256": "eb2395cf9a2b8da9989c535588ed2140906416c5149e0d00e36322b780ce3fbb"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/model_000200.pt": {
+    "bytes": 792761399,
+    "sha256": "e875811ff6ce9d36ed66be452932c5e629eaeda290aa38f2347d26309e5aea24"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/model_000225.pt": {
+    "bytes": 792761399,
+    "sha256": "36ef6ef48a27c3bf6538ff4b2ccc8ca542badaeb1cdfd614b339802e678aa99e"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/model_000250.pt": {
+    "bytes": 792761399,
+    "sha256": "c0d2a0b826cd022b1e888adbe0f3a3a614181a601dfe959454c5e44e66a8a6a1"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/model_000275.pt": {
+    "bytes": 792761399,
+    "sha256": "faa85ef65b5bde75669e55c0957a46a938c5e77a59a256adef7801b08afaac36"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/model_000300.pt": {
+    "bytes": 792761399,
+    "sha256": "4b1272f6a8992b626590b5412e33e90700cfa7362a60e7e36efb6e2b11ea11d9"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/model_000325.pt": {
+    "bytes": 792761399,
+    "sha256": "53a27efadc16a6c9079e90afc38741da008e1cc21946ea32d8285ee63d385e07"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/model_000350.pt": {
+    "bytes": 792761399,
+    "sha256": "ffb932add2249fe15e64b569ccfd833da71701643d4b2fe49257712a768998e3"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/model_000375.pt": {
+    "bytes": 792761399,
+    "sha256": "d78bfeea758cf0cf00db79c961305f36c6694ca24e27c4f603532fc5653abdc3"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/model_000400.pt": {
+    "bytes": 792761399,
+    "sha256": "bcd204b819ae23b3c7c02651aa2812fd37aa7e34f0dfe043bd4d4951b2397839"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/model_000425.pt": {
+    "bytes": 792761399,
+    "sha256": "aad55386f842b404ada31806cc9c81663182e33d1f4281637cafa82588b7e3ae"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/model_000450.pt": {
+    "bytes": 792761399,
+    "sha256": "c0a7f71efe6990c2a168edd96c47625216f0ffcdcc25c8c2ce3d4f1dfc145fd4"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/model_000475.pt": {
+    "bytes": 792761399,
+    "sha256": "75025327615f7131b1e66feddf8ce03eb3d4917175d4d1afb83842f59683286c"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/model_000500.pt": {
+    "bytes": 792761399,
+    "sha256": "bae62eb40574787e244226fca7c8cd3a0d2a54ba10bba6a9923b0caa92129e74"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/model_000525.pt": {
+    "bytes": 792761399,
+    "sha256": "9b0637fd9ac1de510759e3a08b1d22cc10accb56ddde6547d0b76c7fb3d1455a"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/model_000550.pt": {
+    "bytes": 792761399,
+    "sha256": "918604db6946f01d50d5da2bb0b46c062f8339b39ea2a56803cb5341bcb35555"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/model_000575.pt": {
+    "bytes": 792761399,
+    "sha256": "6db24721d6db5ace3509503206aef57241e9bb6cfcb39082863f33a26e419ce2"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/model_000600.pt": {
+    "bytes": 792761399,
+    "sha256": "5d859594ea71b6f9ab5d5a388d2bfb65b126e583f30016a9fed154831d32c056"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/model_000625.pt": {
+    "bytes": 792761399,
+    "sha256": "bd7e25462ccdb42ae5c47847f48431dd79ce0cae28dbd07aa43a61528022a124"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/model_000650.pt": {
+    "bytes": 792761399,
+    "sha256": "6dbee993724325ada3c56713a1174841a93cea9ab0436a65d1fe5c82da99c0d8"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/model_000675.pt": {
+    "bytes": 792761399,
+    "sha256": "308fb3d50b3651dee7fd8ee627d3db6c20376755fc25ef74e51d32f94f81dbff"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/model_000700.pt": {
+    "bytes": 792761399,
+    "sha256": "28f525a85d39b8df47255f56930d41d135ceab881b0f60fd852591cfe9479e69"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/model_000725.pt": {
+    "bytes": 792761399,
+    "sha256": "83b801ae54f5f4611d1b443788bd7afd2ebacb3f333752a253155e45fe577e67"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/model_000750.pt": {
+    "bytes": 792761399,
+    "sha256": "b275a38fb4f916ca5ff6c2bab2b32346baa7bcfafab475fda80056676be44f7e"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/model_000768.pt": {
+    "bytes": 792761399,
+    "sha256": "ac5ffb83875417f4a5bf6f036aa26579af74b4d76ac47c637181592df19db764"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/optim_000025_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "cf76ca5c6e13f5232e99c9e7fe0a7b8ec8dbe8332bc416a82d16b4acddbcfdef"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/optim_000050_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "12405ed8a72b7259d3dc903b0ac88143b0879038866a4b071fa10ea79fdca6e1"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/optim_000075_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "50890a60f51e6ca5e0fd6dc5b6fd0e515d610b62b0d963d9189efeed5aa69754"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/optim_000100_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "c987632c1a43e0fb7bbbae66e5615b430c185a9ce837d5251c1b5ed5e9392689"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/optim_000125_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "7f3501121fc821cb21504098a1696a1186342cd0a6a75702521e29ea87c77a63"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/optim_000150_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "d52cfc5f4acc9a5ed8b11a743c4d8385d8c1ef1f5865191dfa5ba5a6c47aa1c6"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/optim_000175_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "d34a4ef5a16955394ecb95b09ef36cd0da1cde8dcf0010877ff0639c172f54e0"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/optim_000200_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "397b85019c25f54e37350f845f9a61975c3cb86fed0a5d9e4aa26913d7fa940d"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/optim_000225_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "52c0b33d3a72cd306724158f7125e0178c6f39d3d58f558e31eef46beff1506e"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/optim_000250_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "367c6a889ffdb0ae174bbb0df6ae56e6829eed3bb4ff343805199d3b59c8ad79"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/optim_000275_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "5deaf918d96019054d55dd6525c15f9a82024d9625fc24f231729f01ed26fcd1"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/optim_000300_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "904447070e8422232fe765e4f176d335c94edccf6e53a3f709e446485b2f335b"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/optim_000325_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "0d7bcd1de80bec38dedc8f2cb0b0982b9e7b821454a471a594c505391f0922d0"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/optim_000350_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "f3a4679a5b155b21aed47409333971b33941f5d3b33d20d91dc046cd0f0bcc1e"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/optim_000375_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "408bdfe551a0cbcf7ae546b341a7151ad0b6d94f3dc549709c39d20eb4835c0e"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/optim_000400_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "b458d9996633fcffdb6090cf2c10a1cb2ccfe779b707cfd770df9233ced388b5"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/optim_000425_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "db1a12bb5e37a51585b50f202ccd9e9b198a018495796acb0c83a96aeddde61d"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/optim_000450_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "50c2fc0cff27f1562469f1ade5915b4d472f5aadc2cdbb50da7efaea5778b000"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/optim_000475_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "2070cedbc48a4a0cadff8ae01549b93c8ded5d904fb17f8f0efa11d8dae57b61"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/optim_000500_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "1bb4ae24ccc1f964f7ec75ae55cde8df96a22817adc3be5f65a442b21db2fda9"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/optim_000525_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "b58fab63a0382bb35c42588ef5dd4ca30b62cbb786fb648f3e04c3fa1beb286d"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/optim_000550_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "aae6b236f1106d9e42c2d18e3a826314c0fb0517c5e7a3d06d90da9ab5d15cd0"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/optim_000575_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "79014eca2215caf8fa1642ec9cfe419f9448f210d220d2e3cd8b4ce657866c05"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/optim_000600_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "f8ef810ae88225691a688f942a45f09c4e9aa0dece1c3af0c1307f9504a4e63e"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/optim_000625_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "d94b7c63d9fd196f39bea3fe88da4829613a132e7d528bdbee7a328ba441f956"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/optim_000650_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "3a1d26e0f1b76ddd68fac8dc1d12f97361d7667e4d8c7b563bec57a66afe9a5d"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/optim_000675_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "d1096be12066b1277ff1f8f0529ca8e33deca1d26ffbaf9d23d8368ec918e976"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/optim_000700_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "07d31cddcb5f191683f3412d93165849545551d5d5498bcfb59bd92ea1d2c592"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/optim_000725_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "720406b09b510d93cf29ecdd25809f935d6fd3aceb4ff279a7c6b05986abe062"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/optim_000750_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "addc4ca886d1cb483c9cc84c9af3c36b2e1d2fc97a34b9e4b8a4a33877259dac"
+  },
+  "base/chatsft_checkpoints/20261204-vagrawal-diverse-01-sft-a01/optim_000768_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "235777930aad1e3c0db6d0c85a68c980f58b5a4e73d5bc55efaf5fe01174f55c"
+  },
+  "base/data/sft/gsm8k_full/manifest.json": {
+    "bytes": 1374,
+    "sha256": "87af841d03d68fd4fa9acd112ba3430ee0aa5e44e26c9c5e0adb2f0979683fd6"
+  },
+  "base/data/sft/gsm8k_full/train.jsonl": {
+    "bytes": 6711072,
+    "sha256": "7ff2337ba0f8be1bf39b094031250468a7850dcf8ca030a04e5e2b53ceb8bf78"
+  },
+  "base/data/sft/gsm8k_full/val.jsonl": {
+    "bytes": 347860,
+    "sha256": "5f9f9bb4eff05d85dbe396e9be0eb14fa5a0ea9f692297470e28964f4631e340"
+  },
+  "base/data/sft/magicoder_diverse_full/manifest.json": {
+    "bytes": 1476,
+    "sha256": "03a43f7de5d424c01514f5d3fdd1b8071d1b11b01af50bd01f7b7add56397cc5"
+  },
+  "base/data/sft/magicoder_diverse_full/train.jsonl": {
+    "bytes": 69799048,
+    "sha256": "bb042a49d48a5e0a88d6d98c72b0232cd540ccac93a5e7f9d9e3cf107a6cac28"
+  },
+  "base/data/sft/magicoder_diverse_full/val.jsonl": {
+    "bytes": 1159401,
+    "sha256": "5e91f9cd9ac83f641ce37b52b3c1a28ec24b947da98057e5e1e3566660c2b8f4"
+  },
+  "base/data/sft/mbpp_full/manifest.json": {
+    "bytes": 2874,
+    "sha256": "3a08dd3006635e0c302f223719f7dda069363e5f3cc790891b4603bacee80582"
+  },
+  "base/data/sft/mbpp_full/train.jsonl": {
+    "bytes": 203494,
+    "sha256": "957ca1bd5c80aba6d56c7d413de8cd86c2ed11bf78cec74676ac80b4112a127f"
+  },
+  "base/data/sft/mbpp_full/val.jsonl": {
+    "bytes": 11448,
+    "sha256": "7d5b25e80297e5db13fcc717cbdaa2d65b140bdcc8a6bfb44daddca04a715d28"
+  },
+  "base/data/sft/metamathqa_full/manifest.json": {
+    "bytes": 1386,
+    "sha256": "c090bd4a8a993ef37a14fc9e3a3ebb68785b4ae2788871de8c650355dd184fb7"
+  },
+  "base/data/sft/metamathqa_full/train.jsonl": {
+    "bytes": 195608318,
+    "sha256": "053bb6223df99f866fe15eb55972d0c3043415f5ffd0faa299bde17e3fc23202"
+  },
+  "base/data/sft/metamathqa_full/val.jsonl": {
+    "bytes": 421781,
+    "sha256": "21628c6932eca87c4275a75ebe84c8943445207c50fdc0521fdef15188c86e89"
+  },
+  "base/data/sft/smoltalk_full/manifest.json": {
+    "bytes": 2902,
+    "sha256": "39cf4f0c7f5e8e9a830c13dcc91487835afc70c7cae9b74e773c4ae87c1a70a6"
+  },
+  "base/data/sft/smoltalk_full/train.jsonl": {
+    "bytes": 1868754995,
+    "sha256": "bf2212bbf3558becc07bae8c6ec6808e990007255e933e4ab91954c5e60f66de"
+  },
+  "base/data/sft/smoltalk_full/val.jsonl": {
+    "bytes": 2061173,
+    "sha256": "7f84e27eccf6b7fc8cbb8e8d3d02ce03e1eef7c6ecaa5c6a0445f9899a5be94e"
+  },
+  "base/data/sft/tinygsm_full/manifest.json": {
+    "bytes": 1720,
+    "sha256": "b59a294b01f6149b1329aea37d160ecfc97b651027eab058a4c028745ab611cc"
+  },
+  "base/data/sft/tinygsm_full/train.jsonl": {
+    "bytes": 571589234,
+    "sha256": "12872c5e40092ebaf5453f8e36d6a3a96c00ee7920d53a9a7dba3c40f535412a"
+  },
+  "base/data/sft/tinygsm_full/val.jsonl": {
+    "bytes": 414671,
+    "sha256": "da46997db666c8cad27fd34419066700950c343d2733186bc30389604fb22e9a"
+  },
+  "base/tokenizer/token_bytes.pt": {
+    "bytes": 132649,
+    "sha256": "39a41bced1efd7f665e37c213136951d540daf04b0300e1387d85881fa85b996"
+  },
+  "base/tokenizer/tokenizer.pkl": {
+    "bytes": 405051,
+    "sha256": "38d623aecdf3741068dc96b41bb5c0bac837d480b99cb2c14268a7b0ce90e459"
+  },
+  "environment.json": {
+    "bytes": 6297,
+    "sha256": "f426e627d98136a665d65fc99a484bb1e861a278ddc8a3442e266ad68ed49ef5"
+  },
+  "events.jsonl": {
+    "bytes": 12338,
+    "sha256": "80fe8a53a09fa54d38be02883c879d19518726eda61554c08b4175bcd892a095"
+  },
+  "logs/budget-detail.log": {
+    "bytes": 1277,
+    "sha256": "24ffa3e8248d2d5d3d6a71045271bdd3a8f9943ff00461de2811b4b44246ab63"
+  },
+  "logs/budget.log": {
+    "bytes": 101,
+    "sha256": "c00fb68d20f59778b4b8a5c0094e19446daba6099c30ef6974e69abcf6e77fe4"
+  },
+  "logs/evaluate.log": {
+    "bytes": 2115,
+    "sha256": "c56a7cb5727f4b4efb5392a3e15e97743e9e1130009355fd460e27abd010b68e"
+  },
+  "logs/execution-audit.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "logs/flops.log": {
+    "bytes": 231,
+    "sha256": "a004d394cd7b805fd8a830064d3960cb9150d54e58ca2b12286607992d52cb37"
+  },
+  "logs/input-admission.log": {
+    "bytes": 67,
+    "sha256": "1adb7dad873fdb2c1ce0d1895fbaceba10ce4e70784822d9b05513a2eeda64b7"
+  },
+  "logs/sft.log": {
+    "bytes": 128585,
+    "sha256": "031d434f4b20d15d303f11bf558f7ae6dc15e8ed831834fb03820a417965aa5d"
+  },
+  "metrics/final.json": {
+    "bytes": 1290,
+    "sha256": "3793d09753bdeb45223a1e5b99ae58f7031c8c172b8dacee90278c86e0a27c9a"
+  },
+  "metrics/final_outputs.jsonl": {
+    "bytes": 287654,
+    "sha256": "4bdb80e8191a75490e7e9556b0780f07632dd3fe2630636c172bc0140ca5dae9"
+  },
+  "metrics/final_protocol_audit.json": {
+    "bytes": 2351,
+    "sha256": "87279333ef289e1bf20aaba2cd9987def7253d3df46e7d645d488b99017c8f9e"
+  },
+  "metrics/input_admission.json": {
+    "bytes": 2367,
+    "sha256": "6c2c8119e11ade57e6f884eac37320fd98130b3d60ee8f342143fc3b7bd577f3"
+  },
+  "recipe.json": {
+    "bytes": 8856,
+    "sha256": "6eecc0ce3f497ea10a31ba974d2b0807e3110abbaeb3b704b67bc9b90892deff"
+  },
+  "run.json": {
+    "bytes": 19023,
+    "sha256": "f5a24522bb0415f93c0296b7c1a003951bb1d1bfd460226c3eda806fa8912b1d"
+  },
+  "source.tar": {
+    "bytes": 24688640,
+    "sha256": "c11b0b3ee32228bd06d1925a7f2649d4125d5404fdb1fdfb3fb31877f1fcc726"
+  },
+  "source_hashes.json": {
+    "bytes": 376628,
+    "sha256": "ee12b76a16c3f209c4af411020255b74d3dbec7ba52b083daddcb541a3c01fc4"
+  }
+}

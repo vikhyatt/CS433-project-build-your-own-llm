@@ -1,0 +1,84 @@
+{
+  "kind": "diversity_code",
+  "steps": 768,
+  "parent": "20261201-vagrawal-webmathcode-01-data-a02",
+  "cumulative_flops": 2411606962002198528,
+  "coverage": {
+    "gsm8k_full": {
+      "unique_rows": 6894,
+      "presentations": 9613,
+      "repeated_presentations": 2719,
+      "max_presentations": 2,
+      "first_repeat": {
+        "step": 11,
+        "unique_rows_so_far": 121
+      },
+      "limit": 2,
+      "eligible_pool_rows": 7100,
+      "pool_coverage_fraction": 0.9709859154929578
+    },
+    "mbpp_full": {
+      "unique_rows": 433,
+      "presentations": 596,
+      "repeated_presentations": 163,
+      "max_presentations": 2,
+      "first_repeat": {
+        "step": 28,
+        "unique_rows_so_far": 15
+      },
+      "limit": 2,
+      "eligible_pool_rows": 446,
+      "pool_coverage_fraction": 0.9708520179372198
+    },
+    "tinygsm_full": {
+      "unique_rows": 466058,
+      "presentations": 466058,
+      "repeated_presentations": 0,
+      "max_presentations": 1,
+      "first_repeat": null,
+      "limit": 1,
+      "eligible_pool_rows": 679132,
+      "pool_coverage_fraction": 0.6862553965944764
+    },
+    "metamathqa_full": {
+      "unique_rows": 160103,
+      "presentations": 160103,
+      "repeated_presentations": 0,
+      "max_presentations": 1,
+      "first_repeat": null,
+      "limit": 1,
+      "eligible_pool_rows": 233209,
+      "pool_coverage_fraction": 0.6865215321878658
+    },
+    "magicoder_diverse_full": {
+      "unique_rows": 25985,
+      "presentations": 25985,
+      "repeated_presentations": 0,
+      "max_presentations": 1,
+      "first_repeat": null,
+      "limit": 1,
+      "eligible_pool_rows": 29681,
+      "pool_coverage_fraction": 0.8754758936693507
+    },
+    "smoltalk_full": {
+      "unique_rows": 315556,
+      "presentations": 315556,
+      "repeated_presentations": 0,
+      "max_presentations": 1,
+      "first_repeat": null,
+      "limit": 1,
+      "eligible_pool_rows": 459707,
+      "pool_coverage_fraction": 0.6864285294763839
+    }
+  },
+  "source_shares": {
+    "gsm8k_full": 0.004339795015878201,
+    "mbpp_full": 0.00024337576113549935,
+    "tinygsm_full": 0.2865821180419595,
+    "metamathqa_full": 0.09199692849830882,
+    "magicoder_diverse_full": 0.04498954916595671,
+    "smoltalk_full": 0.5718482335167613
+  },
+  "fresh_smoke": "20261204-vagrawal-selection-01-smoke-a01",
+  "status": "passed"
+}

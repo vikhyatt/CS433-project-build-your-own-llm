@@ -1,6 +1,6 @@
 # Shared experiment index
 
-Current cross-study view: **[all22 completed candidate designs](SUMMARY.md)**.
+Current cross-study view: **[all25 completed candidate designs](SUMMARY.md)**.
 Use [working reference v2](controls/working_reference_v2.json) for prospective
 comparisons: original40/20/10 base5176 + coverage-first SFT768,32.1548% overall.
 Original baseline and all failed attempts remain below; independent scientific
@@ -317,3 +317,16 @@ RUNNING; prep5190959 and model5190960/5190961/5190962 PENDING Dependency.
 Exactly three policy experiments, plus shared smoke/preparation. All l40s/
 cs-433/academic with mandatory W&B;80.3869%B per candidate. Current native
 packing/capacity proofs are pending, no quality result or independent sign-off.
+
+## Selection batch completed,2026-12-04
+
+All five jobs completed/0:0. [Comparison and provenance](analysis/20261204-selection-results.json).
+No relaunch.173 compact hashes and all archive anchors checked; awaiting independent review.
+
+| Attempt / review | Track | Execution/review | Overall % | C_total/B |
+|---|---|---|---:|---:|
+| [20261204-vagrawal-selection-01-smoke-a01](records/20261204-vagrawal-selection-01-smoke-a01/review.md) | smoke | executed / awaiting review | diagnostic/prep only | N/A |
+| [20261204-vagrawal-selection-01-prep-a01](records/20261204-vagrawal-selection-01-prep-a01/review.md) | prep | executed / awaiting review | diagnostic/prep only | N/A |
+| [20261204-vagrawal-complete-01-sft-a01](records/20261204-vagrawal-complete-01-sft-a01/review.md) | complete | executed / awaiting review | 32.435243 | 0.803869 |
+| [20261204-vagrawal-diverse-01-sft-a01](records/20261204-vagrawal-diverse-01-sft-a01/review.md) | diverse | executed / awaiting review | 30.894558 | 0.803869 |
+| [20261204-vagrawal-moderate-01-sft-a01](records/20261204-vagrawal-moderate-01-sft-a01/review.md) | moderate | executed / awaiting review | 29.895866 | 0.803869 |

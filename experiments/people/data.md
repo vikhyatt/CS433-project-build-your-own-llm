@@ -1,5 +1,13 @@
 # Data contributor summary
 
+**Selection batch completed:** [results](../analysis/20261204-selection-results.json).
+All five jobs COMPLETED/0:0, all gates/768 updates/full638 pass. Complete32.4352%,
+diverse30.8946%,moderate29.8959%, versus32.1548% control; all80.3869%B.
+No MBPP gain (11/13/7 correct vs13 control). Small complete overall gain is
+unconfirmed; keep reference unchanged. AST fingerprint proxy mostly singleton,
+so diverse arm is a weak test of functional diversity.173 compact hashes/all
+archive anchors checked; independent review pending. No new jobs submitted.
+
 **Selection jobs submitted:** [receipt](../launches/20261204-vagrawal-selection-01.json).
 Complete5190960,diverse5190961,moderate5190962 after prep5190959 and fresh
 smoke5190958. Smoke RUNNING; other jobs PENDING Dependency at first live check.

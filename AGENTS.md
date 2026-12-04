@@ -1,5 +1,11 @@
 # Repository instructions for people and coding agents
 
+Current status,2026-12-04: all three selection models and shared gates completed
+successfully. Full official scores: complete32.435243%, diverse30.894558%,
+moderate29.895866%, versus32.154762% control. Keep the frozen operational reference;
+small complete-target gain is unconfirmed. No additional jobs are authorized.
+See `experiments/SUMMARY.md` and linked records; independent review pending.
+
 Latest authorization,2026-12-04: submit exactly three independent Magicoder-only
 SFT768 selection experiments: complete targets, AST-template diversity, and
 modestly simpler examples. Read `configs/studies/20261204-sft-selection-v1.json`

@@ -1,11 +1,11 @@
 # Shared experiment summary and comparison controls
 
-Last reconciled: **2026-12-03 (Europe/Zurich)**. Owner: vagrawal. This is the
+Last reconciled: **2026-12-04 (Europe/Zurich)**. Owner: vagrawal. This is the
 current cross-study dashboard; [attempt index](index.md) retains failures,
 smokes, preparation and chronological history. Detailed contributor accounts:
 [data](people/data.md), [pretraining](people/pretraining.md), [SFT](people/sft.md).
 
-These are **22 completed candidate designs**, not 22 independent replications.
+These are **25 completed candidate designs**, not 25 independent replications.
 Every row links official aggregate JSON for all 638 problems. Execution/evidence
 checks are distinct from scientific review: **independent review is pending**.
 Historical failures and recoveries remain in their original records; no failed
@@ -88,6 +88,9 @@ again for each sibling. Original JSON preserves exact FLOPs and family scores.
 | [More MetaMath/Magicoder 768](records/20261203-vagrawal-sftmetacode-01-sft-a01/metrics/final.json) | 27/200 | 50/147 | 130/200 | 11/91 | **31.15** | 70.00 / 10.39 / 80.39 |
 | [More TinyGSM 768](records/20261203-vagrawal-sfttiny-01-sft-a01/metrics/final.json) | 23/200 | 41/147 | 136/200 | 7/91 | **28.77** | 70.00 / 10.39 / 80.39 |
 | [Code-heavy parent + coverage 768](records/20261203-vagrawal-coverage-codeparent-01-sft-a02/metrics/final.json) | 22/200 | 42/147 | 138/200 | 11/91 | **30.16** | 70.00 / 10.39 / 80.39 |
+| [Complete Magicoder768](records/20261204-vagrawal-complete-01-sft-a01/metrics/final.json) | 33/200 | 48/147 | 137/200 | 11/91 | **32.44** | 70.00 / 10.39 / 80.39 |
+| [Diverse Magicoder768](records/20261204-vagrawal-diverse-01-sft-a01/metrics/final.json) | 27/200 | 46/147 | 129/200 | 13/91 | **30.89** | 70.00 / 10.39 / 80.39 |
+| [Moderate Magicoder768](records/20261204-vagrawal-moderate-01-sft-a01/metrics/final.json) | 33/200 | 41/147 | 135/200 | 7/91 | **29.90** | 70.00 / 10.39 / 80.39 |
 
 ## What the comparisons establish—and what they do not
 
@@ -533,3 +536,39 @@ First live check: smoke RUNNING onkl005 at00:00:40, small FLOP check passed,
 actual d12 check running; prep and all models PENDING Dependency. No policy
 updates/quality scores yet. W&B online smoke dashboard created; model dashboards
 will be created at model-job startup. No additional model experiments queued.
+
+## Selection batch completed,2026-12-04
+
+All five jobs5190958–5190962 **COMPLETED/exit0:0**, every recorder stage passed.
+Smoke4m34s, preparation28m22s, candidate jobs59m30s/59m06s/59m20s.
+All models finished768 updates, selected final768, original full638 official
+solver/evaluation,80.3869%B. No failure, cancellation or relaunch in this batch.
+[Results and provenance](analysis/20261204-selection-results.json).
+
+| Model | Arithmetic | GSM8K | Python-math | MBPP | Overall | Difference vs control |
+|---|---:|---:|---:|---:|---:|---:|
+| Control | 28/200 | 49/147 | 134/200 | 13/91 | 32.1548% | reference |
+| Complete targets | 33/200 | 48/147 | 137/200 | 11/91 | 32.4352% | +0.2805pp |
+| Diverse templates | 27/200 | 46/147 | 129/200 | 13/91 | 30.8946% | -1.2602pp |
+| Moderate complexity | 33/200 | 41/147 | 135/200 | 7/91 | 29.8959% | -2.2589pp |
+
+Complete targets have a small unconfirmed overall gain, but MBPP regresses.
+Diverse matches control MBPP; moderate is lower. **None improves MBPP** in this
+run. Keep working_reference_v2 unchanged. No fresh paired uncertainty analysis
+or training replicates in this status check; no claim of significance or general
+proof that selection/difficulty matching fails.
+
+The train-only profile exposes a key limitation: original literal-normalized
+ASTs have36305 templates among36467 parseable examples, largest cluster20.
+Most fingerprints are already singletons; the diversity arm primarily selects
+a hash-ordered subset of singleton structures. It is a weak test of broader
+functional/semantic diversity because identifiers remain distinct. Do not
+interpret30.89% as evidence against all structural-diversity approaches.
+Moderate selection reduces non-stdlib imports from18122 to4030 in pre-holdout
+profiles, but its lexicographic ranking is a portability/structure proxy, not
+measured model learnability or gold difficulty. Profiles precede fresh500-row
+heldouts. New training pools are29681 diverse and30475 moderate rows; full-fit
+remains33993. Shared native packing checked fixed shares and no large-source
+row replay; source texts unchanged. All five archive anchors and173 compact
+hashes checked on Kuma/locally. Independent scientific review pending; scratch
+is temporary retention, raw weights/outputs not rehashed locally. No new jobs.

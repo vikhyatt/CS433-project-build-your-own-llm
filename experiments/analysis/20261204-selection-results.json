@@ -1,0 +1,245 @@
+{
+  "date": "2026-12-04",
+  "control": "20261203-vagrawal-coverage768-01-sft-a01",
+  "review_status": "executed; mechanical checks passed; awaiting independent scientific review",
+  "models": {
+    "complete": {
+      "run_id": "20261204-vagrawal-complete-01-sft-a01",
+      "selected_step": 768,
+      "selected_checkpoint_sha256": "67168b9e2e586c7889ed7fee80b1be03ae65ab9ce538acab206dab46dac44474",
+      "overall_percent": 32.43524332810047,
+      "delta_vs_control_pp": 0.2804814233385633,
+      "subsets": {
+        "code/mbpp_easy": {
+          "correct": 11,
+          "n": 91,
+          "percent": 12.087912087912088
+        },
+        "code/python_math": {
+          "correct": 137,
+          "n": 200,
+          "percent": 68.5
+        },
+        "math/arithmetic": {
+          "correct": 33,
+          "n": 200,
+          "percent": 16.5
+        },
+        "math/gsm8k_easy": {
+          "correct": 48,
+          "n": 147,
+          "percent": 32.6530612244898
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.115939008778076e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.4116069620021985e+18,
+        "fraction_of_budget": 0.8038689873340662,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "wandb_url": "https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-experiments/runs/xh6j70f9"
+    },
+    "diverse": {
+      "run_id": "20261204-vagrawal-diverse-01-sft-a01",
+      "selected_step": 768,
+      "selected_checkpoint_sha256": "ac5ffb83875417f4a5bf6f036aa26579af74b4d76ac47c637181592df19db764",
+      "overall_percent": 30.894557823129254,
+      "delta_vs_control_pp": -1.2602040816326543,
+      "subsets": {
+        "code/mbpp_easy": {
+          "correct": 13,
+          "n": 91,
+          "percent": 14.285714285714285
+        },
+        "code/python_math": {
+          "correct": 129,
+          "n": 200,
+          "percent": 64.5
+        },
+        "math/arithmetic": {
+          "correct": 27,
+          "n": 200,
+          "percent": 13.5
+        },
+        "math/gsm8k_easy": {
+          "correct": 46,
+          "n": 147,
+          "percent": 31.292517006802722
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.115939008778076e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.4116069620021985e+18,
+        "fraction_of_budget": 0.8038689873340662,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "wandb_url": "https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-experiments/runs/0fw8ua0k"
+    },
+    "moderate": {
+      "run_id": "20261204-vagrawal-moderate-01-sft-a01",
+      "selected_step": 768,
+      "selected_checkpoint_sha256": "866f5200b31a16bc6db02bf339b3e81403436c0fd0591a62c7ec09fb33274982",
+      "overall_percent": 29.895866038723184,
+      "delta_vs_control_pp": -2.2588958660387237,
+      "subsets": {
+        "code/mbpp_easy": {
+          "correct": 7,
+          "n": 91,
+          "percent": 7.6923076923076925
+        },
+        "code/python_math": {
+          "correct": 135,
+          "n": 200,
+          "percent": 67.5
+        },
+        "math/arithmetic": {
+          "correct": 33,
+          "n": 200,
+          "percent": 16.5
+        },
+        "math/gsm8k_easy": {
+          "correct": 41,
+          "n": 147,
+          "percent": 27.89115646258503
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.115939008778076e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.4116069620021985e+18,
+        "fraction_of_budget": 0.8038689873340662,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "wandb_url": "https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-experiments/runs/vl2d9rpj"
+    }
+  },
+  "limits": "Point estimates only; no fresh paired confidence intervals, training replicates or new error taxonomy in this status check. Scratch is temporary retention; raw weight binaries/outputs not rehashed locally.",
+  "slurm": {
+    "20261204-vagrawal-selection-01-smoke-a01": {
+      "job_id": "5190958",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed_seconds": 274
+    },
+    "20261204-vagrawal-selection-01-prep-a01": {
+      "job_id": "5190959",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed_seconds": 1702
+    },
+    "20261204-vagrawal-complete-01-sft-a01": {
+      "job_id": "5190960",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed_seconds": 3570
+    },
+    "20261204-vagrawal-diverse-01-sft-a01": {
+      "job_id": "5190961",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed_seconds": 3546
+    },
+    "20261204-vagrawal-moderate-01-sft-a01": {
+      "job_id": "5190962",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed_seconds": 3560
+    }
+  },
+  "selection_profile_before_new_holdout": {
+    "original": {
+      "rows": 37784,
+      "retained_tokens": 25787904,
+      "retained_supervised": 12998982,
+      "parseable_rows": 36467,
+      "unknown_rows": 1317,
+      "template_count": 36305,
+      "largest_template_count": 20,
+      "template_hhi": 2.8241699003731263e-05,
+      "feature_counts": {
+        "conditionals": 19312,
+        "strings": 27294,
+        "indexing": 16318,
+        "loops": 15430,
+        "dicts": 7822,
+        "lists": 12401
+      },
+      "complexity_sums": [
+        18122,
+        16777,
+        752,
+        40483,
+        3773893
+      ]
+    },
+    "diversity_code": {
+      "rows": 30181,
+      "retained_tokens": 20630391,
+      "retained_supervised": 10397152,
+      "parseable_rows": 28864,
+      "unknown_rows": 1317,
+      "template_count": 28864,
+      "largest_template_count": 1,
+      "template_hhi": 3.464523281595666e-05,
+      "feature_counts": {
+        "conditionals": 15313,
+        "strings": 21677,
+        "indexing": 12913,
+        "loops": 12199,
+        "dicts": 6186,
+        "lists": 9830
+      },
+      "complexity_sums": [
+        14447,
+        13359,
+        604,
+        32035,
+        2993955
+      ]
+    },
+    "moderate_code": {
+      "rows": 30975,
+      "retained_tokens": 20630628,
+      "retained_supervised": 10051468,
+      "parseable_rows": 29658,
+      "unknown_rows": 1317,
+      "template_count": 29514,
+      "largest_template_count": 20,
+      "template_hhi": 3.487278976102645e-05,
+      "feature_counts": {
+        "conditionals": 16295,
+        "strings": 21838,
+        "indexing": 13765,
+        "loops": 13433,
+        "dicts": 6550,
+        "lists": 9911
+      },
+      "complexity_sums": [
+        4030,
+        11974,
+        692,
+        34302,
+        2877786
+      ]
+    },
+    "source_fingerprint": "41a05bfec644648c2c659a3b3457591f6f95a4fc7688621fd078e02889a723bc",
+    "stdlib_modules_sha256": "0605a98be75919029d7e12c6d65405f1a3348b28c83556dd7607b57eb210ad6c",
+    "python_version": "3.10.21 (main, Sep 29 2026, 14:59:52) [Clang 22.1.3 ]",
+    "limits": "Training rows only; immutable whole conversations. AST proxies are not semantics, correctness or gold difficulty. Unknown parsing/extraction retained. New pipeline holdouts can change. No source text, validation example, teacher or generated training text used."
+  },
+  "compact_indexed_hashes_checked": 173,
+  "allocated_gpu_hours_this_batch": 3.5144444444444445,
+  "new_policy_training_flops_this_batch": 934781702633422848,
+  "profile_interpretation": "Literal-normalized AST proxy originally has36305 templates among36467 parseable examples. Most are singleton fingerprints: this rule is largely a hash-ordered subset, not a strong test of semantic/functional diversity. Moderate ranking reduces non-stdlib-import burden but is not gold task difficulty. Selection profiles precede the new500-row holdouts."
+}
