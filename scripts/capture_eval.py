@@ -18,9 +18,16 @@ def capture_rows(prompts,keys,completions,limits,steps,decode):
     return rows
 
 
+def alignment_report(actual,reference):
+    drift=[r['id'] for r in actual if r['output']!=reference[r['id']]['output']] if reference is not None else None
+    flips=[r['id'] for r in actual if r['correct']!=reference[r['id']]['correct']] if reference is not None else None
+    return dict(count=len(actual),reference_available=reference is not None,output_drift_ids=drift,correctness_flip_ids=flips,
+        limits='Same checkpoint/settings replay when reference supplied; original scores remain authoritative. Without reference this is a new diagnostic measurement, not an alignment check. Raw traces characterize this generation only.')
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--model',required=True);p.add_argument('--reference',required=True);p.add_argument('--stem',required=True)
+    p.add_argument('--model',required=True);p.add_argument('--reference');p.add_argument('--stem',required=True)
     p.add_argument('--max-problems',type=int,default=-1);a=p.parse_args()
     from scripts import evaluate as ev
     from nanochat.compute import INFERENCE_TOKENS_PER_PROBLEM
@@ -55,13 +62,10 @@ def main():
     sys.argv=['scripts.evaluate','--model='+a.model,'--suite=data/val','--families=math,code','--batch-size=256',f'--max-problems={a.max_problems}','--device-type=cuda','--output='+str(stem)+'.json','--save-outputs='+str(output_path)]
     try:ev.main()
     finally:sys.argv=old_argv;ev.MeteredLM=original_class
-    reference={r['id']:r for line in Path(a.reference).read_text().splitlines() if (r:=json.loads(line))}
+    reference={r['id']:r for line in Path(a.reference).read_text().splitlines() if (r:=json.loads(line))} if a.reference else None
     actual=[json.loads(l) for l in output_path.read_text().splitlines()]
     if {r['id'] for r in raw}!={r['id'] for r in actual}:raise ValueError('Raw capture coverage differs')
-    drift=[r['id'] for r in actual if r['output']!=reference[r['id']]['output']]
-    flips=[r['id'] for r in actual if r['correct']!=reference[r['id']]['correct']]
-    report=dict(count=len(actual),output_drift_ids=drift,correctness_flip_ids=flips,
-        limits='Same checkpoint/settings replay; any drift is reported, original scores remain authoritative. Raw traces characterize the replay, not an unobserved original generation.')
+    report=alignment_report(actual,reference)
     Path(str(stem)+'_alignment.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
 
 

@@ -1,0 +1,33 @@
+{
+  "models": {
+    "policy": {
+      "depth": 12,
+      "aspect_ratio": 64,
+      "head_dim": 128,
+      "max_seq_len": 1024,
+      "window_pattern": "L",
+      "vocab_size": 32768
+    }
+  },
+  "train": [
+    {
+      "model": "policy",
+      "stage": "pretraining",
+      "steps": 5176,
+      "batch_size": 512
+    },
+    {
+      "model": "policy",
+      "stage": "sft",
+      "steps": 768,
+      "batch_size": 512
+    },
+    {
+      "model": "policy",
+      "stage": "rl",
+      "math_tokens": 50000000,
+      "code_tokens": 0
+    }
+  ],
+  "data": []
+}

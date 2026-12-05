@@ -1,5 +1,12 @@
 # Repository instructions for people and coding agents
 
+Latest analysis authorization: diagnose both completed50M RL runs, plot their
+complete logs and evaluate hybrid step500 with the original official settings.
+Read `configs/studies/20261205-rl-collapse-v1.json`. A bounded read-only GPU
+job may probe saved checkpoints and replay exact SFT exposure/math sampling.
+No new policy training or protected-file changes. Original final results stay
+unchanged; intermediate scores are retrospective diagnostics, not promotions.
+
 Latest authorization,2026-12-05: launch exactly four native RL candidates from
 coverage-first control768, independent restarts: math10 (10M/0), hybrid10 (5M/5M),
 math50 (50M/0), hybrid50 (25M/25M), budgets math/code sampled tokens. Read

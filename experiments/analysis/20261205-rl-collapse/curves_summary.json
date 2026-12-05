@@ -1,0 +1,460 @@
+{
+  "runs": {
+    "math10": {
+      "run_id": "20261205-vagrawal-rl-math10-01-integration-a01",
+      "log_sha256": "f0eee8e0454e0b1b97c7b6fbba4a4ce96be9bc9eefbe569786dde65e2e32090b",
+      "total_updates": 210,
+      "domain_updates": {
+        "math": 210,
+        "code": 0
+      },
+      "checkpoint_interval_lengths": {
+        "math": [
+          {
+            "midpoint_step": 50.0,
+            "start_step": 0,
+            "end_step": 100,
+            "domain_updates": 100,
+            "tokens_per_sequence": 189.8044921875
+          },
+          {
+            "midpoint_step": 150.0,
+            "start_step": 100,
+            "end_step": 200,
+            "domain_updates": 100,
+            "tokens_per_sequence": 182.629296875
+          },
+          {
+            "midpoint_step": 205.0,
+            "start_step": 200,
+            "end_step": 210,
+            "domain_updates": 10,
+            "tokens_per_sequence": 186.9734375
+          }
+        ],
+        "code": []
+      },
+      "actual_math_tokens": 10012957.0,
+      "actual_code_tokens": 0.0,
+      "actual_counted_tokens_per_sequence": 186.25292038690475,
+      "counted_tokens_per_sequence_by_domain": {
+        "math": 186.25292038690475
+      },
+      "largest_math_drop": {
+        "global_step": 161,
+        "domain_update": 161,
+        "math_tokens": 7700000.0,
+        "total_tokens": 7700000.0,
+        "before_mean": 0.51618,
+        "after_mean": 0.5093,
+        "change": -0.006879999999999997,
+        "window_updates": 50,
+        "limits": "Retrospective largest adjacent50-update mean difference; not causal or a training stopping rule."
+      },
+      "largest_code_rise": null,
+      "selected_step": 210,
+      "checkpoint_sha256": "5983d05e32dd4348516a8dd1e6f7edcdc9f81e2a8bb9764536f66e0838f299f2"
+    },
+    "hybrid10": {
+      "run_id": "20261205-vagrawal-rl-hybrid10-01-integration-a01",
+      "log_sha256": "e2e04ea287f2fc3caa4a1392436c0a1405a8070a7812afd94b15cfa91049eb26",
+      "total_updates": 205,
+      "domain_updates": {
+        "math": 104,
+        "code": 101
+      },
+      "checkpoint_interval_lengths": {
+        "math": [
+          {
+            "midpoint_step": 50.0,
+            "start_step": 0,
+            "end_step": 100,
+            "domain_updates": 51,
+            "tokens_per_sequence": 193.37837009803923
+          },
+          {
+            "midpoint_step": 150.0,
+            "start_step": 100,
+            "end_step": 200,
+            "domain_updates": 50,
+            "tokens_per_sequence": 184.063203125
+          },
+          {
+            "midpoint_step": 202.5,
+            "start_step": 200,
+            "end_step": 205,
+            "domain_updates": 3,
+            "tokens_per_sequence": 189.43229166666666
+          }
+        ],
+        "code": [
+          {
+            "midpoint_step": 50.0,
+            "start_step": 0,
+            "end_step": 100,
+            "domain_updates": 49,
+            "tokens_per_sequence": 205.23907844387756
+          },
+          {
+            "midpoint_step": 150.0,
+            "start_step": 100,
+            "end_step": 200,
+            "domain_updates": 50,
+            "tokens_per_sequence": 183.35921875
+          },
+          {
+            "midpoint_step": 202.5,
+            "start_step": 200,
+            "end_step": 205,
+            "domain_updates": 2,
+            "tokens_per_sequence": 186.849609375
+          }
+        ]
+      },
+      "actual_math_tokens": 5026241.0,
+      "actual_code_tokens": 5017184.0,
+      "actual_counted_tokens_per_sequence": 191.37623856707316,
+      "counted_tokens_per_sequence_by_domain": {
+        "math": 188.78609525240384,
+        "code": 194.04331683168317
+      },
+      "largest_math_drop": {
+        "global_step": 104,
+        "domain_update": 54,
+        "math_tokens": 2670000.0,
+        "total_tokens": 5290000.0,
+        "before_mean": 0.43308,
+        "after_mean": 0.48694000000000004,
+        "change": 0.05386000000000002,
+        "window_updates": 50,
+        "limits": "Retrospective largest adjacent50-update mean difference; not causal or a training stopping rule."
+      },
+      "largest_code_rise": {
+        "global_step": 105,
+        "domain_update": 51,
+        "math_tokens": 2670000.0,
+        "total_tokens": 5340000.0,
+        "before_mean": 0.23884,
+        "after_mean": 0.31116,
+        "change": 0.07232,
+        "window_updates": 50,
+        "limits": "Retrospective largest adjacent50-update mean difference; not causal or a training stopping rule."
+      },
+      "selected_step": 205,
+      "checkpoint_sha256": "c55557d05cd72a935aa260083c904527e72eab9cb2e3312789449e5bb6d9731b"
+    },
+    "math50": {
+      "run_id": "20261205-vagrawal-rl-math50-01-integration-a01",
+      "log_sha256": "77bd1ee3c87e3e3178127227a8da85a90a0b98097685fb366c4822dd5ad7db8c",
+      "total_updates": 823,
+      "domain_updates": {
+        "math": 823,
+        "code": 0
+      },
+      "checkpoint_interval_lengths": {
+        "math": [
+          {
+            "midpoint_step": 50.0,
+            "start_step": 0,
+            "end_step": 100,
+            "domain_updates": 100,
+            "tokens_per_sequence": 189.2719921875
+          },
+          {
+            "midpoint_step": 150.0,
+            "start_step": 100,
+            "end_step": 200,
+            "domain_updates": 100,
+            "tokens_per_sequence": 181.7648046875
+          },
+          {
+            "midpoint_step": 250.0,
+            "start_step": 200,
+            "end_step": 300,
+            "domain_updates": 100,
+            "tokens_per_sequence": 182.171171875
+          },
+          {
+            "midpoint_step": 350.0,
+            "start_step": 300,
+            "end_step": 400,
+            "domain_updates": 100,
+            "tokens_per_sequence": 190.44796875
+          },
+          {
+            "midpoint_step": 450.0,
+            "start_step": 400,
+            "end_step": 500,
+            "domain_updates": 100,
+            "tokens_per_sequence": 247.56234375
+          },
+          {
+            "midpoint_step": 550.0,
+            "start_step": 500,
+            "end_step": 600,
+            "domain_updates": 100,
+            "tokens_per_sequence": 297.680390625
+          },
+          {
+            "midpoint_step": 650.0,
+            "start_step": 600,
+            "end_step": 700,
+            "domain_updates": 100,
+            "tokens_per_sequence": 300.3420703125
+          },
+          {
+            "midpoint_step": 750.0,
+            "start_step": 700,
+            "end_step": 800,
+            "domain_updates": 100,
+            "tokens_per_sequence": 298.685546875
+          },
+          {
+            "midpoint_step": 811.5,
+            "start_step": 800,
+            "end_step": 823,
+            "domain_updates": 23,
+            "tokens_per_sequence": 293.4548233695652
+          }
+        ],
+        "code": []
+      },
+      "actual_math_tokens": 50058775.0,
+      "actual_code_tokens": 0.0,
+      "actual_counted_tokens_per_sequence": 237.5967069790401,
+      "counted_tokens_per_sequence_by_domain": {
+        "math": 237.5967069790401
+      },
+      "largest_math_drop": {
+        "global_step": 426,
+        "domain_update": 426,
+        "math_tokens": 20400000.0,
+        "total_tokens": 20400000.0,
+        "before_mean": 0.39513999999999994,
+        "after_mean": 0.2572,
+        "change": -0.13793999999999995,
+        "window_updates": 50,
+        "limits": "Retrospective largest adjacent50-update mean difference; not causal or a training stopping rule."
+      },
+      "largest_code_rise": null,
+      "selected_step": 823,
+      "checkpoint_sha256": "52e0d9609ff25cdb30c622750ac7fb9c7cadabb0650d782f7adf3c5f6ea3bcaa"
+    },
+    "hybrid50": {
+      "run_id": "20261205-vagrawal-rl-hybrid50-01-integration-a01",
+      "log_sha256": "4a84733e2800ab5e8b240c224e7a84c28d3d04bd652cb4bcf1947cfa255bd72a",
+      "total_updates": 1135,
+      "domain_updates": {
+        "math": 542,
+        "code": 593
+      },
+      "checkpoint_interval_lengths": {
+        "math": [
+          {
+            "midpoint_step": 50.0,
+            "start_step": 0,
+            "end_step": 100,
+            "domain_updates": 52,
+            "tokens_per_sequence": 193.2490234375
+          },
+          {
+            "midpoint_step": 150.0,
+            "start_step": 100,
+            "end_step": 200,
+            "domain_updates": 49,
+            "tokens_per_sequence": 185.01905293367346
+          },
+          {
+            "midpoint_step": 250.0,
+            "start_step": 200,
+            "end_step": 300,
+            "domain_updates": 47,
+            "tokens_per_sequence": 186.0552692819149
+          },
+          {
+            "midpoint_step": 350.0,
+            "start_step": 300,
+            "end_step": 400,
+            "domain_updates": 46,
+            "tokens_per_sequence": 185.1880944293478
+          },
+          {
+            "midpoint_step": 450.0,
+            "start_step": 400,
+            "end_step": 500,
+            "domain_updates": 47,
+            "tokens_per_sequence": 186.77659574468086
+          },
+          {
+            "midpoint_step": 550.0,
+            "start_step": 500,
+            "end_step": 600,
+            "domain_updates": 46,
+            "tokens_per_sequence": 187.44191576086956
+          },
+          {
+            "midpoint_step": 650.0,
+            "start_step": 600,
+            "end_step": 700,
+            "domain_updates": 46,
+            "tokens_per_sequence": 195.8893512228261
+          },
+          {
+            "midpoint_step": 750.0,
+            "start_step": 700,
+            "end_step": 800,
+            "domain_updates": 45,
+            "tokens_per_sequence": 196.42760416666667
+          },
+          {
+            "midpoint_step": 850.0,
+            "start_step": 800,
+            "end_step": 900,
+            "domain_updates": 48,
+            "tokens_per_sequence": 166.58349609375
+          },
+          {
+            "midpoint_step": 950.0,
+            "start_step": 900,
+            "end_step": 1000,
+            "domain_updates": 50,
+            "tokens_per_sequence": 155.346875
+          },
+          {
+            "midpoint_step": 1050.0,
+            "start_step": 1000,
+            "end_step": 1100,
+            "domain_updates": 49,
+            "tokens_per_sequence": 156.62085459183675
+          },
+          {
+            "midpoint_step": 1117.5,
+            "start_step": 1100,
+            "end_step": 1135,
+            "domain_updates": 17,
+            "tokens_per_sequence": 157.89613970588235
+          }
+        ],
+        "code": [
+          {
+            "midpoint_step": 50.0,
+            "start_step": 0,
+            "end_step": 100,
+            "domain_updates": 48,
+            "tokens_per_sequence": 209.53898111979166
+          },
+          {
+            "midpoint_step": 150.0,
+            "start_step": 100,
+            "end_step": 200,
+            "domain_updates": 51,
+            "tokens_per_sequence": 174.7306219362745
+          },
+          {
+            "midpoint_step": 250.0,
+            "start_step": 200,
+            "end_step": 300,
+            "domain_updates": 53,
+            "tokens_per_sequence": 166.05188679245282
+          },
+          {
+            "midpoint_step": 350.0,
+            "start_step": 300,
+            "end_step": 400,
+            "domain_updates": 54,
+            "tokens_per_sequence": 161.49341724537038
+          },
+          {
+            "midpoint_step": 450.0,
+            "start_step": 400,
+            "end_step": 500,
+            "domain_updates": 53,
+            "tokens_per_sequence": 162.67954009433961
+          },
+          {
+            "midpoint_step": 550.0,
+            "start_step": 500,
+            "end_step": 600,
+            "domain_updates": 54,
+            "tokens_per_sequence": 162.26678240740742
+          },
+          {
+            "midpoint_step": 650.0,
+            "start_step": 600,
+            "end_step": 700,
+            "domain_updates": 54,
+            "tokens_per_sequence": 162.09874131944446
+          },
+          {
+            "midpoint_step": 750.0,
+            "start_step": 700,
+            "end_step": 800,
+            "domain_updates": 55,
+            "tokens_per_sequence": 161.9422585227273
+          },
+          {
+            "midpoint_step": 850.0,
+            "start_step": 800,
+            "end_step": 900,
+            "domain_updates": 52,
+            "tokens_per_sequence": 154.90948016826923
+          },
+          {
+            "midpoint_step": 950.0,
+            "start_step": 900,
+            "end_step": 1000,
+            "domain_updates": 50,
+            "tokens_per_sequence": 153.259296875
+          },
+          {
+            "midpoint_step": 1050.0,
+            "start_step": 1000,
+            "end_step": 1100,
+            "domain_updates": 51,
+            "tokens_per_sequence": 151.62829350490196
+          },
+          {
+            "midpoint_step": 1117.5,
+            "start_step": 1100,
+            "end_step": 1135,
+            "domain_updates": 18,
+            "tokens_per_sequence": 151.734375
+          }
+        ]
+      },
+      "actual_math_tokens": 25024287.0,
+      "actual_code_tokens": 25015712.0,
+      "actual_counted_tokens_per_sequence": 172.21915955396474,
+      "counted_tokens_per_sequence_by_domain": {
+        "math": 180.3526219441882,
+        "code": 164.7852023608769
+      },
+      "largest_math_drop": {
+        "global_step": 694,
+        "domain_update": 330,
+        "math_tokens": 15900000.0,
+        "total_tokens": 31800000.0,
+        "before_mean": 0.40566,
+        "after_mean": 0.25052,
+        "change": -0.15514,
+        "window_updates": 50,
+        "limits": "Retrospective largest adjacent50-update mean difference; not causal or a training stopping rule."
+      },
+      "largest_code_rise": {
+        "global_step": 189,
+        "domain_update": 94,
+        "math_tokens": 4620000.0,
+        "total_tokens": 9260000.0,
+        "before_mean": 0.34047999999999995,
+        "after_mean": 0.66974,
+        "change": 0.32926000000000005,
+        "window_updates": 50,
+        "limits": "Retrospective largest adjacent50-update mean difference; not causal or a training stopping rule."
+      },
+      "selected_step": 1135,
+      "checkpoint_sha256": "eed87f928eb7ecea48cc8b02d8c31a3914ad6f382ef67c438bf3ff41d38bd9ae"
+    }
+  },
+  "source_sha256": "8e7f3649060bf73893325fc4a75972df111da5ca32987a75fe74beb643f10ba4",
+  "limits": "Native logs round rewards to3 decimals and cumulative counters to3 significant figures. Length/LR curves reconstructed from rounded counts; terminal averages use exact checkpoint ledger. Rolling windows use separate domain updates, not sparse zero-filled W&B series. Change points descriptive/posthoc. No new policy training."
+}

@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "date": "2026-12-05",
+  "owner": "vagrawal",
+  "control": "20261203-vagrawal-coverage768-01-sft-a01",
+  "models": {
+    "control": {
+      "run_id": "20261203-vagrawal-coverage768-01-sft-a01",
+      "step": 768,
+      "directory": "models/control"
+    },
+    "m300": {
+      "run_id": "20261205-vagrawal-rl-math50-01-integration-a01",
+      "step": 300,
+      "directory": "models/m300"
+    },
+    "m400": {
+      "run_id": "20261205-vagrawal-rl-math50-01-integration-a01",
+      "step": 400,
+      "directory": "models/m400"
+    },
+    "m500": {
+      "run_id": "20261205-vagrawal-rl-math50-01-integration-a01",
+      "step": 500,
+      "directory": "models/m500"
+    },
+    "mfinal": {
+      "run_id": "20261205-vagrawal-rl-math50-01-integration-a01",
+      "step": 823,
+      "directory": "models/mfinal"
+    },
+    "h100": {
+      "run_id": "20261205-vagrawal-rl-hybrid50-01-integration-a01",
+      "step": 100,
+      "directory": "models/h100"
+    },
+    "h300": {
+      "run_id": "20261205-vagrawal-rl-hybrid50-01-integration-a01",
+      "step": 300,
+      "directory": "models/h300"
+    },
+    "h500": {
+      "run_id": "20261205-vagrawal-rl-hybrid50-01-integration-a01",
+      "step": 500,
+      "directory": "models/h500"
+    },
+    "h700": {
+      "run_id": "20261205-vagrawal-rl-hybrid50-01-integration-a01",
+      "step": 700,
+      "directory": "models/h700"
+    },
+    "hfinal": {
+      "run_id": "20261205-vagrawal-rl-hybrid50-01-integration-a01",
+      "step": 1135,
+      "directory": "models/hfinal"
+    }
+  },
+  "source_shares": {
+    "gsm8k_full": 0.004342853682499165,
+    "mbpp_full": 0.0002438366774193798,
+    "tinygsm_full": 0.28655691660088956,
+    "metamathqa_full": 0.09194204359398792,
+    "magicoder_full": 0.045131350560660026,
+    "smoltalk_full": 0.571782998884544
+  },
+  "full_evaluations": [
+    "m300",
+    "m400",
+    "h500",
+    "mfinal",
+    "hfinal"
+  ],
+  "purpose": "Read-only explanation of reward collapse, fixed-prompt source probes, exact prior SFT exposure/math sampler replay, requested hybrid500 official diagnostic. Original selected final results unchanged.",
+  "scope": "No policy/optimizer updates; no generated SFT data or modified protected files, native problem pools/rewards/sampling. Extra MBPP diagnostic tests from allowed training splits only, never validation-suite tests.",
+  "expected_gpu_hours": [
+    0.25,
+    1.0
+  ],
+  "hypotheses": [
+    "H1 novelty transition: exact native math stream/SFT identity replay and matched seen/unconsumed probes.",
+    "H2 generation collapse: fixed-prompt reward, caps/repetition, numeric extraction and heldout NLL across checkpoints; finite weights.",
+    "H3 code reward shortcut: fixed TinyGSM/MBPP source probes and additional original training-source tests, plus constant-output/visible-answer audit.",
+    "H4 schedule/epoch switch: plot token counts, smooth native LR formula, exact data epoch boundaries; no causal optimizer claim without controlled training."
+  ]
+}

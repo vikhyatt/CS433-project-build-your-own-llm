@@ -5,7 +5,7 @@ current cross-study dashboard; [attempt index](index.md) retains failures,
 smokes, preparation and chronological history. Detailed contributor accounts:
 [data](people/data.md), [pretraining](people/pretraining.md), [SFT](people/sft.md).
 
-These are **27 completed candidate designs**, not 25 independent replications.
+These are **29 completed candidate designs**, not 25 independent replications.
 Every row links official aggregate JSON for all 638 problems. Execution/evidence
 checks are distinct from scientific review: **independent review is pending**.
 Historical failures and recoveries remain in their original records; no failed
@@ -686,3 +686,13 @@ Hybrid-control+0.0451pp, conditional paired95% CI[-2.9986,+3.1353]pp.
 Hybrid-math10+0.4942pp, CI[-2.3446,+3.3926]pp. No established overall gain;
 GSM/MBPP count gains offset by arithmetic/Python-math losses. Preserve original
 control. Both50M results remain pending; all completed raw outputs retained.
+
+## Both50M RL finals completed; reward-collapse diagnostics authorized
+
+Math50 job5210494:5.3520% (arithmetic2/200,GSM30/147,Python0/200,MBPP0/91),
+final823,82.1101%B,58m14s. Hybrid50 job5210495:27.6328%
+(16/200,49/147,134/200,2/91),final1135,82.1489%B,1h48m45s. Both COMPLETED/0:0,
+all638 official problems and artifact/ledger checks pass; quality losses retained.
+Requested hybrid500 evaluation and read-only collapse/novelty/source-reward study
+are diagnostics, not a replacement for published finals. See experiments/analysis/
+20261205-rl-collapse/plan.md and final-results.json. Scientific review pending.
