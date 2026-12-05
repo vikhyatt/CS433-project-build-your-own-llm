@@ -1,0 +1,23 @@
+{
+  "submitted_at_utc": "2026-12-05T09:46:17.178939+00:00",
+  "source_commit": "0eafcf9e16e4618dc3d88bcd77bce0a93b32d881",
+  "job_id": "5210168",
+  "attempt_id": "20261205-vagrawal-likelihood-02-diagnostic-a01",
+  "recipe": "configs/experiments/20261205-vagrawal-likelihood-02.json",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--export=ALL",
+    "--account=cs-433",
+    "--partition=l40s",
+    "--qos=academic",
+    "--job-name=llm-diag-likelihood",
+    "--time=02:00:00",
+    "runs/kuma/train.sbatch"
+  ],
+  "checkout": "/home/vagrawal/cs433-llm/checkouts/research-20261205-likelihood-retry",
+  "tests": "9 research and9 recorder checks passed",
+  "supersedes_failed_job": "5210147",
+  "difference": "Preserve optimizer basename in filename-sensitive treehash; study-v2 path only",
+  "new_policy_training_flops": 0
+}

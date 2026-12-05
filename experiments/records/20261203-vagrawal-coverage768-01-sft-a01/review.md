@@ -29,3 +29,11 @@ semantic deduplication across sources. Source proportions changed as declared.
 
 [Completion snapshot](../../analysis/20261203-coverage-completion.json).
 No retraining or relaunch was performed by this status check.
+
+## Diagnostic audit,2026-12-05
+
+[Research report](../../analysis/20261205-research-diagnostics/report.md) adds
+hash-reconciled full638 per-problem uncertainty, faithful raw replay (zero drift),
+native sandbox failure categories and matched loss/RL-readiness probes. The
+original final768 selection/SHA/score and lineage are unchanged. This updates
+evidence analysis, not independent scientific sign-off; review remains pending.

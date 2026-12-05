@@ -1,0 +1,55 @@
+{
+  "model": "/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-trajectories-01-diagnostic-a01/base/models/c400:400",
+  "config": {
+    "num_samples": 1,
+    "temperature": 0.0,
+    "top_k": 50,
+    "max_new_tokens": 512,
+    "math_aggregation": "first",
+    "code_selection": "first"
+  },
+  "suite": "data/val",
+  "summary": {
+    "subsets": {
+      "code/mbpp_easy": {
+        "n": 91,
+        "accuracy": 0.06593406593406594
+      },
+      "code/python_math": {
+        "n": 200,
+        "accuracy": 0.56
+      },
+      "math/arithmetic": {
+        "n": 200,
+        "accuracy": 0.115
+      },
+      "math/gsm8k_easy": {
+        "n": 147,
+        "accuracy": 0.21768707482993196
+      }
+    },
+    "families": {
+      "code": 0.312967032967033,
+      "math": 0.166343537414966
+    },
+    "final_score": 0.2396552851909995,
+    "num_problems": 638,
+    "inference_tokens_per_problem": {
+      "mean": 188.0156739811912,
+      "max": 802,
+      "allowance": 16384,
+      "over_allowance": 0
+    },
+    "inference_flops_per_problem": 42349815926.82132
+  },
+  "budget": {
+    "budget_flops": 3e+18,
+    "pretrain_flops": 2.100013061124391e+18,
+    "sft_flops": 1.622884900405248e+17,
+    "rl_flops": 0.0,
+    "total_flops": 2.2623015511649157e+18,
+    "fraction_of_budget": 0.7541005170549719,
+    "within_budget": true,
+    "data_flops": 0.0
+  }
+}

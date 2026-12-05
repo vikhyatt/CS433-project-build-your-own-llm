@@ -1,0 +1,12 @@
+5210146|COMPLETED|1478|0:0|billing=2141,cpu=8,energy=2003806,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=47200M,node=1
+5210146.batch|COMPLETED|1478|0:0|cpu=8,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=47200M,node=1
+5210146.extern|COMPLETED|1478|0:0|billing=2141,cpu=8,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=47200M,node=1
+5210147|FAILED|737|1:0|billing=2141,cpu=8,energy=1181113,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=47200M,node=1
+5210147.batch|FAILED|737|1:0|cpu=8,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=47200M,node=1
+5210147.extern|COMPLETED|737|0:0|billing=2141,cpu=8,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=47200M,node=1
+5210148|COMPLETED|367|0:0|billing=2141,cpu=8,energy=677970,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=47200M,node=1
+5210148.batch|COMPLETED|367|0:0|cpu=8,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=47200M,node=1
+5210148.extern|COMPLETED|367|0:0|billing=2141,cpu=8,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=47200M,node=1
+5210168|COMPLETED|463|0:0|billing=2141,cpu=8,energy=690830,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=47200M,node=1
+5210168.batch|COMPLETED|463|0:0|cpu=8,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=47200M,node=1
+5210168.extern|COMPLETED|463|0:0|billing=2141,cpu=8,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=47200M,node=1

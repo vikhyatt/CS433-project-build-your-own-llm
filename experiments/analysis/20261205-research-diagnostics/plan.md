@@ -65,3 +65,12 @@ replay drift. Document failures and uncertainty, update shared/owner summaries.
 Leave scientific sign-off pending without an independent reviewer. No new policy
 experiment is implied by a diagnostic recommendation. A ceiling or optimal
 pretraining:SFT ratio cannot be proved from one architecture and sparse recipes.
+
+## Execution reconciliation
+
+See [completed report](report.md), all original hypotheses retained. Jobs5210146,
+5210148 and retry5210168 completed;5210147 failed filename-sensitive optimizer
+input admission before inference. Study-v2/likelihood02 correct only this import
+path and preserve all scientific settings. No new policy training;0.845833GPUh
+allocated including failure. All archived evidence retained; scientific review
+pending. Future RL/SFT interventions remain proposals.

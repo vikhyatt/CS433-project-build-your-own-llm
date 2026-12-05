@@ -1,0 +1,17 @@
+{
+  "training_source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage768-01-sft-a01/base/data/sft/gsm8k_full/train.jsonl",
+  "train_sha256": "7ff2337ba0f8be1bf39b094031250468a7850dcf8ca030a04e5e2b53ceb8bf78",
+  "train_conversations": 7100,
+  "train_with_calculator_parts": 7009,
+  "train_calculator_parts": 22554,
+  "control_official_replay_math_calculator_calls": 0,
+  "gsm_training_probe_sampled_tool_counts": {
+    "samples": 512,
+    "total_successes": 178,
+    "calculator_open": 30,
+    "calculator_closed": 30,
+    "calculator_output": 30,
+    "calculator_successes": 3
+  },
+  "limits": "Training annotation count and read-only sampled/greedy behavior, not a causal effect or proof that more calculator exposure helps. Sampling at native T1/max256 on training problems differs from official greedy512. Keep native tools, adapters, source text and evaluation unchanged."
+}

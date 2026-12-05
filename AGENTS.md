@@ -12,14 +12,21 @@ working_reference_v2 remain fixed. Diagnostic intermediate scores are not
 retrospective replacements for published final candidate results. Protect all
 README/handout files; use cs-433/l40s/academic and immutable job checkouts.
 
+Study completion: all three diagnostic studies executed; initial likelihood
+admission failure and successful retry retained. Read
+`experiments/analysis/20261205-research-diagnostics/report.md` before proposing
+more training. Working reference remains32.154762%; no new candidate promotion.
+Native RL/math-token and targeted tool/API studies are proposals, not launched
+training. Independent scientific review remains pending.
+
 ## Start here
 
 Read `experiments/SUMMARY.md` for the reconciled cross-study results and
 `experiments/controls/working_reference_v2.json` for the current operational
 comparison reference. Earlier chronological progress notes may be superseded by
 completed records. This reference is awaiting independent scientific review;
-it is not a replacement for the original measured baseline. The three selection
-arms above are now explicitly authorized; other proposals remain designs only.
+it is not a replacement for the original measured baseline. The completed selection arms and research diagnostics do not authorize a new
+policy-training sweep; future RL/SFT interventions remain proposals.
 
 Read `README.md`, `experiments/README.md`, the relevant owner's file in
 `experiments/people/`, and the control run's `experiments/records/<id>/review.md`

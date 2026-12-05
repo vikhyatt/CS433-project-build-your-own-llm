@@ -1,5 +1,7 @@
 # Data contributor summary
 
+Latest completed study: [research diagnostics,5 December2026](../analysis/20261205-research-diagnostics/report.md). Historical progress notes below retain their original dates.
+
 **Selection batch completed:** [results](../analysis/20261204-selection-results.json).
 All five jobs COMPLETED/0:0, all gates/768 updates/full638 pass. Complete32.4352%,
 diverse30.8946%,moderate29.8959%, versus32.1548% control; all80.3869%B.
@@ -455,3 +457,23 @@ launched. Scientific review pending; detailed evidence/limitations in the report
 Update: matched-loss5210147 failed input admission because optimizer basename
 changed under a filename-sensitive input hash. No updates/inference in that
 attempt. Fresh filename-preserving likelihood02 retry prepared; failure retained.
+
+RL domain clarification: GSM is native math (26/32 mixed); TinyGSM is native
+code despite mathematical content. Fixed native code has30/64 mixed groups
+(Tiny22/32 plus MBPP8/32). No RL domain/source settings were changed.
+
+
+### Research diagnostics completed,2026-12-05
+
+All three studies executed; failed initial likelihood input admission retained,
+retry5210168 passed.0.845833 allocated GPUh including failure; no policy updates.
+All7 raw replays/2037 sandbox outcomes match original results. More SFT improves
+all six matched-source losses but not reliable overall task accuracy. Code-heavy
+pretraining lowers code-domain BPB13.5% without MBPP gain. Native RL reward
+variation exists (GSM26/32,Tiny22/32,MBPP8/32 mixed groups). Control greedy has
+no native calculator calls despite genuine GSM training annotations; signatures,
+operation choice and sequence correctness deserve targeted studies. Keep current
+control32.154762%; no architecture ceiling or40% forecast established. Detailed
+[report and evidence](../analysis/20261205-research-diagnostics/report.md).
+Source/official protocol unchanged; independent review pending. No training
+experiments were launched by this diagnostic study.

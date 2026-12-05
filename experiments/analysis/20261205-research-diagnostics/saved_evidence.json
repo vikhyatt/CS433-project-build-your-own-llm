@@ -6009,7 +6009,7 @@
       "gsm8k_easy/997"
     ]
   },
-  "source_code_sha256": "acd1ce1f146b7950265f28088054ad4c8b900ecffcb8bb97fba2cb302bdbf06b",
+  "source_code_sha256": "ebd45bb6652a9409234ac3110919217e81572eb5bdafb25c717b0233e37043af",
   "evidence_files_verified": 57,
   "limits": "Retrospective25-candidate analysis. Scores are equal-four-subset macro means. Bootstrap intervals condition on fixed weights and problem sample, excluding training variance and adaptive/multiple comparisons. Oracle union is diagnostic only, not an ensemble score or achievable single-model forecast. Static syntax, visible-input and numeric strata are proxies, not gold causal/difficulty labels. Raw generation/actual sandbox errors require the separate diagnostic job."
 }

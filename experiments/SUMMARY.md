@@ -573,22 +573,35 @@ row replay; source texts unchanged. All five archive anchors and173 compact
 hashes checked on Kuma/locally. Independent scientific review pending; scratch
 is temporary retention, raw weights/outputs not rehashed locally. No new jobs.
 
+## Research diagnostics, 5 December 2026 — executed
 
-## Research diagnostics,5 December2026
+[Detailed report](analysis/20261205-research-diagnostics/report.md),
+[plan](analysis/20261205-research-diagnostics/plan.md),
+[initial receipt](launches/20261205-vagrawal-research-01.json),
+[retry receipt](launches/20261205-vagrawal-research-retry-01.json).
+Three diagnostic studies completed; zero policy updates,0.845833 allocated GPUh
+including failed input admission. Independent scientific review pending.
 
-[Report](analysis/20261205-research-diagnostics/report.md),
-[predeclared plan](analysis/20261205-research-diagnostics/plan.md),
-[receipt](launches/20261205-vagrawal-research-01.json).
-All25 original output cohorts and available logs were hash reconciled. Current
-coverage-first held-out loss continues improving; task-score plateau does not
-establish a capacity ceiling or ±2pp equivalence. Most control MBPP failures have
-valid syntax/interfaces. Read-only RL readiness completed (job5210148):48/64math
-and8/32MBPP groups have mixed native rewards. No policy update or training-data
-generation; this supports testing a small native RL pilot, not claiming its gain.
-Checkpoint/raw trajectory job5210146 and matched-loss job5210147 are still running
-at this update. Existing25 candidate scores/reference are unchanged; independent
-scientific review pending. Consult the dated report for later completion status.
+- All25 original output cohorts reconcile; all7 fresh full638 raw replays and2037
+  sandbox outcomes have zero drift. Current final/reference scores stay unchanged.
+- Control768 loss keeps improving;1109 improves all six matched-source losses,
+  while overall task accuracy changes+0.071pp (conditional95% CI[-2.904,3.061]).
+  This does not establish a model-capacity ceiling or ±2pp equivalence.
+- Code-heavy parent improves CodeParrot BPB by13.5% but not final MBPP. More
+  domain modeling is not reliably transferring to greedy task solving.
+- Control Python-math fails mainly wrong-result tests (64/66 failures). MBPP has58
+  assertion failures and13 TypeErrors, eight from wrong function signatures.
+  Generation limits affect15 control failures; fixing all gives at most+2.759pp.
+- Native RL has mixed reward groups GSM26/32,TinyGSM22/32,MBPP8/32. Native math
+  means GSM; native code is the fixed TinyGSM+MBPP stream. No RL updates ran.
+- GSM training contains native calculator calls in7009/7100 conversations, but
+  control greedy makes none on347 math questions. Sampling emits30 calls/512GSM
+  answers, only3 rewarded correct. Tool retention/expression choice and function
+  contracts are concrete next targets; no gain is guaranteed.
 
-Update: matched-loss5210147 failed input admission because optimizer basename
-changed under a filename-sensitive input hash. No updates/inference in that
-attempt. Fresh filename-preserving likelihood02 retry prepared; failure retained.
+Jobs5210146/5210148/5210168 COMPLETED/0:0. Initial5210147 failed before inference
+because an optimizer rename changed its filename-sensitive inventory hash;
+raw bytes were correct. Failure retained; fresh retry passed. No blanket compute
+or mixture sweep is supported. Proposed next objective test is a small native
+math-led RL pilot; it has not been launched. Source/tokenizer/official protocol
+unchanged; all compact evidence and limitations linked from the report.

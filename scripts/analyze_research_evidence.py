@@ -96,6 +96,12 @@ def main():
             for g in strata:difficulty[g]['n']+=1;difficulty[g]['correct']+=int(x['correct'])
         for k,v in result['summary']['subsets'].items():
             if counts[k]!=v['n'] or abs(wins[k]/counts[k]-v['accuracy'])>1e-12:raise ValueError('Official count mismatch')
+        score=sum(wins[k]/counts[k] for k in counts)/4
+        if result['summary']['num_problems']!=638 or abs(score-result['summary']['final_score'])>1e-12:
+            raise ValueError('Official overall score mismatch')
+        for family in ['math','code']:
+            value=sum(wins[k]/counts[k] for k in counts if k.startswith(family+'/'))/2
+            if abs(value-result['summary']['families'][family])>1e-12:raise ValueError('Official family score mismatch')
         logs={}
         for name in ['sft','pretrain']:
             p=evidence/rid/'logs'/f'{name}.log'

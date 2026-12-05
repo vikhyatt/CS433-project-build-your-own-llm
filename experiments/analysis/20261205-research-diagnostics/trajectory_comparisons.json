@@ -1,0 +1,212 @@
+{
+  "c600 -> control768": {
+    "change_pp": 2.879513343799058,
+    "paired_bootstrap95_pp": [
+      -0.22664835164835173,
+      6.059924450549444
+    ],
+    "equivalence_margin_pp": 2,
+    "equivalence_within2pp": false,
+    "subsets": {
+      "code/mbpp_easy": {
+        "n": 91,
+        "newly_correct": 6,
+        "regressed": 2,
+        "unchanged": 83,
+        "change_pp": 4.395604395604396
+      },
+      "code/python_math": {
+        "n": 200,
+        "newly_correct": 22,
+        "regressed": 23,
+        "unchanged": 155,
+        "change_pp": -0.5
+      },
+      "math/arithmetic": {
+        "n": 200,
+        "newly_correct": 11,
+        "regressed": 8,
+        "unchanged": 181,
+        "change_pp": 1.5
+      },
+      "math/gsm8k_easy": {
+        "n": 147,
+        "newly_correct": 22,
+        "regressed": 13,
+        "unchanged": 112,
+        "change_pp": 6.122448979591836
+      }
+    },
+    "resamples": 20000,
+    "analysis_seed": 0,
+    "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+  },
+  "l1000 -> long1109": {
+    "change_pp": -0.5349293563579278,
+    "paired_bootstrap95_pp": [
+      -3.404210818942962,
+      2.34461996336996
+    ],
+    "equivalence_margin_pp": 2,
+    "equivalence_within2pp": false,
+    "subsets": {
+      "code/mbpp_easy": {
+        "n": 91,
+        "newly_correct": 2,
+        "regressed": 3,
+        "unchanged": 86,
+        "change_pp": -1.098901098901099
+      },
+      "code/python_math": {
+        "n": 200,
+        "newly_correct": 23,
+        "regressed": 22,
+        "unchanged": 155,
+        "change_pp": 0.5
+      },
+      "math/arithmetic": {
+        "n": 200,
+        "newly_correct": 13,
+        "regressed": 12,
+        "unchanged": 175,
+        "change_pp": 0.5
+      },
+      "math/gsm8k_easy": {
+        "n": 147,
+        "newly_correct": 11,
+        "regressed": 14,
+        "unchanged": 122,
+        "change_pp": -2.0408163265306123
+      }
+    },
+    "resamples": 20000,
+    "analysis_seed": 0,
+    "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+  },
+  "h1000 -> scale90": {
+    "change_pp": -1.888212977498692,
+    "paired_bootstrap95_pp": [
+      -4.859236002093144,
+      1.0624051543694395
+    ],
+    "equivalence_margin_pp": 2,
+    "equivalence_within2pp": false,
+    "subsets": {
+      "code/mbpp_easy": {
+        "n": 91,
+        "newly_correct": 1,
+        "regressed": 8,
+        "unchanged": 82,
+        "change_pp": -7.6923076923076925
+      },
+      "code/python_math": {
+        "n": 200,
+        "newly_correct": 19,
+        "regressed": 23,
+        "unchanged": 158,
+        "change_pp": -2.0
+      },
+      "math/arithmetic": {
+        "n": 200,
+        "newly_correct": 14,
+        "regressed": 7,
+        "unchanged": 179,
+        "change_pp": 3.5
+      },
+      "math/gsm8k_easy": {
+        "n": 147,
+        "newly_correct": 11,
+        "regressed": 13,
+        "unchanged": 123,
+        "change_pp": -1.3605442176870748
+      }
+    },
+    "resamples": 20000,
+    "analysis_seed": 0,
+    "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+  },
+  "c600 -> l600": {
+    "change_pp": -2.6105442176870746,
+    "paired_bootstrap95_pp": [
+      -5.740155677655678,
+      0.5436028257456793
+    ],
+    "equivalence_margin_pp": 2,
+    "equivalence_within2pp": false,
+    "subsets": {
+      "code/mbpp_easy": {
+        "n": 91,
+        "newly_correct": 3,
+        "regressed": 3,
+        "unchanged": 85,
+        "change_pp": 0.0
+      },
+      "code/python_math": {
+        "n": 200,
+        "newly_correct": 20,
+        "regressed": 25,
+        "unchanged": 155,
+        "change_pp": -2.5
+      },
+      "math/arithmetic": {
+        "n": 200,
+        "newly_correct": 7,
+        "regressed": 12,
+        "unchanged": 181,
+        "change_pp": -2.5
+      },
+      "math/gsm8k_easy": {
+        "n": 147,
+        "newly_correct": 16,
+        "regressed": 24,
+        "unchanged": 107,
+        "change_pp": -5.442176870748299
+      }
+    },
+    "resamples": 20000,
+    "analysis_seed": 0,
+    "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+  },
+  "h1000 -> control768": {
+    "change_pp": -1.2442438513867085,
+    "paired_bootstrap95_pp": [
+      -4.565678963893249,
+      2.106163330716902
+    ],
+    "equivalence_margin_pp": 2,
+    "equivalence_within2pp": false,
+    "subsets": {
+      "code/mbpp_easy": {
+        "n": 91,
+        "newly_correct": 3,
+        "regressed": 6,
+        "unchanged": 82,
+        "change_pp": -3.2967032967032965
+      },
+      "code/python_math": {
+        "n": 200,
+        "newly_correct": 22,
+        "regressed": 27,
+        "unchanged": 151,
+        "change_pp": -2.5
+      },
+      "math/arithmetic": {
+        "n": 200,
+        "newly_correct": 12,
+        "regressed": 9,
+        "unchanged": 179,
+        "change_pp": 1.5
+      },
+      "math/gsm8k_easy": {
+        "n": 147,
+        "newly_correct": 20,
+        "regressed": 21,
+        "unchanged": 106,
+        "change_pp": -0.6802721088435374
+      }
+    },
+    "resamples": 20000,
+    "analysis_seed": 0,
+    "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+  }
+}
