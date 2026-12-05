@@ -113,6 +113,10 @@ def probes(output,run_dir):
     mbpp=MBPP(splits=('train','prompt','validation'))
     full_tests={doc_key(mbpp.get_example(i)):'\n'.join(row['test_list']) for i,row in enumerate(mbpp.rows)}
     if any(doc_key(p['conversation']) not in full_tests for p in code_groups['mbpp']):raise ValueError('Training-only MBPP test identity mismatch')
+    reference_checks={}
+    for p in code_groups['mbpp']:
+        key=doc_key(p['conversation']);code=extract_program(rl.message_text(p['conversation']['messages'][-1]['content']))
+        reference_checks[key]=bool(run_tests({'imports':''},code,full_tests[key],timeout=rl.CODE_TIMEOUT))
     heldout_docs=[held[i] for i in range(min(64,len(held)))];report={};raw=Path(output).with_suffix('.jsonl');raw.parent.mkdir(parents=True,exist_ok=True)
     heldout_identity=None;prompt_identities={};baseline={}
     with raw.open('x') as f,ThreadPoolExecutor(max_workers=8) as pool:
@@ -144,7 +148,7 @@ def probes(output,run_dir):
                 jobs=[(p,tok.decode(c)) for p,cs in zip(problems,completions) for c in cs]
                 values=list(pool.map(lambda x:rl.reward(*x),jobs));full=None
                 if group=='mbpp':
-                    full=list(pool.map(lambda x:float(run_tests({'imports':''},extract_program(x[1]),full_tests[doc_key(x[0]['conversation'])],timeout=rl.CODE_TIMEOUT)),jobs))
+                    full=list(pool.map(lambda x:float(run_tests({'imports':''},extract_program(x[1]),full_tests[doc_key(x[0]['conversation'])],timeout=rl.CODE_TIMEOUT)) if reference_checks[doc_key(x[0]['conversation'])] else None,jobs))
                 rows=[]
                 for i,(p,cs) in enumerate(zip(problems,completions)):
                     rewards=values[i*16:(i+1)*16];row=dict(model=label,group=group,id=p['id'],problem_key=doc_key(p['conversation']),
@@ -153,7 +157,7 @@ def probes(output,run_dir):
                         capped_samples=sum(len(c)>=256 for c in cs),no_number=sum(extract_math_answer(t) is None for t in texts),
                         calculator_samples=sum('<|python_start|>' in t for t in texts),unique_completions=len(set(texts)),
                         repeated_token_run_samples=sum(any(t.count(word)>30 for word in set(t.split()) if len(word)>1) for t in texts))
-                    if full is not None:row['all_source_tests_successes']=int(sum(full[i*16:(i+1)*16]))
+                    if full is not None:row['all_source_tests_successes']=int(sum(full[i*16:(i+1)*16])) if full[i*16] is not None else None
                     rows.append(row);f.write(json.dumps(dict(**row,rewards=rewards,all_source_test_rewards=None if full is None else full[i*16:(i+1)*16],completions=texts))+'\n');f.flush()
                 model_report[group]=dict(problems=len(rows),prompt_sha256=identity,sample_reward_mean=sum(r['successes'] for r in rows)/(16*len(rows)),
                     mixed_groups=sum(r['mixed'] for r in rows),all_zero_groups=sum(r['all_zero'] for r in rows),all_one_groups=sum(r['all_one'] for r in rows),
@@ -161,7 +165,10 @@ def probes(output,run_dir):
                     mean_unique_completions=sum(r['unique_completions'] for r in rows)/len(rows),
                     no_number_fraction=sum(r['no_number'] for r in rows)/(16*len(rows)),calculator_fraction=sum(r['calculator_samples'] for r in rows)/(16*len(rows)),
                     repetition_fraction=sum(r['repeated_token_run_samples'] for r in rows)/(16*len(rows)))
-                if full is not None:model_report[group]['all_source_tests_reward_mean']=sum(r['all_source_tests_successes'] for r in rows)/(16*len(rows))
+                if full is not None:
+                    checked=[r for r in rows if r['all_source_tests_successes'] is not None]
+                    model_report[group]['all_source_tests_reference_checkable_problems']=len(checked)
+                    model_report[group]['all_source_tests_reward_mean']=sum(r['all_source_tests_successes'] for r in checked)/(16*len(checked)) if checked else None
                 print(label,group,json.dumps(model_report[group]),flush=True)
             losses=0.;targets=0;batchhash=hashlib.sha256()
             with torch.inference_mode():
