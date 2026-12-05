@@ -455,6 +455,6 @@
       "checkpoint_sha256": "eed87f928eb7ecea48cc8b02d8c31a3914ad6f382ef67c438bf3ff41d38bd9ae"
     }
   },
-  "source_sha256": "8e7f3649060bf73893325fc4a75972df111da5ca32987a75fe74beb643f10ba4",
-  "limits": "Native logs round rewards to3 decimals and cumulative counters to3 significant figures. Length/LR curves reconstructed from rounded counts; terminal averages use exact checkpoint ledger. Rolling windows use separate domain updates, not sparse zero-filled W&B series. Change points descriptive/posthoc. No new policy training."
+  "source_sha256": "4cddf0dc0bbaa0e3ce7a61ea2f14dd8d9a6ceba76b3e5854b99e847cc726d92c",
+  "limits": "Native logs round rewards to3 decimals and cumulative counters to3 significant figures. LR curves use rounded counts; checkpoint-interval sequence lengths and terminal averages use exact checkpoint ledgers. Rolling windows use separate domain updates, not sparse zero-filled W&B series. Change points descriptive/posthoc. No new policy training."
 }

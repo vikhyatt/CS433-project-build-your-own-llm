@@ -1,0 +1,626 @@
+{
+  "version": 1,
+  "id": "20261205-vagrawal-rl-collapse-01-diagnostic-a02",
+  "recipe": {
+    "version": 1,
+    "owner": "vagrawal",
+    "track": "smoke",
+    "control": "20261203-vagrawal-coverage768-01-sft-a01",
+    "hypothesis": "Read-only explanation of reward collapse, fixed-prompt source probes, exact prior SFT exposure/math sampler replay, requested hybrid500 official diagnostic. Original selected final results unchanged.",
+    "changes": [
+      "No policy/optimizer updates; no generated SFT data or modified protected files, native problem pools/rewards/sampling. Extra MBPP diagnostic tests from allowed training splits only, never validation-suite tests.",
+      "OneGPU/8CPU cs-433/l40s/academic, pinned environment reused without install. Hash-pinned saved weights/data/tokenizer. No new policy training; inferred stops and source tests are diagnostics, not changed evaluation.",
+      "Exposure replay uses original native SFT packing up to768 and original seeded math ProblemStream; no fabricated per-problem historical rewards. Extra heldout/source probes do not choose training data or replace original final checkpoints."
+    ],
+    "selection_rule": "All original final selections stay fixed; hybrid500 and other intermediate scores diagnostic only, requested retrospectively. Record every result, drift and failure. Independent scientific review pending.",
+    "inputs": [
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/tokenizer",
+        "destination": "tokenizer",
+        "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage768-01-sft-a01/base/chatsft_checkpoints/20261203-vagrawal-coverage768-01-sft-a01/model_000768.pt",
+        "destination": "models/control/model_000768.pt",
+        "sha256": "369eb9e06b019da3dc43f66d2a4f7b07a9967f85ed1834249e8c4dd010d392e1",
+        "producer_run": "20261203-vagrawal-coverage768-01-sft-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage768-01-sft-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage768-01-sft-a01/base/chatsft_checkpoints/20261203-vagrawal-coverage768-01-sft-a01/meta_000768.json",
+        "destination": "models/control/meta_000768.json",
+        "sha256": "31bb2154b701e53e1b6a4d3ab1d1cfe6b5a4a1fa7f947670ce30364b578406e1",
+        "producer_run": "20261203-vagrawal-coverage768-01-sft-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage768-01-sft-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-math50-01-integration-a01/base/chatrl_checkpoints/20261205-vagrawal-rl-math50-01-integration-a01/model_000300.pt",
+        "destination": "models/m300/model_000300.pt",
+        "sha256": "1f24afbd70438e735d6dad11ca330e428652a12c29448226362420cd1d7000d6",
+        "producer_run": "20261205-vagrawal-rl-math50-01-integration-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-math50-01-integration-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-math50-01-integration-a01/base/chatrl_checkpoints/20261205-vagrawal-rl-math50-01-integration-a01/meta_000300.json",
+        "destination": "models/m300/meta_000300.json",
+        "sha256": "4dbaa1cd1cc3b2c31c259e9bd43605d9e1efd97af822f20d6a8d2b38dce3962b",
+        "producer_run": "20261205-vagrawal-rl-math50-01-integration-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-math50-01-integration-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-math50-01-integration-a01/base/chatrl_checkpoints/20261205-vagrawal-rl-math50-01-integration-a01/model_000400.pt",
+        "destination": "models/m400/model_000400.pt",
+        "sha256": "6c3197e13c78cdabb64e2a4e5f4e720ba1c5e8a064b7a692662c685899220797",
+        "producer_run": "20261205-vagrawal-rl-math50-01-integration-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-math50-01-integration-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-math50-01-integration-a01/base/chatrl_checkpoints/20261205-vagrawal-rl-math50-01-integration-a01/meta_000400.json",
+        "destination": "models/m400/meta_000400.json",
+        "sha256": "bd8e569b114ff7650cbcfc1dec28163f4d7a804c9c5829c4a79a88e61a26aa96",
+        "producer_run": "20261205-vagrawal-rl-math50-01-integration-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-math50-01-integration-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-math50-01-integration-a01/base/chatrl_checkpoints/20261205-vagrawal-rl-math50-01-integration-a01/model_000500.pt",
+        "destination": "models/m500/model_000500.pt",
+        "sha256": "c6b153bda0256c9d13d64d217f85184bea7f72fca143a3454d0bc2ce93331b5a",
+        "producer_run": "20261205-vagrawal-rl-math50-01-integration-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-math50-01-integration-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-math50-01-integration-a01/base/chatrl_checkpoints/20261205-vagrawal-rl-math50-01-integration-a01/meta_000500.json",
+        "destination": "models/m500/meta_000500.json",
+        "sha256": "8bd626ead4ac63fbbdc5bf3de821cfbe0db2464bdfb6731717e65c0cdd258c01",
+        "producer_run": "20261205-vagrawal-rl-math50-01-integration-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-math50-01-integration-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-math50-01-integration-a01/base/chatrl_checkpoints/20261205-vagrawal-rl-math50-01-integration-a01/model_000823.pt",
+        "destination": "models/mfinal/model_000823.pt",
+        "sha256": "7906aaabc3a99076a93b6dcb3fe866b7c4aa3e862251418e3ddbd5156ea04f19",
+        "producer_run": "20261205-vagrawal-rl-math50-01-integration-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-math50-01-integration-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-math50-01-integration-a01/base/chatrl_checkpoints/20261205-vagrawal-rl-math50-01-integration-a01/meta_000823.json",
+        "destination": "models/mfinal/meta_000823.json",
+        "sha256": "0c77e5a0dbc2632e2c7a44c98171ed2096ab4020f5d6cbab8ac4fb7ddc539fae",
+        "producer_run": "20261205-vagrawal-rl-math50-01-integration-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-math50-01-integration-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-hybrid50-01-integration-a01/base/chatrl_checkpoints/20261205-vagrawal-rl-hybrid50-01-integration-a01/model_000100.pt",
+        "destination": "models/h100/model_000100.pt",
+        "sha256": "1bb7f1185dd3673e7649d2d8c8c5ee7e42d91b0a5892788ed353cb1752a3c607",
+        "producer_run": "20261205-vagrawal-rl-hybrid50-01-integration-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-hybrid50-01-integration-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-hybrid50-01-integration-a01/base/chatrl_checkpoints/20261205-vagrawal-rl-hybrid50-01-integration-a01/meta_000100.json",
+        "destination": "models/h100/meta_000100.json",
+        "sha256": "62a5a03409ebcaddbb2ec40a877b6aa859981200106a1bb4d49a341ee02daf76",
+        "producer_run": "20261205-vagrawal-rl-hybrid50-01-integration-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-hybrid50-01-integration-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-hybrid50-01-integration-a01/base/chatrl_checkpoints/20261205-vagrawal-rl-hybrid50-01-integration-a01/model_000300.pt",
+        "destination": "models/h300/model_000300.pt",
+        "sha256": "ecea70e5ce8bba9c70208b9e4592ba52a2444ac10eeafeec2fdf13e3bae438d9",
+        "producer_run": "20261205-vagrawal-rl-hybrid50-01-integration-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-hybrid50-01-integration-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-hybrid50-01-integration-a01/base/chatrl_checkpoints/20261205-vagrawal-rl-hybrid50-01-integration-a01/meta_000300.json",
+        "destination": "models/h300/meta_000300.json",
+        "sha256": "ef32fb263ed17c188a3ea3d060df8286dc6a032546aa9d499fd20bac464acdd2",
+        "producer_run": "20261205-vagrawal-rl-hybrid50-01-integration-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-hybrid50-01-integration-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-hybrid50-01-integration-a01/base/chatrl_checkpoints/20261205-vagrawal-rl-hybrid50-01-integration-a01/model_000500.pt",
+        "destination": "models/h500/model_000500.pt",
+        "sha256": "1851d87d05f9c91ab76dd46eda2f521ba1e1d57f497e366ad615e05c9771035c",
+        "producer_run": "20261205-vagrawal-rl-hybrid50-01-integration-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-hybrid50-01-integration-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-hybrid50-01-integration-a01/base/chatrl_checkpoints/20261205-vagrawal-rl-hybrid50-01-integration-a01/meta_000500.json",
+        "destination": "models/h500/meta_000500.json",
+        "sha256": "983fb46597794176f0b4805052422655d7483000537be5c7a1b767e865757a34",
+        "producer_run": "20261205-vagrawal-rl-hybrid50-01-integration-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-hybrid50-01-integration-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-hybrid50-01-integration-a01/base/chatrl_checkpoints/20261205-vagrawal-rl-hybrid50-01-integration-a01/model_000700.pt",
+        "destination": "models/h700/model_000700.pt",
+        "sha256": "8137c4f9980039b78e65b4fd7882c50df90234ced761ec4af666679d8e786d8a",
+        "producer_run": "20261205-vagrawal-rl-hybrid50-01-integration-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-hybrid50-01-integration-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-hybrid50-01-integration-a01/base/chatrl_checkpoints/20261205-vagrawal-rl-hybrid50-01-integration-a01/meta_000700.json",
+        "destination": "models/h700/meta_000700.json",
+        "sha256": "a35701a4de2e6becac2fc424f519664229c2e8e6e74a2d1d624d58f14391e781",
+        "producer_run": "20261205-vagrawal-rl-hybrid50-01-integration-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-hybrid50-01-integration-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-hybrid50-01-integration-a01/base/chatrl_checkpoints/20261205-vagrawal-rl-hybrid50-01-integration-a01/model_001135.pt",
+        "destination": "models/hfinal/model_001135.pt",
+        "sha256": "4a2f7262b715751753e0090e1ca5ede4117cc3466dae387ab276a45eb5d4e85f",
+        "producer_run": "20261205-vagrawal-rl-hybrid50-01-integration-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-hybrid50-01-integration-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-hybrid50-01-integration-a01/base/chatrl_checkpoints/20261205-vagrawal-rl-hybrid50-01-integration-a01/meta_001135.json",
+        "destination": "models/hfinal/meta_001135.json",
+        "sha256": "b03bff428666c555e455a8d211493451d0166f22afc01f4396d64d2dca9d95ea",
+        "producer_run": "20261205-vagrawal-rl-hybrid50-01-integration-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-hybrid50-01-integration-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/data/sft/gsm8k_full",
+        "destination": "data/sft/gsm8k_full",
+        "sha256": "97e9305643261d32af0a7197d8d4065b9ba1869814e269d1b4874dcadffb22fb",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/data/sft/mbpp_full",
+        "destination": "data/sft/mbpp_full",
+        "sha256": "198077061d2e19d706d2657ee182cf9c8ea0cd3d71d12aa287e3fc52ef15e523",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/data/sft/tinygsm_full",
+        "destination": "data/sft/tinygsm_full",
+        "sha256": "2adbf7c08743e394001b3f78ebbfd15d8b83169938f94baa0acdc2d5760ede64",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/data/sft/metamathqa_full",
+        "destination": "data/sft/metamathqa_full",
+        "sha256": "5300623aef34130c258374643a96a713c971414fd42249471e8f32a3895255e8",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/data/sft/magicoder_full",
+        "destination": "data/sft/magicoder_full",
+        "sha256": "11659b873866093d3bbd1800084bbf56c867af3065f496fd8da85744109b5d4e",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/data/sft/smoltalk_full",
+        "destination": "data/sft/smoltalk_full",
+        "sha256": "c6dc7696b94d692a88062d1a460a1e689f3a8e72523a763284f85f8645ef0bfb",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rlreadiness-01-diagnostic-a01/base/data/rl/gsm8k",
+        "destination": "data/rl/gsm8k",
+        "sha256": "7a9fcc770dd5a377b389922f60d89c778bd4c89f57f8fcfe018fb7b677aaf02c",
+        "producer_run": "20261205-vagrawal-rlreadiness-01-diagnostic-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rlreadiness-01-diagnostic-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rlreadiness-01-diagnostic-a01/base/data/rl/tinygsm",
+        "destination": "data/rl/tinygsm",
+        "sha256": "07e3a0b419a4ff356d4a6d58c8d1706be5cfb9bb3b7c70e9959fafdd222a8a6d",
+        "producer_run": "20261205-vagrawal-rlreadiness-01-diagnostic-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rlreadiness-01-diagnostic-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rlreadiness-01-diagnostic-a01/base/data/rl/mbpp",
+        "destination": "data/rl/mbpp",
+        "sha256": "245bfe1335d590135b1242c36c9c9f5de5f778de8031ebecc3de27866b32cc66",
+        "producer_run": "20261205-vagrawal-rlreadiness-01-diagnostic-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rlreadiness-01-diagnostic-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/task_data/google-research-datasets--mbpp",
+        "destination": "task_data/google-research-datasets--mbpp",
+        "sha256": "788390a8d822d066f2c4e49af1bbc63e9e9cdcd595a254fc5d037a4b26f72f1e",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-math50-01-integration-a01/logs/rl.log",
+        "destination": "logs/math50/rl.log",
+        "sha256": "f8282937a9d585164bc14139d20b192cfc87d50316feb2cb8412b0a6b2ae2687",
+        "producer_run": "20261205-vagrawal-rl-math50-01-integration-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-math50-01-integration-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-hybrid50-01-integration-a01/logs/rl.log",
+        "destination": "logs/hybrid50/rl.log",
+        "sha256": "7ea0a797a520b12414b63ec28e251321ba0928175e22bc1c9e278634410cc38a",
+        "producer_run": "20261205-vagrawal-rl-hybrid50-01-integration-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-hybrid50-01-integration-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-math50-01-integration-a01/metrics/final_outputs.jsonl",
+        "destination": "references/mfinal/final_outputs.jsonl",
+        "sha256": "0c4600a13699161a8f6476057434d0dae57da3a97e4d7f67f80c06ff3182acec",
+        "producer_run": "20261205-vagrawal-rl-math50-01-integration-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-math50-01-integration-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-hybrid50-01-integration-a01/metrics/final_outputs.jsonl",
+        "destination": "references/hfinal/final_outputs.jsonl",
+        "sha256": "15e15ef2e8ea52b3f6225a10af6fd169d2ae4ebc6f9023b11059ac78f89725d1",
+        "producer_run": "20261205-vagrawal-rl-hybrid50-01-integration-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-hybrid50-01-integration-a01"
+      }
+    ],
+    "stages": [
+      {
+        "name": "admission",
+        "module": "scripts.research_diagnostics",
+        "distributed": false,
+        "args": [
+          "admit",
+          "--run-dir={run_dir}"
+        ]
+      },
+      {
+        "name": "inference-smoke",
+        "module": "scripts.evaluate",
+        "distributed": false,
+        "args": [
+          "--model={base_dir}/models/control:768",
+          "--max-problems=2",
+          "--batch-size=256",
+          "--device-type=cuda",
+          "--output={run_dir}/metrics/inference_smoke.json"
+        ]
+      },
+      {
+        "name": "official-h500",
+        "module": "scripts.capture_eval",
+        "distributed": false,
+        "args": [
+          "--model={base_dir}/models/h500:500",
+          "--stem={run_dir}/metrics/h500"
+        ]
+      },
+      {
+        "name": "exact-exposure-replay",
+        "module": "scripts.rl_collapse_probe",
+        "distributed": false,
+        "args": [
+          "exposure",
+          "--run-dir={run_dir}"
+        ]
+      },
+      {
+        "name": "official-m300",
+        "module": "scripts.capture_eval",
+        "distributed": false,
+        "args": [
+          "--model={base_dir}/models/m300:300",
+          "--stem={run_dir}/metrics/m300"
+        ]
+      },
+      {
+        "name": "official-m400",
+        "module": "scripts.capture_eval",
+        "distributed": false,
+        "args": [
+          "--model={base_dir}/models/m400:400",
+          "--stem={run_dir}/metrics/m400"
+        ]
+      },
+      {
+        "name": "official-mfinal",
+        "module": "scripts.capture_eval",
+        "distributed": false,
+        "args": [
+          "--model={base_dir}/models/mfinal:823",
+          "--stem={run_dir}/metrics/mfinal",
+          "--reference={base_dir}/references/mfinal/final_outputs.jsonl"
+        ]
+      },
+      {
+        "name": "official-hfinal",
+        "module": "scripts.capture_eval",
+        "distributed": false,
+        "args": [
+          "--model={base_dir}/models/hfinal:1135",
+          "--stem={run_dir}/metrics/hfinal",
+          "--reference={base_dir}/references/hfinal/final_outputs.jsonl"
+        ]
+      },
+      {
+        "name": "fixed-prompt-probes",
+        "module": "scripts.rl_collapse_probe",
+        "distributed": false,
+        "args": [
+          "probes",
+          "--run-dir={run_dir}",
+          "--out={run_dir}/metrics/fixed_probes.json"
+        ]
+      }
+    ]
+  },
+  "commands": [
+    {
+      "name": "admission",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.research_diagnostics",
+        "admit",
+        "--run-dir=/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-collapse-01-diagnostic-a02"
+      ]
+    },
+    {
+      "name": "inference-smoke",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.evaluate",
+        "--model=/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-collapse-01-diagnostic-a02/base/models/control:768",
+        "--max-problems=2",
+        "--batch-size=256",
+        "--device-type=cuda",
+        "--output=/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-collapse-01-diagnostic-a02/metrics/inference_smoke.json"
+      ]
+    },
+    {
+      "name": "official-h500",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.capture_eval",
+        "--model=/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-collapse-01-diagnostic-a02/base/models/h500:500",
+        "--stem=/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-collapse-01-diagnostic-a02/metrics/h500"
+      ]
+    },
+    {
+      "name": "exact-exposure-replay",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.rl_collapse_probe",
+        "exposure",
+        "--run-dir=/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-collapse-01-diagnostic-a02"
+      ]
+    },
+    {
+      "name": "official-m300",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.capture_eval",
+        "--model=/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-collapse-01-diagnostic-a02/base/models/m300:300",
+        "--stem=/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-collapse-01-diagnostic-a02/metrics/m300"
+      ]
+    },
+    {
+      "name": "official-m400",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.capture_eval",
+        "--model=/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-collapse-01-diagnostic-a02/base/models/m400:400",
+        "--stem=/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-collapse-01-diagnostic-a02/metrics/m400"
+      ]
+    },
+    {
+      "name": "official-mfinal",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.capture_eval",
+        "--model=/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-collapse-01-diagnostic-a02/base/models/mfinal:823",
+        "--stem=/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-collapse-01-diagnostic-a02/metrics/mfinal",
+        "--reference=/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-collapse-01-diagnostic-a02/base/references/mfinal/final_outputs.jsonl"
+      ]
+    },
+    {
+      "name": "official-hfinal",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.capture_eval",
+        "--model=/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-collapse-01-diagnostic-a02/base/models/hfinal:1135",
+        "--stem=/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-collapse-01-diagnostic-a02/metrics/hfinal",
+        "--reference=/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-collapse-01-diagnostic-a02/base/references/hfinal/final_outputs.jsonl"
+      ]
+    },
+    {
+      "name": "fixed-prompt-probes",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.rl_collapse_probe",
+        "probes",
+        "--run-dir=/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-collapse-01-diagnostic-a02",
+        "--out=/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-collapse-01-diagnostic-a02/metrics/fixed_probes.json"
+      ]
+    }
+  ],
+  "commit": "23a1ae7bbd926f7dc872d2f79257056b00d3400e",
+  "started_at": "2026-12-05T14:54:44+00:00",
+  "status": "executed",
+  "python": "3.10.21 (main, Sep 29 2026, 14:59:52) [Clang 22.1.3 ]",
+  "executable": "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+  "platform": "Linux-5.14.0-427.42.1.el9_4.x86_64-x86_64-with-glibc2.34",
+  "host": "kl007",
+  "nproc": 1,
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "WANDB_MODE": "online",
+    "WANDB_RUN_GROUP": "20261205-vagrawal-rl-collapse-01-diagnostic-a02",
+    "WANDB_DIR": "/home/vagrawal/cs433-llm/telemetry/20261205-vagrawal-rl-collapse-01-diagnostic-a02",
+    "SLURM_JOB_ID": "5211596",
+    "SLURM_JOB_NODELIST": "kl007",
+    "SLURM_JOB_ACCOUNT": "cs-433",
+    "SLURM_JOB_PARTITION": "l40s",
+    "SLURM_CPUS_PER_TASK": "8",
+    "SLURM_JOB_QOS": "academic",
+    "PYTHONUNBUFFERED": "1",
+    "HF_HOME": "/scratch/vagrawal/cs433-llm/cache/huggingface",
+    "UV_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/uv",
+    "UV_PROJECT_ENVIRONMENT": "/home/vagrawal/cs433-llm/environment/.venv",
+    "KUMA_HOME_ROOT": "/home/vagrawal/cs433-llm",
+    "KUMA_RUN_ROOT": "/scratch/vagrawal/cs433-llm",
+    "KUMA_ARCHIVE_ROOT": "/scratch/vagrawal/cs433-llm/archives",
+    "KUMA_ARCHIVE_POLICY": "scratch",
+    "KUMA_QUOTA_SNAPSHOT": "/home/vagrawal/cs433-llm/storage/home-quota.json",
+    "TORCHINDUCTOR_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/torchinductor",
+    "TRITON_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/triton",
+    "CUDA_CACHE_PATH": "/scratch/vagrawal/cs433-llm/cache/cuda",
+    "XDG_CACHE_HOME": "/scratch/vagrawal/cs433-llm/cache/xdg",
+    "WANDB_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/wandb",
+    "WANDB_DATA_DIR": "/scratch/vagrawal/cs433-llm/cache/wandb-data",
+    "TMPDIR": "/scratch/vagrawal/cs433-llm/tmp",
+    "UV_LINK_MODE": "copy"
+  },
+  "base_dir": "/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-collapse-01-diagnostic-a02/base",
+  "stages": [
+    {
+      "name": "admission",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.research_diagnostics",
+        "admit",
+        "--run-dir=/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-collapse-01-diagnostic-a02"
+      ],
+      "started_at": "2026-12-05T14:55:52+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-05T14:55:54+00:00",
+      "seconds": 2.157693858258426
+    },
+    {
+      "name": "inference-smoke",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.evaluate",
+        "--model=/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-collapse-01-diagnostic-a02/base/models/control:768",
+        "--max-problems=2",
+        "--batch-size=256",
+        "--device-type=cuda",
+        "--output=/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-collapse-01-diagnostic-a02/metrics/inference_smoke.json"
+      ],
+      "started_at": "2026-12-05T14:55:54+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-05T14:56:12+00:00",
+      "seconds": 18.032043523155153
+    },
+    {
+      "name": "official-h500",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.capture_eval",
+        "--model=/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-collapse-01-diagnostic-a02/base/models/h500:500",
+        "--stem=/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-collapse-01-diagnostic-a02/metrics/h500"
+      ],
+      "started_at": "2026-12-05T14:56:12+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-05T14:56:47+00:00",
+      "seconds": 34.590671501122415
+    },
+    {
+      "name": "exact-exposure-replay",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.rl_collapse_probe",
+        "exposure",
+        "--run-dir=/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-collapse-01-diagnostic-a02"
+      ],
+      "started_at": "2026-12-05T14:56:47+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-05T15:06:25+00:00",
+      "seconds": 578.4034285219386
+    },
+    {
+      "name": "official-m300",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.capture_eval",
+        "--model=/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-collapse-01-diagnostic-a02/base/models/m300:300",
+        "--stem=/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-collapse-01-diagnostic-a02/metrics/m300"
+      ],
+      "started_at": "2026-12-05T15:06:25+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-05T15:06:57+00:00",
+      "seconds": 31.322860298212618
+    },
+    {
+      "name": "official-m400",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.capture_eval",
+        "--model=/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-collapse-01-diagnostic-a02/base/models/m400:400",
+        "--stem=/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-collapse-01-diagnostic-a02/metrics/m400"
+      ],
+      "started_at": "2026-12-05T15:06:57+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-05T15:07:32+00:00",
+      "seconds": 35.38550863601267
+    },
+    {
+      "name": "official-mfinal",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.capture_eval",
+        "--model=/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-collapse-01-diagnostic-a02/base/models/mfinal:823",
+        "--stem=/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-collapse-01-diagnostic-a02/metrics/mfinal",
+        "--reference=/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-collapse-01-diagnostic-a02/base/references/mfinal/final_outputs.jsonl"
+      ],
+      "started_at": "2026-12-05T15:07:32+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-05T15:08:40+00:00",
+      "seconds": 68.49543485185131
+    },
+    {
+      "name": "official-hfinal",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.capture_eval",
+        "--model=/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-collapse-01-diagnostic-a02/base/models/hfinal:1135",
+        "--stem=/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-collapse-01-diagnostic-a02/metrics/hfinal",
+        "--reference=/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-collapse-01-diagnostic-a02/base/references/hfinal/final_outputs.jsonl"
+      ],
+      "started_at": "2026-12-05T15:08:40+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-05T15:09:15+00:00",
+      "seconds": 34.60408927174285
+    },
+    {
+      "name": "fixed-prompt-probes",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.rl_collapse_probe",
+        "probes",
+        "--run-dir=/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-collapse-01-diagnostic-a02",
+        "--out=/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-collapse-01-diagnostic-a02/metrics/fixed_probes.json"
+      ],
+      "started_at": "2026-12-05T15:09:15+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-05T15:12:21+00:00",
+      "seconds": 186.0337860910222
+    }
+  ],
+  "finished_at": "2026-12-05T15:12:22+00:00"
+}

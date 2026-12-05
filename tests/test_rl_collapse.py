@@ -6,9 +6,20 @@ from scripts.analyze_rl_curves import parse,rolling
 from scripts.capture_eval import alignment_report
 from scripts.rl_collapse_probe import exposure_class,SPEC
 from scripts.sft_followup_study import assert_native_sources
+from scripts.audit_rl_visible_answers import inspect_code
 
 
 class CollapseTests(unittest.TestCase):
+    def test_literal_shortcut_audit_distinguishes_general_code(self):
+        visible=['assert f([1, 2]) == 2']
+        shortcut=inspect_code('def f(xs):\n return 2','f',visible)
+        self.assertTrue(shortcut['literal_matches_visible_expected'])
+        self.assertTrue(shortcut['ignores_all_arguments'])
+        general=inspect_code('def f(xs):\n return len(xs)','f',visible)
+        self.assertFalse(general['direct_literal_return'])
+        self.assertFalse(general['ignores_all_arguments'])
+        self.assertFalse(inspect_code('def f(:','f',visible)['syntax_valid'])
+
     def test_log_steps_and_domain_updates_preserve_sparse_domains(self):
         text='Step 1 | math | mean reward 0.500 | math 5e+04/5e+07 code 0/0 tokens | 4s\nStep 2 | code | mean reward 0.250 | math 5e+04/5e+07 code 4e+04/5e+07 tokens | 10s\n'
         rows=parse(text);self.assertEqual(rows[1]['domain_update'],1)

@@ -1,0 +1,86 @@
+{
+  "collected_at_utc": "2026-12-05T15:14:44.389565+00:00",
+  "run_id": "20261205-vagrawal-rl-collapse-01-diagnostic-a02",
+  "artifact_index_sha256": "96c8a55b1303e4bf042b6a59712dcab0f2f61cb9a7f0cb11ec6e0da115b2642b",
+  "archive": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rl-collapse-01-diagnostic-a02",
+  "compact": "/home/vagrawal/cs433-llm/records/20261205-vagrawal-rl-collapse-01-diagnostic-a02",
+  "verified_metrics_and_log_files": 34,
+  "verified_compact_files": 41,
+  "sacct": "JobID|State|ExitCode|Submit|Start|End|Elapsed|AllocTRES\n5211593|FAILED|1:0|2026-12-05T15:53:56|2026-12-05T15:53:56|2026-12-05T15:54:10|00:00:14|billing=2141,cpu=8,energy=46046,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=47200M,node=1\n5211596|COMPLETED|0:0|2026-12-05T15:54:39|2026-12-05T15:54:41|2026-12-05T16:14:03|00:19:22|billing=2141,cpu=8,energy=2608980,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=47200M,node=1\n",
+  "preflight_failure": {
+    "job_id": 5211593,
+    "attempt": "20261205-vagrawal-rl-collapse-01-diagnostic-a01",
+    "exit_code": 1,
+    "reason": "Expired frontend home quota snapshot; recorder never started; no model inference or updates.",
+    "stderr_uri": "file:///home/vagrawal/cs433-llm/slurm/llm-rl-diagnose-5211593.err",
+    "stderr_sha256": "e79ed440a7785d55588396c418bc1cd4528f60530230e36adb4cb8121885d6d8"
+  },
+  "new_policy_updates": 0,
+  "package_sha256": "8beffc36920cc75a9dd6dd0e2a5691ffb5b93340b0910f392fbf6c9b94202948",
+  "package_uri": "file:///home/vagrawal/cs433-llm/launches/rl-collapse-diagnostic-evidence-20261205-a02.tgz",
+  "locally_verified_indexed_files": 75,
+  "imported_model_metadata_identities": {
+    "control": {
+      "run_id": "20261203-vagrawal-coverage768-01-sft-a01",
+      "step": 768,
+      "model_sha256": "872f66f7ce9237d0447ee30771ca37fc8b238ab1a25f958defbc2bd9dc52953b",
+      "meta_sha256": "cedd12a1db35597ff732ea5d0e1032e421a361e5a6a58d964e0090b17a3f6ea7"
+    },
+    "m300": {
+      "run_id": "20261205-vagrawal-rl-math50-01-integration-a01",
+      "step": 300,
+      "model_sha256": "7fc3e942ce202e8b86cbb48e05ef939f1838f21b6537aefc8b1055cbe050dbff",
+      "meta_sha256": "48bc264b3caf7035786065d200c9a952ebbb36e82639c75c5bc53056bf85a3a2"
+    },
+    "m400": {
+      "run_id": "20261205-vagrawal-rl-math50-01-integration-a01",
+      "step": 400,
+      "model_sha256": "223cd339e5d5d3832ed865b3ade33985642069284815b87997727961342c5a16",
+      "meta_sha256": "3810617e795a39d69eeec54e0d7a69de48c628a751d73a1512c4e4ce59b41981"
+    },
+    "m500": {
+      "run_id": "20261205-vagrawal-rl-math50-01-integration-a01",
+      "step": 500,
+      "model_sha256": "c64972097e3df631f1a3cb204772caf7faee63fb7c1e28fe8e3a6745a5507775",
+      "meta_sha256": "dff6e606af5175bb91e0a311c926723e705352aea76e1a6718632a6bf0f069ae"
+    },
+    "mfinal": {
+      "run_id": "20261205-vagrawal-rl-math50-01-integration-a01",
+      "step": 823,
+      "model_sha256": "52e0d9609ff25cdb30c622750ac7fb9c7cadabb0650d782f7adf3c5f6ea3bcaa",
+      "meta_sha256": "4500952c81fa00add8163b53642c6b31ab78d46c043bc9eed9ee18b587409d86"
+    },
+    "h100": {
+      "run_id": "20261205-vagrawal-rl-hybrid50-01-integration-a01",
+      "step": 100,
+      "model_sha256": "83726b0d561f7e30d6d2eab6a35571acccd1df0d2c800d1b92568f885064aedc",
+      "meta_sha256": "d50808a714b653f84338563e810692a50ed8938b6cf24e5349197d8d23822cad"
+    },
+    "h300": {
+      "run_id": "20261205-vagrawal-rl-hybrid50-01-integration-a01",
+      "step": 300,
+      "model_sha256": "d212ff6fb82052e38b27ff65ad07ab21fabdcb952f9fa2de62b32b07bf9fda52",
+      "meta_sha256": "987aa4b47a7239056a8cd942bf080055b62ea55912213445cc664195276d1bfa"
+    },
+    "h500": {
+      "run_id": "20261205-vagrawal-rl-hybrid50-01-integration-a01",
+      "step": 500,
+      "model_sha256": "700a4ce9cc6b5113c5d874fed3a6fe696577849d25e022566aa21e1e89f8e2f1",
+      "meta_sha256": "262fd0daabfe949d4e44e100ab1f6dcfdcf446c9f924b311a6b574e0ba515741"
+    },
+    "h700": {
+      "run_id": "20261205-vagrawal-rl-hybrid50-01-integration-a01",
+      "step": 700,
+      "model_sha256": "21434342ccc33e265822912e733401ca413af7f7f01d3215e8ed29a4a0bda670",
+      "meta_sha256": "48cd787f3e27b5ddb772bbfd0bbbccdc11a484051f690e94983c2851fe554a4d"
+    },
+    "hfinal": {
+      "run_id": "20261205-vagrawal-rl-hybrid50-01-integration-a01",
+      "step": 1135,
+      "model_sha256": "eed87f928eb7ecea48cc8b02d8c31a3914ad6f382ef67c438bf3ff41d38bd9ae",
+      "meta_sha256": "cae187e93124ba3fa7c1208d379a0f42f2de8b2d5e93e1125004664425c5ad3e"
+    }
+  },
+  "all_imported_models_reconcile_with_producer_indexes": true,
+  "complete_control_ledger_prefix_preserved": true
+}

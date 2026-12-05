@@ -19,6 +19,11 @@ requested intermediate checkpoint study does not replace this original final.
 
 Archive anchors, compact indexed files, raw outputs/logs and selected raw
 weight/index identity reconcile. Actual binary weights verified on Kuma, not
-downloaded locally; pending probe checks finite weights and decoder behavior.
+downloaded locally; completed read-only probes confirm finite weights and final decoder replay with zero output/correctness drift across638 problems.
 Scratch is temporary user-approved storage, not a durable backup. Independent
 scientific sign-off pending. [Diagnostic plan](../../analysis/20261205-rl-collapse/plan.md).
+
+Completed [collapse diagnostics](../../analysis/20261205-rl-collapse/report.md):
+all imported weight/meta identities and full parent ledger prefix reconcile;
+all10 weight sets finite. Original final score/selection unchanged. Independent
+scientific review remains pending.

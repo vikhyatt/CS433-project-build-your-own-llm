@@ -1,12 +1,14 @@
 # Shared experiment index
 
-Current cross-study view: **[all25 completed candidate designs](SUMMARY.md)**.
+Current cross-study view: **[all29 completed candidate designs](SUMMARY.md)**.
 Use [working reference v2](controls/working_reference_v2.json) for prospective
 comparisons: original40/20/10 base5176 + coverage-first SFT768,32.1548% overall.
 Original baseline and all failed attempts remain below; independent scientific
 review is pending. Older chronological progress notes are historical snapshots.
 
-Latest completed follow-ups: [duration and mixture results](studies/sft_followup_2026-12-03.md#completed-results).
+Latest analysis: [RL50M reward-collapse investigation](analysis/20261205-rl-collapse/report.md), including requested hybrid500 full official diagnostic. Original final selections retained.
+
+Earlier completed follow-ups: [duration and mixture results](studies/sft_followup_2026-12-03.md#completed-results).
 Coverage correction and all three follow-ups finished. The recovered old-pool
 [complete-Magicoder retry](records/20261202-vagrawal-codecomplete-01-sft-a05/review.md)
 scored25.0368%; it is not a full-fit test against the new32.15% control.
@@ -437,3 +439,32 @@ all638 official problems and artifact/ledger checks pass; quality losses retaine
 Requested hybrid500 evaluation and read-only collapse/novelty/source-reward study
 are diagnostics, not a replacement for published finals. See experiments/analysis/
 20261205-rl-collapse/plan.md and final-results.json. Scientific review pending.
+
+
+## RL50M diagnosis completed,2026-12-05
+
+[Report and plots](analysis/20261205-rl-collapse/report.md),
+[read-only attempt review](records/20261205-vagrawal-rl-collapse-01-diagnostic-a02/review.md).
+Job5211596 COMPLETED/0:0,19m22s; all9 stages pass,103 destination files verified,
+75 compact/raw hashes rechecked locally. No new policy updates or training FLOPs.
+Earlier5211593 failed on expired frontend quota metadata before recorder/inference;
+failed evidence retained, publisher refreshed for new a02. Independent review pending.
+
+Requested hybrid500 full638 diagnostic:23/56/143/2 correct
+(arithmetic/GSM/Python-math/MBPP),**30.8233%**,81.1921%B.
+Math300/400 diagnostics32.0152%/30.0210%; original50M finals remain
+math step 823: 5.3520% and hybrid step 1135: 27.6328%. Both final replays match all638 outputs and
+correctness decisions exactly; intermediate measurements do not add candidate
+designs or replace the preselected finals.
+
+Exact sampler replay rejects a sudden unseen-SFT-data switch:prior consumed
+fraction84–86%,epoch2 atglobal444(math)/936(hybrid),both after decline onset.
+Same-prompt probes confirm math policy deterioration; math-only cap fraction
+rises7.94% control→84.77% final. Hybrid500 native MBPP reward100% on fixed16
+training prompts but all-source-tests pass6.25%; all16 references pass those tests.
+Its official outputs88/91 direct visible-answer literal returns (final87/91),
+versus0/91 control. Code reward rise is largely a displayed-test shortcut, not
+established general Python improvement. All10 weight sets finite, full parent
+ledger/model/tokenizer identities reconcile; precise gradient/optimizer cause
+remains unmeasured. Fixed native algorithm/rewards protected and unchanged.
+Keep32.1548% SFT control; no new50M policy training or checkpoint promotion.

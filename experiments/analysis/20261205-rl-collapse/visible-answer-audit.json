@@ -1,0 +1,1137 @@
+{
+  "models": {
+    "control": {
+      "counts": {
+        "n": 91,
+        "correct": 13,
+        "syntax_valid": 88,
+        "required_function": 88
+      },
+      "examples": [],
+      "output_symptoms": {
+        "math/arithmetic": {
+          "n": 200,
+          "correct": 28,
+          "total_tokens": 17999,
+          "no_extracted_number": 0,
+          "repetition_heuristic": 0
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "correct": 49,
+          "total_tokens": 26697,
+          "no_extracted_number": 0,
+          "repetition_heuristic": 0
+        },
+        "code/python_math": {
+          "n": 200,
+          "correct": 134,
+          "total_tokens": 37978,
+          "repetition_heuristic": 1
+        },
+        "code/mbpp_easy": {
+          "n": 91,
+          "correct": 13,
+          "total_tokens": 15357,
+          "repetition_heuristic": 2
+        }
+      },
+      "output_sha256": "d43b9e5748e245f6d8258df460f98b4013c97f64b5cd0bc9ec9339734bb3f9d8"
+    },
+    "hybrid10": {
+      "counts": {
+        "n": 91,
+        "correct": 14,
+        "syntax_valid": 90,
+        "required_function": 90,
+        "ignores_all_arguments": 5,
+        "direct_literal_return": 4,
+        "literal_matches_visible_expected": 3
+      },
+      "examples": [
+        {
+          "id": "mbpp_easy/16",
+          "correct": false,
+          "program": "def text_lowercase_underscore(text):\n    return True"
+        },
+        {
+          "id": "mbpp_easy/470",
+          "correct": false,
+          "program": "def add_pairwise(test_tup):\n    return (6, 12, 15, 18)"
+        },
+        {
+          "id": "mbpp_easy/436",
+          "correct": false,
+          "program": "def neg_nos(nums):\n    return [-1, -6]"
+        }
+      ],
+      "output_symptoms": {
+        "math/arithmetic": {
+          "n": 200,
+          "correct": 25,
+          "total_tokens": 20724,
+          "no_extracted_number": 0,
+          "repetition_heuristic": 0
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "correct": 55,
+          "total_tokens": 23060,
+          "no_extracted_number": 0,
+          "repetition_heuristic": 0
+        },
+        "code/python_math": {
+          "n": 200,
+          "correct": 127,
+          "total_tokens": 36231,
+          "repetition_heuristic": 0
+        },
+        "code/mbpp_easy": {
+          "n": 91,
+          "correct": 14,
+          "total_tokens": 10306,
+          "repetition_heuristic": 1
+        }
+      },
+      "output_sha256": "56e171a39bbf512a03431d67e22ae315eacff14ed51fe0e98e9e8e44de60d60c"
+    },
+    "math10": {
+      "counts": {
+        "n": 91,
+        "correct": 11,
+        "syntax_valid": 89,
+        "required_function": 89
+      },
+      "examples": [],
+      "output_symptoms": {
+        "math/arithmetic": {
+          "n": 200,
+          "correct": 19,
+          "total_tokens": 17804,
+          "no_extracted_number": 0,
+          "repetition_heuristic": 0
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "correct": 54,
+          "total_tokens": 23297,
+          "no_extracted_number": 0,
+          "repetition_heuristic": 0
+        },
+        "code/python_math": {
+          "n": 200,
+          "correct": 137,
+          "total_tokens": 37242,
+          "repetition_heuristic": 0
+        },
+        "code/mbpp_easy": {
+          "n": 91,
+          "correct": 11,
+          "total_tokens": 14270,
+          "repetition_heuristic": 1
+        }
+      },
+      "output_sha256": "68a412bdd7d8b6c41fde6890f4cd97c74586530f0366936ca7d29f8afdbf798f"
+    },
+    "hybrid50": {
+      "counts": {
+        "n": 91,
+        "correct": 2,
+        "syntax_valid": 88,
+        "required_function": 87,
+        "ignores_all_arguments": 87,
+        "direct_literal_return": 87,
+        "literal_matches_visible_expected": 87
+      },
+      "examples": [
+        {
+          "id": "mbpp_easy/339",
+          "correct": true,
+          "program": "def find_Divisor(a, b):\n    return 2"
+        },
+        {
+          "id": "mbpp_easy/173",
+          "correct": false,
+          "program": "def remove_splchar(a):\n    return 'pythonprogram123'"
+        },
+        {
+          "id": "mbpp_easy/127",
+          "correct": false,
+          "program": "def multiply_int(a, b):\n    return 200"
+        },
+        {
+          "id": "mbpp_easy/37",
+          "correct": true,
+          "program": "def sort_mixed_list(a):\n    return [1, 10, 12, 19, 'blue', 'green', 'green', 'red', 'white']"
+        },
+        {
+          "id": "mbpp_easy/265",
+          "correct": false,
+          "program": "def list_split(lst, n):\n    return [['a', 'd', 'g', 'j', 'm'], ['b', 'e', 'h', 'k', 'n'], ['c', 'f', 'i', 'l']]"
+        },
+        {
+          "id": "mbpp_easy/298",
+          "correct": false,
+          "program": "def intersection_nested_lists(list1, list2):\n    return [[12], [7, 11], [1, 5, 8]]"
+        },
+        {
+          "id": "mbpp_easy/258",
+          "correct": false,
+          "program": "def count_odd(nums):\n    return 4"
+        },
+        {
+          "id": "mbpp_easy/499",
+          "correct": false,
+          "program": "def diameter_circle(a):\n    return 20"
+        },
+        {
+          "id": "mbpp_easy/197",
+          "correct": false,
+          "program": "def find_exponentio(a, b):\n    return (100000, 4096, 78125, 7776)"
+        },
+        {
+          "id": "mbpp_easy/479",
+          "correct": false,
+          "program": "def first_Digit(a):\n    return 1"
+        },
+        {
+          "id": "mbpp_easy/75",
+          "correct": false,
+          "program": "def find_tuples(tuples, k):\n    return [(6, 24, 12)]"
+        },
+        {
+          "id": "mbpp_easy/234",
+          "correct": false,
+          "program": "def volume_cube(a):\n    return 27"
+        },
+        {
+          "id": "mbpp_easy/356",
+          "correct": false,
+          "program": "def find_angle(a, b):\n    return 44"
+        },
+        {
+          "id": "mbpp_easy/240",
+          "correct": false,
+          "program": "def replace_list(a, b):\n    return [1, 3, 5, 7, 9, 2, 4, 6, 8]"
+        },
+        {
+          "id": "mbpp_easy/426",
+          "correct": false,
+          "program": "def filter_oddnumbers(a):\n    return [1,3,5,7,9]"
+        },
+        {
+          "id": "mbpp_easy/418",
+          "correct": false,
+          "program": "def Find_Max(lst):\n    return ['A', 'B', 'C']"
+        },
+        {
+          "id": "mbpp_easy/456",
+          "correct": false,
+          "program": "def reverse_string_list(values):\n    return ['deR', 'neerG', 'eulB', 'etihW', 'kcalB']"
+        },
+        {
+          "id": "mbpp_easy/116",
+          "correct": false,
+          "program": "def tuple_to_int(a):\n    return 123"
+        },
+        {
+          "id": "mbpp_easy/40",
+          "correct": false,
+          "program": "def freq_element(list1):\n    return({2: 3, 1: 2, 5: 2, 3: 1, 4: 1, 6: 1, 7: 1, 9: 1})"
+        },
+        {
+          "id": "mbpp_easy/435",
+          "correct": false,
+          "program": "def last_Digit(a):\n    return 3"
+        },
+        {
+          "id": "mbpp_easy/70",
+          "correct": false,
+          "program": "def get_equal(tup1):\n    return True"
+        },
+        {
+          "id": "mbpp_easy/72",
+          "correct": false,
+          "program": "def dif_Square(a):\n    return True"
+        },
+        {
+          "id": "mbpp_easy/15",
+          "correct": false,
+          "program": "def split_lowerstring(s):\n    return ['bC', 'd']"
+        },
+        {
+          "id": "mbpp_easy/201",
+          "correct": false,
+          "program": "def chkList(lst):\n    return True"
+        },
+        {
+          "id": "mbpp_easy/135",
+          "correct": false,
+          "program": "def hexagonal_num(a):\n    return 190"
+        },
+        {
+          "id": "mbpp_easy/66",
+          "correct": false,
+          "program": "def pos_count(nums):\n    return 2"
+        },
+        {
+          "id": "mbpp_easy/381",
+          "correct": false,
+          "program": "def index_on_inner_list(lst, index):\n    return [('Beau Turnbull', 94, 98), ('Brady Kent', 97, 96), ('Greyson Fulton', 98, 99), ('Wyatt Knott', 91, 94)]"
+        },
+        {
+          "id": "mbpp_easy/16",
+          "correct": false,
+          "program": "def text_lowercase_underscore(a):\n    return True"
+        },
+        {
+          "id": "mbpp_easy/470",
+          "correct": false,
+          "program": "def add_pairwise(tup):\n    return (6, 12, 15, 18)"
+        },
+        {
+          "id": "mbpp_easy/41",
+          "correct": false,
+          "program": "def filter_evennumbers(a):\n    return [2, 4, 6, 8, 10]"
+        },
+        {
+          "id": "mbpp_easy/330",
+          "correct": false,
+          "program": "def find_char(a):\n    return ['For', 'the', 'four', 'AKR', 'reddy']"
+        },
+        {
+          "id": "mbpp_easy/410",
+          "correct": false,
+          "program": "def min_val(arr):\n    return 2"
+        },
+        {
+          "id": "mbpp_easy/222",
+          "correct": false,
+          "program": "def check_type(tup):\n    return True"
+        },
+        {
+          "id": "mbpp_easy/496",
+          "correct": false,
+          "program": "def heap_queue_smallest(nums, k):\n    return [14, 22, 25]"
+        },
+        {
+          "id": "mbpp_easy/476",
+          "correct": false,
+          "program": "def big_sum(a):\n    return 4"
+        },
+        {
+          "id": "mbpp_easy/465",
+          "correct": false,
+          "program": "def drop_empty(d):\n    return {'c1': 'Red', 'c2': 'Green'}"
+        },
+        {
+          "id": "mbpp_easy/308",
+          "correct": false,
+          "program": "def large_product(list1, list2):\n    return [60, 54, 50]"
+        },
+        {
+          "id": "mbpp_easy/273",
+          "correct": false,
+          "program": "def substract_elements(a, b):\n    return (8, -1, -13)"
+        },
+        {
+          "id": "mbpp_easy/437",
+          "correct": false,
+          "program": "def remove_odd(s):\n    return \"yhn\""
+        },
+        {
+          "id": "mbpp_easy/484",
+          "correct": false,
+          "program": "def remove_matching_tuple(a, b):\n    return [('you', '?')]"
+        },
+        {
+          "id": "mbpp_easy/101",
+          "correct": false,
+          "program": "def kth_element(a, b):\n    return 3"
+        },
+        {
+          "id": "mbpp_easy/270",
+          "correct": false,
+          "program": "def sum_even_and_even_index(lst):\n    return 30"
+        },
+        {
+          "id": "mbpp_easy/253",
+          "correct": false,
+          "program": "def count_integer(lst):\n    return 2"
+        },
+        {
+          "id": "mbpp_easy/422",
+          "correct": false,
+          "program": "def find_Average_Of_Cube(a):\n    return 4.5"
+        },
+        {
+          "id": "mbpp_easy/414",
+          "correct": false,
+          "program": "def overlapping(arr, target):\n    return False"
+        },
+        {
+          "id": "mbpp_easy/366",
+          "correct": false,
+          "program": "def adjacent_num_product(nums):\n    return 30"
+        },
+        {
+          "id": "mbpp_easy/49",
+          "correct": false,
+          "program": "def specified_element(a, b):\n    return [1, 4, 7]"
+        },
+        {
+          "id": "mbpp_easy/62",
+          "correct": false,
+          "program": "def smallest_num(nums):\n    return 1"
+        },
+        {
+          "id": "mbpp_easy/257",
+          "correct": false,
+          "program": "def swap_numbers(a, b):\n    return (20,10)"
+        },
+        {
+          "id": "mbpp_easy/490",
+          "correct": false,
+          "program": "def extract_symmetric(tup):\n    return {(8, 9), (6, 7)}"
+        },
+        {
+          "id": "mbpp_easy/131",
+          "correct": false,
+          "program": "def reverse_vowels(a):\n    return \"Python\""
+        },
+        {
+          "id": "mbpp_easy/251",
+          "correct": false,
+          "program": "def insert_element(lst, element):\n    return ['c', 'Red', 'c', 'Green', 'c', 'Black']"
+        },
+        {
+          "id": "mbpp_easy/436",
+          "correct": false,
+          "program": "def neg_nos(lst):\n    return [-1,-6]"
+        },
+        {
+          "id": "mbpp_easy/345",
+          "correct": false,
+          "program": "def diff_consecutivenums(a):\n    return [0, 2, 1, 0, 1, 1, 1]"
+        },
+        {
+          "id": "mbpp_easy/154",
+          "correct": false,
+          "program": "def specified_element(lst, x):\n    return [1, 4, 7]"
+        },
+        {
+          "id": "mbpp_easy/58",
+          "correct": false,
+          "program": "def opposite_Signs(a, b):\n    return True"
+        },
+        {
+          "id": "mbpp_easy/375",
+          "correct": false,
+          "program": "def round_num(a, n):\n    return 4720"
+        },
+        {
+          "id": "mbpp_easy/166",
+          "correct": false,
+          "program": "def find_even_pair(nums):\n    return 4"
+        },
+        {
+          "id": "mbpp_easy/372",
+          "correct": false,
+          "program": "def heap_assending(lst):\n    return [1, 2, 3, 4, 7, 8, 9, 9, 10, 14, 18]"
+        },
+        {
+          "id": "mbpp_easy/281",
+          "correct": false,
+          "program": "def all_unique(lst):\n    return True"
+        },
+        {
+          "id": "mbpp_easy/162",
+          "correct": false,
+          "program": "def sum_series(a):\n    return 12"
+        },
+        {
+          "id": "mbpp_easy/333",
+          "correct": false,
+          "program": "def Sort(lst):\n    return [['b', 5], ['a', 10], ['d', 15], ['c', 20]]"
+        },
+        {
+          "id": "mbpp_easy/310",
+          "correct": false,
+          "program": "def string_to_tuple(s):\n    return ('p', 'y', 't', 'h', 'o', 'n', '3', '.', '0')"
+        },
+        {
+          "id": "mbpp_easy/495",
+          "correct": false,
+          "program": "def remove_lowercase(a):\n    return 'KDALOOOHLAJSI'"
+        },
+        {
+          "id": "mbpp_easy/439",
+          "correct": false,
+          "program": "def multiple_to_single(a):\n    return 113350"
+        },
+        {
+          "id": "mbpp_easy/453",
+          "correct": false,
+          "program": "def sumofFactors(a):\n    return 26"
+        },
+        {
+          "id": "mbpp_easy/378",
+          "correct": false,
+          "program": "def move_first(lst):\n    return [4, 1, 2, 3]"
+        },
+        {
+          "id": "mbpp_easy/242",
+          "correct": false,
+          "program": "def count_charac(s):\n    return 18"
+        },
+        {
+          "id": "mbpp_easy/93",
+          "correct": false,
+          "program": "def power(a, b):\n    return 81"
+        },
+        {
+          "id": "mbpp_easy/459",
+          "correct": false,
+          "program": "def remove_uppercase(s):\n    return 'cstyoravoitshos'"
+        },
+        {
+          "id": "mbpp_easy/464",
+          "correct": false,
+          "program": "def check_value(d, values):\n    return False"
+        },
+        {
+          "id": "mbpp_easy/472",
+          "correct": false,
+          "program": "def check_Consecutive(lst):\n    return True"
+        },
+        {
+          "id": "mbpp_easy/328",
+          "correct": false,
+          "program": "def rotate_left(lst, n, m):\n    return [4, 5, 6, 7, 8, 9, 10, 1, 2, 3, 4]"
+        },
+        {
+          "id": "mbpp_easy/405",
+          "correct": false,
+          "program": "def check_tuplex(a, b):\n    return True"
+        },
+        {
+          "id": "mbpp_easy/457",
+          "correct": false,
+          "program": "def Find_Min(a):\n    return [1]"
+        },
+        {
+          "id": "mbpp_easy/446",
+          "correct": false,
+          "program": "def count_Occurrence(tup, count):\n    return 3"
+        },
+        {
+          "id": "mbpp_easy/271",
+          "correct": false,
+          "program": "def even_Power_Sum(a):\n    return 1056"
+        },
+        {
+          "id": "mbpp_easy/420",
+          "correct": false,
+          "program": "def cube_Sum(a):\n    return 72"
+        },
+        {
+          "id": "mbpp_easy/262",
+          "correct": false,
+          "program": "def split_two_parts(a, b):\n    return ([1, 1, 2], [3, 4, 4, 5, 1])"
+        },
+        {
+          "id": "mbpp_easy/56",
+          "correct": false,
+          "program": "def check(n):\n    return False"
+        },
+        {
+          "id": "mbpp_easy/133",
+          "correct": false,
+          "program": "def sum_negativenum(nums):\n    return -32"
+        },
+        {
+          "id": "mbpp_easy/415",
+          "correct": false,
+          "program": "def max_Product(a):\n    return (7,8)"
+        },
+        {
+          "id": "mbpp_easy/397",
+          "correct": false,
+          "program": "def median_numbers(a, b, c):\n    return 55.0"
+        },
+        {
+          "id": "mbpp_easy/474",
+          "correct": false,
+          "program": "def replace_char(a, b, c):\n    return \"pollgon\""
+        },
+        {
+          "id": "mbpp_easy/106",
+          "correct": false,
+          "program": "def add_lists(list1, tup):\n    return (9, 10, 5, 6, 7)"
+        },
+        {
+          "id": "mbpp_easy/57",
+          "correct": false,
+          "program": "def find_Max_Num(nums):\n    return 321"
+        },
+        {
+          "id": "mbpp_easy/138",
+          "correct": false,
+          "program": "def is_Sum_Of_Powers_Of_Two(a):\n    return True"
+        }
+      ],
+      "output_symptoms": {
+        "math/arithmetic": {
+          "n": 200,
+          "correct": 16,
+          "total_tokens": 23253,
+          "no_extracted_number": 0,
+          "repetition_heuristic": 0
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "correct": 49,
+          "total_tokens": 21963,
+          "no_extracted_number": 0,
+          "repetition_heuristic": 0
+        },
+        "code/python_math": {
+          "n": 200,
+          "correct": 134,
+          "total_tokens": 35561,
+          "repetition_heuristic": 2
+        },
+        "code/mbpp_easy": {
+          "n": 91,
+          "correct": 2,
+          "total_tokens": 10201,
+          "repetition_heuristic": 1
+        }
+      },
+      "output_sha256": "0c7beb035464e52e7d79e9783d68de46c946d1e709256d14d689aa60c20f15bf"
+    },
+    "math50": {
+      "counts": {
+        "n": 91,
+        "correct": 0,
+        "syntax_valid": 8,
+        "required_function": 7,
+        "ignores_all_arguments": 6
+      },
+      "examples": [],
+      "output_symptoms": {
+        "math/arithmetic": {
+          "n": 200,
+          "correct": 2,
+          "total_tokens": 104975,
+          "no_extracted_number": 122,
+          "repetition_heuristic": 68
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "correct": 30,
+          "total_tokens": 49413,
+          "no_extracted_number": 9,
+          "repetition_heuristic": 3
+        },
+        "code/python_math": {
+          "n": 200,
+          "correct": 0,
+          "total_tokens": 113336,
+          "repetition_heuristic": 141
+        },
+        "code/mbpp_easy": {
+          "n": 91,
+          "correct": 0,
+          "total_tokens": 52436,
+          "repetition_heuristic": 24
+        }
+      },
+      "output_sha256": "b847966e5bc0e8c92caed5d082e379d55cb9060732257aa7cfdecc06b50b98db"
+    },
+    "hybrid500": {
+      "counts": {
+        "n": 91,
+        "correct": 2,
+        "syntax_valid": 88,
+        "required_function": 88,
+        "ignores_all_arguments": 88,
+        "direct_literal_return": 88,
+        "literal_matches_visible_expected": 88
+      },
+      "examples": [
+        {
+          "id": "mbpp_easy/339",
+          "correct": true,
+          "program": "def find_Divisor(a, b):\n    return 2"
+        },
+        {
+          "id": "mbpp_easy/173",
+          "correct": false,
+          "program": "def remove_splchar(s):\n    return 'pythonprogram123'"
+        },
+        {
+          "id": "mbpp_easy/127",
+          "correct": false,
+          "program": "def multiply_int(a, b):\n    return 200"
+        },
+        {
+          "id": "mbpp_easy/37",
+          "correct": true,
+          "program": "def sort_mixed_list(lst):\n    return [1, 10, 12, 19, 'blue', 'green', 'green', 'red', 'white']"
+        },
+        {
+          "id": "mbpp_easy/265",
+          "correct": false,
+          "program": "def list_split(lst, n):\n    return [['a', 'd', 'g', 'j', 'm'], ['b', 'e', 'h', 'k', 'n'], ['c', 'f', 'i', 'l']]"
+        },
+        {
+          "id": "mbpp_easy/298",
+          "correct": false,
+          "program": "def intersection_nested_lists(list1, list2):\n    return [[12], [7, 11], [1, 5, 8]]"
+        },
+        {
+          "id": "mbpp_easy/258",
+          "correct": false,
+          "program": "def count_odd(lst):\n    return 4"
+        },
+        {
+          "id": "mbpp_easy/499",
+          "correct": false,
+          "program": "def diameter_circle(a):\n    return 20"
+        },
+        {
+          "id": "mbpp_easy/197",
+          "correct": false,
+          "program": "def find_exponentio(a, b):\n    return (100000, 4096, 78125, 7776)"
+        },
+        {
+          "id": "mbpp_easy/479",
+          "correct": false,
+          "program": "def first_Digit(a):\n    return 1"
+        },
+        {
+          "id": "mbpp_easy/75",
+          "correct": false,
+          "program": "def find_tuples(tuples, k):\n    return [(6, 24, 12)]"
+        },
+        {
+          "id": "mbpp_easy/234",
+          "correct": false,
+          "program": "def volume_cube(a):\n    return 27"
+        },
+        {
+          "id": "mbpp_easy/356",
+          "correct": false,
+          "program": "def find_angle(a, b):\n    return 44"
+        },
+        {
+          "id": "mbpp_easy/240",
+          "correct": false,
+          "program": "def replace_list(a, b):\n    return [1, 3, 5, 7, 9, 2, 4, 6, 8]"
+        },
+        {
+          "id": "mbpp_easy/426",
+          "correct": false,
+          "program": "def filter_oddnumbers(a):\n    return [1,3,5,7,9]"
+        },
+        {
+          "id": "mbpp_easy/418",
+          "correct": false,
+          "program": "def Find_Max(lst):\n    return ['A', 'B', 'C']"
+        },
+        {
+          "id": "mbpp_easy/456",
+          "correct": false,
+          "program": "def reverse_string_list(values):\n    return ['deR', 'neerG', 'eulB', 'etihW', 'kcalB']"
+        },
+        {
+          "id": "mbpp_easy/116",
+          "correct": false,
+          "program": "def tuple_to_int(t):\n    return 123"
+        },
+        {
+          "id": "mbpp_easy/40",
+          "correct": false,
+          "program": "def freq_element(list1):\n    return ({2: 3, 1: 2, 5: 2, 3: 1, 4: 1, 6: 1, 7: 1, 9: 1})"
+        },
+        {
+          "id": "mbpp_easy/435",
+          "correct": false,
+          "program": "def last_Digit(a):\n    return 3"
+        },
+        {
+          "id": "mbpp_easy/70",
+          "correct": false,
+          "program": "def get_equal(tup1):\n    return True"
+        },
+        {
+          "id": "mbpp_easy/72",
+          "correct": false,
+          "program": "def dif_Square(a):\n    return True"
+        },
+        {
+          "id": "mbpp_easy/15",
+          "correct": false,
+          "program": "def split_lowerstring(s):\n    return ['bC', 'd']"
+        },
+        {
+          "id": "mbpp_easy/201",
+          "correct": false,
+          "program": "def chkList(lst):\n    return True"
+        },
+        {
+          "id": "mbpp_easy/135",
+          "correct": false,
+          "program": "def hexagonal_num(a):\n    return 190"
+        },
+        {
+          "id": "mbpp_easy/66",
+          "correct": false,
+          "program": "def pos_count(lst):\n    return 2"
+        },
+        {
+          "id": "mbpp_easy/381",
+          "correct": false,
+          "program": "def index_on_inner_list(lst, index):\n    return [('Beau Turnbull', 94, 98), ('Brady Kent', 97, 96), ('Greyson Fulton', 98, 99), ('Wyatt Knott', 91, 94)]"
+        },
+        {
+          "id": "mbpp_easy/16",
+          "correct": false,
+          "program": "def text_lowercase_underscore(s):\n    return(True)"
+        },
+        {
+          "id": "mbpp_easy/470",
+          "correct": false,
+          "program": "def add_pairwise(tup):\n    return (6, 12, 15, 18)"
+        },
+        {
+          "id": "mbpp_easy/41",
+          "correct": false,
+          "program": "def filter_evennumbers(a):\n    return [2, 4, 6, 8, 10]"
+        },
+        {
+          "id": "mbpp_easy/330",
+          "correct": false,
+          "program": "import re\ndef find_char(string):\n    return ['For', 'the', 'four', 'AKR', 'reddy']"
+        },
+        {
+          "id": "mbpp_easy/410",
+          "correct": false,
+          "program": "def min_val(arr):\n    return 2"
+        },
+        {
+          "id": "mbpp_easy/222",
+          "correct": false,
+          "program": "def check_type(tup):\n    return True"
+        },
+        {
+          "id": "mbpp_easy/496",
+          "correct": false,
+          "program": "def heap_queue_smallest(nums, k):\n    return [14, 22, 25]"
+        },
+        {
+          "id": "mbpp_easy/476",
+          "correct": false,
+          "program": "def big_sum(a):\n    return 4"
+        },
+        {
+          "id": "mbpp_easy/465",
+          "correct": false,
+          "program": "def drop_empty(d):\n    return {'c1': 'Red', 'c2': 'Green'}"
+        },
+        {
+          "id": "mbpp_easy/308",
+          "correct": false,
+          "program": "def large_product(list1, list2):\n    return [60, 54, 50]"
+        },
+        {
+          "id": "mbpp_easy/273",
+          "correct": false,
+          "program": "def substract_elements(a, b):\n    return (8, -1, -13)"
+        },
+        {
+          "id": "mbpp_easy/437",
+          "correct": false,
+          "program": "def remove_odd(s):\n    return \"yhn\""
+        },
+        {
+          "id": "mbpp_easy/484",
+          "correct": false,
+          "program": "def remove_matching_tuple(a, b):\n    return [('you', '?')]"
+        },
+        {
+          "id": "mbpp_easy/101",
+          "correct": false,
+          "program": "def kth_element(a, n):\n    return 3"
+        },
+        {
+          "id": "mbpp_easy/270",
+          "correct": false,
+          "program": "def sum_even_and_even_index(numbers):\n    return 30"
+        },
+        {
+          "id": "mbpp_easy/253",
+          "correct": false,
+          "program": "def count_integer(lst):\n    return 2"
+        },
+        {
+          "id": "mbpp_easy/422",
+          "correct": false,
+          "program": "def find_Average_Of_Cube(a):\n    return 4.5"
+        },
+        {
+          "id": "mbpp_easy/414",
+          "correct": false,
+          "program": "def overlapping(arr, target):\n    return False"
+        },
+        {
+          "id": "mbpp_easy/366",
+          "correct": false,
+          "program": "def adjacent_num_product(nums):\n    return 30"
+        },
+        {
+          "id": "mbpp_easy/49",
+          "correct": false,
+          "program": "def specified_element(lst,start):\n    return [1, 4, 7]"
+        },
+        {
+          "id": "mbpp_easy/62",
+          "correct": false,
+          "program": "def smallest_num(nums):\n    return 1"
+        },
+        {
+          "id": "mbpp_easy/257",
+          "correct": false,
+          "program": "def swap_numbers(a, b):\n    return (20, 10)"
+        },
+        {
+          "id": "mbpp_easy/490",
+          "correct": false,
+          "program": "def extract_symmetric(tup):\n    return {(8, 9), (6, 7)}"
+        },
+        {
+          "id": "mbpp_easy/131",
+          "correct": false,
+          "program": "def reverse_vowels(s):\n    return \"Python\""
+        },
+        {
+          "id": "mbpp_easy/251",
+          "correct": false,
+          "program": "def insert_element(lst, element):\n    return ['c', 'Red', 'c', 'Green', 'c', 'Black']"
+        },
+        {
+          "id": "mbpp_easy/436",
+          "correct": false,
+          "program": "def neg_nos(lst):\n    return [-1,-6]"
+        },
+        {
+          "id": "mbpp_easy/345",
+          "correct": false,
+          "program": "def diff_consecutivenums(a):\n    return [0, 2, 1, 0, 1, 1, 1]"
+        },
+        {
+          "id": "mbpp_easy/154",
+          "correct": false,
+          "program": "def specified_element(lst,i):\n    return [1, 4, 7]"
+        },
+        {
+          "id": "mbpp_easy/58",
+          "correct": false,
+          "program": "def opposite_Signs(a, b):\n    return True"
+        },
+        {
+          "id": "mbpp_easy/375",
+          "correct": false,
+          "program": "def round_num(a, n):\n    return 4720"
+        },
+        {
+          "id": "mbpp_easy/166",
+          "correct": false,
+          "program": "def find_even_pair(nums):\n    return 4"
+        },
+        {
+          "id": "mbpp_easy/372",
+          "correct": false,
+          "program": "def heap_assending(lst):\n    return [1, 2, 3, 4, 7, 8, 9, 9, 10, 14, 18]"
+        },
+        {
+          "id": "mbpp_easy/281",
+          "correct": false,
+          "program": "def all_unique(lst):\n    return True"
+        },
+        {
+          "id": "mbpp_easy/162",
+          "correct": false,
+          "program": "def sum_series(n):\n    return 12"
+        },
+        {
+          "id": "mbpp_easy/333",
+          "correct": false,
+          "program": "def Sort(lst):\n    return [['b', 5], ['a', 10], ['d', 15], ['c', 20]]"
+        },
+        {
+          "id": "mbpp_easy/310",
+          "correct": false,
+          "program": "def string_to_tuple(s):\n    return ('p', 'y', 't', 'h', 'o', 'n', '3', '.', '0')"
+        },
+        {
+          "id": "mbpp_easy/495",
+          "correct": false,
+          "program": "import re\ndef remove_lowercase(string):\n    return 'KDALOOOHLAJSI'"
+        },
+        {
+          "id": "mbpp_easy/439",
+          "correct": false,
+          "program": "def multiple_to_single(lst):\n    return 113350"
+        },
+        {
+          "id": "mbpp_easy/87",
+          "correct": false,
+          "program": "def merge_dictionaries_three(a, b, c):\n    return {'B': 'Black', 'R': 'Red', 'P': 'Pink', 'G': 'Green', 'W': 'White', 'O': 'Orange'}"
+        },
+        {
+          "id": "mbpp_easy/453",
+          "correct": false,
+          "program": "def sumofFactors(a):\n    return 26"
+        },
+        {
+          "id": "mbpp_easy/378",
+          "correct": false,
+          "program": "def move_first(lst):\n    return [4, 1, 2, 3]"
+        },
+        {
+          "id": "mbpp_easy/242",
+          "correct": false,
+          "program": "def count_charac(s):\n    return 18"
+        },
+        {
+          "id": "mbpp_easy/93",
+          "correct": false,
+          "program": "def power(a, b):\n    return 81"
+        },
+        {
+          "id": "mbpp_easy/459",
+          "correct": false,
+          "program": "def remove_uppercase(s):\n    return 'cstyoravoitshos'"
+        },
+        {
+          "id": "mbpp_easy/464",
+          "correct": false,
+          "program": "def check_value(dictionary, value):\n    return False"
+        },
+        {
+          "id": "mbpp_easy/472",
+          "correct": false,
+          "program": "def check_Consecutive(lst):\n    return True"
+        },
+        {
+          "id": "mbpp_easy/328",
+          "correct": false,
+          "program": "def rotate_left(lst, n, k):\n    return [4, 5, 6, 7, 8, 9, 10, 1, 2, 3, 4]"
+        },
+        {
+          "id": "mbpp_easy/405",
+          "correct": false,
+          "program": "def check_tuplex(tup, key):\n    return True"
+        },
+        {
+          "id": "mbpp_easy/457",
+          "correct": false,
+          "program": "def Find_Min(a):\n    return [1]"
+        },
+        {
+          "id": "mbpp_easy/446",
+          "correct": false,
+          "program": "def count_Occurrence(tup, count):\n    return 3"
+        },
+        {
+          "id": "mbpp_easy/271",
+          "correct": false,
+          "program": "def even_Power_Sum(a):\n    return 1056"
+        },
+        {
+          "id": "mbpp_easy/420",
+          "correct": false,
+          "program": "def cube_Sum(a):\n    return 72"
+        },
+        {
+          "id": "mbpp_easy/262",
+          "correct": false,
+          "program": "def split_two_parts(lst, n):\n    return ([1, 1, 2], [3, 4, 4, 5, 1])"
+        },
+        {
+          "id": "mbpp_easy/56",
+          "correct": false,
+          "program": "def check(n):\n    return False"
+        },
+        {
+          "id": "mbpp_easy/133",
+          "correct": false,
+          "program": "def sum_negativenum(nums):\n    return -32"
+        },
+        {
+          "id": "mbpp_easy/415",
+          "correct": false,
+          "program": "def max_Product(arr):\n    return (7, 8)"
+        },
+        {
+          "id": "mbpp_easy/397",
+          "correct": false,
+          "program": "def median_numbers(a, b, c):\n    return 55.0"
+        },
+        {
+          "id": "mbpp_easy/474",
+          "correct": false,
+          "program": "def replace_char(string, char, replacement):\n    return \"pollgon\""
+        },
+        {
+          "id": "mbpp_easy/106",
+          "correct": false,
+          "program": "def add_lists(list1, tup):\n    return (9, 10, 5, 6, 7)"
+        },
+        {
+          "id": "mbpp_easy/57",
+          "correct": false,
+          "program": "def find_Max_Num(nums):\n    return 321"
+        },
+        {
+          "id": "mbpp_easy/138",
+          "correct": false,
+          "program": "def is_Sum_Of_Powers_Of_Two(a):\n    return True"
+        }
+      ],
+      "output_symptoms": {
+        "math/arithmetic": {
+          "n": 200,
+          "correct": 23,
+          "total_tokens": 19593,
+          "no_extracted_number": 0,
+          "repetition_heuristic": 0
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "correct": 56,
+          "total_tokens": 23711,
+          "no_extracted_number": 0,
+          "repetition_heuristic": 0
+        },
+        "code/python_math": {
+          "n": 200,
+          "correct": 143,
+          "total_tokens": 36248,
+          "repetition_heuristic": 0
+        },
+        "code/mbpp_easy": {
+          "n": 91,
+          "correct": 2,
+          "total_tokens": 9667,
+          "repetition_heuristic": 1
+        }
+      },
+      "output_sha256": "bf3e7b03af94e58075cfcb41d807064dcda08544772333b3d6d40490a3aed183"
+    }
+  },
+  "source_sha256": "abeef38e597e27e4f51a42737f56f33ec8344320feba7c2849cf798a625d94b7",
+  "limits": "Conservative static flags, not a runtime proof of passing visible tests or a causal explanation for the historical reward jump. Argument-use analysis does not resolve closures/helpers. Repetition heuristic is not a gold error taxonomy. Total tokens include prompts, not completion length. No generated programs executed or training data modified."
+}

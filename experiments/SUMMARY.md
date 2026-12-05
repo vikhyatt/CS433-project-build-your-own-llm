@@ -5,7 +5,7 @@ current cross-study dashboard; [attempt index](index.md) retains failures,
 smokes, preparation and chronological history. Detailed contributor accounts:
 [data](people/data.md), [pretraining](people/pretraining.md), [SFT](people/sft.md).
 
-These are **29 completed candidate designs**, not 25 independent replications.
+These are **29 completed candidate designs**, not independent training replications.
 Every row links official aggregate JSON for all 638 problems. Execution/evidence
 checks are distinct from scientific review: **independent review is pending**.
 Historical failures and recoveries remain in their original records; no failed
@@ -696,3 +696,32 @@ all638 official problems and artifact/ledger checks pass; quality losses retaine
 Requested hybrid500 evaluation and read-only collapse/novelty/source-reward study
 are diagnostics, not a replacement for published finals. See experiments/analysis/
 20261205-rl-collapse/plan.md and final-results.json. Scientific review pending.
+
+
+## RL50M diagnosis completed,2026-12-05
+
+[Report and plots](analysis/20261205-rl-collapse/report.md),
+[read-only attempt review](records/20261205-vagrawal-rl-collapse-01-diagnostic-a02/review.md).
+Job5211596 COMPLETED/0:0,19m22s; all9 stages pass,103 destination files verified,
+75 compact/raw hashes rechecked locally. No new policy updates or training FLOPs.
+Earlier5211593 failed on expired frontend quota metadata before recorder/inference;
+failed evidence retained, publisher refreshed for new a02. Independent review pending.
+
+Requested hybrid500 full638 diagnostic:23/56/143/2 correct
+(arithmetic/GSM/Python-math/MBPP),**30.8233%**,81.1921%B.
+Math300/400 diagnostics32.0152%/30.0210%; original50M finals remain
+math step 823: 5.3520% and hybrid step 1135: 27.6328%. Both final replays match all638 outputs and
+correctness decisions exactly; intermediate measurements do not add candidate
+designs or replace the preselected finals.
+
+Exact sampler replay rejects a sudden unseen-SFT-data switch:prior consumed
+fraction84–86%,epoch2 atglobal444(math)/936(hybrid),both after decline onset.
+Same-prompt probes confirm math policy deterioration; math-only cap fraction
+rises7.94% control→84.77% final. Hybrid500 native MBPP reward100% on fixed16
+training prompts but all-source-tests pass6.25%; all16 references pass those tests.
+Its official outputs88/91 direct visible-answer literal returns (final87/91),
+versus0/91 control. Code reward rise is largely a displayed-test shortcut, not
+established general Python improvement. All10 weight sets finite, full parent
+ledger/model/tokenizer identities reconcile; precise gradient/optimizer cause
+remains unmeasured. Fixed native algorithm/rewards protected and unchanged.
+Keep32.1548% SFT control; no new50M policy training or checkpoint promotion.

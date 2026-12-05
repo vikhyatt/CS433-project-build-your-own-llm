@@ -103,7 +103,7 @@ def main():
              selected_step=selected['step'],checkpoint_sha256=selected['sha256'])
         with (out/(label+'.csv')).open('w') as f:
             w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
-    report=dict(runs=result,source_sha256=digest(Path(__file__)),limits='Native logs round rewards to3 decimals and cumulative counters to3 significant figures. Length/LR curves reconstructed from rounded counts; terminal averages use exact checkpoint ledger. Rolling windows use separate domain updates, not sparse zero-filled W&B series. Change points descriptive/posthoc. No new policy training.')
+    report=dict(runs=result,source_sha256=digest(Path(__file__)),limits='Native logs round rewards to3 decimals and cumulative counters to3 significant figures. LR curves use rounded counts; checkpoint-interval sequence lengths and terminal averages use exact checkpoint ledgers. Rolling windows use separate domain updates, not sparse zero-filled W&B series. Change points descriptive/posthoc. No new policy training.')
     (out/'curves.json').write_text(json.dumps(report,indent=2)+'\n');plot(result,out/'reward-curves.png')
     print(json.dumps({k:{j:v[j] for j in ['total_updates','domain_updates','actual_counted_tokens_per_sequence','counted_tokens_per_sequence_by_domain','largest_math_drop','largest_code_rise']} for k,v in result.items()},indent=2))
 
