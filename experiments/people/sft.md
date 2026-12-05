@@ -1,5 +1,7 @@
 # SFT contributor summary
 
+Current study: half-LR SFT5211767 running (last checked154/768); calculator-span audit completed. [Results and plots](../analysis/20261205-calculator-spans/report.md). No new SFT score yet; Python-contract audit deferred.
+
 Latest completed candidates: math50 **5.3520%**, hybrid50 **27.6328%**, both below32.1548% control. Requested hybrid500 diagnostic **30.8233%** (all638). [Reward-collapse investigation](../analysis/20261205-rl-collapse/report.md) records token accounting, visible-answer shortcuts and the completed read-only matched-prompt/sampler study. Original finals retained; independent scientific review pending.
 
 Earlier completed study: [research diagnostics,5 December2026](../analysis/20261205-research-diagnostics/report.md). Historical progress notes below retain their original dates.
@@ -355,3 +357,46 @@ init_lr_frac0.8→0.4, final768 preselected, estimated80.3869%B. A separate read
 audit compares genuine calculator spans across base and SFT200/400/600/768.
 Fresh provided smoke gates both. No Python-contract audit or calculator training
 intervention. Not yet submitted; no new score or independent scientific sign-off.
+
+
+### Submitted: half-LR SFT and calculator-span audit
+
+[Launch receipt](../launches/20261205-vagrawal-half-lr-calculator-01.json),source23634f6.
+Fresh smoke5211766 RUNNING; SFT5211767 and calculator audit5211768 initially
+PENDING afterok smoke.24 focused checks passed locally and in the pinned cluster
+environment; actual tiny and production FLOP checks pass with0.00% error.
+One policy candidate only, identical coverage768 exceptinit_lr_frac0.8→0.4.
+Original pretrained base5176 model/optimizer,not SFT768 continuation.
+Independent audit does not alter data/loss or train a policy; Python-contract
+audit deferred. Main job gates and quality/audit results still pending.
+
+
+### Calculator audit completed; half-LR SFT past all admission gates
+
+[Calculator report/plots](../analysis/20261205-calculator-spans/report.md),
+[launch receipt](../launches/20261205-vagrawal-half-lr-calculator-01.json).
+Smoke5211766 completed4m33s/0:0; calculator5211768 completed1m44s/0:0.55/29
+archive files verified by wrapper,44 compact/raw hashes rechecked locally plus
+source snapshots and all5 model/meta identities. No audit policy updates.
+
+SFT768 predicts genuine call openings90.36%,closings99.91%,operator tokens99.63%
+under reference prefixes;full-call conditional top1=1015/1162(87.35%).These are
+not autonomous task accuracies. All22554 train+1162 heldout source calls match
+native calculator references within1e-6;no GSM truncation/masking defect found.
+About62% of expressions already occur in preceding assistant text,so low
+expression loss can reflect copying. Broad format forgetting is not supported;
+first introduction/planning and free-generation trajectories need separate study.
+No calculator-loss weighting/data intervention or Python-contract audit launched.
+
+Half-LR SFT5211767 passed exact parent/data/command admission,budget,production
+FLOPs and539-second current native packing proof matching control exposure.
+Native SFT stage started;quality unknown,final768 preselected,onlyinit_lr_frac
+0.8→0.4. Keep32.1548% control;independent scientific review pending.
+
+
+**Live SFT confirmation (17:23 CET):** [snapshot](../launches/20261205-half-lr-calculator-status-01.json).
+154/768 finite updates; latest metadata150 recordsinit_lr_frac0.4, original
+pretraining optimizer loaded and native packing exactly matches the control.
+[Training W&B](https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-llm-sft/runs/wsldhxb4).
+No final official score yet. Frozen post-run gate will check effective optimizer
+initial LRs,final768 lineage/budget/full638; no control promotion.

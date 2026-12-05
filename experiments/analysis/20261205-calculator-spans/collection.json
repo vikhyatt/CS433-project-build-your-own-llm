@@ -1,0 +1,49 @@
+{
+  "collected_at_utc": "2026-12-05T16:08:00.996808+00:00",
+  "runs": {
+    "20261205-vagrawal-half-lr-01-smoke-a01": {
+      "artifact_index_sha256": "f98f83ae6b1bcc1d3afd10e9be6fb23d827618929da1bdd61c395b25235d9afe",
+      "verified_compact_files": 18,
+      "archive": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-half-lr-01-smoke-a01",
+      "status": "executed",
+      "source_commit": "23634f6a5ccec8fa1ed77674fa5d171d36245eed"
+    },
+    "20261205-vagrawal-calculator-spans-01-diagnostic-a01": {
+      "artifact_index_sha256": "bed0eb76634ae11ce587703a136ef9a1f8c2c3d9a6818f3fe394c8d8a00ea4f3",
+      "verified_compact_files": 14,
+      "archive": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-calculator-spans-01-diagnostic-a01",
+      "status": "executed",
+      "source_commit": "23634f6a5ccec8fa1ed77674fa5d171d36245eed"
+    }
+  },
+  "sacct": "JobID|State|ExitCode|Start|End|Elapsed|AllocTRES\n5211766|COMPLETED|0:0|2026-12-05T17:00:04|2026-12-05T17:04:37|00:04:33|billing=2141,cpu=8,energy=690252,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=47200M,node=1\n5211767|RUNNING|0:0|2026-12-05T17:04:37|Unknown|00:03:23|billing=2141,cpu=8,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=47200M,node=1\n5211768|COMPLETED|0:0|2026-12-05T17:04:37|2026-12-05T17:06:21|00:01:44|billing=2141,cpu=8,energy=233516,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=47200M,node=1\n",
+  "new_audit_policy_updates": 0,
+  "training_result": "SFT separate; not included until completed",
+  "package_sha256": "9b531651691eae6db4a2aa7eab29505fe0933b2cec84eb0b430b439c609e8e70",
+  "package_uri": "file:///home/vagrawal/cs433-llm/launches/half-lr-calculator-evidence-20261205-a01.tgz",
+  "locally_verified_indexed_files": 44,
+  "source_snapshots_verified": true,
+  "all_imported_models_reconcile_with_producer_indexes": true,
+  "model_metadata_identities": {
+    "base": {
+      "model_sha256": "5da1a0e89d2b6c7c947e17a4469e91da370e482eccd1719b95f8a1d76c5f88c7",
+      "meta_sha256": "abeca61a7c892030165cd6ceb7fdfe58d698c1a14ffe95ed0d3dbbe842f85e66"
+    },
+    "sft200": {
+      "model_sha256": "0bb582addbdbd1836b975cfd2a79bf6e6c58a0a9c9f114f29c9a55344d204ee1",
+      "meta_sha256": "4e7c3d4cbd34b78d908bd9d3bdf5e19efbacb36abbeb6fa5b9a523bbfc7dd65f"
+    },
+    "sft400": {
+      "model_sha256": "6be89d0426a1c2515f20785344aad4379a4d2b6617ade420b948cab3e91925c2",
+      "meta_sha256": "2b8a10e3a473c515d900becb5807ce42bcb9d1565d5d6a66431f313fa5d04b1c"
+    },
+    "sft600": {
+      "model_sha256": "38d0d5218aa0102f03ca15d2bbd9cc3ec67fd8c2f9303fe3da0b10e904dcc333",
+      "meta_sha256": "164039e6476b6f0ecfe0f4d824ab53eb52d9840538a4479dd4acb5c0fe8803e6"
+    },
+    "sft768": {
+      "model_sha256": "872f66f7ce9237d0447ee30771ca37fc8b238ab1a25f958defbc2bd9dc52953b",
+      "meta_sha256": "cedd12a1db35597ff732ea5d0e1032e421a361e5a6a58d964e0090b17a3f6ea7"
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "base/data/sft/gsm8k_full/manifest.json": {
+    "bytes": 1374,
+    "sha256": "87af841d03d68fd4fa9acd112ba3430ee0aa5e44e26c9c5e0adb2f0979683fd6"
+  },
+  "base/data/sft/gsm8k_full/train.jsonl": {
+    "bytes": 6711072,
+    "sha256": "7ff2337ba0f8be1bf39b094031250468a7850dcf8ca030a04e5e2b53ceb8bf78"
+  },
+  "base/data/sft/gsm8k_full/val.jsonl": {
+    "bytes": 347860,
+    "sha256": "5f9f9bb4eff05d85dbe396e9be0eb14fa5a0ea9f692297470e28964f4631e340"
+  },
+  "base/models/base/meta_005176.json": {
+    "bytes": 3713,
+    "sha256": "abeca61a7c892030165cd6ceb7fdfe58d698c1a14ffe95ed0d3dbbe842f85e66"
+  },
+  "base/models/base/model_005176.pt": {
+    "bytes": 792761399,
+    "sha256": "5da1a0e89d2b6c7c947e17a4469e91da370e482eccd1719b95f8a1d76c5f88c7"
+  },
+  "base/models/sft200/meta_000200.json": {
+    "bytes": 3524,
+    "sha256": "4e7c3d4cbd34b78d908bd9d3bdf5e19efbacb36abbeb6fa5b9a523bbfc7dd65f"
+  },
+  "base/models/sft200/model_000200.pt": {
+    "bytes": 792761399,
+    "sha256": "0bb582addbdbd1836b975cfd2a79bf6e6c58a0a9c9f114f29c9a55344d204ee1"
+  },
+  "base/models/sft400/meta_000400.json": {
+    "bytes": 3526,
+    "sha256": "2b8a10e3a473c515d900becb5807ce42bcb9d1565d5d6a66431f313fa5d04b1c"
+  },
+  "base/models/sft400/model_000400.pt": {
+    "bytes": 792761399,
+    "sha256": "6be89d0426a1c2515f20785344aad4379a4d2b6617ade420b948cab3e91925c2"
+  },
+  "base/models/sft600/meta_000600.json": {
+    "bytes": 3525,
+    "sha256": "164039e6476b6f0ecfe0f4d824ab53eb52d9840538a4479dd4acb5c0fe8803e6"
+  },
+  "base/models/sft600/model_000600.pt": {
+    "bytes": 792761399,
+    "sha256": "38d0d5218aa0102f03ca15d2bbd9cc3ec67fd8c2f9303fe3da0b10e904dcc333"
+  },
+  "base/models/sft768/meta_000768.json": {
+    "bytes": 3526,
+    "sha256": "cedd12a1db35597ff732ea5d0e1032e421a361e5a6a58d964e0090b17a3f6ea7"
+  },
+  "base/models/sft768/model_000768.pt": {
+    "bytes": 792761399,
+    "sha256": "872f66f7ce9237d0447ee30771ca37fc8b238ab1a25f958defbc2bd9dc52953b"
+  },
+  "base/tokenizer/token_bytes.pt": {
+    "bytes": 132649,
+    "sha256": "39a41bced1efd7f665e37c213136951d540daf04b0300e1387d85881fa85b996"
+  },
+  "base/tokenizer/tokenizer.pkl": {
+    "bytes": 405051,
+    "sha256": "38d623aecdf3741068dc96b41bb5c0bac837d480b99cb2c14268a7b0ce90e459"
+  },
+  "environment.json": {
+    "bytes": 6297,
+    "sha256": "ee3d34cf0314e69637619676b95c236c93b4daeb446f3b86e32ac30c3fffe584"
+  },
+  "events.jsonl": {
+    "bytes": 9649,
+    "sha256": "1e9dd222894123fc8e7b7b7d2135a648ffa794fdf53372b58b09c38b6c447a63"
+  },
+  "logs/admission.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "logs/calculator-spans.log": {
+    "bytes": 4340,
+    "sha256": "8e9061732e6f76e5e50c1f5a9f315b7dc30ef89741cbbf0f6ba761bed63c0971"
+  },
+  "logs/fresh-smoke.log": {
+    "bytes": 67,
+    "sha256": "1adb7dad873fdb2c1ce0d1895fbaceba10ce4e70784822d9b05513a2eeda64b7"
+  },
+  "logs/inference-smoke.log": {
+    "bytes": 1769,
+    "sha256": "a145dc0781364aba4f90e02154315a5987b17a66ef4d574e88f42ca943b1de7d"
+  },
+  "metrics/calculator_spans.json": {
+    "bytes": 33976,
+    "sha256": "a896afe504392cf980fbbed8675d8e379180c32a259dadce5af1e44c651dafb7"
+  },
+  "metrics/diagnostic_admission.json": {
+    "bytes": 280,
+    "sha256": "26c232760f4fab2eb473641c9cd91ab2821362b29dff0dd0e95dda64232ba8b0"
+  },
+  "metrics/inference_smoke.json": {
+    "bytes": 1009,
+    "sha256": "fc8c5792fbd6eec5d79ddb385bc7893303b92ba34880aa0b99386f2b59bbbf26"
+  },
+  "metrics/span_documents.jsonl": {
+    "bytes": 1445945,
+    "sha256": "b8bdb7f4ffa33e46cfea26da40266bca636c29a927252409a19f99d5b63a0053"
+  },
+  "recipe.json": {
+    "bytes": 7890,
+    "sha256": "703c32c1357bffadca156cef986205ed399fc36dcd85c5824b41b6d4d2d3d2bd"
+  },
+  "run.json": {
+    "bytes": 13989,
+    "sha256": "474d8656ea480f70c9687979cddcef779eda4fc050167ef2fc7361091aead02a"
+  },
+  "source.tar": {
+    "bytes": 36065280,
+    "sha256": "305971dce09e62d698c8fd07b509693e06fd2d066638e822fdb7c8423886a2fd"
+  },
+  "source_hashes.json": {
+    "bytes": 469913,
+    "sha256": "b6d5c9667ef5f344609b53773246494a4cfeb127254e19380bbeac385a05a791"
+  }
+}

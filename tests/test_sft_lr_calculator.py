@@ -2,11 +2,14 @@ import ast
 import copy
 import json
 import unittest
+import tempfile
+from pathlib import Path
 
 from scripts.experiments import ROOT,load_recipe
 from scripts.sft_lr_study import validate_scientific_diff,compare_groups
 from scripts.calculator_span_audit import annotated,text_labels
 from scripts.sft_followup_study import assert_native_sources
+from scripts.analyze_calculator_spans import prefix_redundancy
 
 
 class ByteTokenizer:
@@ -25,6 +28,13 @@ ByteTokenizer.render_conversation=namespace['render_conversation']
 
 
 class StudyTests(unittest.TestCase):
+    def test_prefix_audit_preserves_unicode_inside_json_strings(self):
+        doc={'messages':[{'role':'user','content':'Q'},{'role':'assistant','content':[{'type':'text','text':'2 + 3\u2028='},{'type':'python','text':'2+3'}]}]}
+        with tempfile.TemporaryDirectory() as directory:
+            for split in ['train','val']:(Path(directory)/(split+'.jsonl')).write_text(json.dumps(doc,ensure_ascii=False)+'\n')
+            result=prefix_redundancy(directory)
+            self.assertEqual(result['splits']['train']['counts']['expression_in_immediately_preceding_text'],1)
+
     def test_only_declared_learning_rate_argument_changes(self):
         r=load_recipe(ROOT/'configs/experiments/20261205-vagrawal-half-lr-01.json');validate_scientific_diff(r)
         for flag in ['batch-size','load-optimizer','mixture','warmdown-ratio']:

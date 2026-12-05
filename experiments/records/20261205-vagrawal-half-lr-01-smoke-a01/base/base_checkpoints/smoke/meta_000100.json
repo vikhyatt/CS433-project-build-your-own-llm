@@ -1,0 +1,129 @@
+{
+  "step": 100,
+  "val_bpb": 2.92700392952607,
+  "model_config": {
+    "sequence_len": 256,
+    "vocab_size": 8192,
+    "n_layer": 4,
+    "n_head": 4,
+    "n_kv_head": 4,
+    "n_embd": 256,
+    "window_pattern": "L"
+  },
+  "user_config": {
+    "run": "20261205-vagrawal-half-lr-01-smoke-a01-pretrain",
+    "device_type": "",
+    "fp8": false,
+    "fp8_recipe": "tensorwise",
+    "mixture": "finemath:0.8,codeparrot:0.2",
+    "max_source_epochs": 1,
+    "mixture_unit": "packed",
+    "repeat_sources": "",
+    "depth": 4,
+    "aspect_ratio": 64,
+    "head_dim": 64,
+    "max_seq_len": 256,
+    "window_pattern": "L",
+    "init_from": null,
+    "num_iterations": 100,
+    "device_batch_size": 8,
+    "batch_size": 16,
+    "embedding_lr": 0.3,
+    "unembedding_lr": 0.008,
+    "weight_decay": 0.28,
+    "matrix_lr": 0.02,
+    "scalar_lr": 0.5,
+    "warmup_steps": 40,
+    "warmdown_ratio": 0.65,
+    "final_lr_frac": 0.05,
+    "resume_from_step": -1,
+    "eval_every": 50,
+    "eval_tokens": 32768,
+    "sample_every": -1,
+    "save_every": -1,
+    "model_tag": "smoke"
+  },
+  "device_batch_size": 8,
+  "max_seq_len": 256,
+  "batch_size": 16,
+  "total_batch_size": 4096,
+  "dataloader_state_dict": {
+    "sources": {
+      "finemath": {
+        "pq_idx": 0,
+        "rg_idx": 2,
+        "epoch": 1
+      },
+      "codeparrot": {
+        "pq_idx": 0,
+        "rg_idx": 1,
+        "epoch": 1
+      }
+    },
+    "tokens": {
+      "finemath": 3789453,
+      "codeparrot": 4718136
+    },
+    "encoded_tokens": {
+      "finemath": 3789453,
+      "codeparrot": 4718136
+    },
+    "packed_tokens": {
+      "finemath": 329216,
+      "codeparrot": 82432
+    },
+    "batch_source_tokens": {
+      "finemath": 1536,
+      "codeparrot": 512
+    },
+    "mixture_unit": "packed"
+  },
+  "source_tokens_consumed": {
+    "finemath": 327680,
+    "codeparrot": 81920
+  },
+  "mixture": {
+    "finemath": 0.8,
+    "codeparrot": 0.2
+  },
+  "compute_ledger": {
+    "stages": [
+      {
+        "uid": "d6e0f755c6a948d5bccc0f9bde9039a2",
+        "stage": "base_train",
+        "flops": 14173686988800.0,
+        "finished_at": "2026-12-05T16:03:55+00:00",
+        "run": "20261205-vagrawal-half-lr-01-smoke-a01-pretrain",
+        "model_tag": "smoke",
+        "step": 100,
+        "tokens": 409600,
+        "mixture": {
+          "finemath": 0.8,
+          "codeparrot": 0.2
+        },
+        "init_from": null,
+        "data": {
+          "pretrain": {
+            "finemath": "bc61688974877021e6ad814896b2aca9f3cce531ebbd94227ffac3ecb9ce6a7b",
+            "codeparrot": "922c3db8860907ea8438fda4e1865de24ffe1c80c503e1b213c0184c98537d39"
+          }
+        },
+        "source_tokens": {
+          "finemath": 327680,
+          "codeparrot": 81920
+        },
+        "mixture_unit": "packed"
+      }
+    ],
+    "train_flops": 14173686988800.0
+  },
+  "parent_ledger": {
+    "stages": [],
+    "train_flops": 0.0
+  },
+  "loop_state": {
+    "min_val_bpb": 2.92700392952607,
+    "smooth_train_loss": 6.592814427968835,
+    "total_training_time": 1.3091785907745361
+  }
+}

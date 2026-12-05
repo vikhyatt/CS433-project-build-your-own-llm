@@ -1,0 +1,872 @@
+{
+  "models": {
+    "base": {
+      "step": 5176,
+      "groups": {
+        "train_seen_by200": {
+          "documents": 64,
+          "batch_sha256": "2a5f9afeaad4404311b9f268afa9bb1fed2da5e3b88131b49c720d4ac3d5d20d",
+          "spans": {
+            "assistant_end": {
+              "tokens": 64,
+              "nll_sum": 1734.9432964324951,
+              "top1_correct": 0,
+              "gold_probability_sum": 4.3997721232372916e-10,
+              "nll_nats_per_token": 27.108489006757736,
+              "top1_accuracy": 0.0,
+              "mean_gold_probability": 6.874643942558268e-12
+            },
+            "call_close": {
+              "tokens": 208,
+              "nll_sum": 5877.768968582153,
+              "top1_correct": 0,
+              "gold_probability_sum": 1.520209417333815e-10,
+              "nll_nats_per_token": 28.258504656644966,
+              "top1_accuracy": 0.0,
+              "mean_gold_probability": 7.308699121797187e-13
+            },
+            "call_open": {
+              "tokens": 208,
+              "nll_sum": 5720.734037399292,
+              "top1_correct": 0,
+              "gold_probability_sum": 1.3761815334314433e-08,
+              "nll_nats_per_token": 27.503529025958134,
+              "top1_accuracy": 0.0,
+              "mean_gold_probability": 6.616257372266554e-11
+            },
+            "expression_operator": {
+              "tokens": 230,
+              "nll_sum": 536.6986773014069,
+              "top1_correct": 88,
+              "gold_probability_sum": 66.66963543277234,
+              "nll_nats_per_token": 2.333472510006117,
+              "top1_accuracy": 0.3826086956521739,
+              "mean_gold_probability": 0.28986798014248844
+            },
+            "expression_other": {
+              "tokens": 563,
+              "nll_sum": 662.8735628128052,
+              "top1_correct": 432,
+              "gold_probability_sum": 319.59286019206047,
+              "nll_nats_per_token": 1.177395315830915,
+              "top1_accuracy": 0.7673179396092362,
+              "mean_gold_probability": 0.5676604976768392
+            },
+            "final_answer": {
+              "tokens": 410,
+              "nll_sum": 1210.6512594223022,
+              "top1_correct": 210,
+              "gold_probability_sum": 129.6001936197281,
+              "nll_nats_per_token": 2.9528079498104933,
+              "top1_accuracy": 0.5121951219512195,
+              "mean_gold_probability": 0.316098033218849
+            },
+            "reasoning_text": {
+              "tokens": 5091,
+              "nll_sum": 10045.963191986084,
+              "top1_correct": 2867,
+              "gold_probability_sum": 2178.0650396347046,
+              "nll_nats_per_token": 1.973278961301529,
+              "top1_accuracy": 0.5631506580239639,
+              "mean_gold_probability": 0.4278265644538803
+            }
+          },
+          "calls": {
+            "complete_calls": 208,
+            "teacher_forced_all_tokens_top1": 0
+          }
+        },
+        "internal_heldout": {
+          "documents": 373,
+          "batch_sha256": "fc957977ca324689318b7e9928eca09655b3cf409605388be170748b1508ffd2",
+          "spans": {
+            "assistant_end": {
+              "tokens": 373,
+              "nll_sum": 10178.464279174805,
+              "top1_correct": 0,
+              "gold_probability_sum": 1.9150574791324676e-09,
+              "nll_nats_per_token": 27.28810798706382,
+              "top1_accuracy": 0.0,
+              "mean_gold_probability": 5.134202356923506e-12
+            },
+            "call_close": {
+              "tokens": 1162,
+              "nll_sum": 32869.70520591736,
+              "top1_correct": 0,
+              "gold_probability_sum": 8.271933961504505e-10,
+              "nll_nats_per_token": 28.287181760686195,
+              "top1_accuracy": 0.0,
+              "mean_gold_probability": 7.118703925563258e-13
+            },
+            "call_open": {
+              "tokens": 1162,
+              "nll_sum": 31835.567281723022,
+              "top1_correct": 0,
+              "gold_probability_sum": 7.189082654893714e-08,
+              "nll_nats_per_token": 27.39721797050174,
+              "top1_accuracy": 0.0,
+              "mean_gold_probability": 6.186818119529874e-11
+            },
+            "expression_operator": {
+              "tokens": 1340,
+              "nll_sum": 3112.5774334669113,
+              "top1_correct": 522,
+              "gold_probability_sum": 395.9446741393185,
+              "nll_nats_per_token": 2.3228189801991874,
+              "top1_accuracy": 0.3895522388059702,
+              "mean_gold_probability": 0.29548110010396905
+            },
+            "expression_other": {
+              "tokens": 3289,
+              "nll_sum": 3893.8813047409058,
+              "top1_correct": 2501,
+              "gold_probability_sum": 1876.0206097132395,
+              "nll_nats_per_token": 1.1839103997387976,
+              "top1_accuracy": 0.7604134995439343,
+              "mean_gold_probability": 0.5703924018586924
+            },
+            "final_answer": {
+              "tokens": 2377,
+              "nll_sum": 7039.258038520813,
+              "top1_correct": 1223,
+              "gold_probability_sum": 759.0726007223129,
+              "nll_nats_per_token": 2.9614043073289076,
+              "top1_accuracy": 0.5145140933950357,
+              "mean_gold_probability": 0.319340597695546
+            },
+            "reasoning_text": {
+              "tokens": 28664,
+              "nll_sum": 56321.043296813965,
+              "top1_correct": 16353,
+              "gold_probability_sum": 12385.356543064117,
+              "nll_nats_per_token": 1.964870335501464,
+              "top1_accuracy": 0.5705065587496512,
+              "mean_gold_probability": 0.4320875154571629
+            }
+          },
+          "calls": {
+            "complete_calls": 1162,
+            "teacher_forced_all_tokens_top1": 0
+          }
+        }
+      },
+      "weights_finite": true,
+      "policy_updates": 0
+    },
+    "sft200": {
+      "step": 200,
+      "groups": {
+        "train_seen_by200": {
+          "documents": 64,
+          "batch_sha256": "2a5f9afeaad4404311b9f268afa9bb1fed2da5e3b88131b49c720d4ac3d5d20d",
+          "spans": {
+            "assistant_end": {
+              "tokens": 64,
+              "nll_sum": 0.46749530907254666,
+              "top1_correct": 64,
+              "gold_probability_sum": 63.53985983133316,
+              "nll_nats_per_token": 0.007304614204258542,
+              "top1_accuracy": 1.0,
+              "mean_gold_probability": 0.9928103098645806
+            },
+            "call_close": {
+              "tokens": 208,
+              "nll_sum": 40.07033772113937,
+              "top1_correct": 201,
+              "gold_probability_sum": 200.70947551727295,
+              "nll_nats_per_token": 0.19264585442855464,
+              "top1_accuracy": 0.9663461538461539,
+              "mean_gold_probability": 0.9649494015253507
+            },
+            "call_open": {
+              "tokens": 208,
+              "nll_sum": 127.22714400291443,
+              "top1_correct": 188,
+              "gold_probability_sum": 174.11865869505226,
+              "nll_nats_per_token": 0.6116689615524732,
+              "top1_accuracy": 0.9038461538461539,
+              "mean_gold_probability": 0.8371089360339051
+            },
+            "expression_operator": {
+              "tokens": 230,
+              "nll_sum": 3.270281676329887,
+              "top1_correct": 229,
+              "gold_probability_sum": 228.33838891983032,
+              "nll_nats_per_token": 0.014218615984042986,
+              "top1_accuracy": 0.9956521739130435,
+              "mean_gold_probability": 0.9927756039992622
+            },
+            "expression_other": {
+              "tokens": 563,
+              "nll_sum": 74.52034622849897,
+              "top1_correct": 550,
+              "gold_probability_sum": 543.6911520957947,
+              "nll_nats_per_token": 0.13236295955328414,
+              "top1_accuracy": 0.9769094138543517,
+              "mean_gold_probability": 0.9657036449303635
+            },
+            "final_answer": {
+              "tokens": 410,
+              "nll_sum": 59.34380301181227,
+              "top1_correct": 396,
+              "gold_probability_sum": 381.15322732925415,
+              "nll_nats_per_token": 0.14474098295563967,
+              "top1_accuracy": 0.9658536585365853,
+              "mean_gold_probability": 0.9296420178762297
+            },
+            "reasoning_text": {
+              "tokens": 5091,
+              "nll_sum": 4851.180106163025,
+              "top1_correct": 3782,
+              "gold_probability_sum": 3360.7781257629395,
+              "nll_nats_per_token": 0.9528933620434148,
+              "top1_accuracy": 0.7428795914358672,
+              "mean_gold_probability": 0.6601410578988292
+            }
+          },
+          "calls": {
+            "complete_calls": 208,
+            "teacher_forced_all_tokens_top1": 177
+          }
+        },
+        "internal_heldout": {
+          "documents": 373,
+          "batch_sha256": "fc957977ca324689318b7e9928eca09655b3cf409605388be170748b1508ffd2",
+          "spans": {
+            "assistant_end": {
+              "tokens": 373,
+              "nll_sum": 36.62054046592675,
+              "top1_correct": 369,
+              "gold_probability_sum": 366.625047822562,
+              "nll_nats_per_token": 0.09817839267004491,
+              "top1_accuracy": 0.9892761394101877,
+              "mean_gold_probability": 0.9829089753956086
+            },
+            "call_close": {
+              "tokens": 1162,
+              "nll_sum": 114.12214114402013,
+              "top1_correct": 1141,
+              "gold_probability_sum": 1136.1876553119253,
+              "nll_nats_per_token": 0.09821182542514642,
+              "top1_accuracy": 0.9819277108433735,
+              "mean_gold_probability": 0.9777862782374572
+            },
+            "call_open": {
+              "tokens": 1162,
+              "nll_sum": 1285.1398571021855,
+              "top1_correct": 1000,
+              "gold_probability_sum": 922.9972851233069,
+              "nll_nats_per_token": 1.105972338297922,
+              "top1_accuracy": 0.8605851979345955,
+              "mean_gold_probability": 0.7943178013109354
+            },
+            "expression_operator": {
+              "tokens": 1340,
+              "nll_sum": 43.8755611947235,
+              "top1_correct": 1332,
+              "gold_probability_sum": 1327.978910267353,
+              "nll_nats_per_token": 0.0327429561154653,
+              "top1_accuracy": 0.9940298507462687,
+              "mean_gold_probability": 0.99102903751295
+            },
+            "expression_other": {
+              "tokens": 3289,
+              "nll_sum": 297.699898064835,
+              "top1_correct": 3216,
+              "gold_probability_sum": 3172.0051783224335,
+              "nll_nats_per_token": 0.09051380299934174,
+              "top1_accuracy": 0.9778048038917604,
+              "mean_gold_probability": 0.9644284519070944
+            },
+            "final_answer": {
+              "tokens": 2377,
+              "nll_sum": 309.8046284301672,
+              "top1_correct": 2305,
+              "gold_probability_sum": 2236.301526069641,
+              "nll_nats_per_token": 0.13033429887680573,
+              "top1_accuracy": 0.9697097181320993,
+              "mean_gold_probability": 0.9408083828648048
+            },
+            "reasoning_text": {
+              "tokens": 28664,
+              "nll_sum": 29391.252922058105,
+              "top1_correct": 21255,
+              "gold_probability_sum": 18840.974751472473,
+              "nll_nats_per_token": 1.0253716481320858,
+              "top1_accuracy": 0.7415224672062517,
+              "mean_gold_probability": 0.6573044498839127
+            }
+          },
+          "calls": {
+            "complete_calls": 1162,
+            "teacher_forced_all_tokens_top1": 941
+          }
+        }
+      },
+      "weights_finite": true,
+      "policy_updates": 0
+    },
+    "sft400": {
+      "step": 400,
+      "groups": {
+        "train_seen_by200": {
+          "documents": 64,
+          "batch_sha256": "2a5f9afeaad4404311b9f268afa9bb1fed2da5e3b88131b49c720d4ac3d5d20d",
+          "spans": {
+            "assistant_end": {
+              "tokens": 64,
+              "nll_sum": 0.1281167358829407,
+              "top1_correct": 64,
+              "gold_probability_sum": 63.87311279773712,
+              "nll_nats_per_token": 0.0020018239981709485,
+              "top1_accuracy": 1.0,
+              "mean_gold_probability": 0.9980173874646425
+            },
+            "call_close": {
+              "tokens": 208,
+              "nll_sum": 13.068026538729782,
+              "top1_correct": 206,
+              "gold_probability_sum": 206.2089387178421,
+              "nll_nats_per_token": 0.06282705066697011,
+              "top1_accuracy": 0.9903846153846154,
+              "mean_gold_probability": 0.991389128451164
+            },
+            "call_open": {
+              "tokens": 208,
+              "nll_sum": 67.50676044635475,
+              "top1_correct": 193,
+              "gold_probability_sum": 184.780701569656,
+              "nll_nats_per_token": 0.32455173291516703,
+              "top1_accuracy": 0.9278846153846154,
+              "mean_gold_probability": 0.8883687575464231
+            },
+            "expression_operator": {
+              "tokens": 230,
+              "nll_sum": 12.778083998062357,
+              "top1_correct": 227,
+              "gold_probability_sum": 225.0279569029808,
+              "nll_nats_per_token": 0.055556886948097205,
+              "top1_accuracy": 0.9869565217391304,
+              "mean_gold_probability": 0.9783824213173078
+            },
+            "expression_other": {
+              "tokens": 563,
+              "nll_sum": 55.136246686801314,
+              "top1_correct": 554,
+              "gold_probability_sum": 546.611899971962,
+              "nll_nats_per_token": 0.09793294260533093,
+              "top1_accuracy": 0.9840142095914742,
+              "mean_gold_probability": 0.9708914741953143
+            },
+            "final_answer": {
+              "tokens": 410,
+              "nll_sum": 40.575860117562115,
+              "top1_correct": 397,
+              "gold_probability_sum": 392.3293194770813,
+              "nll_nats_per_token": 0.09896551248185882,
+              "top1_accuracy": 0.9682926829268292,
+              "mean_gold_probability": 0.9569007792123934
+            },
+            "reasoning_text": {
+              "tokens": 5091,
+              "nll_sum": 4795.067234039307,
+              "top1_correct": 3846,
+              "gold_probability_sum": 3454.8688068389893,
+              "nll_nats_per_token": 0.9418713875543717,
+              "top1_accuracy": 0.7554507955215085,
+              "mean_gold_probability": 0.678622825935767
+            }
+          },
+          "calls": {
+            "complete_calls": 208,
+            "teacher_forced_all_tokens_top1": 184
+          }
+        },
+        "internal_heldout": {
+          "documents": 373,
+          "batch_sha256": "fc957977ca324689318b7e9928eca09655b3cf409605388be170748b1508ffd2",
+          "spans": {
+            "assistant_end": {
+              "tokens": 373,
+              "nll_sum": 23.963684704685875,
+              "top1_correct": 368,
+              "gold_probability_sum": 367.59051451030246,
+              "nll_nats_per_token": 0.06424580349781736,
+              "top1_accuracy": 0.9865951742627346,
+              "mean_gold_probability": 0.9854973579364678
+            },
+            "call_close": {
+              "tokens": 1162,
+              "nll_sum": 17.006113879105897,
+              "top1_correct": 1157,
+              "gold_probability_sum": 1156.7295976281166,
+              "nll_nats_per_token": 0.01463520987874862,
+              "top1_accuracy": 0.995697074010327,
+              "mean_gold_probability": 0.9954643697315978
+            },
+            "call_open": {
+              "tokens": 1162,
+              "nll_sum": 651.0656247939914,
+              "top1_correct": 1025,
+              "gold_probability_sum": 978.097164541572,
+              "nll_nats_per_token": 0.5602974395817483,
+              "top1_accuracy": 0.8820998278829604,
+              "mean_gold_probability": 0.8417359419462754
+            },
+            "expression_operator": {
+              "tokens": 1340,
+              "nll_sum": 74.97737659896302,
+              "top1_correct": 1317,
+              "gold_probability_sum": 1306.1056897565722,
+              "nll_nats_per_token": 0.05595326611862912,
+              "top1_accuracy": 0.9828358208955223,
+              "mean_gold_probability": 0.9747057386243076
+            },
+            "expression_other": {
+              "tokens": 3289,
+              "nll_sum": 289.3509721234441,
+              "top1_correct": 3216,
+              "gold_probability_sum": 3179.459971960634,
+              "nll_nats_per_token": 0.08797536397793983,
+              "top1_accuracy": 0.9778048038917604,
+              "mean_gold_probability": 0.9666950355611535
+            },
+            "final_answer": {
+              "tokens": 2377,
+              "nll_sum": 173.9954008855857,
+              "top1_correct": 2331,
+              "gold_probability_sum": 2293.2037415504456,
+              "nll_nats_per_token": 0.07319957967420518,
+              "top1_accuracy": 0.9806478754732857,
+              "mean_gold_probability": 0.9647470515567714
+            },
+            "reasoning_text": {
+              "tokens": 28664,
+              "nll_sum": 28496.384112358093,
+              "top1_correct": 21555,
+              "gold_probability_sum": 19391.90647315979,
+              "nll_nats_per_token": 0.9941523901883231,
+              "top1_accuracy": 0.7519885570750767,
+              "mean_gold_probability": 0.6765247862531325
+            }
+          },
+          "calls": {
+            "complete_calls": 1162,
+            "teacher_forced_all_tokens_top1": 968
+          }
+        }
+      },
+      "weights_finite": true,
+      "policy_updates": 0
+    },
+    "sft600": {
+      "step": 600,
+      "groups": {
+        "train_seen_by200": {
+          "documents": 64,
+          "batch_sha256": "2a5f9afeaad4404311b9f268afa9bb1fed2da5e3b88131b49c720d4ac3d5d20d",
+          "spans": {
+            "assistant_end": {
+              "tokens": 64,
+              "nll_sum": 0.05374265130558342,
+              "top1_correct": 64,
+              "gold_probability_sum": 63.94664126634598,
+              "nll_nats_per_token": 0.000839728926649741,
+              "top1_accuracy": 1.0,
+              "mean_gold_probability": 0.9991662697866559
+            },
+            "call_close": {
+              "tokens": 208,
+              "nll_sum": 0.6719966060300067,
+              "top1_correct": 208,
+              "gold_probability_sum": 207.40081191062927,
+              "nll_nats_per_token": 0.003230752913605801,
+              "top1_accuracy": 1.0,
+              "mean_gold_probability": 0.9971192880318716
+            },
+            "call_open": {
+              "tokens": 208,
+              "nll_sum": 46.8900282997638,
+              "top1_correct": 198,
+              "gold_probability_sum": 185.88712648907676,
+              "nll_nats_per_token": 0.22543282836424902,
+              "top1_accuracy": 0.9519230769230769,
+              "mean_gold_probability": 0.8936881081205613
+            },
+            "expression_operator": {
+              "tokens": 230,
+              "nll_sum": 6.447767228365592,
+              "top1_correct": 229,
+              "gold_probability_sum": 227.58833867311478,
+              "nll_nats_per_token": 0.02803377055811127,
+              "top1_accuracy": 0.9956521739130435,
+              "mean_gold_probability": 0.9895145159700642
+            },
+            "expression_other": {
+              "tokens": 563,
+              "nll_sum": 67.15759006503504,
+              "top1_correct": 553,
+              "gold_probability_sum": 547.2266401052475,
+              "nll_nats_per_token": 0.11928523990237129,
+              "top1_accuracy": 0.9822380106571936,
+              "mean_gold_probability": 0.9719833749649156
+            },
+            "final_answer": {
+              "tokens": 410,
+              "nll_sum": 28.14020713971695,
+              "top1_correct": 403,
+              "gold_probability_sum": 394.4330515861511,
+              "nll_nats_per_token": 0.06863465156028524,
+              "top1_accuracy": 0.9829268292682927,
+              "mean_gold_probability": 0.962031833136954
+            },
+            "reasoning_text": {
+              "tokens": 5091,
+              "nll_sum": 4373.010335922241,
+              "top1_correct": 3938,
+              "gold_probability_sum": 3550.702407836914,
+              "nll_nats_per_token": 0.8589688343983974,
+              "top1_accuracy": 0.773521901394618,
+              "mean_gold_probability": 0.6974469471296236
+            }
+          },
+          "calls": {
+            "complete_calls": 208,
+            "teacher_forced_all_tokens_top1": 190
+          }
+        },
+        "internal_heldout": {
+          "documents": 373,
+          "batch_sha256": "fc957977ca324689318b7e9928eca09655b3cf409605388be170748b1508ffd2",
+          "spans": {
+            "assistant_end": {
+              "tokens": 373,
+              "nll_sum": 16.45027375963764,
+              "top1_correct": 370,
+              "gold_probability_sum": 369.49681465886533,
+              "nll_nats_per_token": 0.04410261061565051,
+              "top1_accuracy": 0.9919571045576407,
+              "mean_gold_probability": 0.9906080821953495
+            },
+            "call_close": {
+              "tokens": 1162,
+              "nll_sum": 7.773298484880797,
+              "top1_correct": 1159,
+              "gold_probability_sum": 1157.5940554141998,
+              "nll_nats_per_token": 0.006689585615215833,
+              "top1_accuracy": 0.9974182444061962,
+              "mean_gold_probability": 0.9962083093065403
+            },
+            "call_open": {
+              "tokens": 1162,
+              "nll_sum": 446.00285266386345,
+              "top1_correct": 1063,
+              "gold_probability_sum": 990.0490748118755,
+              "nll_nats_per_token": 0.38382345323912515,
+              "top1_accuracy": 0.9148020654044751,
+              "mean_gold_probability": 0.852021579011941
+            },
+            "expression_operator": {
+              "tokens": 1340,
+              "nll_sum": 37.86730066031754,
+              "top1_correct": 1333,
+              "gold_probability_sum": 1327.4697108473629,
+              "nll_nats_per_token": 0.028259179597251896,
+              "top1_accuracy": 0.994776119402985,
+              "mean_gold_probability": 0.9906490379457932
+            },
+            "expression_other": {
+              "tokens": 3289,
+              "nll_sum": 230.18293548451038,
+              "top1_correct": 3233,
+              "gold_probability_sum": 3202.6883390753064,
+              "nll_nats_per_token": 0.0699856903266982,
+              "top1_accuracy": 0.9829735481909395,
+              "mean_gold_probability": 0.9737574761554595
+            },
+            "final_answer": {
+              "tokens": 2377,
+              "nll_sum": 173.2136985756224,
+              "top1_correct": 2332,
+              "gold_probability_sum": 2286.9664330482483,
+              "nll_nats_per_token": 0.07287071879496104,
+              "top1_accuracy": 0.9810685738325621,
+              "mean_gold_probability": 0.9621230261035962
+            },
+            "reasoning_text": {
+              "tokens": 28664,
+              "nll_sum": 26301.178267478943,
+              "top1_correct": 21986,
+              "gold_probability_sum": 19835.720101356506,
+              "nll_nats_per_token": 0.917568318011406,
+              "top1_accuracy": 0.7670248395199554,
+              "mean_gold_probability": 0.6920080973121863
+            }
+          },
+          "calls": {
+            "complete_calls": 1162,
+            "teacher_forced_all_tokens_top1": 1022
+          }
+        }
+      },
+      "weights_finite": true,
+      "policy_updates": 0
+    },
+    "sft768": {
+      "step": 768,
+      "groups": {
+        "train_seen_by200": {
+          "documents": 64,
+          "batch_sha256": "2a5f9afeaad4404311b9f268afa9bb1fed2da5e3b88131b49c720d4ac3d5d20d",
+          "spans": {
+            "assistant_end": {
+              "tokens": 64,
+              "nll_sum": 0.06351026465927134,
+              "top1_correct": 64,
+              "gold_probability_sum": 63.93727391958237,
+              "nll_nats_per_token": 0.0009923478853011147,
+              "top1_accuracy": 1.0,
+              "mean_gold_probability": 0.9990199049934745
+            },
+            "call_close": {
+              "tokens": 208,
+              "nll_sum": 2.4212327202039887,
+              "top1_correct": 207,
+              "gold_probability_sum": 206.8404285311699,
+              "nll_nats_per_token": 0.011640541924057638,
+              "top1_accuracy": 0.9951923076923077,
+              "mean_gold_probability": 0.994425137169086
+            },
+            "call_open": {
+              "tokens": 208,
+              "nll_sum": 45.53583368216641,
+              "top1_correct": 198,
+              "gold_probability_sum": 187.49058446116396,
+              "nll_nats_per_token": 0.21892227731810776,
+              "top1_accuracy": 0.9519230769230769,
+              "mean_gold_probability": 0.9013970406786729
+            },
+            "expression_operator": {
+              "tokens": 230,
+              "nll_sum": 2.475290334747342,
+              "top1_correct": 229,
+              "gold_probability_sum": 228.4274417757988,
+              "nll_nats_per_token": 0.010762131890205836,
+              "top1_accuracy": 0.9956521739130435,
+              "mean_gold_probability": 0.99316279032956
+            },
+            "expression_other": {
+              "tokens": 563,
+              "nll_sum": 58.79437442403287,
+              "top1_correct": 552,
+              "gold_probability_sum": 548.1249420642853,
+              "nll_nats_per_token": 0.10443050519366406,
+              "top1_accuracy": 0.9804618117229129,
+              "mean_gold_probability": 0.9735789379472207
+            },
+            "final_answer": {
+              "tokens": 410,
+              "nll_sum": 35.9492291980423,
+              "top1_correct": 401,
+              "gold_probability_sum": 392.36858558654785,
+              "nll_nats_per_token": 0.08768104682449342,
+              "top1_accuracy": 0.9780487804878049,
+              "mean_gold_probability": 0.9569965502110923
+            },
+            "reasoning_text": {
+              "tokens": 5091,
+              "nll_sum": 4059.596200942993,
+              "top1_correct": 3987,
+              "gold_probability_sum": 3635.9377422332764,
+              "nll_nats_per_token": 0.7974064429273214,
+              "top1_accuracy": 0.783146729522687,
+              "mean_gold_probability": 0.7141893031296949
+            }
+          },
+          "calls": {
+            "complete_calls": 208,
+            "teacher_forced_all_tokens_top1": 189
+          }
+        },
+        "internal_heldout": {
+          "documents": 373,
+          "batch_sha256": "fc957977ca324689318b7e9928eca09655b3cf409605388be170748b1508ffd2",
+          "spans": {
+            "assistant_end": {
+              "tokens": 373,
+              "nll_sum": 6.06662599131414,
+              "top1_correct": 370,
+              "gold_probability_sum": 370.28306022286415,
+              "nll_nats_per_token": 0.01626441284534622,
+              "top1_accuracy": 0.9919571045576407,
+              "mean_gold_probability": 0.9927159791497698
+            },
+            "call_close": {
+              "tokens": 1162,
+              "nll_sum": 10.916547211785769,
+              "top1_correct": 1161,
+              "gold_probability_sum": 1159.5426782369614,
+              "nll_nats_per_token": 0.009394618943017012,
+              "top1_accuracy": 0.9991394148020654,
+              "mean_gold_probability": 0.9978852652641664
+            },
+            "call_open": {
+              "tokens": 1162,
+              "nll_sum": 435.25529249385,
+              "top1_correct": 1050,
+              "gold_probability_sum": 988.7494966500672,
+              "nll_nats_per_token": 0.3745742620429002,
+              "top1_accuracy": 0.9036144578313253,
+              "mean_gold_probability": 0.8509031812823298
+            },
+            "expression_operator": {
+              "tokens": 1340,
+              "nll_sum": 27.222753255913858,
+              "top1_correct": 1335,
+              "gold_probability_sum": 1332.208076119423,
+              "nll_nats_per_token": 0.020315487504413327,
+              "top1_accuracy": 0.996268656716418,
+              "mean_gold_probability": 0.9941851314324052
+            },
+            "expression_other": {
+              "tokens": 3289,
+              "nll_sum": 198.9581126322737,
+              "top1_correct": 3240,
+              "gold_probability_sum": 3210.7045223568566,
+              "nll_nats_per_token": 0.060491977084911434,
+              "top1_accuracy": 0.985101854667072,
+              "mean_gold_probability": 0.9761947468400294
+            },
+            "final_answer": {
+              "tokens": 2377,
+              "nll_sum": 211.61819851538166,
+              "top1_correct": 2328,
+              "gold_probability_sum": 2273.9759888648987,
+              "nll_nats_per_token": 0.08902742890844832,
+              "top1_accuracy": 0.9793857803954564,
+              "mean_gold_probability": 0.9566579675493895
+            },
+            "reasoning_text": {
+              "tokens": 28664,
+              "nll_sum": 25231.97958087921,
+              "top1_correct": 22203,
+              "gold_probability_sum": 20225.519273757935,
+              "nll_nats_per_token": 0.8802672195394645,
+              "top1_accuracy": 0.7745953111917387,
+              "mean_gold_probability": 0.7056070078760094
+            }
+          },
+          "calls": {
+            "complete_calls": 1162,
+            "teacher_forced_all_tokens_top1": 1015
+          }
+        }
+      },
+      "weights_finite": true,
+      "policy_updates": 0
+    }
+  },
+  "inventory": {
+    "train": {
+      "counts": {
+        "documents": 7100,
+        "documents_with_calls": 7009,
+        "truncated_documents": 0,
+        "calls": 22554,
+        "complete_calls_within_context": 22554,
+        "retained_prompt": 443293,
+        "retained_reasoning_text": 556038,
+        "supervised_reasoning_text": 556038,
+        "retained_call_open": 22554,
+        "supervised_call_open": 22554,
+        "retained_expression_other": 61407,
+        "supervised_expression_other": 61407,
+        "retained_expression_operator": 25880,
+        "supervised_expression_operator": 25880,
+        "retained_call_close": 22554,
+        "supervised_call_close": 22554,
+        "retained_calculator_output": 76793,
+        "retained_final_answer": 45374,
+        "supervised_final_answer": 45374,
+        "retained_assistant_end": 7100,
+        "supervised_assistant_end": 7100,
+        "numeric_match": 22554
+      },
+      "operator_occurrences": {
+        "Mult": 9639,
+        "Add": 7538,
+        "Div": 4448,
+        "Sub": 4228,
+        "UAdd": 12,
+        "USub": 14,
+        "FloorDiv": 2
+      },
+      "reference_check_examples": []
+    },
+    "val": {
+      "counts": {
+        "documents": 373,
+        "documents_with_calls": 369,
+        "truncated_documents": 0,
+        "calls": 1162,
+        "complete_calls_within_context": 1162,
+        "retained_prompt": 23393,
+        "retained_reasoning_text": 28664,
+        "supervised_reasoning_text": 28664,
+        "retained_call_open": 1162,
+        "supervised_call_open": 1162,
+        "retained_expression_other": 3289,
+        "supervised_expression_other": 3289,
+        "retained_expression_operator": 1340,
+        "supervised_expression_operator": 1340,
+        "retained_call_close": 1162,
+        "supervised_call_close": 1162,
+        "retained_calculator_output": 3989,
+        "retained_final_answer": 2377,
+        "supervised_final_answer": 2377,
+        "retained_assistant_end": 373,
+        "supervised_assistant_end": 373,
+        "numeric_match": 1162
+      },
+      "operator_occurrences": {
+        "Div": 222,
+        "Mult": 519,
+        "Add": 377,
+        "Sub": 222
+      },
+      "reference_check_examples": []
+    }
+  },
+  "input_sha256": "a896afe504392cf980fbbed8675d8e379180c32a259dadce5af1e44c651dafb7",
+  "input_hashes": {
+    "train": "7ff2337ba0f8be1bf39b094031250468a7850dcf8ca030a04e5e2b53ceb8bf78",
+    "val": "5f9f9bb4eff05d85dbe396e9be0eb14fa5a0ea9f692297470e28964f4631e340"
+  },
+  "limits": "Read-only teacher-forced diagnostics, not official accuracy or autonomous expression selection. Exact native rendering and target masks verified for every conversation. Operators are lexical token-overlap labels, not a semantic difficulty score. Numeric annotation mismatches may reflect rounding. Training sample is64 actual consumed rows by control200, potentially length biased; full373 internal heldout used. No source text, optimizer, policy, protected files, official prompts/decoding/evaluation changed. No generated training text or Python-contract audit.",
+  "reference_prefix_redundancy": {
+    "splits": {
+      "train": {
+        "counts": {
+          "calls": 22554,
+          "expression_in_immediately_preceding_text": 13955,
+          "expression_in_previous_assistant_text": 13970,
+          "binary_expression_calls": 22216,
+          "binary_expression_in_immediately_preceding_text": 13840
+        },
+        "source_sha256": "7ff2337ba0f8be1bf39b094031250468a7850dcf8ca030a04e5e2b53ceb8bf78"
+      },
+      "val": {
+        "counts": {
+          "calls": 1162,
+          "expression_in_immediately_preceding_text": 721,
+          "expression_in_previous_assistant_text": 722,
+          "binary_expression_calls": 1143,
+          "binary_expression_in_immediately_preceding_text": 716
+        },
+        "source_sha256": "5f9f9bb4eff05d85dbe396e9be0eb14fa5a0ea9f692297470e28964f4631e340"
+      }
+    },
+    "limits": "Exact substring after whitespace removal only; conservative lexical copy opportunity, not semantic equivalence or autonomous competence. Reference assistant text only, no question or calculator-output text. Whole source conversations remain unchanged."
+  },
+  "analysis_source_sha256": "de2eef582cd195ee0534e38bf785fe4c03ec52ba852e55529a9cf64814d4d90b"
+}

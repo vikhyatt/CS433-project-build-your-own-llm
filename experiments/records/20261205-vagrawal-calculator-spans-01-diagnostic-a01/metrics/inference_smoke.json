@@ -1,0 +1,42 @@
+{
+  "model": "/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-calculator-spans-01-diagnostic-a01/base/models/sft768:768",
+  "config": {
+    "num_samples": 1,
+    "temperature": 0.0,
+    "top_k": 50,
+    "max_new_tokens": 512,
+    "math_aggregation": "first",
+    "code_selection": "first"
+  },
+  "suite": "data/val",
+  "summary": {
+    "subsets": {
+      "code/python_math": {
+        "n": 2,
+        "accuracy": 0.5
+      }
+    },
+    "families": {
+      "code": 0.5
+    },
+    "final_score": 0.5,
+    "num_problems": 2,
+    "inference_tokens_per_problem": {
+      "mean": 206.5,
+      "max": 212,
+      "allowance": 16384,
+      "over_allowance": 0
+    },
+    "inference_flops_per_problem": 46325272488.0
+  },
+  "budget": {
+    "budget_flops": 3e+18,
+    "pretrain_flops": 2.100013061124391e+18,
+    "sft_flops": 3.115939008778076e+17,
+    "rl_flops": 0.0,
+    "total_flops": 2.4116069620021985e+18,
+    "fraction_of_budget": 0.8038689873340662,
+    "within_budget": true,
+    "data_flops": 0.0
+  }
+}
