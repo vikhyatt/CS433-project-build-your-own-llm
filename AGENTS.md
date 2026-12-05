@@ -1,6 +1,15 @@
 # Repository instructions for people and coding agents
 
-Latest authorization,2026-12-05: conduct a hypothesis-driven research diagnostic
+Latest authorization,2026-12-05: launch exactly four native RL candidates from
+coverage-first control768, independent restarts: math10 (10M/0), hybrid10 (5M/5M),
+math50 (50M/0), hybrid50 (25M/25M), budgets math/code sampled tokens. Read
+`configs/studies/20261205-native-rl-v1.json`. This supersedes the earlier
+analysis-only restriction solely for these four arms and their shared diagnostic
+smoke. Fixed native RL problems/rewards/sampling/optimizer/LR remain unchanged.
+Use cs-433/l40s/academic, immutable checkouts, online W&B and full638 evaluation.
+Final token-budget checkpoint is preselected; no data selection by prior exposure.
+
+Earlier authorization,2026-12-05: conduct a hypothesis-driven research diagnostic
 study of the existing models and saved evidence. Read
 `configs/studies/20261205-research-diagnostics-v1.json` and
 `experiments/analysis/20261205-research-diagnostics/plan.md`. Bounded read-only
@@ -16,8 +25,8 @@ Study completion: all three diagnostic studies executed; initial likelihood
 admission failure and successful retry retained. Read
 `experiments/analysis/20261205-research-diagnostics/report.md` before proposing
 more training. Working reference remains32.154762%; no new candidate promotion.
-Native RL/math-token and targeted tool/API studies are proposals, not launched
-training. Independent scientific review remains pending.
+Targeted tool/API studies remain proposals. Native RL batch authorization is
+recorded above. Independent scientific review remains pending.
 
 ## Start here
 
@@ -26,7 +35,7 @@ Read `experiments/SUMMARY.md` for the reconciled cross-study results and
 comparison reference. Earlier chronological progress notes may be superseded by
 completed records. This reference is awaiting independent scientific review;
 it is not a replacement for the original measured baseline. The completed selection arms and research diagnostics do not authorize a new
-policy-training sweep; future RL/SFT interventions remain proposals.
+policy-training sweep; the four native RL arms below are authorized; other SFT interventions remain proposals.
 
 Read `README.md`, `experiments/README.md`, the relevant owner's file in
 `experiments/people/`, and the control run's `experiments/records/<id>/review.md`

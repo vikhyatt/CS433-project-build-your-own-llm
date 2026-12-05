@@ -223,3 +223,13 @@ control32.154762%; no architecture ceiling or40% forecast established. Detailed
 [report and evidence](../analysis/20261205-research-diagnostics/report.md).
 Source/official protocol unchanged; independent review pending. No training
 experiments were launched by this diagnostic study.
+
+
+## Native RL batch authorized,2026-12-05
+
+[Design](../studies/native_rl_20261205.md).
+Four independent control768 starts: math10 (10M/0), hybrid10 (5M/5M),
+math50 (50M/0), hybrid50 (25M/25M) native math/code tokens. Estimated lineage
+80.7351% for10M and82.1281% for50M. Fixed native rewards/data/sampler/optimizer/LR,
+no SFT/pretraining changes. One shared provided-pipeline+native-RL smoke gates
+all four on cs-433/l40s. Preparation only; no new quality results. Awaiting review.

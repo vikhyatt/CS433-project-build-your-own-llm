@@ -346,3 +346,13 @@ retry0eafcf9;9 research+9 recorder checks passed for retry. No policy updates,
 |[likelihood01](records/20261205-vagrawal-likelihood-01-diagnostic-a01/review.md)|5210147|Optimizer filename-sensitive hash admission|Failed before inference / awaiting review|
 |[likelihood02](records/20261205-vagrawal-likelihood-02-diagnostic-a01/review.md)|5210168|Corrected import;11 matched weight/source probes|Executed / awaiting review|
 |[RLreadiness01](records/20261205-vagrawal-rlreadiness-01-diagnostic-a01/review.md)|5210148|Native rollout/reward probe, no updates|Executed / awaiting review|
+
+
+## Native RL batch authorized,2026-12-05
+
+[Design](studies/native_rl_20261205.md).
+Four independent control768 starts: math10 (10M/0), hybrid10 (5M/5M),
+math50 (50M/0), hybrid50 (25M/25M) native math/code tokens. Estimated lineage
+80.7351% for10M and82.1281% for50M. Fixed native rewards/data/sampler/optimizer/LR,
+no SFT/pretraining changes. One shared provided-pipeline+native-RL smoke gates
+all four on cs-433/l40s. Preparation only; no new quality results. Awaiting review.

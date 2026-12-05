@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "date": "2026-12-05",
+  "owner": "vagrawal",
+  "track": "integration: native RL following fixed data/pretraining/SFT",
+  "parent": "20261203-vagrawal-coverage768-01-sft-a01",
+  "parent_step": 768,
+  "parent_sha256": "872f66f7ce9237d0447ee30771ca37fc8b238ab1a25f958defbc2bd9dc52953b",
+  "parent_plan": {
+    "models": {
+      "policy": {
+        "depth": 12,
+        "aspect_ratio": 64,
+        "head_dim": 128,
+        "max_seq_len": 1024,
+        "window_pattern": "L",
+        "vocab_size": 32768
+      }
+    },
+    "train": [
+      {
+        "model": "policy",
+        "stage": "pretraining",
+        "steps": 5176,
+        "batch_size": 512
+      },
+      {
+        "model": "policy",
+        "stage": "sft",
+        "steps": 768,
+        "batch_size": 512
+      }
+    ],
+    "data": []
+  },
+  "arms": {
+    "math10": {
+      "math_tokens": 10000000,
+      "code_tokens": 0
+    },
+    "hybrid10": {
+      "math_tokens": 5000000,
+      "code_tokens": 5000000
+    },
+    "math50": {
+      "math_tokens": 50000000,
+      "code_tokens": 0
+    },
+    "hybrid50": {
+      "math_tokens": 25000000,
+      "code_tokens": 25000000
+    }
+  },
+  "budget_interpretation": "10M/50M total native sampled tokens including repeated prompts across samples, not per domain. Hybrid equal math/code token budgets; native code-source mix unchanged.",
+  "selection_rule": "Final checkpoint after both token budgets exhausted; all original638 official problems, oneGPU,batch256,default greedy512. Intermediate saves for recovery only; no validation-selected checkpoint.",
+  "fixed": "Native problem pool/exclusions, reward, sampling, optimizer, LR and train/eval code unchanged. No seen/unseen selection or generated SFT data. Four independent restarts from the same control768 weights, not resumes of shorter arms.",
+  "smoke_id": "20261205-vagrawal-native-rl-01-smoke-a01",
+  "smoke_recipe": "configs/experiments/20261205-vagrawal-native-rl-01-smoke.json",
+  "expected_gpu_hours": {
+    "each_10M": [
+      0.3,
+      1.5
+    ],
+    "each_50M": [
+      1.5,
+      5
+    ],
+    "shared_smoke": [
+      0.1,
+      0.5
+    ]
+  },
+  "scientific_review": "awaiting independent review; original32.154762 reference unchanged"
+}

@@ -605,3 +605,13 @@ raw bytes were correct. Failure retained; fresh retry passed. No blanket compute
 or mixture sweep is supported. Proposed next objective test is a small native
 math-led RL pilot; it has not been launched. Source/tokenizer/official protocol
 unchanged; all compact evidence and limitations linked from the report.
+
+
+## Native RL batch authorized,2026-12-05
+
+[Design](studies/native_rl_20261205.md).
+Four independent control768 starts: math10 (10M/0), hybrid10 (5M/5M),
+math50 (50M/0), hybrid50 (25M/25M) native math/code tokens. Estimated lineage
+80.7351% for10M and82.1281% for50M. Fixed native rewards/data/sampler/optimizer/LR,
+no SFT/pretraining changes. One shared provided-pipeline+native-RL smoke gates
+all four on cs-433/l40s. Preparation only; no new quality results. Awaiting review.
