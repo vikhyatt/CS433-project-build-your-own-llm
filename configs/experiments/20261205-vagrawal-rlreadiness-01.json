@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "track": "smoke",
+  "control": "20261203-vagrawal-coverage768-01-sft-a01",
+  "hypothesis": "Authorized read-only research diagnostics: fixed native RL reward-signal readiness, no updates",
+  "changes": [
+    "Retrospective hypothesis-driven analysis: aggregate scores already known; raw analysis rules frozen before inspecting new traces. No new policy training, teacher or SFT-generated data, architecture, tokenizer, protected-file, official prompt/decoding/scoring changes. Intermediate evaluations diagnostic only, original selected final checkpoints unchanged. No claim of conclusive global capacity ceiling or optimal allocation without controlled architecture/optimization trials.",
+    "Separate fresh diagnostic base; hash-pinned saved inputs, original official settings, pinned environment without installation, cs-433/l40s/academic/oneGPU8CPU, mandatory online W&B. No training module or policy update.",
+    "An inference-only2-problem smoke gates each job; it is not a model-quality result. Analysis wrappers have tests; native executable and protected source hashes must match the control."
+  ],
+  "selection_rule": "Diagnostic only; original final checkpoint selections/official scores remain authoritative. Retain every intermediate evaluation/replay drift and failure. Independent review pending.",
+  "inputs": [
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/tokenizer",
+      "destination": "tokenizer",
+      "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage768-01-sft-a01/base/chatsft_checkpoints/20261203-vagrawal-coverage768-01-sft-a01/model_000768.pt",
+      "destination": "models/control768/model_000768.pt",
+      "sha256": "369eb9e06b019da3dc43f66d2a4f7b07a9967f85ed1834249e8c4dd010d392e1",
+      "producer_run": "20261203-vagrawal-coverage768-01-sft-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage768-01-sft-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage768-01-sft-a01/base/chatsft_checkpoints/20261203-vagrawal-coverage768-01-sft-a01/meta_000768.json",
+      "destination": "models/control768/meta_000768.json",
+      "sha256": "31bb2154b701e53e1b6a4d3ab1d1cfe6b5a4a1fa7f947670ce30364b578406e1",
+      "producer_run": "20261203-vagrawal-coverage768-01-sft-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage768-01-sft-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/task_data/openai--gsm8k",
+      "destination": "task_data/openai--gsm8k",
+      "sha256": "9f2a0446feab6632f08afafc4bff2d1113832be8681f86017c5bf29f07b35e37",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/task_data/google-research-datasets--mbpp",
+      "destination": "task_data/google-research-datasets--mbpp",
+      "sha256": "788390a8d822d066f2c4e49af1bbc63e9e9cdcd595a254fc5d037a4b26f72f1e",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/task_data/TinyGSM--TinyGSM",
+      "destination": "task_data/TinyGSM--TinyGSM",
+      "sha256": "4c36cb3f4972adbff7b979acd9902b4d9b01053c26f06f836db1d4c3aba7aa9a",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    }
+  ],
+  "stages": [
+    {
+      "name": "admission",
+      "module": "scripts.research_diagnostics",
+      "distributed": false,
+      "args": [
+        "admit",
+        "--run-dir={run_dir}"
+      ]
+    },
+    {
+      "name": "inference-smoke",
+      "module": "scripts.evaluate",
+      "distributed": false,
+      "args": [
+        "--model={base_dir}/models/control768:768",
+        "--max-problems=2",
+        "--batch-size=256",
+        "--device-type=cuda",
+        "--output={run_dir}/metrics/inference_smoke.json"
+      ]
+    },
+    {
+      "name": "fixed-rl-problems",
+      "module": "scripts.prepare_data",
+      "distributed": false,
+      "args": [
+        "--rl",
+        "--num-workers=8"
+      ]
+    },
+    {
+      "name": "read-only-rl-readiness",
+      "module": "scripts.research_diagnostics",
+      "distributed": false,
+      "args": [
+        "readiness",
+        "--out={run_dir}/metrics/rl_readiness.json"
+      ]
+    }
+  ]
+}

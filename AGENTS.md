@@ -1,22 +1,16 @@
 # Repository instructions for people and coding agents
 
-Current status,2026-12-04: all three selection models and shared gates completed
-successfully. Full official scores: complete32.435243%, diverse30.894558%,
-moderate29.895866%, versus32.154762% control. Keep the frozen operational reference;
-small complete-target gain is unconfirmed. No additional jobs are authorized.
-See `experiments/SUMMARY.md` and linked records; independent review pending.
-
-Latest authorization,2026-12-04: submit exactly three independent Magicoder-only
-SFT768 selection experiments: complete targets, AST-template diversity, and
-modestly simpler examples. Read `configs/studies/20261204-sft-selection-v1.json`
-and the latest section of `experiments/SUMMARY.md`. Use the original40/20/10
-base5176 and frozen32.154762% control; no new pretraining, RL, optimization,
-curriculum or combined filters. Retain whole source conversations unchanged.
-Shared fresh smoke and preparation must pass, including three current-observer
-native packing/source-share/row-novelty proofs. Large-source rows<=1 and
-GSM8K/MBPP<=2; fail before policy updates instead of silently changing thresholds,
-source shares or repetitions. Use new attempt IDs and immutable checkouts.
-The previous code-heavy parent transfer is complete30.164835%; do not repeat it.
+Latest authorization,2026-12-05: conduct a hypothesis-driven research diagnostic
+study of the existing models and saved evidence. Read
+`configs/studies/20261205-research-diagnostics-v1.json` and
+`experiments/analysis/20261205-research-diagnostics/plan.md`. Bounded read-only
+GPU jobs may replay original evaluation/raw generation, inspect existing
+checkpoints and likelihood, and sample the fixed native RL problems/rewards.
+No new policy training, optimizer steps, architecture/data/solver changes, or
+reuse of diagnostic generations as SFT data. Original final selections and
+working_reference_v2 remain fixed. Diagnostic intermediate scores are not
+retrospective replacements for published final candidate results. Protect all
+README/handout files; use cs-433/l40s/academic and immutable job checkouts.
 
 ## Start here
 
