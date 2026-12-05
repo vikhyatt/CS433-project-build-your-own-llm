@@ -1,6 +1,6 @@
 # Shared experiment index
 
-Current cross-study view: **[all29 completed candidate designs](SUMMARY.md)**.
+Current cross-study view: **[all30 completed candidate designs](SUMMARY.md)**.
 Use [working reference v2](controls/working_reference_v2.json) for prospective
 comparisons: original40/20/10 base5176 + coverage-first SFT768,32.1548% overall.
 Original baseline and all failed attempts remain below; independent scientific
@@ -521,3 +521,15 @@ pretraining optimizer loaded and native packing exactly matches the control.
 [Training W&B](https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-llm-sft/runs/wsldhxb4).
 No final official score yet. Frozen post-run gate will check effective optimizer
 initial LRs,final768 lineage/budget/full638; no control promotion.
+
+
+## Half-LR SFT768 completed,2026-12-05
+
+[Review](records/20261205-vagrawal-half-lr-01-sft-a01/review.md),[result and paired comparison](analysis/20261205-half-lr-result.json).
+Job5211767 COMPLETED/0:0 in1h06m55s;all9 gates/evaluation pass,147 archive files
+verified and67 compact/raw hashes rechecked locally. Full638 counts arithmetic25,
+GSM44,Python-math119,MBPP12;**28.7797%** versus32.1548% control (-3.3751pp).
+Paired conditional95% interval[-6.655613880167452, -0.03931024332810056]pp,not training
+variance. Final768,all10 optimizer initial LRs exactly halved,other settings/data/
+packing/parent identical;80.3869%B. Keep original0.8 control;no restart or promotion.
+Independent scientific review pending. Calculator audit complete;Python deferred.

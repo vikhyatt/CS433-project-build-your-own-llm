@@ -1,6 +1,6 @@
 # Data contributor summary
 
-Current study: half-LR SFT5211767 running (last checked154/768); calculator-span audit completed. [Results and plots](../analysis/20261205-calculator-spans/report.md). No new SFT score yet; Python-contract audit deferred.
+Current study completed: half-LR SFT28.7797% vs32.1548% control;all checks pass. Calculator audit complete. Python-contract audit deferred.
 
 Latest completed candidates: math50 **5.3520%**, hybrid50 **27.6328%**, both below32.1548% control. Requested hybrid500 diagnostic **30.8233%** (all638). [Reward-collapse investigation](../analysis/20261205-rl-collapse/report.md) records token accounting, visible-answer shortcuts and the completed read-only matched-prompt/sampler study. Original finals retained; independent scientific review pending.
 
@@ -644,3 +644,15 @@ pretraining optimizer loaded and native packing exactly matches the control.
 [Training W&B](https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-llm-sft/runs/wsldhxb4).
 No final official score yet. Frozen post-run gate will check effective optimizer
 initial LRs,final768 lineage/budget/full638; no control promotion.
+
+
+## Half-LR SFT768 completed,2026-12-05
+
+[Review](../records/20261205-vagrawal-half-lr-01-sft-a01/review.md),[result and paired comparison](../analysis/20261205-half-lr-result.json).
+Job5211767 COMPLETED/0:0 in1h06m55s;all9 gates/evaluation pass,147 archive files
+verified and67 compact/raw hashes rechecked locally. Full638 counts arithmetic25,
+GSM44,Python-math119,MBPP12;**28.7797%** versus32.1548% control (-3.3751pp).
+Paired conditional95% interval[-6.655613880167452, -0.03931024332810056]pp,not training
+variance. Final768,all10 optimizer initial LRs exactly halved,other settings/data/
+packing/parent identical;80.3869%B. Keep original0.8 control;no restart or promotion.
+Independent scientific review pending. Calculator audit complete;Python deferred.

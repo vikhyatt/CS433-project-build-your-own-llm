@@ -5,7 +5,7 @@ current cross-study dashboard; [attempt index](index.md) retains failures,
 smokes, preparation and chronological history. Detailed contributor accounts:
 [data](people/data.md), [pretraining](people/pretraining.md), [SFT](people/sft.md).
 
-These are **29 completed candidate designs**, not independent training replications.
+These are **30 completed candidate designs**, not independent training replications.
 Every row links official aggregate JSON for all 638 problems. Execution/evidence
 checks are distinct from scientific review: **independent review is pending**.
 Historical failures and recoveries remain in their original records; no failed
@@ -778,3 +778,15 @@ pretraining optimizer loaded and native packing exactly matches the control.
 [Training W&B](https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-llm-sft/runs/wsldhxb4).
 No final official score yet. Frozen post-run gate will check effective optimizer
 initial LRs,final768 lineage/budget/full638; no control promotion.
+
+
+## Half-LR SFT768 completed,2026-12-05
+
+[Review](records/20261205-vagrawal-half-lr-01-sft-a01/review.md),[result and paired comparison](analysis/20261205-half-lr-result.json).
+Job5211767 COMPLETED/0:0 in1h06m55s;all9 gates/evaluation pass,147 archive files
+verified and67 compact/raw hashes rechecked locally. Full638 counts arithmetic25,
+GSM44,Python-math119,MBPP12;**28.7797%** versus32.1548% control (-3.3751pp).
+Paired conditional95% interval[-6.655613880167452, -0.03931024332810056]pp,not training
+variance. Final768,all10 optimizer initial LRs exactly halved,other settings/data/
+packing/parent identical;80.3869%B. Keep original0.8 control;no restart or promotion.
+Independent scientific review pending. Calculator audit complete;Python deferred.

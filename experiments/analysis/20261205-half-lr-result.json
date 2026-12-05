@@ -1,0 +1,118 @@
+{
+  "run_id": "20261205-vagrawal-half-lr-01-sft-a01",
+  "job_id": 5211767,
+  "official": {
+    "model": "sft:20261205-vagrawal-half-lr-01-sft-a01",
+    "config": {
+      "num_samples": 1,
+      "temperature": 0.0,
+      "top_k": 50,
+      "max_new_tokens": 512,
+      "math_aggregation": "first",
+      "code_selection": "first"
+    },
+    "suite": "data/val",
+    "summary": {
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "accuracy": 0.13186813186813187
+        },
+        "code/python_math": {
+          "n": 200,
+          "accuracy": 0.595
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "accuracy": 0.125
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "accuracy": 0.29931972789115646
+        }
+      },
+      "families": {
+        "code": 0.3634340659340659,
+        "math": 0.21215986394557823
+      },
+      "final_score": 0.2877969649398221,
+      "num_problems": 638,
+      "inference_tokens_per_problem": {
+        "mean": 159.12225705329155,
+        "max": 802,
+        "allowance": 16384,
+        "over_allowance": 0
+      },
+      "inference_flops_per_problem": 35752924099.41066
+    },
+    "budget": {
+      "budget_flops": 3e+18,
+      "pretrain_flops": 2.100013061124391e+18,
+      "sft_flops": 3.115939008778076e+17,
+      "rl_flops": 0.0,
+      "total_flops": 2.4116069620021985e+18,
+      "fraction_of_budget": 0.8038689873340662,
+      "within_budget": true,
+      "data_flops": 0.0
+    }
+  },
+  "counts": {
+    "math/arithmetic": 25,
+    "math/gsm8k_easy": 44,
+    "code/python_math": 119,
+    "code/mbpp_easy": 12
+  },
+  "paired_vs_control": {
+    "change_pp": -3.3750654107796962,
+    "paired_bootstrap95_pp": [
+      -6.655613880167452,
+      -0.03931024332810056
+    ],
+    "equivalence_margin_pp": 2,
+    "equivalence_within2pp": false,
+    "subsets": {
+      "code/mbpp_easy": {
+        "n": 91,
+        "newly_correct": 4,
+        "regressed": 5,
+        "unchanged": 82,
+        "change_pp": -1.098901098901099
+      },
+      "code/python_math": {
+        "n": 200,
+        "newly_correct": 16,
+        "regressed": 31,
+        "unchanged": 153,
+        "change_pp": -7.5
+      },
+      "math/arithmetic": {
+        "n": 200,
+        "newly_correct": 12,
+        "regressed": 15,
+        "unchanged": 173,
+        "change_pp": -1.5
+      },
+      "math/gsm8k_easy": {
+        "n": 147,
+        "newly_correct": 15,
+        "regressed": 20,
+        "unchanged": 112,
+        "change_pp": -3.401360544217687
+      }
+    },
+    "resamples": 20000,
+    "analysis_seed": 0,
+    "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+  },
+  "collection": {
+    "collected_at_utc": "2026-12-05T17:23:13.118165+00:00",
+    "run_id": "20261205-vagrawal-half-lr-01-sft-a01",
+    "archive": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-half-lr-01-sft-a01",
+    "artifact_index_sha256": "62a4026518fcca08833548e23798da782e88c6ce9b3cf6524cf6831475ceca84",
+    "verified_compact_raw_files": 67,
+    "sacct": "JobID|State|ExitCode|Start|End|Elapsed|AllocTRES\n5211767|COMPLETED|0:0|2026-12-05T17:04:37|2026-12-05T18:11:32|01:06:55|billing=2141,cpu=8,energy=9644858,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=47200M,node=1\n",
+    "package_sha256": "3d893bbb6d1ffa4648a2a9f45c1d32a89fda417d07ae7ea614e94cbb806d2f7f",
+    "locally_verified_indexed_files": 67
+  },
+  "review_status": "executed;awaiting independent scientific review"
+}

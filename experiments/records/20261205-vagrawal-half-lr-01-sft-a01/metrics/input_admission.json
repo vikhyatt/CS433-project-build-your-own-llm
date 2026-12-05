@@ -1,0 +1,14 @@
+{
+  "control": "20261203-vagrawal-coverage768-01-sft-a01",
+  "parent": "20261201-vagrawal-webmathcode-01-data-a02",
+  "parent_step": 5176,
+  "changed_argument": {
+    "init_lr_frac": [
+      0.8,
+      0.4
+    ]
+  },
+  "fresh_smoke": "20261205-vagrawal-half-lr-01-smoke-a01",
+  "cumulative_flops": 2411606962002198528,
+  "checks": "Native sources and exact control commands/inputs/plan verified; fresh packing proof follows before updates."
+}

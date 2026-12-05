@@ -1,0 +1,75 @@
+{
+  "groups": [
+    {
+      "group": 0,
+      "kind": "adamw",
+      "control_initial_lr": 0.0064,
+      "actual_initial_lr": 0.0032,
+      "final_lr": 0.0
+    },
+    {
+      "group": 1,
+      "kind": "adamw",
+      "control_initial_lr": 0.24,
+      "actual_initial_lr": 0.12,
+      "final_lr": 0.0
+    },
+    {
+      "group": 2,
+      "kind": "adamw",
+      "control_initial_lr": 0.12,
+      "actual_initial_lr": 0.06,
+      "final_lr": 0.0
+    },
+    {
+      "group": 3,
+      "kind": "adamw",
+      "control_initial_lr": 0.004,
+      "actual_initial_lr": 0.002,
+      "final_lr": 0.0
+    },
+    {
+      "group": 4,
+      "kind": "adamw",
+      "control_initial_lr": 0.4,
+      "actual_initial_lr": 0.2,
+      "final_lr": 0.0
+    },
+    {
+      "group": 5,
+      "kind": "adamw",
+      "control_initial_lr": 0.16000000000000003,
+      "actual_initial_lr": 0.08000000000000002,
+      "final_lr": 0.0
+    },
+    {
+      "group": 6,
+      "kind": "muon",
+      "control_initial_lr": 0.016,
+      "actual_initial_lr": 0.008,
+      "final_lr": 0.0
+    },
+    {
+      "group": 7,
+      "kind": "muon",
+      "control_initial_lr": 0.016,
+      "actual_initial_lr": 0.008,
+      "final_lr": 0.0
+    },
+    {
+      "group": 8,
+      "kind": "muon",
+      "control_initial_lr": 0.016,
+      "actual_initial_lr": 0.008,
+      "final_lr": 0.0
+    },
+    {
+      "group": 9,
+      "kind": "muon",
+      "control_initial_lr": 0.016,
+      "actual_initial_lr": 0.008,
+      "final_lr": 0.0
+    }
+  ],
+  "optimizer_policy": "Same pretraining optimizer import and native SFT optimizer metadata; only initial learning-rate scale halved."
+}
