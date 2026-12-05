@@ -1,0 +1,62 @@
+{
+  "model": {
+    "run_id": "20261203-vagrawal-coverage768-01-sft-a01",
+    "directory": "models/control768",
+    "step": 768
+  },
+  "sources": {
+    "gsm8k": {
+      "problems": 32,
+      "sampled_answers": 512,
+      "sample_reward_mean": 0.34765625,
+      "greedy256_solved": 19.0,
+      "any_correct_in16": 26,
+      "mixed_reward_groups": 26,
+      "all_zero_groups": 6,
+      "all_one_groups": 0,
+      "greedy_fail_with_sampled_success": 8,
+      "mean_advantage_variance": 0.137451171875
+    },
+    "tinygsm": {
+      "problems": 32,
+      "sampled_answers": 512,
+      "sample_reward_mean": 0.28125,
+      "greedy256_solved": 15.0,
+      "any_correct_in16": 22,
+      "mixed_reward_groups": 22,
+      "all_zero_groups": 10,
+      "all_one_groups": 0,
+      "greedy_fail_with_sampled_success": 7,
+      "mean_advantage_variance": 0.105712890625
+    },
+    "mbpp": {
+      "problems": 32,
+      "sampled_answers": 512,
+      "sample_reward_mean": 0.021484375,
+      "greedy256_solved": 8.0,
+      "any_correct_in16": 8,
+      "mixed_reward_groups": 8,
+      "all_zero_groups": 24,
+      "all_one_groups": 0,
+      "greedy_fail_with_sampled_success": 3,
+      "mean_advantage_variance": 0.0194091796875
+    }
+  },
+  "problem_fingerprints": {
+    "gsm8k": "e03f6abf66c5ba950e6c2640156436f1f55d9b1f4acce45d08c777a286b96760",
+    "tinygsm": "063b14ebd41271d7864b6ee92792b0f76bc4bb74729040fb49559e7cb0309eac",
+    "mbpp": "8261ef1acc2f7790fd286425fe61614cc118791fea6c8a88fb424415e6da0f82"
+  },
+  "sampling": {
+    "samples": 16,
+    "max_new_tokens": 256,
+    "temperature": 1.0,
+    "top_k": 50
+  },
+  "native_equivalent_rollout_flops_observed": 80949693088512.0,
+  "native_equivalent_sampled_tokens": 340081,
+  "policy_gradient_flops": 0,
+  "weight_updates": 0,
+  "parent_train_flops": 2.4116069620021985e+18,
+  "limits": "Read-only native-RL rollout/reward probe on fixed training problems, not an RL update or official validation score. Small predeclared source-balanced diagnostic sample; domain order differs from token-budget RL scheduling. No prompt, reward, sampler, exclusion or problem modification. Greedy uses256 cap to match RL, not official512. Any-correct@16 is an oracle diagnostic, not deployable scoring or proof RL can learn/generalize. Generated answers remain diagnostic artifacts, never SFT data. All-zero/all-one reward groups have zero group-relative advantages."
+}

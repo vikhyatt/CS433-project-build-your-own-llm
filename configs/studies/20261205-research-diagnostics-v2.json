@@ -1,0 +1,207 @@
+{
+  "version": 2,
+  "owner": "vagrawal",
+  "track": "read-only diagnostics",
+  "date": "2026-12-05",
+  "control": "20261203-vagrawal-coverage768-01-sft-a01",
+  "labels": {
+    "control768": "20261203-vagrawal-coverage768-01-sft-a01",
+    "coverage384": "20261203-vagrawal-coverage384-01-sft-a01",
+    "long1109": "20261203-vagrawal-sftlong-01-sft-a01",
+    "scale90": "20261203-vagrawal-coverage90-01-sft-a01",
+    "codeparent": "20261203-vagrawal-coverage-codeparent-01-sft-a02",
+    "complete": "20261204-vagrawal-complete-01-sft-a01",
+    "diverse": "20261204-vagrawal-diverse-01-sft-a01",
+    "moderate": "20261204-vagrawal-moderate-01-sft-a01",
+    "metacode": "20261203-vagrawal-sftmetacode-01-sft-a01",
+    "tiny": "20261203-vagrawal-sfttiny-01-sft-a01",
+    "old768": "20261201-vagrawal-sftscale-768-sft-a02"
+  },
+  "source_shares": {
+    "gsm8k_full": 0.004342853682499165,
+    "mbpp_full": 0.0002438366774193798,
+    "tinygsm_full": 0.28655691660088956,
+    "metamathqa_full": 0.09194204359398792,
+    "magicoder_full": 0.045131350560660026,
+    "smoltalk_full": 0.571782998884544
+  },
+  "replay_models": {
+    "control768": {
+      "run_id": "20261203-vagrawal-coverage768-01-sft-a01",
+      "step": 768,
+      "directory": "models/control768"
+    },
+    "long1109": {
+      "run_id": "20261203-vagrawal-sftlong-01-sft-a01",
+      "step": 1109,
+      "directory": "models/long1109"
+    },
+    "scale90": {
+      "run_id": "20261203-vagrawal-coverage90-01-sft-a01",
+      "step": 1109,
+      "directory": "models/scale90"
+    },
+    "codeparent": {
+      "run_id": "20261203-vagrawal-coverage-codeparent-01-sft-a02",
+      "step": 768,
+      "directory": "models/codeparent"
+    },
+    "complete": {
+      "run_id": "20261204-vagrawal-complete-01-sft-a01",
+      "step": 768,
+      "directory": "models/complete"
+    },
+    "diverse": {
+      "run_id": "20261204-vagrawal-diverse-01-sft-a01",
+      "step": 768,
+      "directory": "models/diverse"
+    },
+    "moderate": {
+      "run_id": "20261204-vagrawal-moderate-01-sft-a01",
+      "step": 768,
+      "directory": "models/moderate"
+    }
+  },
+  "intermediate_models": {
+    "c200": {
+      "run_id": "20261203-vagrawal-coverage768-01-sft-a01",
+      "step": 200,
+      "directory": "models/c200"
+    },
+    "c400": {
+      "run_id": "20261203-vagrawal-coverage768-01-sft-a01",
+      "step": 400,
+      "directory": "models/c400"
+    },
+    "c600": {
+      "run_id": "20261203-vagrawal-coverage768-01-sft-a01",
+      "step": 600,
+      "directory": "models/c600"
+    },
+    "l600": {
+      "run_id": "20261203-vagrawal-sftlong-01-sft-a01",
+      "step": 600,
+      "directory": "models/l600"
+    },
+    "l800": {
+      "run_id": "20261203-vagrawal-sftlong-01-sft-a01",
+      "step": 800,
+      "directory": "models/l800"
+    },
+    "l1000": {
+      "run_id": "20261203-vagrawal-sftlong-01-sft-a01",
+      "step": 1000,
+      "directory": "models/l1000"
+    },
+    "h600": {
+      "run_id": "20261203-vagrawal-coverage90-01-sft-a01",
+      "step": 600,
+      "directory": "models/h600"
+    },
+    "h1000": {
+      "run_id": "20261203-vagrawal-coverage90-01-sft-a01",
+      "step": 1000,
+      "directory": "models/h1000"
+    }
+  },
+  "likelihood_models": {
+    "p70": {
+      "run_id": "20261201-vagrawal-webmathcode-01-data-a02",
+      "step": 5176,
+      "mode": "base",
+      "directory": "models/p70"
+    },
+    "p75": {
+      "run_id": "20261202-vagrawal-scale90-01-integration-a03",
+      "step": 5545,
+      "mode": "base",
+      "directory": "models/p75"
+    },
+    "p85": {
+      "run_id": "20261201-vagrawal-scale85-01-data-a01",
+      "step": 6200,
+      "mode": "base",
+      "directory": "models/p85"
+    },
+    "pcode": {
+      "run_id": "20261202-vagrawal-codefocus-01-data-a01",
+      "step": 5176,
+      "mode": "base",
+      "directory": "models/pcode"
+    },
+    "control200": {
+      "run_id": "20261203-vagrawal-coverage768-01-sft-a01",
+      "step": 200,
+      "mode": "sft",
+      "directory": "models/control200"
+    },
+    "control400": {
+      "run_id": "20261203-vagrawal-coverage768-01-sft-a01",
+      "step": 400,
+      "mode": "sft",
+      "directory": "models/control400"
+    },
+    "control600": {
+      "run_id": "20261203-vagrawal-coverage768-01-sft-a01",
+      "step": 600,
+      "mode": "sft",
+      "directory": "models/control600"
+    },
+    "control768": {
+      "run_id": "20261203-vagrawal-coverage768-01-sft-a01",
+      "step": 768,
+      "mode": "sft",
+      "directory": "models/control768"
+    },
+    "long1109": {
+      "run_id": "20261203-vagrawal-sftlong-01-sft-a01",
+      "step": 1109,
+      "mode": "sft",
+      "directory": "models/long1109"
+    },
+    "scale90": {
+      "run_id": "20261203-vagrawal-coverage90-01-sft-a01",
+      "step": 1109,
+      "mode": "sft",
+      "directory": "models/scale90"
+    },
+    "codeparent": {
+      "run_id": "20261203-vagrawal-coverage-codeparent-01-sft-a02",
+      "step": 768,
+      "mode": "sft",
+      "directory": "models/codeparent"
+    }
+  },
+  "optimizer_inputs": {
+    "p70": "optimizer_inputs/optim_005176_rank0.pt"
+  },
+  "rl_model": {
+    "run_id": "20261203-vagrawal-coverage768-01-sft-a01",
+    "directory": "models/control768",
+    "step": 768
+  },
+  "hypotheses": {
+    "H1": "Longer SFT improves likelihood but not reliable greedy task success, or task quality peaks before final annealing. Test existing trajectories at fixed official settings.",
+    "H2": "Current failures are mostly semantic/algorithmic rather than formatting, syntax or decode truncation. Test exact raw replay plus original-sandbox outcomes, with replay drift reported.",
+    "H3": "More pretraining helps domain modeling but transfers weakly under the current SFT procedure. Test paired heldout batches across existing parents and matched-final/progress task contrasts; do not infer a frontier from one architecture.",
+    "H4": "Fixed-RL rollouts on training-catalog problems contain enough correct/incorrect variation for useful group-relative advantages. Read-only sampling/rewards only; no policy update.",
+    "H5": "Our literal AST diversity intervention barely changed meaningful functional coverage. Inspect saved train-only profile; do not call its negative score a general diversity result."
+  },
+  "limits": "Retrospective hypothesis-driven analysis: aggregate scores already known; raw analysis rules frozen before inspecting new traces. No new policy training, teacher or SFT-generated data, architecture, tokenizer, protected-file, official prompt/decoding/scoring changes. Intermediate evaluations diagnostic only, original selected final checkpoints unchanged. No claim of conclusive global capacity ceiling or optimal allocation without controlled architecture/optimization trials.",
+  "expected_gpu_hours": {
+    "trajectory_and_raw_replay": [
+      0.25,
+      0.8
+    ],
+    "matched_likelihood": [
+      0.15,
+      0.6
+    ],
+    "rl_readiness": [
+      0.2,
+      1.2
+    ]
+  },
+  "new_policy_training_flops": 0,
+  "changes_from_v1": "Correct optimizer input basename; read-only diagnostics unchanged. Failed likelihood-a01 retained."
+}

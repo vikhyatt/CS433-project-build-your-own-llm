@@ -1,6 +1,6 @@
 # Shared experiment summary and comparison controls
 
-Last reconciled: **2026-12-04 (Europe/Zurich)**. Owner: vagrawal. This is the
+Last reconciled: **2026-12-05 (Europe/Zurich)**. Owner: vagrawal. This is the
 current cross-study dashboard; [attempt index](index.md) retains failures,
 smokes, preparation and chronological history. Detailed contributor accounts:
 [data](people/data.md), [pretraining](people/pretraining.md), [SFT](people/sft.md).
@@ -572,3 +572,23 @@ remains33993. Shared native packing checked fixed shares and no large-source
 row replay; source texts unchanged. All five archive anchors and173 compact
 hashes checked on Kuma/locally. Independent scientific review pending; scratch
 is temporary retention, raw weights/outputs not rehashed locally. No new jobs.
+
+
+## Research diagnostics,5 December2026
+
+[Report](analysis/20261205-research-diagnostics/report.md),
+[predeclared plan](analysis/20261205-research-diagnostics/plan.md),
+[receipt](launches/20261205-vagrawal-research-01.json).
+All25 original output cohorts and available logs were hash reconciled. Current
+coverage-first held-out loss continues improving; task-score plateau does not
+establish a capacity ceiling or ±2pp equivalence. Most control MBPP failures have
+valid syntax/interfaces. Read-only RL readiness completed (job5210148):48/64math
+and8/32MBPP groups have mixed native rewards. No policy update or training-data
+generation; this supports testing a small native RL pilot, not claiming its gain.
+Checkpoint/raw trajectory job5210146 and matched-loss job5210147 are still running
+at this update. Existing25 candidate scores/reference are unchanged; independent
+scientific review pending. Consult the dated report for later completion status.
+
+Update: matched-loss5210147 failed input admission because optimizer basename
+changed under a filename-sensitive input hash. No updates/inference in that
+attempt. Fresh filename-preserving likelihood02 retry prepared; failure retained.

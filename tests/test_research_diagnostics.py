@@ -7,6 +7,16 @@ from scripts.research_diagnostics import reward_group,conversation_rows,SPEC
 from scripts.sft_followup_study import assert_native_sources
 
 class ResearchTests(unittest.TestCase):
+    def test_paired_macro_statistics_preserve_direction_and_pairing(self):
+        from scripts.analyze_research_evidence import paired
+        left={f'{s}/{i}':dict(family='f',subset=s,correct=False) for s in 'abcd' for i in range(10)}
+        right={k:dict(v,correct=True) for k,v in left.items()}
+        for a,b,expected in [(left,right,100),(right,left,-100),(left,left,0)]:
+            result=paired(a,b,resamples=100)
+            self.assertEqual(result['change_pp'],expected)
+            self.assertEqual(result['paired_bootstrap95_pp'],[expected,expected])
+        self.assertTrue(paired(left,left,resamples=100)['equivalence_within2pp'])
+
     def test_all_zero_and_all_one_groups_have_no_relative_gradient_signal(self):
         for value in [0,1]:
             r=reward_group([value]*16)
@@ -45,6 +55,14 @@ class ResearchTests(unittest.TestCase):
             dest=[i['destination'] for i in r['inputs']];self.assertEqual(len(dest),len(set(dest)))
             for item in r['inputs']:self.assertTrue(item['sha256'])
         self.assertEqual(spec['new_policy_training_flops'],0)
+    def test_retry_preserves_file_basename_in_inventory_hash(self):
+        from pathlib import Path
+        recipe=load_recipe(ROOT/'configs/experiments/20261205-vagrawal-likelihood-02.json')
+        for item in recipe['inputs']:
+            if item['source'].endswith(('.pt','.json')):
+                self.assertEqual(Path(item['source']).name,Path(item['destination']).name)
+        spec=json.loads((ROOT/'configs/studies/20261205-research-diagnostics-v2.json').read_text())
+        self.assertIn(spec['optimizer_inputs']['p70'],[item['destination'] for item in recipe['inputs']])
     def test_fixed_native_sampling_protocol_is_read_not_reimplemented(self):
         text=(ROOT/'scripts/research_diagnostics.py').read_text()
         for symbol in ['rl.NUM_SAMPLES','rl.MAX_NEW_TOKENS','rl.TEMPERATURE','rl.TOP_K','rl.reward','rl.rollout_seed','rl.ProblemStream','rl.PROBLEM_SOURCES']:

@@ -439,3 +439,19 @@ pass on laptop/Kuma; all plans below nominal budget. No new quality result.
 Update: [fresh smoke](../records/20261202-vagrawal-codefocus-01-smoke-a01/review.md)
 completed4m31s exit0, both FLOP checks and full provided pipeline passed.
 Prep5172551 running; all three model jobs still pending successful preparation.
+
+
+## 2026-12-05: hypothesis-driven diagnostics
+
+[Research report](../analysis/20261205-research-diagnostics/report.md) reconciles
+all25 saved output cohorts, paired uncertainty, native loss curves and current
+failure proxies. Control remains coverage-first76832.154762%; no candidate
+reselection. More SFT improves likelihood without an established overall task
+gain; this does not prove saturation. Read-only native RL probe5210148 completed:
+mixed reward groups48/64math and8/32MBPP; no updates. Trajectory/raw5210146 and
+matched-loss5210147 remain running at this update. No further policy training
+launched. Scientific review pending; detailed evidence/limitations in the report.
+
+Update: matched-loss5210147 failed input admission because optimizer basename
+changed under a filename-sensitive input hash. No updates/inference in that
+attempt. Fresh filename-preserving likelihood02 retry prepared; failure retained.

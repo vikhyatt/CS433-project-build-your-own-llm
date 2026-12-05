@@ -330,3 +330,22 @@ No relaunch.173 compact hashes and all archive anchors checked; awaiting indepen
 | [20261204-vagrawal-complete-01-sft-a01](records/20261204-vagrawal-complete-01-sft-a01/review.md) | complete | executed / awaiting review | 32.435243 | 0.803869 |
 | [20261204-vagrawal-diverse-01-sft-a01](records/20261204-vagrawal-diverse-01-sft-a01/review.md) | diverse | executed / awaiting review | 30.894558 | 0.803869 |
 | [20261204-vagrawal-moderate-01-sft-a01](records/20261204-vagrawal-moderate-01-sft-a01/review.md) | moderate | executed / awaiting review | 29.895866 | 0.803869 |
+
+
+## Read-only research diagnostics,2026-12-05
+
+[Plan](analysis/20261205-research-diagnostics/plan.md),
+[report](analysis/20261205-research-diagnostics/report.md),
+[launch](launches/20261205-vagrawal-research-01.json). Immutable source62e23b5;
+7 wrapper+9 recorder checks passed on Kuma. No new policy training or generated
+SFT examples. Inference-only smoke gates each job; existing reference unchanged.
+
+| Attempt | Job | Scope | Execution / review |
+|---|---:|---|---|
+|20261205-vagrawal-trajectories-01-diagnostic-a01|5210146|Seven raw replays, sandbox outcomes, eight intermediate full evaluations|Running / pending|
+|20261205-vagrawal-likelihood-01-diagnostic-a01|5210147|Matched source losses and preserved optimizer metadata|Running / pending|
+|[20261205-vagrawal-rlreadiness-01-diagnostic-a01](records/20261205-vagrawal-rlreadiness-01-diagnostic-a01/review.md)|5210148|Fixed native reward sampling, no updates|Executed / awaiting independent review|
+
+Update: matched-loss5210147 failed input admission because optimizer basename
+changed under a filename-sensitive input hash. No updates/inference in that
+attempt. Fresh filename-preserving likelihood02 retry prepared; failure retained.

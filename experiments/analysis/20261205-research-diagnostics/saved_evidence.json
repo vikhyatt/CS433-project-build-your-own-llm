@@ -1,0 +1,6015 @@
+{
+  "models": {
+    "historical_0": {
+      "run_id": "20261130-vagrawal-baseline-04-baseline-a01",
+      "final_percent": 5.965136054421769,
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 6,
+          "n": 200,
+          "percent": 3.0
+        },
+        "math/gsm8k_easy": {
+          "correct": 2,
+          "n": 147,
+          "percent": 1.3605442176870748
+        },
+        "code/python_math": {
+          "correct": 39,
+          "n": 200,
+          "percent": 19.5
+        },
+        "code/mbpp_easy": {
+          "correct": 0,
+          "n": 91,
+          "percent": 0.0
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 1.0224174872553062e+18,
+        "sft_flops": 3.448630413361152e+16,
+        "rl_flops": 0.0,
+        "total_flops": 1.0569037913889178e+18,
+        "fraction_of_budget": 0.35230126379630594,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "static_failures": {
+        "math/arithmetic": {
+          "no_parseable_number": 3,
+          "wrong_parseable_number": 191
+        },
+        "math/gsm8k_easy": {
+          "no_parseable_number": 1,
+          "wrong_parseable_number": 144
+        },
+        "code/python_math": {
+          "syntax_valid": 180,
+          "required_function": 180,
+          "no_return": 12,
+          "failed_valid_required_function": 141,
+          "failed_syntax_or_interface_flag": 20
+        },
+        "code/mbpp_easy": {
+          "syntax_valid": 58,
+          "required_function": 56,
+          "failed_valid_required_function": 56,
+          "failed_syntax_or_interface_flag": 35,
+          "no_return": 0
+        }
+      },
+      "difficulty_proxies": {
+        "arithmetic/2dm": {
+          "n": 43,
+          "correct": 1
+        },
+        "arithmetic/nonnegative": {
+          "n": 175,
+          "correct": 6
+        },
+        "arithmetic/3da": {
+          "n": 35,
+          "correct": 2
+        },
+        "arithmetic/3ds": {
+          "n": 33,
+          "correct": 0
+        },
+        "arithmetic/negative": {
+          "n": 25,
+          "correct": 0
+        },
+        "arithmetic/2da": {
+          "n": 39,
+          "correct": 2
+        },
+        "arithmetic/2ds": {
+          "n": 37,
+          "correct": 0
+        },
+        "arithmetic/1dc": {
+          "n": 13,
+          "correct": 1
+        },
+        "gsm_numeric_literals/3": {
+          "n": 62,
+          "correct": 1
+        },
+        "gsm_numeric_literals/>=4": {
+          "n": 27,
+          "correct": 1
+        },
+        "gsm_numeric_literals/<=2": {
+          "n": 58,
+          "correct": 0
+        },
+        "python_math/visible_input_type/unknown": {
+          "n": 200,
+          "correct": 39
+        },
+        "mbpp_easy/visible_input_type/scalars": {
+          "n": 34,
+          "correct": 0
+        },
+        "mbpp_easy/visible_input_type/strings": {
+          "n": 13,
+          "correct": 0
+        },
+        "mbpp_easy/visible_input_type/lists": {
+          "n": 54,
+          "correct": 0
+        },
+        "mbpp_easy/visible_input_type/dicts": {
+          "n": 3,
+          "correct": 0
+        }
+      },
+      "logs": {
+        "sft": {
+          "sha256": "ed467634bc8e16bf006f020be7ba09d4c711f83e836e646b73143f56a5350b88",
+          "bpb": [
+            {
+              "step": 0,
+              "bpb": 0.8555
+            },
+            {
+              "step": 85,
+              "bpb": 0.4337
+            }
+          ],
+          "last_smoothed_microbatch_loss": 1.215594,
+          "logged_step_rows": 85
+        },
+        "pretrain": {
+          "sha256": "844727f763f044279f6dac85e18200bacfe89c650911240ee49db375629b172a",
+          "bpb": [
+            {
+              "step": 0,
+              "bpb": 3.3195
+            },
+            {
+              "step": 250,
+              "bpb": 1.277615
+            },
+            {
+              "step": 500,
+              "bpb": 1.18651
+            },
+            {
+              "step": 750,
+              "bpb": 1.148511
+            },
+            {
+              "step": 1000,
+              "bpb": 1.123641
+            },
+            {
+              "step": 1250,
+              "bpb": 1.098664
+            },
+            {
+              "step": 1500,
+              "bpb": 1.07695
+            },
+            {
+              "step": 1750,
+              "bpb": 1.058262
+            },
+            {
+              "step": 2000,
+              "bpb": 1.041039
+            },
+            {
+              "step": 2250,
+              "bpb": 1.026548
+            },
+            {
+              "step": 2500,
+              "bpb": 1.016124
+            },
+            {
+              "step": 2520,
+              "bpb": 1.015591
+            }
+          ],
+          "last_smoothed_microbatch_loss": 3.150495,
+          "logged_step_rows": 2520
+        }
+      },
+      "output_sha256": "53ca03677059396d346b317f4e63b7a50dddb8011f093c21df54e59c220836c8"
+    },
+    "historical_1": {
+      "run_id": "20261201-vagrawal-fineweb8-01-data-a01",
+      "final_percent": 8.370748299319727,
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 2,
+          "n": 200,
+          "percent": 1.0
+        },
+        "math/gsm8k_easy": {
+          "correct": 11,
+          "n": 147,
+          "percent": 7.482993197278912
+        },
+        "code/python_math": {
+          "correct": 50,
+          "n": 200,
+          "percent": 25.0
+        },
+        "code/mbpp_easy": {
+          "correct": 0,
+          "n": 91,
+          "percent": 0.0
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.0448349745106125e+18,
+        "sft_flops": 3.448630413361152e+16,
+        "rl_flops": 0.0,
+        "total_flops": 2.079321278644224e+18,
+        "fraction_of_budget": 0.693107092881408,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "static_failures": {
+        "math/arithmetic": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 198
+        },
+        "math/gsm8k_easy": {
+          "no_parseable_number": 1,
+          "wrong_parseable_number": 135
+        },
+        "code/python_math": {
+          "syntax_valid": 182,
+          "required_function": 182,
+          "no_return": 14,
+          "failed_valid_required_function": 132,
+          "failed_syntax_or_interface_flag": 18
+        },
+        "code/mbpp_easy": {
+          "syntax_valid": 69,
+          "required_function": 65,
+          "failed_valid_required_function": 65,
+          "failed_syntax_or_interface_flag": 26,
+          "no_return": 0
+        }
+      },
+      "difficulty_proxies": {
+        "arithmetic/2dm": {
+          "n": 43,
+          "correct": 0
+        },
+        "arithmetic/nonnegative": {
+          "n": 175,
+          "correct": 2
+        },
+        "arithmetic/3da": {
+          "n": 35,
+          "correct": 0
+        },
+        "arithmetic/3ds": {
+          "n": 33,
+          "correct": 0
+        },
+        "arithmetic/negative": {
+          "n": 25,
+          "correct": 0
+        },
+        "arithmetic/2da": {
+          "n": 39,
+          "correct": 1
+        },
+        "arithmetic/2ds": {
+          "n": 37,
+          "correct": 0
+        },
+        "arithmetic/1dc": {
+          "n": 13,
+          "correct": 1
+        },
+        "gsm_numeric_literals/3": {
+          "n": 62,
+          "correct": 6
+        },
+        "gsm_numeric_literals/>=4": {
+          "n": 27,
+          "correct": 0
+        },
+        "gsm_numeric_literals/<=2": {
+          "n": 58,
+          "correct": 5
+        },
+        "python_math/visible_input_type/unknown": {
+          "n": 200,
+          "correct": 50
+        },
+        "mbpp_easy/visible_input_type/scalars": {
+          "n": 34,
+          "correct": 0
+        },
+        "mbpp_easy/visible_input_type/strings": {
+          "n": 13,
+          "correct": 0
+        },
+        "mbpp_easy/visible_input_type/lists": {
+          "n": 54,
+          "correct": 0
+        },
+        "mbpp_easy/visible_input_type/dicts": {
+          "n": 3,
+          "correct": 0
+        }
+      },
+      "logs": {
+        "sft": {
+          "sha256": "7bdccfdd4eb12c551d630727e1ca9d0d46d96ddd5ddc4dfea39bc10a8b3ba8e7",
+          "bpb": [
+            {
+              "step": 0,
+              "bpb": 0.8059
+            },
+            {
+              "step": 85,
+              "bpb": 0.4191
+            }
+          ],
+          "last_smoothed_microbatch_loss": 1.166352,
+          "logged_step_rows": 85
+        },
+        "pretrain": {
+          "sha256": "2b08954a15d9ff14db8cbd744954badb19f34454e7008c4dc2c1e4b065ecc574",
+          "bpb": [
+            {
+              "step": 0,
+              "bpb": 3.3195
+            },
+            {
+              "step": 250,
+              "bpb": 1.277338
+            },
+            {
+              "step": 500,
+              "bpb": 1.18679
+            },
+            {
+              "step": 750,
+              "bpb": 1.152199
+            },
+            {
+              "step": 1000,
+              "bpb": 1.134415
+            },
+            {
+              "step": 1250,
+              "bpb": 1.124079
+            },
+            {
+              "step": 1500,
+              "bpb": 1.11452
+            },
+            {
+              "step": 1750,
+              "bpb": 1.109541
+            },
+            {
+              "step": 2000,
+              "bpb": 1.097411
+            },
+            {
+              "step": 2250,
+              "bpb": 1.085152
+            },
+            {
+              "step": 2500,
+              "bpb": 1.07491
+            },
+            {
+              "step": 2750,
+              "bpb": 1.063714
+            },
+            {
+              "step": 3000,
+              "bpb": 1.05403
+            },
+            {
+              "step": 3250,
+              "bpb": 1.044437
+            },
+            {
+              "step": 3500,
+              "bpb": 1.035001
+            },
+            {
+              "step": 3750,
+              "bpb": 1.02569
+            },
+            {
+              "step": 4000,
+              "bpb": 1.016884
+            },
+            {
+              "step": 4250,
+              "bpb": 1.007927
+            },
+            {
+              "step": 4500,
+              "bpb": 1.000436
+            },
+            {
+              "step": 4750,
+              "bpb": 0.993495
+            },
+            {
+              "step": 5000,
+              "bpb": 0.987814
+            },
+            {
+              "step": 5040,
+              "bpb": 0.987182
+            }
+          ],
+          "last_smoothed_microbatch_loss": 3.084721,
+          "logged_step_rows": 5040
+        }
+      },
+      "output_sha256": "a23db55d0ead03168bd18c9b3e8505fa91ded4c00aa7d4bed4372611f8289409"
+    },
+    "historical_2": {
+      "run_id": "20261201-vagrawal-webmath-01-data-a02",
+      "final_percent": 13.20074568288854,
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 11,
+          "n": 200,
+          "percent": 5.5
+        },
+        "math/gsm8k_easy": {
+          "correct": 15,
+          "n": 147,
+          "percent": 10.204081632653061
+        },
+        "code/python_math": {
+          "correct": 72,
+          "n": 200,
+          "percent": 36.0
+        },
+        "code/mbpp_easy": {
+          "correct": 1,
+          "n": 91,
+          "percent": 1.098901098901099
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.0448349745106125e+18,
+        "sft_flops": 3.448630413361152e+16,
+        "rl_flops": 0.0,
+        "total_flops": 2.079321278644224e+18,
+        "fraction_of_budget": 0.693107092881408,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "static_failures": {
+        "math/arithmetic": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 189
+        },
+        "math/gsm8k_easy": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 132
+        },
+        "code/python_math": {
+          "syntax_valid": 198,
+          "required_function": 198,
+          "no_return": 20,
+          "failed_valid_required_function": 126,
+          "failed_syntax_or_interface_flag": 2
+        },
+        "code/mbpp_easy": {
+          "syntax_valid": 75,
+          "required_function": 75,
+          "failed_valid_required_function": 74,
+          "failed_syntax_or_interface_flag": 16,
+          "no_return": 2
+        }
+      },
+      "difficulty_proxies": {
+        "arithmetic/2dm": {
+          "n": 43,
+          "correct": 4
+        },
+        "arithmetic/nonnegative": {
+          "n": 175,
+          "correct": 11
+        },
+        "arithmetic/3da": {
+          "n": 35,
+          "correct": 0
+        },
+        "arithmetic/3ds": {
+          "n": 33,
+          "correct": 0
+        },
+        "arithmetic/negative": {
+          "n": 25,
+          "correct": 0
+        },
+        "arithmetic/2da": {
+          "n": 39,
+          "correct": 2
+        },
+        "arithmetic/2ds": {
+          "n": 37,
+          "correct": 3
+        },
+        "arithmetic/1dc": {
+          "n": 13,
+          "correct": 2
+        },
+        "gsm_numeric_literals/3": {
+          "n": 62,
+          "correct": 7
+        },
+        "gsm_numeric_literals/>=4": {
+          "n": 27,
+          "correct": 2
+        },
+        "gsm_numeric_literals/<=2": {
+          "n": 58,
+          "correct": 6
+        },
+        "python_math/visible_input_type/unknown": {
+          "n": 200,
+          "correct": 72
+        },
+        "mbpp_easy/visible_input_type/scalars": {
+          "n": 34,
+          "correct": 0
+        },
+        "mbpp_easy/visible_input_type/strings": {
+          "n": 13,
+          "correct": 0
+        },
+        "mbpp_easy/visible_input_type/lists": {
+          "n": 54,
+          "correct": 1
+        },
+        "mbpp_easy/visible_input_type/dicts": {
+          "n": 3,
+          "correct": 0
+        }
+      },
+      "logs": {
+        "sft": {
+          "sha256": "4927dc1c400d549db93b2c4e015783063e0dfaf563f86dc54eb4ffaa3f3cbf2c",
+          "bpb": [
+            {
+              "step": 0,
+              "bpb": 0.6193
+            },
+            {
+              "step": 85,
+              "bpb": 0.4059
+            }
+          ],
+          "last_smoothed_microbatch_loss": 1.120841,
+          "logged_step_rows": 85
+        },
+        "pretrain": {
+          "sha256": "d28f44ce7630478f94982c565d2c964b1498b93f6ac1ce739fc4ca6fc63b43f2",
+          "bpb": [
+            {
+              "step": 0,
+              "bpb": 3.754342
+            },
+            {
+              "step": 250,
+              "bpb": 1.237062
+            },
+            {
+              "step": 500,
+              "bpb": 1.141776
+            },
+            {
+              "step": 750,
+              "bpb": 1.102496
+            },
+            {
+              "step": 1000,
+              "bpb": 1.08421
+            },
+            {
+              "step": 1250,
+              "bpb": 1.071921
+            },
+            {
+              "step": 1500,
+              "bpb": 1.06275
+            },
+            {
+              "step": 1750,
+              "bpb": 1.05556
+            },
+            {
+              "step": 2000,
+              "bpb": 1.042533
+            },
+            {
+              "step": 2250,
+              "bpb": 1.028608
+            },
+            {
+              "step": 2500,
+              "bpb": 1.017454
+            },
+            {
+              "step": 2750,
+              "bpb": 1.006345
+            },
+            {
+              "step": 3000,
+              "bpb": 0.9955
+            },
+            {
+              "step": 3250,
+              "bpb": 0.985052
+            },
+            {
+              "step": 3500,
+              "bpb": 0.974526
+            },
+            {
+              "step": 3750,
+              "bpb": 0.964039
+            },
+            {
+              "step": 4000,
+              "bpb": 0.954316
+            },
+            {
+              "step": 4250,
+              "bpb": 0.945033
+            },
+            {
+              "step": 4500,
+              "bpb": 0.93658
+            },
+            {
+              "step": 4750,
+              "bpb": 0.928959
+            },
+            {
+              "step": 5000,
+              "bpb": 0.923055
+            },
+            {
+              "step": 5040,
+              "bpb": 0.922289
+            }
+          ],
+          "last_smoothed_microbatch_loss": 2.339394,
+          "logged_step_rows": 5040
+        }
+      },
+      "output_sha256": "0cd3008d8e699f420ddef0f20c45cc0bf3a733c3286e464025e6a82a3c0b198d"
+    },
+    "historical_3": {
+      "run_id": "20261201-vagrawal-webmathcode-01-data-a02",
+      "final_percent": 14.059785452642595,
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 6,
+          "n": 200,
+          "percent": 3.0
+        },
+        "math/gsm8k_easy": {
+          "correct": 13,
+          "n": 147,
+          "percent": 8.843537414965986
+        },
+        "code/python_math": {
+          "correct": 80,
+          "n": 200,
+          "percent": 40.0
+        },
+        "code/mbpp_easy": {
+          "correct": 4,
+          "n": 91,
+          "percent": 4.395604395604396
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.448630413361152e+16,
+        "rl_flops": 0.0,
+        "total_flops": 2.1344993652580024e+18,
+        "fraction_of_budget": 0.7114997884193341,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "static_failures": {
+        "math/arithmetic": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 194
+        },
+        "math/gsm8k_easy": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 134
+        },
+        "code/python_math": {
+          "syntax_valid": 196,
+          "required_function": 196,
+          "no_return": 3,
+          "failed_valid_required_function": 116,
+          "failed_syntax_or_interface_flag": 4
+        },
+        "code/mbpp_easy": {
+          "syntax_valid": 77,
+          "required_function": 77,
+          "failed_valid_required_function": 73,
+          "failed_syntax_or_interface_flag": 14,
+          "no_return": 0
+        }
+      },
+      "difficulty_proxies": {
+        "arithmetic/2dm": {
+          "n": 43,
+          "correct": 3
+        },
+        "arithmetic/nonnegative": {
+          "n": 175,
+          "correct": 6
+        },
+        "arithmetic/3da": {
+          "n": 35,
+          "correct": 0
+        },
+        "arithmetic/3ds": {
+          "n": 33,
+          "correct": 0
+        },
+        "arithmetic/negative": {
+          "n": 25,
+          "correct": 0
+        },
+        "arithmetic/2da": {
+          "n": 39,
+          "correct": 2
+        },
+        "arithmetic/2ds": {
+          "n": 37,
+          "correct": 0
+        },
+        "arithmetic/1dc": {
+          "n": 13,
+          "correct": 1
+        },
+        "gsm_numeric_literals/3": {
+          "n": 62,
+          "correct": 6
+        },
+        "gsm_numeric_literals/>=4": {
+          "n": 27,
+          "correct": 1
+        },
+        "gsm_numeric_literals/<=2": {
+          "n": 58,
+          "correct": 6
+        },
+        "python_math/visible_input_type/unknown": {
+          "n": 200,
+          "correct": 80
+        },
+        "mbpp_easy/visible_input_type/scalars": {
+          "n": 34,
+          "correct": 0
+        },
+        "mbpp_easy/visible_input_type/strings": {
+          "n": 13,
+          "correct": 0
+        },
+        "mbpp_easy/visible_input_type/lists": {
+          "n": 54,
+          "correct": 4
+        },
+        "mbpp_easy/visible_input_type/dicts": {
+          "n": 3,
+          "correct": 0
+        }
+      },
+      "logs": {
+        "sft": {
+          "sha256": "228429bd18b60eb8b85602c6120b9d1c9c4ba26938ff12a2e9d5e6b8b7f991d8",
+          "bpb": [
+            {
+              "step": 0,
+              "bpb": 0.6073
+            },
+            {
+              "step": 85,
+              "bpb": 0.4068
+            }
+          ],
+          "last_smoothed_microbatch_loss": 1.12262,
+          "logged_step_rows": 85
+        },
+        "pretrain": {
+          "sha256": "f4df74b324cc5fa6727318057d3384ecffb0d86d3536506138aa9e9c0690687d",
+          "bpb": [
+            {
+              "step": 0,
+              "bpb": 3.630644
+            },
+            {
+              "step": 250,
+              "bpb": 1.280836
+            },
+            {
+              "step": 500,
+              "bpb": 1.177687
+            },
+            {
+              "step": 750,
+              "bpb": 1.139389
+            },
+            {
+              "step": 1000,
+              "bpb": 1.118944
+            },
+            {
+              "step": 1250,
+              "bpb": 1.107693
+            },
+            {
+              "step": 1500,
+              "bpb": 1.098808
+            },
+            {
+              "step": 1750,
+              "bpb": 1.090894
+            },
+            {
+              "step": 2000,
+              "bpb": 1.079592
+            },
+            {
+              "step": 2250,
+              "bpb": 1.067623
+            },
+            {
+              "step": 2500,
+              "bpb": 1.055985
+            },
+            {
+              "step": 2750,
+              "bpb": 1.044907
+            },
+            {
+              "step": 3000,
+              "bpb": 1.033863
+            },
+            {
+              "step": 3250,
+              "bpb": 1.024162
+            },
+            {
+              "step": 3500,
+              "bpb": 1.013499
+            },
+            {
+              "step": 3750,
+              "bpb": 1.00367
+            },
+            {
+              "step": 4000,
+              "bpb": 0.992775
+            },
+            {
+              "step": 4250,
+              "bpb": 0.983878
+            },
+            {
+              "step": 4500,
+              "bpb": 0.975312
+            },
+            {
+              "step": 4750,
+              "bpb": 0.967364
+            },
+            {
+              "step": 5000,
+              "bpb": 0.960604
+            },
+            {
+              "step": 5176,
+              "bpb": 0.956835
+            }
+          ],
+          "last_smoothed_microbatch_loss": 2.380595,
+          "logged_step_rows": 5176
+        }
+      },
+      "output_sha256": "e49d882028d10c1a810c6c75ad69f060b3018698eff1a85c3b9301a972d7815a"
+    },
+    "historical_4": {
+      "run_id": "20261201-vagrawal-scale85-01-data-a01",
+      "final_percent": 14.529238618524335,
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 12,
+          "n": 200,
+          "percent": 6.0
+        },
+        "math/gsm8k_easy": {
+          "correct": 9,
+          "n": 147,
+          "percent": 6.122448979591836
+        },
+        "code/python_math": {
+          "correct": 81,
+          "n": 200,
+          "percent": 40.5
+        },
+        "code/mbpp_easy": {
+          "correct": 5,
+          "n": 91,
+          "percent": 5.4945054945054945
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.5154715956281344e+18,
+        "sft_flops": 3.448630413361152e+16,
+        "rl_flops": 0.0,
+        "total_flops": 2.549957899761746e+18,
+        "fraction_of_budget": 0.8499859665872487,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "static_failures": {
+        "math/arithmetic": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 188
+        },
+        "math/gsm8k_easy": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 138
+        },
+        "code/python_math": {
+          "syntax_valid": 199,
+          "required_function": 199,
+          "no_return": 10,
+          "failed_valid_required_function": 118,
+          "failed_syntax_or_interface_flag": 1
+        },
+        "code/mbpp_easy": {
+          "syntax_valid": 82,
+          "required_function": 81,
+          "no_return": 0,
+          "failed_valid_required_function": 76,
+          "failed_syntax_or_interface_flag": 10
+        }
+      },
+      "difficulty_proxies": {
+        "arithmetic/2dm": {
+          "n": 43,
+          "correct": 4
+        },
+        "arithmetic/nonnegative": {
+          "n": 175,
+          "correct": 12
+        },
+        "arithmetic/3da": {
+          "n": 35,
+          "correct": 1
+        },
+        "arithmetic/3ds": {
+          "n": 33,
+          "correct": 0
+        },
+        "arithmetic/negative": {
+          "n": 25,
+          "correct": 0
+        },
+        "arithmetic/2da": {
+          "n": 39,
+          "correct": 3
+        },
+        "arithmetic/2ds": {
+          "n": 37,
+          "correct": 3
+        },
+        "arithmetic/1dc": {
+          "n": 13,
+          "correct": 1
+        },
+        "gsm_numeric_literals/3": {
+          "n": 62,
+          "correct": 6
+        },
+        "gsm_numeric_literals/>=4": {
+          "n": 27,
+          "correct": 1
+        },
+        "gsm_numeric_literals/<=2": {
+          "n": 58,
+          "correct": 2
+        },
+        "python_math/visible_input_type/unknown": {
+          "n": 200,
+          "correct": 81
+        },
+        "mbpp_easy/visible_input_type/scalars": {
+          "n": 34,
+          "correct": 0
+        },
+        "mbpp_easy/visible_input_type/strings": {
+          "n": 13,
+          "correct": 2
+        },
+        "mbpp_easy/visible_input_type/lists": {
+          "n": 54,
+          "correct": 4
+        },
+        "mbpp_easy/visible_input_type/dicts": {
+          "n": 3,
+          "correct": 0
+        }
+      },
+      "logs": {
+        "sft": {
+          "sha256": "5c88bed465b09795748cddcebcaa189ee52126a933f03130ef487bafa2dff9cf",
+          "bpb": [
+            {
+              "step": 0,
+              "bpb": 0.5938
+            },
+            {
+              "step": 85,
+              "bpb": 0.4029
+            }
+          ],
+          "last_smoothed_microbatch_loss": 1.113371,
+          "logged_step_rows": 85
+        },
+        "pretrain": {
+          "sha256": "41ccbbac48414a9df15fd8d2554da811961fe974d5a428dfbf9f04c4542ac82e",
+          "bpb": [
+            {
+              "step": 0,
+              "bpb": 3.759903
+            },
+            {
+              "step": 250,
+              "bpb": 1.257918
+            },
+            {
+              "step": 500,
+              "bpb": 1.154655
+            },
+            {
+              "step": 750,
+              "bpb": 1.114898
+            },
+            {
+              "step": 1000,
+              "bpb": 1.095984
+            },
+            {
+              "step": 1250,
+              "bpb": 1.083616
+            },
+            {
+              "step": 1500,
+              "bpb": 1.075106
+            },
+            {
+              "step": 1750,
+              "bpb": 1.066707
+            },
+            {
+              "step": 2000,
+              "bpb": 1.06103
+            },
+            {
+              "step": 2250,
+              "bpb": 1.05446
+            },
+            {
+              "step": 2500,
+              "bpb": 1.043835
+            },
+            {
+              "step": 2750,
+              "bpb": 1.033341
+            },
+            {
+              "step": 3000,
+              "bpb": 1.024349
+            },
+            {
+              "step": 3250,
+              "bpb": 1.015198
+            },
+            {
+              "step": 3500,
+              "bpb": 1.0067
+            },
+            {
+              "step": 3750,
+              "bpb": 0.997078
+            },
+            {
+              "step": 4000,
+              "bpb": 0.988894
+            },
+            {
+              "step": 4250,
+              "bpb": 0.979405
+            },
+            {
+              "step": 4500,
+              "bpb": 0.971347
+            },
+            {
+              "step": 4750,
+              "bpb": 0.962554
+            },
+            {
+              "step": 5000,
+              "bpb": 0.954359
+            },
+            {
+              "step": 5250,
+              "bpb": 0.946731
+            },
+            {
+              "step": 5500,
+              "bpb": 0.939524
+            },
+            {
+              "step": 5750,
+              "bpb": 0.932894
+            },
+            {
+              "step": 6000,
+              "bpb": 0.926974
+            },
+            {
+              "step": 6200,
+              "bpb": 0.923311
+            }
+          ],
+          "last_smoothed_microbatch_loss": 2.25202,
+          "logged_step_rows": 6200
+        }
+      },
+      "output_sha256": "44293db92e612b55a52284539d8173b35c87cb8f9854a19303fca43f8be097be"
+    },
+    "historical_5": {
+      "run_id": "20261201-vagrawal-basicfilter-01-data-a01",
+      "final_percent": 15.154304029304027,
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 21,
+          "n": 200,
+          "percent": 10.5
+        },
+        "math/gsm8k_easy": {
+          "correct": 14,
+          "n": 147,
+          "percent": 9.523809523809524
+        },
+        "code/python_math": {
+          "correct": 68,
+          "n": 200,
+          "percent": 34.0
+        },
+        "code/mbpp_easy": {
+          "correct": 6,
+          "n": 91,
+          "percent": 6.593406593406593
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.448630413361152e+16,
+        "rl_flops": 0.0,
+        "total_flops": 2.1344993652580024e+18,
+        "fraction_of_budget": 0.7114997884193341,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "static_failures": {
+        "math/arithmetic": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 179
+        },
+        "math/gsm8k_easy": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 133
+        },
+        "code/python_math": {
+          "syntax_valid": 200,
+          "required_function": 200,
+          "no_return": 10,
+          "failed_valid_required_function": 132,
+          "failed_syntax_or_interface_flag": 0
+        },
+        "code/mbpp_easy": {
+          "syntax_valid": 85,
+          "required_function": 84,
+          "no_return": 1,
+          "failed_valid_required_function": 78,
+          "failed_syntax_or_interface_flag": 7
+        }
+      },
+      "difficulty_proxies": {
+        "arithmetic/2dm": {
+          "n": 43,
+          "correct": 5
+        },
+        "arithmetic/nonnegative": {
+          "n": 175,
+          "correct": 21
+        },
+        "arithmetic/3da": {
+          "n": 35,
+          "correct": 1
+        },
+        "arithmetic/3ds": {
+          "n": 33,
+          "correct": 0
+        },
+        "arithmetic/negative": {
+          "n": 25,
+          "correct": 0
+        },
+        "arithmetic/2da": {
+          "n": 39,
+          "correct": 12
+        },
+        "arithmetic/2ds": {
+          "n": 37,
+          "correct": 1
+        },
+        "arithmetic/1dc": {
+          "n": 13,
+          "correct": 2
+        },
+        "gsm_numeric_literals/3": {
+          "n": 62,
+          "correct": 7
+        },
+        "gsm_numeric_literals/>=4": {
+          "n": 27,
+          "correct": 1
+        },
+        "gsm_numeric_literals/<=2": {
+          "n": 58,
+          "correct": 6
+        },
+        "python_math/visible_input_type/unknown": {
+          "n": 200,
+          "correct": 68
+        },
+        "mbpp_easy/visible_input_type/scalars": {
+          "n": 34,
+          "correct": 0
+        },
+        "mbpp_easy/visible_input_type/strings": {
+          "n": 13,
+          "correct": 0
+        },
+        "mbpp_easy/visible_input_type/lists": {
+          "n": 54,
+          "correct": 5
+        },
+        "mbpp_easy/visible_input_type/dicts": {
+          "n": 3,
+          "correct": 1
+        }
+      },
+      "logs": {
+        "sft": {
+          "sha256": "3a306042cf154b7b6f87b2e5be40c7cdd0f40ac6a28a686d86fdb5d6f3088898",
+          "bpb": [
+            {
+              "step": 0,
+              "bpb": 0.6089
+            },
+            {
+              "step": 85,
+              "bpb": 0.4054
+            }
+          ],
+          "last_smoothed_microbatch_loss": 1.121431,
+          "logged_step_rows": 85
+        },
+        "pretrain": {
+          "sha256": "0a9e135379af0f0596ece0168111f1189f7cdb3c370bc0d8e007e7a57a946e2b",
+          "bpb": [
+            {
+              "step": 0,
+              "bpb": 3.617895
+            },
+            {
+              "step": 250,
+              "bpb": 1.250809
+            },
+            {
+              "step": 500,
+              "bpb": 1.152389
+            },
+            {
+              "step": 750,
+              "bpb": 1.115847
+            },
+            {
+              "step": 1000,
+              "bpb": 1.097761
+            },
+            {
+              "step": 1250,
+              "bpb": 1.086765
+            },
+            {
+              "step": 1500,
+              "bpb": 1.078254
+            },
+            {
+              "step": 1750,
+              "bpb": 1.069333
+            },
+            {
+              "step": 2000,
+              "bpb": 1.057246
+            },
+            {
+              "step": 2250,
+              "bpb": 1.044793
+            },
+            {
+              "step": 2500,
+              "bpb": 1.033747
+            },
+            {
+              "step": 2750,
+              "bpb": 1.023162
+            },
+            {
+              "step": 3000,
+              "bpb": 1.013439
+            },
+            {
+              "step": 3250,
+              "bpb": 1.002939
+            },
+            {
+              "step": 3500,
+              "bpb": 0.993505
+            },
+            {
+              "step": 3750,
+              "bpb": 0.98376
+            },
+            {
+              "step": 4000,
+              "bpb": 0.973967
+            },
+            {
+              "step": 4250,
+              "bpb": 0.965256
+            },
+            {
+              "step": 4500,
+              "bpb": 0.956647
+            },
+            {
+              "step": 4750,
+              "bpb": 0.949207
+            },
+            {
+              "step": 5000,
+              "bpb": 0.942813
+            },
+            {
+              "step": 5176,
+              "bpb": 0.939214
+            }
+          ],
+          "last_smoothed_microbatch_loss": 2.382063,
+          "logged_step_rows": 5176
+        }
+      },
+      "output_sha256": "4a2a57e8d68298ecd2b51def109e2514ed67db5bc767c037d7695f350458eba5"
+    },
+    "historical_6": {
+      "run_id": "20261202-vagrawal-codefocus-01-data-a01",
+      "final_percent": 11.66437728937729,
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 13,
+          "n": 200,
+          "percent": 6.5
+        },
+        "math/gsm8k_easy": {
+          "correct": 7,
+          "n": 147,
+          "percent": 4.761904761904762
+        },
+        "code/python_math": {
+          "correct": 62,
+          "n": 200,
+          "percent": 31.0
+        },
+        "code/mbpp_easy": {
+          "correct": 4,
+          "n": 91,
+          "percent": 4.395604395604396
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.448630413361152e+16,
+        "rl_flops": 0.0,
+        "total_flops": 2.1344993652580024e+18,
+        "fraction_of_budget": 0.7114997884193341,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "static_failures": {
+        "math/arithmetic": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 187
+        },
+        "math/gsm8k_easy": {
+          "no_parseable_number": 1,
+          "wrong_parseable_number": 139
+        },
+        "code/python_math": {
+          "syntax_valid": 195,
+          "required_function": 195,
+          "no_return": 9,
+          "failed_valid_required_function": 133,
+          "failed_syntax_or_interface_flag": 5
+        },
+        "code/mbpp_easy": {
+          "syntax_valid": 77,
+          "required_function": 75,
+          "failed_valid_required_function": 71,
+          "failed_syntax_or_interface_flag": 16,
+          "no_return": 2
+        }
+      },
+      "difficulty_proxies": {
+        "arithmetic/2dm": {
+          "n": 43,
+          "correct": 3
+        },
+        "arithmetic/nonnegative": {
+          "n": 175,
+          "correct": 13
+        },
+        "arithmetic/3da": {
+          "n": 35,
+          "correct": 0
+        },
+        "arithmetic/3ds": {
+          "n": 33,
+          "correct": 0
+        },
+        "arithmetic/negative": {
+          "n": 25,
+          "correct": 0
+        },
+        "arithmetic/2da": {
+          "n": 39,
+          "correct": 1
+        },
+        "arithmetic/2ds": {
+          "n": 37,
+          "correct": 6
+        },
+        "arithmetic/1dc": {
+          "n": 13,
+          "correct": 3
+        },
+        "gsm_numeric_literals/3": {
+          "n": 62,
+          "correct": 2
+        },
+        "gsm_numeric_literals/>=4": {
+          "n": 27,
+          "correct": 1
+        },
+        "gsm_numeric_literals/<=2": {
+          "n": 58,
+          "correct": 4
+        },
+        "python_math/visible_input_type/unknown": {
+          "n": 200,
+          "correct": 62
+        },
+        "mbpp_easy/visible_input_type/scalars": {
+          "n": 34,
+          "correct": 1
+        },
+        "mbpp_easy/visible_input_type/strings": {
+          "n": 13,
+          "correct": 0
+        },
+        "mbpp_easy/visible_input_type/lists": {
+          "n": 54,
+          "correct": 2
+        },
+        "mbpp_easy/visible_input_type/dicts": {
+          "n": 3,
+          "correct": 1
+        }
+      },
+      "logs": {
+        "sft": {
+          "sha256": "e8d6d36b6170ae0f36e88dd83910c7a6f77791794fc98c5b3f4696e7fc31c544",
+          "bpb": [
+            {
+              "step": 0,
+              "bpb": 0.6137
+            },
+            {
+              "step": 85,
+              "bpb": 0.4131
+            }
+          ],
+          "last_smoothed_microbatch_loss": 1.142229,
+          "logged_step_rows": 85
+        },
+        "pretrain": {
+          "sha256": "1f9527722d661b3b13445ea3faa58fdf7ef939898ba621005a79eee0c6dbdc86",
+          "bpb": [
+            {
+              "step": 0,
+              "bpb": 3.789146
+            },
+            {
+              "step": 250,
+              "bpb": 1.264091
+            },
+            {
+              "step": 500,
+              "bpb": 1.162333
+            },
+            {
+              "step": 750,
+              "bpb": 1.124623
+            },
+            {
+              "step": 1000,
+              "bpb": 1.105288
+            },
+            {
+              "step": 1250,
+              "bpb": 1.092101
+            },
+            {
+              "step": 1500,
+              "bpb": 1.082942
+            },
+            {
+              "step": 1750,
+              "bpb": 1.075045
+            },
+            {
+              "step": 2000,
+              "bpb": 1.063057
+            },
+            {
+              "step": 2250,
+              "bpb": 1.051342
+            },
+            {
+              "step": 2500,
+              "bpb": 1.039441
+            },
+            {
+              "step": 2750,
+              "bpb": 1.028516
+            },
+            {
+              "step": 3000,
+              "bpb": 1.01736
+            },
+            {
+              "step": 3250,
+              "bpb": 1.006468
+            },
+            {
+              "step": 3500,
+              "bpb": 0.995788
+            },
+            {
+              "step": 3750,
+              "bpb": 0.985198
+            },
+            {
+              "step": 4000,
+              "bpb": 0.974713
+            },
+            {
+              "step": 4250,
+              "bpb": 0.965691
+            },
+            {
+              "step": 4500,
+              "bpb": 0.956503
+            },
+            {
+              "step": 4750,
+              "bpb": 0.948275
+            },
+            {
+              "step": 5000,
+              "bpb": 0.941253
+            },
+            {
+              "step": 5176,
+              "bpb": 0.937468
+            }
+          ],
+          "last_smoothed_microbatch_loss": 2.009522,
+          "logged_step_rows": 5176
+        }
+      },
+      "output_sha256": "45ebef7e1160c511591f36b4c91eb2d8bc631739d79c766744bc1a71a214d80e"
+    },
+    "historical_7": {
+      "run_id": "20261201-vagrawal-sftscale-384-sft-a02",
+      "final_percent": 23.046964939822086,
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 15,
+          "n": 200,
+          "percent": 7.5
+        },
+        "math/gsm8k_easy": {
+          "correct": 41,
+          "n": 147,
+          "percent": 27.891156462585034
+        },
+        "code/python_math": {
+          "correct": 107,
+          "n": 200,
+          "percent": 53.5
+        },
+        "code/mbpp_easy": {
+          "correct": 3,
+          "n": 91,
+          "percent": 3.2967032967032965
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 1.557969504389038e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.2558100115632947e+18,
+        "fraction_of_budget": 0.7519366705210982,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "static_failures": {
+        "math/arithmetic": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 185
+        },
+        "math/gsm8k_easy": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 106
+        },
+        "code/python_math": {
+          "syntax_valid": 193,
+          "required_function": 193,
+          "failed_valid_required_function": 86,
+          "failed_syntax_or_interface_flag": 7,
+          "no_return": 2
+        },
+        "code/mbpp_easy": {
+          "syntax_valid": 83,
+          "required_function": 82,
+          "no_return": 5,
+          "failed_valid_required_function": 79,
+          "failed_syntax_or_interface_flag": 9
+        }
+      },
+      "difficulty_proxies": {
+        "arithmetic/2dm": {
+          "n": 43,
+          "correct": 3
+        },
+        "arithmetic/nonnegative": {
+          "n": 175,
+          "correct": 15
+        },
+        "arithmetic/3da": {
+          "n": 35,
+          "correct": 1
+        },
+        "arithmetic/3ds": {
+          "n": 33,
+          "correct": 1
+        },
+        "arithmetic/negative": {
+          "n": 25,
+          "correct": 0
+        },
+        "arithmetic/2da": {
+          "n": 39,
+          "correct": 2
+        },
+        "arithmetic/2ds": {
+          "n": 37,
+          "correct": 6
+        },
+        "arithmetic/1dc": {
+          "n": 13,
+          "correct": 2
+        },
+        "gsm_numeric_literals/3": {
+          "n": 62,
+          "correct": 10
+        },
+        "gsm_numeric_literals/>=4": {
+          "n": 27,
+          "correct": 6
+        },
+        "gsm_numeric_literals/<=2": {
+          "n": 58,
+          "correct": 25
+        },
+        "python_math/visible_input_type/unknown": {
+          "n": 200,
+          "correct": 107
+        },
+        "mbpp_easy/visible_input_type/scalars": {
+          "n": 34,
+          "correct": 1
+        },
+        "mbpp_easy/visible_input_type/strings": {
+          "n": 13,
+          "correct": 0
+        },
+        "mbpp_easy/visible_input_type/lists": {
+          "n": 54,
+          "correct": 2
+        },
+        "mbpp_easy/visible_input_type/dicts": {
+          "n": 3,
+          "correct": 0
+        }
+      },
+      "logs": {
+        "sft": {
+          "sha256": "f290babd38642fb5e32a46edc80ab2e75c366116ce117eb59e4b72e7269bafd2",
+          "bpb": [
+            {
+              "step": 0,
+              "bpb": 0.561
+            },
+            {
+              "step": 200,
+              "bpb": 0.3746
+            },
+            {
+              "step": 384,
+              "bpb": 0.3701
+            }
+          ],
+          "last_smoothed_microbatch_loss": 0.364094,
+          "logged_step_rows": 384
+        }
+      },
+      "output_sha256": "beeb3cdded810330839ed76cd6df86a19a1537b72cce991971c25491efd9da6f"
+    },
+    "old768": {
+      "run_id": "20261201-vagrawal-sftscale-768-sft-a02",
+      "final_percent": 25.951072736787022,
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 23,
+          "n": 200,
+          "percent": 11.5
+        },
+        "math/gsm8k_easy": {
+          "correct": 40,
+          "n": 147,
+          "percent": 27.210884353741495
+        },
+        "code/python_math": {
+          "correct": 117,
+          "n": 200,
+          "percent": 58.5
+        },
+        "code/mbpp_easy": {
+          "correct": 6,
+          "n": 91,
+          "percent": 6.593406593406593
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.115939008778076e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.4116069620021985e+18,
+        "fraction_of_budget": 0.8038689873340662,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "static_failures": {
+        "math/arithmetic": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 177
+        },
+        "math/gsm8k_easy": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 107
+        },
+        "code/python_math": {
+          "syntax_valid": 195,
+          "required_function": 195,
+          "no_return": 1,
+          "failed_valid_required_function": 78,
+          "failed_syntax_or_interface_flag": 5
+        },
+        "code/mbpp_easy": {
+          "syntax_valid": 81,
+          "required_function": 80,
+          "no_return": 1,
+          "failed_valid_required_function": 74,
+          "failed_syntax_or_interface_flag": 11
+        }
+      },
+      "difficulty_proxies": {
+        "arithmetic/2dm": {
+          "n": 43,
+          "correct": 6
+        },
+        "arithmetic/nonnegative": {
+          "n": 175,
+          "correct": 22
+        },
+        "arithmetic/3da": {
+          "n": 35,
+          "correct": 0
+        },
+        "arithmetic/3ds": {
+          "n": 33,
+          "correct": 0
+        },
+        "arithmetic/negative": {
+          "n": 25,
+          "correct": 1
+        },
+        "arithmetic/2da": {
+          "n": 39,
+          "correct": 2
+        },
+        "arithmetic/2ds": {
+          "n": 37,
+          "correct": 12
+        },
+        "arithmetic/1dc": {
+          "n": 13,
+          "correct": 3
+        },
+        "gsm_numeric_literals/3": {
+          "n": 62,
+          "correct": 18
+        },
+        "gsm_numeric_literals/>=4": {
+          "n": 27,
+          "correct": 4
+        },
+        "gsm_numeric_literals/<=2": {
+          "n": 58,
+          "correct": 18
+        },
+        "python_math/visible_input_type/unknown": {
+          "n": 200,
+          "correct": 117
+        },
+        "mbpp_easy/visible_input_type/scalars": {
+          "n": 34,
+          "correct": 1
+        },
+        "mbpp_easy/visible_input_type/strings": {
+          "n": 13,
+          "correct": 1
+        },
+        "mbpp_easy/visible_input_type/lists": {
+          "n": 54,
+          "correct": 4
+        },
+        "mbpp_easy/visible_input_type/dicts": {
+          "n": 3,
+          "correct": 0
+        }
+      },
+      "logs": {
+        "sft": {
+          "sha256": "b7e95c3649a55a1edbab2e19762002cecc482536cdf933e82544c9b7c73b2d19",
+          "bpb": [
+            {
+              "step": 0,
+              "bpb": 0.561
+            },
+            {
+              "step": 200,
+              "bpb": 0.3804
+            },
+            {
+              "step": 400,
+              "bpb": 0.3917
+            },
+            {
+              "step": 600,
+              "bpb": 0.4071
+            },
+            {
+              "step": 768,
+              "bpb": 0.4305
+            }
+          ],
+          "last_smoothed_microbatch_loss": 0.215845,
+          "logged_step_rows": 768
+        }
+      },
+      "output_sha256": "356527e35fd96f6a0ddbeae9a502d07493554906e5610cb62508e1f0de72279d"
+    },
+    "historical_9": {
+      "run_id": "20261202-vagrawal-python-384-sft-a01",
+      "final_percent": 21.901491365777083,
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 15,
+          "n": 200,
+          "percent": 7.5
+        },
+        "math/gsm8k_easy": {
+          "correct": 30,
+          "n": 147,
+          "percent": 20.408163265306122
+        },
+        "code/python_math": {
+          "correct": 115,
+          "n": 200,
+          "percent": 57.5
+        },
+        "code/mbpp_easy": {
+          "correct": 2,
+          "n": 91,
+          "percent": 2.197802197802198
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 1.557969504389038e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.2558100115632947e+18,
+        "fraction_of_budget": 0.7519366705210982,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "static_failures": {
+        "math/arithmetic": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 185
+        },
+        "math/gsm8k_easy": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 117
+        },
+        "code/python_math": {
+          "syntax_valid": 196,
+          "required_function": 196,
+          "no_return": 4,
+          "failed_valid_required_function": 81,
+          "failed_syntax_or_interface_flag": 4
+        },
+        "code/mbpp_easy": {
+          "syntax_valid": 75,
+          "required_function": 74,
+          "no_return": 3,
+          "failed_valid_required_function": 72,
+          "failed_syntax_or_interface_flag": 17
+        }
+      },
+      "difficulty_proxies": {
+        "arithmetic/2dm": {
+          "n": 43,
+          "correct": 6
+        },
+        "arithmetic/nonnegative": {
+          "n": 175,
+          "correct": 15
+        },
+        "arithmetic/3da": {
+          "n": 35,
+          "correct": 0
+        },
+        "arithmetic/3ds": {
+          "n": 33,
+          "correct": 1
+        },
+        "arithmetic/negative": {
+          "n": 25,
+          "correct": 0
+        },
+        "arithmetic/2da": {
+          "n": 39,
+          "correct": 2
+        },
+        "arithmetic/2ds": {
+          "n": 37,
+          "correct": 5
+        },
+        "arithmetic/1dc": {
+          "n": 13,
+          "correct": 1
+        },
+        "gsm_numeric_literals/3": {
+          "n": 62,
+          "correct": 12
+        },
+        "gsm_numeric_literals/>=4": {
+          "n": 27,
+          "correct": 2
+        },
+        "gsm_numeric_literals/<=2": {
+          "n": 58,
+          "correct": 16
+        },
+        "python_math/visible_input_type/unknown": {
+          "n": 200,
+          "correct": 115
+        },
+        "mbpp_easy/visible_input_type/scalars": {
+          "n": 34,
+          "correct": 1
+        },
+        "mbpp_easy/visible_input_type/strings": {
+          "n": 13,
+          "correct": 0
+        },
+        "mbpp_easy/visible_input_type/lists": {
+          "n": 54,
+          "correct": 1
+        },
+        "mbpp_easy/visible_input_type/dicts": {
+          "n": 3,
+          "correct": 0
+        }
+      },
+      "logs": {
+        "sft": {
+          "sha256": "ed83b909077c01cc082ac4197fce6c08f2b146871f18c551eb22ef0972473ed6",
+          "bpb": [
+            {
+              "step": 0,
+              "bpb": 0.561
+            },
+            {
+              "step": 200,
+              "bpb": 0.3811
+            },
+            {
+              "step": 384,
+              "bpb": 0.3884
+            }
+          ],
+          "last_smoothed_microbatch_loss": 0.375371,
+          "logged_step_rows": 384
+        }
+      },
+      "output_sha256": "a0ba80bf78c1b2024889220b3683abb4f9b9b7ecf4afd6d09c4e719aaa7bb9f4"
+    },
+    "historical_10": {
+      "run_id": "20261202-vagrawal-python-768-sft-a01",
+      "final_percent": 25.55572998430141,
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 21,
+          "n": 200,
+          "percent": 10.5
+        },
+        "math/gsm8k_easy": {
+          "correct": 39,
+          "n": 147,
+          "percent": 26.53061224489796
+        },
+        "code/python_math": {
+          "correct": 115,
+          "n": 200,
+          "percent": 57.5
+        },
+        "code/mbpp_easy": {
+          "correct": 7,
+          "n": 91,
+          "percent": 7.6923076923076925
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.115939008778076e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.4116069620021985e+18,
+        "fraction_of_budget": 0.8038689873340662,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "static_failures": {
+        "math/arithmetic": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 179
+        },
+        "math/gsm8k_easy": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 108
+        },
+        "code/python_math": {
+          "syntax_valid": 193,
+          "required_function": 193,
+          "no_return": 5,
+          "failed_valid_required_function": 78,
+          "failed_syntax_or_interface_flag": 7
+        },
+        "code/mbpp_easy": {
+          "syntax_valid": 74,
+          "required_function": 73,
+          "no_return": 1,
+          "failed_valid_required_function": 66,
+          "failed_syntax_or_interface_flag": 18
+        }
+      },
+      "difficulty_proxies": {
+        "arithmetic/2dm": {
+          "n": 43,
+          "correct": 8
+        },
+        "arithmetic/nonnegative": {
+          "n": 175,
+          "correct": 21
+        },
+        "arithmetic/3da": {
+          "n": 35,
+          "correct": 1
+        },
+        "arithmetic/3ds": {
+          "n": 33,
+          "correct": 0
+        },
+        "arithmetic/negative": {
+          "n": 25,
+          "correct": 0
+        },
+        "arithmetic/2da": {
+          "n": 39,
+          "correct": 2
+        },
+        "arithmetic/2ds": {
+          "n": 37,
+          "correct": 7
+        },
+        "arithmetic/1dc": {
+          "n": 13,
+          "correct": 3
+        },
+        "gsm_numeric_literals/3": {
+          "n": 62,
+          "correct": 15
+        },
+        "gsm_numeric_literals/>=4": {
+          "n": 27,
+          "correct": 6
+        },
+        "gsm_numeric_literals/<=2": {
+          "n": 58,
+          "correct": 18
+        },
+        "python_math/visible_input_type/unknown": {
+          "n": 200,
+          "correct": 115
+        },
+        "mbpp_easy/visible_input_type/scalars": {
+          "n": 34,
+          "correct": 1
+        },
+        "mbpp_easy/visible_input_type/strings": {
+          "n": 13,
+          "correct": 0
+        },
+        "mbpp_easy/visible_input_type/lists": {
+          "n": 54,
+          "correct": 5
+        },
+        "mbpp_easy/visible_input_type/dicts": {
+          "n": 3,
+          "correct": 1
+        }
+      },
+      "logs": {
+        "sft": {
+          "sha256": "85801d9a2d7d620400de05b71ad0758c4b07d5969b7c662925a4a09333e61107",
+          "bpb": [
+            {
+              "step": 0,
+              "bpb": 0.561
+            },
+            {
+              "step": 200,
+              "bpb": 0.38
+            },
+            {
+              "step": 400,
+              "bpb": 0.4059
+            },
+            {
+              "step": 600,
+              "bpb": 0.4241
+            },
+            {
+              "step": 768,
+              "bpb": 0.4446
+            }
+          ],
+          "last_smoothed_microbatch_loss": 0.285629,
+          "logged_step_rows": 768
+        }
+      },
+      "output_sha256": "80d75cdc8cbd6ec0d47731ef28a9d43bcb95f7f0c16a473c5a32ed713a285b6a"
+    },
+    "historical_11": {
+      "run_id": "20261202-vagrawal-codeparent-01-sft-a03",
+      "final_percent": 25.93511250654108,
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 14,
+          "n": 200,
+          "percent": 7.0
+        },
+        "math/gsm8k_easy": {
+          "correct": 38,
+          "n": 147,
+          "percent": 25.85034013605442
+        },
+        "code/python_math": {
+          "correct": 122,
+          "n": 200,
+          "percent": 61.0
+        },
+        "code/mbpp_easy": {
+          "correct": 9,
+          "n": 91,
+          "percent": 9.89010989010989
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.115939008778076e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.4116069620021985e+18,
+        "fraction_of_budget": 0.8038689873340662,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "static_failures": {
+        "math/arithmetic": {
+          "no_parseable_number": 1,
+          "wrong_parseable_number": 185
+        },
+        "math/gsm8k_easy": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 109
+        },
+        "code/python_math": {
+          "syntax_valid": 198,
+          "required_function": 198,
+          "no_return": 1,
+          "failed_valid_required_function": 76,
+          "failed_syntax_or_interface_flag": 2
+        },
+        "code/mbpp_easy": {
+          "syntax_valid": 77,
+          "required_function": 77,
+          "no_return": 3,
+          "failed_valid_required_function": 68,
+          "failed_syntax_or_interface_flag": 14
+        }
+      },
+      "difficulty_proxies": {
+        "arithmetic/2dm": {
+          "n": 43,
+          "correct": 6
+        },
+        "arithmetic/nonnegative": {
+          "n": 175,
+          "correct": 13
+        },
+        "arithmetic/3da": {
+          "n": 35,
+          "correct": 0
+        },
+        "arithmetic/3ds": {
+          "n": 33,
+          "correct": 0
+        },
+        "arithmetic/negative": {
+          "n": 25,
+          "correct": 1
+        },
+        "arithmetic/2da": {
+          "n": 39,
+          "correct": 2
+        },
+        "arithmetic/2ds": {
+          "n": 37,
+          "correct": 3
+        },
+        "arithmetic/1dc": {
+          "n": 13,
+          "correct": 3
+        },
+        "gsm_numeric_literals/3": {
+          "n": 62,
+          "correct": 15
+        },
+        "gsm_numeric_literals/>=4": {
+          "n": 27,
+          "correct": 3
+        },
+        "gsm_numeric_literals/<=2": {
+          "n": 58,
+          "correct": 20
+        },
+        "python_math/visible_input_type/unknown": {
+          "n": 200,
+          "correct": 122
+        },
+        "mbpp_easy/visible_input_type/scalars": {
+          "n": 34,
+          "correct": 4
+        },
+        "mbpp_easy/visible_input_type/strings": {
+          "n": 13,
+          "correct": 3
+        },
+        "mbpp_easy/visible_input_type/lists": {
+          "n": 54,
+          "correct": 2
+        },
+        "mbpp_easy/visible_input_type/dicts": {
+          "n": 3,
+          "correct": 0
+        }
+      },
+      "logs": {
+        "sft": {
+          "sha256": "f0a40643db1918f2d426fef5a30b161fccee3ee7dec5c3b0fb59ee94214fee8c",
+          "bpb": [
+            {
+              "step": 0,
+              "bpb": 0.5614
+            },
+            {
+              "step": 200,
+              "bpb": 0.3758
+            },
+            {
+              "step": 400,
+              "bpb": 0.3924
+            },
+            {
+              "step": 600,
+              "bpb": 0.4087
+            },
+            {
+              "step": 768,
+              "bpb": 0.4322
+            }
+          ],
+          "last_smoothed_microbatch_loss": 0.215354,
+          "logged_step_rows": 768
+        }
+      },
+      "output_sha256": "a36e9941cf35d090111a4684ac65355af6a4f53d12ec7e9959913691b20e93e2"
+    },
+    "historical_12": {
+      "run_id": "20261202-vagrawal-scale90-01-integration-a03",
+      "final_percent": 25.506344845630558,
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 25,
+          "n": 200,
+          "percent": 12.5
+        },
+        "math/gsm8k_easy": {
+          "correct": 44,
+          "n": 147,
+          "percent": 29.931972789115648
+        },
+        "code/python_math": {
+          "correct": 106,
+          "n": 200,
+          "percent": 53.0
+        },
+        "code/mbpp_easy": {
+          "correct": 6,
+          "n": 91,
+          "percent": 6.593406593406593
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.249724193186775e+18,
+        "sft_flops": 4.49944838637355e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.69966903182413e+18,
+        "fraction_of_budget": 0.89988967727471,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "static_failures": {
+        "math/arithmetic": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 175
+        },
+        "math/gsm8k_easy": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 103
+        },
+        "code/python_math": {
+          "syntax_valid": 193,
+          "required_function": 193,
+          "no_return": 1,
+          "failed_valid_required_function": 87,
+          "failed_syntax_or_interface_flag": 7
+        },
+        "code/mbpp_easy": {
+          "syntax_valid": 82,
+          "required_function": 82,
+          "no_return": 0,
+          "failed_valid_required_function": 76,
+          "failed_syntax_or_interface_flag": 9
+        }
+      },
+      "difficulty_proxies": {
+        "arithmetic/2dm": {
+          "n": 43,
+          "correct": 6
+        },
+        "arithmetic/nonnegative": {
+          "n": 175,
+          "correct": 24
+        },
+        "arithmetic/3da": {
+          "n": 35,
+          "correct": 1
+        },
+        "arithmetic/3ds": {
+          "n": 33,
+          "correct": 1
+        },
+        "arithmetic/negative": {
+          "n": 25,
+          "correct": 1
+        },
+        "arithmetic/2da": {
+          "n": 39,
+          "correct": 3
+        },
+        "arithmetic/2ds": {
+          "n": 37,
+          "correct": 10
+        },
+        "arithmetic/1dc": {
+          "n": 13,
+          "correct": 4
+        },
+        "gsm_numeric_literals/3": {
+          "n": 62,
+          "correct": 19
+        },
+        "gsm_numeric_literals/>=4": {
+          "n": 27,
+          "correct": 7
+        },
+        "gsm_numeric_literals/<=2": {
+          "n": 58,
+          "correct": 18
+        },
+        "python_math/visible_input_type/unknown": {
+          "n": 200,
+          "correct": 106
+        },
+        "mbpp_easy/visible_input_type/scalars": {
+          "n": 34,
+          "correct": 2
+        },
+        "mbpp_easy/visible_input_type/strings": {
+          "n": 13,
+          "correct": 1
+        },
+        "mbpp_easy/visible_input_type/lists": {
+          "n": 54,
+          "correct": 5
+        },
+        "mbpp_easy/visible_input_type/dicts": {
+          "n": 3,
+          "correct": 0
+        }
+      },
+      "logs": {
+        "sft": {
+          "sha256": "86f54497e4d165d672b924061d9f5f4c2e5cc2b5c8dda27252e36f7d3880cf8f",
+          "bpb": [
+            {
+              "step": 0,
+              "bpb": 0.5575
+            },
+            {
+              "step": 200,
+              "bpb": 0.3751
+            },
+            {
+              "step": 400,
+              "bpb": 0.3917
+            },
+            {
+              "step": 600,
+              "bpb": 0.4096
+            },
+            {
+              "step": 800,
+              "bpb": 0.4358
+            },
+            {
+              "step": 1000,
+              "bpb": 0.4815
+            },
+            {
+              "step": 1109,
+              "bpb": 0.4982
+            }
+          ],
+          "last_smoothed_microbatch_loss": 0.178961,
+          "logged_step_rows": 1109
+        },
+        "pretrain": {
+          "sha256": "839896055e25e2fb4c4ee62c0aba33ae34ad916a2328751ee816855b19b0a425",
+          "bpb": [
+            {
+              "step": 0,
+              "bpb": 3.630644
+            },
+            {
+              "step": 250,
+              "bpb": 1.279274
+            },
+            {
+              "step": 500,
+              "bpb": 1.177726
+            },
+            {
+              "step": 750,
+              "bpb": 1.138684
+            },
+            {
+              "step": 1000,
+              "bpb": 1.119751
+            },
+            {
+              "step": 1250,
+              "bpb": 1.109193
+            },
+            {
+              "step": 1500,
+              "bpb": 1.099803
+            },
+            {
+              "step": 1750,
+              "bpb": 1.092893
+            },
+            {
+              "step": 2000,
+              "bpb": 1.084601
+            },
+            {
+              "step": 2250,
+              "bpb": 1.071882
+            },
+            {
+              "step": 2500,
+              "bpb": 1.062259
+            },
+            {
+              "step": 2750,
+              "bpb": 1.051707
+            },
+            {
+              "step": 3000,
+              "bpb": 1.041056
+            },
+            {
+              "step": 3250,
+              "bpb": 1.031436
+            },
+            {
+              "step": 3500,
+              "bpb": 1.021315
+            },
+            {
+              "step": 3750,
+              "bpb": 1.011624
+            },
+            {
+              "step": 4000,
+              "bpb": 1.001705
+            },
+            {
+              "step": 4250,
+              "bpb": 0.992544
+            },
+            {
+              "step": 4500,
+              "bpb": 0.983853
+            },
+            {
+              "step": 4750,
+              "bpb": 0.975448
+            },
+            {
+              "step": 5000,
+              "bpb": 0.967805
+            },
+            {
+              "step": 5250,
+              "bpb": 0.960908
+            },
+            {
+              "step": 5500,
+              "bpb": 0.955346
+            },
+            {
+              "step": 5545,
+              "bpb": 0.954578
+            }
+          ],
+          "last_smoothed_microbatch_loss": 2.413696,
+          "logged_step_rows": 5545
+        }
+      },
+      "output_sha256": "6aba5480b3cbc76f6675d7ab0b8a64159be1e69a223274d8414774d93dabb77d"
+    },
+    "historical_13": {
+      "run_id": "20261203-vagrawal-chatcomplete-eval-01-sft-a01",
+      "final_percent": 24.90162218733647,
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 18,
+          "n": 200,
+          "percent": 9.0
+        },
+        "math/gsm8k_easy": {
+          "correct": 40,
+          "n": 147,
+          "percent": 27.210884353741495
+        },
+        "code/python_math": {
+          "correct": 118,
+          "n": 200,
+          "percent": 59.0
+        },
+        "code/mbpp_easy": {
+          "correct": 4,
+          "n": 91,
+          "percent": 4.395604395604396
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.115939008778076e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.4116069620021985e+18,
+        "fraction_of_budget": 0.8038689873340662,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "static_failures": {
+        "math/arithmetic": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 182
+        },
+        "math/gsm8k_easy": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 107
+        },
+        "code/python_math": {
+          "syntax_valid": 197,
+          "required_function": 197,
+          "no_return": 0,
+          "failed_valid_required_function": 79,
+          "failed_syntax_or_interface_flag": 3
+        },
+        "code/mbpp_easy": {
+          "syntax_valid": 81,
+          "required_function": 81,
+          "failed_valid_required_function": 77,
+          "failed_syntax_or_interface_flag": 10,
+          "no_return": 1
+        }
+      },
+      "difficulty_proxies": {
+        "arithmetic/2dm": {
+          "n": 43,
+          "correct": 9
+        },
+        "arithmetic/nonnegative": {
+          "n": 175,
+          "correct": 18
+        },
+        "arithmetic/3da": {
+          "n": 35,
+          "correct": 0
+        },
+        "arithmetic/3ds": {
+          "n": 33,
+          "correct": 0
+        },
+        "arithmetic/negative": {
+          "n": 25,
+          "correct": 0
+        },
+        "arithmetic/2da": {
+          "n": 39,
+          "correct": 4
+        },
+        "arithmetic/2ds": {
+          "n": 37,
+          "correct": 5
+        },
+        "arithmetic/1dc": {
+          "n": 13,
+          "correct": 0
+        },
+        "gsm_numeric_literals/3": {
+          "n": 62,
+          "correct": 15
+        },
+        "gsm_numeric_literals/>=4": {
+          "n": 27,
+          "correct": 5
+        },
+        "gsm_numeric_literals/<=2": {
+          "n": 58,
+          "correct": 20
+        },
+        "python_math/visible_input_type/unknown": {
+          "n": 200,
+          "correct": 118
+        },
+        "mbpp_easy/visible_input_type/scalars": {
+          "n": 34,
+          "correct": 1
+        },
+        "mbpp_easy/visible_input_type/strings": {
+          "n": 13,
+          "correct": 1
+        },
+        "mbpp_easy/visible_input_type/lists": {
+          "n": 54,
+          "correct": 1
+        },
+        "mbpp_easy/visible_input_type/dicts": {
+          "n": 3,
+          "correct": 1
+        }
+      },
+      "logs": {},
+      "output_sha256": "3f957ea7ffea544bd965462f5d5c1ba4092a2807f28634c9315b832506381617"
+    },
+    "historical_14": {
+      "run_id": "20261202-vagrawal-codecomplete-01-sft-a05",
+      "final_percent": 25.036826268969126,
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 18,
+          "n": 200,
+          "percent": 9.0
+        },
+        "math/gsm8k_easy": {
+          "correct": 43,
+          "n": 147,
+          "percent": 29.25170068027211
+        },
+        "code/python_math": {
+          "correct": 115,
+          "n": 200,
+          "percent": 57.5
+        },
+        "code/mbpp_easy": {
+          "correct": 4,
+          "n": 91,
+          "percent": 4.395604395604396
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.115939008778076e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.4116069620021985e+18,
+        "fraction_of_budget": 0.8038689873340662,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "static_failures": {
+        "math/arithmetic": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 182
+        },
+        "math/gsm8k_easy": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 104
+        },
+        "code/python_math": {
+          "syntax_valid": 198,
+          "required_function": 198,
+          "no_return": 1,
+          "failed_valid_required_function": 83,
+          "failed_syntax_or_interface_flag": 2
+        },
+        "code/mbpp_easy": {
+          "syntax_valid": 82,
+          "required_function": 82,
+          "no_return": 3,
+          "failed_valid_required_function": 78,
+          "failed_syntax_or_interface_flag": 9
+        }
+      },
+      "difficulty_proxies": {
+        "arithmetic/2dm": {
+          "n": 43,
+          "correct": 4
+        },
+        "arithmetic/nonnegative": {
+          "n": 175,
+          "correct": 18
+        },
+        "arithmetic/3da": {
+          "n": 35,
+          "correct": 0
+        },
+        "arithmetic/3ds": {
+          "n": 33,
+          "correct": 0
+        },
+        "arithmetic/negative": {
+          "n": 25,
+          "correct": 0
+        },
+        "arithmetic/2da": {
+          "n": 39,
+          "correct": 2
+        },
+        "arithmetic/2ds": {
+          "n": 37,
+          "correct": 7
+        },
+        "arithmetic/1dc": {
+          "n": 13,
+          "correct": 5
+        },
+        "gsm_numeric_literals/3": {
+          "n": 62,
+          "correct": 16
+        },
+        "gsm_numeric_literals/>=4": {
+          "n": 27,
+          "correct": 7
+        },
+        "gsm_numeric_literals/<=2": {
+          "n": 58,
+          "correct": 20
+        },
+        "python_math/visible_input_type/unknown": {
+          "n": 200,
+          "correct": 115
+        },
+        "mbpp_easy/visible_input_type/scalars": {
+          "n": 34,
+          "correct": 2
+        },
+        "mbpp_easy/visible_input_type/strings": {
+          "n": 13,
+          "correct": 0
+        },
+        "mbpp_easy/visible_input_type/lists": {
+          "n": 54,
+          "correct": 2
+        },
+        "mbpp_easy/visible_input_type/dicts": {
+          "n": 3,
+          "correct": 0
+        }
+      },
+      "logs": {
+        "sft": {
+          "sha256": "115c47e3aeb3536e7548273c57e8495f815a208513427aea4a34204a8f1006d7",
+          "bpb": [
+            {
+              "step": 0,
+              "bpb": 0.5618
+            },
+            {
+              "step": 200,
+              "bpb": 0.3779
+            },
+            {
+              "step": 400,
+              "bpb": 0.3978
+            },
+            {
+              "step": 600,
+              "bpb": 0.4064
+            },
+            {
+              "step": 768,
+              "bpb": 0.4293
+            }
+          ],
+          "last_smoothed_microbatch_loss": 0.2687,
+          "logged_step_rows": 768
+        }
+      },
+      "output_sha256": "a15f70818c81c6e8f198fa1a5624b249f3c14d854898662cd9a22a346c240ab6"
+    },
+    "coverage384": {
+      "run_id": "20261203-vagrawal-coverage384-01-sft-a01",
+      "final_percent": 25.37984039769754,
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 21,
+          "n": 200,
+          "percent": 10.5
+        },
+        "math/gsm8k_easy": {
+          "correct": 34,
+          "n": 147,
+          "percent": 23.12925170068027
+        },
+        "code/python_math": {
+          "correct": 116,
+          "n": 200,
+          "percent": 58.0
+        },
+        "code/mbpp_easy": {
+          "correct": 9,
+          "n": 91,
+          "percent": 9.89010989010989
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 1.557969504389038e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.2558100115632947e+18,
+        "fraction_of_budget": 0.7519366705210982,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "static_failures": {
+        "math/arithmetic": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 179
+        },
+        "math/gsm8k_easy": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 113
+        },
+        "code/python_math": {
+          "syntax_valid": 198,
+          "required_function": 198,
+          "no_return": 1,
+          "failed_valid_required_function": 82,
+          "failed_syntax_or_interface_flag": 2
+        },
+        "code/mbpp_easy": {
+          "syntax_valid": 87,
+          "required_function": 85,
+          "no_return": 0,
+          "failed_valid_required_function": 76,
+          "failed_syntax_or_interface_flag": 6
+        }
+      },
+      "difficulty_proxies": {
+        "arithmetic/2dm": {
+          "n": 43,
+          "correct": 9
+        },
+        "arithmetic/nonnegative": {
+          "n": 175,
+          "correct": 20
+        },
+        "arithmetic/3da": {
+          "n": 35,
+          "correct": 1
+        },
+        "arithmetic/3ds": {
+          "n": 33,
+          "correct": 0
+        },
+        "arithmetic/negative": {
+          "n": 25,
+          "correct": 1
+        },
+        "arithmetic/2da": {
+          "n": 39,
+          "correct": 5
+        },
+        "arithmetic/2ds": {
+          "n": 37,
+          "correct": 3
+        },
+        "arithmetic/1dc": {
+          "n": 13,
+          "correct": 3
+        },
+        "gsm_numeric_literals/3": {
+          "n": 62,
+          "correct": 11
+        },
+        "gsm_numeric_literals/>=4": {
+          "n": 27,
+          "correct": 4
+        },
+        "gsm_numeric_literals/<=2": {
+          "n": 58,
+          "correct": 19
+        },
+        "python_math/visible_input_type/unknown": {
+          "n": 200,
+          "correct": 116
+        },
+        "mbpp_easy/visible_input_type/scalars": {
+          "n": 34,
+          "correct": 1
+        },
+        "mbpp_easy/visible_input_type/strings": {
+          "n": 13,
+          "correct": 1
+        },
+        "mbpp_easy/visible_input_type/lists": {
+          "n": 54,
+          "correct": 7
+        },
+        "mbpp_easy/visible_input_type/dicts": {
+          "n": 3,
+          "correct": 0
+        }
+      },
+      "logs": {
+        "sft": {
+          "sha256": "5ba26888c1c1da32ce142c7b1de555903247accac2c10cc62687be001059c380",
+          "bpb": [
+            {
+              "step": 0,
+              "bpb": 0.561
+            },
+            {
+              "step": 200,
+              "bpb": 0.345
+            },
+            {
+              "step": 384,
+              "bpb": 0.3097
+            }
+          ],
+          "last_smoothed_microbatch_loss": 0.807294,
+          "logged_step_rows": 384
+        }
+      },
+      "output_sha256": "4f7a8f52bf5c6346cc8e79e478c3a078f184935dda09185d47004d93e1e54b40"
+    },
+    "control768": {
+      "run_id": "20261203-vagrawal-coverage768-01-sft-a01",
+      "final_percent": 32.154761904761905,
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 28,
+          "n": 200,
+          "percent": 14.0
+        },
+        "math/gsm8k_easy": {
+          "correct": 49,
+          "n": 147,
+          "percent": 33.333333333333336
+        },
+        "code/python_math": {
+          "correct": 134,
+          "n": 200,
+          "percent": 67.0
+        },
+        "code/mbpp_easy": {
+          "correct": 13,
+          "n": 91,
+          "percent": 14.285714285714286
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.115939008778076e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.4116069620021985e+18,
+        "fraction_of_budget": 0.8038689873340662,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "static_failures": {
+        "math/arithmetic": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 172
+        },
+        "math/gsm8k_easy": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 98
+        },
+        "code/python_math": {
+          "syntax_valid": 200,
+          "required_function": 200,
+          "no_return": 1,
+          "failed_valid_required_function": 66,
+          "failed_syntax_or_interface_flag": 0
+        },
+        "code/mbpp_easy": {
+          "syntax_valid": 88,
+          "required_function": 88,
+          "no_return": 2,
+          "failed_valid_required_function": 75,
+          "failed_syntax_or_interface_flag": 3
+        }
+      },
+      "difficulty_proxies": {
+        "arithmetic/2dm": {
+          "n": 43,
+          "correct": 9
+        },
+        "arithmetic/nonnegative": {
+          "n": 175,
+          "correct": 28
+        },
+        "arithmetic/3da": {
+          "n": 35,
+          "correct": 1
+        },
+        "arithmetic/3ds": {
+          "n": 33,
+          "correct": 0
+        },
+        "arithmetic/negative": {
+          "n": 25,
+          "correct": 0
+        },
+        "arithmetic/2da": {
+          "n": 39,
+          "correct": 6
+        },
+        "arithmetic/2ds": {
+          "n": 37,
+          "correct": 6
+        },
+        "arithmetic/1dc": {
+          "n": 13,
+          "correct": 6
+        },
+        "gsm_numeric_literals/3": {
+          "n": 62,
+          "correct": 19
+        },
+        "gsm_numeric_literals/>=4": {
+          "n": 27,
+          "correct": 7
+        },
+        "gsm_numeric_literals/<=2": {
+          "n": 58,
+          "correct": 23
+        },
+        "python_math/visible_input_type/unknown": {
+          "n": 200,
+          "correct": 134
+        },
+        "mbpp_easy/visible_input_type/scalars": {
+          "n": 34,
+          "correct": 2
+        },
+        "mbpp_easy/visible_input_type/strings": {
+          "n": 13,
+          "correct": 3
+        },
+        "mbpp_easy/visible_input_type/lists": {
+          "n": 54,
+          "correct": 7
+        },
+        "mbpp_easy/visible_input_type/dicts": {
+          "n": 3,
+          "correct": 1
+        }
+      },
+      "logs": {
+        "sft": {
+          "sha256": "f7ed3674a7e19384ecfb28ddb328252c1e5b8f436ce96cb4ac06859f181aa869",
+          "bpb": [
+            {
+              "step": 0,
+              "bpb": 0.561
+            },
+            {
+              "step": 200,
+              "bpb": 0.3461
+            },
+            {
+              "step": 400,
+              "bpb": 0.3357
+            },
+            {
+              "step": 600,
+              "bpb": 0.305
+            },
+            {
+              "step": 768,
+              "bpb": 0.2889
+            }
+          ],
+          "last_smoothed_microbatch_loss": 0.759083,
+          "logged_step_rows": 768
+        }
+      },
+      "output_sha256": "d43b9e5748e245f6d8258df460f98b4013c97f64b5cd0bc9ec9339734bb3f9d8"
+    },
+    "scale90": {
+      "run_id": "20261203-vagrawal-coverage90-01-sft-a01",
+      "final_percent": 31.510792778649922,
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 32,
+          "n": 200,
+          "percent": 16.0
+        },
+        "math/gsm8k_easy": {
+          "correct": 48,
+          "n": 147,
+          "percent": 32.6530612244898
+        },
+        "code/python_math": {
+          "correct": 135,
+          "n": 200,
+          "percent": 67.5
+        },
+        "code/mbpp_easy": {
+          "correct": 9,
+          "n": 91,
+          "percent": 9.89010989010989
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.249724193186775e+18,
+        "sft_flops": 4.49944838637355e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.69966903182413e+18,
+        "fraction_of_budget": 0.89988967727471,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "static_failures": {
+        "math/arithmetic": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 168
+        },
+        "math/gsm8k_easy": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 99
+        },
+        "code/python_math": {
+          "syntax_valid": 199,
+          "required_function": 199,
+          "no_return": 1,
+          "failed_valid_required_function": 64,
+          "failed_syntax_or_interface_flag": 1
+        },
+        "code/mbpp_easy": {
+          "syntax_valid": 79,
+          "required_function": 79,
+          "failed_valid_required_function": 70,
+          "failed_syntax_or_interface_flag": 12,
+          "no_return": 1
+        }
+      },
+      "difficulty_proxies": {
+        "arithmetic/2dm": {
+          "n": 43,
+          "correct": 11
+        },
+        "arithmetic/nonnegative": {
+          "n": 175,
+          "correct": 31
+        },
+        "arithmetic/3da": {
+          "n": 35,
+          "correct": 1
+        },
+        "arithmetic/3ds": {
+          "n": 33,
+          "correct": 1
+        },
+        "arithmetic/negative": {
+          "n": 25,
+          "correct": 1
+        },
+        "arithmetic/2da": {
+          "n": 39,
+          "correct": 4
+        },
+        "arithmetic/2ds": {
+          "n": 37,
+          "correct": 8
+        },
+        "arithmetic/1dc": {
+          "n": 13,
+          "correct": 7
+        },
+        "gsm_numeric_literals/3": {
+          "n": 62,
+          "correct": 19
+        },
+        "gsm_numeric_literals/>=4": {
+          "n": 27,
+          "correct": 5
+        },
+        "gsm_numeric_literals/<=2": {
+          "n": 58,
+          "correct": 24
+        },
+        "python_math/visible_input_type/unknown": {
+          "n": 200,
+          "correct": 135
+        },
+        "mbpp_easy/visible_input_type/scalars": {
+          "n": 34,
+          "correct": 2
+        },
+        "mbpp_easy/visible_input_type/strings": {
+          "n": 13,
+          "correct": 0
+        },
+        "mbpp_easy/visible_input_type/lists": {
+          "n": 54,
+          "correct": 8
+        },
+        "mbpp_easy/visible_input_type/dicts": {
+          "n": 3,
+          "correct": 0
+        }
+      },
+      "logs": {
+        "sft": {
+          "sha256": "581f9e8cab8808d01f7d5af736e839f969425c5c006167f5ca558975044cca55",
+          "bpb": [
+            {
+              "step": 0,
+              "bpb": 0.5575
+            },
+            {
+              "step": 200,
+              "bpb": 0.3454
+            },
+            {
+              "step": 400,
+              "bpb": 0.335
+            },
+            {
+              "step": 600,
+              "bpb": 0.3208
+            },
+            {
+              "step": 800,
+              "bpb": 0.3002
+            },
+            {
+              "step": 1000,
+              "bpb": 0.2829
+            },
+            {
+              "step": 1109,
+              "bpb": 0.2776
+            }
+          ],
+          "last_smoothed_microbatch_loss": 0.729503,
+          "logged_step_rows": 1109
+        }
+      },
+      "output_sha256": "628014bdd92697f1ba2b265da40657939d775249f5d69f09f81e7016a1381c6a"
+    },
+    "long1109": {
+      "run_id": "20261203-vagrawal-sftlong-01-sft-a01",
+      "final_percent": 32.22592883307169,
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 33,
+          "n": 200,
+          "percent": 16.5
+        },
+        "math/gsm8k_easy": {
+          "correct": 50,
+          "n": 147,
+          "percent": 34.01360544217687
+        },
+        "code/python_math": {
+          "correct": 137,
+          "n": 200,
+          "percent": 68.5
+        },
+        "code/mbpp_easy": {
+          "correct": 9,
+          "n": 91,
+          "percent": 9.89010989010989
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 4.49944838637355e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.549957899761746e+18,
+        "fraction_of_budget": 0.8499859665872487,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "static_failures": {
+        "math/arithmetic": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 167
+        },
+        "math/gsm8k_easy": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 97
+        },
+        "code/python_math": {
+          "syntax_valid": 193,
+          "required_function": 193,
+          "no_return": 0,
+          "failed_valid_required_function": 56,
+          "failed_syntax_or_interface_flag": 7
+        },
+        "code/mbpp_easy": {
+          "syntax_valid": 86,
+          "required_function": 86,
+          "failed_valid_required_function": 77,
+          "failed_syntax_or_interface_flag": 5,
+          "no_return": 2
+        }
+      },
+      "difficulty_proxies": {
+        "arithmetic/2dm": {
+          "n": 43,
+          "correct": 9
+        },
+        "arithmetic/nonnegative": {
+          "n": 175,
+          "correct": 33
+        },
+        "arithmetic/3da": {
+          "n": 35,
+          "correct": 0
+        },
+        "arithmetic/3ds": {
+          "n": 33,
+          "correct": 1
+        },
+        "arithmetic/negative": {
+          "n": 25,
+          "correct": 0
+        },
+        "arithmetic/2da": {
+          "n": 39,
+          "correct": 6
+        },
+        "arithmetic/2ds": {
+          "n": 37,
+          "correct": 11
+        },
+        "arithmetic/1dc": {
+          "n": 13,
+          "correct": 6
+        },
+        "gsm_numeric_literals/3": {
+          "n": 62,
+          "correct": 14
+        },
+        "gsm_numeric_literals/>=4": {
+          "n": 27,
+          "correct": 8
+        },
+        "gsm_numeric_literals/<=2": {
+          "n": 58,
+          "correct": 28
+        },
+        "python_math/visible_input_type/unknown": {
+          "n": 200,
+          "correct": 137
+        },
+        "mbpp_easy/visible_input_type/scalars": {
+          "n": 34,
+          "correct": 0
+        },
+        "mbpp_easy/visible_input_type/strings": {
+          "n": 13,
+          "correct": 2
+        },
+        "mbpp_easy/visible_input_type/lists": {
+          "n": 54,
+          "correct": 6
+        },
+        "mbpp_easy/visible_input_type/dicts": {
+          "n": 3,
+          "correct": 1
+        }
+      },
+      "logs": {
+        "sft": {
+          "sha256": "43814042bc5ac9802ca5d29f03f9ffcb5c224d8e7391b96042529116180a3453",
+          "bpb": [
+            {
+              "step": 0,
+              "bpb": 0.561
+            },
+            {
+              "step": 200,
+              "bpb": 0.3465
+            },
+            {
+              "step": 400,
+              "bpb": 0.3364
+            },
+            {
+              "step": 600,
+              "bpb": 0.3219
+            },
+            {
+              "step": 800,
+              "bpb": 0.3016
+            },
+            {
+              "step": 1000,
+              "bpb": 0.2841
+            },
+            {
+              "step": 1109,
+              "bpb": 0.2788
+            }
+          ],
+          "last_smoothed_microbatch_loss": 0.731565,
+          "logged_step_rows": 1109
+        }
+      },
+      "output_sha256": "eff05e427407b7ec00503339f86169f24ff3841fc76487e674c40ebab0b4dfa7"
+    },
+    "metacode": {
+      "run_id": "20261203-vagrawal-sftmetacode-01-sft-a01",
+      "final_percent": 31.150379382522242,
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 27,
+          "n": 200,
+          "percent": 13.5
+        },
+        "math/gsm8k_easy": {
+          "correct": 50,
+          "n": 147,
+          "percent": 34.01360544217687
+        },
+        "code/python_math": {
+          "correct": 130,
+          "n": 200,
+          "percent": 65.0
+        },
+        "code/mbpp_easy": {
+          "correct": 11,
+          "n": 91,
+          "percent": 12.087912087912088
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.115939008778076e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.4116069620021985e+18,
+        "fraction_of_budget": 0.8038689873340662,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "static_failures": {
+        "math/arithmetic": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 173
+        },
+        "math/gsm8k_easy": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 97
+        },
+        "code/python_math": {
+          "syntax_valid": 197,
+          "required_function": 197,
+          "no_return": 1,
+          "failed_valid_required_function": 67,
+          "failed_syntax_or_interface_flag": 3
+        },
+        "code/mbpp_easy": {
+          "syntax_valid": 88,
+          "required_function": 88,
+          "no_return": 0,
+          "failed_valid_required_function": 77,
+          "failed_syntax_or_interface_flag": 3
+        }
+      },
+      "difficulty_proxies": {
+        "arithmetic/2dm": {
+          "n": 43,
+          "correct": 10
+        },
+        "arithmetic/nonnegative": {
+          "n": 175,
+          "correct": 27
+        },
+        "arithmetic/3da": {
+          "n": 35,
+          "correct": 0
+        },
+        "arithmetic/3ds": {
+          "n": 33,
+          "correct": 0
+        },
+        "arithmetic/negative": {
+          "n": 25,
+          "correct": 0
+        },
+        "arithmetic/2da": {
+          "n": 39,
+          "correct": 7
+        },
+        "arithmetic/2ds": {
+          "n": 37,
+          "correct": 5
+        },
+        "arithmetic/1dc": {
+          "n": 13,
+          "correct": 5
+        },
+        "gsm_numeric_literals/3": {
+          "n": 62,
+          "correct": 15
+        },
+        "gsm_numeric_literals/>=4": {
+          "n": 27,
+          "correct": 9
+        },
+        "gsm_numeric_literals/<=2": {
+          "n": 58,
+          "correct": 26
+        },
+        "python_math/visible_input_type/unknown": {
+          "n": 200,
+          "correct": 130
+        },
+        "mbpp_easy/visible_input_type/scalars": {
+          "n": 34,
+          "correct": 3
+        },
+        "mbpp_easy/visible_input_type/strings": {
+          "n": 13,
+          "correct": 1
+        },
+        "mbpp_easy/visible_input_type/lists": {
+          "n": 54,
+          "correct": 7
+        },
+        "mbpp_easy/visible_input_type/dicts": {
+          "n": 3,
+          "correct": 1
+        }
+      },
+      "logs": {
+        "sft": {
+          "sha256": "e0a3543cbc90d579f49730235d1a5865ed0d206f3d03083c1eec9abb6c560918",
+          "bpb": [
+            {
+              "step": 0,
+              "bpb": 0.561
+            },
+            {
+              "step": 200,
+              "bpb": 0.3467
+            },
+            {
+              "step": 400,
+              "bpb": 0.3339
+            },
+            {
+              "step": 600,
+              "bpb": 0.3051
+            },
+            {
+              "step": 768,
+              "bpb": 0.2888
+            }
+          ],
+          "last_smoothed_microbatch_loss": 0.711709,
+          "logged_step_rows": 768
+        }
+      },
+      "output_sha256": "3c2eed4631467d49654c225099e57e692602e80155496f68ed3bf368e96ca00d"
+    },
+    "tiny": {
+      "run_id": "20261203-vagrawal-sfttiny-01-sft-a01",
+      "final_percent": 28.770866038723184,
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 23,
+          "n": 200,
+          "percent": 11.5
+        },
+        "math/gsm8k_easy": {
+          "correct": 41,
+          "n": 147,
+          "percent": 27.891156462585034
+        },
+        "code/python_math": {
+          "correct": 136,
+          "n": 200,
+          "percent": 68.0
+        },
+        "code/mbpp_easy": {
+          "correct": 7,
+          "n": 91,
+          "percent": 7.6923076923076925
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.115939008778076e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.4116069620021985e+18,
+        "fraction_of_budget": 0.8038689873340662,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "static_failures": {
+        "math/arithmetic": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 177
+        },
+        "math/gsm8k_easy": {
+          "no_parseable_number": 1,
+          "wrong_parseable_number": 105
+        },
+        "code/python_math": {
+          "syntax_valid": 197,
+          "required_function": 197,
+          "no_return": 1,
+          "failed_valid_required_function": 61,
+          "failed_syntax_or_interface_flag": 3
+        },
+        "code/mbpp_easy": {
+          "syntax_valid": 85,
+          "required_function": 85,
+          "no_return": 0,
+          "failed_valid_required_function": 78,
+          "failed_syntax_or_interface_flag": 6
+        }
+      },
+      "difficulty_proxies": {
+        "arithmetic/2dm": {
+          "n": 43,
+          "correct": 8
+        },
+        "arithmetic/nonnegative": {
+          "n": 175,
+          "correct": 22
+        },
+        "arithmetic/3da": {
+          "n": 35,
+          "correct": 1
+        },
+        "arithmetic/3ds": {
+          "n": 33,
+          "correct": 0
+        },
+        "arithmetic/negative": {
+          "n": 25,
+          "correct": 1
+        },
+        "arithmetic/2da": {
+          "n": 39,
+          "correct": 3
+        },
+        "arithmetic/2ds": {
+          "n": 37,
+          "correct": 9
+        },
+        "arithmetic/1dc": {
+          "n": 13,
+          "correct": 2
+        },
+        "gsm_numeric_literals/3": {
+          "n": 62,
+          "correct": 15
+        },
+        "gsm_numeric_literals/>=4": {
+          "n": 27,
+          "correct": 4
+        },
+        "gsm_numeric_literals/<=2": {
+          "n": 58,
+          "correct": 22
+        },
+        "python_math/visible_input_type/unknown": {
+          "n": 200,
+          "correct": 136
+        },
+        "mbpp_easy/visible_input_type/scalars": {
+          "n": 34,
+          "correct": 1
+        },
+        "mbpp_easy/visible_input_type/strings": {
+          "n": 13,
+          "correct": 0
+        },
+        "mbpp_easy/visible_input_type/lists": {
+          "n": 54,
+          "correct": 6
+        },
+        "mbpp_easy/visible_input_type/dicts": {
+          "n": 3,
+          "correct": 0
+        }
+      },
+      "logs": {
+        "sft": {
+          "sha256": "d205b8c1bd2819d89a51fb96f5d1c3462a40c2300517203af8401197549e4ebb",
+          "bpb": [
+            {
+              "step": 0,
+              "bpb": 0.561
+            },
+            {
+              "step": 200,
+              "bpb": 0.3492
+            },
+            {
+              "step": 400,
+              "bpb": 0.3395
+            },
+            {
+              "step": 600,
+              "bpb": 0.3092
+            },
+            {
+              "step": 768,
+              "bpb": 0.2919
+            }
+          ],
+          "last_smoothed_microbatch_loss": 0.707325,
+          "logged_step_rows": 768
+        }
+      },
+      "output_sha256": "072bb74d6321707f55ac1c92c6ff13de9e4696979f9b6f4bb0a5b05e949f6600"
+    },
+    "codeparent": {
+      "run_id": "20261203-vagrawal-coverage-codeparent-01-sft-a02",
+      "final_percent": 30.164835164835164,
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 22,
+          "n": 200,
+          "percent": 11.0
+        },
+        "math/gsm8k_easy": {
+          "correct": 42,
+          "n": 147,
+          "percent": 28.571428571428573
+        },
+        "code/python_math": {
+          "correct": 138,
+          "n": 200,
+          "percent": 69.0
+        },
+        "code/mbpp_easy": {
+          "correct": 11,
+          "n": 91,
+          "percent": 12.087912087912088
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.115939008778076e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.4116069620021985e+18,
+        "fraction_of_budget": 0.8038689873340662,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "static_failures": {
+        "math/arithmetic": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 178
+        },
+        "math/gsm8k_easy": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 105
+        },
+        "code/python_math": {
+          "syntax_valid": 197,
+          "required_function": 197,
+          "no_return": 1,
+          "failed_valid_required_function": 59,
+          "failed_syntax_or_interface_flag": 3
+        },
+        "code/mbpp_easy": {
+          "syntax_valid": 89,
+          "required_function": 88,
+          "no_return": 1,
+          "failed_valid_required_function": 77,
+          "failed_syntax_or_interface_flag": 3
+        }
+      },
+      "difficulty_proxies": {
+        "arithmetic/2dm": {
+          "n": 43,
+          "correct": 9
+        },
+        "arithmetic/nonnegative": {
+          "n": 175,
+          "correct": 22
+        },
+        "arithmetic/3da": {
+          "n": 35,
+          "correct": 1
+        },
+        "arithmetic/3ds": {
+          "n": 33,
+          "correct": 1
+        },
+        "arithmetic/negative": {
+          "n": 25,
+          "correct": 0
+        },
+        "arithmetic/2da": {
+          "n": 39,
+          "correct": 6
+        },
+        "arithmetic/2ds": {
+          "n": 37,
+          "correct": 1
+        },
+        "arithmetic/1dc": {
+          "n": 13,
+          "correct": 4
+        },
+        "gsm_numeric_literals/3": {
+          "n": 62,
+          "correct": 19
+        },
+        "gsm_numeric_literals/>=4": {
+          "n": 27,
+          "correct": 5
+        },
+        "gsm_numeric_literals/<=2": {
+          "n": 58,
+          "correct": 18
+        },
+        "python_math/visible_input_type/unknown": {
+          "n": 200,
+          "correct": 138
+        },
+        "mbpp_easy/visible_input_type/scalars": {
+          "n": 34,
+          "correct": 2
+        },
+        "mbpp_easy/visible_input_type/strings": {
+          "n": 13,
+          "correct": 0
+        },
+        "mbpp_easy/visible_input_type/lists": {
+          "n": 54,
+          "correct": 9
+        },
+        "mbpp_easy/visible_input_type/dicts": {
+          "n": 3,
+          "correct": 0
+        }
+      },
+      "logs": {
+        "sft": {
+          "sha256": "d11d5e42a15b3dad6a8ac36eb457357ef2380b2beeb9e990891f6ef162ebe9d0",
+          "bpb": [
+            {
+              "step": 0,
+              "bpb": 0.5614
+            },
+            {
+              "step": 200,
+              "bpb": 0.3469
+            },
+            {
+              "step": 400,
+              "bpb": 0.3357
+            },
+            {
+              "step": 600,
+              "bpb": 0.3052
+            },
+            {
+              "step": 768,
+              "bpb": 0.2895
+            }
+          ],
+          "last_smoothed_microbatch_loss": 0.766392,
+          "logged_step_rows": 768
+        }
+      },
+      "output_sha256": "6e74f324aec8898cfba6192b33254efdb32d4fcd66d13eec512749892d2f5186"
+    },
+    "complete": {
+      "run_id": "20261204-vagrawal-complete-01-sft-a01",
+      "final_percent": 32.43524332810047,
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 33,
+          "n": 200,
+          "percent": 16.5
+        },
+        "math/gsm8k_easy": {
+          "correct": 48,
+          "n": 147,
+          "percent": 32.6530612244898
+        },
+        "code/python_math": {
+          "correct": 137,
+          "n": 200,
+          "percent": 68.5
+        },
+        "code/mbpp_easy": {
+          "correct": 11,
+          "n": 91,
+          "percent": 12.087912087912088
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.115939008778076e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.4116069620021985e+18,
+        "fraction_of_budget": 0.8038689873340662,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "static_failures": {
+        "math/arithmetic": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 167
+        },
+        "math/gsm8k_easy": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 99
+        },
+        "code/python_math": {
+          "syntax_valid": 198,
+          "required_function": 198,
+          "no_return": 0,
+          "failed_valid_required_function": 61,
+          "failed_syntax_or_interface_flag": 2
+        },
+        "code/mbpp_easy": {
+          "syntax_valid": 87,
+          "required_function": 87,
+          "no_return": 2,
+          "failed_valid_required_function": 76,
+          "failed_syntax_or_interface_flag": 4
+        }
+      },
+      "difficulty_proxies": {
+        "arithmetic/2dm": {
+          "n": 43,
+          "correct": 12
+        },
+        "arithmetic/nonnegative": {
+          "n": 175,
+          "correct": 33
+        },
+        "arithmetic/3da": {
+          "n": 35,
+          "correct": 1
+        },
+        "arithmetic/3ds": {
+          "n": 33,
+          "correct": 1
+        },
+        "arithmetic/negative": {
+          "n": 25,
+          "correct": 0
+        },
+        "arithmetic/2da": {
+          "n": 39,
+          "correct": 6
+        },
+        "arithmetic/2ds": {
+          "n": 37,
+          "correct": 10
+        },
+        "arithmetic/1dc": {
+          "n": 13,
+          "correct": 3
+        },
+        "gsm_numeric_literals/3": {
+          "n": 62,
+          "correct": 18
+        },
+        "gsm_numeric_literals/>=4": {
+          "n": 27,
+          "correct": 9
+        },
+        "gsm_numeric_literals/<=2": {
+          "n": 58,
+          "correct": 21
+        },
+        "python_math/visible_input_type/unknown": {
+          "n": 200,
+          "correct": 137
+        },
+        "mbpp_easy/visible_input_type/scalars": {
+          "n": 34,
+          "correct": 3
+        },
+        "mbpp_easy/visible_input_type/strings": {
+          "n": 13,
+          "correct": 1
+        },
+        "mbpp_easy/visible_input_type/lists": {
+          "n": 54,
+          "correct": 7
+        },
+        "mbpp_easy/visible_input_type/dicts": {
+          "n": 3,
+          "correct": 0
+        }
+      },
+      "logs": {
+        "sft": {
+          "sha256": "6bafe57a1633e6dd6d014dfbfb884e50c013cd8021a9a8e5162843a2f844a12b",
+          "bpb": [
+            {
+              "step": 0,
+              "bpb": 0.5618
+            },
+            {
+              "step": 200,
+              "bpb": 0.345
+            },
+            {
+              "step": 400,
+              "bpb": 0.3336
+            },
+            {
+              "step": 600,
+              "bpb": 0.304
+            },
+            {
+              "step": 768,
+              "bpb": 0.2882
+            }
+          ],
+          "last_smoothed_microbatch_loss": 0.774432,
+          "logged_step_rows": 768
+        }
+      },
+      "output_sha256": "e92125964595dc344627a9a8cee44d13f622425bf912d04dc60d0268d7fbb7f2"
+    },
+    "diverse": {
+      "run_id": "20261204-vagrawal-diverse-01-sft-a01",
+      "final_percent": 30.894557823129254,
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 27,
+          "n": 200,
+          "percent": 13.5
+        },
+        "math/gsm8k_easy": {
+          "correct": 46,
+          "n": 147,
+          "percent": 31.292517006802722
+        },
+        "code/python_math": {
+          "correct": 129,
+          "n": 200,
+          "percent": 64.5
+        },
+        "code/mbpp_easy": {
+          "correct": 13,
+          "n": 91,
+          "percent": 14.285714285714286
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.115939008778076e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.4116069620021985e+18,
+        "fraction_of_budget": 0.8038689873340662,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "static_failures": {
+        "math/arithmetic": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 173
+        },
+        "math/gsm8k_easy": {
+          "no_parseable_number": 1,
+          "wrong_parseable_number": 100
+        },
+        "code/python_math": {
+          "syntax_valid": 199,
+          "required_function": 199,
+          "no_return": 1,
+          "failed_valid_required_function": 70,
+          "failed_syntax_or_interface_flag": 1
+        },
+        "code/mbpp_easy": {
+          "syntax_valid": 90,
+          "required_function": 90,
+          "no_return": 0,
+          "failed_valid_required_function": 77,
+          "failed_syntax_or_interface_flag": 1
+        }
+      },
+      "difficulty_proxies": {
+        "arithmetic/2dm": {
+          "n": 43,
+          "correct": 11
+        },
+        "arithmetic/nonnegative": {
+          "n": 175,
+          "correct": 26
+        },
+        "arithmetic/3da": {
+          "n": 35,
+          "correct": 0
+        },
+        "arithmetic/3ds": {
+          "n": 33,
+          "correct": 0
+        },
+        "arithmetic/negative": {
+          "n": 25,
+          "correct": 1
+        },
+        "arithmetic/2da": {
+          "n": 39,
+          "correct": 4
+        },
+        "arithmetic/2ds": {
+          "n": 37,
+          "correct": 5
+        },
+        "arithmetic/1dc": {
+          "n": 13,
+          "correct": 7
+        },
+        "gsm_numeric_literals/3": {
+          "n": 62,
+          "correct": 13
+        },
+        "gsm_numeric_literals/>=4": {
+          "n": 27,
+          "correct": 10
+        },
+        "gsm_numeric_literals/<=2": {
+          "n": 58,
+          "correct": 23
+        },
+        "python_math/visible_input_type/unknown": {
+          "n": 200,
+          "correct": 129
+        },
+        "mbpp_easy/visible_input_type/scalars": {
+          "n": 34,
+          "correct": 4
+        },
+        "mbpp_easy/visible_input_type/strings": {
+          "n": 13,
+          "correct": 2
+        },
+        "mbpp_easy/visible_input_type/lists": {
+          "n": 54,
+          "correct": 7
+        },
+        "mbpp_easy/visible_input_type/dicts": {
+          "n": 3,
+          "correct": 1
+        }
+      },
+      "logs": {
+        "sft": {
+          "sha256": "031d434f4b20d15d303f11bf558f7ae6dc15e8ed831834fb03820a417965aa5d",
+          "bpb": [
+            {
+              "step": 0,
+              "bpb": 0.5603
+            },
+            {
+              "step": 200,
+              "bpb": 0.3446
+            },
+            {
+              "step": 400,
+              "bpb": 0.3341
+            },
+            {
+              "step": 600,
+              "bpb": 0.3046
+            },
+            {
+              "step": 768,
+              "bpb": 0.288
+            }
+          ],
+          "last_smoothed_microbatch_loss": 0.75528,
+          "logged_step_rows": 768
+        }
+      },
+      "output_sha256": "4bdb80e8191a75490e7e9556b0780f07632dd3fe2630636c172bc0140ca5dae9"
+    },
+    "moderate": {
+      "run_id": "20261204-vagrawal-moderate-01-sft-a01",
+      "final_percent": 29.895866038723184,
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 33,
+          "n": 200,
+          "percent": 16.5
+        },
+        "math/gsm8k_easy": {
+          "correct": 41,
+          "n": 147,
+          "percent": 27.891156462585034
+        },
+        "code/python_math": {
+          "correct": 135,
+          "n": 200,
+          "percent": 67.5
+        },
+        "code/mbpp_easy": {
+          "correct": 7,
+          "n": 91,
+          "percent": 7.6923076923076925
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.115939008778076e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.4116069620021985e+18,
+        "fraction_of_budget": 0.8038689873340662,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "static_failures": {
+        "math/arithmetic": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 167
+        },
+        "math/gsm8k_easy": {
+          "no_parseable_number": 0,
+          "wrong_parseable_number": 106
+        },
+        "code/python_math": {
+          "syntax_valid": 198,
+          "required_function": 198,
+          "no_return": 1,
+          "failed_valid_required_function": 63,
+          "failed_syntax_or_interface_flag": 2
+        },
+        "code/mbpp_easy": {
+          "syntax_valid": 85,
+          "required_function": 85,
+          "no_return": 0,
+          "failed_valid_required_function": 78,
+          "failed_syntax_or_interface_flag": 6
+        }
+      },
+      "difficulty_proxies": {
+        "arithmetic/2dm": {
+          "n": 43,
+          "correct": 10
+        },
+        "arithmetic/nonnegative": {
+          "n": 175,
+          "correct": 33
+        },
+        "arithmetic/3da": {
+          "n": 35,
+          "correct": 4
+        },
+        "arithmetic/3ds": {
+          "n": 33,
+          "correct": 1
+        },
+        "arithmetic/negative": {
+          "n": 25,
+          "correct": 0
+        },
+        "arithmetic/2da": {
+          "n": 39,
+          "correct": 5
+        },
+        "arithmetic/2ds": {
+          "n": 37,
+          "correct": 9
+        },
+        "arithmetic/1dc": {
+          "n": 13,
+          "correct": 4
+        },
+        "gsm_numeric_literals/3": {
+          "n": 62,
+          "correct": 12
+        },
+        "gsm_numeric_literals/>=4": {
+          "n": 27,
+          "correct": 3
+        },
+        "gsm_numeric_literals/<=2": {
+          "n": 58,
+          "correct": 26
+        },
+        "python_math/visible_input_type/unknown": {
+          "n": 200,
+          "correct": 135
+        },
+        "mbpp_easy/visible_input_type/scalars": {
+          "n": 34,
+          "correct": 3
+        },
+        "mbpp_easy/visible_input_type/strings": {
+          "n": 13,
+          "correct": 1
+        },
+        "mbpp_easy/visible_input_type/lists": {
+          "n": 54,
+          "correct": 3
+        },
+        "mbpp_easy/visible_input_type/dicts": {
+          "n": 3,
+          "correct": 0
+        }
+      },
+      "logs": {
+        "sft": {
+          "sha256": "0e8871b8c68bf1f7a138c620b60cb668d82e97335a868c8dbe9d3d866750ab20",
+          "bpb": [
+            {
+              "step": 0,
+              "bpb": 0.5597
+            },
+            {
+              "step": 200,
+              "bpb": 0.3451
+            },
+            {
+              "step": 400,
+              "bpb": 0.3328
+            },
+            {
+              "step": 600,
+              "bpb": 0.3034
+            },
+            {
+              "step": 768,
+              "bpb": 0.2873
+            }
+          ],
+          "last_smoothed_microbatch_loss": 0.768135,
+          "logged_step_rows": 768
+        }
+      },
+      "output_sha256": "64040436954a324c063819be9fe8f8f52b3f6a1d3713b1e2e3999af3464155c8"
+    }
+  },
+  "comparisons": {
+    "control768 -> historical_0": {
+      "change_pp": -26.189625850340136,
+      "paired_bootstrap95_pp": [
+        -29.747875784929356,
+        -22.586306253270543
+      ],
+      "equivalence_margin_pp": 2,
+      "equivalence_within2pp": false,
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "newly_correct": 0,
+          "regressed": 13,
+          "unchanged": 78,
+          "change_pp": -14.285714285714286
+        },
+        "code/python_math": {
+          "n": 200,
+          "newly_correct": 9,
+          "regressed": 104,
+          "unchanged": 87,
+          "change_pp": -47.5
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "newly_correct": 4,
+          "regressed": 26,
+          "unchanged": 170,
+          "change_pp": -11.0
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "newly_correct": 2,
+          "regressed": 49,
+          "unchanged": 96,
+          "change_pp": -31.972789115646258
+        }
+      },
+      "resamples": 20000,
+      "analysis_seed": 0,
+      "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+    },
+    "control768 -> historical_1": {
+      "change_pp": -23.784013605442176,
+      "paired_bootstrap95_pp": [
+        -27.54288167189953,
+        -20.148469387755117
+      ],
+      "equivalence_margin_pp": 2,
+      "equivalence_within2pp": false,
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "newly_correct": 0,
+          "regressed": 13,
+          "unchanged": 78,
+          "change_pp": -14.285714285714286
+        },
+        "code/python_math": {
+          "n": 200,
+          "newly_correct": 13,
+          "regressed": 97,
+          "unchanged": 90,
+          "change_pp": -42.0
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "newly_correct": 0,
+          "regressed": 26,
+          "unchanged": 174,
+          "change_pp": -13.0
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "newly_correct": 7,
+          "regressed": 45,
+          "unchanged": 95,
+          "change_pp": -25.85034013605442
+        }
+      },
+      "resamples": 20000,
+      "analysis_seed": 0,
+      "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+    },
+    "control768 -> historical_2": {
+      "change_pp": -18.954016221873363,
+      "paired_bootstrap95_pp": [
+        -22.63291470434328,
+        -15.279398874934591
+      ],
+      "equivalence_margin_pp": 2,
+      "equivalence_within2pp": false,
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "newly_correct": 0,
+          "regressed": 12,
+          "unchanged": 79,
+          "change_pp": -13.186813186813186
+        },
+        "code/python_math": {
+          "n": 200,
+          "newly_correct": 14,
+          "regressed": 76,
+          "unchanged": 110,
+          "change_pp": -31.0
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "newly_correct": 5,
+          "regressed": 22,
+          "unchanged": 173,
+          "change_pp": -8.5
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "newly_correct": 8,
+          "regressed": 42,
+          "unchanged": 97,
+          "change_pp": -23.12925170068027
+        }
+      },
+      "resamples": 20000,
+      "analysis_seed": 0,
+      "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+    },
+    "control768 -> historical_3": {
+      "change_pp": -18.094976452119308,
+      "paired_bootstrap95_pp": [
+        -21.673601844583985,
+        -14.535254774986917
+      ],
+      "equivalence_margin_pp": 2,
+      "equivalence_within2pp": false,
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "newly_correct": 2,
+          "regressed": 11,
+          "unchanged": 78,
+          "change_pp": -9.89010989010989
+        },
+        "code/python_math": {
+          "n": 200,
+          "newly_correct": 13,
+          "regressed": 67,
+          "unchanged": 120,
+          "change_pp": -27.0
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "newly_correct": 0,
+          "regressed": 22,
+          "unchanged": 178,
+          "change_pp": -11.0
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "newly_correct": 6,
+          "regressed": 42,
+          "unchanged": 99,
+          "change_pp": -24.489795918367346
+        }
+      },
+      "resamples": 20000,
+      "analysis_seed": 0,
+      "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+    },
+    "control768 -> historical_4": {
+      "change_pp": -17.62552328623757,
+      "paired_bootstrap95_pp": [
+        -21.183902407116694,
+        -14.165907901622198
+      ],
+      "equivalence_margin_pp": 2,
+      "equivalence_within2pp": false,
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "newly_correct": 1,
+          "regressed": 9,
+          "unchanged": 81,
+          "change_pp": -8.791208791208792
+        },
+        "code/python_math": {
+          "n": 200,
+          "newly_correct": 14,
+          "regressed": 67,
+          "unchanged": 119,
+          "change_pp": -26.5
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "newly_correct": 4,
+          "regressed": 20,
+          "unchanged": 176,
+          "change_pp": -8.0
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "newly_correct": 5,
+          "regressed": 45,
+          "unchanged": 97,
+          "change_pp": -27.210884353741495
+        }
+      },
+      "resamples": 20000,
+      "analysis_seed": 0,
+      "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+    },
+    "control768 -> historical_5": {
+      "change_pp": -17.000457875457876,
+      "paired_bootstrap95_pp": [
+        -20.6938137755102,
+        -13.311383110936685
+      ],
+      "equivalence_margin_pp": 2,
+      "equivalence_within2pp": false,
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "newly_correct": 2,
+          "regressed": 9,
+          "unchanged": 80,
+          "change_pp": -7.6923076923076925
+        },
+        "code/python_math": {
+          "n": 200,
+          "newly_correct": 17,
+          "regressed": 83,
+          "unchanged": 100,
+          "change_pp": -33.0
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "newly_correct": 10,
+          "regressed": 17,
+          "unchanged": 173,
+          "change_pp": -3.5
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "newly_correct": 6,
+          "regressed": 41,
+          "unchanged": 100,
+          "change_pp": -23.80952380952381
+        }
+      },
+      "resamples": 20000,
+      "analysis_seed": 0,
+      "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+    },
+    "control768 -> historical_6": {
+      "change_pp": -20.490384615384617,
+      "paired_bootstrap95_pp": [
+        -24.054488814756674,
+        -16.975665554683413
+      ],
+      "equivalence_margin_pp": 2,
+      "equivalence_within2pp": false,
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "newly_correct": 2,
+          "regressed": 11,
+          "unchanged": 78,
+          "change_pp": -9.89010989010989
+        },
+        "code/python_math": {
+          "n": 200,
+          "newly_correct": 9,
+          "regressed": 81,
+          "unchanged": 110,
+          "change_pp": -36.0
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "newly_correct": 5,
+          "regressed": 20,
+          "unchanged": 175,
+          "change_pp": -7.5
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "newly_correct": 2,
+          "regressed": 44,
+          "unchanged": 101,
+          "change_pp": -28.571428571428573
+        }
+      },
+      "resamples": 20000,
+      "analysis_seed": 0,
+      "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+    },
+    "control768 -> historical_7": {
+      "change_pp": -9.107796964939823,
+      "paired_bootstrap95_pp": [
+        -12.494507129774988,
+        -5.828524005756152
+      ],
+      "equivalence_margin_pp": 2,
+      "equivalence_within2pp": false,
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "newly_correct": 0,
+          "regressed": 10,
+          "unchanged": 81,
+          "change_pp": -10.989010989010989
+        },
+        "code/python_math": {
+          "n": 200,
+          "newly_correct": 16,
+          "regressed": 43,
+          "unchanged": 141,
+          "change_pp": -13.5
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "newly_correct": 8,
+          "regressed": 21,
+          "unchanged": 171,
+          "change_pp": -6.5
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "newly_correct": 12,
+          "regressed": 20,
+          "unchanged": 115,
+          "change_pp": -5.442176870748299
+        }
+      },
+      "resamples": 20000,
+      "analysis_seed": 0,
+      "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+    },
+    "control768 -> old768": {
+      "change_pp": -6.203689167974883,
+      "paired_bootstrap95_pp": [
+        -9.823065476190477,
+        -2.545197213500785
+      ],
+      "equivalence_margin_pp": 2,
+      "equivalence_within2pp": false,
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "newly_correct": 3,
+          "regressed": 10,
+          "unchanged": 78,
+          "change_pp": -7.6923076923076925
+        },
+        "code/python_math": {
+          "n": 200,
+          "newly_correct": 25,
+          "regressed": 42,
+          "unchanged": 133,
+          "change_pp": -8.5
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "newly_correct": 11,
+          "regressed": 16,
+          "unchanged": 173,
+          "change_pp": -2.5
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "newly_correct": 14,
+          "regressed": 23,
+          "unchanged": 110,
+          "change_pp": -6.122448979591836
+        }
+      },
+      "resamples": 20000,
+      "analysis_seed": 0,
+      "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+    },
+    "control768 -> historical_9": {
+      "change_pp": -10.253270538984825,
+      "paired_bootstrap95_pp": [
+        -13.814576792255364,
+        -6.744338697017272
+      ],
+      "equivalence_margin_pp": 2,
+      "equivalence_within2pp": false,
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "newly_correct": 2,
+          "regressed": 13,
+          "unchanged": 76,
+          "change_pp": -12.087912087912088
+        },
+        "code/python_math": {
+          "n": 200,
+          "newly_correct": 20,
+          "regressed": 39,
+          "unchanged": 141,
+          "change_pp": -9.5
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "newly_correct": 7,
+          "regressed": 20,
+          "unchanged": 173,
+          "change_pp": -6.5
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "newly_correct": 9,
+          "regressed": 28,
+          "unchanged": 110,
+          "change_pp": -12.92517006802721
+        }
+      },
+      "resamples": 20000,
+      "analysis_seed": 0,
+      "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+    },
+    "control768 -> historical_10": {
+      "change_pp": -6.599031920460491,
+      "paired_bootstrap95_pp": [
+        -10.218516156462584,
+        -3.0188611983254936
+      ],
+      "equivalence_margin_pp": 2,
+      "equivalence_within2pp": false,
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "newly_correct": 5,
+          "regressed": 11,
+          "unchanged": 75,
+          "change_pp": -6.593406593406593
+        },
+        "code/python_math": {
+          "n": 200,
+          "newly_correct": 16,
+          "regressed": 35,
+          "unchanged": 149,
+          "change_pp": -9.5
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "newly_correct": 9,
+          "regressed": 16,
+          "unchanged": 175,
+          "change_pp": -3.5
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "newly_correct": 13,
+          "regressed": 23,
+          "unchanged": 111,
+          "change_pp": -6.802721088435374
+        }
+      },
+      "resamples": 20000,
+      "analysis_seed": 0,
+      "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+    },
+    "control768 -> historical_11": {
+      "change_pp": -6.2196493982208265,
+      "paired_bootstrap95_pp": [
+        -9.693725470957613,
+        -2.825614861329147
+      ],
+      "equivalence_margin_pp": 2,
+      "equivalence_within2pp": false,
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "newly_correct": 4,
+          "regressed": 8,
+          "unchanged": 79,
+          "change_pp": -4.395604395604396
+        },
+        "code/python_math": {
+          "n": 200,
+          "newly_correct": 27,
+          "regressed": 39,
+          "unchanged": 134,
+          "change_pp": -6.0
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "newly_correct": 2,
+          "regressed": 16,
+          "unchanged": 182,
+          "change_pp": -7.0
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "newly_correct": 11,
+          "regressed": 22,
+          "unchanged": 114,
+          "change_pp": -7.482993197278912
+        }
+      },
+      "resamples": 20000,
+      "analysis_seed": 0,
+      "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+    },
+    "control768 -> historical_12": {
+      "change_pp": -6.648417059131345,
+      "paired_bootstrap95_pp": [
+        -10.180569727891157,
+        -3.1497252747252746
+      ],
+      "equivalence_margin_pp": 2,
+      "equivalence_within2pp": false,
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "newly_correct": 2,
+          "regressed": 9,
+          "unchanged": 80,
+          "change_pp": -7.6923076923076925
+        },
+        "code/python_math": {
+          "n": 200,
+          "newly_correct": 19,
+          "regressed": 47,
+          "unchanged": 134,
+          "change_pp": -14.0
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "newly_correct": 13,
+          "regressed": 16,
+          "unchanged": 171,
+          "change_pp": -1.5
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "newly_correct": 15,
+          "regressed": 20,
+          "unchanged": 112,
+          "change_pp": -3.401360544217687
+        }
+      },
+      "resamples": 20000,
+      "analysis_seed": 0,
+      "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+    },
+    "control768 -> historical_13": {
+      "change_pp": -7.253139717425432,
+      "paired_bootstrap95_pp": [
+        -10.72272370486656,
+        -3.879513343799058
+      ],
+      "equivalence_margin_pp": 2,
+      "equivalence_within2pp": false,
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "newly_correct": 2,
+          "regressed": 11,
+          "unchanged": 78,
+          "change_pp": -9.89010989010989
+        },
+        "code/python_math": {
+          "n": 200,
+          "newly_correct": 22,
+          "regressed": 38,
+          "unchanged": 140,
+          "change_pp": -8.0
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "newly_correct": 6,
+          "regressed": 16,
+          "unchanged": 178,
+          "change_pp": -5.0
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "newly_correct": 12,
+          "regressed": 21,
+          "unchanged": 114,
+          "change_pp": -6.122448979591836
+        }
+      },
+      "resamples": 20000,
+      "analysis_seed": 0,
+      "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+    },
+    "control768 -> historical_14": {
+      "change_pp": -7.1179356357927785,
+      "paired_bootstrap95_pp": [
+        -10.658859890109891,
+        -3.62663363422292
+      ],
+      "equivalence_margin_pp": 2,
+      "equivalence_within2pp": false,
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "newly_correct": 1,
+          "regressed": 10,
+          "unchanged": 80,
+          "change_pp": -9.89010989010989
+        },
+        "code/python_math": {
+          "n": 200,
+          "newly_correct": 20,
+          "regressed": 39,
+          "unchanged": 141,
+          "change_pp": -9.5
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "newly_correct": 11,
+          "regressed": 21,
+          "unchanged": 168,
+          "change_pp": -5.0
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "newly_correct": 17,
+          "regressed": 23,
+          "unchanged": 107,
+          "change_pp": -4.081632653061225
+        }
+      },
+      "resamples": 20000,
+      "analysis_seed": 0,
+      "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+    },
+    "control768 -> coverage384": {
+      "change_pp": -6.774921507064364,
+      "paired_bootstrap95_pp": [
+        -10.089058411826269,
+        -3.436159079016222
+      ],
+      "equivalence_margin_pp": 2,
+      "equivalence_within2pp": false,
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "newly_correct": 2,
+          "regressed": 6,
+          "unchanged": 83,
+          "change_pp": -4.395604395604396
+        },
+        "code/python_math": {
+          "n": 200,
+          "newly_correct": 13,
+          "regressed": 31,
+          "unchanged": 156,
+          "change_pp": -9.0
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "newly_correct": 10,
+          "regressed": 17,
+          "unchanged": 173,
+          "change_pp": -3.5
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "newly_correct": 14,
+          "regressed": 29,
+          "unchanged": 104,
+          "change_pp": -10.204081632653061
+        }
+      },
+      "resamples": 20000,
+      "analysis_seed": 0,
+      "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+    },
+    "control768 -> scale90": {
+      "change_pp": -0.6439691261119833,
+      "paired_bootstrap95_pp": [
+        -3.892695251177394,
+        2.606196036106747
+      ],
+      "equivalence_margin_pp": 2,
+      "equivalence_within2pp": false,
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "newly_correct": 3,
+          "regressed": 7,
+          "unchanged": 81,
+          "change_pp": -4.395604395604396
+        },
+        "code/python_math": {
+          "n": 200,
+          "newly_correct": 21,
+          "regressed": 20,
+          "unchanged": 159,
+          "change_pp": 0.5
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "newly_correct": 13,
+          "regressed": 9,
+          "unchanged": 178,
+          "change_pp": 2.0
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "newly_correct": 18,
+          "regressed": 19,
+          "unchanged": 110,
+          "change_pp": -0.6802721088435374
+        }
+      },
+      "resamples": 20000,
+      "analysis_seed": 0,
+      "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+    },
+    "control768 -> long1109": {
+      "change_pp": 0.07116692830978535,
+      "paired_bootstrap95_pp": [
+        -2.9041732077446363,
+        3.0610298927263213
+      ],
+      "equivalence_margin_pp": 2,
+      "equivalence_within2pp": false,
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "newly_correct": 1,
+          "regressed": 5,
+          "unchanged": 85,
+          "change_pp": -4.395604395604396
+        },
+        "code/python_math": {
+          "n": 200,
+          "newly_correct": 25,
+          "regressed": 22,
+          "unchanged": 153,
+          "change_pp": 1.5
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "newly_correct": 16,
+          "regressed": 11,
+          "unchanged": 173,
+          "change_pp": 2.5
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "newly_correct": 14,
+          "regressed": 13,
+          "unchanged": 120,
+          "change_pp": 0.6802721088435374
+        }
+      },
+      "resamples": 20000,
+      "analysis_seed": 0,
+      "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+    },
+    "control768 -> metacode": {
+      "change_pp": -1.0043825222396652,
+      "paired_bootstrap95_pp": [
+        -4.452220695970696,
+        2.484204931972786
+      ],
+      "equivalence_margin_pp": 2,
+      "equivalence_within2pp": false,
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "newly_correct": 4,
+          "regressed": 6,
+          "unchanged": 81,
+          "change_pp": -2.197802197802198
+        },
+        "code/python_math": {
+          "n": 200,
+          "newly_correct": 23,
+          "regressed": 27,
+          "unchanged": 150,
+          "change_pp": -2.0
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "newly_correct": 12,
+          "regressed": 13,
+          "unchanged": 175,
+          "change_pp": -0.5
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "newly_correct": 22,
+          "regressed": 21,
+          "unchanged": 104,
+          "change_pp": 0.6802721088435374
+        }
+      },
+      "resamples": 20000,
+      "analysis_seed": 0,
+      "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+    },
+    "control768 -> tiny": {
+      "change_pp": -3.3838958660387233,
+      "paired_bootstrap95_pp": [
+        -6.379716117216117,
+        -0.4157149398220859
+      ],
+      "equivalence_margin_pp": 2,
+      "equivalence_within2pp": false,
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "newly_correct": 1,
+          "regressed": 7,
+          "unchanged": 83,
+          "change_pp": -6.593406593406593
+        },
+        "code/python_math": {
+          "n": 200,
+          "newly_correct": 18,
+          "regressed": 16,
+          "unchanged": 166,
+          "change_pp": 1.0
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "newly_correct": 7,
+          "regressed": 12,
+          "unchanged": 181,
+          "change_pp": -2.5
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "newly_correct": 13,
+          "regressed": 21,
+          "unchanged": 113,
+          "change_pp": -5.442176870748299
+        }
+      },
+      "resamples": 20000,
+      "analysis_seed": 0,
+      "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+    },
+    "control768 -> codeparent": {
+      "change_pp": -1.98992673992674,
+      "paired_bootstrap95_pp": [
+        -5.244376308215593,
+        1.2559932626896817
+      ],
+      "equivalence_margin_pp": 2,
+      "equivalence_within2pp": false,
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "newly_correct": 4,
+          "regressed": 6,
+          "unchanged": 81,
+          "change_pp": -2.197802197802198
+        },
+        "code/python_math": {
+          "n": 200,
+          "newly_correct": 27,
+          "regressed": 23,
+          "unchanged": 150,
+          "change_pp": 2.0
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "newly_correct": 7,
+          "regressed": 13,
+          "unchanged": 180,
+          "change_pp": -3.0
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "newly_correct": 13,
+          "regressed": 20,
+          "unchanged": 114,
+          "change_pp": -4.761904761904762
+        }
+      },
+      "resamples": 20000,
+      "analysis_seed": 0,
+      "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+    },
+    "control768 -> complete": {
+      "change_pp": 0.2804814233385662,
+      "paired_bootstrap95_pp": [
+        -2.86492673992674,
+        3.4914360936682303
+      ],
+      "equivalence_margin_pp": 2,
+      "equivalence_within2pp": false,
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "newly_correct": 4,
+          "regressed": 6,
+          "unchanged": 81,
+          "change_pp": -2.197802197802198
+        },
+        "code/python_math": {
+          "n": 200,
+          "newly_correct": 22,
+          "regressed": 19,
+          "unchanged": 159,
+          "change_pp": 1.5
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "newly_correct": 14,
+          "regressed": 9,
+          "unchanged": 177,
+          "change_pp": 2.5
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "newly_correct": 15,
+          "regressed": 16,
+          "unchanged": 116,
+          "change_pp": -0.6802721088435374
+        }
+      },
+      "resamples": 20000,
+      "analysis_seed": 0,
+      "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+    },
+    "control768 -> diverse": {
+      "change_pp": -1.260204081632653,
+      "paired_bootstrap95_pp": [
+        -4.450747318158032,
+        2.004384157509157
+      ],
+      "equivalence_margin_pp": 2,
+      "equivalence_within2pp": false,
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "newly_correct": 4,
+          "regressed": 4,
+          "unchanged": 83,
+          "change_pp": 0.0
+        },
+        "code/python_math": {
+          "n": 200,
+          "newly_correct": 19,
+          "regressed": 24,
+          "unchanged": 157,
+          "change_pp": -2.5
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "newly_correct": 10,
+          "regressed": 11,
+          "unchanged": 179,
+          "change_pp": -0.5
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "newly_correct": 18,
+          "regressed": 21,
+          "unchanged": 108,
+          "change_pp": -2.0408163265306123
+        }
+      },
+      "resamples": 20000,
+      "analysis_seed": 0,
+      "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+    },
+    "control768 -> moderate": {
+      "change_pp": -2.2588958660387233,
+      "paired_bootstrap95_pp": [
+        -5.484303048142334,
+        0.9796278126635238
+      ],
+      "equivalence_margin_pp": 2,
+      "equivalence_within2pp": false,
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "newly_correct": 3,
+          "regressed": 9,
+          "unchanged": 79,
+          "change_pp": -6.593406593406593
+        },
+        "code/python_math": {
+          "n": 200,
+          "newly_correct": 19,
+          "regressed": 18,
+          "unchanged": 163,
+          "change_pp": 0.5
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "newly_correct": 16,
+          "regressed": 11,
+          "unchanged": 173,
+          "change_pp": 2.5
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "newly_correct": 12,
+          "regressed": 20,
+          "unchanged": 115,
+          "change_pp": -5.442176870748299
+        }
+      },
+      "resamples": 20000,
+      "analysis_seed": 0,
+      "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+    },
+    "old768 -> control768": {
+      "change_pp": 6.203689167974883,
+      "paired_bootstrap95_pp": [
+        2.6483794479330194,
+        9.888381410256407
+      ],
+      "equivalence_margin_pp": 2,
+      "equivalence_within2pp": false,
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "newly_correct": 10,
+          "regressed": 3,
+          "unchanged": 78,
+          "change_pp": 7.6923076923076925
+        },
+        "code/python_math": {
+          "n": 200,
+          "newly_correct": 42,
+          "regressed": 25,
+          "unchanged": 133,
+          "change_pp": 8.5
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "newly_correct": 16,
+          "regressed": 11,
+          "unchanged": 173,
+          "change_pp": 2.5
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "newly_correct": 23,
+          "regressed": 14,
+          "unchanged": 110,
+          "change_pp": 6.122448979591836
+        }
+      },
+      "resamples": 20000,
+      "analysis_seed": 0,
+      "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+    },
+    "coverage384 -> control768": {
+      "change_pp": 6.774921507064364,
+      "paired_bootstrap95_pp": [
+        3.434718406593406,
+        10.149988553113552
+      ],
+      "equivalence_margin_pp": 2,
+      "equivalence_within2pp": false,
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "newly_correct": 6,
+          "regressed": 2,
+          "unchanged": 83,
+          "change_pp": 4.395604395604396
+        },
+        "code/python_math": {
+          "n": 200,
+          "newly_correct": 31,
+          "regressed": 13,
+          "unchanged": 156,
+          "change_pp": 9.0
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "newly_correct": 17,
+          "regressed": 10,
+          "unchanged": 173,
+          "change_pp": 3.5
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "newly_correct": 29,
+          "regressed": 14,
+          "unchanged": 104,
+          "change_pp": 10.204081632653061
+        }
+      },
+      "resamples": 20000,
+      "analysis_seed": 0,
+      "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+    },
+    "long1109 -> scale90": {
+      "change_pp": -0.7151360544217686,
+      "paired_bootstrap95_pp": [
+        -3.9551298403976975,
+        2.520481750392458
+      ],
+      "equivalence_margin_pp": 2,
+      "equivalence_within2pp": false,
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "newly_correct": 4,
+          "regressed": 4,
+          "unchanged": 83,
+          "change_pp": 0.0
+        },
+        "code/python_math": {
+          "n": 200,
+          "newly_correct": 27,
+          "regressed": 29,
+          "unchanged": 144,
+          "change_pp": -1.0
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "newly_correct": 13,
+          "regressed": 14,
+          "unchanged": 173,
+          "change_pp": -0.5
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "newly_correct": 14,
+          "regressed": 16,
+          "unchanged": 117,
+          "change_pp": -1.3605442176870748
+        }
+      },
+      "resamples": 20000,
+      "analysis_seed": 0,
+      "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+    }
+  },
+  "modern_model_churn": {
+    "control768": {
+      "new_correct_vs_control": 0,
+      "regressed_vs_control": 0
+    },
+    "long1109": {
+      "new_correct_vs_control": 56,
+      "regressed_vs_control": 51
+    },
+    "scale90": {
+      "new_correct_vs_control": 55,
+      "regressed_vs_control": 55
+    },
+    "codeparent": {
+      "new_correct_vs_control": 51,
+      "regressed_vs_control": 62
+    },
+    "complete": {
+      "new_correct_vs_control": 55,
+      "regressed_vs_control": 50
+    },
+    "diverse": {
+      "new_correct_vs_control": 51,
+      "regressed_vs_control": 60
+    },
+    "moderate": {
+      "new_correct_vs_control": 50,
+      "regressed_vs_control": 58
+    }
+  },
+  "modern_oracle_union": {
+    "code/mbpp_easy": {
+      "n": 91,
+      "any_modern_model_correct": 24,
+      "percent": 26.373626373626372
+    },
+    "code/python_math": {
+      "n": 200,
+      "any_modern_model_correct": 188,
+      "percent": 94.0
+    },
+    "math/arithmetic": {
+      "n": 200,
+      "any_modern_model_correct": 58,
+      "percent": 29.0
+    },
+    "math/gsm8k_easy": {
+      "n": 147,
+      "any_modern_model_correct": 91,
+      "percent": 61.904761904761905
+    },
+    "overall_percent": 52.819597069597066
+  },
+  "modern_common_unsolved_ids": {
+    "code/mbpp_easy": [
+      "mbpp_easy/101",
+      "mbpp_easy/106",
+      "mbpp_easy/116",
+      "mbpp_easy/131",
+      "mbpp_easy/135",
+      "mbpp_easy/138",
+      "mbpp_easy/15",
+      "mbpp_easy/154",
+      "mbpp_easy/16",
+      "mbpp_easy/162",
+      "mbpp_easy/166",
+      "mbpp_easy/197",
+      "mbpp_easy/222",
+      "mbpp_easy/240",
+      "mbpp_easy/241",
+      "mbpp_easy/251",
+      "mbpp_easy/253",
+      "mbpp_easy/262",
+      "mbpp_easy/265",
+      "mbpp_easy/270",
+      "mbpp_easy/271",
+      "mbpp_easy/273",
+      "mbpp_easy/298",
+      "mbpp_easy/308",
+      "mbpp_easy/310",
+      "mbpp_easy/312",
+      "mbpp_easy/328",
+      "mbpp_easy/330",
+      "mbpp_easy/339",
+      "mbpp_easy/345",
+      "mbpp_easy/356",
+      "mbpp_easy/37",
+      "mbpp_easy/372",
+      "mbpp_easy/375",
+      "mbpp_easy/378",
+      "mbpp_easy/397",
+      "mbpp_easy/405",
+      "mbpp_easy/410",
+      "mbpp_easy/414",
+      "mbpp_easy/415",
+      "mbpp_easy/418",
+      "mbpp_easy/420",
+      "mbpp_easy/422",
+      "mbpp_easy/435",
+      "mbpp_easy/437",
+      "mbpp_easy/439",
+      "mbpp_easy/446",
+      "mbpp_easy/453",
+      "mbpp_easy/456",
+      "mbpp_easy/457",
+      "mbpp_easy/459",
+      "mbpp_easy/464",
+      "mbpp_easy/470",
+      "mbpp_easy/472",
+      "mbpp_easy/479",
+      "mbpp_easy/484",
+      "mbpp_easy/49",
+      "mbpp_easy/490",
+      "mbpp_easy/495",
+      "mbpp_easy/496",
+      "mbpp_easy/56",
+      "mbpp_easy/57",
+      "mbpp_easy/58",
+      "mbpp_easy/70",
+      "mbpp_easy/72",
+      "mbpp_easy/75",
+      "mbpp_easy/98"
+    ],
+    "code/python_math": [
+      "python_math/5kcP0UvMOj4p9obW",
+      "python_math/7bgnepsLm09F5GGf",
+      "python_math/E4Zffe80GeBSYB1F",
+      "python_math/GVDZEZu7PyVKx2J2",
+      "python_math/PxwO6KQX1cXAgYld",
+      "python_math/Q5v6UkjGZcOWxYfo",
+      "python_math/n6OxT9dQHvtScJJX",
+      "python_math/qYyxmD3zpwKfbhzM",
+      "python_math/rwSB4hd5BkaTeFaK",
+      "python_math/sB3uTnFnMzvok9bC",
+      "python_math/v1BfQPoBkBuCQ77g",
+      "python_math/xLCmyXA2NzprY77Q"
+    ],
+    "math/arithmetic": [
+      "arithmetic/1dc-25",
+      "arithmetic/2da-104",
+      "arithmetic/2da-1041",
+      "arithmetic/2da-1118",
+      "arithmetic/2da-1289",
+      "arithmetic/2da-1333",
+      "arithmetic/2da-1342",
+      "arithmetic/2da-1361",
+      "arithmetic/2da-1462",
+      "arithmetic/2da-1583",
+      "arithmetic/2da-1591",
+      "arithmetic/2da-1665",
+      "arithmetic/2da-1675",
+      "arithmetic/2da-1714",
+      "arithmetic/2da-1823",
+      "arithmetic/2da-1826",
+      "arithmetic/2da-1919",
+      "arithmetic/2da-217",
+      "arithmetic/2da-264",
+      "arithmetic/2da-34",
+      "arithmetic/2da-354",
+      "arithmetic/2da-419",
+      "arithmetic/2da-450",
+      "arithmetic/2da-553",
+      "arithmetic/2da-620",
+      "arithmetic/2da-734",
+      "arithmetic/2da-743",
+      "arithmetic/2da-810",
+      "arithmetic/2da-844",
+      "arithmetic/2da-854",
+      "arithmetic/2da-87",
+      "arithmetic/2da-891",
+      "arithmetic/2dm-1010",
+      "arithmetic/2dm-1072",
+      "arithmetic/2dm-1131",
+      "arithmetic/2dm-1178",
+      "arithmetic/2dm-1184",
+      "arithmetic/2dm-1386",
+      "arithmetic/2dm-1411",
+      "arithmetic/2dm-1610",
+      "arithmetic/2dm-1782",
+      "arithmetic/2dm-180",
+      "arithmetic/2dm-1806",
+      "arithmetic/2dm-1827",
+      "arithmetic/2dm-1836",
+      "arithmetic/2dm-1849",
+      "arithmetic/2dm-200",
+      "arithmetic/2dm-29",
+      "arithmetic/2dm-309",
+      "arithmetic/2dm-31",
+      "arithmetic/2dm-621",
+      "arithmetic/2dm-626",
+      "arithmetic/2dm-64",
+      "arithmetic/2dm-707",
+      "arithmetic/2dm-806",
+      "arithmetic/2dm-831",
+      "arithmetic/2dm-839",
+      "arithmetic/2dm-899",
+      "arithmetic/2dm-935",
+      "arithmetic/2dm-976",
+      "arithmetic/2ds-1057",
+      "arithmetic/2ds-1212",
+      "arithmetic/2ds-1319",
+      "arithmetic/2ds-1513",
+      "arithmetic/2ds-1560",
+      "arithmetic/2ds-1642",
+      "arithmetic/2ds-1747",
+      "arithmetic/2ds-1872",
+      "arithmetic/2ds-1948",
+      "arithmetic/2ds-201",
+      "arithmetic/2ds-278",
+      "arithmetic/2ds-306",
+      "arithmetic/2ds-445",
+      "arithmetic/2ds-446",
+      "arithmetic/2ds-699",
+      "arithmetic/2ds-75",
+      "arithmetic/2ds-81",
+      "arithmetic/2ds-899",
+      "arithmetic/2ds-910",
+      "arithmetic/2ds-935",
+      "arithmetic/2ds-985",
+      "arithmetic/3da-1125",
+      "arithmetic/3da-1147",
+      "arithmetic/3da-1289",
+      "arithmetic/3da-1294",
+      "arithmetic/3da-1318",
+      "arithmetic/3da-1348",
+      "arithmetic/3da-1375",
+      "arithmetic/3da-1444",
+      "arithmetic/3da-1456",
+      "arithmetic/3da-1486",
+      "arithmetic/3da-1596",
+      "arithmetic/3da-1625",
+      "arithmetic/3da-188",
+      "arithmetic/3da-1920",
+      "arithmetic/3da-1943",
+      "arithmetic/3da-251",
+      "arithmetic/3da-278",
+      "arithmetic/3da-345",
+      "arithmetic/3da-358",
+      "arithmetic/3da-388",
+      "arithmetic/3da-461",
+      "arithmetic/3da-489",
+      "arithmetic/3da-537",
+      "arithmetic/3da-620",
+      "arithmetic/3da-639",
+      "arithmetic/3da-699",
+      "arithmetic/3da-706",
+      "arithmetic/3da-720",
+      "arithmetic/3da-735",
+      "arithmetic/3da-935",
+      "arithmetic/3da-984",
+      "arithmetic/3ds-1030",
+      "arithmetic/3ds-1091",
+      "arithmetic/3ds-1166",
+      "arithmetic/3ds-1193",
+      "arithmetic/3ds-1197",
+      "arithmetic/3ds-1216",
+      "arithmetic/3ds-1247",
+      "arithmetic/3ds-1248",
+      "arithmetic/3ds-1303",
+      "arithmetic/3ds-1313",
+      "arithmetic/3ds-1322",
+      "arithmetic/3ds-1341",
+      "arithmetic/3ds-1352",
+      "arithmetic/3ds-1504",
+      "arithmetic/3ds-1782",
+      "arithmetic/3ds-1874",
+      "arithmetic/3ds-194",
+      "arithmetic/3ds-1957",
+      "arithmetic/3ds-1995",
+      "arithmetic/3ds-203",
+      "arithmetic/3ds-222",
+      "arithmetic/3ds-247",
+      "arithmetic/3ds-248",
+      "arithmetic/3ds-430",
+      "arithmetic/3ds-50",
+      "arithmetic/3ds-640",
+      "arithmetic/3ds-680",
+      "arithmetic/3ds-787",
+      "arithmetic/3ds-92",
+      "arithmetic/3ds-928"
+    ],
+    "math/gsm8k_easy": [
+      "gsm8k_easy/0",
+      "gsm8k_easy/1018",
+      "gsm8k_easy/1080",
+      "gsm8k_easy/1103",
+      "gsm8k_easy/1158",
+      "gsm8k_easy/1160",
+      "gsm8k_easy/1168",
+      "gsm8k_easy/1170",
+      "gsm8k_easy/1179",
+      "gsm8k_easy/1204",
+      "gsm8k_easy/1208",
+      "gsm8k_easy/1232",
+      "gsm8k_easy/1273",
+      "gsm8k_easy/1278",
+      "gsm8k_easy/1305",
+      "gsm8k_easy/1317",
+      "gsm8k_easy/139",
+      "gsm8k_easy/140",
+      "gsm8k_easy/181",
+      "gsm8k_easy/197",
+      "gsm8k_easy/266",
+      "gsm8k_easy/4",
+      "gsm8k_easy/413",
+      "gsm8k_easy/440",
+      "gsm8k_easy/450",
+      "gsm8k_easy/46",
+      "gsm8k_easy/472",
+      "gsm8k_easy/473",
+      "gsm8k_easy/499",
+      "gsm8k_easy/516",
+      "gsm8k_easy/529",
+      "gsm8k_easy/541",
+      "gsm8k_easy/56",
+      "gsm8k_easy/562",
+      "gsm8k_easy/57",
+      "gsm8k_easy/59",
+      "gsm8k_easy/595",
+      "gsm8k_easy/613",
+      "gsm8k_easy/628",
+      "gsm8k_easy/631",
+      "gsm8k_easy/660",
+      "gsm8k_easy/752",
+      "gsm8k_easy/758",
+      "gsm8k_easy/769",
+      "gsm8k_easy/783",
+      "gsm8k_easy/809",
+      "gsm8k_easy/866",
+      "gsm8k_easy/88",
+      "gsm8k_easy/89",
+      "gsm8k_easy/899",
+      "gsm8k_easy/913",
+      "gsm8k_easy/930",
+      "gsm8k_easy/942",
+      "gsm8k_easy/958",
+      "gsm8k_easy/963",
+      "gsm8k_easy/997"
+    ]
+  },
+  "source_code_sha256": "acd1ce1f146b7950265f28088054ad4c8b900ecffcb8bb97fba2cb302bdbf06b",
+  "evidence_files_verified": 57,
+  "limits": "Retrospective25-candidate analysis. Scores are equal-four-subset macro means. Bootstrap intervals condition on fixed weights and problem sample, excluding training variance and adaptive/multiple comparisons. Oracle union is diagnostic only, not an ensemble score or achievable single-model forecast. Static syntax, visible-input and numeric strata are proxies, not gold causal/difficulty labels. Raw generation/actual sandbox errors require the separate diagnostic job."
+}

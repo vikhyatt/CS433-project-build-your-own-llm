@@ -1,0 +1,7 @@
+{
+  "native_source": "unchanged",
+  "tokenizer": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+  "weight_updates": 0,
+  "training_flops": 0,
+  "scope": "Read-only diagnostics; samples never become SFT data. Original final checkpoint selections unchanged."
+}

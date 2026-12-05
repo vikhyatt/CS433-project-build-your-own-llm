@@ -45,7 +45,7 @@ def admission(run_dir):
     write(run/'metrics/diagnostic_admission.json',dict(native_source='unchanged',tokenizer=TOK_HASH,
          weight_updates=0,training_flops=0,scope='Read-only diagnostics; samples never become SFT data. Original final checkpoint selections unchanged.'))
 
-def matched(output):
+def matched(output,spec_path=SPEC):
     import torch
     from nanochat.common import compute_init,compute_cleanup,get_base_dir,COMPUTE_DTYPE
     from nanochat.checkpoint_manager import load_model_spec
@@ -54,7 +54,7 @@ def matched(output):
     from nanochat.loss_eval import evaluate_bpb
     ddp,rank,local,world,device=compute_init('cuda')
     if world!=1:raise ValueError('Single GPU diagnostic only')
-    base=Path(get_base_dir());spec=read(SPEC);tok=get_tokenizer();sample_ids=defaultdict(list);seen=defaultdict(set)
+    base=Path(get_base_dir());spec=read(spec_path);tok=get_tokenizer();sample_ids=defaultdict(list);seen=defaultdict(set)
     original=CoverageCounter.observe
     def observed(self,name,row,step):
         original(self,name,row,step)
@@ -188,9 +188,10 @@ def main():
     a=s.add_parser('admit');a.add_argument('--run-dir',required=True)
     for name in ['matched','readiness']:
         a=s.add_parser(name);a.add_argument('--out',required=True)
+        if name=='matched':a.add_argument('--spec',default=str(SPEC))
     a=p.parse_args()
     if a.cmd=='admit':admission(a.run_dir)
-    elif a.cmd=='matched':matched(a.out)
+    elif a.cmd=='matched':matched(a.out,a.spec)
     else:readiness(a.out)
 
 if __name__=='__main__':main()
