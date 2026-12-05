@@ -5,7 +5,7 @@ current cross-study dashboard; [attempt index](index.md) retains failures,
 smokes, preparation and chronological history. Detailed contributor accounts:
 [data](people/data.md), [pretraining](people/pretraining.md), [SFT](people/sft.md).
 
-These are **26 completed candidate designs**, not 25 independent replications.
+These are **27 completed candidate designs**, not 25 independent replications.
 Every row links official aggregate JSON for all 638 problems. Execution/evidence
 checks are distinct from scientific review: **independent review is pending**.
 Historical failures and recoveries remain in their original records; no failed
@@ -667,3 +667,22 @@ by arithmetic/MBPP regressions; no established overall benefit. One fixed
 checkpoint comparison cannot establish a general RL effect or training variance.
 Keep original control. Other three jobs were RUNNING at this check; their scores
 remain unknown. Execution complete; independent scientific review pending.
+
+
+## Hybrid RL5M+5M completed,2026-12-05
+
+[Review](records/20261205-vagrawal-rl-hybrid10-01-integration-a01/review.md),[audited comparisons](analysis/20261205-rl-hybrid10-result.json). Job5210493 COMPLETED/0:0,
+23m35s; fixed final RL205. Actual5,026,241 math+5,017,184 code sampled tokens,
+cumulative80.7435%B. Full638 original official evaluation and archive/lineage
+checks pass; independent scientific review pending.
+
+| Candidate | Arithmetic /200 | GSM /147 | Python-math /200 | MBPP /91 | Overall % |
+|---|---:|---:|---:|---:|---:|
+|Control SFT768|28|49|134|13|32.1548|
+|Math RL10M|19|54|137|11|31.7057|
+|Hybrid RL5M+5M|25|55|127|14|32.1999|
+
+Hybrid-control+0.0451pp, conditional paired95% CI[-2.9986,+3.1353]pp.
+Hybrid-math10+0.4942pp, CI[-2.3446,+3.3926]pp. No established overall gain;
+GSM/MBPP count gains offset by arithmetic/Python-math losses. Preserve original
+control. Both50M results remain pending; all completed raw outputs retained.
