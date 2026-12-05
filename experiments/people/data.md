@@ -477,3 +477,36 @@ control32.154762%; no architecture ceiling or40% forecast established. Detailed
 [report and evidence](../analysis/20261205-research-diagnostics/report.md).
 Source/official protocol unchanged; independent review pending. No training
 experiments were launched by this diagnostic study.
+
+
+## Native RL batch submitted,2026-12-05
+
+[Authoritative receipt](../launches/20261205-vagrawal-native-rl-01.json), source96735a5.25 pinned checks passed on Kuma.
+All jobs cs-433/l40s/academic,oneGPU8CPU. Exactly four candidate experiments plus
+one shared diagnostic smoke, no other policy experiments. Initial queue state:
+
+| Arm | Job | Estimated lineage cost | Initial state |
+|---|---:|---|---|
+|smoke|5210491|shared diagnostic gate|running at submission|
+|math10|5210492|80.7351% B|queued afterok:5210491|
+|hybrid10|5210493|80.7351% B|queued afterok:5210491|
+|math50|5210494|82.1281% B|queued afterok:5210491|
+|hybrid50|5210495|82.1281% B|queued afterok:5210491|
+
+10M/50M means total sampled tokens; hybrids split equally between native math and
+code. All candidates independently start from the exact control768 weights.
+The four are mutually independent after the shared smoke passes; Slurm controls
+GPU availability. All metrics/quality results remain pending; source, native RL
+and official evaluation unchanged. Preflight01's failed cache-producer admission
+submitted no jobs and is retained separately. Scientific review pending.
+
+
+### Native RL smoke passed; all four candidates training
+
+Snapshot:2026-12-05 12:19 CET. [Actual training evidence](../launches/20261205-native-rl-start-status-01.json).
+Smoke5210491 completed5m06s exit0; all4 stages and archive verification pass.
+Four candidate jobs5210492–5210495 are RUNNING, each past admission, budget,
+FLOP check and actual native optimizer steps. Source96735a5; fixed original parent
+SHA/tokenizer/data fingerprints reconcile in every admission record.25 preflight
+checks passed. Training rewards are not official validation accuracy; all final
+quality metrics remain pending, independent review pending.

@@ -1,0 +1,118 @@
+{
+  "submitted_at_utc": "2026-12-05T11:10:03.873473+00:00",
+  "source_commit": "96735a562d084a65daea287b428a6fea7ebad50b",
+  "account": "cs-433",
+  "partition": "l40s",
+  "qos": "academic",
+  "gpus_per_job": 1,
+  "cpus_per_job": 8,
+  "tests": "7 RL study +9 recorder +9 research checks passed",
+  "planned_cumulative_flops": {
+    "math10": 2.4220539616261985e+18,
+    "hybrid10": 2.4220539616261985e+18,
+    "math50": 2.4638419601221985e+18,
+    "hybrid50": 2.4638419601221985e+18
+  },
+  "parent": "20261203-vagrawal-coverage768-01-sft-a01",
+  "parent_step": 768,
+  "token_interpretation": "10M/50M total native sampled tokens including repeated prompts across samples, not per domain. Hybrid equal math/code token budgets; native code-source mix unchanged.",
+  "preflight_log": "/home/vagrawal/cs433-llm/launches/20261205-native-rl-v2-preflight.log",
+  "free_scratch_bytes": 118180076847104,
+  "jobs": [
+    {
+      "design": "smoke",
+      "job_id": "5210491",
+      "attempt_id": "20261205-vagrawal-native-rl-01-smoke-a01",
+      "recipe": "configs/experiments/20261205-vagrawal-native-rl-01-smoke.json",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/native-rl-20261205-v2-smoke",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--export=ALL",
+        "--account=cs-433",
+        "--partition=l40s",
+        "--qos=academic",
+        "--job-name=llm-rl-smoke",
+        "--time=00:45:00",
+        "runs/kuma/train.sbatch"
+      ]
+    },
+    {
+      "design": "math10",
+      "job_id": "5210492",
+      "attempt_id": "20261205-vagrawal-rl-math10-01-integration-a01",
+      "recipe": "configs/experiments/20261205-vagrawal-rl-math10-01.json",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/native-rl-20261205-v2-math10",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--export=ALL",
+        "--account=cs-433",
+        "--partition=l40s",
+        "--qos=academic",
+        "--job-name=llm-rl-math10",
+        "--time=06:00:00",
+        "--dependency=afterok:5210491",
+        "runs/kuma/train.sbatch"
+      ]
+    },
+    {
+      "design": "hybrid10",
+      "job_id": "5210493",
+      "attempt_id": "20261205-vagrawal-rl-hybrid10-01-integration-a01",
+      "recipe": "configs/experiments/20261205-vagrawal-rl-hybrid10-01.json",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/native-rl-20261205-v2-hybrid10",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--export=ALL",
+        "--account=cs-433",
+        "--partition=l40s",
+        "--qos=academic",
+        "--job-name=llm-rl-hybrid10",
+        "--time=06:00:00",
+        "--dependency=afterok:5210491",
+        "runs/kuma/train.sbatch"
+      ]
+    },
+    {
+      "design": "math50",
+      "job_id": "5210494",
+      "attempt_id": "20261205-vagrawal-rl-math50-01-integration-a01",
+      "recipe": "configs/experiments/20261205-vagrawal-rl-math50-01.json",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/native-rl-20261205-v2-math50",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--export=ALL",
+        "--account=cs-433",
+        "--partition=l40s",
+        "--qos=academic",
+        "--job-name=llm-rl-math50",
+        "--time=06:00:00",
+        "--dependency=afterok:5210491",
+        "runs/kuma/train.sbatch"
+      ]
+    },
+    {
+      "design": "hybrid50",
+      "job_id": "5210495",
+      "attempt_id": "20261205-vagrawal-rl-hybrid50-01-integration-a01",
+      "recipe": "configs/experiments/20261205-vagrawal-rl-hybrid50-01.json",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/native-rl-20261205-v2-hybrid50",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--export=ALL",
+        "--account=cs-433",
+        "--partition=l40s",
+        "--qos=academic",
+        "--job-name=llm-rl-hybrid50",
+        "--time=06:00:00",
+        "--dependency=afterok:5210491",
+        "runs/kuma/train.sbatch"
+      ]
+    }
+  ],
+  "initial_queue": "       JOBID                     NAME        STATE       TIME NODELIST(REASON)\n     5210495          llm-rl-hybrid50      PENDING       0:00 (Dependency)\n     5210494            llm-rl-math50      PENDING       0:00 (Dependency)\n     5210493          llm-rl-hybrid10      PENDING       0:00 (Dependency)\n     5210492            llm-rl-math10      PENDING       0:00 (Dependency)\n     5210491             llm-rl-smoke      RUNNING       0:00 kl013\n"
+}
