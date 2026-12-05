@@ -62,6 +62,14 @@ class RLStudyTests(unittest.TestCase):
     def test_native_sources_are_unchanged(self):
         assert_native_sources()
 
+    def test_all_input_producers_executed_including_smoke_cache(self):
+        names = [self.spec['smoke_recipe']] + [
+            f'configs/experiments/20261205-vagrawal-rl-{d}-01.json' for d in self.spec['arms']]
+        for name in names:
+            for item in load_recipe(ROOT / name)['inputs']:
+                producer = json.loads((ROOT / 'experiments/records' / item['producer_run'] / 'run.json').read_text())
+                self.assertEqual(producer['status'], 'executed', item['producer_run'])
+
     def test_shared_smoke_has_provided_pipeline_then_native_rl(self):
         r = load_recipe(ROOT / self.spec['smoke_recipe'])
         self.assertEqual(r['stages'][-2]['module'], 'scripts.kuma_smoke')

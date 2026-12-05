@@ -1,0 +1,9 @@
+{
+  "source_commit": "675bd423a7b488a5cdb979c2f88d77ff09b4f552",
+  "status": "failed_before_any_submission",
+  "jobs_submitted": [],
+  "gpu_allocation_seconds": 0,
+  "error": "ValueError: Producer did not execute: 20261201-vagrawal-mixprep-01-smoke-a01",
+  "preflight_log": "/home/vagrawal/cs433-llm/launches/20261205-native-rl-preflight.log",
+  "correction": "Use successful20261204-vagrawal-selection-01-smoke-a01/base/raw with identical treehashb48e5df7c92f07e63677d2a26c25106e8421a93c78019313ba4611ca65ee29f3; freshv2 checkouts/preflight log, no failed evidence removed."
+}

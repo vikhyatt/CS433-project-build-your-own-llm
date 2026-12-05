@@ -6,16 +6,17 @@
   "control": "none: diagnostic tiny-model run, never a submission candidate",
   "changes": [
     "Pinned environment reused without installing/syncing; separate tiny-model diagnostic directory. No smoke tokenizer/model is imported by real experiments.",
-    "Additional native RL on separate tiny smoke weights:100k math+100k code tokens, with actual tiny model/parent ledger checked dynamically. All smoke assets are diagnostic only, never imported as policy ancestry. Cached fixed RL problems imported from successful read-only readiness archive."
+    "Additional native RL on separate tiny smoke weights:100k math+100k code tokens, with actual tiny model/parent ledger checked dynamically. All smoke assets are diagnostic only, never imported as policy ancestry. Cached fixed RL problems imported from successful read-only readiness archive.",
+    "Preflight675bd42 submitted zero jobs: old raw cache producer was not executed. Repoint identical verifiedb48e5d raw bytes to successful selection-smoke archive; no scientific setting change."
   ],
   "selection_rule": "Both official FLOP checks pass at the default 5% threshold and all original smoke commands succeed; scores remain diagnostic.",
   "inputs": [
     {
-      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-smoke-a01/base/raw",
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261204-vagrawal-selection-01-smoke-a01/base/raw",
       "destination": "raw",
       "sha256": "b48e5df7c92f07e63677d2a26c25106e8421a93c78019313ba4611ca65ee29f3",
-      "producer_run": "20261201-vagrawal-mixprep-01-smoke-a01",
-      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-smoke-a01"
+      "producer_run": "20261204-vagrawal-selection-01-smoke-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261204-vagrawal-selection-01-smoke-a01"
     },
     {
       "source": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rlreadiness-01-diagnostic-a01/base/data/rl/gsm8k",
