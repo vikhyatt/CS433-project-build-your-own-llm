@@ -5,7 +5,7 @@ current cross-study dashboard; [attempt index](index.md) retains failures,
 smokes, preparation and chronological history. Detailed contributor accounts:
 [data](people/data.md), [pretraining](people/pretraining.md), [SFT](people/sft.md).
 
-These are **25 completed candidate designs**, not 25 independent replications.
+These are **26 completed candidate designs**, not 25 independent replications.
 Every row links official aggregate JSON for all 638 problems. Execution/evidence
 checks are distinct from scientific review: **independent review is pending**.
 Historical failures and recoveries remain in their original records; no failed
@@ -648,3 +648,22 @@ FLOP check and actual native optimizer steps. Source96735a5; fixed original pare
 SHA/tokenizer/data fingerprints reconcile in every admission record.25 preflight
 checks passed. Training rewards are not official validation accuracy; all final
 quality metrics remain pending, independent review pending.
+
+
+## Math-only RL10M completed,2026-12-05
+
+[Review](records/20261205-vagrawal-rl-math10-01-integration-a01/review.md), [audited comparison](analysis/20261205-rl-math10-result.json). Job5210492 completed/0:0,
+14m45s. Preselected final RL210,10,012,957 actual math tokens/code0. All638
+original official problems,oneGPU/batch256/default solver. Actual cumulative
+80.7362%B; parent/tokenizer/ledger/data invariants and artifact hashes reconcile.
+
+| Candidate | Arithmetic /200 | GSM /147 | Python-math /200 | MBPP /91 | Overall % |
+|---|---:|---:|---:|---:|---:|
+|Control SFT768|28|49|134|13|32.1548|
+|Math RL10M|19|54|137|11|31.7057|
+
+Delta-0.4491pp, conditional paired95% CI[-2.8692,+1.9710]pp. GSM gain is offset
+by arithmetic/MBPP regressions; no established overall benefit. One fixed
+checkpoint comparison cannot establish a general RL effect or training variance.
+Keep original control. Other three jobs were RUNNING at this check; their scores
+remain unknown. Execution complete; independent scientific review pending.

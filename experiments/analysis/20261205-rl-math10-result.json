@@ -1,0 +1,206 @@
+{
+  "attempt": "20261205-vagrawal-rl-math10-01-integration-a01",
+  "control": "20261203-vagrawal-coverage768-01-sft-a01",
+  "status": "executed; awaiting independent scientific review",
+  "job": "5210492",
+  "elapsed_seconds": 885,
+  "selected_checkpoint": {
+    "step": 210,
+    "sha256": "5983d05e32dd4348516a8dd1e6f7edcdc9f81e2a8bb9764536f66e0838f299f2",
+    "model": "/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-math10-01-integration-a01/base/chatrl_checkpoints/20261205-vagrawal-rl-math10-01-integration-a01",
+    "compute_ledger": {
+      "stages": [
+        {
+          "uid": "b2191509ecca445399d3ed2ea0da7b75",
+          "stage": "base_train",
+          "flops": 2.100013061124391e+18,
+          "finished_at": "2026-12-01T20:17:26+00:00",
+          "run": "20261201-vagrawal-webmathcode-01-data-a02-pretrain",
+          "model_tag": "20261201-vagrawal-webmathcode-01-data-a02",
+          "step": 5176,
+          "tokens": 2713714688,
+          "mixture": {
+            "fineweb": 0.5714285714285714,
+            "finemath": 0.2857142857142857,
+            "codeparrot": 0.14285714285714285
+          },
+          "init_from": null,
+          "data": {
+            "pretrain": {
+              "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98",
+              "finemath": "0e656ab4c196cc669cd9a791e7b58a0177ccc696edaa6480d24e6768b1b16651",
+              "codeparrot": "00fd9e700dc9febca5f55e59443b9e0109060ecc443e847066887c8254e02372"
+            }
+          },
+          "source_tokens": {
+            "fineweb": 1550694400,
+            "finemath": 775347200,
+            "codeparrot": 387673088
+          },
+          "mixture_unit": "packed"
+        },
+        {
+          "uid": "bc80c86fdead4e0e8521d97dd490f3a5",
+          "stage": "sft",
+          "flops": 3.115939008778076e+17,
+          "finished_at": "2026-12-03T12:39:00+00:00",
+          "run": "20261203-vagrawal-coverage768-01-sft-a01-sft",
+          "model_tag": "20261203-vagrawal-coverage768-01-sft-a01",
+          "step": 768,
+          "tokens": 402653184,
+          "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1",
+          "parent": "base:20261201-vagrawal-webmathcode-01-data-a02:5176",
+          "data": {
+            "sft": {
+              "gsm8k_full": "4c3b4ec36023113555c862109f80c7e4e7dc9ee8f42d6828ecbfe9d9a128e7f7",
+              "mbpp_full": "4babcd09c4df9607b7f415c08bc08310cb47fe8a2f97815b0b553ba5f28f5d25",
+              "tinygsm_full": "3fadca75e4abdb70c49313a40390ee95c67e384f1d815eae7cd1910e932b1711",
+              "metamathqa_full": "bfe4304281d23f67b8b4cc98de471de944141767641584cffcebfa4cb47df6b6",
+              "magicoder_full": "41a05bfec644648c2c659a3b3457591f6f95a4fc7688621fd078e02889a723bc",
+              "smoltalk_full": "ed33288a6cb6968d88763fadb919e94e43e6d9b76f420f84ade811ce5ae72b53"
+            }
+          }
+        },
+        {
+          "uid": "28bcf0c1007b444a8e20a6d4bed33c2d",
+          "stage": "rl",
+          "flops": 1.047995945820792e+16,
+          "finished_at": "2026-12-05T11:28:38+00:00",
+          "run": "20261205-vagrawal-rl-math10-01-integration-a01-rl",
+          "model_tag": "20261205-vagrawal-rl-math10-01-integration-a01",
+          "step": 210,
+          "rollout_flops": 2096209758171312.0,
+          "math_tokens": 10012957.0,
+          "code_tokens": 0.0,
+          "data": {
+            "rl": {
+              "gsm8k": "e03f6abf66c5ba950e6c2640156436f1f55d9b1f4acce45d08c777a286b96760"
+            }
+          },
+          "parent": "sft:20261203-vagrawal-coverage768-01-sft-a01:768"
+        }
+      ],
+      "train_flops": 2.4220869214604063e+18
+    },
+    "selection_rule": "Final native budget-exhaustion checkpoint; no validation-based reselection."
+  },
+  "counts": {
+    "code/mbpp_easy": {
+      "correct": 11,
+      "n": 91
+    },
+    "code/python_math": {
+      "correct": 137,
+      "n": 200
+    },
+    "math/arithmetic": {
+      "correct": 19,
+      "n": 200
+    },
+    "math/gsm8k_easy": {
+      "correct": 54,
+      "n": 147
+    }
+  },
+  "official": {
+    "model": "/scratch/vagrawal/cs433-llm/attempts/20261205-vagrawal-rl-math10-01-integration-a01/base/chatrl_checkpoints/20261205-vagrawal-rl-math10-01-integration-a01:210",
+    "config": {
+      "num_samples": 1,
+      "temperature": 0.0,
+      "top_k": 50,
+      "max_new_tokens": 512,
+      "math_aggregation": "first",
+      "code_selection": "first"
+    },
+    "suite": "data/val",
+    "summary": {
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "accuracy": 0.12087912087912088
+        },
+        "code/python_math": {
+          "n": 200,
+          "accuracy": 0.685
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "accuracy": 0.095
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "accuracy": 0.3673469387755102
+        }
+      },
+      "families": {
+        "code": 0.4029395604395605,
+        "math": 0.23117346938775513
+      },
+      "final_score": 0.3170565149136578,
+      "num_problems": 638,
+      "inference_tokens_per_problem": {
+        "mean": 145.1614420062696,
+        "max": 588,
+        "allowance": 16384,
+        "over_allowance": 0
+      },
+      "inference_flops_per_problem": 32500665282.13166
+    },
+    "budget": {
+      "budget_flops": 3e+18,
+      "pretrain_flops": 2.100013061124391e+18,
+      "sft_flops": 3.115939008778076e+17,
+      "rl_flops": 1.047995945820792e+16,
+      "total_flops": 2.4220869214604063e+18,
+      "fraction_of_budget": 0.8073623071534688,
+      "within_budget": true,
+      "data_flops": 0.0
+    }
+  },
+  "paired": {
+    "change_pp": -0.4491104133961278,
+    "paired_bootstrap95_pp": [
+      -2.8692454866562005,
+      1.9709576138147566
+    ],
+    "equivalence_margin_pp": 2,
+    "equivalence_within2pp": false,
+    "subsets": {
+      "code/mbpp_easy": {
+        "n": 91,
+        "newly_correct": 1,
+        "regressed": 3,
+        "unchanged": 87,
+        "change_pp": -2.197802197802198
+      },
+      "code/python_math": {
+        "n": 200,
+        "newly_correct": 12,
+        "regressed": 9,
+        "unchanged": 179,
+        "change_pp": 1.5
+      },
+      "math/arithmetic": {
+        "n": 200,
+        "newly_correct": 4,
+        "regressed": 13,
+        "unchanged": 183,
+        "change_pp": -4.5
+      },
+      "math/gsm8k_easy": {
+        "n": 147,
+        "newly_correct": 14,
+        "regressed": 9,
+        "unchanged": 124,
+        "change_pp": 3.401360544217687
+      }
+    },
+    "resamples": 20000,
+    "analysis_seed": 0,
+    "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+  },
+  "compact_indexed_files_verified": 16,
+  "raw_output_sha256": "68a412bdd7d8b6c41fde6890f4cd97c74586530f0366936ca7d29f8afdbf798f",
+  "archive_anchor_verified": true,
+  "limits": "Fixed endpoint, original full638/batch256/greedy512; paired intervals condition on these weights and problem sample, no training replication or multiplicity correction. No new policy training or evaluation rerun in this result audit."
+}

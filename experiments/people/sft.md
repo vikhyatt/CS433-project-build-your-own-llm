@@ -1,6 +1,8 @@
 # SFT contributor summary
 
-Latest completed study: [research diagnostics,5 December2026](../analysis/20261205-research-diagnostics/report.md). Historical progress notes below retain their original dates.
+Latest completed candidate: [Math RL10M](../records/20261205-vagrawal-rl-math10-01-integration-a01/review.md), **31.7057%** versus32.1548% control; other three RL arms in progress. Scientific review pending.
+
+Earlier completed study: [research diagnostics,5 December2026](../analysis/20261205-research-diagnostics/report.md). Historical progress notes below retain their original dates.
 
 **Selection batch completed:** [results](../analysis/20261204-selection-results.json).
 All five jobs COMPLETED/0:0, all gates/768 updates/full638 pass. Complete32.4352%,
@@ -266,3 +268,22 @@ FLOP check and actual native optimizer steps. Source96735a5; fixed original pare
 SHA/tokenizer/data fingerprints reconcile in every admission record.25 preflight
 checks passed. Training rewards are not official validation accuracy; all final
 quality metrics remain pending, independent review pending.
+
+
+## Math-only RL10M completed,2026-12-05
+
+[Review](../records/20261205-vagrawal-rl-math10-01-integration-a01/review.md), [audited comparison](../analysis/20261205-rl-math10-result.json). Job5210492 completed/0:0,
+14m45s. Preselected final RL210,10,012,957 actual math tokens/code0. All638
+original official problems,oneGPU/batch256/default solver. Actual cumulative
+80.7362%B; parent/tokenizer/ledger/data invariants and artifact hashes reconcile.
+
+| Candidate | Arithmetic /200 | GSM /147 | Python-math /200 | MBPP /91 | Overall % |
+|---|---:|---:|---:|---:|---:|
+|Control SFT768|28|49|134|13|32.1548|
+|Math RL10M|19|54|137|11|31.7057|
+
+Delta-0.4491pp, conditional paired95% CI[-2.8692,+1.9710]pp. GSM gain is offset
+by arithmetic/MBPP regressions; no established overall benefit. One fixed
+checkpoint comparison cannot establish a general RL effect or training variance.
+Keep original control. Other three jobs were RUNNING at this check; their scores
+remain unknown. Execution complete; independent scientific review pending.
