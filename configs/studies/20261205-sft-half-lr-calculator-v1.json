@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "control": "20261203-vagrawal-coverage768-01-sft-a01",
+  "parent": "20261201-vagrawal-webmathcode-01-data-a02",
+  "parent_step": 5176,
+  "sft_attempt": "20261205-vagrawal-half-lr-01-sft-a01",
+  "smoke_attempt": "20261205-vagrawal-half-lr-01-smoke-a01",
+  "audit_attempt": "20261205-vagrawal-calculator-spans-01-diagnostic-a01",
+  "plan": "configs/plans/20261205-half-lr-768.json",
+  "changed_argument": {
+    "init_lr_frac": [
+      0.8,
+      0.4
+    ]
+  },
+  "steps": 768,
+  "selection_rule": "Predeclared final768; original official full638 unchanged.",
+  "expected_cumulative_flops": 2.4116069620021985e+18,
+  "new_sft_training_flops": 3.115939008778076e+17,
+  "estimated_gpu_hours": {
+    "smoke": [
+      0.08,
+      0.2
+    ],
+    "sft_with_packing": [
+      0.8,
+      1.5
+    ],
+    "calculator_audit": [
+      0.05,
+      0.25
+    ]
+  },
+  "calculator_models": {
+    "base": {
+      "run_id": "20261201-vagrawal-webmathcode-01-data-a02",
+      "directory": "models/base",
+      "step": 5176
+    },
+    "sft200": {
+      "run_id": "20261203-vagrawal-coverage768-01-sft-a01",
+      "directory": "models/sft200",
+      "step": 200
+    },
+    "sft400": {
+      "run_id": "20261203-vagrawal-coverage768-01-sft-a01",
+      "directory": "models/sft400",
+      "step": 400
+    },
+    "sft600": {
+      "run_id": "20261203-vagrawal-coverage768-01-sft-a01",
+      "directory": "models/sft600",
+      "step": 600
+    },
+    "sft768": {
+      "run_id": "20261203-vagrawal-coverage768-01-sft-a01",
+      "directory": "models/sft768",
+      "step": 768
+    }
+  }
+}

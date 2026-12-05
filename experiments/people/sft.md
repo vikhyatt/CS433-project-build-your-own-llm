@@ -345,3 +345,13 @@ established general Python improvement. All10 weight sets finite, full parent
 ledger/model/tokenizer identities reconcile; precise gradient/optimizer cause
 remains unmeasured. Fixed native algorithm/rewards protected and unchanged.
 Keep32.1548% SFT control; no new50M policy training or checkpoint promotion.
+
+
+## Authorized: one half-LR SFT arm and calculator-span audit,2026-12-05
+
+[Design](../studies/sft_half_lr_calculator_20261205.md). Original40/20/10 base5176
+weights+optimizer and exact coverage768 data/training/evaluation; only
+init_lr_frac0.8→0.4, final768 preselected, estimated80.3869%B. A separate read-only
+audit compares genuine calculator spans across base and SFT200/400/600/768.
+Fresh provided smoke gates both. No Python-contract audit or calculator training
+intervention. Not yet submitted; no new score or independent scientific sign-off.

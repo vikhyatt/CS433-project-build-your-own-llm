@@ -1,5 +1,21 @@
 # Repository instructions for people and coding agents
 
+Latest user authorization,2026-12-05: run exactly one SFT768 arm from the original
+40/20/10 pretraining base5176 model+optimizer, changing only `init_lr_frac`0.8→0.4.
+Read `configs/studies/20261205-sft-half-lr-calculator-v1.json` and
+`experiments/studies/sft_half_lr_calculator_20261205.md`. Keep all control data,
+mixture, native packing, architecture, batches, context, other LR/schedule flags,
+optimizer loading and official evaluation unchanged. Preselect final768. Fresh
+same-commit provided smoke and exact current-observer packing gate precede policy
+updates; check saved optimizer initial LRs are exactly half the control's.
+In parallel, a bounded read-only calculator-span audit may inspect the existing
+base/control checkpoints and genuine GSM spans with exact native token/mask
+alignment. Do not modify targets, add loss weights or submit a calculator-data
+intervention. Python-contract auditing is deferred. This authorization supersedes
+older proposal-only restrictions solely for this one SFT arm and its gates/audit.
+Use cs-433/l40s/academic, pinned existing environment, immutable checkouts and
+online W&B; preserve failed attempts and leave scientific review pending.
+
 Latest analysis authorization: diagnose both completed50M RL runs, plot their
 complete logs and evaluate hybrid step500 with the original official settings.
 Read `configs/studies/20261205-rl-collapse-v1.json`. A bounded read-only GPU
