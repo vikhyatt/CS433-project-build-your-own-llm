@@ -1,5 +1,10 @@
 # Data contributor summary
 
+**Audit-first correction:** [details](../studies/python_contract_audit_correction_20261207.md). Python-contract prep5229947
+is partial; predefined selector5229952 requires a hold pending complete audit
+and a justified frozen design. Hold CONFIRMED: PENDING/JobHeldUser, zero runtime.
+Full read-only audit implementation tested locally; submission pending. Other jobs unchanged.
+
 **7 December study submitted:** [launch receipt](../launches/20261207-vagrawal-research-01.json). Smoke5229945 RUNNING;
 PT prep5229946, contract prep5229947 and reasoning audit5229948 depend on smoke.
 Candidates: more-code5229949, more-math5229950, both5229951, contractSFT5229952,

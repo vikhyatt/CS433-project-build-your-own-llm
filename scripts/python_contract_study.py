@@ -135,8 +135,11 @@ def configure():
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__); p.add_argument('command',choices=['profile','resolve','recipe','admission','check'])
+    p=argparse.ArgumentParser(description=__doc__); p.add_argument('command',choices=['audit','profile','resolve','recipe','admission','check'])
     p.add_argument('--kind',choices=['contract'],default='contract'); p.add_argument('--output'); p.add_argument('--run-dir'); a=p.parse_args()
+    if a.command=='audit':
+        from scripts.python_contract_audit import audit
+        audit(a.run_dir); return
     if a.command=='profile':
         from nanochat.common import get_base_dir
         (Path(get_base_dir())/'selection').mkdir(parents=True,exist_ok=True)

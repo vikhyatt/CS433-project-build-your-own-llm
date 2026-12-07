@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "original_receipt": "experiments/launches/20261207-vagrawal-research-01.json",
+  "correction": "Python-contract prep partial; predefined selection premature relative to user-quoted audit-first plan.",
+  "job_to_hold": 5229952,
+  "hold_applied": true,
+  "reason": "Access restored; scontrol confirmed PENDING/JobHeldUser, Priority0, RunTime00:00:00.",
+  "replacement_audit_recipe": "configs/experiments/20261207-vagrawal-python-contract-02-audit.json",
+  "replacement_submitted": false,
+  "original_scientific_jobs_unchanged": [
+    5229948,
+    5229949,
+    5229950,
+    5229951
+  ],
+  "status": "Full audit code locally tested; selection held before training; replacement audit submission pending."
+}

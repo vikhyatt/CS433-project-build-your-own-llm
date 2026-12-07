@@ -1,5 +1,18 @@
 # Repository instructions for people and coding agents
 
+Clarification/correction,2026-12-07: the three next steps are (1) reasoning
+calculator diagnostic, (2) FULL training-only Python-contract audit including
+source-provided tests where available, and (3) one selection experiment designed
+from those findings. The original static contract-prep job5229947 is incomplete
+for (2); its predefined85%-token selector does not establish (3). Do not release
+selection job5229952 until full audit review and a new frozen rule/proof. After initial DNS failures, Kuma access recovered and job5229952 was confirmed
+PENDING/JobHeldUser with RunTime00:00:00. The hold is applied.
+Read experiments/studies/python_contract_audit_correction_20261207.md. The new
+read-only audit recipe is configs/experiments/20261207-vagrawal-python-contract-02-audit.json;
+no policy training, selection or generated targets. Preserve original v1 files,
+job evidence and all other authorized immutable jobs. No retrospective claim
+that a prematurely executed v1 selection was audit-driven.
+
 Latest user authorization,2026-12-07: execute the bounded reasoning/calculator
 diagnostic, training-only Python-contract audit plus one gated within-Magicoder
 selection SFT arm, and exactly three random-initialized pretraining mixtures.
