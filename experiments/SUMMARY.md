@@ -1,10 +1,13 @@
 # Shared experiment summary and comparison controls
 
-**7 December study authorized; preparing/submission gates pending.** Three PT token-share
-mixtures (30/28.57/41.43,30/55.71/14.29,20/45.71/34.29), unchanged controlSFT768;
-one audit/capacity-gated static-contract MagicoderSFT768 arm; read-only matched
-reasoning diagnostic. Reference unchanged, no new measurements yet. See
-[study plan](studies/reasoning_contract_mixtures_20261207.md).
+**7 December study submitted:** [launch receipt](launches/20261207-vagrawal-research-01.json). Smoke5229945 RUNNING;
+PT prep5229946, contract prep5229947 and reasoning audit5229948 depend on smoke.
+Candidates: more-code5229949, more-math5229950, both5229951, contractSFT5229952,
+all awaiting successful respective prep. Three PT token-share mixtures
+30/28.57/41.43,30/55.71/14.29,20/45.71/34.29 followed by unchanged controlSFT768;
+contract arm changes only within-Magicoder selection at fixed occupied shares.
+All estimated80.3869%B; reference unchanged; no quality results yet.
+[Study plan](studies/reasoning_contract_mixtures_20261207.md).
 
 Last reconciled: **2026-12-05 (Europe/Zurich)**. Owner: vagrawal. This is the
 current cross-study dashboard; [attempt index](index.md) retains failures,

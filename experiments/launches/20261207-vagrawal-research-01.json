@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "source_commit": "1d0583ae171fb779efe56b4e708954da218d4e61",
+  "recorded_at": "2026-12-07T21:53:01.094979+00:00",
+  "study": "configs/studies/20261207-reasoning-contract-mixtures-v1.json",
+  "account": "cs-433",
+  "partition": "l40s",
+  "qos": "academic",
+  "gpu_per_job": 1,
+  "environment": "/home/vagrawal/cs433-llm/environment/.venv",
+  "state_note": "Live sacct verified smoke RUNNING kl009; remaining7 PENDING Dependency. No quality outcomes yet. All8 account/partition/QOS checked.",
+  "jobs": {
+    "smoke": {
+      "job_id": 5229945,
+      "attempt_id": "20261207-vagrawal-research-01-smoke-a01",
+      "afterok": [],
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/20261207-vagrawal-research-01-smoke-a01",
+      "sbatch": "runs/kuma/train.sbatch"
+    },
+    "ptprep": {
+      "job_id": 5229946,
+      "attempt_id": "20261207-vagrawal-research-01-ptprep-a01",
+      "afterok": [
+        5229945
+      ],
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/20261207-vagrawal-research-01-ptprep-a01",
+      "sbatch": "runs/kuma/train.sbatch"
+    },
+    "contract-prep": {
+      "job_id": 5229947,
+      "attempt_id": "20261207-vagrawal-research-01-contractprep-a01",
+      "afterok": [
+        5229945
+      ],
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/20261207-vagrawal-research-01-contractprep-a01",
+      "sbatch": "runs/kuma/train.sbatch"
+    },
+    "reasoning": {
+      "job_id": 5229948,
+      "attempt_id": "20261207-vagrawal-research-01-reasoning-a01",
+      "afterok": [
+        5229945
+      ],
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/20261207-vagrawal-research-01-reasoning-a01",
+      "sbatch": "runs/kuma/train.sbatch"
+    },
+    "more_code": {
+      "job_id": 5229949,
+      "attempt_id": "20261207-vagrawal-more_code-01-data-a01",
+      "afterok": [
+        5229946
+      ],
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/20261207-vagrawal-more_code-01-data-a01",
+      "sbatch": "runs/kuma/research.sbatch"
+    },
+    "more_math": {
+      "job_id": 5229950,
+      "attempt_id": "20261207-vagrawal-more_math-01-data-a01",
+      "afterok": [
+        5229946
+      ],
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/20261207-vagrawal-more_math-01-data-a01",
+      "sbatch": "runs/kuma/research.sbatch"
+    },
+    "both": {
+      "job_id": 5229951,
+      "attempt_id": "20261207-vagrawal-both-01-data-a01",
+      "afterok": [
+        5229946
+      ],
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/20261207-vagrawal-both-01-data-a01",
+      "sbatch": "runs/kuma/research.sbatch"
+    },
+    "contract": {
+      "job_id": 5229952,
+      "attempt_id": "20261207-vagrawal-contract-01-sft-a01",
+      "afterok": [
+        5229947
+      ],
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/20261207-vagrawal-contract-01-sft-a01",
+      "sbatch": "runs/kuma/research.sbatch"
+    }
+  },
+  "wandb_smoke": "https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-experiments/runs/kv4w5qdf",
+  "local_checks": "43 relevant tests passed on macOS;12 also passed in pinned Kuma environment. Syntax, whitespace, expanded prep plans and budget checked. Native/protected hashes match reference. GPU smoke is running, not yet passed.",
+  "queue_semantics": "4 candidate designs + shared smoke +2 preparations +1 read-only reasoning diagnostic. Policy jobs have success dependencies and fail-closed admission. Contract arm may be canceled if enrichment/capacity gate fails; thresholds never relaxed.",
+  "pending": "Actual generated policy input-hash recipes are committed in private job clones after successful prep, before recorder execution. Retrieve these commits and compact records after attempts. Independent review pending."
+}
