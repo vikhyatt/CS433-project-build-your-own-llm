@@ -10,14 +10,14 @@ Old files and attempt IDs remain unchanged to preserve the record.
 
 Initial hold attempts failed DNS. Access subsequently recovered and `scontrol hold
 5229952` succeeded: live scheduler confirmed PENDING,Reason=JobHeldUser,RunTime0.
-Selection has performed no training. Keep it held pending full audit review and
+Selection has performed no training. Partial prep5229947 is also held. Keep both held pending full audit review and
 a new frozen rule/proof. Independently authorized reasoning and three PT mixture
 studies remain unchanged. Static preparation is partial read-only evidence.
 
 ## Complete read-only audit
 
 New recipe: `configs/experiments/20261207-vagrawal-python-contract-02-audit.json`.
-New attempt ID: `20261207-vagrawal-python-contract-02-audit-a01` (NOT submitted).
+New attempt ID: `20261207-vagrawal-python-contract-02-audit-a01` (submitted job5230058).
 One cs-433/l40s/academic GPU allocation,8CPUs,1hour; pinned environment and online
 W&B through existing `runs/kuma/train.sbatch`. Estimated0.05–0.3 allocated GPUhours;
 no model forwards, updates, new catalog builds or selection; model data_flops0.
@@ -56,3 +56,9 @@ useful pool, report that instead of weakening gates to force training.
 Local verification:4 new scope/signature/mutation/operation tests and3 existing
 December7 tests pass; syntax, recipe expansion and whitespace checks pass.
 Execution and source-test results remain pending; remote hold is confirmed.
+
+Submission: replacement5230058 from immutable commitbca9c15. Initial scheduler
+dependency on completed/retired smoke5229945 was rejected before a job existed.
+After verifying smoke executed status and archive receipt/index, submitted
+without that obsolete scheduler dependency. Pinned Kuma environment passed all4
+new tests. No source-test findings or policy selection decision yet.
