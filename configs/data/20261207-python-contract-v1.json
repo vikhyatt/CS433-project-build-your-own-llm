@@ -1,0 +1,10 @@
+{
+  "comment": "Whole original train conversations only; static evidence allowlist; no rewriting.",
+  "sft": {
+    "magicoder_contract_full": {
+      "registry": "magicoder",
+      "filter": "scripts.python_contract_study:keep_contract",
+      "data_flops": 0
+    }
+  }
+}

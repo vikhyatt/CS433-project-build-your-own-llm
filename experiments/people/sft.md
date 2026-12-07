@@ -1,5 +1,11 @@
 # SFT contributor summary
 
+**7 December study authorized; preparing/submission gates pending.** Three PT token-share
+mixtures (30/28.57/41.43,30/55.71/14.29,20/45.71/34.29), unchanged controlSFT768;
+one audit/capacity-gated static-contract MagicoderSFT768 arm; read-only matched
+reasoning diagnostic. Reference unchanged, no new measurements yet. See
+[study plan](../studies/reasoning_contract_mixtures_20261207.md).
+
 Current study completed: half-LR SFT28.7797% vs32.1548% control;all checks pass. Calculator audit complete. Python-contract audit deferred.
 
 Latest completed candidates: math50 **5.3520%**, hybrid50 **27.6328%**, both below32.1548% control. Requested hybrid500 diagnostic **30.8233%** (all638). [Reward-collapse investigation](../analysis/20261205-rl-collapse/report.md) records token accounting, visible-answer shortcuts and the completed read-only matched-prompt/sampler study. Original finals retained; independent scientific review pending.

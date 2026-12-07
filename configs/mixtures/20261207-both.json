@@ -1,0 +1,8 @@
+{
+  "comment": "Packed equal-cost pretraining positions; proportions are shares of pretraining tokens, not dataset fractions.",
+  "sources": {
+    "fineweb": 14,
+    "finemath": 32,
+    "codeparrot": 24
+  }
+}

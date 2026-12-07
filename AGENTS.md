@@ -1,5 +1,23 @@
 # Repository instructions for people and coding agents
 
+Latest user authorization,2026-12-07: execute the bounded reasoning/calculator
+diagnostic, training-only Python-contract audit plus one gated within-Magicoder
+selection SFT arm, and exactly three random-initialized pretraining mixtures.
+Read configs/studies/20261207-reasoning-contract-mixtures-v1.json and
+configs/studies/20261207-python-contract-v1.json plus the linked study plan.
+The user clarified FineWeb20-30% means share of PRETRAINING tokens. Pretraining
+remains5176 updates/~70%B, followed by unchanged coverage-first controlSFT768
+(~10.39%B, init_lr_frac0.8, inherited optimizer). The three integer PT mixtures
+are web/math/code21/20/29,21/39/10,14/32/24 (sum70). No new RL.
+Contract audit is no longer deferred for this study. Whole original training
+conversations only; audit enrichment/capacity and exact native packing gates
+precede its single policy arm. Reference remains fixed. Fresh provided smoke
+gates all work; use pinned environment, immutable clones, cs-433/l40s/academic,
+online W&B, final768 and full638 official evaluation. Generated input-hash-only
+recipe commits after preparation are allowed, provided every executable hash
+matches the successful smoke/preparation; no running checkout may change.
+
+
 Latest user authorization,2026-12-05: run exactly one SFT768 arm from the original
 40/20/10 pretraining base5176 model+optimizer, changing only `init_lr_frac`0.8→0.4.
 Read `configs/studies/20261205-sft-half-lr-calculator-v1.json` and

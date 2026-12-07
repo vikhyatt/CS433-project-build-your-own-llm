@@ -1,5 +1,11 @@
 # Shared experiment summary and comparison controls
 
+**7 December study authorized; preparing/submission gates pending.** Three PT token-share
+mixtures (30/28.57/41.43,30/55.71/14.29,20/45.71/34.29), unchanged controlSFT768;
+one audit/capacity-gated static-contract MagicoderSFT768 arm; read-only matched
+reasoning diagnostic. Reference unchanged, no new measurements yet. See
+[study plan](studies/reasoning_contract_mixtures_20261207.md).
+
 Last reconciled: **2026-12-05 (Europe/Zurich)**. Owner: vagrawal. This is the
 current cross-study dashboard; [attempt index](index.md) retains failures,
 smokes, preparation and chronological history. Detailed contributor accounts:

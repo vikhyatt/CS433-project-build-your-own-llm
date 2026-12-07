@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "track": "sft",
+  "control": "20261203-vagrawal-coverage768-01-sft-a01",
+  "hypothesis": "Train-only Magicoder/MBPP static contract audit; gated single whole-conversation selection arm, not a semantic correctness claim.",
+  "changes": [
+    "Within retained-length strata128/256/512/1025 and truncation strata, rank whole original Magicoder train conversations by maximum top-level function evidence: parameterized function, valued return, used parameter, plus explicitly requested def-name match. Stable row hash ties; retain at least85% of token mass in every stratum. Unknown is not wrong. Require >=2pp increase in strong-evidence fraction before policy training; no threshold tuning. Standard pipeline allowlist of original training rows excludes old heldout; no source text edits.",
+    "Fresh smoke, train-only static audit/evidence enrichment gate; standard pipeline; original heldout excluded; native packing/shares/capacity with max2 small/max1 large; final768; same original parent+optimizer, LR0.8."
+  ],
+  "selection_rule": "Preparation only; no model checkpoint selected. All three source/packing admissions must pass; all failures retained.",
+  "inputs": [
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/data/sft",
+      "destination": "data/sft",
+      "sha256": "d9c362e6971b3e25e731a55735984550941b73bd15fa0584039394f8f552b999",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/tokenizer",
+      "destination": "tokenizer",
+      "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/metrics/catalog_capacity.json",
+      "destination": "audit/catalog_capacity.json",
+      "sha256": "9d9396ff1c5f0b36f83f435b3e0704f53cd5c074fec0f2bb48b838f9ad5da583",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/metrics/coverage_allocation.json",
+      "destination": "audit/coverage_allocation.json",
+      "sha256": "0ce73846ee01817d9b3ed70675b3e756eef18c6a90001880400ff0930f72ce11",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-sftfollow-01-prep-a01/base/coverage/token_lengths.npz",
+      "destination": "coverage/token_lengths.npz",
+      "sha256": "a5e6d7fe5c151c3719da38c0417c3787bd2b43522c1951c4980480e922906d5e",
+      "producer_run": "20261203-vagrawal-sftfollow-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-sftfollow-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-02-prep-a01/base/task_data/ise-uiuc--Magicoder-OSS-Instruct-75K",
+      "destination": "task_data/ise-uiuc--Magicoder-OSS-Instruct-75K",
+      "sha256": "d24dc3c21603a143fb3ec2eef65eae62e081066d9def99d249732395857a879e",
+      "producer_run": "20261201-vagrawal-sftscale-02-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-sftscale-02-prep-a01"
+    }
+  ],
+  "stages": [
+    {
+      "name": "smoke-admission",
+      "module": "scripts.mixture_sweep",
+      "distributed": false,
+      "args": [
+        "smoke"
+      ]
+    },
+    {
+      "name": "training-only-contract-audit",
+      "module": "scripts.python_contract_study",
+      "distributed": false,
+      "args": [
+        "profile",
+        "--output={base_dir}/selection/profile.json"
+      ]
+    },
+    {
+      "name": "standard-pipeline",
+      "module": "scripts.prepare_data",
+      "distributed": false,
+      "args": [
+        "--config=configs/data/20261207-python-contract-v1.json",
+        "--num-workers=8"
+      ]
+    },
+    {
+      "name": "native-packing-admission",
+      "module": "scripts.python_contract_study",
+      "distributed": false,
+      "args": [
+        "resolve",
+        "--output={run_dir}/metrics/selection_allocation.json"
+      ]
+    }
+  ]
+}

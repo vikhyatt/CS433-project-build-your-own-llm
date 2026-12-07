@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "control": "20261203-vagrawal-coverage768-01-sft-a01",
+  "parent": "20261201-vagrawal-webmathcode-01-data-a02",
+  "parent_step": 5176,
+  "sft_steps": 768,
+  "smoke_id": "20261207-vagrawal-research-01-smoke-a01",
+  "smoke_recipe": "configs/experiments/20261207-vagrawal-research-01-smoke.json",
+  "pt_prep_id": "20261207-vagrawal-research-01-ptprep-a01",
+  "pt_prep_recipe": "configs/experiments/20261207-vagrawal-research-01-ptprep.json",
+  "plan": "configs/plans/20261207-control768.json",
+  "selection_rule": "Predeclared final SFT768 for each candidate; unchanged full638 official/default evaluation. No retrospective intermediate promotion.",
+  "mixtures": {
+    "more_code": {
+      "fineweb": 21,
+      "finemath": 20,
+      "codeparrot": 29
+    },
+    "more_math": {
+      "fineweb": 21,
+      "finemath": 39,
+      "codeparrot": 10
+    },
+    "both": {
+      "fineweb": 14,
+      "finemath": 32,
+      "codeparrot": 24
+    }
+  },
+  "hypotheses": {
+    "more_code": "Replace general-web compute with code at fixed math exposure; assess Python transfer under identical coverage-first SFT.",
+    "more_math": "Replace general-web compute with mathematics at fixed code exposure; test mathematical modeling transfer under identical SFT.",
+    "both": "Reduce general-web to20% of pretraining tokens and distribute saved exposure across math/code; test combined domain emphasis."
+  },
+  "pt_changes": [
+    "Only pretraining source weights change against original40/20/10 parent. Same full allowed catalog pools, fixed tokenizer, random initialization,5176 updates, architecture, optimizer/batches/context/LR schedule.",
+    "Unchanged coverage-first SFT768 procedure and source identities; model/optimizer parent bytes necessarily differ due treatment. Same official full638 evaluation.",
+    "Unique coverage first: FineWeb/FineMath first pass only. CodeParrot may traverse all ten allowed files at most three times, only after full eligible catalog pass. Native cropping discards tails; raw document/token totals are not consumed unique-token coverage.",
+    "Fresh smoke and capacity proof gate policy updates. Shared exact current-observer SFT768 replay; consumed source compute and final lineage/runtime audited."
+  ],
+  "budget": {
+    "budget_flops": 3e+18,
+    "pretrain_flops": 2.100013061124391e+18,
+    "sft_flops": 3.115939008778076e+17,
+    "rl_flops": 0.0,
+    "total_flops": 2.4116069620021985e+18,
+    "fraction_of_budget": 0.8038689873340662,
+    "within_budget": true,
+    "data_flops": 0.0
+  },
+  "estimated_allocated_gpu_hours": {
+    "smoke": [
+      0.08,
+      0.25
+    ],
+    "shared_ptprep": [
+      0.5,
+      2.5
+    ],
+    "contractprep": [
+      0.25,
+      1.5
+    ],
+    "reasoning_audit": [
+      0.15,
+      0.8
+    ],
+    "each_pt_plus_sft": [
+      3,
+      7
+    ],
+    "contract_sft": [
+      0.8,
+      1.5
+    ]
+  },
+  "incremental_policy_flops": 7546414786884403200,
+  "exploration_usage": "Cohort incremental estimate counts shared original parent once only in existing exploration ledger; lifetime GPU hours unknown. Smoke/diagnostics separate, data_flops=0 (static selection).",
+  "reasoning_models": {
+    "control": {
+      "directory": "models/control",
+      "run_id": "20261203-vagrawal-coverage768-01-sft-a01"
+    },
+    "half_lr": {
+      "directory": "models/half_lr",
+      "run_id": "20261205-vagrawal-half-lr-01-sft-a01"
+    }
+  }
+}
