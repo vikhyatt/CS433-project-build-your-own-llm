@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "track": "sft",
+  "control": "20261203-vagrawal-coverage768-01-sft-a01",
+  "hypothesis": "Distinguish autonomous reasoning/expression construction from supplied-expression copying using matched first-call likelihood and oracle-prefix generation.",
+  "changes": [
+    "Read-only control/halfLR768. Internal GSM heldout only; selected eligibility before model outcomes. No policy updates, official prompt changes or new training text."
+  ],
+  "selection_rule": "No candidate or promotion. Same eligible cohort in all conditions; oracle-prefix diagnostic only.",
+  "inputs": [
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/data/sft",
+      "destination": "data/sft",
+      "sha256": "d9c362e6971b3e25e731a55735984550941b73bd15fa0584039394f8f552b999",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/tokenizer",
+      "destination": "tokenizer",
+      "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage768-01-sft-a01/base/chatsft_checkpoints/20261203-vagrawal-coverage768-01-sft-a01/meta_000768.json",
+      "destination": "models/control/meta_000768.json",
+      "sha256": "31bb2154b701e53e1b6a4d3ab1d1cfe6b5a4a1fa7f947670ce30364b578406e1",
+      "producer_run": "20261203-vagrawal-coverage768-01-sft-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage768-01-sft-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage768-01-sft-a01/base/chatsft_checkpoints/20261203-vagrawal-coverage768-01-sft-a01/model_000768.pt",
+      "destination": "models/control/model_000768.pt",
+      "sha256": "369eb9e06b019da3dc43f66d2a4f7b07a9967f85ed1834249e8c4dd010d392e1",
+      "producer_run": "20261203-vagrawal-coverage768-01-sft-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage768-01-sft-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-half-lr-01-sft-a01/base/chatsft_checkpoints/20261205-vagrawal-half-lr-01-sft-a01/meta_000768.json",
+      "destination": "models/half_lr/meta_000768.json",
+      "sha256": "2103dca27f5e633682755317f111b49b5b3092955da8db22839153b21c9c9a35",
+      "producer_run": "20261205-vagrawal-half-lr-01-sft-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-half-lr-01-sft-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-half-lr-01-sft-a01/base/chatsft_checkpoints/20261205-vagrawal-half-lr-01-sft-a01/model_000768.pt",
+      "destination": "models/half_lr/model_000768.pt",
+      "sha256": "bd2f12ce8297cd15dbac7861681a9ab7a4227724240016a9d5c011a4c0fff17a",
+      "producer_run": "20261205-vagrawal-half-lr-01-sft-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-half-lr-01-sft-a01"
+    }
+  ],
+  "stages": [
+    {
+      "name": "smoke-admission",
+      "module": "scripts.mixture_sweep",
+      "distributed": false,
+      "args": [
+        "smoke"
+      ]
+    },
+    {
+      "name": "matched-reasoning-audit",
+      "module": "scripts.reasoning_audit",
+      "distributed": false,
+      "args": [
+        "--run-dir={run_dir}"
+      ]
+    }
+  ]
+}

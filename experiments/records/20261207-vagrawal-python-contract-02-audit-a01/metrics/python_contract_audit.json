@@ -1,0 +1,50 @@
+{
+  "sources": {
+    "magicoder_full": {
+      "counts": {
+        "rows": 37784,
+        "fits_context": 34040,
+        "assistant_truncated": 3633,
+        "signature_match": 10748,
+        "parse_parsed": 36467,
+        "unknown": 37784,
+        "signature_unknown": 25797,
+        "signature_mismatch": 1239,
+        "parse_unknown": 1317
+      },
+      "operation_rows": {
+        "indexing": 16318,
+        "counting": 5220,
+        "type_conversion": 5240,
+        "aggregation": 2352,
+        "ordering": 1731,
+        "filtering": 1463
+      },
+      "source_test_failure_examples": []
+    },
+    "mbpp_full": {
+      "counts": {
+        "rows": 446,
+        "fits_context": 446,
+        "assistant_truncated": 0,
+        "signature_unknown": 446,
+        "parse_parsed": 446,
+        "source_tests_pass": 446
+      },
+      "operation_rows": {
+        "counting": 80,
+        "indexing": 155,
+        "type_conversion": 100,
+        "aggregation": 65,
+        "filtering": 28,
+        "ordering": 62
+      },
+      "source_test_failure_examples": []
+    }
+  },
+  "raw_sha256": "e56dfd48d851a6c9fa8b2aedbeda1f81662da000b172135634a7aa032cc6e215",
+  "policy_updates": 0,
+  "selected_rows": 0,
+  "selection_decision": "DEFERRED: inspect audit and source examples before freezing one candidate. No automatic eligibility threshold or allowlist.",
+  "limits": "Original training rows only, original heldouts never audited as training candidates. Source tests are finite evidence, not universal correctness. Mutation observations are direct syntax proxies, not alias analysis or an inferred desired mutation contract. Ambiguous prose/signatures, dynamic names, external dependencies and missing tests remain unknown and never automatically reject rows. No source text edits, target generation, validation-derived selection or policy training."
+}

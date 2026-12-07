@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "track": "sft",
+  "control": "20261203-vagrawal-coverage768-01-sft-a01",
+  "hypothesis": "Prove three new pretraining mixtures have unique web/math capacity and declared full-catalog code-repeat bound; exact unchanged SFT replay.",
+  "changes": [
+    "Only pretraining source weights change against original40/20/10 parent. Same full allowed catalog pools, fixed tokenizer, random initialization,5176 updates, architecture, optimizer/batches/context/LR schedule.",
+    "Unchanged coverage-first SFT768 procedure and source identities; model/optimizer parent bytes necessarily differ due treatment. Same official full638 evaluation.",
+    "Unique coverage first: FineWeb/FineMath first pass only. CodeParrot may traverse all ten allowed files at most three times, only after full eligible catalog pass. Native cropping discards tails; raw document/token totals are not consumed unique-token coverage.",
+    "Fresh smoke and capacity proof gate policy updates. Shared exact current-observer SFT768 replay; consumed source compute and final lineage/runtime audited."
+  ],
+  "selection_rule": "Preparation only; no model checkpoint selected. All three source/packing admissions must pass; all failures retained.",
+  "inputs": [
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/data/sft",
+      "destination": "data/sft",
+      "sha256": "d9c362e6971b3e25e731a55735984550941b73bd15fa0584039394f8f552b999",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/tokenizer",
+      "destination": "tokenizer",
+      "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/metrics/catalog_capacity.json",
+      "destination": "audit/catalog_capacity.json",
+      "sha256": "9d9396ff1c5f0b36f83f435b3e0704f53cd5c074fec0f2bb48b838f9ad5da583",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/metrics/coverage_allocation.json",
+      "destination": "audit/coverage_allocation.json",
+      "sha256": "0ce73846ee01817d9b3ed70675b3e756eef18c6a90001880400ff0930f72ce11",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02/base/data/fineweb",
+      "destination": "data/fineweb",
+      "sha256": "e8e62521ec735a70858ec29717ee6fd7a00ca09581fd0f08e0cdcfd48845b5b1",
+      "producer_run": "20261201-vagrawal-mixprep-01-prep-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02/base/data/finemath",
+      "destination": "data/finemath",
+      "sha256": "aa070b70971179fa49cc47acaa18864194c4737dcea8f56c322868685debaf96",
+      "producer_run": "20261201-vagrawal-mixprep-01-prep-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02/base/data/codeparrot",
+      "destination": "data/codeparrot",
+      "sha256": "fed5753f7e3580cd5c7c6e49a207bcfa456035a51ceae7cbdc8fd6743646a1b3",
+      "producer_run": "20261201-vagrawal-mixprep-01-prep-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02"
+    }
+  ],
+  "stages": [
+    {
+      "name": "smoke-admission",
+      "module": "scripts.mixture_sweep",
+      "distributed": false,
+      "args": [
+        "smoke"
+      ]
+    },
+    {
+      "name": "control-packing",
+      "module": "scripts.mixture_sweep",
+      "distributed": false,
+      "args": [
+        "packing",
+        "--output={run_dir}/metrics/control_packing.json"
+      ]
+    },
+    {
+      "name": "pretraining-capacity",
+      "module": "scripts.mixture_sweep",
+      "distributed": false,
+      "args": [
+        "capacity",
+        "--output={run_dir}/metrics/capacity.json"
+      ]
+    }
+  ]
+}

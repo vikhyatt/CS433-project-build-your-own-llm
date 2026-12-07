@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "id": "20261207-vagrawal-python-contract-02-audit-a01",
+  "recipe": {
+    "version": 1,
+    "owner": "vagrawal",
+    "track": "sft",
+    "control": "20261203-vagrawal-coverage768-01-sft-a01",
+    "hypothesis": "Complete training-only Python-contract audit before designing any selection rule. No training or automatic rejection.",
+    "changes": [
+      "Read-only original Magicoder/MBPP training conversations; permitted raw MBPP train/prompt/validation cache matched by canonical whole-conversation identity, never test IDs11-510.",
+      "Inspect explicit signatures, local arguments/returns/mutation proxies, source-provided MBPP tests, operation coverage, dependencies, exact context fit. Ambiguity remains unknown. No allowlist, selected-source preparation or policy updates."
+    ],
+    "selection_rule": "Audit only. Selection experiment design deferred until evidence review; do not release job5229952 based on this audit without a new frozen data rule and admission.",
+    "inputs": [
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/data/sft",
+        "destination": "data/sft",
+        "sha256": "d9c362e6971b3e25e731a55735984550941b73bd15fa0584039394f8f552b999",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/tokenizer",
+        "destination": "tokenizer",
+        "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/metrics/catalog_capacity.json",
+        "destination": "audit/catalog_capacity.json",
+        "sha256": "9d9396ff1c5f0b36f83f435b3e0704f53cd5c074fec0f2bb48b838f9ad5da583",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/task_data/google-research-datasets--mbpp",
+        "destination": "task_data/google-research-datasets--mbpp",
+        "sha256": "788390a8d822d066f2c4e49af1bbc63e9e9cdcd595a254fc5d037a4b26f72f1e",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      }
+    ],
+    "stages": [
+      {
+        "name": "complete-python-contract-audit",
+        "module": "scripts.python_contract_study",
+        "distributed": false,
+        "args": [
+          "audit",
+          "--run-dir={run_dir}"
+        ]
+      }
+    ]
+  },
+  "commands": [
+    {
+      "name": "complete-python-contract-audit",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.python_contract_study",
+        "audit",
+        "--run-dir=/scratch/vagrawal/cs433-llm/attempts/20261207-vagrawal-python-contract-02-audit-a01"
+      ]
+    }
+  ],
+  "commit": "bca9c15fa9696b2fc23b5df3e130df0c6d163bc0",
+  "started_at": "2026-12-07T22:17:55+00:00",
+  "status": "executed",
+  "python": "3.10.21 (main, Sep 29 2026, 14:59:52) [Clang 22.1.3 ]",
+  "executable": "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+  "platform": "Linux-5.14.0-427.42.1.el9_4.x86_64-x86_64-with-glibc2.34",
+  "host": "kl003",
+  "nproc": 1,
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "WANDB_MODE": "online",
+    "WANDB_RUN_GROUP": "20261207-vagrawal-python-contract-02-audit-a01",
+    "WANDB_DIR": "/home/vagrawal/cs433-llm/telemetry/20261207-vagrawal-python-contract-02-audit-a01",
+    "SLURM_JOB_ID": "5230058",
+    "SLURM_JOB_NODELIST": "kl003",
+    "SLURM_JOB_ACCOUNT": "cs-433",
+    "SLURM_JOB_PARTITION": "l40s",
+    "SLURM_CPUS_PER_TASK": "8",
+    "SLURM_JOB_QOS": "academic",
+    "PYTHONUNBUFFERED": "1",
+    "HF_HOME": "/scratch/vagrawal/cs433-llm/cache/huggingface",
+    "UV_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/uv",
+    "UV_PROJECT_ENVIRONMENT": "/home/vagrawal/cs433-llm/environment/.venv",
+    "KUMA_HOME_ROOT": "/home/vagrawal/cs433-llm",
+    "KUMA_RUN_ROOT": "/scratch/vagrawal/cs433-llm",
+    "KUMA_ARCHIVE_ROOT": "/scratch/vagrawal/cs433-llm/archives",
+    "KUMA_ARCHIVE_POLICY": "scratch",
+    "KUMA_QUOTA_SNAPSHOT": "/home/vagrawal/cs433-llm/storage/home-quota.json",
+    "TORCHINDUCTOR_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/torchinductor",
+    "TRITON_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/triton",
+    "CUDA_CACHE_PATH": "/scratch/vagrawal/cs433-llm/cache/cuda",
+    "XDG_CACHE_HOME": "/scratch/vagrawal/cs433-llm/cache/xdg",
+    "WANDB_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/wandb",
+    "WANDB_DATA_DIR": "/scratch/vagrawal/cs433-llm/cache/wandb-data",
+    "TMPDIR": "/scratch/vagrawal/cs433-llm/tmp",
+    "UV_LINK_MODE": "copy"
+  },
+  "base_dir": "/scratch/vagrawal/cs433-llm/attempts/20261207-vagrawal-python-contract-02-audit-a01/base",
+  "stages": [
+    {
+      "name": "complete-python-contract-audit",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.python_contract_study",
+        "audit",
+        "--run-dir=/scratch/vagrawal/cs433-llm/attempts/20261207-vagrawal-python-contract-02-audit-a01"
+      ],
+      "started_at": "2026-12-07T22:18:20+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T22:19:23+00:00",
+      "seconds": 63.46005199337378
+    }
+  ],
+  "finished_at": "2026-12-07T22:19:24+00:00"
+}

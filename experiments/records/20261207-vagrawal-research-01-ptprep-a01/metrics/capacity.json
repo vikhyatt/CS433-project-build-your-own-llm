@@ -1,0 +1,53 @@
+{
+  "sources": {
+    "fineweb": {
+      "method": "Recorded original first-pass consumed positions",
+      "verified_positions": 1550694400,
+      "required_positions": 814114407,
+      "max_epochs": 1,
+      "fingerprint": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98"
+    },
+    "finemath": {
+      "method": "Native best-fit/crop length replay",
+      "verified_positions": 1512451072,
+      "required_positions": 1511926755,
+      "source_epochs_read": {
+        "1": {
+          "documents": 2046208,
+          "encoded_tokens": 3391790099
+        }
+      },
+      "max_epochs": 1,
+      "first_repeat_reader_output_row": null,
+      "unique_catalog_rows": 3347730,
+      "fingerprint": "0e656ab4c196cc669cd9a791e7b58a0177ccc696edaa6480d24e6768b1b16651"
+    },
+    "codeparrot": {
+      "method": "Native best-fit/crop length replay",
+      "verified_positions": 1124777984,
+      "required_positions": 1124253228,
+      "source_epochs_read": {
+        "1": {
+          "documents": 470278,
+          "encoded_tokens": 2381840672
+        },
+        "2": {
+          "documents": 470278,
+          "encoded_tokens": 2381840672
+        },
+        "3": {
+          "documents": 320064,
+          "encoded_tokens": 1614846890
+        }
+      },
+      "max_epochs": 3,
+      "first_repeat_reader_output_row": 409139,
+      "unique_catalog_rows": 470278,
+      "fingerprint": "00fd9e700dc9febca5f55e59443b9e0109060ecc443e847066887c8254e02372"
+    }
+  },
+  "tokenizer_sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+  "source_sha256": "c37308cda7d4cece411e299cc75eed20c132147910883be61c87d9acc34c1a57",
+  "loader_sha256": "9a354a55a13318b154ed0de49d4307aa0cae3b93f7d2680b996194219a00945d",
+  "limits": "Length-only admission, not quality. Reader epochs include buffered tail/prefetch. Code repeats only after full ten-file traversal, at most three passes; web/math first pass. Consumed source allocation is audited separately."
+}

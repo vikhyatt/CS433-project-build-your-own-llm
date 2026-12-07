@@ -1,5 +1,18 @@
 # Data contributor summary
 
+**8 December live check:** smoke5229945, capacity/packing5229946, reasoning5229948
+and complete contract audit5230058 COMPLETED/0:0, all recorder stages pass.
+More-code5229949 and more-math5229950 RUNNING pretraining; both5229951 waits
+Priority. Partial prep5229947 and premature selection5229952 remain JobHeldUser.
+No new official candidate scores. All446 MBPP references pass source tests;
+3633/37784 Magicoder assistant targets truncate. Reasoning audit eligible140/373;
+inside-call copying is much easier than first introduction, but supplied-prefix
+generation scores are worse and require raw-trace review. No causal/promotion
+claim or automatic selector. Independent review pending.
+[Status snapshot](../analysis/20261208-study-status.json);
+[reasoning evidence](../records/20261207-vagrawal-research-01-reasoning-a01/review.md);
+[contract evidence](../records/20261207-vagrawal-python-contract-02-audit-a01/review.md).
+
 **Audit-first correction:** [details](../studies/python_contract_audit_correction_20261207.md). Python-contract prep5229947
 is partial; predefined selector5229952 requires a hold pending complete audit
 and a justified frozen design. Hold CONFIRMED: PENDING/JobHeldUser, zero runtime.

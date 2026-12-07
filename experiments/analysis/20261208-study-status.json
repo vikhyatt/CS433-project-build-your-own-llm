@@ -1,0 +1,26 @@
+{
+  "completed": {
+    "smoke": 5229945,
+    "capacity_and_packing": 5229946,
+    "reasoning": 5229948,
+    "python_contract_audit": 5230058
+  },
+  "running": {
+    "more_code": 5229949,
+    "more_math": 5229950
+  },
+  "pending_priority": {
+    "both": 5229951
+  },
+  "held": {
+    "partial_contract_prep": 5229947,
+    "premature_selection": 5229952
+  },
+  "latest_observed_training_steps": {
+    "more_code": 23,
+    "more_math": 22
+  },
+  "new_official_candidate_scores": null,
+  "reference_unchanged": true,
+  "review_status": "Executed audits; independent review pending; raw generation/source-signature followup needed before selection."
+}

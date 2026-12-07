@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "id": "20261207-vagrawal-research-01-reasoning-a01",
+  "recipe": {
+    "version": 1,
+    "owner": "vagrawal",
+    "track": "sft",
+    "control": "20261203-vagrawal-coverage768-01-sft-a01",
+    "hypothesis": "Distinguish autonomous reasoning/expression construction from supplied-expression copying using matched first-call likelihood and oracle-prefix generation.",
+    "changes": [
+      "Read-only control/halfLR768. Internal GSM heldout only; selected eligibility before model outcomes. No policy updates, official prompt changes or new training text."
+    ],
+    "selection_rule": "No candidate or promotion. Same eligible cohort in all conditions; oracle-prefix diagnostic only.",
+    "inputs": [
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/data/sft",
+        "destination": "data/sft",
+        "sha256": "d9c362e6971b3e25e731a55735984550941b73bd15fa0584039394f8f552b999",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/tokenizer",
+        "destination": "tokenizer",
+        "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage768-01-sft-a01/base/chatsft_checkpoints/20261203-vagrawal-coverage768-01-sft-a01/meta_000768.json",
+        "destination": "models/control/meta_000768.json",
+        "sha256": "31bb2154b701e53e1b6a4d3ab1d1cfe6b5a4a1fa7f947670ce30364b578406e1",
+        "producer_run": "20261203-vagrawal-coverage768-01-sft-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage768-01-sft-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage768-01-sft-a01/base/chatsft_checkpoints/20261203-vagrawal-coverage768-01-sft-a01/model_000768.pt",
+        "destination": "models/control/model_000768.pt",
+        "sha256": "369eb9e06b019da3dc43f66d2a4f7b07a9967f85ed1834249e8c4dd010d392e1",
+        "producer_run": "20261203-vagrawal-coverage768-01-sft-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage768-01-sft-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-half-lr-01-sft-a01/base/chatsft_checkpoints/20261205-vagrawal-half-lr-01-sft-a01/meta_000768.json",
+        "destination": "models/half_lr/meta_000768.json",
+        "sha256": "2103dca27f5e633682755317f111b49b5b3092955da8db22839153b21c9c9a35",
+        "producer_run": "20261205-vagrawal-half-lr-01-sft-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-half-lr-01-sft-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-half-lr-01-sft-a01/base/chatsft_checkpoints/20261205-vagrawal-half-lr-01-sft-a01/model_000768.pt",
+        "destination": "models/half_lr/model_000768.pt",
+        "sha256": "bd2f12ce8297cd15dbac7861681a9ab7a4227724240016a9d5c011a4c0fff17a",
+        "producer_run": "20261205-vagrawal-half-lr-01-sft-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-half-lr-01-sft-a01"
+      }
+    ],
+    "stages": [
+      {
+        "name": "smoke-admission",
+        "module": "scripts.mixture_sweep",
+        "distributed": false,
+        "args": [
+          "smoke"
+        ]
+      },
+      {
+        "name": "matched-reasoning-audit",
+        "module": "scripts.reasoning_audit",
+        "distributed": false,
+        "args": [
+          "--run-dir={run_dir}"
+        ]
+      }
+    ]
+  },
+  "commands": [
+    {
+      "name": "smoke-admission",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.mixture_sweep",
+        "smoke"
+      ]
+    },
+    {
+      "name": "matched-reasoning-audit",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.reasoning_audit",
+        "--run-dir=/scratch/vagrawal/cs433-llm/attempts/20261207-vagrawal-research-01-reasoning-a01"
+      ]
+    }
+  ],
+  "commit": "1d0583ae171fb779efe56b4e708954da218d4e61",
+  "started_at": "2026-12-07T22:17:55+00:00",
+  "status": "executed",
+  "python": "3.10.21 (main, Sep 29 2026, 14:59:52) [Clang 22.1.3 ]",
+  "executable": "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+  "platform": "Linux-5.14.0-427.42.1.el9_4.x86_64-x86_64-with-glibc2.34",
+  "host": "kl011",
+  "nproc": 1,
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "WANDB_MODE": "online",
+    "WANDB_RUN_GROUP": "20261207-vagrawal-research-01-reasoning-a01",
+    "WANDB_DIR": "/home/vagrawal/cs433-llm/telemetry/20261207-vagrawal-research-01-reasoning-a01",
+    "SLURM_JOB_ID": "5229948",
+    "SLURM_JOB_NODELIST": "kl011",
+    "SLURM_JOB_ACCOUNT": "cs-433",
+    "SLURM_JOB_PARTITION": "l40s",
+    "SLURM_CPUS_PER_TASK": "8",
+    "SLURM_JOB_QOS": "academic",
+    "PYTHONUNBUFFERED": "1",
+    "HF_HOME": "/scratch/vagrawal/cs433-llm/cache/huggingface",
+    "UV_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/uv",
+    "UV_PROJECT_ENVIRONMENT": "/home/vagrawal/cs433-llm/environment/.venv",
+    "KUMA_HOME_ROOT": "/home/vagrawal/cs433-llm",
+    "KUMA_RUN_ROOT": "/scratch/vagrawal/cs433-llm",
+    "KUMA_ARCHIVE_ROOT": "/scratch/vagrawal/cs433-llm/archives",
+    "KUMA_ARCHIVE_POLICY": "scratch",
+    "KUMA_QUOTA_SNAPSHOT": "/home/vagrawal/cs433-llm/storage/home-quota.json",
+    "TORCHINDUCTOR_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/torchinductor",
+    "TRITON_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/triton",
+    "CUDA_CACHE_PATH": "/scratch/vagrawal/cs433-llm/cache/cuda",
+    "XDG_CACHE_HOME": "/scratch/vagrawal/cs433-llm/cache/xdg",
+    "WANDB_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/wandb",
+    "WANDB_DATA_DIR": "/scratch/vagrawal/cs433-llm/cache/wandb-data",
+    "TMPDIR": "/scratch/vagrawal/cs433-llm/tmp",
+    "UV_LINK_MODE": "copy"
+  },
+  "base_dir": "/scratch/vagrawal/cs433-llm/attempts/20261207-vagrawal-research-01-reasoning-a01/base",
+  "stages": [
+    {
+      "name": "smoke-admission",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.mixture_sweep",
+        "smoke"
+      ],
+      "started_at": "2026-12-07T22:18:26+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T22:18:26+00:00",
+      "seconds": 0.6080775009468198
+    },
+    {
+      "name": "matched-reasoning-audit",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.reasoning_audit",
+        "--run-dir=/scratch/vagrawal/cs433-llm/attempts/20261207-vagrawal-research-01-reasoning-a01"
+      ],
+      "started_at": "2026-12-07T22:18:26+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T22:19:22+00:00",
+      "seconds": 56.12363973003812
+    }
+  ],
+  "finished_at": "2026-12-07T22:19:23+00:00"
+}
