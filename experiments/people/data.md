@@ -2,8 +2,8 @@
 
 **8 December live check:** smoke5229945, capacity/packing5229946, reasoning5229948
 and complete contract audit5230058 COMPLETED/0:0, all recorder stages pass.
-More-code5229949 and more-math5229950 RUNNING pretraining; both5229951 waits
-Priority. Partial prep5229947 and premature selection5229952 remain JobHeldUser.
+All three mixture jobs now RUNNING: more-code5229949 at64/5176,
+more-math5229950 at63/5176; both5229951 initializing. Partial prep5229947 and premature selection5229952 remain JobHeldUser.
 No new official candidate scores. All446 MBPP references pass source tests;
 3633/37784 Magicoder assistant targets truncate. Reasoning audit eligible140/373;
 inside-call copying is much easier than first introduction, but supplied-prefix

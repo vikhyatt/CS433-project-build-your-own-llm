@@ -7,20 +7,20 @@
   },
   "running": {
     "more_code": 5229949,
-    "more_math": 5229950
-  },
-  "pending_priority": {
+    "more_math": 5229950,
     "both": 5229951
   },
+  "pending_priority": {},
   "held": {
     "partial_contract_prep": 5229947,
     "premature_selection": 5229952
   },
   "latest_observed_training_steps": {
-    "more_code": 23,
-    "more_math": 22
+    "more_code": 64,
+    "more_math": 63
   },
   "new_official_candidate_scores": null,
   "reference_unchanged": true,
-  "review_status": "Executed audits; independent review pending; raw generation/source-signature followup needed before selection."
+  "review_status": "Executed audits; independent review pending; raw generation/source-signature followup needed before selection.",
+  "both_stage": "Scheduler running; initializing, no pretraining step observed yet"
 }
