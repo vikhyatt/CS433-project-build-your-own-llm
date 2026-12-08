@@ -1,5 +1,7 @@
 # Live pretraining-loss comparison — 8 December 2026
 
+Later snapshot: [matched4750 comparison](20261208-codecap-losses-late.md).
+
 Read-only snapshot captured 2026-12-08 14:25:29 CET. No new model forward passes, optimizer steps,
 policy training, prompts or official evaluation changes. Current live curves are
 prefixes, not completed sealed logs; their captured byte lengths/SHA256 are in

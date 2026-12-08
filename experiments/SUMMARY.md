@@ -1,5 +1,11 @@
 # Shared experiment summary and comparison controls
 
+**Late live loss update,4750:** [curves/table/limits](analysis/20261208-codecap-losses-late.md).
+Current70 trainEMA1.6838/BPB0.8543,75 trainEMA1.6772/BPB0.8490; earlier combined
+1.6354/0.8576. Recent-window training means also higher for current models; own
+validation continues down. Small mixed-BPB differences are not common-data quality
+gains or official task results. Source mix/repetition and LR progress differ.
+
 **Live loss comparison at native2250:** [curves and limits](analysis/20261208-codecap-losses.md).
 Current70 CE1.8823/BPB0.9595; current75 CE1.9263/BPB0.9518; old combined
 CE1.9017/BPB0.9648. Own-mixture validation continues improving. Mixed validation

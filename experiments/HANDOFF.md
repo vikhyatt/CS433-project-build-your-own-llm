@@ -415,7 +415,8 @@ Detailed analyses:
 
 ## Live training-curve comparison
 
-[Matched pretraining-loss curves and limitations](analysis/20261208-codecap-losses.md)
+[Initial2250 curves](analysis/20261208-codecap-losses.md) and
+[late4750 comparison](analysis/20261208-codecap-losses-late.md)
 compare all main PT mixtures through native step2250. Current70/current75 track
 the earlier combined training curve and their own validation BPB keeps improving.
 The validation mixture changes with each PT recipe; these raw curves are not a
