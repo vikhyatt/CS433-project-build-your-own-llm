@@ -88,7 +88,7 @@ def main():
         result=capture(a.root)
         if a.output=='-':print(json.dumps(result))
         else:
-            with Path(a.output).open('x') as f:json.dump(result,f,indent=2);f.write('\n')
+            with Path(a.output).open('x') as f:json.dump(result,f,separators=(',',':'));f.write('\n')
     else:plot(json.loads(Path(a.snapshot).read_text()),a.output)
 
 if __name__=='__main__':main()
