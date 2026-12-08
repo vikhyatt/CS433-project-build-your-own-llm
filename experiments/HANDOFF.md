@@ -413,6 +413,15 @@ Detailed analyses:
 [half-LR comparison](analysis/20261205-half-lr-result.json),
 [latest mixtures and audits](analysis/20261208-mixture-results.md).
 
+## Live training-curve comparison
+
+[Matched pretraining-loss curves and limitations](analysis/20261208-codecap-losses.md)
+compare all main PT mixtures through native step2250. Current70/current75 track
+the earlier combined training curve and their own validation BPB keeps improving.
+The validation mixture changes with each PT recipe; these raw curves are not a
+common-data quality ranking. Training CE is a last-microbatch EMA in nats/token;
+validation is bits/byte. No new official candidate score or reference promotion.
+
 ## Active and deliberately held work
 
 Latest scheduler recovery: smoke5233393 completed. Preparation5233394 passed all

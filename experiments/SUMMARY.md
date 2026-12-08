@@ -1,5 +1,12 @@
 # Shared experiment summary and comparison controls
 
+**Live loss comparison at native2250:** [curves and limits](analysis/20261208-codecap-losses.md).
+Current70 CE1.8823/BPB0.9595; current75 CE1.9263/BPB0.9518; old combined
+CE1.9017/BPB0.9648. Own-mixture validation continues improving. Mixed validation
+is not a fixed benchmark; source composition and LR-horizon progress differ.
+Training CE is a last-microbatch EMA, validation is bits/byte; no direct gap or
+quality ranking. No new policy/evaluation result or checkpoint promotion.
+
 **Code-cap scheduling recovery:** [receipt](launches/20261208-codecap-scheduler-recovery.json).
 Preparation5233394 passed all scientific stages and archive/export checks, then
 failed on supplemental W&B artifact-upload timeout. Initial model submissions
