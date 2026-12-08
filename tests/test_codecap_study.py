@@ -13,6 +13,14 @@ class FakeTokenizer:
         return [range(1025) for _ in texts]
 
 class CodeCapTests(unittest.TestCase):
+    def setUp(self):
+        from scripts.codecap_study import shared
+        self.previous_spec=shared.SPEC
+
+    def tearDown(self):
+        from scripts.codecap_study import shared
+        shared.SPEC=self.previous_spec
+
     def test_fixed_quotas_only_math_increases(self):
         d=quotas(800000);a,b=d['budget70'],d['budget75']
         self.assertEqual(a['source_weights']['codeparrot'],b['source_weights']['codeparrot'])
