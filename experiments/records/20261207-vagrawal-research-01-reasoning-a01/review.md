@@ -11,3 +11,9 @@ Read-only matched control768/halfLR768 diagnostic completed on140 of373 internal
 No candidate selected by this diagnostic record. Full source, lock, environment,
 recipe, input hashes and telemetry are recorded. Raw logs/traces and any smoke
 weights stay in the sealed archive; only compact evidence is copied to Git.
+
+Further bounded raw-trace inspection and matched generation/call counts are
+recorded in ../../analysis/20261208-mixture-results.md, detailed audit readout.
+Rows11/48/51 demonstrate extra operations, unit/state confusion and an omitted
+quantity despite working observed calculator calls. Outcome-selected examples,
+not representative prevalence or a unique causal diagnosis. Raw SHA verified.

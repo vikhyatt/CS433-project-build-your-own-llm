@@ -1,5 +1,15 @@
 # SFT contributor summary
 
+**Mixture/audit readout:** [recorded details](../analysis/20261208-mixture-results.md#detailed-mixture-and-audit-readout).
+PT weights change, exact controlSFT768 occupied shares unchanged. On140 selective
+heldout GSM rows, control question-only63.57%, reference-prefix44.29%; halfLR
+56.43%,40.00%/39.29%. Teacher-forced first-introduction token accuracy71.20%/69.95%
+vs copying100.00%/99.82%. Inspected outcome-selected failures show unnecessary
+operations, unit/state confusion and omitted quantities despite working tool
+calls; not a prevalence or unique causal diagnosis. MBPP446/446 source tests
+pass; Magicoder3633 assistant targets truncate,1239 static signature flags need
+inspection and semantic correctness remains unknown. Selection stays held.
+
 **8 December completed mixture results:** all3 COMPLETED/0:0, all9 stages/full638
 and protocol gates pass. More-code32.185243%, more-math33.361133%,
 combined33.754971% vs control32.154762%; all80.386899%B, same controlSFT768.
