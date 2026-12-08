@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "recorded_at": "2026-12-08T09:19:58.051236+00:00",
+  "source_commit": "f4a94bf5589ea805b2dd216621645b5bdda1a143",
+  "study": "configs/studies/20261208-codecap-two-pass-v1.json",
+  "account": "cs-433",
+  "partition": "l40s",
+  "qos": "academic",
+  "gpu_per_job": 1,
+  "cpus_per_job": 8,
+  "jobs": {
+    "cap-smoke": {
+      "job_id": 5233393,
+      "attempt_id": "20261208-vagrawal-codecap-01-smoke-a01",
+      "afterok": [],
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/20261208-vagrawal-codecap-01-smoke-a01",
+      "sbatch": "runs/kuma/train.sbatch"
+    },
+    "cap-prep": {
+      "job_id": 5233394,
+      "attempt_id": "20261208-vagrawal-codecap-01-prep-a01",
+      "afterok": [
+        5233393
+      ],
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/20261208-vagrawal-codecap-01-prep-a01",
+      "sbatch": "runs/kuma/train.sbatch"
+    },
+    "cap70": {
+      "job_id": 5233395,
+      "attempt_id": "20261208-vagrawal-codecap70-01-data-a01",
+      "afterok": [
+        5233394
+      ],
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/20261208-vagrawal-codecap70-01-data-a01",
+      "sbatch": "runs/kuma/codecap.sbatch"
+    },
+    "cap75": {
+      "job_id": 5233396,
+      "attempt_id": "20261208-vagrawal-codecap75-01-data-a01",
+      "afterok": [
+        5233394
+      ],
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/20261208-vagrawal-codecap75-01-data-a01",
+      "sbatch": "runs/kuma/codecap.sbatch"
+    }
+  },
+  "budget_percent": {
+    "pretrain70": 70.00043537081304,
+    "pretrain75": 74.99080643955917,
+    "sft": 10.386463362593588,
+    "total70": 80.38689873340662,
+    "total75": 85.37726980215277
+  },
+  "allocation": {
+    "fineweb_budget_percent_target": 14,
+    "code_maximum_epochs": 2,
+    "fixed_code_positions": null,
+    "code_policy": "Same maximal safe packed quota in both models: native completed rows before third refill minus1024-row headroom, rounded down512; never encode third-pass batch. Exact value determined by sealed capacity preparation before policy updates.",
+    "finemath": "Residual packed rows in each pretraining horizon; first-pass capacity proof required. Added369 global batches in75 arm are entirely math.",
+    "sft": "Exact original coverage-first control768, LR0.8/optimizer loading/final768/full638 unchanged."
+  },
+  "validation": "40 targeted/cross-study tests passed locally and in pinned Kuma environment; native/protected hashes unchanged. Both real budget plans validated on Kuma. Local budget-tool import lacked rustbpe; no dependencies installed.",
+  "live_status": "Smoke RUNNING kl012; both FLOP stages passed, provided smoke in progress. Prep and both models PENDING Dependency. All4 account/partition/QOS verified.",
+  "wandb_smoke": "https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-experiments/runs/zedqm28p",
+  "previously_held_jobs_unchanged": [
+    5229947,
+    5229952
+  ],
+  "review_status": "No model outcome yet; scientific review pending. Generated input-hash-only policy recipes are committed in private clones after successful preparation; retrieve commits and all compact records after attempts."
+}

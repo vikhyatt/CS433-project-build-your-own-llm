@@ -1,9 +1,11 @@
 # Shared experiment index
 
-**8 December fixed-code study authorized; submission pending:** two PT70/75%B
-independent random-init runs, FineWeb14%B fixed, identical maximal safe code quota
-under native two-pass cap, residual unique FineMath; exact controlSFT768.
-Totals80.3869%/85.3773%B. Fresh smoke/prep/packing gates; no measurements yet.
+**8 December fixed-code study submitted:** [receipt](launches/20261208-vagrawal-codecap-01.json).
+Models5233395/5233396 (PT70/75%B +same controlSFT768) wait on shared prep5233394,
+which waits on fresh smoke5233393 RUNNING. Both FLOP checks passed; full smoke
+in progress. FineWeb14%B fixed; identical maximal safe code quota under native
+two-pass cap; residual unique FineMath. Totals80.3869%/85.3773%B;40 tests pass
+locally/Kuma; no results yet. Earlier contract jobs stay held.
 [Study](studies/codecap_two_pass_20261208.md).
 
 **8 December completed mixture results:** all3 COMPLETED/0:0, all9 stages/full638
