@@ -1,5 +1,11 @@
 # Shared experiment index
 
+**8 December fixed-code study authorized; submission pending:** two PT70/75%B
+independent random-init runs, FineWeb14%B fixed, identical maximal safe code quota
+under native two-pass cap, residual unique FineMath; exact controlSFT768.
+Totals80.3869%/85.3773%B. Fresh smoke/prep/packing gates; no measurements yet.
+[Study](studies/codecap_two_pass_20261208.md).
+
 **8 December completed mixture results:** all3 COMPLETED/0:0, all9 stages/full638
 and protocol gates pass. More-code32.185243%, more-math33.361133%,
 combined33.754971% vs control32.154762%; all80.386899%B, same controlSFT768.

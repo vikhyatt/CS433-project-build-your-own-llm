@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "smoke_id": "20261208-vagrawal-codecap-01-smoke-a01",
+  "smoke_recipe": "configs/experiments/20261208-vagrawal-codecap-01-smoke.json",
+  "pt_prep_id": "20261208-vagrawal-codecap-01-prep-a01",
+  "pt_prep_recipe": "configs/experiments/20261208-vagrawal-codecap-01-prep.json",
+  "tokenizer": "original FineWeb4 fixed tokenizer; no retraining",
+  "selection_rule": "Predeclared final SFT768, original official full638/oneGPU/batch256/default solver. No intermediate selection; no RL; independent review pending.",
+  "designs": {
+    "budget70": {
+      "pretraining_steps": 5176,
+      "plan": "configs/plans/20261208-codecap70.json",
+      "attempt_id": "20261208-vagrawal-codecap70-01-data-a01",
+      "control": "20261207-vagrawal-both-01-data-a01",
+      "hypothesis": "At fixed70%B PT and14%B web, cap CodeParrot at a shared near-two-pass safe quota and replace remaining code exposure with first-pass FineMath, then unchanged SFT768."
+    },
+    "budget75": {
+      "pretraining_steps": 5545,
+      "plan": "configs/plans/20261208-codecap75.json",
+      "attempt_id": "20261208-vagrawal-codecap75-01-data-a01",
+      "control": "20261208-vagrawal-codecap70-01-data-a01",
+      "hypothesis": "Add approximately5%B first-pass FineMath at identical absolute web/code quotas compared with budget70; independent random-init run followed by unchanged SFT768."
+    }
+  },
+  "changes": [
+    "Exactly two independent random-initialized PT+SFT candidates. FineWeb fixed14%B by nearest packed-row rounding. Same absolute maximum safe two-pass CodeParrot row quota for both arms, resolved from native packing before outcomes; all remaining PT rows are FineMath.",
+    "Code quota equals completed native packed rows before third-pass refill, minus two global batches of safety headroom and rounded down to a global batch. Reserve is required for buffering/prefetch; do not claim every token in every source document is consumed. Stop rather than exceed two passes or change quotas.",
+    "Native max_source_epochs2 with empty repeat_sources is a HARD cap for code; no unlimited repeat exception. Web/math first-pass capacity admitted separately and final epoch1 checked before SFT. No native/protected code changes.",
+    "Unchanged native model/tokenizer/optimizer/batches/context/PT schedule rule and all controlSFT768 source bytes/mixture, LR0.8, inherited optimizer and official evaluation. PT75 changes normalized LR horizon as a consequence of extra steps; additional compute is math exposure, not pure schedule-isolated scaling.",
+    "Shared fresh full smoke/FLOP checks, sealed code/math capacity proof and exact current-observer nativeSFT768 replay precede policy updates. Fresh immutable clone/output per attempt, pinned environment and online W&B."
+  ],
+  "coverage_policy": "Full allowed catalog; web/math no repeats. Code second pass only after full first catalog traversal. Reader prefetch/buffer means traversal boundary differs from actual packed identities. Preserve old controls and failures.",
+  "code_headroom_rows": 1024,
+  "quota_rounding_rows": 512,
+  "estimated_allocated_gpu_hours": {
+    "smoke": [
+      0.08,
+      0.2
+    ],
+    "preparation": [
+      0.3,
+      1.0
+    ],
+    "budget70": [
+      6,
+      7
+    ],
+    "budget75": [
+      6.5,
+      7.5
+    ]
+  },
+  "cumulative_exploration": "Cohort new policy FLOPs=(5176+5545+2*768)*405721225101312; shared source/data/tokenizer reuse does not import policy ancestors. Lifetime exploration GPUhours incomplete; actual receipts retained."
+}

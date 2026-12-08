@@ -1,5 +1,11 @@
 # Shared experiment summary and comparison controls
 
+**8 December fixed-code study authorized; submission pending:** two PT70/75%B
+independent random-init runs, FineWeb14%B fixed, identical maximal safe code quota
+under native two-pass cap, residual unique FineMath; exact controlSFT768.
+Totals80.3869%/85.3773%B. Fresh smoke/prep/packing gates; no measurements yet.
+[Study](studies/codecap_two_pass_20261208.md).
+
 **Mixture/audit readout:** [recorded details](analysis/20261208-mixture-results.md#detailed-mixture-and-audit-readout).
 PT weights change, exact controlSFT768 occupied shares unchanged. On140 selective
 heldout GSM rows, control question-only63.57%, reference-prefix44.29%; halfLR

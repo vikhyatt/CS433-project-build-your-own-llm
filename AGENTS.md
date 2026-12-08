@@ -1,5 +1,21 @@
 # Repository instructions for people and coding agents
 
+Latest user authorization,2026-12-08: exactly two random-init PT experiments at
+approximately70%/75%B followed by unchanged controlSFT768. FineWeb is14%B in
+both; CodeParrot has one identical maximal safe near-two-pass quota resolved from
+native packing before outcomes; residual PT is unique FineMath. Read
+configs/studies/20261208-codecap-two-pass-v1.json and
+experiments/studies/codecap_two_pass_20261208.md. Native max_source_epochs2 with
+EMPTY repeat_sources enforces code cap; separately prove web/math first-pass
+capacity and require final epoch1, code epoch2. Fresh full smoke/capacity/current
+observer SFT packing gates all policy updates. PTsteps5176/5545; finalSFT768,
+LR0.8/optimizer loading and full638 evaluation unchanged. No source pool caps,
+new tokenizer/native/protected edits or RL. Do not release held contract jobs.
+Use immutable clones,pinned environment,cs-433/l40s/academic,online W&B and normal
+sealed evidence/export/review protocol. Only recipe JSON commits after preparation
+may follow smoke; executable hashes must match. These two arms are authorized
+without any unrelated training sweep or automatic reference promotion.
+
 Clarification/correction,2026-12-07: the three next steps are (1) reasoning
 calculator diagnostic, (2) FULL training-only Python-contract audit including
 source-provided tests where available, and (3) one selection experiment designed
