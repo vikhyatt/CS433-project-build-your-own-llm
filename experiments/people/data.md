@@ -1,5 +1,14 @@
 # Data contributor summary
 
+**Code-cap scheduling recovery:** [receipt](../launches/20261208-codecap-scheduler-recovery.json).
+Preparation5233394 passed all scientific stages and archive/export checks, then
+failed on supplemental W&B artifact-upload timeout. Initial model submissions
+5233395/5233396 cancelled before execution (zero runtime/no attempt output).
+After full prep/source/archive verification, first model executions resubmitted
+as5233633/5233634; both RUNNING initialization. Reserved experiment IDs,
+frozen parameters and sourcef4a94bf unchanged; no training work lost or rerun.
+Original failed/cancelled history retained; no quality result yet.
+
 **8 December fixed-code study submitted:** [receipt](../launches/20261208-vagrawal-codecap-01.json).
 Models5233395/5233396 (PT70/75%B +same controlSFT768) wait on shared prep5233394,
 which waits on fresh smoke5233393 RUNNING. Both FLOP checks passed; full smoke

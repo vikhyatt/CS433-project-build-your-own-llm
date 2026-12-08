@@ -1,0 +1,81 @@
+{
+  "designs": {
+    "budget70": {
+      "pretraining_steps": 5176,
+      "source_weights": {
+        "fineweb": 530019,
+        "finemath": 1301917,
+        "codeparrot": 818176
+      },
+      "source_positions": {
+        "fineweb": 542739456,
+        "finemath": 1333163008,
+        "codeparrot": 837812224
+      },
+      "source_budget_percent": {
+        "fineweb": 13.999997266078925,
+        "finemath": 34.389020847670885,
+        "codeparrot": 21.61141725706322
+      },
+      "cumulative_flops": 2411606962002198528
+    },
+    "budget75": {
+      "pretraining_steps": 5545,
+      "source_weights": {
+        "fineweb": 530019,
+        "finemath": 1490845,
+        "codeparrot": 818176
+      },
+      "source_positions": {
+        "fineweb": 542739456,
+        "finemath": 1526625280,
+        "codeparrot": 837812224
+      },
+      "source_budget_percent": {
+        "fineweb": 13.999997266078925,
+        "finemath": 39.37939191641702,
+        "codeparrot": 21.61141725706322
+      },
+      "cumulative_flops": 2561318094064582656
+    }
+  },
+  "code_capacity": {
+    "completed_rows_before_third_refill": 819274,
+    "fixed_code_quota_rows": 818176,
+    "reserved_headroom_rows": 1098,
+    "source_epochs_encoded": {
+      "1": {
+        "documents": 470278,
+        "encoded_tokens": 2381840672
+      },
+      "2": {
+        "documents": 470278,
+        "encoded_tokens": 2381840672
+      }
+    },
+    "first_repeat_reader_output_row": 409139,
+    "maximum_allowed_code_epochs": 2,
+    "limits": "Third-pass batch is refused before tokenization. Incomplete final output row not counted. Two global batches plus rounding reserved for native document buffer/prefetch; near-two-pass exposure, not a claim of training every raw token. Reader traversal is distinct from actual packed row coverage."
+  },
+  "finemath": {
+    "verified_first_pass_positions": 1527673856,
+    "required_positions": 1526625280,
+    "reader_counts": {
+      "documents": 2066816,
+      "encoded_tokens": 3426307389
+    }
+  },
+  "fineweb": {
+    "verified_first_pass_positions": 1550694400,
+    "required_positions": 542739456
+  },
+  "fingerprints": {
+    "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98",
+    "finemath": "0e656ab4c196cc669cd9a791e7b58a0177ccc696edaa6480d24e6768b1b16651",
+    "codeparrot": "00fd9e700dc9febca5f55e59443b9e0109060ecc443e847066887c8254e02372"
+  },
+  "tokenizer_sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+  "source_sha256": "db0f35054ddbd547f09e58fc3b0146c4a20a5b5526415772b1989d3821a9fd73",
+  "loader_sha256": "9a354a55a13318b154ed0de49d4307aa0cae3b93f7d2680b996194219a00945d",
+  "packed_loader_sha256": "4b9654f4a0d97b92ae445337b01ca1fb11c16bdef4af9d3cb271aaea80d52623"
+}

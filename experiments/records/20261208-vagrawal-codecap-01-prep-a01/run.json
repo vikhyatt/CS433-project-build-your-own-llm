@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "id": "20261208-vagrawal-codecap-01-prep-a01",
+  "recipe": {
+    "version": 1,
+    "owner": "vagrawal",
+    "track": "sft",
+    "control": "20261203-vagrawal-coverage768-01-sft-a01",
+    "hypothesis": "Resolve maximal safe shared two-pass CodeParrot quota, prove first-pass FineMath capacity for75%B and replay exact unchanged controlSFT768.",
+    "changes": [
+      "Exactly two independent random-initialized PT+SFT candidates. FineWeb fixed14%B by nearest packed-row rounding. Same absolute maximum safe two-pass CodeParrot row quota for both arms, resolved from native packing before outcomes; all remaining PT rows are FineMath.",
+      "Code quota equals completed native packed rows before third-pass refill, minus two global batches of safety headroom and rounded down to a global batch. Reserve is required for buffering/prefetch; do not claim every token in every source document is consumed. Stop rather than exceed two passes or change quotas.",
+      "Native max_source_epochs2 with empty repeat_sources is a HARD cap for code; no unlimited repeat exception. Web/math first-pass capacity admitted separately and final epoch1 checked before SFT. No native/protected code changes.",
+      "Unchanged native model/tokenizer/optimizer/batches/context/PT schedule rule and all controlSFT768 source bytes/mixture, LR0.8, inherited optimizer and official evaluation. PT75 changes normalized LR horizon as a consequence of extra steps; additional compute is math exposure, not pure schedule-isolated scaling.",
+      "Shared fresh full smoke/FLOP checks, sealed code/math capacity proof and exact current-observer nativeSFT768 replay precede policy updates. Fresh immutable clone/output per attempt, pinned environment and online W&B."
+    ],
+    "selection_rule": "Preparation only; failure stops both candidates. Never loosen code cap/math novelty or alter allocation after outcomes.",
+    "inputs": [
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/data/sft",
+        "destination": "data/sft",
+        "sha256": "d9c362e6971b3e25e731a55735984550941b73bd15fa0584039394f8f552b999",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/tokenizer",
+        "destination": "tokenizer",
+        "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/metrics/catalog_capacity.json",
+        "destination": "audit/catalog_capacity.json",
+        "sha256": "9d9396ff1c5f0b36f83f435b3e0704f53cd5c074fec0f2bb48b838f9ad5da583",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/metrics/coverage_allocation.json",
+        "destination": "audit/coverage_allocation.json",
+        "sha256": "0ce73846ee01817d9b3ed70675b3e756eef18c6a90001880400ff0930f72ce11",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02/base/data/fineweb",
+        "destination": "data/fineweb",
+        "sha256": "e8e62521ec735a70858ec29717ee6fd7a00ca09581fd0f08e0cdcfd48845b5b1",
+        "producer_run": "20261201-vagrawal-mixprep-01-prep-a02",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02/base/data/finemath",
+        "destination": "data/finemath",
+        "sha256": "aa070b70971179fa49cc47acaa18864194c4737dcea8f56c322868685debaf96",
+        "producer_run": "20261201-vagrawal-mixprep-01-prep-a02",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02/base/data/codeparrot",
+        "destination": "data/codeparrot",
+        "sha256": "fed5753f7e3580cd5c7c6e49a207bcfa456035a51ceae7cbdc8fd6743646a1b3",
+        "producer_run": "20261201-vagrawal-mixprep-01-prep-a02",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02"
+      }
+    ],
+    "stages": [
+      {
+        "name": "smoke-admission",
+        "module": "scripts.codecap_study",
+        "distributed": false,
+        "args": [
+          "smoke"
+        ]
+      },
+      {
+        "name": "two-pass-code-and-unique-math-capacity",
+        "module": "scripts.codecap_study",
+        "distributed": false,
+        "args": [
+          "prepare",
+          "--output={run_dir}/metrics/allocation.json"
+        ]
+      },
+      {
+        "name": "exact-control-sft-packing",
+        "module": "scripts.codecap_study",
+        "distributed": false,
+        "args": [
+          "packing",
+          "--output={run_dir}/metrics/control_packing.json"
+        ]
+      }
+    ]
+  },
+  "commands": [
+    {
+      "name": "smoke-admission",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.codecap_study",
+        "smoke"
+      ]
+    },
+    {
+      "name": "two-pass-code-and-unique-math-capacity",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.codecap_study",
+        "prepare",
+        "--output=/scratch/vagrawal/cs433-llm/attempts/20261208-vagrawal-codecap-01-prep-a01/metrics/allocation.json"
+      ]
+    },
+    {
+      "name": "exact-control-sft-packing",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.codecap_study",
+        "packing",
+        "--output=/scratch/vagrawal/cs433-llm/attempts/20261208-vagrawal-codecap-01-prep-a01/metrics/control_packing.json"
+      ]
+    }
+  ],
+  "commit": "f4a94bf5589ea805b2dd216621645b5bdda1a143",
+  "started_at": "2026-12-08T09:22:55+00:00",
+  "status": "executed",
+  "python": "3.10.21 (main, Sep 29 2026, 14:59:52) [Clang 22.1.3 ]",
+  "executable": "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+  "platform": "Linux-5.14.0-427.42.1.el9_4.x86_64-x86_64-with-glibc2.34",
+  "host": "kl012",
+  "nproc": 1,
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "WANDB_MODE": "online",
+    "WANDB_RUN_GROUP": "20261208-vagrawal-codecap-01-prep-a01",
+    "WANDB_DIR": "/home/vagrawal/cs433-llm/telemetry/20261208-vagrawal-codecap-01-prep-a01",
+    "SLURM_JOB_ID": "5233394",
+    "SLURM_JOB_NODELIST": "kl012",
+    "SLURM_JOB_ACCOUNT": "cs-433",
+    "SLURM_JOB_PARTITION": "l40s",
+    "SLURM_CPUS_PER_TASK": "8",
+    "SLURM_JOB_QOS": "academic",
+    "PYTHONUNBUFFERED": "1",
+    "HF_HOME": "/scratch/vagrawal/cs433-llm/cache/huggingface",
+    "UV_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/uv",
+    "UV_PROJECT_ENVIRONMENT": "/home/vagrawal/cs433-llm/environment/.venv",
+    "KUMA_HOME_ROOT": "/home/vagrawal/cs433-llm",
+    "KUMA_RUN_ROOT": "/scratch/vagrawal/cs433-llm",
+    "KUMA_ARCHIVE_ROOT": "/scratch/vagrawal/cs433-llm/archives",
+    "KUMA_ARCHIVE_POLICY": "scratch",
+    "KUMA_QUOTA_SNAPSHOT": "/home/vagrawal/cs433-llm/storage/home-quota.json",
+    "TORCHINDUCTOR_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/torchinductor",
+    "TRITON_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/triton",
+    "CUDA_CACHE_PATH": "/scratch/vagrawal/cs433-llm/cache/cuda",
+    "XDG_CACHE_HOME": "/scratch/vagrawal/cs433-llm/cache/xdg",
+    "WANDB_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/wandb",
+    "WANDB_DATA_DIR": "/scratch/vagrawal/cs433-llm/cache/wandb-data",
+    "TMPDIR": "/scratch/vagrawal/cs433-llm/tmp",
+    "UV_LINK_MODE": "copy"
+  },
+  "base_dir": "/scratch/vagrawal/cs433-llm/attempts/20261208-vagrawal-codecap-01-prep-a01/base",
+  "stages": [
+    {
+      "name": "smoke-admission",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.codecap_study",
+        "smoke"
+      ],
+      "started_at": "2026-12-08T09:24:44+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-08T09:24:45+00:00",
+      "seconds": 0.7425380130298436
+    },
+    {
+      "name": "two-pass-code-and-unique-math-capacity",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.codecap_study",
+        "prepare",
+        "--output=/scratch/vagrawal/cs433-llm/attempts/20261208-vagrawal-codecap-01-prep-a01/metrics/allocation.json"
+      ],
+      "started_at": "2026-12-08T09:24:45+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-08T09:35:20+00:00",
+      "seconds": 635.2692642002366
+    },
+    {
+      "name": "exact-control-sft-packing",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.codecap_study",
+        "packing",
+        "--output=/scratch/vagrawal/cs433-llm/attempts/20261208-vagrawal-codecap-01-prep-a01/metrics/control_packing.json"
+      ],
+      "started_at": "2026-12-08T09:35:20+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-08T09:44:22+00:00",
+      "seconds": 541.3718862412497
+    }
+  ],
+  "finished_at": "2026-12-08T09:44:22+00:00"
+}

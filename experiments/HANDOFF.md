@@ -415,9 +415,13 @@ Detailed analyses:
 
 ## Active and deliberately held work
 
-Last live check for this handoff: new smoke5233393 COMPLETED/0:0; preparation
-5233394 RUNNING with code/math capacity passed and exact SFT packing in progress; model jobs5233395/5233396 PENDING successful preparation. No model
-score yet. This is a status snapshot, not a promise about later queue state.
+Latest scheduler recovery: smoke5233393 completed. Preparation5233394 passed all
+scientific stages and verified archive/export, but its wrapper failed during
+supplemental W&B artifact upload (SDK service busy/timeout). Initial model Slurm
+submissions5233395/5233396 cancelled before execution. Verified no model attempt
+outputs existed; same reserved first-execution IDs and frozen source/configs
+resubmitted as5233633/5233634, both RUNNING initialization at this check. No model
+score yet. [Recovery evidence](launches/20261208-codecap-scheduler-recovery.json).
 
 | New design | PT | Fixed source allocation | SFT | Approx total%B | Config/recipe |
 |---|---|---|---|---:|---|

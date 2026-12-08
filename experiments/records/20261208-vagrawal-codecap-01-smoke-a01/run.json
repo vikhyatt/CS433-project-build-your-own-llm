@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "id": "20261208-vagrawal-codecap-01-smoke-a01",
+  "recipe": {
+    "version": 1,
+    "owner": "vagrawal",
+    "track": "smoke",
+    "hypothesis": "Fresh provided full end-to-end smoke with native max_source_epochs2 and no repeat exception; fixed-code two-budget cohort.",
+    "control": "none: diagnostic tiny-model run, never a submission candidate",
+    "changes": [
+      "Pinned environment reused without installing/syncing; separate tiny-model diagnostic directory. No smoke tokenizer/model is imported by real experiments.",
+      "Import exact successful catalog task caches for GSM8K,MBPP,TinyGSM so the fresh provided smoke reuses verified snapshots without repeated downloads. Smoke bytes never enter candidate ancestry."
+    ],
+    "selection_rule": "Both official FLOP checks pass at the default 5% threshold and all original smoke commands succeed; scores remain diagnostic.",
+    "inputs": [
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261204-vagrawal-selection-01-smoke-a01/base/raw",
+        "destination": "raw",
+        "sha256": "b48e5df7c92f07e63677d2a26c25106e8421a93c78019313ba4611ca65ee29f3",
+        "producer_run": "20261204-vagrawal-selection-01-smoke-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261204-vagrawal-selection-01-smoke-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/task_data/openai--gsm8k",
+        "destination": "task_data/openai--gsm8k",
+        "sha256": "9f2a0446feab6632f08afafc4bff2d1113832be8681f86017c5bf29f07b35e37",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/task_data/google-research-datasets--mbpp",
+        "destination": "task_data/google-research-datasets--mbpp",
+        "sha256": "788390a8d822d066f2c4e49af1bbc63e9e9cdcd595a254fc5d037a4b26f72f1e",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/task_data/TinyGSM--TinyGSM",
+        "destination": "task_data/TinyGSM--TinyGSM",
+        "sha256": "4c36cb3f4972adbff7b979acd9902b4d9b01053c26f06f836db1d4c3aba7aa9a",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      }
+    ],
+    "stages": [
+      {
+        "name": "flops-small",
+        "module": "scripts.check_flops",
+        "distributed": false,
+        "args": [
+          "--depth=4",
+          "--head-dim=64",
+          "--max-seq-len=256",
+          "--vocab-size=8192"
+        ]
+      },
+      {
+        "name": "flops-baseline",
+        "module": "scripts.check_flops",
+        "distributed": false,
+        "args": [
+          "--depth=12",
+          "--aspect-ratio=64",
+          "--head-dim=128",
+          "--max-seq-len=1024",
+          "--window-pattern=L"
+        ]
+      },
+      {
+        "name": "smoke",
+        "module": "scripts.kuma_smoke",
+        "distributed": false,
+        "args": [
+          "--max-source-epochs=2",
+          "--mixture-unit=packed",
+          "--reuse-environment",
+          "--allocation-audit-output={run_dir}/metrics/source_allocation.json"
+        ]
+      }
+    ]
+  },
+  "commands": [
+    {
+      "name": "flops-small",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.check_flops",
+        "--depth=4",
+        "--head-dim=64",
+        "--max-seq-len=256",
+        "--vocab-size=8192"
+      ]
+    },
+    {
+      "name": "flops-baseline",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.check_flops",
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "smoke",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.kuma_smoke",
+        "--max-source-epochs=2",
+        "--mixture-unit=packed",
+        "--reuse-environment",
+        "--allocation-audit-output=/scratch/vagrawal/cs433-llm/attempts/20261208-vagrawal-codecap-01-smoke-a01/metrics/source_allocation.json"
+      ]
+    }
+  ],
+  "commit": "f4a94bf5589ea805b2dd216621645b5bdda1a143",
+  "started_at": "2026-12-08T09:17:37+00:00",
+  "status": "executed",
+  "python": "3.10.21 (main, Sep 29 2026, 14:59:52) [Clang 22.1.3 ]",
+  "executable": "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+  "platform": "Linux-5.14.0-427.42.1.el9_4.x86_64-x86_64-with-glibc2.34",
+  "host": "kl012",
+  "nproc": 1,
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "WANDB_MODE": "online",
+    "WANDB_RUN_GROUP": "20261208-vagrawal-codecap-01-smoke-a01",
+    "WANDB_DIR": "/home/vagrawal/cs433-llm/telemetry/20261208-vagrawal-codecap-01-smoke-a01",
+    "SLURM_JOB_ID": "5233393",
+    "SLURM_JOB_NODELIST": "kl012",
+    "SLURM_JOB_ACCOUNT": "cs-433",
+    "SLURM_JOB_PARTITION": "l40s",
+    "SLURM_CPUS_PER_TASK": "8",
+    "SLURM_JOB_QOS": "academic",
+    "PYTHONUNBUFFERED": "1",
+    "HF_HOME": "/scratch/vagrawal/cs433-llm/cache/huggingface",
+    "UV_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/uv",
+    "UV_PROJECT_ENVIRONMENT": "/home/vagrawal/cs433-llm/environment/.venv",
+    "KUMA_HOME_ROOT": "/home/vagrawal/cs433-llm",
+    "KUMA_RUN_ROOT": "/scratch/vagrawal/cs433-llm",
+    "KUMA_ARCHIVE_ROOT": "/scratch/vagrawal/cs433-llm/archives",
+    "KUMA_ARCHIVE_POLICY": "scratch",
+    "KUMA_QUOTA_SNAPSHOT": "/home/vagrawal/cs433-llm/storage/home-quota.json",
+    "TORCHINDUCTOR_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/torchinductor",
+    "TRITON_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/triton",
+    "CUDA_CACHE_PATH": "/scratch/vagrawal/cs433-llm/cache/cuda",
+    "XDG_CACHE_HOME": "/scratch/vagrawal/cs433-llm/cache/xdg",
+    "WANDB_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/wandb",
+    "WANDB_DATA_DIR": "/scratch/vagrawal/cs433-llm/cache/wandb-data",
+    "TMPDIR": "/scratch/vagrawal/cs433-llm/tmp",
+    "UV_LINK_MODE": "copy"
+  },
+  "base_dir": "/scratch/vagrawal/cs433-llm/attempts/20261208-vagrawal-codecap-01-smoke-a01/base",
+  "stages": [
+    {
+      "name": "flops-small",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.check_flops",
+        "--depth=4",
+        "--head-dim=64",
+        "--max-seq-len=256",
+        "--vocab-size=8192"
+      ],
+      "started_at": "2026-12-08T09:17:49+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-08T09:18:01+00:00",
+      "seconds": 11.703603805042803
+    },
+    {
+      "name": "flops-baseline",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.check_flops",
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ],
+      "started_at": "2026-12-08T09:18:01+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-08T09:18:14+00:00",
+      "seconds": 13.054874441120774
+    },
+    {
+      "name": "smoke",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.kuma_smoke",
+        "--max-source-epochs=2",
+        "--mixture-unit=packed",
+        "--reuse-environment",
+        "--allocation-audit-output=/scratch/vagrawal/cs433-llm/attempts/20261208-vagrawal-codecap-01-smoke-a01/metrics/source_allocation.json"
+      ],
+      "started_at": "2026-12-08T09:18:14+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-08T09:22:25+00:00",
+      "seconds": 251.2171043078415
+    }
+  ],
+  "finished_at": "2026-12-08T09:22:26+00:00"
+}

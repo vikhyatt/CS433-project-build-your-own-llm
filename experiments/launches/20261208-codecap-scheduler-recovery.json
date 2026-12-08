@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "recorded_at": "2026-12-08T10:03:57.044839+00:00",
+  "original_submission": "experiments/launches/20261208-vagrawal-codecap-01.json",
+  "failure": {
+    "job_id": 5233394,
+    "scheduler_state": "FAILED/1:0",
+    "recorder_state": "executed/all3 stages exit0",
+    "phase": "Post-execution W&B evidence artifact upload",
+    "error": "AuthenticationError: W&B SDK service busy and did not respond in time during dashboard.log_artifact",
+    "verified_archive": true,
+    "compact_export_succeeded": true,
+    "training_updates": 0
+  },
+  "recovery": "Scheduling retry before first model execution. Verified no attempts/archives/records/telemetry directories existed for either model, and both immutable checkouts were clean at sourcef4a94bf. Original cancelled Slurm entries had zero runtime. Reserved scientific attempt IDs retained for their first execution; no attempt directory, record, telemetry, checkpoint or previous scientific execution overwritten.",
+  "source_commit": "f4a94bf5589ea805b2dd216621645b5bdda1a143",
+  "design_changes": [],
+  "training_restarted": false,
+  "preparation_recomputed": false,
+  "jobs": {
+    "budget70": {
+      "new_job_id": 5233633,
+      "attempt_id": "20261208-vagrawal-codecap70-01-data-a01",
+      "original_cancelled_job_id": 5233395,
+      "status": "RUNNING initialization; recorder inputs/metadata startup, no training step observed at check",
+      "account": "cs-433",
+      "partition": "l40s",
+      "qos": "academic"
+    },
+    "budget75": {
+      "new_job_id": 5233634,
+      "attempt_id": "20261208-vagrawal-codecap75-01-data-a01",
+      "original_cancelled_job_id": 5233396,
+      "status": "RUNNING initialization; recorder inputs/metadata startup, no training step observed at check",
+      "account": "cs-433",
+      "partition": "l40s",
+      "qos": "academic"
+    }
+  },
+  "evidence": "Successful archive receipt and full prep verify passed; both regenerated canonical recipes passed source/identity validation before resubmission. W&B remains online and mandatory. Original failed wrapper and cancelled-submission history retained.",
+  "future_infrastructure_issue": "Supplemental W&B artifact publication failure currently propagates as wrapper failure even when scientific stages/archive succeed. No logging/training source changes were made during this scheduling recovery.",
+  "review_status": "awaiting independent review; no model outcomes yet"
+}
