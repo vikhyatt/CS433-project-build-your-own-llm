@@ -1,0 +1,607 @@
+{
+  "version": 1,
+  "id": "20261207-vagrawal-more_code-01-data-a01",
+  "recipe": {
+    "version": 1,
+    "owner": "vagrawal",
+    "track": "data",
+    "control": "20261203-vagrawal-coverage768-01-sft-a01",
+    "selection_rule": "Predeclared final SFT768 for each candidate; unchanged full638 official/default evaluation. No retrospective intermediate promotion.",
+    "hypothesis": "Replace general-web compute with code at fixed math exposure; assess Python transfer under identical coverage-first SFT.",
+    "changes": [
+      "Only pretraining source weights change against original40/20/10 parent. Same full allowed catalog pools, fixed tokenizer, random initialization,5176 updates, architecture, optimizer/batches/context/LR schedule.",
+      "Unchanged coverage-first SFT768 procedure and source identities; model/optimizer parent bytes necessarily differ due treatment. Same official full638 evaluation.",
+      "Unique coverage first: FineWeb/FineMath first pass only. CodeParrot may traverse all ten allowed files at most three times, only after full eligible catalog pass. Native cropping discards tails; raw document/token totals are not consumed unique-token coverage.",
+      "Fresh smoke and capacity proof gate policy updates. Shared exact current-observer SFT768 replay; consumed source compute and final lineage/runtime audited."
+    ],
+    "inputs": [
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/data/sft",
+        "destination": "data/sft",
+        "sha256": "d9c362e6971b3e25e731a55735984550941b73bd15fa0584039394f8f552b999",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/tokenizer",
+        "destination": "tokenizer",
+        "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/metrics/catalog_capacity.json",
+        "destination": "audit/catalog_capacity.json",
+        "sha256": "9d9396ff1c5f0b36f83f435b3e0704f53cd5c074fec0f2bb48b838f9ad5da583",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/metrics/coverage_allocation.json",
+        "destination": "audit/coverage_allocation.json",
+        "sha256": "0ce73846ee01817d9b3ed70675b3e756eef18c6a90001880400ff0930f72ce11",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261207-vagrawal-research-01-ptprep-a01/base/data/fineweb",
+        "destination": "data/fineweb",
+        "sha256": "e8e62521ec735a70858ec29717ee6fd7a00ca09581fd0f08e0cdcfd48845b5b1",
+        "producer_run": "20261207-vagrawal-research-01-ptprep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261207-vagrawal-research-01-ptprep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261207-vagrawal-research-01-ptprep-a01/base/data/finemath",
+        "destination": "data/finemath",
+        "sha256": "aa070b70971179fa49cc47acaa18864194c4737dcea8f56c322868685debaf96",
+        "producer_run": "20261207-vagrawal-research-01-ptprep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261207-vagrawal-research-01-ptprep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261207-vagrawal-research-01-ptprep-a01/base/data/codeparrot",
+        "destination": "data/codeparrot",
+        "sha256": "fed5753f7e3580cd5c7c6e49a207bcfa456035a51ceae7cbdc8fd6743646a1b3",
+        "producer_run": "20261207-vagrawal-research-01-ptprep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261207-vagrawal-research-01-ptprep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261207-vagrawal-research-01-ptprep-a01/metrics/capacity.json",
+        "destination": "audit/capacity.json",
+        "sha256": "6dfd20b82e34586e7855b821a8bb0c808893bedde5d535844332b64c5bf2b12a",
+        "producer_run": "20261207-vagrawal-research-01-ptprep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261207-vagrawal-research-01-ptprep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261207-vagrawal-research-01-ptprep-a01/metrics/control_packing.json",
+        "destination": "audit/control_packing.json",
+        "sha256": "c459e7c23ca5de518bf51e3952aa27aaee09b04d8a2eda37c55593e7e7736180",
+        "producer_run": "20261207-vagrawal-research-01-ptprep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261207-vagrawal-research-01-ptprep-a01"
+      }
+    ],
+    "stages": [
+      {
+        "name": "input-admission",
+        "module": "scripts.mixture_sweep",
+        "distributed": false,
+        "args": [
+          "admit",
+          "--kind=more_code",
+          "--run-dir={run_dir}"
+        ]
+      },
+      {
+        "name": "budget",
+        "module": "scripts.experiment_budget",
+        "distributed": false,
+        "args": [
+          "--plan=configs/plans/20261207-control768.json"
+        ]
+      },
+      {
+        "name": "budget-detail",
+        "module": "scripts.plan_budget",
+        "distributed": false,
+        "args": [
+          "--plan=configs/plans/20261207-control768.json"
+        ]
+      },
+      {
+        "name": "flops",
+        "module": "scripts.check_flops",
+        "distributed": false,
+        "args": [
+          "--depth=12",
+          "--aspect-ratio=64",
+          "--head-dim=128",
+          "--max-seq-len=1024",
+          "--window-pattern=L"
+        ]
+      },
+      {
+        "name": "pretrain",
+        "module": "scripts.base_train",
+        "distributed": true,
+        "args": [
+          "--depth=12",
+          "--aspect-ratio=64",
+          "--head-dim=128",
+          "--max-seq-len=1024",
+          "--window-pattern=L",
+          "--mixture=configs/mixtures/20261207-more_code.json",
+          "--num-iterations=5176",
+          "--batch-size=512",
+          "--device-batch-size=32",
+          "--embedding-lr=0.3",
+          "--unembedding-lr=0.008",
+          "--matrix-lr=0.02",
+          "--scalar-lr=0.5",
+          "--weight-decay=0.28",
+          "--warmup-steps=40",
+          "--warmdown-ratio=0.65",
+          "--final-lr-frac=0.05",
+          "--eval-every=250",
+          "--eval-tokens=10485760",
+          "--sample-every=2000",
+          "--save-every=250",
+          "--resume-from-step=-1",
+          "--device-type=cuda",
+          "--model-tag={run_id}",
+          "--run={run_id}-pretrain",
+          "--mixture-unit=packed",
+          "--max-source-epochs=1",
+          "--repeat-sources=codeparrot"
+        ]
+      },
+      {
+        "name": "source-allocation",
+        "module": "scripts.mixture_sweep",
+        "distributed": false,
+        "args": [
+          "source-check",
+          "--kind=more_code",
+          "--run-dir={run_dir}"
+        ]
+      },
+      {
+        "name": "sft",
+        "module": "scripts.chat_sft",
+        "distributed": true,
+        "args": [
+          "--source=base",
+          "--model-tag={run_id}",
+          "--model-step=5176",
+          "--output-tag={run_id}",
+          "--load-optimizer=1",
+          "--mixture=gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1",
+          "--num-iterations=768",
+          "--max-seq-len=1024",
+          "--batch-size=512",
+          "--device-batch-size=32",
+          "--embedding-lr=0.3",
+          "--unembedding-lr=0.008",
+          "--matrix-lr=0.02",
+          "--init-lr-frac=0.8",
+          "--warmup-ratio=0.0",
+          "--warmdown-ratio=0.5",
+          "--final-lr-frac=0.0",
+          "--eval-every=200",
+          "--eval-tokens=5242880",
+          "--val-every=0",
+          "--val-max-problems=400",
+          "--val-suite=data/val",
+          "--save-every=25",
+          "--device-type=cuda",
+          "--run={run_id}-sft"
+        ]
+      },
+      {
+        "name": "evaluate",
+        "module": "scripts.evaluate",
+        "distributed": false,
+        "args": [
+          "--model=sft:{run_id}",
+          "--suite=data/val",
+          "--families=math,code",
+          "--max-problems=-1",
+          "--batch-size=256",
+          "--data-flops=0",
+          "--device-type=cuda",
+          "--output={run_dir}/metrics/final.json",
+          "--save-outputs={run_dir}/metrics/final_outputs.jsonl"
+        ]
+      },
+      {
+        "name": "execution-audit",
+        "module": "scripts.mixture_sweep",
+        "distributed": false,
+        "args": [
+          "check",
+          "--kind=more_code",
+          "--run-dir={run_dir}"
+        ]
+      }
+    ]
+  },
+  "commands": [
+    {
+      "name": "input-admission",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.mixture_sweep",
+        "admit",
+        "--kind=more_code",
+        "--run-dir=/scratch/vagrawal/cs433-llm/attempts/20261207-vagrawal-more_code-01-data-a01"
+      ]
+    },
+    {
+      "name": "budget",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.experiment_budget",
+        "--plan=configs/plans/20261207-control768.json"
+      ]
+    },
+    {
+      "name": "budget-detail",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.plan_budget",
+        "--plan=configs/plans/20261207-control768.json"
+      ]
+    },
+    {
+      "name": "flops",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.check_flops",
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "pretrain",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.base_train",
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L",
+        "--mixture=configs/mixtures/20261207-more_code.json",
+        "--num-iterations=5176",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--scalar-lr=0.5",
+        "--weight-decay=0.28",
+        "--warmup-steps=40",
+        "--warmdown-ratio=0.65",
+        "--final-lr-frac=0.05",
+        "--eval-every=250",
+        "--eval-tokens=10485760",
+        "--sample-every=2000",
+        "--save-every=250",
+        "--resume-from-step=-1",
+        "--device-type=cuda",
+        "--model-tag=20261207-vagrawal-more_code-01-data-a01",
+        "--run=20261207-vagrawal-more_code-01-data-a01-pretrain",
+        "--mixture-unit=packed",
+        "--max-source-epochs=1",
+        "--repeat-sources=codeparrot"
+      ]
+    },
+    {
+      "name": "source-allocation",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.mixture_sweep",
+        "source-check",
+        "--kind=more_code",
+        "--run-dir=/scratch/vagrawal/cs433-llm/attempts/20261207-vagrawal-more_code-01-data-a01"
+      ]
+    },
+    {
+      "name": "sft",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.chat_sft",
+        "--source=base",
+        "--model-tag=20261207-vagrawal-more_code-01-data-a01",
+        "--model-step=5176",
+        "--output-tag=20261207-vagrawal-more_code-01-data-a01",
+        "--load-optimizer=1",
+        "--mixture=gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1",
+        "--num-iterations=768",
+        "--max-seq-len=1024",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--init-lr-frac=0.8",
+        "--warmup-ratio=0.0",
+        "--warmdown-ratio=0.5",
+        "--final-lr-frac=0.0",
+        "--eval-every=200",
+        "--eval-tokens=5242880",
+        "--val-every=0",
+        "--val-max-problems=400",
+        "--val-suite=data/val",
+        "--save-every=25",
+        "--device-type=cuda",
+        "--run=20261207-vagrawal-more_code-01-data-a01-sft"
+      ]
+    },
+    {
+      "name": "evaluate",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.evaluate",
+        "--model=sft:20261207-vagrawal-more_code-01-data-a01",
+        "--suite=data/val",
+        "--families=math,code",
+        "--max-problems=-1",
+        "--batch-size=256",
+        "--data-flops=0",
+        "--device-type=cuda",
+        "--output=/scratch/vagrawal/cs433-llm/attempts/20261207-vagrawal-more_code-01-data-a01/metrics/final.json",
+        "--save-outputs=/scratch/vagrawal/cs433-llm/attempts/20261207-vagrawal-more_code-01-data-a01/metrics/final_outputs.jsonl"
+      ]
+    },
+    {
+      "name": "execution-audit",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.mixture_sweep",
+        "check",
+        "--kind=more_code",
+        "--run-dir=/scratch/vagrawal/cs433-llm/attempts/20261207-vagrawal-more_code-01-data-a01"
+      ]
+    }
+  ],
+  "commit": "4404828fa56753a8fde99b597d1279623760ee6c",
+  "started_at": "2026-12-07T22:54:28+00:00",
+  "status": "executed",
+  "python": "3.10.21 (main, Sep 29 2026, 14:59:52) [Clang 22.1.3 ]",
+  "executable": "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+  "platform": "Linux-5.14.0-427.42.1.el9_4.x86_64-x86_64-with-glibc2.34",
+  "host": "kl014",
+  "nproc": 1,
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "WANDB_MODE": "online",
+    "WANDB_RUN_GROUP": "20261207-vagrawal-more_code-01-data-a01",
+    "WANDB_DIR": "/home/vagrawal/cs433-llm/telemetry/20261207-vagrawal-more_code-01-data-a01",
+    "SLURM_JOB_ID": "5229949",
+    "SLURM_JOB_NODELIST": "kl014",
+    "SLURM_JOB_ACCOUNT": "cs-433",
+    "SLURM_JOB_PARTITION": "l40s",
+    "SLURM_CPUS_PER_TASK": "8",
+    "SLURM_JOB_QOS": "academic",
+    "PYTHONUNBUFFERED": "1",
+    "HF_HOME": "/scratch/vagrawal/cs433-llm/cache/huggingface",
+    "UV_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/uv",
+    "UV_PROJECT_ENVIRONMENT": "/home/vagrawal/cs433-llm/environment/.venv",
+    "KUMA_HOME_ROOT": "/home/vagrawal/cs433-llm",
+    "KUMA_RUN_ROOT": "/scratch/vagrawal/cs433-llm",
+    "KUMA_ARCHIVE_ROOT": "/scratch/vagrawal/cs433-llm/archives",
+    "KUMA_ARCHIVE_POLICY": "scratch",
+    "KUMA_QUOTA_SNAPSHOT": "/home/vagrawal/cs433-llm/storage/home-quota.json",
+    "TORCHINDUCTOR_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/torchinductor",
+    "TRITON_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/triton",
+    "CUDA_CACHE_PATH": "/scratch/vagrawal/cs433-llm/cache/cuda",
+    "XDG_CACHE_HOME": "/scratch/vagrawal/cs433-llm/cache/xdg",
+    "WANDB_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/wandb",
+    "WANDB_DATA_DIR": "/scratch/vagrawal/cs433-llm/cache/wandb-data",
+    "TMPDIR": "/scratch/vagrawal/cs433-llm/tmp",
+    "UV_LINK_MODE": "copy"
+  },
+  "base_dir": "/scratch/vagrawal/cs433-llm/attempts/20261207-vagrawal-more_code-01-data-a01/base",
+  "stages": [
+    {
+      "name": "input-admission",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.mixture_sweep",
+        "admit",
+        "--kind=more_code",
+        "--run-dir=/scratch/vagrawal/cs433-llm/attempts/20261207-vagrawal-more_code-01-data-a01"
+      ],
+      "started_at": "2026-12-07T22:56:25+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T22:56:53+00:00",
+      "seconds": 28.165199199691415
+    },
+    {
+      "name": "budget",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.experiment_budget",
+        "--plan=configs/plans/20261207-control768.json"
+      ],
+      "started_at": "2026-12-07T22:56:53+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T22:57:10+00:00",
+      "seconds": 16.21891807205975
+    },
+    {
+      "name": "budget-detail",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.plan_budget",
+        "--plan=configs/plans/20261207-control768.json"
+      ],
+      "started_at": "2026-12-07T22:57:10+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T22:57:13+00:00",
+      "seconds": 3.0383116398006678
+    },
+    {
+      "name": "flops",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.check_flops",
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ],
+      "started_at": "2026-12-07T22:57:13+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T22:57:26+00:00",
+      "seconds": 13.485259989276528
+    },
+    {
+      "name": "pretrain",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.base_train",
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L",
+        "--mixture=configs/mixtures/20261207-more_code.json",
+        "--num-iterations=5176",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--scalar-lr=0.5",
+        "--weight-decay=0.28",
+        "--warmup-steps=40",
+        "--warmdown-ratio=0.65",
+        "--final-lr-frac=0.05",
+        "--eval-every=250",
+        "--eval-tokens=10485760",
+        "--sample-every=2000",
+        "--save-every=250",
+        "--resume-from-step=-1",
+        "--device-type=cuda",
+        "--model-tag=20261207-vagrawal-more_code-01-data-a01",
+        "--run=20261207-vagrawal-more_code-01-data-a01-pretrain",
+        "--mixture-unit=packed",
+        "--max-source-epochs=1",
+        "--repeat-sources=codeparrot"
+      ],
+      "started_at": "2026-12-07T22:57:26+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-08T03:59:28+00:00",
+      "seconds": 18122.138324278407
+    },
+    {
+      "name": "source-allocation",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.mixture_sweep",
+        "source-check",
+        "--kind=more_code",
+        "--run-dir=/scratch/vagrawal/cs433-llm/attempts/20261207-vagrawal-more_code-01-data-a01"
+      ],
+      "started_at": "2026-12-08T03:59:28+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-08T03:59:29+00:00",
+      "seconds": 0.4334096349775791
+    },
+    {
+      "name": "sft",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.chat_sft",
+        "--source=base",
+        "--model-tag=20261207-vagrawal-more_code-01-data-a01",
+        "--model-step=5176",
+        "--output-tag=20261207-vagrawal-more_code-01-data-a01",
+        "--load-optimizer=1",
+        "--mixture=gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1",
+        "--num-iterations=768",
+        "--max-seq-len=1024",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--init-lr-frac=0.8",
+        "--warmup-ratio=0.0",
+        "--warmdown-ratio=0.5",
+        "--final-lr-frac=0.0",
+        "--eval-every=200",
+        "--eval-tokens=5242880",
+        "--val-every=0",
+        "--val-max-problems=400",
+        "--val-suite=data/val",
+        "--save-every=25",
+        "--device-type=cuda",
+        "--run=20261207-vagrawal-more_code-01-data-a01-sft"
+      ],
+      "started_at": "2026-12-08T03:59:29+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-08T04:44:38+00:00",
+      "seconds": 2708.745668235235
+    },
+    {
+      "name": "evaluate",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.evaluate",
+        "--model=sft:20261207-vagrawal-more_code-01-data-a01",
+        "--suite=data/val",
+        "--families=math,code",
+        "--max-problems=-1",
+        "--batch-size=256",
+        "--data-flops=0",
+        "--device-type=cuda",
+        "--output=/scratch/vagrawal/cs433-llm/attempts/20261207-vagrawal-more_code-01-data-a01/metrics/final.json",
+        "--save-outputs=/scratch/vagrawal/cs433-llm/attempts/20261207-vagrawal-more_code-01-data-a01/metrics/final_outputs.jsonl"
+      ],
+      "started_at": "2026-12-08T04:44:38+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-08T04:45:26+00:00",
+      "seconds": 47.99027838092297
+    },
+    {
+      "name": "execution-audit",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.mixture_sweep",
+        "check",
+        "--kind=more_code",
+        "--run-dir=/scratch/vagrawal/cs433-llm/attempts/20261207-vagrawal-more_code-01-data-a01"
+      ],
+      "started_at": "2026-12-08T04:45:26+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-08T04:45:28+00:00",
+      "seconds": 2.3369377879425883
+    }
+  ],
+  "finished_at": "2026-12-08T04:45:28+00:00"
+}

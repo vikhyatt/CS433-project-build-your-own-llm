@@ -1,0 +1,143 @@
+{
+  "step": 5176,
+  "val_bpb": 0.8712283525146848,
+  "model_config": {
+    "sequence_len": 1024,
+    "vocab_size": 32768,
+    "n_layer": 12,
+    "n_head": 6,
+    "n_kv_head": 6,
+    "n_embd": 768,
+    "window_pattern": "L"
+  },
+  "user_config": {
+    "run": "20261207-vagrawal-more_math-01-data-a01-pretrain",
+    "device_type": "cuda",
+    "fp8": false,
+    "fp8_recipe": "tensorwise",
+    "mixture": "configs/mixtures/20261207-more_math.json",
+    "max_source_epochs": 1,
+    "mixture_unit": "packed",
+    "repeat_sources": "codeparrot",
+    "depth": 12,
+    "aspect_ratio": 64,
+    "head_dim": 128,
+    "max_seq_len": 1024,
+    "window_pattern": "L",
+    "init_from": null,
+    "num_iterations": 5176,
+    "device_batch_size": 32,
+    "batch_size": 512,
+    "embedding_lr": 0.3,
+    "unembedding_lr": 0.008,
+    "weight_decay": 0.28,
+    "matrix_lr": 0.02,
+    "scalar_lr": 0.5,
+    "warmup_steps": 40,
+    "warmdown_ratio": 0.65,
+    "final_lr_frac": 0.05,
+    "resume_from_step": -1,
+    "eval_every": 250,
+    "eval_tokens": 10485760,
+    "sample_every": 2000,
+    "save_every": 250,
+    "model_tag": "20261207-vagrawal-more_math-01-data-a01"
+  },
+  "device_batch_size": 32,
+  "max_seq_len": 1024,
+  "batch_size": 512,
+  "total_batch_size": 524288,
+  "dataloader_state_dict": {
+    "sources": {
+      "fineweb": {
+        "pq_idx": 8,
+        "rg_idx": 184,
+        "epoch": 1
+      },
+      "finemath": {
+        "pq_idx": 10,
+        "rg_idx": 44,
+        "epoch": 1
+      },
+      "codeparrot": {
+        "pq_idx": 2,
+        "rg_idx": 34,
+        "epoch": 1
+      }
+    },
+    "tokens": {
+      "fineweb": 1235823760,
+      "finemath": 3390474012,
+      "codeparrot": 2200480913
+    },
+    "encoded_tokens": {
+      "fineweb": 1235823760,
+      "finemath": 3390474012,
+      "codeparrot": 2200480913
+    },
+    "packed_tokens": {
+      "fineweb": 814124032,
+      "finemath": 1511945216,
+      "codeparrot": 387678208
+    },
+    "batch_source_tokens": {
+      "fineweb": 9216,
+      "finemath": 18432,
+      "codeparrot": 5120
+    },
+    "mixture_unit": "packed"
+  },
+  "source_tokens_consumed": {
+    "fineweb": 814114816,
+    "finemath": 1511926784,
+    "codeparrot": 387673088
+  },
+  "mixture": {
+    "fineweb": 0.3,
+    "finemath": 0.5571428571428572,
+    "codeparrot": 0.14285714285714285
+  },
+  "compute_ledger": {
+    "stages": [
+      {
+        "uid": "525454b5221e412c931c5234a0975dd0",
+        "stage": "base_train",
+        "flops": 2.100013061124391e+18,
+        "finished_at": "2026-12-08T03:56:27+00:00",
+        "run": "20261207-vagrawal-more_math-01-data-a01-pretrain",
+        "model_tag": "20261207-vagrawal-more_math-01-data-a01",
+        "step": 5176,
+        "tokens": 2713714688,
+        "mixture": {
+          "fineweb": 0.3,
+          "finemath": 0.5571428571428572,
+          "codeparrot": 0.14285714285714285
+        },
+        "init_from": null,
+        "data": {
+          "pretrain": {
+            "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98",
+            "finemath": "0e656ab4c196cc669cd9a791e7b58a0177ccc696edaa6480d24e6768b1b16651",
+            "codeparrot": "00fd9e700dc9febca5f55e59443b9e0109060ecc443e847066887c8254e02372"
+          }
+        },
+        "source_tokens": {
+          "fineweb": 814114816,
+          "finemath": 1511926784,
+          "codeparrot": 387673088
+        },
+        "mixture_unit": "packed"
+      }
+    ],
+    "train_flops": 2.100013061124391e+18
+  },
+  "parent_ledger": {
+    "stages": [],
+    "train_flops": 0.0
+  },
+  "loop_state": {
+    "min_val_bpb": 0.8712283525146848,
+    "smooth_train_loss": 1.9755106020530464,
+    "total_training_time": 17276.738511562347
+  }
+}

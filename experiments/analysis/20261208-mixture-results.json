@@ -1,0 +1,597 @@
+{
+  "models": {
+    "control": {
+      "run_id": "20261203-vagrawal-coverage768-01-sft-a01",
+      "score_percent": 32.154761904761905,
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 28,
+          "n": 200,
+          "accuracy": 0.14
+        },
+        "math/gsm8k_easy": {
+          "correct": 49,
+          "n": 147,
+          "accuracy": 0.3333333333333333
+        },
+        "code/python_math": {
+          "correct": 134,
+          "n": 200,
+          "accuracy": 0.67
+        },
+        "code/mbpp_easy": {
+          "correct": 13,
+          "n": 91,
+          "accuracy": 0.14285714285714285
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.115939008778076e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.4116069620021985e+18,
+        "fraction_of_budget": 0.8038689873340662,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "outputs_sha256": "d43b9e5748e245f6d8258df460f98b4013c97f64b5cd0bc9ec9339734bb3f9d8",
+      "source_commit": "34fdaa252881d29f0f18c53a4237bed78a403d25"
+    },
+    "more_code": {
+      "run_id": "20261207-vagrawal-more_code-01-data-a01",
+      "score_percent": 32.18524332810047,
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 25,
+          "n": 200,
+          "accuracy": 0.125
+        },
+        "math/gsm8k_easy": {
+          "correct": 48,
+          "n": 147,
+          "accuracy": 0.32653061224489793
+        },
+        "code/python_math": {
+          "correct": 143,
+          "n": 200,
+          "accuracy": 0.715
+        },
+        "code/mbpp_easy": {
+          "correct": 11,
+          "n": 91,
+          "accuracy": 0.12087912087912088
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.115939008778076e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.4116069620021985e+18,
+        "fraction_of_budget": 0.8038689873340662,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "outputs_sha256": "dd6156546bbcbc735a2cf28cfa30b3862ecf2d0f55db552c6b4464c5e6f6d4d5",
+      "source_commit": "4404828fa56753a8fde99b597d1279623760ee6c",
+      "protocol_audit": {
+        "steps": 768,
+        "parent": "20261207-vagrawal-more_code-01-data-a01",
+        "parent_step": 5176,
+        "expected_cumulative_flops": 2411606962002198528,
+        "selected_checkpoint_sha256": "6e8b5b5293cf8341c3ad261446e3de12c893236a4c8fd191b604bb7210abf5d2",
+        "coverage": {
+          "gsm8k_full": {
+            "unique_rows": 6351,
+            "presentations": 9643,
+            "repeated_presentations": 3292,
+            "max_presentations": 2,
+            "first_repeat": {
+              "step": 15,
+              "unique_rows_so_far": 194
+            },
+            "limit": 2,
+            "eligible_pool_rows": 7100,
+            "pool_coverage_fraction": 0.8945070422535212
+          },
+          "mbpp_full": {
+            "unique_rows": 398,
+            "presentations": 600,
+            "repeated_presentations": 202,
+            "max_presentations": 2,
+            "first_repeat": {
+              "step": 24,
+              "unique_rows_so_far": 17
+            },
+            "limit": 2,
+            "eligible_pool_rows": 446,
+            "pool_coverage_fraction": 0.8923766816143498
+          },
+          "tinygsm_full": {
+            "unique_rows": 465922,
+            "presentations": 465922,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1,
+            "eligible_pool_rows": 679132,
+            "pool_coverage_fraction": 0.686055140974067
+          },
+          "metamathqa_full": {
+            "unique_rows": 159963,
+            "presentations": 159963,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1,
+            "eligible_pool_rows": 233209,
+            "pool_coverage_fraction": 0.6859212123031272
+          },
+          "magicoder_full": {
+            "unique_rows": 26116,
+            "presentations": 26116,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1,
+            "eligible_pool_rows": 37784,
+            "pool_coverage_fraction": 0.6911920389582892
+          },
+          "smoltalk_full": {
+            "unique_rows": 315525,
+            "presentations": 315525,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1,
+            "eligible_pool_rows": 459707,
+            "pool_coverage_fraction": 0.6863610952193462
+          }
+        },
+        "review_status": "awaiting independent scientific review",
+        "limits": "Novelty measured by deterministic CPU replay of the exact unchanged loader/inputs; runtime steps/mixture/fingerprints checked. Not an independent GPU scientific review."
+      },
+      "source_allocation": {
+        "completed_steps": 5176,
+        "source_tokens": {
+          "fineweb": 814114816,
+          "finemath": 775347200,
+          "codeparrot": 1124252672
+        },
+        "source_flops": {
+          "fineweb": 6.300042353070244e+17,
+          "finemath": 6.000038449532928e+17,
+          "codeparrot": 8.700049808640737e+17
+        },
+        "source_budget_percent": {
+          "fineweb": 21.00014117690081,
+          "finemath": 20.00012816510976,
+          "codeparrot": 29.000166028802457
+        },
+        "pretraining_flops": 2.100013061124391e+18,
+        "row_rounding_tolerance_tokens": 1024,
+        "accounting": "Consumed source-homogeneous rows, excluding prefetched batches; BOS/cropped positions included as compute positions.",
+        "reader_epochs": {
+          "fineweb": 1,
+          "finemath": 1,
+          "codeparrot": 3
+        }
+      }
+    },
+    "more_math": {
+      "run_id": "20261207-vagrawal-more_math-01-data-a01",
+      "score_percent": 33.36113291470434,
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 30,
+          "n": 200,
+          "accuracy": 0.15
+        },
+        "math/gsm8k_easy": {
+          "correct": 53,
+          "n": 147,
+          "accuracy": 0.36054421768707484
+        },
+        "code/python_math": {
+          "correct": 145,
+          "n": 200,
+          "accuracy": 0.725
+        },
+        "code/mbpp_easy": {
+          "correct": 9,
+          "n": 91,
+          "accuracy": 0.0989010989010989
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.115939008778076e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.4116069620021985e+18,
+        "fraction_of_budget": 0.8038689873340662,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "outputs_sha256": "d4b48b6fa627358d170e318be8cd7c5d322b70a2d77295c05c05b9d7c9ec8e5c",
+      "source_commit": "072f3104bb9891b4ecb25028fbef6e87db0423fe",
+      "protocol_audit": {
+        "steps": 768,
+        "parent": "20261207-vagrawal-more_math-01-data-a01",
+        "parent_step": 5176,
+        "expected_cumulative_flops": 2411606962002198528,
+        "selected_checkpoint_sha256": "a08035a4c7babd5b0f55ab23f66668b92ad73f2031eb5667cb24caa3b4e43d4e",
+        "coverage": {
+          "gsm8k_full": {
+            "unique_rows": 6351,
+            "presentations": 9643,
+            "repeated_presentations": 3292,
+            "max_presentations": 2,
+            "first_repeat": {
+              "step": 15,
+              "unique_rows_so_far": 194
+            },
+            "limit": 2,
+            "eligible_pool_rows": 7100,
+            "pool_coverage_fraction": 0.8945070422535212
+          },
+          "mbpp_full": {
+            "unique_rows": 398,
+            "presentations": 600,
+            "repeated_presentations": 202,
+            "max_presentations": 2,
+            "first_repeat": {
+              "step": 24,
+              "unique_rows_so_far": 17
+            },
+            "limit": 2,
+            "eligible_pool_rows": 446,
+            "pool_coverage_fraction": 0.8923766816143498
+          },
+          "tinygsm_full": {
+            "unique_rows": 465922,
+            "presentations": 465922,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1,
+            "eligible_pool_rows": 679132,
+            "pool_coverage_fraction": 0.686055140974067
+          },
+          "metamathqa_full": {
+            "unique_rows": 159963,
+            "presentations": 159963,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1,
+            "eligible_pool_rows": 233209,
+            "pool_coverage_fraction": 0.6859212123031272
+          },
+          "magicoder_full": {
+            "unique_rows": 26116,
+            "presentations": 26116,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1,
+            "eligible_pool_rows": 37784,
+            "pool_coverage_fraction": 0.6911920389582892
+          },
+          "smoltalk_full": {
+            "unique_rows": 315525,
+            "presentations": 315525,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1,
+            "eligible_pool_rows": 459707,
+            "pool_coverage_fraction": 0.6863610952193462
+          }
+        },
+        "review_status": "awaiting independent scientific review",
+        "limits": "Novelty measured by deterministic CPU replay of the exact unchanged loader/inputs; runtime steps/mixture/fingerprints checked. Not an independent GPU scientific review."
+      },
+      "source_allocation": {
+        "completed_steps": 5176,
+        "source_tokens": {
+          "fineweb": 814114816,
+          "finemath": 1511926784,
+          "codeparrot": 387673088
+        },
+        "source_flops": {
+          "fineweb": 6.300042353070244e+17,
+          "finemath": 1.170007299552854e+18,
+          "codeparrot": 3.000015262645125e+17
+        },
+        "source_budget_percent": {
+          "fineweb": 21.00014117690081,
+          "finemath": 39.00024331842847,
+          "codeparrot": 10.000050875483751
+        },
+        "pretraining_flops": 2.100013061124391e+18,
+        "row_rounding_tolerance_tokens": 1024,
+        "accounting": "Consumed source-homogeneous rows, excluding prefetched batches; BOS/cropped positions included as compute positions.",
+        "reader_epochs": {
+          "fineweb": 1,
+          "finemath": 1,
+          "codeparrot": 1
+        }
+      }
+    },
+    "both": {
+      "run_id": "20261207-vagrawal-both-01-data-a01",
+      "score_percent": 33.75497121925694,
+      "subsets": {
+        "math/arithmetic": {
+          "correct": 43,
+          "n": 200,
+          "accuracy": 0.215
+        },
+        "math/gsm8k_easy": {
+          "correct": 44,
+          "n": 147,
+          "accuracy": 0.29931972789115646
+        },
+        "code/python_math": {
+          "correct": 143,
+          "n": 200,
+          "accuracy": 0.715
+        },
+        "code/mbpp_easy": {
+          "correct": 11,
+          "n": 91,
+          "accuracy": 0.12087912087912088
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.115939008778076e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.4116069620021985e+18,
+        "fraction_of_budget": 0.8038689873340662,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "outputs_sha256": "9cea4433679c5238520858d2ce175de688f29db280dea8941be45410c53fdd0f",
+      "source_commit": "fe2abc12d53846dccb1b01f6ab873d2aaf6eaba5",
+      "protocol_audit": {
+        "steps": 768,
+        "parent": "20261207-vagrawal-both-01-data-a01",
+        "parent_step": 5176,
+        "expected_cumulative_flops": 2411606962002198528,
+        "selected_checkpoint_sha256": "7ec4a9ac9cb5b59d1d8a827dc583672685bc14b9c470a4f96ad0d1fc1df0a782",
+        "coverage": {
+          "gsm8k_full": {
+            "unique_rows": 6351,
+            "presentations": 9643,
+            "repeated_presentations": 3292,
+            "max_presentations": 2,
+            "first_repeat": {
+              "step": 15,
+              "unique_rows_so_far": 194
+            },
+            "limit": 2,
+            "eligible_pool_rows": 7100,
+            "pool_coverage_fraction": 0.8945070422535212
+          },
+          "mbpp_full": {
+            "unique_rows": 398,
+            "presentations": 600,
+            "repeated_presentations": 202,
+            "max_presentations": 2,
+            "first_repeat": {
+              "step": 24,
+              "unique_rows_so_far": 17
+            },
+            "limit": 2,
+            "eligible_pool_rows": 446,
+            "pool_coverage_fraction": 0.8923766816143498
+          },
+          "tinygsm_full": {
+            "unique_rows": 465922,
+            "presentations": 465922,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1,
+            "eligible_pool_rows": 679132,
+            "pool_coverage_fraction": 0.686055140974067
+          },
+          "metamathqa_full": {
+            "unique_rows": 159963,
+            "presentations": 159963,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1,
+            "eligible_pool_rows": 233209,
+            "pool_coverage_fraction": 0.6859212123031272
+          },
+          "magicoder_full": {
+            "unique_rows": 26116,
+            "presentations": 26116,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1,
+            "eligible_pool_rows": 37784,
+            "pool_coverage_fraction": 0.6911920389582892
+          },
+          "smoltalk_full": {
+            "unique_rows": 315525,
+            "presentations": 315525,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1,
+            "eligible_pool_rows": 459707,
+            "pool_coverage_fraction": 0.6863610952193462
+          }
+        },
+        "review_status": "awaiting independent scientific review",
+        "limits": "Novelty measured by deterministic CPU replay of the exact unchanged loader/inputs; runtime steps/mixture/fingerprints checked. Not an independent GPU scientific review."
+      },
+      "source_allocation": {
+        "completed_steps": 5176,
+        "source_tokens": {
+          "fineweb": 542742528,
+          "finemath": 1240555520,
+          "codeparrot": 930416640
+        },
+        "source_flops": {
+          "fineweb": 4.200022952551711e+17,
+          "finemath": 9.600061519252685e+17,
+          "codeparrot": 7.200046139439514e+17
+        },
+        "source_budget_percent": {
+          "fineweb": 14.000076508505703,
+          "finemath": 32.00020506417562,
+          "codeparrot": 24.000153798131713
+        },
+        "pretraining_flops": 2.100013061124391e+18,
+        "row_rounding_tolerance_tokens": 1024,
+        "accounting": "Consumed source-homogeneous rows, excluding prefetched batches; BOS/cropped positions included as compute positions.",
+        "reader_epochs": {
+          "fineweb": 1,
+          "finemath": 1,
+          "codeparrot": 3
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "more_code": {
+      "change_pp": 0.030481423338566155,
+      "paired_bootstrap95_pp": [
+        -3.5480785583464156,
+        3.534996402407116
+      ],
+      "equivalence_margin_pp": 2,
+      "equivalence_within2pp": false,
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "newly_correct": 6,
+          "regressed": 8,
+          "unchanged": 77,
+          "change_pp": -2.197802197802198
+        },
+        "code/python_math": {
+          "n": 200,
+          "newly_correct": 29,
+          "regressed": 20,
+          "unchanged": 151,
+          "change_pp": 4.5
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "newly_correct": 8,
+          "regressed": 11,
+          "unchanged": 181,
+          "change_pp": -1.5
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "newly_correct": 19,
+          "regressed": 20,
+          "unchanged": 108,
+          "change_pp": -0.6802721088435374
+        }
+      },
+      "resamples": 20000,
+      "analysis_seed": 0,
+      "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+    },
+    "more_math": {
+      "change_pp": 1.2063710099424383,
+      "paired_bootstrap95_pp": [
+        -2.064210491889063,
+        4.472599424385132
+      ],
+      "equivalence_margin_pp": 2,
+      "equivalence_within2pp": false,
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "newly_correct": 3,
+          "regressed": 7,
+          "unchanged": 81,
+          "change_pp": -4.395604395604396
+        },
+        "code/python_math": {
+          "n": 200,
+          "newly_correct": 25,
+          "regressed": 14,
+          "unchanged": 161,
+          "change_pp": 5.5
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "newly_correct": 18,
+          "regressed": 16,
+          "unchanged": 166,
+          "change_pp": 1.0
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "newly_correct": 19,
+          "regressed": 15,
+          "unchanged": 113,
+          "change_pp": 2.7210884353741496
+        }
+      },
+      "resamples": 20000,
+      "analysis_seed": 0,
+      "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+    },
+    "both": {
+      "change_pp": 1.6002093144950291,
+      "paired_bootstrap95_pp": [
+        -1.8388932496075354,
+        5.075551085818943
+      ],
+      "equivalence_margin_pp": 2,
+      "equivalence_within2pp": false,
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "newly_correct": 3,
+          "regressed": 5,
+          "unchanged": 83,
+          "change_pp": -2.197802197802198
+        },
+        "code/python_math": {
+          "n": 200,
+          "newly_correct": 32,
+          "regressed": 23,
+          "unchanged": 145,
+          "change_pp": 4.5
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "newly_correct": 22,
+          "regressed": 7,
+          "unchanged": 171,
+          "change_pp": 7.5
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "newly_correct": 19,
+          "regressed": 24,
+          "unchanged": 104,
+          "change_pp": -3.401360544217687
+        }
+      },
+      "resamples": 20000,
+      "analysis_seed": 0,
+      "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+    }
+  },
+  "compact_indexed_files_verified": 263,
+  "paired_method_source_sha256": "ebd45bb6652a9409234ac3110919217e81572eb5bdafb25c717b0233e37043af",
+  "review_status": "executed; integrity/mechanical checks passed; independent scientific review pending",
+  "limits": "Original final768 selections/full638 evaluation retained. Conditional paired stratified bootstrap for fixed checkpoints; no training replicates or adaptive/multiple-comparison correction. No new candidate promotion or source-text changes."
+}

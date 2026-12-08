@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "kind": "both",
+  "expected_total_flops": 2411606962002198528,
+  "fresh_smoke": "20261207-vagrawal-research-01-smoke-a01",
+  "weights": {
+    "fineweb": 14,
+    "finemath": 32,
+    "codeparrot": 24
+  }
+}

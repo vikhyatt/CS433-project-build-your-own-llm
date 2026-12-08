@@ -3,24 +3,28 @@
     "smoke": 5229945,
     "capacity_and_packing": 5229946,
     "reasoning": 5229948,
-    "python_contract_audit": 5230058
-  },
-  "running": {
+    "python_contract_audit": 5230058,
     "more_code": 5229949,
     "more_math": 5229950,
     "both": 5229951
   },
+  "running": {},
   "pending_priority": {},
   "held": {
     "partial_contract_prep": 5229947,
     "premature_selection": 5229952
   },
   "latest_observed_training_steps": {
-    "more_code": 64,
-    "more_math": 63
+    "more_code": 5176,
+    "more_math": 5176,
+    "both": 5176
   },
-  "new_official_candidate_scores": null,
+  "new_official_candidate_scores": {
+    "more_code": 32.18524332810047,
+    "more_math": 33.36113291470434,
+    "both": 33.75497121925694
+  },
   "reference_unchanged": true,
-  "review_status": "Executed audits; independent review pending; raw generation/source-signature followup needed before selection.",
-  "both_stage": "Scheduler running; initializing, no pretraining step observed yet"
+  "review_status": "All stages executed; integrity/mechanical gates pass; independent scientific review pending. All paired overall95% intervals cross zero; reference unchanged.",
+  "both_stage": "Completed PT5176/SFT768/full638"
 }

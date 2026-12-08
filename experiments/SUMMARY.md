@@ -1,5 +1,20 @@
 # Shared experiment summary and comparison controls
 
+**8 December completed mixture results:** all3 COMPLETED/0:0, all9 stages/full638
+and protocol gates pass. More-code32.185243%, more-math33.361133%,
+combined33.754971% vs control32.154762%; all80.386899%B, same controlSFT768.
+All paired conditional95% intervals include zero; no reference promotion.
+No MBPP gain (11/9/11 correct vs13). No running jobs;5229947/5229952 held.
+[Full results, all4 counts, source proportions, stage budgets and limitations](analysis/20261208-mixture-results.md).
+
+| Design | PT web/math/code token shares | Overall | Δ control (pp) | Arithmetic /200 | GSM /147 | Python-math /200 | MBPP /91 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Frozen control768 | 57.14/28.57/14.29 | 32.154762% | +0.000000 | 28 | 49 | 134 | 13 |
+| More code | 30/28.57/41.43 | 32.185243% | +0.030481 | 25 | 48 | 143 | 11 |
+| More math | 30/55.71/14.29 | 33.361133% | +1.206371 | 30 | 53 | 145 | 9 |
+| More math + code | 20/45.71/34.29 | 33.754971% | +1.600209 | 43 | 44 | 143 | 11 |
+
+
 **8 December live check:** smoke5229945, capacity/packing5229946, reasoning5229948
 and complete contract audit5230058 COMPLETED/0:0, all recorder stages pass.
 All three mixture jobs now RUNNING: more-code5229949 at64/5176,
