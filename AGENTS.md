@@ -100,6 +100,12 @@ recorded above. Independent scientific review remains pending.
 
 ## Start here
 
+For teammate onboarding and reuse of the current SFT control, read
+`experiments/HANDOFF.md` and `configs/sft/control_coverage768_v1.json`. The latter
+is a recorder-stage template, not a standalone training config. Render parent
+identity with `scripts.render_sft_control`; still declare inputs, actual cumulative
+budget, smoke/packing gates and full evaluation in each new experiment recipe.
+
 Read `experiments/SUMMARY.md` for the reconciled cross-study results and
 `experiments/controls/working_reference_v2.json` for the current operational
 comparison reference. Earlier chronological progress notes may be superseded by

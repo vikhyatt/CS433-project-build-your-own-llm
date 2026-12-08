@@ -1,0 +1,32 @@
+{
+  "name": "sft",
+  "module": "scripts.chat_sft",
+  "distributed": true,
+  "args": [
+    "--source=base",
+    "--model-tag={parent_tag}",
+    "--model-step={parent_step}",
+    "--output-tag={run_id}",
+    "--load-optimizer=1",
+    "--mixture=gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1",
+    "--num-iterations=768",
+    "--max-seq-len=1024",
+    "--batch-size=512",
+    "--device-batch-size=32",
+    "--embedding-lr=0.3",
+    "--unembedding-lr=0.008",
+    "--matrix-lr=0.02",
+    "--init-lr-frac=0.8",
+    "--warmup-ratio=0.0",
+    "--warmdown-ratio=0.5",
+    "--final-lr-frac=0.0",
+    "--eval-every=200",
+    "--eval-tokens=5242880",
+    "--val-every=0",
+    "--val-max-problems=400",
+    "--val-suite=data/val",
+    "--save-every=25",
+    "--device-type=cuda",
+    "--run={run_id}-sft"
+  ]
+}

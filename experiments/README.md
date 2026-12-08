@@ -1,5 +1,9 @@
 # Experiment workflow
 
+For a clean colleague handoff, start with [HANDOFF.md](HANDOFF.md): all33 completed
+candidate designs, lessons, exact recipe links, reproduction instructions and the
+[reusable SFT control stage](../configs/sft/control_coverage768_v1.json).
+
 This system adds experiment provenance around the existing training scripts. It
 does not change training, official evaluation, accounting, or data processing.
 The implementation uses Python's standard library; training uses the existing

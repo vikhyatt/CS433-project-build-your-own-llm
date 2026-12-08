@@ -1,5 +1,9 @@
 # Shared experiment summary and comparison controls
 
+For a clean colleague handoff, start with [HANDOFF.md](HANDOFF.md): all33 completed
+candidate designs, lessons, exact recipe links, reproduction instructions and the
+[reusable SFT control stage](../configs/sft/control_coverage768_v1.json).
+
 **8 December fixed-code study submitted:** [receipt](launches/20261208-vagrawal-codecap-01.json).
 Models5233395/5233396 (PT70/75%B +same controlSFT768) wait on shared prep5233394,
 which waits on fresh smoke5233393 RUNNING. Both FLOP checks passed; full smoke
