@@ -1,0 +1,88 @@
+"""Scientific invariants: equal compute, shared-parent contrast and unchanged text."""
+import copy
+from pathlib import Path
+import unittest
+from unittest.mock import patch
+
+from scripts import budget95_study as study
+from scripts.budget95_sft import occurrence_order
+from scripts.experiments import ROOT, load_recipe
+from scripts.sft_followup_study import CONTROL, PARENT, STEP_FLOPS
+
+
+class Budget95Tests(unittest.TestCase):
+    def setUp(self):
+        self.spec = study.shared.SPEC
+
+    def tearDown(self):
+        study.shared.SPEC = self.spec
+
+    def test_all_five_equal_cost_and_code_cap(self):
+        s = study.specification()
+        candidates = {k:d for k,d in s['designs'].items() if k!='shared-parent'}
+        self.assertEqual(len(candidates),5)
+        for k,d in candidates.items():
+            a = study.allocation(k,818176)
+            self.assertEqual(d['pretraining_steps']+d['sft_steps'],7024)
+            self.assertLessEqual(a['cumulative_flops'],2.85e18)
+            self.assertGreater(a['cumulative_flops'],2.849e18)
+            self.assertEqual(sum(a['source_weights'].values()),d['pretraining_steps']*512)
+            self.assertEqual(a['source_weights']['codeparrot'],818176)
+            self.assertGreater(a['source_weights']['finemath'],a['source_weights']['fineweb'])
+            plan = study.read(ROOT/d['plan'])
+            self.assertEqual([v['steps'] for v in plan['train']],[d['pretraining_steps'],d['sft_steps']])
+        self.assertEqual(study.allocation('repeat-native',818176),study.allocation('unique-first',818176))
+        self.assertLess(abs(study.allocation('math85',818176)['source_budget_percent']['fineweb']-14),.0001)
+
+    def test_occurrence_layers_preserve_multiset_and_stability(self):
+        # Different positions can be duplicate views of the same physical source row.
+        original = [4,2,6,1,0,5,3,7]
+        keys = ['a','b','a','b','c','a','d','c']
+        ordered, counts = occurrence_order(original,lambda p:keys[p])
+        self.assertEqual(ordered,[4,2,6,1,0,3,7,5])
+        self.assertCountEqual(ordered,original)
+        self.assertEqual(original,[4,2,6,1,0,5,3,7])
+        self.assertEqual(counts,dict(a=3,b=2,c=2,d=1))
+        self.assertEqual(len({keys[p] for p in ordered[:4]}),4)
+
+    def test_only_declared_native_flags_change_and_shared_parent_imports(self):
+        spec = study.specification()
+        control = load_recipe(ROOT/'experiments/records'/CONTROL/'recipe.json')
+        parent = load_recipe(ROOT/'experiments/records'/PARENT/'recipe.json')
+        get = lambda r,n:next(st for st in r['stages'] if st['name']==n)
+        inputs = []
+
+        def fake_input(archive,rel,destination=None):
+            inputs.append(rel)
+            return dict(source='/tmp/'+rel,destination=destination or rel.removeprefix('base/'),sha256='a'*64,producer_run='prep',uri='file:///tmp')
+
+        for kind,d in spec['designs'].items():
+            def checked(archive,rel):
+                if rel=='metrics/allocation.json':
+                    return dict(designs={k:study.allocation(k,818176) for k in spec['designs']})
+                return dict(mixture=','.join(f'{n}:{v*d["copies"]}' for n,v in study.LIMITS.items()))
+            with patch.object(study,'proof_archive',return_value=Path('/tmp/prep')),patch.object(study,'sealed_producer',return_value=Path('/tmp/parent')),patch.object(study,'checked_json',side_effect=checked),patch.object(study,'indexed_input',side_effect=fake_input):
+                r = study.build_recipe(kind)
+            if kind=='shared-parent':
+                self.assertNotIn('sft',[st['name'] for st in r['stages']])
+                self.assertNotIn('evaluate',[st['name'] for st in r['stages']])
+                continue
+            self.assertEqual(get(r,'evaluate'),get(control,'evaluate'))
+            actual = get(r,'sft')['args'][1:]
+            allowed = ('--mixture=','--model-tag=','--model-step=','--num-iterations=')
+            self.assertEqual([a for a in actual if not a.startswith(allowed)],
+                             [a for a in get(control,'sft')['args'] if not a.startswith(allowed)])
+            if kind in ('repeat-native','unique-first'):
+                self.assertNotIn('pretrain',[st['name'] for st in r['stages']])
+                self.assertIn('--model-tag='+spec['shared_parent_id'],actual)
+                self.assertTrue(any('optim_005545_rank0.pt' in p for p in inputs))
+            else:
+                allowed_pt = ('--mixture=','--num-iterations=','--max-source-epochs=','--repeat-sources=')
+                self.assertEqual([a for a in get(r,'pretrain')['args'] if not a.startswith(allowed_pt)],
+                                 [a for a in get(parent,'pretrain')['args'] if not a.startswith(allowed_pt)])
+                self.assertIn('--max-source-epochs=2',get(r,'pretrain')['args'])
+                self.assertIn('--repeat-sources=',get(r,'pretrain')['args'])
+
+
+if __name__=='__main__':
+    unittest.main()

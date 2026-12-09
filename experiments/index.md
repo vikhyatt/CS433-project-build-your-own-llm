@@ -597,3 +597,6 @@ Paired conditional95% interval[-6.655613880167452, -0.03931024332810056]pp,not t
 variance. Final768,all10 optimizer initial LRs exactly halved,other settings/data/
 packing/parent identical;80.3869%B. Keep original0.8 control;no restart or promotion.
 Independent scientific review pending. Calculator audit complete;Python deferred.
+
+
+2026-12-09: five equal95%-budget candidate designs prepared, not yet quality results. See [study](studies/budget95_allocation_20261209.md); original reference unchanged.

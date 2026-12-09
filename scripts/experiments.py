@@ -17,7 +17,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = re.compile(r"[a-z0-9][a-z0-9_-]{0,95}\Z")
-MODULES = {"scripts.codecap_study", "scripts.mixture_sweep", "scripts.python_contract_study", "scripts.reasoning_audit", "scripts.sft_lr_study", "scripts.calculator_span_audit", "scripts.rl_collapse_probe", "scripts.rl_study", "scripts.research_diagnostics", "scripts.sft_selection_study", "scripts.prepare_data", "scripts.tok_train", "scripts.plan_budget", "scripts.experiment_budget",
+MODULES = {"scripts.budget95_study", "scripts.budget95_sft", "scripts.codecap_study", "scripts.mixture_sweep", "scripts.python_contract_study", "scripts.reasoning_audit", "scripts.sft_lr_study", "scripts.calculator_span_audit", "scripts.rl_collapse_probe", "scripts.rl_study", "scripts.research_diagnostics", "scripts.sft_selection_study", "scripts.prepare_data", "scripts.tok_train", "scripts.plan_budget", "scripts.experiment_budget",
            "scripts.check_flops", "scripts.base_train", "scripts.chat_sft",
            "scripts.chat_rl", "scripts.evaluate", "scripts.make_submission", "scripts.kuma_smoke", "scripts.check_source_allocation", "scripts.capture_eval", "scripts.code_forensics", "scripts.sft_forensics", "scripts.sft_scale_study", "scripts.pretrain_data_study", "scripts.code_focus_study", "scripts.audit_sft_coverage", "scripts.probe_domain_likelihood", "scripts.sft_quality_study", "scripts.sft_coverage_study", "scripts.sft_followup_study"}
 ENV_KEYS = ("NANOCHAT_DTYPE", "OMP_NUM_THREADS", "PYTHONHASHSEED", "CUDA_VISIBLE_DEVICES",
@@ -112,7 +112,7 @@ def load_recipe(path):
             raise ValueError("Input destination must be inside the fresh base directory")
         if not re.fullmatch(r"[a-f0-9]{64}", item["sha256"]):
             raise ValueError("Inputs require an exact tree hash")
-    training = {"scripts.base_train", "scripts.chat_sft", "scripts.chat_rl"}
+    training = {"scripts.base_train", "scripts.chat_sft", "scripts.chat_rl", "scripts.budget95_sft"}
     modules = [s["module"] for s in recipe["stages"]]
     if any(m in training for m in modules):
         first = min(i for i, m in enumerate(modules) if m in training)

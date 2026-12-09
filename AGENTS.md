@@ -1,5 +1,27 @@
 # Repository instructions for people and coding agents
 
+Latest user authorization,2026-12-09: FIVE95%-budget candidates, not an unbounded
+sweep. Read configs/studies/20261209-budget95-v1.json and
+experiments/studies/budget95_allocation_20261209.md. Each final lineage has7024
+global512x1024 updates,94.992863%B: PT/SFT6256/768,5915/1109,5545/1479 twice,
+and6285/739. The1479-step pair shares one exact random-init PT5545 parent and
+differs only in SFT ordering. Native-repetition arm explicitly permits max2 copies
+per large-source row/max4 GSM-MBPP copies. Unique-first arm stable-orders the SAME
+finite mixture by physical-row occurrence before native packing; up to100 rows
+may defer consumption across the native buffer boundary. No text/mask/tokenizer
+or protected edits. Native control LR0.8, batches/context/optimizer/schedule rules
+and full638 default evaluation remain fixed. CodeParrot has same safe two-pass
+absolute quota; FineWeb/FineMath stay first-pass only. Math85 keeps web14%B;
+others web20% of PT tokens, residual math. Fresh provided smoke plus wrapper GPU
+smoke, capacity and exact current native packing gates all candidates. New
+user hardware override permits H100/multiGPU investigation, but live h100 denies
+academic and current packed loader explicitly requires world1; this cohort uses
+cs-433/l40s/academic1GPU. Do not change native distributed packing to force a
+speedup or change dependency environments. Online W&B, immutable clones and all
+sealed archive/export/review rules apply. Four parents plus five final candidates;
+shared-parent preparation/evaluation gates are not extra candidate arms. Keep
+unrelated contract jobs held. No claim that95% compute guarantees40% accuracy.
+
 Latest user authorization,2026-12-08: exactly two random-init PT experiments at
 approximately70%/75%B followed by unchanged controlSFT768. FineWeb is14%B in
 both; CodeParrot has one identical maximal safe near-two-pass quota resolved from

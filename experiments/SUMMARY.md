@@ -877,3 +877,17 @@ Paired conditional95% interval[-6.655613880167452, -0.03931024332810056]pp,not t
 variance. Final768,all10 optimizer initial LRs exactly halved,other settings/data/
 packing/parent identical;80.3869%B. Keep original0.8 control;no restart or promotion.
 Independent scientific review pending. Calculator audit complete;Python deferred.
+
+
+## Five95%-budget allocation designs,2026-12-09
+
+[Study](studies/budget95_allocation_20261209.md),
+[frozen settings](../configs/studies/20261209-budget95-v1.json). User authorizes
+five final candidates: PT/SFT6256/768,5915/1109,5545/1479 with native repeats,
+5545/1479 with unique-first ordering from the SAME parent, and6285/739 with
+web14%B/residual unique math. Each final lineage94.992863%B. Code same near-two-pass
+quota; web/math first-pass. Native optimizer/LR/batch/context/default full638 fixed.
+Ordering wrapper changes train permutation only, no text or protected edits.
+Independent review pending; no scores yet. Local18 focused tests pass. Fresh
+provided+wrapper smoke and exact capacity/packing gates must pass before training.
+Submission receipt and live scheduler state recorded separately after submission.
