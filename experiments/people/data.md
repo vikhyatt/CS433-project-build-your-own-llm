@@ -855,3 +855,16 @@ proof recovery against real passed records/original source. Fresh a04 source
 smoke gates reuse of passed capacity/native proofs only after exact inputs,
 source/AST and parameter checks. Rerun unique-first1479 and math85739; no
 scientific setting/budget change. Production outcomes remain pending.
+
+
+### Revision4 submitted; corrected verification pending runtime
+
+[Receipt](launches/20261209-budget95-recovery-a04.json), source
+661378e817885a0943283ead6ffc8b5121ec8124.47 related checks passed locally
+and in pinned Kuma, including real eight-profile regression and proof recovery
+using actual records/original source. Smoke5249917 PENDING Priority; prep5249918,
+PT-heavy5249919, balanced5249920, math85 job5249921, shared-parent5249922,
+repeat-native5249923, unique-first5249924 dependency-pending. Five final
+experiments unchanged. Passed capacity/native768/1109/1479 proof bytes may be
+reused only after exact provenance checks; unique-first1479 and math85739 must
+execute. Full production verification and all candidate scores remain pending.
