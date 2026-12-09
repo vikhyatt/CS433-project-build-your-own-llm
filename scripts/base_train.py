@@ -62,6 +62,9 @@ parser.add_argument("--mixture", type=str, default="configs/mixtures/baseline.js
 parser.add_argument("--max-source-epochs", type=int, default=0, help="Stop before reading a source beyond this many passes (0 = unrestricted; validation unaffected)")
 parser.add_argument("--mixture-unit", choices=("encoded", "packed"), default="encoded", help="Source shares before packing (legacy) or equal-cost source-homogeneous packed rows")
 parser.add_argument("--repeat-sources", default="", help="Comma-separated sources allowed to cycle after all their catalog data are read; packed mode only")
+parser.add_argument("--anneal-early-mixture", default="", help="PT08: packed-mode mixture before --anneal-step (--mixture stays the overall target, used for validation)")
+parser.add_argument("--anneal-late-mixture", default="", help="PT08: packed-mode mixture from --anneal-step to the end")
+parser.add_argument("--anneal-step", type=int, default=0, help="PT08: first optimizer step that uses --anneal-late-mixture (0 = no annealing)")
 # Model architecture
 parser.add_argument("--depth", type=int, default=12, help="depth of the Transformer model")
 parser.add_argument("--aspect-ratio", type=int, default=64, help="model_dim = depth * aspect_ratio")
@@ -371,10 +374,23 @@ print0(f"Training source pass limit: {args.max_source_epochs or 'unrestricted'}"
 dataloader_resume_state_dict = None if not resuming else meta_data["dataloader_state_dict"]
 if args.mixture_unit == "packed":
     from nanochat.compute_mixture import compute_mixture_loader
+    phases = None
+    if args.anneal_step > 0:
+        if not (args.anneal_early_mixture and args.anneal_late_mixture):
+            raise ValueError("--anneal-step needs --anneal-early-mixture and --anneal-late-mixture")
+        if args.anneal_step >= args.num_iterations:
+            raise ValueError("--anneal-step must be smaller than --num-iterations")
+        phases = [(0, load_mixture(args.anneal_early_mixture)),
+                  (args.anneal_step * total_batch_size, load_mixture(args.anneal_late_mixture))]
+        print0(f"Annealing: steps <{args.anneal_step}: {format_mixture(phases[0][1])}; from step {args.anneal_step}: {format_mixture(phases[1][1])}")
+    elif args.anneal_early_mixture or args.anneal_late_mixture:
+        raise ValueError("Annealing mixtures need --anneal-step > 0")
     train_loader = compute_mixture_loader(tokenizer, args.device_batch_size, args.max_seq_len, mixture,
         device=device, resume_state_dict=dataloader_resume_state_dict, max_source_epochs=args.max_source_epochs,
-        repeat_sources=tuple(n for n in args.repeat_sources.split(",") if n))
+        repeat_sources=tuple(n for n in args.repeat_sources.split(",") if n), phases=phases)
 else:
+    if args.anneal_step or args.anneal_early_mixture or args.anneal_late_mixture:
+        raise ValueError("Annealing requires --mixture-unit=packed")
     if args.repeat_sources:
         raise ValueError("--repeat-sources requires --mixture-unit=packed")
     train_loader = tokenizing_distributed_data_loader_with_state_bos_bestfit(tokenizer, args.device_batch_size, args.max_seq_len, split="train", mixture=mixture, device=device, resume_state_dict=dataloader_resume_state_dict, max_source_epochs=args.max_source_epochs)

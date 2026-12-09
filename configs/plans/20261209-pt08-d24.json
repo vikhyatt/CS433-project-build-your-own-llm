@@ -1,0 +1,28 @@
+{
+  "note": "PT08 deep-thin 24x576 (head dim 64): pretraining 4606 steps (iso-FLOP with the d12 5176-step control lineage) plus control SFT 768.",
+  "models": {
+    "policy": {
+      "depth": 24,
+      "aspect_ratio": 24,
+      "head_dim": 64,
+      "max_seq_len": 1024,
+      "window_pattern": "L",
+      "vocab_size": 32768
+    }
+  },
+  "train": [
+    {
+      "model": "policy",
+      "stage": "pretraining",
+      "steps": 4606,
+      "batch_size": 512
+    },
+    {
+      "model": "policy",
+      "stage": "sft",
+      "steps": 768,
+      "batch_size": 512
+    }
+  ],
+  "data": []
+}

@@ -11,7 +11,11 @@ from nanochat.dataloader import tokenizing_distributed_data_loader_with_state_bo
 
 
 def compute_mixture_loader(tokenizer, B, T, mixture, device='cuda', resume_state_dict=None,
-                           max_source_epochs=1, repeat_sources=(), buffer_size=1000):
+                           max_source_epochs=1, repeat_sources=(), buffer_size=1000,
+                           phases=None):
+    """phases (optional, PT08 annealing): [(start_tokens, mixture), ...] with the first start 0.
+    Inside each phase, rows follow that phase's weights, counted from the phase start. Without
+    phases the behaviour is exactly the original single-mixture rule."""
     if get_dist_info()[3] != 1:
         raise ValueError('Packed compute allocation currently requires one training GPU/process')
     names=[name for name,_ in mixture]
@@ -19,8 +23,18 @@ def compute_mixture_loader(tokenizer, B, T, mixture, device='cuda', resume_state
         raise ValueError('Compute mixture needs unique positive-weight sources')
     if not set(repeat_sources).issubset(names):
         raise ValueError('Repeat-source exception is not in the active mixture')
-    total_weight=sum(w for _,w in mixture)
-    weights={name:w/total_weight for name,w in mixture}
+    def normalized(mix):
+        tw=sum(w for _,w in mix)
+        return {name:w/tw for name,w in mix}
+    if phases:
+        if phases[0][0]!=0 or any(b[0]<=a[0] for a,b in zip(phases,phases[1:])):
+            raise ValueError('Mixture phases need start 0 and increasing starts')
+        for _,mix in phases:
+            if sorted(n for n,_ in mix)!=sorted(names) or any(w<0 for _,w in mix) or sum(w for _,w in mix)<=0:
+                raise ValueError('Every mixture phase must use exactly the active sources with non-negative weights')
+        phase_weights=[(start,normalized(mix)) for start,mix in phases]
+    else:
+        phase_weights=[(0,normalized(mixture))]
     previous=resume_state_dict or {}
     packed={name:int(previous.get('packed_tokens',{}).get(name,0)) for name in names}
     source_states={name:dict(previous.get('sources',{}).get(name,dict(pq_idx=0,rg_idx=0,epoch=1))) for name in names}
@@ -36,11 +50,20 @@ def compute_mixture_loader(tokenizer, B, T, mixture, device='cuda', resume_state
     cpu_inputs,cpu_targets=cpu[:B*T].view(B,T),cpu[B*T:].view(B,T)
     gpu=torch.empty_like(cpu,device=device)
     inputs,targets=gpu[:B*T].view(B,T),gpu[B*T:].view(B,T)
+    phase_base={0:{name:0 for name in names}}  # phase 0 counts from the start: identical to the original rule
+    phase_base.update({int(k):{n:int(t) for n,t in v.items()} for k,v in previous.get('phase_base',{}).items()})
     while True:
         batch_tokens={name:0 for name in names}
         for row in range(B):
             total=sum(packed.values())
-            name=max(names,key=lambda n:weights[n]*(total+T)-packed[n])
+            idx=max(i for i,(start,_) in enumerate(phase_weights) if total>=start)
+            if idx not in phase_base:
+                phase_base[idx]=dict(packed)
+            weights=phase_weights[idx][1]
+            base=phase_base[idx]
+            done={n:packed[n]-base[n] for n in names}
+            phase_total=sum(done.values())
+            name=max(names,key=lambda n:weights[n]*(phase_total+T)-done[n])
             x,y,state=next(loaders[name])
             cpu_inputs[row].copy_(x[0]);cpu_targets[row].copy_(y[0])
             packed[name]+=T;batch_tokens[name]+=T
@@ -48,4 +71,5 @@ def compute_mixture_loader(tokenizer, B, T, mixture, device='cuda', resume_state
         gpu.copy_(cpu,non_blocking=cuda)
         yield inputs,targets,dict(sources={n:dict(s) for n,s in source_states.items()},
             tokens=dict(encoded),encoded_tokens=dict(encoded),packed_tokens=dict(packed),
-            batch_source_tokens=batch_tokens,mixture_unit='packed')
+            batch_source_tokens=batch_tokens,mixture_unit='packed',
+            phase_base={str(k):dict(v) for k,v in phase_base.items()})

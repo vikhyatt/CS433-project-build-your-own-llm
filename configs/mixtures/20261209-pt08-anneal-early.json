@@ -1,0 +1,8 @@
+{
+  "comment": "PT08 annealing, steps before --anneal-step (first 65%). Packed equal-cost rows. With the late phase, per-source totals equal 20261207-both (14/32/24 of 70%B = 20.0/45.7/34.3% of pretraining tokens).",
+  "sources": {
+    "fineweb": 28,
+    "finemath": 38,
+    "codeparrot": 34
+  }
+}

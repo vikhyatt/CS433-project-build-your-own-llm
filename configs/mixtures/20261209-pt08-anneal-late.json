@@ -1,0 +1,8 @@
+{
+  "comment": "PT08 annealing, steps from --anneal-step to the end (last 35%, end of LR warmdown): math-heavy, little web (SmolLM2 stage 4; Blakeney et al. 2024).",
+  "sources": {
+    "fineweb": 5.14,
+    "finemath": 60.04,
+    "codeparrot": 34.82
+  }
+}
