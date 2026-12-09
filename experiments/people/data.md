@@ -760,7 +760,7 @@ Submission receipt and live scheduler state recorded separately after submission
 [Launch receipt](launches/20261209-budget95-launch.json), immutable executable
 commit848bfbea817a04d854e2a57dccf9513ff434d132. Smoke5247914 RUNNING onkl014
 at the first live check; prep5247915, PT-heavy5247916, balanced5247917,
-math855247918 and shared-parent5247919 wait for their gates. Matched SFT pair
+math85 job5247918 and shared-parent5247919 wait for their gates. Matched SFT pair
 repeat-native5247920/unique-first5247921 waits for the same sealed parent.
 All cs-433/l40s/academic1GPU. Five final candidates, not eight experiments.
 Local18 and pinned Kuma18 checks passed; native cost tool confirms94.992863%B

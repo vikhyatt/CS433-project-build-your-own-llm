@@ -201,6 +201,8 @@
     "production_plans": "All six plans passed pinned native experiment_budget; each final2.8497858851116155e18, shared parent2.249724193186775e18 FLOPs.",
     "scheduler_snapshot": "Smoke5247914 RUNNING kl014 at00:29; prep and six policy-stage jobs PENDING Dependency. All cs-433/l40s/academic/gpu1.",
     "scientific_review": "awaiting independent review",
-    "storage_snapshot": "Home22.89GiB free, scratch162TB free at63% occupancy; temporary scratch policy."
+    "storage_snapshot": "Home22.89GiB free, scratch162TB free at63% occupancy; temporary scratch policy.",
+    "smoke_progress": "Recorder running; flops-small and flops-baseline exit0; provided full smoke in progress. Order-wrapper smoke remains pending.",
+    "smoke_dashboard": "https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-experiments/runs/q96q0h8y"
   }
 }
