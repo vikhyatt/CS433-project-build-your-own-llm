@@ -186,3 +186,25 @@ The new recorded smoke reruns its recorder/recipe preflight and imports the actu
 capacity-proof file before the full provided and wrapper GPU smoke. Verify real
 preparation admission before reporting production recovery; all capacity/coverage
 gates stay strict. Scientific review remains pending.
+
+
+## Revision4: active-source denominator and bounded proof reuse
+
+Current [v4 settings](../../configs/studies/20261209-budget95-v4.json). a03
+passed imports/budgets/capacity/native packing then false-failed global unique
+coverage because two unused filtered aliases inflated the expected population by
+299297. Six active sources total1417378. No source ordering or scientific setting
+changes. The100-row buffer and row-copy bounds are unchanged; observed counts
+are now written before guards. The failed global count was not saved, so corrected
+unique-first acceptance requires a new exact replay.
+
+Reuse only original passed allocation/native768/native1109/native1479 proof bytes.
+New preparation imports the four proofs, original run/source hashes/source tar by
+recorded hashes. Recovery requires exact original data/tokenizer/profile input
+descriptors, unchanged reader/renderer/packer/native hashes, capacity/quota function
+AST equality, identical scientific allocations, and each original stage exit0.
+Original proof source hashes remain intact; a separate reuse receipt binds the
+old observer and current verifier. Missing unique-first1479/math85739 checks run
+fresh after a new full source smoke. No failed stage is promoted or fabricated.
+47 local related checks include real catalog alias regression and recovery using
+actual prior records/source; independent scientific review remains pending.

@@ -1,5 +1,13 @@
 # Repository instructions for people and coding agents
 
+Revision4 recovery: prepa03 false-failed global coverage by counting inactive
+filtered aliases. Active six-source pool1417378; full profile1716675 is not the
+training population. Use v4/a04. Preserve100-row buffer/copy limits. Persist
+observed counts before validation; rerun unique-first1479 and math85739. Passed
+capacity/native-packing proof reuse requires exact original input descriptors,
+reader/renderer/packer hashes, capacity/quota ASTs and source provenance; retain
+original bytes/source hashes. No scientific flags change.
+
 Revision3 recovery: prepa02 failed before all stages because a file import
 renamed allocation.json. Preserve basename under audit/prior_code/allocation.json.
 Use configs/studies/20261209-budget95-v3.json, fresh a03 attempts and source smoke.
@@ -13,7 +21,7 @@ evidence and canceled descendants. All new attempts use a02 and fresh full smoke
 No scientific flags change; diagnostic smoke now evaluates loss before saving.
 
 Latest user authorization,2026-12-09: FIVE95%-budget candidates, not an unbounded
-sweep. Read configs/studies/20261209-budget95-v3.json and
+sweep. Read configs/studies/20261209-budget95-v4.json and
 experiments/studies/budget95_allocation_20261209.md. Each final lineage has7024
 global512x1024 updates,94.992863%B: PT/SFT6256/768,5915/1109,5545/1479 twice,
 and6285/739. The1479-step pair shares one exact random-init PT5545 parent and

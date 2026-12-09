@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "track": "smoke",
+  "hypothesis": "Fresh full provided smoke plus coverage-first order-wrapper smoke for the five95%-budget candidates; no smoke weights/tokenizer enter candidate lineages.",
+  "control": "none: diagnostic tiny-model run, never a submission candidate",
+  "changes": [
+    "User2026-12-09 authorizes FIVE candidate configurations at nominal95%B; four random-initialized PT parents, with one shared75% parent reused by the two matched20%-SFT ordering arms. No policy weights outside recorded project lineage.",
+    "All candidate lineages use7024 total global updates at512x1024, costing94.992862837%B. Four variants keep FineWeb20% of PT tokens, maximal safe absolute two-pass CodeParrot quota, residual first-pass FineMath; fifth keeps FineWeb14%B and gives residual85%-PT compute to FineMath. Stop rather than repeat web/math or exceed two code passes.",
+    "SFT uses all six uncapped catalog sources. PT-heavy and balanced use exact native control mixture GSM/MBPP2, four large sources1. Longer20%-SFT pair doubles these copy counts: GSM/MBPP4, large sources2. Repetition arm uses native shuffle. Unique-first arm only reorders the same finite mixture into stable physical-row occurrence layers, preserving all source text, tokenizer, masks, packing and optimizer. Native100-conversation buffer permits at most100 distinct deferred rows at repetition boundaries.",
+    "SFT20% pair shares exact pretrained model+metadata+optimizer and differs only in training-order permutation. It explicitly tests the user-authorized repetition-priority exception; it is not mislabeled unique-only. All source occupied/supervised shares, unique rows, repeated presentations and first-repeat positions are gated/reported.",
+    "Architecture, global/micro batch, context, numerical optimizer, LR flags and official evaluation remain fixed. Horizon scaling changes normalized LR annealing and native PT token-horizon weight-decay scaling; resolved settings must be recorded. No speculative LR increase: half-LR previously performed worse.",
+    "Use cs-433/l40s/academic oneGPU, online W&B, existing pinned environment, independent immutable checkouts and fresh output IDs. Live H100 academic QOS is denied; current packed compute loader explicitly disallows distributed world sizes. Full provided smoke plus new order-wrapper GPU smoke, actual FLOPs, first-pass capacity and exact current native packing proofs gate every candidate.",
+    "Final checkpoint per arm preselected before scores; all638 official problems, unchanged oneGPU/batch256/default solver. Preserve failures and outputs. No guarantee of40%; independent scientific review pending.",
+    "Revision2: preserve failed smokea01 and canceled descendants; fresh a02 IDs. Only extra tiny diagnostic smoke flags change to eval_every1/eval_tokens16384 so native checkpoint metadata has val_bpb. No candidate flags, data, budget or source ordering changes.",
+    "Revision3 preserves single-file basenames under separate directories, validates import layouts before attempt creation, and runs real recorder copy/generated-recipe matrix tests. Fresh a03 attempts; scientific settings unchanged.",
+    "Import the actual sealed CodeParrot capacity allocation.json under its preserved basename in the smoke itself, before all bulk imports and model operations.",
+    "Revision4 fixes only verification denominator: active mixture sources, not unused catalog aliases. Preserve actual100-row buffer bound and all scientific settings. Reuse unchanged passed proofs with explicit provenance, rerun missing checks; fresh a04 IDs and current-source full smoke."
+  ],
+  "selection_rule": "Both official FLOP checks pass at the default 5% threshold and all original smoke commands succeed; scores remain diagnostic.",
+  "inputs": [
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261208-vagrawal-codecap-01-prep-a01/metrics/allocation.json",
+      "destination": "audit/prior_code/allocation.json",
+      "sha256": "ae14e7b1f0323b943e1314c87c5f376cc87974d7473f94f30df318c214217118",
+      "producer_run": "20261208-vagrawal-codecap-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261208-vagrawal-codecap-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261204-vagrawal-selection-01-smoke-a01/base/raw",
+      "destination": "raw",
+      "sha256": "b48e5df7c92f07e63677d2a26c25106e8421a93c78019313ba4611ca65ee29f3",
+      "producer_run": "20261204-vagrawal-selection-01-smoke-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261204-vagrawal-selection-01-smoke-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/task_data/openai--gsm8k",
+      "destination": "task_data/openai--gsm8k",
+      "sha256": "9f2a0446feab6632f08afafc4bff2d1113832be8681f86017c5bf29f07b35e37",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/task_data/google-research-datasets--mbpp",
+      "destination": "task_data/google-research-datasets--mbpp",
+      "sha256": "788390a8d822d066f2c4e49af1bbc63e9e9cdcd595a254fc5d037a4b26f72f1e",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/task_data/TinyGSM--TinyGSM",
+      "destination": "task_data/TinyGSM--TinyGSM",
+      "sha256": "4c36cb3f4972adbff7b979acd9902b4d9b01053c26f06f836db1d4c3aba7aa9a",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    }
+  ],
+  "stages": [
+    {
+      "name": "recorder-and-recipe-preflight",
+      "module": "scripts.budget95_study",
+      "distributed": false,
+      "args": [
+        "preflight"
+      ]
+    },
+    {
+      "name": "flops-small",
+      "module": "scripts.check_flops",
+      "distributed": false,
+      "args": [
+        "--depth=4",
+        "--head-dim=64",
+        "--max-seq-len=256",
+        "--vocab-size=8192"
+      ]
+    },
+    {
+      "name": "flops-baseline",
+      "module": "scripts.check_flops",
+      "distributed": false,
+      "args": [
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "smoke",
+      "module": "scripts.kuma_smoke",
+      "distributed": false,
+      "args": [
+        "--max-source-epochs=2",
+        "--mixture-unit=packed",
+        "--reuse-environment",
+        "--allocation-audit-output={run_dir}/metrics/source_allocation.json"
+      ]
+    },
+    {
+      "name": "unique-order-gpu-smoke",
+      "module": "scripts.budget95_study",
+      "distributed": false,
+      "args": [
+        "smoke-order",
+        "--run-dir={run_dir}"
+      ]
+    }
+  ]
+}

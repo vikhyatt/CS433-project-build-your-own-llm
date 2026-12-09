@@ -976,3 +976,20 @@ and unique-first5248540 depend on successful gates. No candidate training yet.
 Full production validation remains pending; no claim the full pipeline has passed
 until actual smoke/preparation/packing/runtime gates execute. No scientific setting
 or planned budget changed; earlier failed source/records/archives retained.
+
+
+## Budget95 coverage-denominator failure; revision4
+
+Prep5248534 failed after1h08m44s in a false global coverage guard: unused
+magicoder_complete_full33993 and smoltalk_complete_full265304 were added to the
+six-source population. Active1417378 versus erroneous1716675. Imports/budgets,
+unique PT capacity and native SFT768/1109/1479 packing passed; policy descendants
+zero-runtime canceled. [Failed review](records/20261209-vagrawal-budget95-01-prep-a03/review.md).
+
+[Revision4](../configs/studies/20261209-budget95-v4.json) fixes the denominator,
+preserves100-row/copy bounds and saves observed evidence before validating.47
+related local checks pass, including actual eight-entry profile regression and
+proof recovery against real passed records/original source. Fresh a04 source
+smoke gates reuse of passed capacity/native proofs only after exact inputs,
+source/AST and parameter checks. Rerun unique-first1479 and math85739; no
+scientific setting/budget change. Production outcomes remain pending.

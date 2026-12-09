@@ -1,0 +1,163 @@
+{
+  "designs": {
+    "pt-heavy": {
+      "source_weights": {
+        "fineweb": 640614,
+        "finemath": 1744282,
+        "codeparrot": 818176
+      },
+      "source_positions": {
+        "fineweb": 655988736,
+        "finemath": 1786144768,
+        "codeparrot": 837812224
+      },
+      "source_budget_percent": {
+        "fineweb": 16.921269329235148,
+        "finemath": 46.07371288816189,
+        "codeparrot": 21.61141725706322
+      },
+      "pretraining_steps": 6256,
+      "sft_steps": 768,
+      "cumulative_flops": 2849785885111615488
+    },
+    "balanced": {
+      "source_weights": {
+        "fineweb": 605696,
+        "finemath": 1604608,
+        "codeparrot": 818176
+      },
+      "source_positions": {
+        "fineweb": 620232704,
+        "finemath": 1643118592,
+        "codeparrot": 837812224
+      },
+      "source_budget_percent": {
+        "fineweb": 15.998940309828404,
+        "finemath": 42.38434398225039,
+        "codeparrot": 21.61141725706322
+      },
+      "pretraining_steps": 5915,
+      "sft_steps": 1109,
+      "cumulative_flops": 2849785885111615488
+    },
+    "repeat-native": {
+      "source_weights": {
+        "fineweb": 567808,
+        "finemath": 1453056,
+        "codeparrot": 818176
+      },
+      "source_positions": {
+        "fineweb": 581435392,
+        "finemath": 1487929344,
+        "codeparrot": 837812224
+      },
+      "source_budget_percent": {
+        "fineweb": 14.998161287911834,
+        "finemath": 38.381227894584114,
+        "codeparrot": 21.61141725706322
+      },
+      "pretraining_steps": 5545,
+      "sft_steps": 1479,
+      "cumulative_flops": 2849785885111615488
+    },
+    "unique-first": {
+      "source_weights": {
+        "fineweb": 567808,
+        "finemath": 1453056,
+        "codeparrot": 818176
+      },
+      "source_positions": {
+        "fineweb": 581435392,
+        "finemath": 1487929344,
+        "codeparrot": 837812224
+      },
+      "source_budget_percent": {
+        "fineweb": 14.998161287911834,
+        "finemath": 38.381227894584114,
+        "codeparrot": 21.61141725706322
+      },
+      "pretraining_steps": 5545,
+      "sft_steps": 1479,
+      "cumulative_flops": 2849785885111615488
+    },
+    "math85": {
+      "source_weights": {
+        "fineweb": 530019,
+        "finemath": 1869725,
+        "codeparrot": 818176
+      },
+      "source_positions": {
+        "fineweb": 542739456,
+        "finemath": 1914598400,
+        "codeparrot": 837812224
+      },
+      "source_budget_percent": {
+        "fineweb": 13.999997266078925,
+        "finemath": 49.38718213558272,
+        "codeparrot": 21.61141725706322
+      },
+      "pretraining_steps": 6285,
+      "sft_steps": 739,
+      "cumulative_flops": 2849785885111615488
+    },
+    "shared-parent": {
+      "source_weights": {
+        "fineweb": 567808,
+        "finemath": 1453056,
+        "codeparrot": 818176
+      },
+      "source_positions": {
+        "fineweb": 581435392,
+        "finemath": 1487929344,
+        "codeparrot": 837812224
+      },
+      "source_budget_percent": {
+        "fineweb": 14.998161287911834,
+        "finemath": 38.381227894584114,
+        "codeparrot": 21.61141725706322
+      },
+      "pretraining_steps": 5545,
+      "sft_steps": 1479,
+      "cumulative_flops": 2849785885111615488
+    }
+  },
+  "code_capacity": {
+    "completed_rows_before_third_refill": 819274,
+    "fixed_code_quota_rows": 818176,
+    "reserved_headroom_rows": 1098,
+    "source_epochs_encoded": {
+      "1": {
+        "documents": 470278,
+        "encoded_tokens": 2381840672
+      },
+      "2": {
+        "documents": 470278,
+        "encoded_tokens": 2381840672
+      }
+    },
+    "first_repeat_reader_output_row": 409139,
+    "maximum_allowed_code_epochs": 2,
+    "limits": "Third-pass batch is refused before tokenization. Incomplete final output row not counted. Two global batches plus rounding reserved for native document buffer/prefetch; near-two-pass exposure, not a claim of training every raw token. Reader traversal is distinct from actual packed row coverage."
+  },
+  "fingerprints": {
+    "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98",
+    "finemath": "0e656ab4c196cc669cd9a791e7b58a0177ccc696edaa6480d24e6768b1b16651",
+    "codeparrot": "00fd9e700dc9febca5f55e59443b9e0109060ecc443e847066887c8254e02372"
+  },
+  "finemath": {
+    "verified_first_pass_positions": 1915646976,
+    "required_positions": 1914598400,
+    "reader_counts": {
+      "documents": 2591232,
+      "encoded_tokens": 4300292337
+    }
+  },
+  "fineweb": {
+    "verified_first_pass_positions": 1550694400,
+    "required_positions": 655988736
+  },
+  "tokenizer_sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+  "source_sha256": "21174b3712005b67ffcb3aa844f1bfa4b82cdc8bc8933f24b3959852a91e8567",
+  "loader_sha256": "9a354a55a13318b154ed0de49d4307aa0cae3b93f7d2680b996194219a00945d",
+  "packed_loader_sha256": "4b9654f4a0d97b92ae445337b01ca1fb11c16bdef4af9d3cb271aaea80d52623"
+}

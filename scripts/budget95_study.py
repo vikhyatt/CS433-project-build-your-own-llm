@@ -1,9 +1,13 @@
 """Frozen 95%-budget allocation study: capacity, native packing and lineage gates."""
 import argparse
+import ast
 import copy
+import hashlib
 import math
 from pathlib import Path
 import re
+import shutil
+import tarfile
 
 from scripts.experiments import ROOT, digest, load_recipe
 from scripts import mixture_sweep as shared
@@ -11,7 +15,7 @@ from scripts.sft_followup_study import ARCHIVES, CONTROL, PARENT, STEP_FLOPS, ch
 from scripts.sft_coverage_study import MIXTURE, LIMITS, indexed_input
 from scripts.sft_selection_study import read, write
 
-SPEC = ROOT/'configs/studies/20261209-budget95-v3.json'
+SPEC = ROOT/'configs/studies/20261209-budget95-v4.json'
 ROW_FLOPS = STEP_FLOPS//512
 
 
@@ -98,6 +102,78 @@ def prepare_capacity(output):
         loader_sha256=digest(ROOT/'nanochat/dataloader.py'), packed_loader_sha256=digest(ROOT/'nanochat/compute_mixture.py')))
 
 
+def validate_coverage(report, profiles, limits, unique_first, first_global):
+    if set(report['coverage']) != set(limits) or not set(limits).issubset(profiles):
+        raise ValueError('Coverage source identities differ from the active mixture')
+    # The catalog profile also contains unused filtered aliases. They are not
+    # members of this mixture and must never contribute to its denominator.
+    expected = sum(profiles[name]['counts']['documents'] for name in limits)
+    for name,c in report['coverage'].items():
+        c['eligible_pool_rows'] = profiles[name]['counts']['documents']
+        c['pool_coverage_fraction'] = c['unique_rows']/c['eligible_pool_rows']
+        if c['max_presentations'] > limits[name]:
+            raise ValueError('Row-copy limit exceeded')
+        first = c['first_repeat']
+        if unique_first and first and first['unique_rows_so_far'] < c['eligible_pool_rows']-100:
+            raise ValueError('Premature source repetition beyond native packing-buffer allowance')
+    if unique_first and first_global and first_global['unique_rows'] < expected-100:
+        raise ValueError(f'Global unique-first order violated: observed={first_global["unique_rows"]}, active_pool={expected}, allowed_buffer=100')
+    return expected
+
+
+def recover_proofs(run_dir):
+    """Reuse only passed immutable stages, with unchanged algorithms and inputs."""
+    configure(); shared.fresh_smoke()
+    run=Path(run_dir); base=run/'base'; recovered=base/'audit/recovered'
+    original=read(recovered/'run.json'); hashes=read(recovered/'source_hashes.json')
+    if original['id']!=specification()['recovery_producer'] or original['status']!='failed':
+        raise ValueError('Unexpected recovery producer')
+    current_inputs=read(run/'recipe.json')['inputs']
+    if original['recipe']['inputs'] != [i for i in current_inputs if not i['destination'].startswith('audit/recovered/')]:
+        raise ValueError('Cannot reuse proofs with different data/tokenizer/profile inputs')
+    shared.identities(base)
+    for name,sha in hashes.items():
+        if name.startswith(('nanochat/','tasks/')) and name.endswith('.py') or name in ('scripts/chat_sft.py','scripts/sft_scale_study.py','scripts/budget95_sft.py','scripts/codecap_study.py','scripts/mixture_sweep.py','uv.lock'):
+            if digest(ROOT/name)!=sha:
+                raise ValueError('Changed numerical data/packing implementation: '+name)
+    with tarfile.open(recovered/'source.tar') as source:
+        old=source.extractfile('scripts/budget95_study.py').read()
+    if hashlib.sha256(old).hexdigest()!=hashes['scripts/budget95_study.py']:
+        raise ValueError('Recovered observer source bytes do not match producer')
+    def function(text,name):
+        return ast.dump(next(n for n in ast.parse(text).body if isinstance(n,ast.FunctionDef) and n.name==name),include_attributes=False)
+    current=Path(__file__).read_text()
+    for name in ('allocation','prepare_capacity'):
+        if function(old,name)!=function(current,name):
+            raise ValueError('Capacity/quota algorithm changed; fresh proof required')
+    files={'allocation.json':'unique-pretraining-capacity',**{'packing-'+k+'.json':'packing-'+k for k in ('pt-heavy','balanced','repeat-native')}}
+    passed={s['name'] for s in original['stages'] if s.get('exit_code')==0}
+    if not set(files.values()).issubset(passed):
+        raise ValueError('A requested reusable stage did not pass')
+    allocation_proof=read(recovered/'allocation.json')
+    if allocation_proof['source_sha256']!=hashes['scripts/budget95_study.py']:
+        raise ValueError('Capacity observer provenance differs')
+    if allocation_proof['designs']!={k:allocation(k,allocation_proof['code_capacity']['fixed_code_quota_rows']) for k in specification()['designs']}:
+        raise ValueError('Scientific allocations changed')
+    for kind in ('pt-heavy','balanced','repeat-native'):
+        p=read(recovered/('packing-'+kind+'.json'));d=specification()['designs'][kind]
+        if p['steps']!=d['sft_steps'] or p['order']!='native' or p['presentation_limits']!={s:n*d['copies'] for s,n in LIMITS.items()}:
+            raise ValueError('Packing design changed')
+        for key,path in [('training_source_sha256','scripts/chat_sft.py'),('wrapper_sha256','scripts/budget95_sft.py'),('observer_source_sha256','scripts/sft_scale_study.py')]:
+            if p[key]!=digest(ROOT/path):raise ValueError('Packing source changed')
+        validate_coverage(p['packing'],read(base/'audit/catalog_capacity.json')['sources'],p['presentation_limits'],False,p['first_global_repeat'])
+    reused={}
+    (run/'metrics').mkdir(parents=True,exist_ok=True)
+    for name,stage_name in files.items():
+        target=run/'metrics'/name
+        if target.exists():raise FileExistsError(target)
+        shutil.copy2(recovered/name,target)
+        reused[name]=dict(sha256=digest(target),passed_producer_stage=stage_name)
+    write(run/'metrics/proof_reuse.json',dict(producer=original['id'],producer_study_source_sha256=hashes['scripts/budget95_study.py'],
+        current_study_source_sha256=digest(Path(__file__)),reused_files=reused,
+        checks='Exact data/tokenizer/profile input descriptors, numerical reader/packer/render hashes, capacity/quota ASTs, scientific allocations, passed stage exits and recorder-verified imported bytes. Original proof bytes and source hashes preserved.'))
+
+
 def packing(kind, output):
     from nanochat.common import get_base_dir
     from nanochat.tokenizer import get_tokenizer
@@ -133,17 +209,10 @@ def packing(kind, output):
                 source_shares=reference['full_pool_nominal_shares'],coverage_limits=limits)[str(d['sft_steps'])]
     finally:
         observer.CoverageCounter = original
-    for name,c in report['coverage'].items():
-        c['eligible_pool_rows'] = profile[name]['counts']['documents']
-        c['pool_coverage_fraction'] = c['unique_rows']/c['eligible_pool_rows']
-        if c['max_presentations'] > limits[name]:
-            raise ValueError('Row-copy limit exceeded')
-        first = c['first_repeat']
-        if d['order'] == 'unique-first' and first and first['unique_rows_so_far'] < c['eligible_pool_rows']-100:
-            raise ValueError('Premature source repetition beyond native packing-buffer allowance')
     first_global = instances[0].global_first_repeat
-    if d['order'] == 'unique-first' and first_global and first_global['unique_rows'] < sum(p['counts']['documents'] for p in profile.values())-100:
-        raise ValueError('Global unique-first order violated')
+    write(Path(output).with_suffix('.observed.json'),dict(kind=kind,packing=report,first_global_repeat=first_global,
+        active_sources=list(limits),expected_active_pool_rows=sum(profile[n]['counts']['documents'] for n in limits)))
+    validate_coverage(report,profile,limits,d['order']=='unique-first',first_global)
     if kind == 'pt-heavy' and report != reference['packing']['768']:
         raise ValueError('Control packing changed')
     write(output,dict(kind=kind,mixture=mixture,steps=d['sft_steps'],order=d['order'],
@@ -167,7 +236,7 @@ def build_recipe(kind):
     rec['inputs'] = [i for i in rec['inputs'] if not i['destination'].startswith('base_checkpoints/')]
     for source in ('fineweb','finemath','codeparrot'):
         rec['inputs'].append(indexed_input(archive,'base/data/'+source))
-    for file in ('allocation.json','packing-'+kind+'.json'):
+    for file in ('allocation.json','packing-'+kind+'.json','proof_reuse.json'):
         rec['inputs'].append(indexed_input(archive,'metrics/'+file,'audit/'+file))
     pt = copy.deepcopy(next(st for st in load_recipe(ROOT/'experiments/records'/PARENT/'recipe.json')['stages'] if st['name']=='pretrain'))
     values = {'mixture':','.join(f'{n}:{v}' for n,v in selected['source_weights'].items()),
@@ -212,7 +281,10 @@ def admission(kind,run_dir):
     if read(run/'recipe.json') != build_recipe(kind):
         raise ValueError('Undeclared recipe/inputs')
     proof = read(base/'audit/allocation.json'); s = specification(); d = s['designs'][kind]
-    if proof['source_sha256'] != digest(Path(__file__)) or proof['designs'][kind] != allocation(kind,proof['code_capacity']['fixed_code_quota_rows']):
+    reuse=read(base/'audit/proof_reuse.json')
+    if (proof['source_sha256']!=reuse['producer_study_source_sha256'] or reuse['current_study_source_sha256']!=digest(Path(__file__))
+            or digest(base/'audit/allocation.json')!=reuse['reused_files']['allocation.json']['sha256']
+            or proof['designs'][kind] != allocation(kind,proof['code_capacity']['fixed_code_quota_rows'])):
         raise ValueError('Capacity arithmetic/source changed')
     plan = read(ROOT/d['plan']); reference = read(ROOT/'configs/plans/20261208-codecap70.json')
     reference['train'][0]['steps'] = d['pretraining_steps']
@@ -312,7 +384,7 @@ def order_smoke_args(run_id):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('command',choices=('preflight','smoke','smoke-order','capacity','packing','recipe','admit','source-check','check'))
+    p.add_argument('command',choices=('preflight','smoke','smoke-order','recover','capacity','packing','recipe','admit','source-check','check'))
     p.add_argument('--kind',choices=specification()['designs']);p.add_argument('--output');p.add_argument('--run-dir')
     a = p.parse_args();configure()
     if a.command=='preflight':
@@ -323,6 +395,7 @@ def main():
         if not unittest.TextTestRunner(verbosity=2).run(tests).wasSuccessful():
             raise SystemExit('Recorder/import/recipe-matrix preflight failed')
     elif a.command=='smoke':shared.fresh_smoke()
+    elif a.command=='recover':recover_proofs(a.run_dir)
     elif a.command=='smoke-order':
         import subprocess
         import sys

@@ -1,8 +1,12 @@
 """Scientific invariants: equal compute, shared-parent contrast and unchanged text."""
 import copy
+import io
 import json
 from pathlib import Path
 import tempfile
+import tarfile
+import subprocess
+import shutil
 import unittest
 from unittest.mock import patch
 
@@ -76,6 +80,7 @@ class Budget95Tests(unittest.TestCase):
                 p = root/relative;p.parent.mkdir(parents=True,exist_ok=True)
                 p.write_text(json.dumps(value))
             fixture(prep,'metrics/allocation.json',dict(designs={k:study.allocation(k,818176) for k in spec['designs']}))
+            fixture(prep,'metrics/proof_reuse.json',dict(test_fixture=True))
             for kind,d in spec['designs'].items():
                 fixture(prep,'metrics/packing-'+kind+'.json',dict(mixture=','.join(f'{n}:{v*d["copies"]}' for n,v in study.LIMITS.items())))
             for source in ('fineweb','finemath','codeparrot'):
@@ -101,6 +106,52 @@ class Budget95Tests(unittest.TestCase):
         s = study.specification()
         for name in ('smoke_recipe','pt_prep_recipe'):
             self.assertTrue(load_recipe(ROOT/s[name])['stages'])
+
+    def test_unique_first_denominator_uses_only_real_active_catalog_sources(self):
+        profiles = study.read(ROOT/'experiments/records/20261203-vagrawal-coverage-01-prep-a01/metrics/catalog_capacity.json')['sources']
+        self.assertGreater(len(profiles),len(study.LIMITS))
+        expected = sum(profiles[s]['counts']['documents'] for s in study.LIMITS)
+        self.assertEqual(expected,1417378)
+        report = dict(coverage={s:dict(unique_rows=profiles[s]['counts']['documents'],
+            max_presentations=2,first_repeat=None) for s in study.LIMITS})
+        limits = {s:2*n for s,n in study.LIMITS.items()}
+        self.assertEqual(study.validate_coverage(report,profiles,limits,True,
+            dict(unique_rows=expected-99,step=1000)),expected)
+        with self.assertRaisesRegex(ValueError,'Global unique-first order violated'):
+            study.validate_coverage(report,profiles,limits,True,dict(unique_rows=expected-101,step=1000))
+        report['coverage']['magicoder_full']['max_presentations']=3
+        with self.assertRaisesRegex(ValueError,'Row-copy limit exceeded'):
+            study.validate_coverage(report,profiles,limits,True,None)
+
+    def test_recovery_with_actual_passed_records_and_original_source(self):
+        spec=study.specification(); record=ROOT/'experiments/records'/spec['recovery_producer']
+        source=subprocess.check_output(['git','show','395c11f:scripts/budget95_study.py'],cwd=ROOT)
+        for invalidate in (False,True):
+            with tempfile.TemporaryDirectory() as tmp:
+                run=Path(tmp)/'fixture';recovered=run/'base/audit/recovered';recovered.mkdir(parents=True)
+                for rel in ('metrics/allocation.json','metrics/packing-pt-heavy.json','metrics/packing-balanced.json','metrics/packing-repeat-native.json','run.json','source_hashes.json'):
+                    shutil.copy2(record/rel,recovered/Path(rel).name)
+                with tarfile.open(recovered/'source.tar','w') as archive:
+                    info=tarfile.TarInfo('scripts/budget95_study.py');info.size=len(source)
+                    archive.addfile(info,io.BytesIO(source))
+                (run/'recipe.json').write_text(json.dumps(study.read(ROOT/spec['pt_prep_recipe'])))
+                profile=run/'base/audit/catalog_capacity.json';profile.parent.mkdir(exist_ok=True)
+                shutil.copy2(ROOT/'experiments/records/20261203-vagrawal-coverage-01-prep-a01/metrics/catalog_capacity.json',profile)
+                if invalidate:
+                    original=study.read(recovered/'run.json')
+                    next(s for s in original['stages'] if s['name']=='packing-balanced')['exit_code']=1
+                    (recovered/'run.json').write_text(json.dumps(original))
+                # Unit test skips GPU smoke/data-directory checks; all source AST,
+                # real record hashes, stage outcomes, recipe and quota checks run.
+                with patch.object(study.shared,'fresh_smoke'),patch.object(study.shared,'identities'):
+                    if invalidate:
+                        with self.assertRaisesRegex(ValueError,'did not pass'):study.recover_proofs(run)
+                        self.assertFalse((run/'metrics/allocation.json').exists())
+                    else:
+                        study.recover_proofs(run)
+                        for name in ('allocation.json','packing-pt-heavy.json','packing-balanced.json','packing-repeat-native.json'):
+                            self.assertEqual((run/'metrics'/name).read_bytes(),(record/'metrics'/name).read_bytes())
+                        self.assertEqual(study.read(run/'metrics/proof_reuse.json')['producer'],spec['recovery_producer'])
 
     def test_only_declared_native_flags_change_and_shared_parent_imports(self):
         spec = study.specification()
