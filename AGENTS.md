@@ -1,12 +1,19 @@
 # Repository instructions for people and coding agents
 
+Revision3 recovery: prepa02 failed before all stages because a file import
+renamed allocation.json. Preserve basename under audit/prior_code/allocation.json.
+Use configs/studies/20261209-budget95-v3.json, fresh a03 attempts and source smoke.
+Validate input layout before allocating/copying; never weaken tree hashes. Real
+recorder-copy and full generated-recipe matrix checks precede the full smoke;
+that smoke imports the exact capacity proof too. Scientific settings unchanged.
+
 Revision2 recovery: smokea01 failed only its added diagnostic checkpoint save
 (eval_every disabled val_bpb); native provided smoke/FLOPs passed. Preserve old
 evidence and canceled descendants. All new attempts use a02 and fresh full smoke.
 No scientific flags change; diagnostic smoke now evaluates loss before saving.
 
 Latest user authorization,2026-12-09: FIVE95%-budget candidates, not an unbounded
-sweep. Read configs/studies/20261209-budget95-v2.json and
+sweep. Read configs/studies/20261209-budget95-v3.json and
 experiments/studies/budget95_allocation_20261209.md. Each final lineage has7024
 global512x1024 updates,94.992863%B: PT/SFT6256/768,5915/1109,5545/1479 twice,
 and6285/739. The1479-step pair shares one exact random-init PT5545 parent and

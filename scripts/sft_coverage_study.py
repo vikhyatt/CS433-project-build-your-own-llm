@@ -67,6 +67,8 @@ def indexed_input(archive, relative, destination=None):
     archive = Path(archive); idx = read(archive/'artifacts.json')
     path = archive/relative
     if relative in idx:
+        if destination is not None and Path(destination).name != path.name:
+            raise ValueError('Single-file input must preserve basename for tree hash: '+relative+' -> '+destination)
         inv = {path.name: idx[relative]}
     else:
         prefix = relative + '/'

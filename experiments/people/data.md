@@ -804,3 +804,20 @@ finite val_bpb. Destination checksum receipt and all available compact indexed
 bytes verified. Online W&B retries delayed finish; no scientific setting changed.
 Prep5248111 now RUNNING kl009; all six policy-stage jobs correctly await their
 gates. Five candidate scores unknown. Independent scientific review pending.
+
+
+## Budget95 import failure; comprehensive revision3 recovery
+
+Prep5248111 FAILED1:0/5m38s before any stage: allocation.json was imported as
+prior_code_capacity.json, invalidating the basename-sensitive tree hash. All
+six policy-stage descendants canceled at zero runtime. [Failed review](records/20261209-vagrawal-budget95-01-prep-a02/review.md). This was a recipe-construction
+error missed by earlier mocked input tests, not a measured capacity/quality result.
+
+[Revision3](../configs/studies/20261209-budget95-v3.json) preserves the basename
+under audit/prior_code/. Recorder planning and indexed-input construction now
+reject these imports before attempt creation/copying. Real file-copy tests,
+remote-index name checks and all-six generated-recipe construction use actual
+inventory/tree hashes.45 related tests pass locally. New smoke imports the exact
+previously failing proof and runs recorder/recipe tests before full GPU smoke.
+Fresh a03 IDs/source/checkouts; all scientific settings and plans unchanged.
+Submission and actual gate outcomes recorded separately after execution.

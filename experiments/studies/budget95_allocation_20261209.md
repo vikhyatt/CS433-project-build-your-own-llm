@@ -165,3 +165,24 @@ and otherwise keeps all plans/data/mixtures/hyperparameters unchanged. Added
 regression requires a loss value before any intermediate smoke checkpoint. A
 fresh provided and wrapper smoke at the new executable source gates all jobs.
 No candidate policy training occurred in the failed cohort.
+
+
+## Revision3: full input-handoff validation
+
+Prep5248111 failed before any stage when a correct source allocation.json was
+copied under another basename. File tree hashes include the basename. All six
+policy descendants canceled at zero runtime; old record/archives stay unchanged.
+Current settings are [v3](../../configs/studies/20261209-budget95-v3.json), fresh
+a03 IDs. Copy the proof to audit/prior_code/allocation.json; keep its exact source
+hash. Planning rejects known file renames from actual paths or compact producer
+indexes, and rejects guaranteed destination conflicts before creating an attempt.
+The indexed-input builder independently rejects a basename change. No hash
+convention, scientific setting, protected file or old artifact index is changed.
+
+45 related local tests include actual recorder copies, early failed-rename
+rejection, actual producer-index checks and generation/planning of all six policy
+recipes against real fixture indexes and hashes, including shared-parent files.
+The new recorded smoke reruns its recorder/recipe preflight and imports the actual
+capacity-proof file before the full provided and wrapper GPU smoke. Verify real
+preparation admission before reporting production recovery; all capacity/coverage
+gates stay strict. Scientific review remains pending.

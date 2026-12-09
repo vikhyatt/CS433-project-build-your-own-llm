@@ -1,12 +1,15 @@
 """Scientific invariants: equal compute, shared-parent contrast and unchanged text."""
 import copy
+import json
 from pathlib import Path
+import tempfile
 import unittest
 from unittest.mock import patch
 
 from scripts import budget95_study as study
 from scripts.budget95_sft import occurrence_order
-from scripts.experiments import ROOT, load_recipe
+from scripts.experiments import ROOT, load_recipe, inventory, tree_hash, commands
+from scripts.sft_coverage_study import indexed_input
 from scripts.sft_followup_study import CONTROL, PARENT, STEP_FLOPS
 
 
@@ -53,6 +56,51 @@ class Budget95Tests(unittest.TestCase):
         self.assertGreaterEqual(int(args['eval-tokens']),
                                 int(args['device-batch-size'])*int(args['max-seq-len']))
         self.assertEqual(args['val-every'],'-1')  # no official-suite scoring in tiny smoke
+
+    def test_real_indexed_file_handoff_rejects_renames(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)/'fixture';root.mkdir()
+            file = root/'metrics/allocation.json';file.parent.mkdir();file.write_text('{}')
+            (root/'artifacts.json').write_text(json.dumps(inventory(root)))
+            with self.assertRaisesRegex(ValueError,'preserve basename'):
+                indexed_input(root,'metrics/allocation.json','audit/prior_code_capacity.json')
+            i = indexed_input(root,'metrics/allocation.json','audit/prior_code/allocation.json')
+            self.assertEqual(i['sha256'],tree_hash(file))
+
+    def test_full_generated_recipe_matrix_with_real_index_and_hashes(self):
+        # Explicit test-only bytes: no scientific artifacts, model loads or training.
+        spec = study.specification()
+        with tempfile.TemporaryDirectory() as tmp:
+            prep,parent = Path(tmp)/'prep-fixture',Path(tmp)/'parent-fixture'
+            def fixture(root,relative,value):
+                p = root/relative;p.parent.mkdir(parents=True,exist_ok=True)
+                p.write_text(json.dumps(value))
+            fixture(prep,'metrics/allocation.json',dict(designs={k:study.allocation(k,818176) for k in spec['designs']}))
+            for kind,d in spec['designs'].items():
+                fixture(prep,'metrics/packing-'+kind+'.json',dict(mixture=','.join(f'{n}:{v*d["copies"]}' for n,v in study.LIMITS.items())))
+            for source in ('fineweb','finemath','codeparrot'):
+                fixture(prep,'base/data/'+source+'/manifest.json',dict(test_fixture=True))
+            for suffix,end in [('model','.pt'),('meta','.json'),('optim','_rank0.pt')]:
+                fixture(parent,f'base/base_checkpoints/{spec["shared_parent_id"]}/{suffix}_005545'+end,dict(test_fixture=True))
+            for root in (prep,parent):
+                (root/'artifacts.json').write_text(json.dumps(inventory(root)))
+            for kind in spec['designs']:
+                with patch.object(study,'proof_archive',return_value=prep),patch.object(study,'sealed_producer',return_value=parent):
+                    recipe = study.build_recipe(kind)
+                path = Path(tmp)/(kind+'.json');path.write_text(json.dumps(recipe))
+                loaded = load_recipe(path)
+                expanded = commands(loaded,'fixture-'+kind,Path(tmp)/kind,1)
+                self.assertEqual(len(expanded),len(recipe['stages']))
+                for item in recipe['inputs']:
+                    if Path(item['source']).is_relative_to(Path(tmp)):
+                        self.assertEqual(item['sha256'],tree_hash(item['source']))
+                        if Path(item['source']).is_file():
+                            self.assertEqual(Path(item['source']).name,Path(item['destination']).name)
+
+    def test_current_gate_recipes_have_valid_import_layouts(self):
+        s = study.specification()
+        for name in ('smoke_recipe','pt_prep_recipe'):
+            self.assertTrue(load_recipe(ROOT/s[name])['stages'])
 
     def test_only_declared_native_flags_change_and_shared_parent_imports(self):
         spec = study.specification()

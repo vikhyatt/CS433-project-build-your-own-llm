@@ -77,6 +77,38 @@ def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
 
 
+def validate_input_layout(inputs):
+    """Reject impossible imports before creating an attempt or copying bulk data.
+
+    A single-file tree hash includes its basename. Use a local source or the
+    producer's compact index to determine its type without reading model weights.
+    Unknown remote inputs retain the recorder's full runtime integrity checks.
+    """
+    destinations = []
+    indexes = {}
+    for item in inputs:
+        source, dest = Path(item['source']), Path(item['destination'])
+        for previous in destinations:
+            # A later ancestor already exists because copying its child creates
+            # the parent. A later child can be valid if the parent lacks it;
+            # retain the recorder's destination-exists check for that case.
+            if dest == previous or dest in previous.parents:
+                raise ValueError(f'Overlapping input destinations: {previous} and {dest}')
+        destinations.append(dest)
+        is_file = source.is_file()
+        if not source.exists():
+            producer = item['producer_run']
+            index_path = ROOT/'experiments/records'/producer/'artifacts.json'
+            if producer not in indexes:
+                indexes[producer] = json.loads(index_path.read_text()) if index_path.is_file() else {}
+            if producer in source.parts:
+                position = len(source.parts)-1-list(reversed(source.parts)).index(producer)
+                relative = '/'.join(source.parts[position+1:])
+                is_file = relative in indexes[producer]
+        if is_file and source.name != dest.name:
+            raise ValueError(f'Single-file input must preserve basename for tree hash: {source.name} -> {dest.name}; change only its destination directory')
+
+
 def load_recipe(path):
     recipe = json.loads(Path(path).read_text())
     required = {"version", "owner", "track", "hypothesis", "control", "changes",
@@ -112,6 +144,7 @@ def load_recipe(path):
             raise ValueError("Input destination must be inside the fresh base directory")
         if not re.fullmatch(r"[a-f0-9]{64}", item["sha256"]):
             raise ValueError("Inputs require an exact tree hash")
+    validate_input_layout(recipe['inputs'])
     training = {"scripts.base_train", "scripts.chat_sft", "scripts.chat_rl", "scripts.budget95_sft"}
     modules = [s["module"] for s in recipe["stages"]]
     if any(m in training for m in modules):

@@ -11,7 +11,7 @@ from scripts.sft_followup_study import ARCHIVES, CONTROL, PARENT, STEP_FLOPS, ch
 from scripts.sft_coverage_study import MIXTURE, LIMITS, indexed_input
 from scripts.sft_selection_study import read, write
 
-SPEC = ROOT/'configs/studies/20261209-budget95-v2.json'
+SPEC = ROOT/'configs/studies/20261209-budget95-v3.json'
 ROW_FLOPS = STEP_FLOPS//512
 
 
@@ -59,7 +59,7 @@ def prepare_capacity(output):
     from scripts.pretrain_data_study import rows_from_lengths
     configure(); shared.fresh_smoke()
     base = Path(get_base_dir()); shared.identities(base)
-    old = read(base/'audit/prior_code_capacity.json')
+    old = read(base/'audit/prior_code/allocation.json')
     if old['tokenizer_sha256'] != shared.TOK_HASH or old['loader_sha256'] != digest(ROOT/'nanochat/dataloader.py') or old['packed_loader_sha256'] != digest(ROOT/'nanochat/compute_mixture.py'):
         raise ValueError('Code capacity implementation/tokenizer changed')
     if old['source_sha256'] != digest(ROOT/'scripts/codecap_study.py'):
@@ -312,10 +312,17 @@ def order_smoke_args(run_id):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('command',choices=('smoke','smoke-order','capacity','packing','recipe','admit','source-check','check'))
+    p.add_argument('command',choices=('preflight','smoke','smoke-order','capacity','packing','recipe','admit','source-check','check'))
     p.add_argument('--kind',choices=specification()['designs']);p.add_argument('--output');p.add_argument('--run-dir')
     a = p.parse_args();configure()
-    if a.command=='smoke':shared.fresh_smoke()
+    if a.command=='preflight':
+        import unittest
+        loader = unittest.TestLoader()
+        tests = unittest.TestSuite([loader.discover(str(ROOT/'tests'),pattern=pattern)
+            for pattern in ('test_experiments.py','test_budget95_study.py')])
+        if not unittest.TextTestRunner(verbosity=2).run(tests).wasSuccessful():
+            raise SystemExit('Recorder/import/recipe-matrix preflight failed')
+    elif a.command=='smoke':shared.fresh_smoke()
     elif a.command=='smoke-order':
         import subprocess
         import sys
