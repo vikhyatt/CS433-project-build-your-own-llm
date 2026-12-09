@@ -793,3 +793,14 @@ math85 job5248114, shared-parent5248115, repeat-native5248116 and unique-first52
 are waiting on successful gates. Fresh IDs for all stages; old cohort preserved.
 Scientific designs/plans unchanged. Smoke/packing success and all quality scores
 remain pending at this initial recovery snapshot.
+
+
+### Corrected smoke passed; preparation running
+
+[Corrected smoke review](records/20261209-vagrawal-budget95-01-smoke-a02/review.md).
+Slurm5248109 COMPLETED0:0/10m11s, all four stages exit0, including the exact
+previously failing order-wrapper checkpoint test. Both step1/2 metadata contain
+finite val_bpb. Destination checksum receipt and all available compact indexed
+bytes verified. Online W&B retries delayed finish; no scientific setting changed.
+Prep5248111 now RUNNING kl009; all six policy-stage jobs correctly await their
+gates. Five candidate scores unknown. Independent scientific review pending.

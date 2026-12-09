@@ -606,3 +606,5 @@ Independent scientific review pending. Calculator audit complete;Python deferred
 2026-12-09: budget95 smoke5247914 failed only extra diagnostic checkpoint metadata (val_bpb); seven descendants dependency-canceled, zero runtime. [Failed record](records/20261209-vagrawal-budget95-01-smoke-a01/review.md), [recovery spec](../configs/studies/20261209-budget95-v2.json).
 
 2026-12-09 recovery a02: smoke5248109, prep5248111, final jobs5248112/13/14/16/18, shared-parent5248115. [Receipt](launches/20261209-budget95-recovery-a02.json). No quality scores.
+
+2026-12-09: corrected smoke5248109 COMPLETED0:0; all4 gates pass. Prep5248111 RUNNING, six policy-stage jobs dependency-pending. [Successful diagnostic record](records/20261209-vagrawal-budget95-01-smoke-a02/review.md).

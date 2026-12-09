@@ -204,6 +204,21 @@
     "failed_compact_indexed_files_verified": 18,
     "old_scheduler_states": "5247914 FAILED1:0/00:05:19;5247915-5247921 CANCELLED/00:00:00",
     "initial_recovery_state": "Smoke5248109 RUNNING kl008 at00:18, all seven descendants PENDING Dependency.",
-    "scientific_review": "awaiting independent review"
+    "scientific_review": "awaiting independent review",
+    "corrected_smoke": "Slurm5248109 COMPLETED0:0/00:10:11, all4 recorder stages exit0, verified destination receipt/index.",
+    "corrected_smoke_indexed_compact_files_verified": 20,
+    "corrected_smoke_checkpoints": [
+      {
+        "step": 1,
+        "val_bpb": 3.543518065903587,
+        "finite": true
+      },
+      {
+        "step": 2,
+        "val_bpb": 3.543518065903587,
+        "finite": true
+      }
+    ],
+    "latest_scheduler_snapshot": "Prep5248111 RUNNING kl009 at00:06; six policy-stage jobs PENDING Dependency; unrelated held jobs unchanged."
   }
 }
