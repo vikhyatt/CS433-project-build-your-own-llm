@@ -782,3 +782,14 @@ fresh full smoke/capacity/packing gates required. [Frozen recovery spec](../conf
 19 focused checks pass locally, including a regression gate for loss evaluation
 before intermediate smoke saves. Old attempts/archives/recipes retained.
 Recovery job IDs recorded separately after actual submission; no quality scores.
+
+
+### Recovery a02 submitted
+
+[Receipt](launches/20261209-budget95-recovery-a02.json), executable source
+78fdc185c77d3faae9adc45c94fe704b8f0531fa. All19 local/pinned Kuma checks pass.
+New smoke5248109 RUNNING kl008; prep5248111, PT-heavy5248112, balanced5248113,
+math85 job5248114, shared-parent5248115, repeat-native5248116 and unique-first5248118
+are waiting on successful gates. Fresh IDs for all stages; old cohort preserved.
+Scientific designs/plans unchanged. Smoke/packing success and all quality scores
+remain pending at this initial recovery snapshot.
