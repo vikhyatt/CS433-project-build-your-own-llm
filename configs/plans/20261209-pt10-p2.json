@@ -1,0 +1,28 @@
+{
+  "note": "PT10-P2: d14 'both' pretraining 4150 steps (full budget) plus a later SFT768 (best PT09 mixture) as a separate SFT-only attempt.",
+  "models": {
+    "policy": {
+      "depth": 14,
+      "aspect_ratio": 64,
+      "head_dim": 128,
+      "max_seq_len": 1024,
+      "window_pattern": "L",
+      "vocab_size": 32768
+    }
+  },
+  "train": [
+    {
+      "model": "policy",
+      "stage": "pretraining",
+      "steps": 4150,
+      "batch_size": 512
+    },
+    {
+      "model": "policy",
+      "stage": "sft",
+      "steps": 768,
+      "batch_size": 512
+    }
+  ],
+  "data": []
+}

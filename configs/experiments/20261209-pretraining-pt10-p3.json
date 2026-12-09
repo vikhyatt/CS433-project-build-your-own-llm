@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "owner": "pretraining",
+  "track": "integration",
+  "hypothesis": "At the full budget on the 'both' reference, a larger d16 model (aspect ratio 64, width 1024) beats d12 (PT10-P1) after the same SFT, as d14/d16 did in PT01/PT02B on the earlier setup.",
+  "control": "20261209-pretraining-pt10-p1-a01 (d12, same data and full budget) and 20261209-pretraining-pt08-r0-a01 (d12, 80.39%); compared after the same later SFT mixture",
+  "changes": [
+    "Pretraining-only attempt: PT10-P1 with --depth=16 (width 1024, nanochat's automatic LR/WD scaling) and --num-iterations=2715; all other pretraining flags, data configs, mixture and tokenizer identical to P1.",
+    "Plan configs/plans/20261209-pt10-p3.json (pretraining 2715 steps + SFT768 at d16), about 98% of B in total; the larger model's SFT768 costs more (21.6% of B), so pretraining gets fewer tokens (~1.4B, ~6 tokens/parameter).",
+    "Needs fewer source tokens than P1, so FineWeb/FineMath stay within their first pass. Architecture change also affects the later SFT (same flags, different model). Stops after the final base checkpoint; SFT768 is a separate SFT-only attempt importing this base by tree hash. Bookkeeping: --run=dummy, --save-every=-1."
+  ],
+  "selection_rule": "Base: final step 2715 only. Final model: final step of the later SFT attempt, compared with P1 and R0 after the same SFT mixture (differences under ~3 points treated as noise).",
+  "stages": [
+    {
+      "name": "budget",
+      "module": "scripts.experiment_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261209-pt10-p3.json"
+      ]
+    },
+    {
+      "name": "budget-detail",
+      "module": "scripts.plan_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261209-pt10-p3.json"
+      ]
+    },
+    {
+      "name": "flops",
+      "module": "scripts.check_flops",
+      "distributed": false,
+      "args": [
+        "--depth=16",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "data-pretrain",
+      "module": "scripts.prepare_data",
+      "distributed": false,
+      "args": [
+        "--config=configs/data/20261201-math-code-v1.json",
+        "--num-workers=8"
+      ]
+    },
+    {
+      "name": "tokenizer",
+      "module": "scripts.tok_train",
+      "distributed": false,
+      "args": []
+    },
+    {
+      "name": "pretrain",
+      "module": "scripts.base_train",
+      "distributed": true,
+      "args": [
+        "--depth=16",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L",
+        "--mixture=configs/mixtures/20261207-both.json",
+        "--num-iterations=2715",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--scalar-lr=0.5",
+        "--weight-decay=0.28",
+        "--warmup-steps=40",
+        "--warmdown-ratio=0.65",
+        "--final-lr-frac=0.05",
+        "--eval-every=250",
+        "--eval-tokens=10485760",
+        "--sample-every=2000",
+        "--save-every=-1",
+        "--resume-from-step=-1",
+        "--device-type=cuda",
+        "--model-tag={run_id}",
+        "--run=dummy",
+        "--mixture-unit=packed",
+        "--max-source-epochs=1",
+        "--repeat-sources=codeparrot"
+      ]
+    }
+  ],
+  "inputs": []
+}

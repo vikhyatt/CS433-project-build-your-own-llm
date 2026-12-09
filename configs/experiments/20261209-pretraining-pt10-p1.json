@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "owner": "pretraining",
+  "track": "integration",
+  "hypothesis": "Using the ~20% of B left unused by the reference (pretraining 6480 instead of 5176 steps, ~88% of B; LR schedule stretched by --num-iterations) gives a better base model and, after SFT, a higher score.",
+  "control": "20261209-pretraining-pt08-r0-a01 (same design, 5176 steps, base val bpb 0.8463, final 34.36%); after SFT, compare with the PT09 SFT run that uses the same mixture on the R0 base",
+  "changes": [
+    "Pretraining-only attempt: d12 'both' (20261207-both, packed, FineWeb/FineMath first pass, CodeParrot may repeat) with --num-iterations=6480 instead of 5176; all other pretraining flags identical to PT08-R0. Stops after saving the final base checkpoint (step 6480); SFT768 with the best PT09 mixture is a separate SFT-only attempt importing this base by tree hash.",
+    "Plan configs/plans/20261209-pt10-p1.json: pretraining 87.64% + SFT 10.39% = 98.02% of B.",
+    "Capacity check from 20261207-vagrawal-research-01-ptprep-a01 capacity.json: FineMath needs ~1.55B packed positions here vs ~1.51B already verified at first pass and 3.35M unique rows (only 2.05M read), so first pass suffices; FineWeb needs ~0.68B of 1.55B verified; CodeParrot repeats as in the reference.",
+    "Data and tokenizer rebuilt in this attempt from the same committed configs (tokenizer expected to match R0's tree hash a0ad5a...). No SFT data preparation here. Bookkeeping: --run=dummy, --save-every=-1."
+  ],
+  "selection_rule": "Base: final step 6480 only. Final model: final step of the later SFT attempt; compared with the same SFT mixture on the R0 base (differences under ~3 points treated as noise).",
+  "stages": [
+    {
+      "name": "budget",
+      "module": "scripts.experiment_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261209-pt10-p1.json"
+      ]
+    },
+    {
+      "name": "budget-detail",
+      "module": "scripts.plan_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261209-pt10-p1.json"
+      ]
+    },
+    {
+      "name": "flops",
+      "module": "scripts.check_flops",
+      "distributed": false,
+      "args": [
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "data-pretrain",
+      "module": "scripts.prepare_data",
+      "distributed": false,
+      "args": [
+        "--config=configs/data/20261201-math-code-v1.json",
+        "--num-workers=8"
+      ]
+    },
+    {
+      "name": "tokenizer",
+      "module": "scripts.tok_train",
+      "distributed": false,
+      "args": []
+    },
+    {
+      "name": "pretrain",
+      "module": "scripts.base_train",
+      "distributed": true,
+      "args": [
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L",
+        "--mixture=configs/mixtures/20261207-both.json",
+        "--num-iterations=6480",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--scalar-lr=0.5",
+        "--weight-decay=0.28",
+        "--warmup-steps=40",
+        "--warmdown-ratio=0.65",
+        "--final-lr-frac=0.05",
+        "--eval-every=250",
+        "--eval-tokens=10485760",
+        "--sample-every=2000",
+        "--save-every=-1",
+        "--resume-from-step=-1",
+        "--device-type=cuda",
+        "--model-tag={run_id}",
+        "--run=dummy",
+        "--mixture-unit=packed",
+        "--max-source-epochs=1",
+        "--repeat-sources=codeparrot"
+      ]
+    }
+  ],
+  "inputs": []
+}
