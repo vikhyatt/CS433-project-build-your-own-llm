@@ -38,5 +38,5 @@ run's own encoded-token source mixture, not common fixed held-out batches.
 Different mixtures/content entropy/repetition and normalized LR horizons confound
 cross-model rankings. Do not subtract these different units as a generalization
 gap, interpret lower BPB as benchmark accuracy, or infer an optimal allocation.
-Current math-heavy score advantage remains a hypothesis pending unchanged SFT
-and full638 official evaluation. Independent scientific review pending.
+Whether math-heavy's lower mixed loss transfers to downstream performance is
+unknown pending unchanged SFT and full638 evaluation. Independent review pending.
