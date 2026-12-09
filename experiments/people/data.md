@@ -821,3 +821,20 @@ inventory/tree hashes.45 related tests pass locally. New smoke imports the exact
 previously failing proof and runs recorder/recipe tests before full GPU smoke.
 Fresh a03 IDs/source/checkouts; all scientific settings and plans unchanged.
 Submission and actual gate outcomes recorded separately after execution.
+
+
+### Revision3 submitted after real metadata/import preflight
+
+[Recovery receipt](launches/20261209-budget95-recovery-a03.json),
+[actual metadata copy checks](launches/20261209-budget95-input-preflight-a03.json).
+Executable source395c11f47af4edc8cbc913599a2754fa3ae1f214.45 local and pinned
+Kuma checks pass, including actual recorder copying and real-index generation
+of all six policy recipes. All four real metadata-file copies match their declared
+hashes before/after copying. New smoke itself imports the previously failing proof.
+
+Smoke5248533 initially PENDING Priority; prep5248534, PT-heavy5248535,
+balanced5248536, math85 job5248537, shared-parent5248538, repeat-native5248539
+and unique-first5248540 depend on successful gates. No candidate training yet.
+Full production validation remains pending; no claim the full pipeline has passed
+until actual smoke/preparation/packing/runtime gates execute. No scientific setting
+or planned budget changed; earlier failed source/records/archives retained.

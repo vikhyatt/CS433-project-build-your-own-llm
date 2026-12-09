@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "recipe": "configs/experiments/20261209-vagrawal-budget95-01-smoke-v3.json",
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261208-vagrawal-codecap-01-prep-a01/metrics/allocation.json",
+      "destination": "audit/prior_code/allocation.json",
+      "hash_matches_before_and_after_copy": true
+    },
+    {
+      "recipe": "configs/experiments/20261209-vagrawal-budget95-01-prep-v3.json",
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/metrics/catalog_capacity.json",
+      "destination": "audit/catalog_capacity.json",
+      "hash_matches_before_and_after_copy": true
+    },
+    {
+      "recipe": "configs/experiments/20261209-vagrawal-budget95-01-prep-v3.json",
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/metrics/coverage_allocation.json",
+      "destination": "audit/coverage_allocation.json",
+      "hash_matches_before_and_after_copy": true
+    },
+    {
+      "recipe": "configs/experiments/20261209-vagrawal-budget95-01-prep-v3.json",
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261208-vagrawal-codecap-01-prep-a01/metrics/allocation.json",
+      "destination": "audit/prior_code/allocation.json",
+      "hash_matches_before_and_after_copy": true
+    }
+  ],
+  "scope": "Only small metadata files copied on frontend. No model/data computation. Full inputs still verified inside Slurm recorder."
+}

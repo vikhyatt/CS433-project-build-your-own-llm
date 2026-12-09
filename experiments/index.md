@@ -610,3 +610,5 @@ Independent scientific review pending. Calculator audit complete;Python deferred
 2026-12-09: corrected smoke5248109 COMPLETED0:0; all4 gates pass. Prep5248111 RUNNING, six policy-stage jobs dependency-pending. [Successful diagnostic record](records/20261209-vagrawal-budget95-01-smoke-a02/review.md).
 
 2026-12-09: prep5248111 failed before stages due to a renamed file input; all policy descendants zero-runtime canceled. [Record](records/20261209-vagrawal-budget95-01-prep-a02/review.md). Revision3 adds real-copy/import/recipe preflight and preserves filenames; no scientific settings changed.
+
+2026-12-09 revision3: smoke5248533 Priority-pending; prep5248534 and policy jobs5248535/36/37/38/39/40 dependency-pending. Real metadata copies and45 local/Kuma checks pass; full production gates pending. [Receipt](launches/20261209-budget95-recovery-a03.json).
