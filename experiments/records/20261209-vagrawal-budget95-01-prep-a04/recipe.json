@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "track": "integration",
+  "control": "20261203-vagrawal-coverage768-01-sft-a01",
+  "hypothesis": "Prove unique pretraining capacity and exact finiteSFT packing/coverage for five95%-budget candidates before policy updates.",
+  "changes": [
+    "User2026-12-09 authorizes FIVE candidate configurations at nominal95%B; four random-initialized PT parents, with one shared75% parent reused by the two matched20%-SFT ordering arms. No policy weights outside recorded project lineage.",
+    "All candidate lineages use7024 total global updates at512x1024, costing94.992862837%B. Four variants keep FineWeb20% of PT tokens, maximal safe absolute two-pass CodeParrot quota, residual first-pass FineMath; fifth keeps FineWeb14%B and gives residual85%-PT compute to FineMath. Stop rather than repeat web/math or exceed two code passes.",
+    "SFT uses all six uncapped catalog sources. PT-heavy and balanced use exact native control mixture GSM/MBPP2, four large sources1. Longer20%-SFT pair doubles these copy counts: GSM/MBPP4, large sources2. Repetition arm uses native shuffle. Unique-first arm only reorders the same finite mixture into stable physical-row occurrence layers, preserving all source text, tokenizer, masks, packing and optimizer. Native100-conversation buffer permits at most100 distinct deferred rows at repetition boundaries.",
+    "SFT20% pair shares exact pretrained model+metadata+optimizer and differs only in training-order permutation. It explicitly tests the user-authorized repetition-priority exception; it is not mislabeled unique-only. All source occupied/supervised shares, unique rows, repeated presentations and first-repeat positions are gated/reported.",
+    "Architecture, global/micro batch, context, numerical optimizer, LR flags and official evaluation remain fixed. Horizon scaling changes normalized LR annealing and native PT token-horizon weight-decay scaling; resolved settings must be recorded. No speculative LR increase: half-LR previously performed worse.",
+    "Use cs-433/l40s/academic oneGPU, online W&B, existing pinned environment, independent immutable checkouts and fresh output IDs. Live H100 academic QOS is denied; current packed compute loader explicitly disallows distributed world sizes. Full provided smoke plus new order-wrapper GPU smoke, actual FLOPs, first-pass capacity and exact current native packing proofs gate every candidate.",
+    "Final checkpoint per arm preselected before scores; all638 official problems, unchanged oneGPU/batch256/default solver. Preserve failures and outputs. No guarantee of40%; independent scientific review pending.",
+    "Revision2: preserve failed smokea01 and canceled descendants; fresh a02 IDs. Only extra tiny diagnostic smoke flags change to eval_every1/eval_tokens16384 so native checkpoint metadata has val_bpb. No candidate flags, data, budget or source ordering changes.",
+    "Revision3 preserves single-file basenames under separate directories, validates import layouts before attempt creation, and runs real recorder copy/generated-recipe matrix tests. Fresh a03 attempts; scientific settings unchanged.",
+    "Revision4 fixes only verification denominator: active mixture sources, not unused catalog aliases. Preserve actual100-row buffer bound and all scientific settings. Reuse unchanged passed proofs with explicit provenance, rerun missing checks; fresh a04 IDs and current-source full smoke."
+  ],
+  "selection_rule": "Preparation only. Any capacity, horizon, ordering, copy-limit, share or smoke failure stops dependent jobs; do not weaken thresholds after outcomes.",
+  "inputs": [
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/data/sft",
+      "destination": "data/sft",
+      "sha256": "d9c362e6971b3e25e731a55735984550941b73bd15fa0584039394f8f552b999",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/tokenizer",
+      "destination": "tokenizer",
+      "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/metrics/catalog_capacity.json",
+      "destination": "audit/catalog_capacity.json",
+      "sha256": "9d9396ff1c5f0b36f83f435b3e0704f53cd5c074fec0f2bb48b838f9ad5da583",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/metrics/coverage_allocation.json",
+      "destination": "audit/coverage_allocation.json",
+      "sha256": "0ce73846ee01817d9b3ed70675b3e756eef18c6a90001880400ff0930f72ce11",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02/base/data/fineweb",
+      "destination": "data/fineweb",
+      "sha256": "e8e62521ec735a70858ec29717ee6fd7a00ca09581fd0f08e0cdcfd48845b5b1",
+      "producer_run": "20261201-vagrawal-mixprep-01-prep-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02/base/data/finemath",
+      "destination": "data/finemath",
+      "sha256": "aa070b70971179fa49cc47acaa18864194c4737dcea8f56c322868685debaf96",
+      "producer_run": "20261201-vagrawal-mixprep-01-prep-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02/base/data/codeparrot",
+      "destination": "data/codeparrot",
+      "sha256": "fed5753f7e3580cd5c7c6e49a207bcfa456035a51ceae7cbdc8fd6743646a1b3",
+      "producer_run": "20261201-vagrawal-mixprep-01-prep-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261208-vagrawal-codecap-01-prep-a01/metrics/allocation.json",
+      "destination": "audit/prior_code/allocation.json",
+      "sha256": "ae14e7b1f0323b943e1314c87c5f376cc87974d7473f94f30df318c214217118",
+      "producer_run": "20261208-vagrawal-codecap-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261208-vagrawal-codecap-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261209-vagrawal-budget95-01-prep-a03/metrics/allocation.json",
+      "destination": "audit/recovered/allocation.json",
+      "sha256": "b5801e64b6c14de7dac05a559a292517fd1c015f13cea88c8b061d0f768b7ef2",
+      "producer_run": "20261209-vagrawal-budget95-01-prep-a03",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261209-vagrawal-budget95-01-prep-a03"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261209-vagrawal-budget95-01-prep-a03/metrics/packing-pt-heavy.json",
+      "destination": "audit/recovered/packing-pt-heavy.json",
+      "sha256": "b140ddacab64796cc4527da1b43d3a814ab4895293989578647c5422f9e58b51",
+      "producer_run": "20261209-vagrawal-budget95-01-prep-a03",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261209-vagrawal-budget95-01-prep-a03"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261209-vagrawal-budget95-01-prep-a03/metrics/packing-balanced.json",
+      "destination": "audit/recovered/packing-balanced.json",
+      "sha256": "60e8276ca5549baebd0d9062db090b3dc2c1c98df4998185556e4ee47a725540",
+      "producer_run": "20261209-vagrawal-budget95-01-prep-a03",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261209-vagrawal-budget95-01-prep-a03"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261209-vagrawal-budget95-01-prep-a03/metrics/packing-repeat-native.json",
+      "destination": "audit/recovered/packing-repeat-native.json",
+      "sha256": "4c190eba4b072f18286ed7f139eedbfc53182f4d8d8a5fa276cbf4c65ab0763c",
+      "producer_run": "20261209-vagrawal-budget95-01-prep-a03",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261209-vagrawal-budget95-01-prep-a03"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261209-vagrawal-budget95-01-prep-a03/run.json",
+      "destination": "audit/recovered/run.json",
+      "sha256": "ba7e7daaadceeff648cc8831eb8886e352baf6c8ffab3ffe7ba49bb8219de518",
+      "producer_run": "20261209-vagrawal-budget95-01-prep-a03",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261209-vagrawal-budget95-01-prep-a03"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261209-vagrawal-budget95-01-prep-a03/source_hashes.json",
+      "destination": "audit/recovered/source_hashes.json",
+      "sha256": "71b05de9b56b4160164c40c2f7c065618cea79b2f113e7163d681d4dd8ce2987",
+      "producer_run": "20261209-vagrawal-budget95-01-prep-a03",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261209-vagrawal-budget95-01-prep-a03"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261209-vagrawal-budget95-01-prep-a03/source.tar",
+      "destination": "audit/recovered/source.tar",
+      "sha256": "9e9857f49147604f8f0de8c8ec68c29ad9c3e4a2dac758a0a9af345453015f92",
+      "producer_run": "20261209-vagrawal-budget95-01-prep-a03",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261209-vagrawal-budget95-01-prep-a03"
+    }
+  ],
+  "stages": [
+    {
+      "name": "smoke-admission",
+      "module": "scripts.budget95_study",
+      "distributed": false,
+      "args": [
+        "smoke"
+      ]
+    },
+    {
+      "name": "budget-pt-heavy",
+      "module": "scripts.experiment_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261209-budget95-pt-heavy.json"
+      ]
+    },
+    {
+      "name": "budget-balanced",
+      "module": "scripts.experiment_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261209-budget95-balanced.json"
+      ]
+    },
+    {
+      "name": "budget-repeat-native",
+      "module": "scripts.experiment_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261209-budget95-repeat-native.json"
+      ]
+    },
+    {
+      "name": "budget-unique-first",
+      "module": "scripts.experiment_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261209-budget95-unique-first.json"
+      ]
+    },
+    {
+      "name": "budget-math85",
+      "module": "scripts.experiment_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261209-budget95-math85.json"
+      ]
+    },
+    {
+      "name": "budget-shared-parent",
+      "module": "scripts.experiment_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261209-budget95-shared-parent.json"
+      ]
+    },
+    {
+      "name": "recover-passed-proofs",
+      "module": "scripts.budget95_study",
+      "distributed": false,
+      "args": [
+        "recover",
+        "--run-dir={run_dir}"
+      ]
+    },
+    {
+      "name": "packing-unique-first",
+      "module": "scripts.budget95_study",
+      "distributed": false,
+      "args": [
+        "packing",
+        "--kind=unique-first",
+        "--output={run_dir}/metrics/packing-unique-first.json"
+      ]
+    },
+    {
+      "name": "packing-math85",
+      "module": "scripts.budget95_study",
+      "distributed": false,
+      "args": [
+        "packing",
+        "--kind=math85",
+        "--output={run_dir}/metrics/packing-math85.json"
+      ]
+    },
+    {
+      "name": "packing-shared-parent",
+      "module": "scripts.budget95_study",
+      "distributed": false,
+      "args": [
+        "packing",
+        "--kind=shared-parent",
+        "--output={run_dir}/metrics/packing-shared-parent.json"
+      ]
+    }
+  ]
+}

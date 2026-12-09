@@ -1,0 +1,131 @@
+{
+  "kind": "unique-first",
+  "packing": {
+    "totals": {
+      "compute_positions": 775421952,
+      "supervised_positions": 565098852,
+      "padding_positions": 16746829
+    },
+    "per_source": {
+      "smoltalk_full": {
+        "conversations": 608510,
+        "target_positions": 434511316,
+        "supervised_positions": 341649424
+      },
+      "magicoder_full": {
+        "conversations": 49916,
+        "target_positions": 34060279,
+        "supervised_positions": 17174622
+      },
+      "metamathqa_full": {
+        "conversations": 308438,
+        "target_positions": 69847783,
+        "supervised_positions": 49739937
+      },
+      "tinygsm_full": {
+        "conversations": 899084,
+        "target_positions": 217889643,
+        "supervised_positions": 155141403
+      },
+      "gsm8k_full": {
+        "conversations": 12625,
+        "target_positions": 2239979,
+        "supervised_positions": 1317038
+      },
+      "mbpp_full": {
+        "conversations": 788,
+        "target_positions": 126123,
+        "supervised_positions": 76428
+      }
+    },
+    "occupied_position_shares": {
+      "gsm8k_full": 0.0029524877409220127,
+      "mbpp_full": 0.0001662411171481103,
+      "tinygsm_full": 0.28719755847325973,
+      "metamathqa_full": 0.09206547161293965,
+      "magicoder_full": 0.0448944191886993,
+      "smoltalk_full": 0.5727238218670312
+    },
+    "coverage": {
+      "gsm8k_full": {
+        "unique_rows": 7100,
+        "presentations": 12625,
+        "repeated_presentations": 5525,
+        "max_presentations": 2,
+        "first_repeat": {
+          "step": 1117,
+          "unique_rows_so_far": 7100
+        },
+        "limit": 4
+      },
+      "mbpp_full": {
+        "unique_rows": 446,
+        "presentations": 788,
+        "repeated_presentations": 342,
+        "max_presentations": 2,
+        "first_repeat": {
+          "step": 1118,
+          "unique_rows_so_far": 446
+        },
+        "limit": 4
+      },
+      "tinygsm_full": {
+        "unique_rows": 679132,
+        "presentations": 899084,
+        "repeated_presentations": 219952,
+        "max_presentations": 2,
+        "first_repeat": {
+          "step": 1117,
+          "unique_rows_so_far": 679106
+        },
+        "limit": 2
+      },
+      "metamathqa_full": {
+        "unique_rows": 233209,
+        "presentations": 308438,
+        "repeated_presentations": 75229,
+        "max_presentations": 2,
+        "first_repeat": {
+          "step": 1117,
+          "unique_rows_so_far": 233157
+        },
+        "limit": 2
+      },
+      "magicoder_full": {
+        "unique_rows": 37784,
+        "presentations": 49916,
+        "repeated_presentations": 12132,
+        "max_presentations": 2,
+        "first_repeat": {
+          "step": 1117,
+          "unique_rows_so_far": 37784
+        },
+        "limit": 2
+      },
+      "smoltalk_full": {
+        "unique_rows": 459707,
+        "presentations": 608510,
+        "repeated_presentations": 148803,
+        "max_presentations": 2,
+        "first_repeat": {
+          "step": 1117,
+          "unique_rows_so_far": 459689
+        },
+        "limit": 2
+      }
+    }
+  },
+  "first_global_repeat": {
+    "step": 1117,
+    "unique_rows": 1417282
+  },
+  "active_sources": [
+    "gsm8k_full",
+    "mbpp_full",
+    "tinygsm_full",
+    "metamathqa_full",
+    "magicoder_full",
+    "smoltalk_full"
+  ],
+  "expected_active_pool_rows": 1417378
+}

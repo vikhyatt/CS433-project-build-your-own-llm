@@ -205,5 +205,38 @@
     "latest_scheduler_snapshot": "Smoke5249917 PENDING Priority; preparation5249918 and all six policy-stage jobs PENDING Dependency.",
     "production_gate_status": "Fresh smoke and corrected unique-first1479/math85739 replays pending. No candidate training or quality result yet.",
     "review_status": "awaiting independent scientific review"
+  },
+  "completion_snapshot": {
+    "gates": {
+      "smoke": {
+        "local_indexed_files": 20,
+        "archive_files": 65,
+        "stages": 5
+      },
+      "prep": {
+        "local_indexed_files": 26,
+        "archive_files": 110,
+        "stages": 11
+      }
+    },
+    "archive_receipts_verified": true,
+    "unique_first": {
+      "first_repeat_step": 1117,
+      "unique_before_first_repeat": 1417282,
+      "active_pool": 1417378,
+      "deferred_rows": 96,
+      "allowed_buffer": 100
+    },
+    "training": {
+      "job": 5249919,
+      "step": 361,
+      "total_steps": 6256,
+      "loss": 2.349313,
+      "pt_eta_minutes": 331.2,
+      "wandb": "https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-llm/runs/x1gntbid"
+    },
+    "other_parents": "5249920/21/22 Priority-pending",
+    "sft_pair": "5249923/24 Dependency-pending",
+    "quality_scores": "unknown"
   }
 }

@@ -868,3 +868,20 @@ repeat-native5249923, unique-first5249924 dependency-pending. Five final
 experiments unchanged. Passed capacity/native768/1109/1479 proof bytes may be
 reused only after exact provenance checks; unique-first1479 and math85739 must
 execute. Full production verification and all candidate scores remain pending.
+
+
+### a04 admission completed; first candidate training
+
+[Smoke review](records/20261209-vagrawal-budget95-01-smoke-a04/review.md),
+[preparation review](records/20261209-vagrawal-budget95-01-prep-a04/review.md).
+Smoke5249917 COMPLETED0:0/5m24s, all5 stages; prep5249918 COMPLETED0:0/30m37s,
+all11 stages. Destination receipts/indexes and all available compact indexed
+bytes checked. Corrected unique-first replay passes: first repeat step1117 after
+1417282 unique rows of1417378;96 deferred within the unchanged100-row allowance.
+All six eligible pools fully covered by1479; maximum2 presentations per row.
+
+PT-heavy5249919 RUNNING kl007,361/6256 updates, finite loss2.349313, native PT
+ETA331.2min at this snapshot. Real model admission/budget/FLOPs passed.
+[Native training W&B](https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-llm/runs/x1gntbid).
+Other parent jobs5249920/21/22 await priority; SFT pair5249923/24 awaits parent.
+No candidate quality results or scientific promotion. Review pending.

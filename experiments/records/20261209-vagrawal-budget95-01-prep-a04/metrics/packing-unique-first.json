@@ -1,0 +1,158 @@
+{
+  "kind": "unique-first",
+  "mixture": "gsm8k_full:4,mbpp_full:4,tinygsm_full:2,metamathqa_full:2,magicoder_full:2,smoltalk_full:2",
+  "steps": 1479,
+  "order": "unique-first",
+  "presentation_limits": {
+    "gsm8k_full": 4,
+    "mbpp_full": 4,
+    "tinygsm_full": 2,
+    "metamathqa_full": 2,
+    "magicoder_full": 2,
+    "smoltalk_full": 2
+  },
+  "packing": {
+    "totals": {
+      "compute_positions": 775421952,
+      "supervised_positions": 565098852,
+      "padding_positions": 16746829
+    },
+    "per_source": {
+      "smoltalk_full": {
+        "conversations": 608510,
+        "target_positions": 434511316,
+        "supervised_positions": 341649424
+      },
+      "magicoder_full": {
+        "conversations": 49916,
+        "target_positions": 34060279,
+        "supervised_positions": 17174622
+      },
+      "metamathqa_full": {
+        "conversations": 308438,
+        "target_positions": 69847783,
+        "supervised_positions": 49739937
+      },
+      "tinygsm_full": {
+        "conversations": 899084,
+        "target_positions": 217889643,
+        "supervised_positions": 155141403
+      },
+      "gsm8k_full": {
+        "conversations": 12625,
+        "target_positions": 2239979,
+        "supervised_positions": 1317038
+      },
+      "mbpp_full": {
+        "conversations": 788,
+        "target_positions": 126123,
+        "supervised_positions": 76428
+      }
+    },
+    "occupied_position_shares": {
+      "gsm8k_full": 0.0029524877409220127,
+      "mbpp_full": 0.0001662411171481103,
+      "tinygsm_full": 0.28719755847325973,
+      "metamathqa_full": 0.09206547161293965,
+      "magicoder_full": 0.0448944191886993,
+      "smoltalk_full": 0.5727238218670312
+    },
+    "coverage": {
+      "gsm8k_full": {
+        "unique_rows": 7100,
+        "presentations": 12625,
+        "repeated_presentations": 5525,
+        "max_presentations": 2,
+        "first_repeat": {
+          "step": 1117,
+          "unique_rows_so_far": 7100
+        },
+        "limit": 4,
+        "eligible_pool_rows": 7100,
+        "pool_coverage_fraction": 1.0
+      },
+      "mbpp_full": {
+        "unique_rows": 446,
+        "presentations": 788,
+        "repeated_presentations": 342,
+        "max_presentations": 2,
+        "first_repeat": {
+          "step": 1118,
+          "unique_rows_so_far": 446
+        },
+        "limit": 4,
+        "eligible_pool_rows": 446,
+        "pool_coverage_fraction": 1.0
+      },
+      "tinygsm_full": {
+        "unique_rows": 679132,
+        "presentations": 899084,
+        "repeated_presentations": 219952,
+        "max_presentations": 2,
+        "first_repeat": {
+          "step": 1117,
+          "unique_rows_so_far": 679106
+        },
+        "limit": 2,
+        "eligible_pool_rows": 679132,
+        "pool_coverage_fraction": 1.0
+      },
+      "metamathqa_full": {
+        "unique_rows": 233209,
+        "presentations": 308438,
+        "repeated_presentations": 75229,
+        "max_presentations": 2,
+        "first_repeat": {
+          "step": 1117,
+          "unique_rows_so_far": 233157
+        },
+        "limit": 2,
+        "eligible_pool_rows": 233209,
+        "pool_coverage_fraction": 1.0
+      },
+      "magicoder_full": {
+        "unique_rows": 37784,
+        "presentations": 49916,
+        "repeated_presentations": 12132,
+        "max_presentations": 2,
+        "first_repeat": {
+          "step": 1117,
+          "unique_rows_so_far": 37784
+        },
+        "limit": 2,
+        "eligible_pool_rows": 37784,
+        "pool_coverage_fraction": 1.0
+      },
+      "smoltalk_full": {
+        "unique_rows": 459707,
+        "presentations": 608510,
+        "repeated_presentations": 148803,
+        "max_presentations": 2,
+        "first_repeat": {
+          "step": 1117,
+          "unique_rows_so_far": 459689
+        },
+        "limit": 2,
+        "eligible_pool_rows": 459707,
+        "pool_coverage_fraction": 1.0
+      }
+    }
+  },
+  "order_receipt": {
+    "policy": "global_unique_occurrence_layers",
+    "rows": 2849848,
+    "distinct_physical_rows": 1417378,
+    "maximum_copies": 4,
+    "original_order_sha256": "214243ddf817fc8e8139413a4395a5cafc43d4559b8e12e5d8bb93cbc6f8f20b",
+    "order_sha256": "50c4d1b7d96f47d8163e05f436cd9fb94543847703dc6619948e35b1fee1640a",
+    "limits": "Unique-first fetching; up to the native 100-conversation packing buffer can defer consumption across an occurrence boundary. No text changes; validation order unchanged."
+  },
+  "first_global_repeat": {
+    "step": 1117,
+    "unique_rows": 1417282
+  },
+  "training_source_sha256": "c2c54ae49f43175dbe5d79f5e62a696821bc8fa713a081c735e8f03d395c13c5",
+  "wrapper_sha256": "d8d418caacd314a9589228fba63eb623b6fb529cc19569b8124b4253fbf0ff66",
+  "observer_source_sha256": "478f663218c4e6cc6cee62f8e776551f4fa32ff95423d740961341187a8c3039",
+  "tokenizer_sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db"
+}

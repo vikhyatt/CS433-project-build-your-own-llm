@@ -1,0 +1,24 @@
+{
+  "producer": "20261209-vagrawal-budget95-01-prep-a03",
+  "producer_study_source_sha256": "21174b3712005b67ffcb3aa844f1bfa4b82cdc8bc8933f24b3959852a91e8567",
+  "current_study_source_sha256": "570cc8baee758041e0c8709e11b7eece60113c4dff19f31ea332c42dc6593e83",
+  "reused_files": {
+    "allocation.json": {
+      "sha256": "b12386f3c890c21efccca31bfbe5cb47cdb5f068373cf40d9b13e78cb75dfcbd",
+      "passed_producer_stage": "unique-pretraining-capacity"
+    },
+    "packing-pt-heavy.json": {
+      "sha256": "fba77122f810c2ddd39f11916efbb4cf6ad9aeadda59b0d4a492b1faab1ae929",
+      "passed_producer_stage": "packing-pt-heavy"
+    },
+    "packing-balanced.json": {
+      "sha256": "3edaa1c9512906f5f3b509e48b877b81fa735ada32711f37074c80a45e6fc250",
+      "passed_producer_stage": "packing-balanced"
+    },
+    "packing-repeat-native.json": {
+      "sha256": "2ed323b27ef13bb0d069cbb877cb1e9e3c9dce05ac021d132435c30e9851cbea",
+      "passed_producer_stage": "packing-repeat-native"
+    }
+  },
+  "checks": "Exact data/tokenizer/profile input descriptors, numerical reader/packer/render hashes, capacity/quota ASTs, scientific allocations, passed stage exits and recorder-verified imported bytes. Original proof bytes and source hashes preserved."
+}
