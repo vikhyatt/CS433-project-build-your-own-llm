@@ -600,3 +600,5 @@ Independent scientific review pending. Calculator audit complete;Python deferred
 
 
 2026-12-09: five equal95%-budget candidate designs prepared, not yet quality results. See [study](studies/budget95_allocation_20261209.md); original reference unchanged.
+
+2026-12-09: submitted five95%-budget candidates; [receipt](launches/20261209-budget95-launch.json). Gates5247914/15, shared parent5247919, final jobs5247916/17/18/20/21. All pending quality results.

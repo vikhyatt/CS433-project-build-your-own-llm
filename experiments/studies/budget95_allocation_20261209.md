@@ -138,3 +138,13 @@ incomplete; this study records incremental policy FLOPs separately in its spec.
 
 Submission receipt, actual job IDs and validation outcomes are appended only
 after they exist. No candidate score is known at design time.
+
+
+## Submission
+
+[Exact sbatch commands/IDs](../launches/20261209-budget95-launch.json).
+Source848bfbea817a04d854e2a57dccf9513ff434d132. All eight stage submissions
+accepted; first live scheduler check confirms smoke running and all descendants
+waiting on successful dependencies. Local18 and pinned Kuma18 focused checks
+passed; native budget calculator validates all plans. Gates still pending.
+No training-quality measurement or independent scientific sign-off yet.
