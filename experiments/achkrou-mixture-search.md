@@ -1,0 +1,52 @@
+# achkrou SFT mixture search (started 2026-12-10)
+
+Owner: achkrou. Track: SFT (mixture only). Control: `20261203-vagrawal-coverage768-01-sft-a01`
+(32.154762%). Parent `20261201-vagrawal-webmathcode-01-data-a02` step 5176, optimizer loaded. Fixed:
+architecture, LRs/schedule (init_lr_frac 0.8, warmdown 0.5), batch 512, context 1024, 768 steps,
+official full-638 evaluation. Per-candidate cumulative compute 2.4116e18 FLOPs (80.39% of 3e18).
+Status of every result here: **executed, awaiting independent scientific review**.
+
+## Workflow (implemented 2026-12-10, commit 988257b)
+
+- **Stage A** `scripts.sft_mixture_screen screen` (`runs/kuma/screen.sbatch`): native replay of the
+  unchanged `sft_data_generator_bos_bestfit` via `sft_scale_study.audit_packing` with
+  `share_tolerance=None`, CUDA hidden, candidates in parallel. Writes `metrics/screen/<name>.json`
+  (PASS/FAIL, realized shares, per-source coverage, stream digests, code/data/tokenizer identity).
+  Kuma rejects GPU-free jobs (`QOSMinGRES`, verified with `sbatch --test-only`), so the job holds one
+  hidden L40S; it never trains.
+- **Stage B** training recipe stage `packing-admission` (`admit`): the proof is a hash-pinned recipe
+  input; checks status, mixture, horizon, loader config, limits, current code/data/tokenizer identity,
+  the recipe's SFT flags against the fixed control flags and official evaluation, and replays the first
+  8 native steps to reproduce the proof's consumed-stream digest. `execution-audit` (`check`) runs the
+  unchanged `sft_coverage_study.check` plus a fixed-flag check of final checkpoint metadata.
+
+## Prior evidence (same parent, 768 steps, same evaluation)
+
+Counts are Arithmetic/200, GSM8K/147, PythonMath/200, MBPP/91. Shares are realized occupied positions.
+
+| Run | Mixture change | TinyGSM | MetaMath | Magicoder | SmolTalk | Counts | Score |
+|---|---|---|---|---|---|---|---|
+| coverage768 control | 2,2,1,1,1,1 | 28.66 | 9.19 | 4.51 | 57.18 | 28/49/134/13 | 32.15 |
+| Complete Magicoder (vagrawal) | other Magicoder pool, control shares | 28.66 | 9.19 | 4.51 | 57.18 | 33/48/137/11 | 32.44 |
+| More MetaMath/Magicoder (vagrawal) | target shares | 28.66 | 11.99 | 5.81 | 53.08 | 27/50/130/11 | 31.15 |
+| init_lr_frac 1.0 (achkrou) | LR, not mixture | 28.66 | 9.19 | 4.51 | 57.18 | 23/43/142/11 | 30.96 |
+| warmdown 0.2 (achkrou) | schedule, not mixture | 28.66 | 9.19 | 4.51 | 57.18 | 21/49/129/14 | 30.93 |
+| SmolTalk 0.9 (achkrou) | smoltalk 0.9 | 30.41 | 9.76 | 4.77 | 54.57 | 29/48/121/9 | 29.39 |
+| More TinyGSM (vagrawal) | target shares | 35.66 | 9.19 | 4.51 | 50.18 | 23/41/136/7 | 28.77 |
+| Half initial LR (vagrawal) | LR, not mixture | — | — | — | — | — | 28.78 |
+| six-source-8331 (achkrou) | mbpp .75, tiny .75, smol .25 | — | — | — | — | failed admission | — |
+
+Observation: every arm that lowered SmolTalk's share and/or raised TinyGSM's scored below control.
+The opposite direction is untested. The 8331 failure is a genuine capacity failure: those weights
+cut the pool to roughly 280M positions against about 394M needed. The coverage counter caught the
+generator's wrap before exhaustion. Its message says coverage, but the cause is exhaustion.
+
+Noise caveat: binomial evaluation SE on the equal-weight mean is about 1.7pp. Any mixture change
+also reshuffles every conversation, because `TaskMixture` shuffles the concatenated pool with seed 42.
+No arm above has a replicate.
+
+## Attempt log
+
+- 2026-12-10 job 5252868, `20261210-achkrou-mixture-screen-01-a01`: FAILED in 2 s before recorder start
+  (no run directory). Cause: `common.sh` clean-tree check; this log file was untracked when the job
+  started. Infrastructure failure, not a candidate result. Retried as `-a02` after committing.
