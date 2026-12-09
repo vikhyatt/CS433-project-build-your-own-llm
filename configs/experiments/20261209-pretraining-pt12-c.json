@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "owner": "pretraining",
+  "track": "integration",
+  "hypothesis": "Control for PT12 on the d14 base: the PT10-P2 base (d14, best validation bpb 0.8336 vs R0 0.8463) after the unchanged control SFT768 (gsm8k_full:2). Tests whether the better d14 base gives a better final score than R0 (34.36%) and is the matched control for PT12-W4/W16.",
+  "control": "20261209-pretraining-pt08-r0-a01 (d12 base + same SFT768, 34.36%) and 20261209-pretraining-pt09-s4-a01 (same procedure, 31.57%); ~3 points of training noise between them",
+  "changes": [
+    "SFT-only from the saved PT10-P2 base (d14, step 4150 model, metadata and optimizer imported by tree hash); no new pretraining. Plan configs/plans/20261209-pt10-p2.json: pretraining 82.6% of B + d14 SFT768 ~15.3% = ~98% of B.",
+    "SFT data imported from PT08-R0 (the exact data/sft used by R0 and PT09); tokenizer imported from PT10-P2 (expected identical hash a0ad5a... to R0).",
+    "Architecture change (d14) also affects SFT with identical flags; disclosed. flops stage uses --depth=14.",
+    "SFT flags identical to PT08-R0 / PT09-S4 (gsm8k_full:2, LR frac 0.8, optimizer loaded); --tool-start-weight not passed (default 1 = original loss).",
+    "Bookkeeping only: --run=dummy, --save-every=-1 (final step 768 is the preselected checkpoint)."
+  ],
+  "selection_rule": "Final SFT step 768 only. Compare official final_score and the four subsets with PT08-R0 and PT09-S4; paired test (paired.py); single-run differences under ~3 points are treated as noise.",
+  "stages": [
+    {
+      "name": "budget",
+      "module": "scripts.experiment_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261209-pt10-p2.json"
+      ]
+    },
+    {
+      "name": "budget-detail",
+      "module": "scripts.plan_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261209-pt10-p2.json"
+      ]
+    },
+    {
+      "name": "flops",
+      "module": "scripts.check_flops",
+      "distributed": false,
+      "args": [
+        "--depth=14",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "sft",
+      "module": "scripts.chat_sft",
+      "distributed": true,
+      "args": [
+        "--source=base",
+        "--model-tag=20261209-pretraining-pt10-p2-a01",
+        "--model-step=4150",
+        "--output-tag={run_id}",
+        "--load-optimizer=1",
+        "--mixture=gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1",
+        "--num-iterations=768",
+        "--max-seq-len=1024",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--init-lr-frac=0.8",
+        "--warmup-ratio=0.0",
+        "--warmdown-ratio=0.5",
+        "--final-lr-frac=0.0",
+        "--eval-every=200",
+        "--eval-tokens=5242880",
+        "--val-every=0",
+        "--val-max-problems=400",
+        "--val-suite=data/val",
+        "--save-every=-1",
+        "--device-type=cuda",
+        "--run=dummy"
+      ]
+    },
+    {
+      "name": "evaluate",
+      "module": "scripts.evaluate",
+      "distributed": false,
+      "args": [
+        "--model=sft:{run_id}",
+        "--suite=data/val",
+        "--families=math,code",
+        "--max-problems=-1",
+        "--batch-size=256",
+        "--data-flops=0",
+        "--device-type=cuda",
+        "--output={run_dir}/metrics/final.json",
+        "--save-outputs={run_dir}/metrics/final_outputs.jsonl"
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-p2-a01/base/base_checkpoints/20261209-pretraining-pt10-p2-a01/model_004150.pt",
+      "destination": "base_checkpoints/20261209-pretraining-pt10-p2-a01/model_004150.pt",
+      "sha256": "082c7162165d43c796a3333c58bef82c9b5e43b621cab1362bddc24230659abf",
+      "producer_run": "20261209-pretraining-pt10-p2-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-p2-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-p2-a01/base/base_checkpoints/20261209-pretraining-pt10-p2-a01/meta_004150.json",
+      "destination": "base_checkpoints/20261209-pretraining-pt10-p2-a01/meta_004150.json",
+      "sha256": "66bd22415fea79fa3aa1d215c62a64ce2411e95bdd4f30a17f87c8e2f1c9a97a",
+      "producer_run": "20261209-pretraining-pt10-p2-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-p2-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-p2-a01/base/base_checkpoints/20261209-pretraining-pt10-p2-a01/optim_004150_rank0.pt",
+      "destination": "base_checkpoints/20261209-pretraining-pt10-p2-a01/optim_004150_rank0.pt",
+      "sha256": "8769cc00e7fb352f3eae866e44fc8f75f975f44aefa2cb58820f00e279694367",
+      "producer_run": "20261209-pretraining-pt10-p2-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-p2-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01/base/data/sft",
+      "destination": "data/sft",
+      "sha256": "9ff7c53013dbca61a2070ed917f2cc96b8b6057613efc12bad8a63ff4322fd48",
+      "producer_run": "20261209-pretraining-pt08-r0-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-p2-a01/base/tokenizer",
+      "destination": "tokenizer",
+      "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+      "producer_run": "20261209-pretraining-pt10-p2-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-p2-a01"
+    }
+  ]
+}

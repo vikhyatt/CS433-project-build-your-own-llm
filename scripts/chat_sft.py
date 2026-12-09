@@ -25,6 +25,7 @@ import wandb
 import torch
 from nanochat.common import compute_init, compute_cleanup, print0, DummyWandb, get_base_dir, autodetect_device_type, get_peak_flops, COMPUTE_DTYPE, COMPUTE_DTYPE_REASON, is_ddp_initialized
 from nanochat.tokenizer import get_token_bytes
+from scripts.pt12_tool_loss import weighted_tool_loss
 from nanochat.checkpoint_manager import save_checkpoint, load_model, load_optimizer_state
 from nanochat.loss_eval import evaluate_bpb
 import torch.distributed as dist
@@ -74,6 +75,9 @@ parser.add_argument("--val-suite", type=str, default="data/val", help="validatio
 parser.add_argument("--save-every", type=int, default=-1, help="save a checkpoint every N steps (-1 = only at the end)")
 # Data mixture
 parser.add_argument("--mixture", type=str, default="gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1", help="SFT mixture over built SFT sources, see tasks/registry.py")
+# Loss (PT12): extra weight on supervised <|python_start|> targets, i.e. the decision to open a calculator call.
+# 1.0 = the original mean cross-entropy, bit-for-bit the same code path.
+parser.add_argument("--tool-start-weight", type=float, default=1.0, help="loss weight of supervised <|python_start|> targets (1 = unchanged)")
 args = parser.parse_args()
 user_config = vars(args).copy()
 # -----------------------------------------------------------------------------
@@ -128,6 +132,9 @@ for name, fallback, source in [
 
 orig_model = model
 model = torch.compile(model, dynamic=False)
+
+PYTHON_START_ID = tokenizer.encode_special("<|python_start|>")
+print0(f"Tool-start loss weight: {args.tool_start_weight} (python_start id {PYTHON_START_ID})")
 depth = model.config.n_layer
 num_flops_per_token = model.estimate_flops()
 tokens_per_fwdbwd = args.device_batch_size * args.max_seq_len # tokens per iteration for a single rank
@@ -424,7 +431,10 @@ while True:
     synchronize()
     t0 = time.time()
     for micro_step in range(grad_accum_steps):
-        loss = model(x, y)
+        if args.tool_start_weight == 1.0:
+            loss = model(x, y)
+        else:
+            loss = weighted_tool_loss(model(x, y, loss_reduction='none').view_as(y), y, PYTHON_START_ID, args.tool_start_weight)
         train_loss = loss.detach() # for logging
         loss = loss / grad_accum_steps # each .backward() is a grad sum => normalize loss here
         if scaler is not None:
