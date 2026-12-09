@@ -1,0 +1,93 @@
+{
+ "version": 1,
+ "steps": 768,
+ "owner": "achkrou",
+ "note": "Batch 1 of the achkrou SFT mixture search. Weights are native epoch/prefix weights, not shares; realized shares come only from this replay.",
+ "candidates": [
+  {
+   "name": "selftest-control",
+   "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1",
+   "expect": "pass",
+   "purpose": "Validator self-test: original control must pass and reproduce its recorded per-source unique consumed rows exactly.",
+   "expect_unique_rows": {
+    "gsm8k_full": 6351,
+    "mbpp_full": 398,
+    "tinygsm_full": 465922,
+    "metamathqa_full": 159963,
+    "magicoder_full": 26116,
+    "smoltalk_full": 315525
+   }
+  },
+  {
+   "name": "selftest-smoltalk09",
+   "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:0.9",
+   "expect": "pass",
+   "purpose": "Validator self-test: completed smoltalk0.9 run must reproduce its recorded proof's unique rows.",
+   "expect_unique_rows": {
+    "gsm8k_full": 6574,
+    "mbpp_full": 408,
+    "tinygsm_full": 494263,
+    "metamathqa_full": 169673,
+    "magicoder_full": 27591,
+    "smoltalk_full": 301037
+   }
+  },
+  {
+   "name": "selftest-invalid-8331",
+   "mixture": "gsm8k_full:2,mbpp_full:0.75,tinygsm_full:0.75,metamathqa_full:1,magicoder_full:1,smoltalk_full:0.25",
+   "expect": "fail",
+   "expect_failure_substring": "Coverage policy violation",
+   "purpose": "Validator self-test: previously rejected under-capacity mixture must fail again."
+  },
+  {
+   "name": "selftest-invalid-exhaust",
+   "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:0.3,metamathqa_full:0.3,magicoder_full:0.3,smoltalk_full:0.3",
+   "expect": "fail",
+   "purpose": "Validator self-test: a pool far below 768 updates must fail (exhaustion or limit-1 repeat)."
+  },
+  {
+   "name": "selftest-invalid-overlimit",
+   "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1.5,magicoder_full:1,smoltalk_full:1",
+   "expect": "fail",
+   "expect_failure_substring": "maximum 1",
+   "purpose": "Validator self-test: epoch weight above the one-presentation limit must fail."
+  },
+  {
+   "name": "selftest-invalid-missing",
+   "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1",
+   "expect": "fail",
+   "expect_failure_substring": "Missing required sources",
+   "purpose": "Validator self-test: all six sources are required."
+  },
+  {
+   "name": "tiny070",
+   "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:0.7,metamathqa_full:1,magicoder_full:1,smoltalk_full:1",
+   "purpose": "H1: TinyGSM share is excessive (mirror of the two TinyGSM-up arms, which scored 28.77/29.39); chat share rises."
+  },
+  {
+   "name": "tiny050",
+   "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:0.5,metamathqa_full:1,magicoder_full:1,smoltalk_full:1",
+   "purpose": "H1 stronger step."
+  },
+  {
+   "name": "tiny070-smol080",
+   "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:0.7,metamathqa_full:1,magicoder_full:1,smoltalk_full:0.8",
+   "purpose": "H3: reallocate TinyGSM to MetaMath/Magicoder/GSM8K/MBPP at roughly constant chat share."
+  },
+  {
+   "name": "tiny050-smol085",
+   "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:0.5,metamathqa_full:1,magicoder_full:1,smoltalk_full:0.85",
+   "purpose": "H1+H3 combined: TinyGSM down, chat slightly up, curated math/code up."
+  },
+  {
+   "name": "order-smol0999",
+   "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:0.999",
+   "purpose": "Noise calibration: near-identical shares with a different native shuffle order (TaskMixture reshuffles every conversation)."
+  },
+  {
+   "name": "tiny085-meta070",
+   "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:0.85,metamathqa_full:0.7,magicoder_full:1,smoltalk_full:1",
+   "purpose": "H5: MetaMath share down, TinyGSM slightly down; chat share up."
+  }
+ ]
+}

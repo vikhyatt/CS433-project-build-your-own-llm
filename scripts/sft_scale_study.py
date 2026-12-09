@@ -49,8 +49,13 @@ def pipeline_row_identity(task, index):
         task = task.task
 
 
-def audit_packing(mixture, tokenizer, horizons=HORIZONS, source_shares=None, coverage_limits=None):
-    """Observe the original CPU generator; __iter__ records only actually packed docs."""
+def audit_packing(mixture, tokenizer, horizons=HORIZONS, source_shares=None, coverage_limits=None,
+                  share_tolerance=.025, on_microbatch=None):
+    """Observe the original CPU generator; __iter__ records only actually packed docs.
+
+    share_tolerance=None skips only the fixed-target share comparison (for candidates without a
+    predefined allocation); every other check is unchanged. on_microbatch(step, identities) is
+    called once per consumed (never prefetched) microbatch with its (source, row) sequence."""
     import torch
     desired = SOURCES if source_shares is None else source_shares
     from tasks.registry import build_sft_mixture
@@ -109,6 +114,8 @@ def audit_packing(mixture, tokenizer, horizons=HORIZONS, source_shares=None, cov
                 raise ValueError('Packing admission found a zero-supervision microbatch')
             if coverage is not None:
                 for name, row in identities: coverage.observe(name, row, step)
+            if on_microbatch is not None:
+                on_microbatch(step, identities)
             totals['compute_positions'] += y.numel()
             totals['supervised_positions'] += int((y != -1).sum())
             totals['padding_positions'] += padding
@@ -124,7 +131,7 @@ def audit_packing(mixture, tokenizer, horizons=HORIZONS, source_shares=None, cov
                 raise ValueError('A required source is absent')
             occupied = totals['compute_positions'] - totals['padding_positions']
             shares = {s: per_source[s]['target_positions']/occupied for s in desired}
-            if any(abs(shares[s] - desired[s]) > .025 for s in desired):
+            if share_tolerance is not None and any(abs(shares[s] - desired[s]) > share_tolerance for s in desired):
                 raise ValueError('Realized source allocation deviates by >2.5 percentage points')
             reports[str(step)] = dict(totals=copy.deepcopy(dict(totals)),
                 per_source={s:dict(c) for s,c in per_source.items()}, occupied_position_shares=shares)
