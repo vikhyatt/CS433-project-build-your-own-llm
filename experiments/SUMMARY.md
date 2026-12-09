@@ -905,3 +905,18 @@ Local18 and pinned Kuma18 checks passed; native cost tool confirms94.992863%B
 for every final lineage. Full provided+wrapper smoke and all native capacity/
 packing proofs still pending at submission; no new quality scores or sign-off.
 H100 academic access rejected; existing packed loader forbids world>1.
+
+
+## Budget95 smoke failure and revision2 recovery,2026-12-09
+
+Smoke5247914 FAILED1:0/5m19s: extra order-wrapper diagnostic disabled likelihood
+evaluation while checkpoint metadata needs val_bpb. Both FLOP checks and the
+provided full smoke passed. Descendants5247915–5247921 canceled at zero runtime;
+none of the five scientific candidates started. [Failed review](records/20261209-vagrawal-budget95-01-smoke-a01/review.md).
+
+Revision2 changes only diagnostic eval_every1/eval_tokens16384; no native/protected
+edit or scientific candidate setting changes. Fresh a02 attempts/checkouts and
+fresh full smoke/capacity/packing gates required. [Frozen recovery spec](../configs/studies/20261209-budget95-v2.json).
+19 focused checks pass locally, including a regression gate for loss evaluation
+before intermediate smoke saves. Old attempts/archives/recipes retained.
+Recovery job IDs recorded separately after actual submission; no quality scores.

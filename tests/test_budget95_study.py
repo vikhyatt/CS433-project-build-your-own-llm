@@ -45,6 +45,15 @@ class Budget95Tests(unittest.TestCase):
         self.assertEqual(counts,dict(a=3,b=2,c=2,d=1))
         self.assertEqual(len({keys[p] for p in ordered[:4]}),4)
 
+    def test_checkpointed_smoke_has_a_likelihood_value_before_saving(self):
+        args = dict(a[2:].split('=',1) for a in study.order_smoke_args('regression-smoke'))
+        self.assertGreater(int(args['eval-every']),0)
+        self.assertGreater(int(args['save-every']),0)
+        self.assertLessEqual(int(args['eval-every']),int(args['save-every']))
+        self.assertGreaterEqual(int(args['eval-tokens']),
+                                int(args['device-batch-size'])*int(args['max-seq-len']))
+        self.assertEqual(args['val-every'],'-1')  # no official-suite scoring in tiny smoke
+
     def test_only_declared_native_flags_change_and_shared_parent_imports(self):
         spec = study.specification()
         control = load_recipe(ROOT/'experiments/records'/CONTROL/'recipe.json')

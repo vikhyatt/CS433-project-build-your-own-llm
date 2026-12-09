@@ -1,0 +1,115 @@
+{
+  "version": 2,
+  "owner": "vagrawal",
+  "control": "20261203-vagrawal-coverage768-01-sft-a01",
+  "smoke_id": "20261209-vagrawal-budget95-01-smoke-a02",
+  "smoke_recipe": "configs/experiments/20261209-vagrawal-budget95-01-smoke-v2.json",
+  "pt_prep_id": "20261209-vagrawal-budget95-01-prep-a02",
+  "pt_prep_recipe": "configs/experiments/20261209-vagrawal-budget95-01-prep-v2.json",
+  "shared_parent_id": "20261209-vagrawal-budget95-01-parent-pretrain-a02",
+  "designs": {
+    "pt-heavy": {
+      "pretraining_steps": 6256,
+      "sft_steps": 768,
+      "copies": 1,
+      "order": "native",
+      "control": "20261203-vagrawal-coverage768-01-sft-a01",
+      "hypothesis": "At95%B keep successful controlSFT768 and allocate the extra compute to pretraining with bounded code and unique math/web.",
+      "plan": "configs/plans/20261209-budget95-pt-heavy.json",
+      "attempt_id": "20261209-vagrawal-budget95-01-pt-heavy-integration-a02"
+    },
+    "balanced": {
+      "pretraining_steps": 5915,
+      "sft_steps": 1109,
+      "copies": 1,
+      "order": "native",
+      "control": "20261203-vagrawal-coverage768-01-sft-a01",
+      "hypothesis": "At equal95%B transfer341 updates from pretraining to coverage-first SFT with the native full-pool control mixture.",
+      "plan": "configs/plans/20261209-budget95-balanced.json",
+      "attempt_id": "20261209-vagrawal-budget95-01-balanced-integration-a02"
+    },
+    "repeat-native": {
+      "pretraining_steps": 5545,
+      "sft_steps": 1479,
+      "copies": 2,
+      "order": "native",
+      "control": "20261203-vagrawal-coverage768-01-sft-a01",
+      "hypothesis": "At95%B allocate20%B to SFT, preserving approximate control proportions through native shuffled bounded copies; compare the exact same parent/horizon/pool with unique-first.",
+      "plan": "configs/plans/20261209-budget95-repeat-native.json",
+      "attempt_id": "20261209-vagrawal-budget95-01-repeat-native-sft-a02"
+    },
+    "unique-first": {
+      "pretraining_steps": 5545,
+      "sft_steps": 1479,
+      "copies": 2,
+      "order": "unique-first",
+      "control": "20261209-vagrawal-budget95-01-repeat-native-sft-a02",
+      "hypothesis": "Same parent, finite mixture, horizon and hyperparameters as repeat-native; exhaust distinct conversations before second occurrences, within native packing buffer allowance.",
+      "plan": "configs/plans/20261209-budget95-unique-first.json",
+      "attempt_id": "20261209-vagrawal-budget95-01-unique-first-sft-a02"
+    },
+    "math85": {
+      "pretraining_steps": 6285,
+      "sft_steps": 739,
+      "copies": 1,
+      "order": "native",
+      "web_budget_percent": 14,
+      "control": "20261203-vagrawal-coverage768-01-sft-a01",
+      "hypothesis": "Use approximately85%B pretraining and10%B SFT; fix unique FineWeb14%B and near-two-pass code, put residual pretraining compute into unique FineMath.",
+      "plan": "configs/plans/20261209-budget95-math85.json",
+      "attempt_id": "20261209-vagrawal-budget95-01-math85-integration-a02"
+    },
+    "shared-parent": {
+      "pretraining_steps": 5545,
+      "sft_steps": 1479,
+      "copies": 2,
+      "order": "native",
+      "control": "20261203-vagrawal-coverage768-01-sft-a01",
+      "hypothesis": "Shared random-initialized75%B parent for the exact matched20%-SFT ordering contrast; not a final candidate.",
+      "plan": "configs/plans/20261209-budget95-shared-parent.json",
+      "attempt_id": "20261209-vagrawal-budget95-01-parent-pretrain-a02"
+    }
+  },
+  "changes": [
+    "User2026-12-09 authorizes FIVE candidate configurations at nominal95%B; four random-initialized PT parents, with one shared75% parent reused by the two matched20%-SFT ordering arms. No policy weights outside recorded project lineage.",
+    "All candidate lineages use7024 total global updates at512x1024, costing94.992862837%B. Four variants keep FineWeb20% of PT tokens, maximal safe absolute two-pass CodeParrot quota, residual first-pass FineMath; fifth keeps FineWeb14%B and gives residual85%-PT compute to FineMath. Stop rather than repeat web/math or exceed two code passes.",
+    "SFT uses all six uncapped catalog sources. PT-heavy and balanced use exact native control mixture GSM/MBPP2, four large sources1. Longer20%-SFT pair doubles these copy counts: GSM/MBPP4, large sources2. Repetition arm uses native shuffle. Unique-first arm only reorders the same finite mixture into stable physical-row occurrence layers, preserving all source text, tokenizer, masks, packing and optimizer. Native100-conversation buffer permits at most100 distinct deferred rows at repetition boundaries.",
+    "SFT20% pair shares exact pretrained model+metadata+optimizer and differs only in training-order permutation. It explicitly tests the user-authorized repetition-priority exception; it is not mislabeled unique-only. All source occupied/supervised shares, unique rows, repeated presentations and first-repeat positions are gated/reported.",
+    "Architecture, global/micro batch, context, numerical optimizer, LR flags and official evaluation remain fixed. Horizon scaling changes normalized LR annealing and native PT token-horizon weight-decay scaling; resolved settings must be recorded. No speculative LR increase: half-LR previously performed worse.",
+    "Use cs-433/l40s/academic oneGPU, online W&B, existing pinned environment, independent immutable checkouts and fresh output IDs. Live H100 academic QOS is denied; current packed compute loader explicitly disallows distributed world sizes. Full provided smoke plus new order-wrapper GPU smoke, actual FLOPs, first-pass capacity and exact current native packing proofs gate every candidate.",
+    "Final checkpoint per arm preselected before scores; all638 official problems, unchanged oneGPU/batch256/default solver. Preserve failures and outputs. No guarantee of40%; independent scientific review pending."
+  ],
+  "selection_rule": "Predeclared final SFT horizon for each of five candidates; same official638/default solver/oneGPU/batch256. No retrospective intermediate selection. Shared PT-only ancestor is never reported as a final candidate.",
+  "estimated_allocated_gpu_hours": {
+    "smoke": [
+      0.1,
+      0.3
+    ],
+    "prep": [
+      1,
+      3
+    ],
+    "each_full_pipeline": [
+      7,
+      10
+    ],
+    "shared_parent": [
+      5.5,
+      7.5
+    ],
+    "each_order_sft": [
+      1.5,
+      2.5
+    ]
+  },
+  "exploration_policy_flops": 11999205232371302400,
+  "data_flops": 0,
+  "hardware_policy": "Latest user permits H100/multiGPU; H100 denies academic and packed loader requires world1. Use oneL40S without changing scientific execution to chase hardware speed.",
+  "recovery": {
+    "failed_job": 5247914,
+    "failed_attempt": "20261209-vagrawal-budget95-01-smoke-a01",
+    "cause": "Additional smoke disabled eval_every while save_every1 requires val_bpb. Provided full smoke and both FLOP checks passed. All seven descendants canceled with zero runtime.",
+    "fix": "Only diagnostic smoke enables eval_every1/eval_tokens16384; native trainer/protected files and five scientific designs unchanged. Fresh a02 IDs, source-commit smoke and preparation required.",
+    "previous_spec": "configs/studies/20261209-budget95-v1.json"
+  }
+}

@@ -11,7 +11,7 @@ from scripts.sft_followup_study import ARCHIVES, CONTROL, PARENT, STEP_FLOPS, ch
 from scripts.sft_coverage_study import MIXTURE, LIMITS, indexed_input
 from scripts.sft_selection_study import read, write
 
-SPEC = ROOT/'configs/studies/20261209-budget95-v1.json'
+SPEC = ROOT/'configs/studies/20261209-budget95-v2.json'
 ROW_FLOPS = STEP_FLOPS//512
 
 
@@ -299,6 +299,17 @@ def check(kind,run_dir):
         review_status='awaiting independent scientific review',limits='Exact native CPU exposure replay, not direct per-row GPU telemetry. Scratch is temporary, not backup.'))
 
 
+def order_smoke_args(run_id):
+    # Native SFT checkpoints save val_bpb. Keep likelihood evaluation enabled
+    # before the first intermediate save; --val-every controls a different score.
+    return ['--data-order=unique-first','--source=base','--model-tag=smoke',
+            '--model-step=100','--output-tag=order-smoke','--load-optimizer=1',
+            '--mixture=gsm8k:4,mbpp:4','--max-seq-len=256',
+            '--device-batch-size=8','--batch-size=16','--num-iterations=2',
+            '--eval-every=1','--eval-tokens=16384','--val-every=-1','--save-every=1',
+            '--run='+run_id+'-order-smoke']
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('command',choices=('smoke','smoke-order','capacity','packing','recipe','admit','source-check','check'))
@@ -310,12 +321,8 @@ def main():
         import sys
         # Like the provided kuma_smoke, this is a separate tiny diagnostic branch.
         # It never imports the smoke tokenizer/model into a candidate lineage.
-        subprocess.run([sys.executable,'-m','scripts.budget95_sft','--data-order=unique-first',
-            '--source=base','--model-tag=smoke','--model-step=100','--output-tag=order-smoke',
-            '--load-optimizer=1','--mixture=gsm8k:4,mbpp:4','--max-seq-len=256',
-            '--device-batch-size=8','--batch-size=16','--num-iterations=2',
-            '--eval-every=-1','--val-every=-1','--save-every=1',
-            '--run='+Path(a.run_dir).name+'-order-smoke'],check=True)
+        subprocess.run([sys.executable,'-m','scripts.budget95_sft']+
+                       order_smoke_args(Path(a.run_dir).name),check=True)
     elif a.command=='capacity':prepare_capacity(a.output)
     elif a.command=='packing':packing(a.kind,a.output)
     elif a.command=='recipe':write(a.output,build_recipe(a.kind))

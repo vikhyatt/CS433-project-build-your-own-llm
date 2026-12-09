@@ -148,3 +148,20 @@ accepted; first live scheduler check confirms smoke running and all descendants
 waiting on successful dependencies. Local18 and pinned Kuma18 focused checks
 passed; native budget calculator validates all plans. Gates still pending.
 No training-quality measurement or independent scientific sign-off yet.
+
+
+## Revision2: diagnostic smoke recovery
+
+Initial smoke5247914 passed the native provided end-to-end smoke and both FLOP
+checks, then failed in added order-wrapper smoke at its first intermediate save:
+--eval-every=-1 left val_bpb undefined. Native checkpoint code was unchanged.
+The smoke configuration was incorrect; this is not a failure of the five
+scientific designs. All seven descendants canceled with zero runtime. Failed
+source/recipe/logs/weights and archive retained; compact18 indexed files verified.
+
+New [v2 spec](../../configs/studies/20261209-budget95-v2.json) uses fresh a02 IDs
+for every stage, enables diagnostic likelihood evaluation every step/16384 tokens,
+and otherwise keeps all plans/data/mixtures/hyperparameters unchanged. Added
+regression requires a loss value before any intermediate smoke checkpoint. A
+fresh provided and wrapper smoke at the new executable source gates all jobs.
+No candidate policy training occurred in the failed cohort.
