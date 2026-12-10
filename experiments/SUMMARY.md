@@ -886,3 +886,22 @@ tiny070-smol080 37/48/139/5 **31.54%**; meta050 15/32/131/13 **27.26%**; order-t
 tiny080-smol090 30/43/125/14 **30.53%**. Each is 2.4116e18 FLOPs (80.39%). Control-mixture order replicates:
 32.15/32.17/30.64. No new mixture exceeds that range. Halving MetaMath hurts GSM8K badly. Reference unchanged;
 awaiting independent scientific review.
+
+**Earlier achkrou SFT candidates (same 768-step lineage and evaluation, 2026-12-09):**
+
+| Attempt | Change | Score | Counts (Arith/GSM8K/PyMath/MBPP) |
+|---|---|---:|---|
+| init_lr_frac 1.0 | `init_lr_frac` 0.8 → 1.0 | 30.9599% | 23/43/142/11 |
+| warmdown 0.2 | `warmdown_ratio` 0.5 → 0.2 | 30.9295% | 21/49/129/14 |
+| SmolTalk 0.9 | `smoltalk_full` 1 → 0.9 | 29.3858% | 29/48/121/9 |
+
+Each used 2.4116e18 FLOPs (80.39%). The six-source 8331 mixture failed its packing capacity gate before training,
+so it has no score.
+
+The era-A 85-step four-source runs (baseline-04 step-2520 parent, 2026-12-01 to 03) are listed separately. Their best
+score is 10.6847% for 8:3:3:1, against the baseline-04 SFT's 5.965%, and it is not comparable with the scores above.
+
+All attempts, failures and recoveries are in the
+[registry](index.md#achkrou-sft-experiment-registry-2026-12-01--2026-12-10). The methodology is in
+[people/sft.md](people/sft.md#achkrou-sft-experiments-methodology-results-and-conclusions-owner-achkrou-updated-2026-12-10),
+with per-attempt reviews in `records/*achkrou*/review.md`. All are awaiting independent review.

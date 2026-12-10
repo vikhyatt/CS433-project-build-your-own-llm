@@ -466,10 +466,219 @@ variance. Final768,all10 optimizer initial LRs exactly halved,other settings/dat
 packing/parent identical;80.3869%B. Keep original0.8 control;no restart or promotion.
 Independent scientific review pending. Calculator audit complete;Python deferred.
 
-## achkrou SFT mixture search (six runs), 2026-12-10
+## achkrou SFT experiments: methodology, results and conclusions (owner `achkrou`, updated 2026-12-10)
 
-[Log and final report](../achkrou-mixture-search.md). The CPU native-packing screen and the pinned-proof admission
-gate are `scripts/sft_mixture_screen.py`. Same parent/LR/schedule/768/full638 as the coverage768 control; only the
-mixture changed. Scores: tiny070 28.66, order-smol0999 (control replicate) 32.17, tiny070-smol080 31.54,
-meta050 27.26, order-tiny0999 (control replicate) 30.64, tiny080-smol090 30.53. The control mixture remains best
-(replicate mean 31.66, SD 0.88). Not promoted. Awaiting independent scientific review.
+Every attempt below has a per-attempt review under `../records/<id>/review.md`. The chronological registry, including
+failed and recovered attempts, is in [index.md](../index.md#achkrou-sft-experiment-registry-2026-12-01--2026-12-10).
+The research log for the 2026-12-10 search is [achkrou-mixture-search.md](../achkrou-mixture-search.md). **All results
+are `executed` and await independent scientific review. None is `verified`, and none is promoted.**
+
+The work falls into two lineages, and their scores must not be compared:
+
+- **Era A (2026-12-01 to 03).** 85-step SFT of the 2520-step baseline-04 pretraining model
+  (`20261130-vagrawal-baseline-04-baseline-a01`, 35.23% B). It uses the four legacy sources gsm8k/mbpp/tinygsm/smoltalk,
+  has no coverage limits and no packing gate. The recipes and commits are on branch `sft/local-experiments`.
+- **Era B (2026-12-09 to 10).** 768-step SFT of the 5176-step webmathcode pretraining model, under the coverage-first
+  six-source policy. Every arm is compared with the coverage768 control below.
+
+### Baseline: coverage-first SFT control (era B)
+
+`20261203-vagrawal-coverage768-01-sft-a01` ([review](../records/20261203-vagrawal-coverage768-01-sft-a01/review.md)),
+commit `34fdaa2`.
+
+| Setting | Value |
+|---|---|
+| Official final score | **32.154762%** (Arithmetic 28/200, GSM8K Easy 49/147, Python Math 134/200, MBPP Easy 13/91) |
+| Parent | `20261201-vagrawal-webmathcode-01-data-a02`, step **5176**, model and optimizer loaded (`--load-optimizer=1`) |
+| SFT horizon | **768** steps; the final step-768 checkpoint is preselected (SHA256 `872f66f7…2953b`) |
+| Batch and context | global batch **512** × 1024 tokens; device batch 32 |
+| LR | embedding 0.3, unembedding 0.008, matrix 0.02; `init_lr_frac` **0.8** |
+| Schedule | warmup **0.0**, warmdown **0.5**, final LR fraction 0.0 |
+| Compute | 2.4116e18 FLOPs cumulative (80.39% of 3e18): C_pretrain 2.100e18 + C_SFT 3.116e17 |
+| Evaluation | original solver, all 638 problems, math+code, one GPU, batch 256 |
+
+The original mixture is:
+
+```text
+gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1
+```
+
+**Source weights are finite source epochs/prefixes, not sampling probabilities.** A weight of 2 presents two copies of
+the source; a weight of 0.7 presents a fixed 70% prefix (a `TaskView`). `TaskMixture` concatenates these and shuffles
+the whole pool once with seed 42, then the native best-fit packer fills 768×512 rows. The realized share of each source
+is therefore an output of packing and has to be measured. Weights cannot be read as shares, and changing any weight
+reshuffles the entire training order. Under the coverage policy, GSM8K and MBPP may present each physical row at
+most twice, and the four large sources at most once. The control uses about 69% of each large pool, so a large-source
+weight can only be lowered, and only by about 25–30% of tokens before 768 steps can no longer be filled.
+
+The **official score** is the equal-weight mean of four subset accuracies: Arithmetic (200), GSM8K Easy (147), Python
+Math (200) and MBPP Easy (91). The running in-training validation accuracy (`--val-max-problems=400`) is a different
+number and is never reported as a result.
+
+### Optimization experiments (era B)
+
+| Attempt | Exact change | Score | Arith/GSM/PyMath/MBPP | Δ control |
+|---|---|---:|---|---:|
+| [`20261209-achkrou-coverage768-lr10-a02`](../records/20261209-achkrou-coverage768-lr10-a02/review.md) | `--init-lr-frac` 0.8 → 1.0 | 30.9599% | 23/43/142/11 | −1.19pp |
+| [`20261209-achkrou-warmdown02-768-a01`](../records/20261209-achkrou-warmdown02-768-a01/review.md) | `--warmdown-ratio` 0.5 → 0.2 | 30.9295% | 21/49/129/14 | −1.23pp |
+
+Both runs completed SFT and full-638 evaluation, and their execution audits passed. The packed exposure is identical
+to the control's, because these changes alter only the optimizer schedule. Both scores lie within the order-noise
+range measured later (30.64–32.17), so neither supports changing the control's schedule. Together with vagrawal's
+half-LR arm (28.78%), the 0.8 / 0.5 schedule remains the best observed. `-a01` of the LR arm (job 5248629) failed in
+storage preflight before creating an attempt directory.
+
+### SFT mixture experiments (era B)
+
+All shares are occupied (target) positions from the native 768-step packing replay of each run's mixture. They add up
+over the six sources.
+
+| Attempt | Mixture (`gsm8k,mbpp,tinygsm,metamath,magicoder,smoltalk` weights) | GSM8K | MBPP | TinyGSM | MetaMath | Magicoder | SmolTalk | 768 capacity + coverage | Trained + evaluated | Score | A/G/P/M | Δ control |
+|---|---|---:|---:|---:|---:|---:|---:|---|---|---:|---|---:|
+| control (vagrawal) | `2,2,1,1,1,1` | 0.434 | 0.024 | 28.656 | 9.194 | 4.513 | 57.178 | pass | yes | 32.1548% | 28/49/134/13 | 0 |
+| [8331](../records/20261209-achkrou-six-source-8331-768-a01/review.md) | `2,0.75,0.75,1,1,0.25` | — | — | — | — | — | — | **FAIL** (coverage violation from pool exhaustion) | **no** | — | — | — |
+| [smoltalk09](../records/20261209-achkrou-mixture-smoltalk09-a01/review.md) | `2,2,1,1,1,0.9` | 0.463 | 0.026 | 30.406 | 9.757 | 4.774 | 54.574 | pass (in-job proof) | yes | 29.3858% | 29/48/121/9 | −2.77 |
+| [tiny070](../records/20261210-achkrou-mixture-tiny070-a02/review.md) | `2,2,0.7,1,1,1` | 0.480 | 0.027 | 21.946 | 10.057 | 4.926 | 62.564 | pass (screen + admission) | yes | 28.6561% | 20/49/125/8 | −3.50 |
+| [order-smol0999](../records/20261210-achkrou-mixture-order0999-a01/review.md) | `2,2,1,1,1,0.999` | 0.435 | 0.024 | 28.674 | 9.199 | 4.518 | 57.151 | pass | yes | 32.1707% | 27/46/148/9 | +0.02 |
+| [tiny070-smol080](../records/20261210-achkrou-mixture-t070s080-a01/review.md) | `2,2,0.7,1,1,0.8` | 0.548 | 0.032 | 25.090 | 11.509 | 5.634 | 57.187 | pass | yes | 31.5369% | 37/48/139/5 | −0.62 |
+| [meta050](../records/20261210-achkrou-mixture-meta050-a01/review.md) | `2,2,1,0.5,1,1` | 0.456 | 0.026 | 30.019 | 4.823 | 4.709 | 59.967 | pass | yes | 27.2636% | 15/32/131/13 | −4.89 |
+| [order-tiny0999](../records/20261210-achkrou-mixture-ordertiny-a01/review.md) | `2,2,0.999,1,1,1` | 0.435 | 0.024 | 28.637 | 9.193 | 4.521 | 57.190 | pass | yes | 30.6444% | 29/36/143/11 | −1.51 |
+| [tiny080-smol090](../records/20261210-achkrou-mixture-t080s090-a01/review.md) | `2,2,0.8,1,1,0.9` | 0.495 | 0.028 | 25.871 | 10.390 | 5.090 | 58.126 | pass | yes | 30.5341% | 30/43/125/14 | −1.62 |
+
+Full mixture strings, unique rows and presentations per source, and checkpoint SHA256s are in each review. All
+trained arms use 2.4116e18 FLOPs.
+
+- **8331** (8:3:3:1-inspired). The `packing-proof` stage failed before any policy update with
+  `Coverage policy violation: metamathqa_full row 22316 exceeds 1 presentations`. These weights shrink the pool to
+  about 280M positions against about 394M needed. The native generator wraps its cursor before it declares
+  exhaustion, so a capacity shortfall shows up as a coverage violation. This is a genuine capacity failure: the gate
+  worked as intended, and there is no score.
+- **smoltalk09.** Lowering chat share (57.18 → 54.57%) gave a lower score, driven mainly by Python Math (121).
+- **tiny070, H1 (TinyGSM share is excessive).** Raising chat share to 62.6% and cutting TinyGSM to 21.9% gave −3.50pp.
+  H1 is not supported.
+- **order-smol0999 and order-tiny0999.** These are order replicates of the control mixture, with shares within 0.03pp.
+  The three control-mixture runs scored 32.15 / 32.17 / 30.64 (mean 31.66, SD ≈ 0.88). From order alone, GSM8K
+  spanned 36–49 and Python Math 134–148.
+- **tiny070-smol080, H3.** Holding chat share constant while moving 3.6pp from TinyGSM to the curated sources gave a
+  result at the replicate mean: no detectable effect.
+- **meta050, H4 (MetaMath is harmful).** Falsified. GSM8K fell to 32/147 and Arithmetic to 15/200. This is the largest
+  drop, about 5 replicate SDs.
+- **tiny080-smol090, H5.** Above the predeclared 29.8% falsification bound, so H5 is not contradicted, but there is no
+  improvement.
+
+### Era-A mixture experiments (85 steps, baseline-04 parent, four sources)
+
+Mixture order is GSM8K:MBPP:TinyGSM:SmolTalk, in epoch weights. No packing reports exist, so occupied shares are
+**unknown**. The control is the baseline-04 SFT (5.9651%, 6/2/39/0). achkrou's same-configuration reproduction scored
+6.8503%.
+
+| Attempt | Mixture / change | Score | A/G/P/M | Status |
+|---|---|---:|---|---|
+| [sft-control-a01](../records/20261201-achkrou-sft-control-a01/review.md) | `4:8:1:1` reproduction | — | — | failed: W&B API key missing |
+| [sft-control-a02](../records/20261202-achkrou-sft-control-a02/review.md) | `4:8:1:1` reproduction | 6.8503% | 10/5/38/0 | completed |
+| [sft-math-a01](../records/20261202-achkrou-sft-math-a01/review.md) | `8:4:2:1` | 10.2501% | 4/10/60/2 | completed |
+| [sft-code-a01](../records/20261202-achkrou-sft-code-a01/review.md) | `4:12:1:1` | 6.4245% | 5/5/33/3 | completed |
+| [sft-balanced-a01](../records/20261202-achkrou-sft-balanced-a01/review.md) | `6:6:2:1` | 7.0349% | 2/3/48/1 | completed |
+| [sft-math-heavy-a01](../records/20261203-achkrou-sft-math-heavy-a01/review.md) | `10:4:2:1` | 6.7850% | 1/8/38/2 | completed |
+| [local-repeat-a01](../records/20261203-achkrou-local-repeat-a01/review.md) | `8:4:2:1` repeat | 9.8649% | 6/7/59/2 | completed |
+| [local-tinygsm-up-a01](../records/20261203-achkrou-local-tinygsm-up-a01/review.md) | `8:4:3:1` | 10.0103% | 4/13/54/2 | completed |
+| [local-tinygsm-down-a01](../records/20261203-achkrou-local-tinygsm-down-a01/review.md) | `8:4:1:1` | 6.5757% | 3/10/36/0 | completed; **archive deleted** |
+| [local-mbpp-down-a01](../records/20261203-achkrou-local-mbpp-down-a01/review.md) | `8:3:2:1` | 8.1105% | 7/8/47/0 | completed; **archive deleted** |
+| [local-longer-a01](../records/20261203-achkrou-local-longer-a01/review.md), [-a02](../records/20261203-achkrou-local-longer-a02/review.md) | `8:4:2:1`, 120 steps | — | — | failed: checkpoint write, home disk quota |
+| [local-longer-compact-a01](../records/20261203-achkrou-local-longer-compact-a01/review.md) | `8:4:2:1`, 120 requested | 8.1149% | 2/7/49/2 | completed at **104/120** (data exhausted; truncated warmdown) |
+| [local-mbpp3-tinygsm3-a01](../records/20261203-achkrou-local-mbpp3-tinygsm3-a01/review.md) | `8:3:3:1` | **10.6847%** | 5/8/63/3 | completed (best era A) |
+| [local-mbpp3-tinygsm4-a01](../records/20261203-achkrou-local-mbpp3-tinygsm4-a01/review.md) | `8:3:4:1` | — | — | failed: disk quota while staging parent |
+| [local-mbpp3-tinygsm4-a02](../records/20261203-achkrou-local-mbpp3-tinygsm4-a02/review.md) | `8:3:4:1` | 8.3402% | 3/7/52/1 | completed (ID reused; see review) |
+
+Era-A observations, from single runs:
+
+- Three mixtures with GSM8K weight 8 and TinyGSM weight 2–3 scored 9.9–10.7%: 8:4:2:1 (twice), 8:4:3:1 and 8:3:3:1.
+  The control-like, code-weighted and balanced mixtures scored 6.4–7.0%, and Python Math accounts for most of the
+  difference.
+- Math weighting alone does not explain this. 10:4:2:1 scored 6.79%, 8:4:1:1 scored 6.58% and 8:3:4:1 scored 8.34%.
+- Repeating 8:4:2:1 moved the score by 0.39pp. The identical-configuration baseline pair moved it by 0.89pp.
+- The 8:3:3:1 result inspired the era-B "8331" mixture. That design could not be carried over, because the coverage
+  policy makes it infeasible at 768 steps.
+
+### Validation infrastructure (implemented and verified 2026-12-10, commit `988257b`)
+
+`scripts/sft_mixture_screen.py` works in two stages around the unchanged native packer. It does not edit any
+protected file.
+
+1. **Stage A, `screen`** (`runs/kuma/screen.sbatch`, recipes `configs/experiments/achkrou-mixture-screen-0{1,2,3}-v1.json`).
+   - **Native packing replay.** It replays the unmodified `scripts/chat_sft.py::sft_data_generator_bos_bestfit`
+     for 768 steps, using `scripts.sft_scale_study.audit_packing` with the fixed-share tolerance removed. The
+     tokenizer and data are the control's hash-pinned inputs.
+   - **Physical-row limits.** Every consumed conversation is mapped to its physical `CustomJSON` row, through
+     `TaskView` and duplicate copies. Presentations are then counted against the limits: GSM8K and MBPP at most 2,
+     the others at most 1.
+   - **Capacity and supervision checks.** Each check is re-derived independently of the observer: the stream never
+     exhausts or wraps; compute, target and padding positions balance; there is nonzero supervision; all six sources
+     are present; shares sum to 1; presentations equal packed conversations; and consumption never exceeds the
+     available pool.
+   - **Allocation measurement.** It records realized occupied shares, unique and repeated rows, and first-repeat
+     positions per source.
+   - **Proof output.** `metrics/screen/<name>.json` (schema `sft-mixture-proof/v1`) holds PASS/FAIL, the shares,
+     coverage, prefix and full stream digests, and code/data/tokenizer identity hashes.
+   - **Self-tests.** Each batch includes them. The control and smoltalk0.9 must reproduce their recorded unique rows
+     exactly; the 8331, exhaust, over-limit and missing-source fixtures must fail.
+2. **Stage B, `admit`.** This is a stage of every training recipe and runs before `sft`.
+   - The Stage-A proof is a hash-pinned recipe input. Stage B checks the proof's status, mixture, horizon, loader
+     config and limits.
+   - It checks that the recipe's SFT flags equal the fixed control flags plus the mixture, and that official
+     evaluation is used.
+   - It checks the current code/data/tokenizer identity, and replays the first 8 native steps to reproduce the
+     proof's stream digest.
+   - After training, `check` re-runs `sft_coverage_study.check` against the proof and confirms the final checkpoint's
+     `user_config`.
+3. **CPU-only submission.** Kuma's QOS rejects GPU-free jobs (`QOSMinGRES`, confirmed with `sbatch --test-only`). The
+   screen job therefore requests one L40S, sets `CUDA_VISIBLE_DEVICES=""`, and never trains. It submits with
+   `sbatch --account=cs-433 --partition=l40s --qos=academic --export=ALL,RECIPE=…,ATTEMPT_ID=… runs/kuma/screen.sbatch`.
+   The replay itself is CPU-only. A truly CPU-only Slurm submission is **not possible** under the current QOS.
+4. **Verification.** There are 10 unit tests in `tests/test_sft_mixture_screen.py`, and all 151 repo tests pass. All
+   three screening jobs passed their self-tests. All six trained arms passed admission in the GPU job and passed
+   the post-run execution audit. This verifies the infrastructure only; it says nothing about model quality.
+
+### Scientific conclusions
+
+**Contradicted**
+- H4 (MetaMath share is harmful): halving MetaMath cost 4.89pp.
+- H1 (TinyGSM share is excessive): cutting TinyGSM while raising chat cost 3.50pp.
+- Era B: the idea that the schedule could be improved by `init_lr_frac` 1.0 or warmdown 0.2. Neither gained.
+
+**Supported, but weakly**
+- Chat share near about 57% matters (H5). Every era-B arm with SmolTalk outside 57.2–58.1% scored 27.3–31.2. The two
+  constant-chat arms (31.54, 30.53) are indistinguishable from the control-mixture replicates.
+- Era A: the GSM8K-8 / TinyGSM-2–3 mixtures beat the baseline mixture by about 3–4pp. Neighbouring weightings did
+  not, so this is a narrow, single-run observation.
+
+**Unresolved**
+- Whether any mixture beats the control mixture. No arm exceeded the 30.64–32.17 replicate range.
+- MBPP behaviour: 5–14 correct, with no consistent mixture dependence.
+- Whether a longer era-A horizon helps. The only completed 120-step run was confounded.
+
+**No claim here is statistically significant.** Each arm is one training run evaluated once. The evaluation SE is
+about 1.7pp, and the training-order SD (n=3) is about 0.9pp. The 2026-12-10 candidates were chosen adaptively using
+the same 638 validation problems, so the best scores are biased upward.
+
+**Best results.** The best era-B score among achkrou's runs is 32.1707% (order-smol0999). That run uses the same
+mixture as the control (+0.02pp), so it is not an improvement and is not promoted. The best distinct era-B mixture is
+tiny070-smol080 at 31.5369% (−0.62pp). The best era-A score is 10.6847% (8:3:3:1), on the old lineage.
+
+**Recommendation.** Keep the coverage768 control mixture and the 32.154762% working reference. Future SFT claims
+should replicate each arm across training orders.
+
+### Missing evidence and discrepancies
+
+- Era-A tinygsm-down and mbpp-down: the recorder archives were deleted, leaving only saved `final.json` files. Their
+  source commit and checkpoint hashes are unknown.
+- Attempt-ID reuse: `20261203-achkrou-local-mbpp3-tinygsm4-a02` was used by both failed job 5190458 (home) and
+  executed job 5190514 (scratch). `20261203-achkrou-local-longer-a02` was submitted twice; the first submission
+  created no attempt directory.
+- Era-A 120-step runs declared an 85-step budget plan (C_SFT 3.449e16), which does not match the requested 120 steps.
+  The completed run actually performed 104 steps.
+- The era-B recipes for lr10, warmdown02 and 8331 live only on branches `backup/achkrou-before-warmdown-reset` and
+  `backup/achkrou-old-mixture-work`. Their source commits are not ancestors of this branch.
+- A "TinyGSM 0.9" experiment was **not executed**. No recipe, job or record exists. The closest runs are tiny070,
+  tiny080-smol090 and order-tiny0999 (weight 0.999).
+- W&B summaries were not cross-checked. The local JSON is authoritative.

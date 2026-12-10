@@ -1,5 +1,67 @@
 # Shared experiment index
 
+## achkrou SFT experiment registry (2026-12-01 → 2026-12-10)
+
+Owner `achkrou`, track SFT. The rows below are every Slurm attempt, in submission order, including failed and
+recovered ones. Methodology, share tables and conclusions are in
+[people/sft.md](people/sft.md#achkrou-sft-experiments-methodology-results-and-conclusions-owner-achkrou-updated-2026-12-10).
+The 2026-12-10 search log is in [achkrou-mixture-search.md](achkrou-mixture-search.md).
+
+**How to read the status column:**
+- "completed: SFT + full-638 evaluation" means the training and official evaluation commands finished.
+- "Archive files verified" counts the files that `scripts.experiments verify` checked on 2026-12-10. That is an
+  integrity check only, not scientific validation.
+- Every row is **awaiting independent scientific review**, and nothing here is promoted. Scores are official
+  full-638 final scores; the bracket gives correct counts for Arithmetic/200, GSM8K/147, Python Math/200 and MBPP/91.
+- 2026-12-01 to 03 (era A) are 85-step SFT runs from the baseline-04 step-2520 model with four legacy sources. Their
+  control is baseline-04 SFT at 5.965%.
+- 2026-12-09 to 10 (era B) are 768-step runs from webmathcode-01 step 5176. Their control is coverage768 at
+  32.154762%.
+- The two eras cannot be compared.
+- A "TinyGSM 0.9" experiment was never executed: no recipe, job or record exists.
+
+| Date | Attempt | Job | Commit | Recipe (branch if not this one) | Hypothesis / exact change | Status | Official score (Arith/GSM/PyMath/MBPP correct) | Archive files verified |
+|---|---|---:|---|---|---|---|---|---:|
+| 2026-12-01 | [`20261201-achkrou-sft-control-a01`](records/20261201-achkrou-sft-control-a01/review.md) | 5168298 | `d58d4ef` | `achkrou-sft-control-v1.json` (`sft/local-experiments`) | Reproduce baseline-04 SFT (`gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1`, 1 epoch) | failed: `sft` stage, W&B API key missing | — | 27 |
+| 2026-12-02 | [`20261202-achkrou-sft-control-a02`](records/20261202-achkrou-sft-control-a02/review.md) | 5168413 | `d58d4ef` | `achkrou-sft-control-v1.json` (`sft/local-experiments`) | Reproduce baseline-04 SFT (era-A control) | completed: SFT + full-638 evaluation | **6.8503%** (10/5/38/0) | 42 |
+| 2026-12-02 | [`20261202-achkrou-sft-math-a01`](records/20261202-achkrou-sft-math-a01/review.md) | 5169447 | `274d075` | `achkrou-sft-math-v1.json` (`sft/local-experiments`) | Math-focused mixture `8:4:2:1` | completed: SFT + full-638 evaluation | **10.2501%** (4/10/60/2) | 42 |
+| 2026-12-02 | [`20261202-achkrou-sft-code-a01`](records/20261202-achkrou-sft-code-a01/review.md) | 5169834 | `7a19721` | `achkrou-sft-code-v1.json` (`sft/local-experiments`) | Code-focused mixture `4:12:1:1` | completed: SFT + full-638 evaluation | **6.4245%** (5/5/33/3) | 42 |
+| 2026-12-02 | [`20261202-achkrou-sft-balanced-a01`](records/20261202-achkrou-sft-balanced-a01/review.md) | 5175427 | `a12e1ae` | `achkrou-sft-balanced-v1.json` (`sft/local-experiments`) | Balanced mixture `6:6:2:1` | completed: SFT + full-638 evaluation | **7.0349%** (2/3/48/1) | 42 |
+| 2026-12-03 | [`20261203-achkrou-sft-math-heavy-a01`](records/20261203-achkrou-sft-math-heavy-a01/review.md) | 5188004 | `06e6b1b` | `achkrou-sft-math-heavy-v1.json` (`sft/local-experiments`) | Math-heavy mixture `10:4:2:1` | completed: SFT + full-638 evaluation | **6.7850%** (1/8/38/2) | 42 |
+| 2026-12-03 | [`20261203-achkrou-local-repeat-a01`](records/20261203-achkrou-local-repeat-a01/review.md) | 5188909 | `a512304` | `achkrou-local-repeat-v1.json` (`sft/local-experiments`) | Repeat `8:4:2:1` (reproducibility) | completed: SFT + full-638 evaluation | **9.8649%** (6/7/59/2) | 42 |
+| 2026-12-03 | [`20261203-achkrou-local-tinygsm-up-a01`](records/20261203-achkrou-local-tinygsm-up-a01/review.md) | 5188965 | `a512304` | `achkrou-local-tinygsm-up-v1.json` (`sft/local-experiments`) | TinyGSM up `8:4:3:1` | completed: SFT + full-638 evaluation | **10.0103%** (4/13/54/2) | 42 |
+| 2026-12-03 | [`20261203-achkrou-local-tinygsm-down-a01`](records/20261203-achkrou-local-tinygsm-down-a01/review.md) | 5189023 | unknown | `achkrou-local-tinygsm-down-v1.json` (`sft/local-experiments`) | TinyGSM down `8:4:1:1` | completed per Slurm log; **archive deleted**, only saved `final.json` | **6.5757%** (3/10/36/0) | archive missing |
+| 2026-12-03 | [`20261203-achkrou-local-mbpp-down-a01`](records/20261203-achkrou-local-mbpp-down-a01/review.md) | 5189112 | unknown | `achkrou-local-mbpp-down-v1.json` (`sft/local-experiments`) | MBPP down `8:3:2:1` | completed per Slurm log; **archive deleted**, only saved `final.json` | **8.1105%** (7/8/47/0) | archive missing |
+| 2026-12-03 | [`20261203-achkrou-local-longer-a01`](records/20261203-achkrou-local-longer-a01/review.md) | 5189181 | `a512304` | `achkrou-local-longer-v1.json` (`sft/local-experiments`) | `8:4:2:1`, 120 steps | failed: checkpoint write, home disk quota | — | 30 |
+| 2026-12-03 | `20261203-achkrou-local-longer-a02` (first submission) | 5189331 | — | `achkrou-local-longer-v1.json` | as above | failed in 1 s: recorder clean-tree check; no attempt directory | — | n/a |
+| 2026-12-03 | [`20261203-achkrou-local-longer-a02`](records/20261203-achkrou-local-longer-a02/review.md) | 5189380 | `6f1f04d` | `achkrou-local-longer-v1.json` (`sft/local-experiments`) | `8:4:2:1`, 120 steps (retry) | failed: checkpoint write, home disk quota | — | 39 |
+| 2026-12-03 | [`20261203-achkrou-local-longer-compact-a01`](records/20261203-achkrou-local-longer-compact-a01/review.md) | 5189504 | `98c35d1` | `achkrou-local-longer-compact-v1.json` (`sft/local-experiments`) | `8:4:2:1`, 120 steps requested, final-only checkpoint | completed (stopped at 104/120: data exhausted) | **8.1149%** (2/7/49/2) | 33 |
+| 2026-12-03 | [`20261203-achkrou-local-mbpp3-tinygsm3-a01`](records/20261203-achkrou-local-mbpp3-tinygsm3-a01/review.md) | 5189897 | `347bb69` | `achkrou-local-mbpp3-tinygsm3-v1.json` (`sft/local-experiments`) | Mixture `8:3:3:1` | completed: SFT + full-638 evaluation | **10.6847%** (5/8/63/3) | 33 |
+| 2026-12-03 | [`20261203-achkrou-local-mbpp3-tinygsm4-a01`](records/20261203-achkrou-local-mbpp3-tinygsm4-a01/review.md) | 5190410 | `ca6fd95` | `achkrou-local-mbpp3-tinygsm4-v1.json` (`sft/local-experiments`) | Mixture `8:3:4:1` | failed: staging, disk quota copying parent | — | 8 |
+| 2026-12-03 | `20261203-achkrou-local-mbpp3-tinygsm4-a02` (home output) | 5190458 | `ca6fd95` | `achkrou-local-mbpp3-tinygsm4-v1.json` | as above | failed in 2 s: `git archive` exit 128; evidence kept in home `archives/` (5 files) | — | 5 (home) |
+| 2026-12-03 | [`20261203-achkrou-local-mbpp3-tinygsm4-a02`](records/20261203-achkrou-local-mbpp3-tinygsm4-a02/review.md) | 5190514 | `ca6fd95` | `achkrou-local-mbpp3-tinygsm4-v1.json` (`sft/local-experiments`) | Mixture `8:3:4:1` (retry) | completed (ID also used by failed job 5190458) | **8.3402%** (3/7/52/1) | 33 |
+| 2026-12-09 | `20261209-achkrou-coverage768-lr10-a01` | 5248629 | — | `achkrou-coverage768-lr10-v1.json` | `init_lr_frac` 1.0 | failed in 16 s: kuma storage preflight (`home-quota.json` missing); no attempt directory | — | n/a |
+| 2026-12-09 | [`20261209-achkrou-coverage768-lr10-a02`](records/20261209-achkrou-coverage768-lr10-a02/review.md) | 5249512 | `c9cb4b7` | `achkrou-coverage768-lr10-v1.json` (`backup/achkrou-before-warmdown-reset`) | `init_lr_frac` 0.8 → 1.0 | completed: SFT + full-638 evaluation | **30.9599%** (23/43/142/11) | 139 |
+| 2026-12-09 | [`20261209-achkrou-six-source-smoke-a01`](records/20261209-achkrou-six-source-smoke-a01/review.md) | 5250811 | `509ef3a` | `kuma_smoke_v1.json` | Provided smoke gate for 8331 | completed (smoke, not a quality result) | — | 52 |
+| 2026-12-09 | [`20261209-achkrou-six-source-8331-768-a01`](records/20261209-achkrou-six-source-8331-768-a01/review.md) | 5250863 | `509ef3a` | `achkrou-six-source-8331-768-v1.json` (`backup/achkrou-before-warmdown-reset`) | 8:3:3:1-inspired six-source mixture `2,0.75,0.75,1,1,0.25` | failed: `packing-proof` coverage/capacity gate (no training) | — | 41 |
+| 2026-12-09 | [`20261209-achkrou-warmdown02-smoke-a01`](records/20261209-achkrou-warmdown02-smoke-a01/review.md) | 5251068 | `17fe209` | `kuma_smoke_v1.json` | Provided smoke gate for warmdown02 | completed (smoke, not a quality result) | — | 52 |
+| 2026-12-09 | [`20261209-achkrou-warmdown02-768-a01`](records/20261209-achkrou-warmdown02-768-a01/review.md) | 5251100 | `17fe209` | `achkrou-warmdown02-768-v1.json` (`backup/achkrou-old-mixture-work`) | `warmdown_ratio` 0.5 → 0.2 | completed: SFT + full-638 evaluation | **30.9295%** (21/49/129/14) | 139 |
+| 2026-12-09 | [`20261209-achkrou-mixture-smoltalk09-a01`](records/20261209-achkrou-mixture-smoltalk09-a01/review.md) | 5252136 | `985487e` | `achkrou-mixture-smoltalk09-v1.json` | `smoltalk_full` 1 → 0.9 | completed: SFT + full-638 evaluation | **29.3858%** (29/48/121/9) | 141 |
+| 2026-12-10 | `20261210-achkrou-mixture-screen-01-a01` | 5252868 | — | `achkrou-mixture-screen-01-v1.json` | screening batch 1 | failed in 2 s: clean-tree check (log file untracked); no attempt directory | — | n/a |
+| 2026-12-10 | `20261210-achkrou-mixture-smoke-a01` | 5252869 | — | `kuma_smoke_v1.json` | smoke | failed in 16 s: stale home-quota snapshot; no recorder run | — | n/a |
+| 2026-12-10 | [`20261210-achkrou-mixture-screen-01-a02`](records/20261210-achkrou-mixture-screen-01-a02/review.md) | 5252903 | `19a415f` | `achkrou-mixture-screen-01-v1.json` | Mixture screening batch 1 (native packing replay, no training) | completed (validation only) | — | 47 |
+| 2026-12-10 | [`20261210-achkrou-mixture-smoke-a02`](records/20261210-achkrou-mixture-smoke-a02/review.md) | 5253268 | `19a415f` | `kuma_smoke_v1.json` | Provided smoke gate for mixture search | completed (smoke, not a quality result) | — | 52 |
+| 2026-12-10 | [`20261210-achkrou-mixture-tiny070-a01`](records/20261210-achkrou-mixture-tiny070-a01/review.md) | 5255031 | `38305e6` | `achkrou-mixture-tiny070-v1.json` | H1 `tinygsm_full` 1 → 0.7 (recipe v1) | failed: input staging hash mismatch (recipe bug) | — | 36 |
+| 2026-12-10 | [`20261210-achkrou-mixture-tiny070-a02`](records/20261210-achkrou-mixture-tiny070-a02/review.md) | 5255207 | `5df24b5` | `achkrou-mixture-tiny070-v2.json` | H1 `tinygsm_full` 1 → 0.7 | completed: SFT + full-638 evaluation | **28.6561%** (20/49/125/8) | 140 |
+| 2026-12-10 | [`20261210-achkrou-mixture-order0999-a01`](records/20261210-achkrou-mixture-order0999-a01/review.md) | 5259102 | `82cadbf` | `achkrou-mixture-order-smol0999-v1.json` | Order replicate 1 of control mixture (`smoltalk_full` 0.999) | completed: SFT + full-638 evaluation | **32.1707%** (27/46/148/9) | 140 |
+| 2026-12-10 | [`20261210-achkrou-mixture-t070s080-a01`](records/20261210-achkrou-mixture-t070s080-a01/review.md) | 5259463 | `c0c8762` | `achkrou-mixture-tiny070-smol080-v1.json` | H3 `tinygsm_full` 0.7 + `smoltalk_full` 0.8 (constant chat share) | completed: SFT + full-638 evaluation | **31.5369%** (37/48/139/5) | 140 |
+| 2026-12-10 | [`20261210-achkrou-mixture-screen-02-a01`](records/20261210-achkrou-mixture-screen-02-a01/review.md) | 5259681 | `98f680b` | `achkrou-mixture-screen-02-v1.json` | Mixture screening batch 2 (MetaMath-down) | completed (validation only) | — | 43 |
+| 2026-12-10 | [`20261210-achkrou-mixture-meta050-a01`](records/20261210-achkrou-mixture-meta050-a01/review.md) | 5259713 | `af4eb22` | `achkrou-mixture-meta050-v1.json` | H4 `metamathqa_full` 1 → 0.5 | completed: SFT + full-638 evaluation | **27.2636%** (15/32/131/13) | 140 |
+| 2026-12-10 | [`20261210-achkrou-mixture-screen-03-a01`](records/20261210-achkrou-mixture-screen-03-a01/review.md) | 5259850 | `b74a03b` | `achkrou-mixture-screen-03-v1.json` | Mixture screening batch 3 | completed (validation only) | — | 41 |
+| 2026-12-10 | [`20261210-achkrou-mixture-ordertiny-a01`](records/20261210-achkrou-mixture-ordertiny-a01/review.md) | 5259871 | `6ed477c` | `achkrou-mixture-order-tiny0999-v1.json` | Order replicate 2 of control mixture (`tinygsm_full` 0.999) | completed: SFT + full-638 evaluation | **30.6444%** (29/36/143/11) | 140 |
+| 2026-12-10 | [`20261210-achkrou-mixture-t080s090-a01`](records/20261210-achkrou-mixture-t080s090-a01/review.md) | 5259962 | `9f4c395` | `achkrou-mixture-tiny080-smol090-v1.json` | H5 `tinygsm_full` 0.8 + `smoltalk_full` 0.9 | completed: SFT + full-638 evaluation | **30.5341%** (30/43/125/14) | 140 |
+
+
 **Code-cap scheduling recovery:** [receipt](launches/20261208-codecap-scheduler-recovery.json).
 Preparation5233394 passed all scientific stages and archive/export checks, then
 failed on supplemental W&B artifact-upload timeout. Initial model submissions

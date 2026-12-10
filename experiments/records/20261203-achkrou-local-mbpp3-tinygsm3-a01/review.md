@@ -1,13 +1,73 @@
-# 20261203-achkrou-local-mbpp3-tinygsm3-a01
+# 20261203-achkrou-local-mbpp3-tinygsm3-a01 — Mixture 8:3:3:1
 
-Status: awaiting review. Execution: executed.
+Status: **awaiting independent scientific review**. Execution: **executed**.
 
-- Control and exact changes:
-- Integrity and baseline invariants checked:
-- Selected checkpoint (stage/tag/step, SHA256) and selection rule:
-- All four subset counts/accuracies, family scores, final score (0-100):
-- C_pretrain / C_SFT / C_RL / C_total, C_data, exploration cost:
-- Evaluation settings, suite hash, outputs archive, budget check:
-- Failures, limitations, uncertainty, error analysis:
-- Conclusion and next action:
-- Reviewer and date:
+## Experiment identity
+
+- ID `20261203-achkrou-local-mbpp3-tinygsm3-a01`; owner `achkrou`; track SFT.
+- Recipe `sft/local-experiments:configs/experiments/achkrou-local-mbpp3-tinygsm3-v1.json` (matched to the recorded `recipe.json` by parsed-JSON equality).
+- Source commit `347bb69db1d2938d37cbc682dae0d91be5e14354` (branch: `sft/local-experiments`).
+- Slurm job 5189897, `cs-433/l40s/academic`, 1×L40S, elapsed 00:09:17.
+- Recorder start/finish (UTC): 2026-12-03T21:26:16 / 2026-12-03T21:35:28.
+- Archive `/home/achkrou/cs433-llm/archives/20261203-achkrou-local-mbpp3-tinygsm3-a01`; artifact-index SHA256 `555707c472d7d664dde7850833418f9894af47866bb0386aea881f0d65f92d98`; storage policy home (legacy).
+- W&B run id `rjol27we` (local telemetry under the run log; credentials not recorded).
+
+## Hypothesis
+
+Reducing MBPP weight from 4 to 3 while keeping TinyGSM weight at 3 improves the final evaluation score relative to the 8:4:3:1 configuration.
+
+## Changes from the selected control
+
+- Control: `20261203-achkrou-local-tinygsm-up-a01`.
+- Mixture → `gsm8k:8,mbpp:3,tinygsm:3,smoltalk:1`; 85 steps; `--save-every=85`.
+- Recorded change note: Change mixture from gsm8k:8,mbpp:4,tinygsm:3,smoltalk:1 to gsm8k:8,mbpp:3,tinygsm:3,smoltalk:1.
+- Recorded change note: Keep 85 SFT steps, original pretrained checkpoint, optimizer loading, learning rates and evaluation unchanged.
+- Recorded change note: Save only the final checkpoint to reduce disk usage.
+
+## Reproducibility
+
+- SFT flags: `source=base`, `model-tag=20261130-vagrawal-baseline-04-baseline-a01`, `model-step=2520`, `load-optimizer=1`, `mixture=gsm8k:8,mbpp:3,tinygsm:3,smoltalk:1`, `num-iterations=85`, `max-seq-len=1024`, `batch-size=512`, `device-batch-size=32`, `embedding-lr=0.3`, `unembedding-lr=0.008`, `matrix-lr=0.02`, `init-lr-frac=0.8`, `warmup-ratio=0.0`, `warmdown-ratio=0.5`, `final-lr-frac=0.0`, `save-every=85`.
+- Evaluation flags: `--model=sft:{run_id} --suite=data/val --families=math,code --max-problems=-1 --batch-size=256 --data-flops=0 --device-type=cuda`.
+- Input `base_checkpoints/20261130-vagrawal-baseline-04-baseline-a01/model_002520.pt` sha256 `11d803f304105be3…` from `20261130-vagrawal-baseline-04-baseline-a01`.
+- Input `base_checkpoints/20261130-vagrawal-baseline-04-baseline-a01/optim_002520_rank0.pt` sha256 `1df1e4f2f933cc1c…` from `20261130-vagrawal-baseline-04-baseline-a01`.
+- Input `base_checkpoints/20261130-vagrawal-baseline-04-baseline-a01/meta_002520.json` sha256 `fc0fceea055e9434…` from `20261130-vagrawal-baseline-04-baseline-a01`.
+- Input `tokenizer` sha256 `a0ad5a347ebb1097…` from `20261130-vagrawal-baseline-04-baseline-a01`.
+- Input `data/sft/gsm8k` sha256 `4d076e19012b64c6…` from `20261130-vagrawal-baseline-04-baseline-a01`.
+- Input `data/sft/mbpp` sha256 `4f41c444a429bf40…` from `20261130-vagrawal-baseline-04-baseline-a01`.
+- Input `data/sft/tinygsm` sha256 `7e03f50f9b7187d8…` from `20261130-vagrawal-baseline-04-baseline-a01`.
+- Input `data/sft/smoltalk` sha256 `2207d47bda805586…` from `20261130-vagrawal-baseline-04-baseline-a01`.
+- Budget stage declared C_pretrain 1.022e18 (2520 steps) + C_SFT 3.449e16 (85 steps) = 1.057e18 (35.23% B); C_data 0.
+
+## Validation
+
+- Recorded stages: `budget`, `budget-detail`, `flops`, `sft`, `evaluate`.
+- Execution status `executed`.
+- Archive integrity: `scripts.experiments verify` checked 33 indexed files (2026-12-10). This is artifact integrity only, not scientific validity.
+
+## Results
+
+| Subset | Correct | Accuracy | Control |
+|---|---:|---:|---:|
+| Arithmetic | 5/200 | 2.50% | 6 |
+| GSM8K Easy | 8/147 | 5.44% | 2 |
+| Python Math | 63/200 | 31.50% | 39 |
+| MBPP Easy | 3/91 | 3.30% | 0 |
+
+- **Official final score 10.6847%** (equal-weight mean of the four subset accuracies); families math 3.97%, code 17.40%.
+- Change vs control `20261130-vagrawal-baseline-04-baseline-a01` (5.9651%): +4.7196pp.
+- Change vs own reproduction `20261202-achkrou-sft-control-a02` (6.8503%): +3.8344pp.
+- Evaluated checkpoint: latest saved SFT step 85 (loaded by `scripts.evaluate --model=sft:<id>`), model SHA256 `27de3ecbf05f7609ef395e8358ae0eccaf6e229f55d6044e9c56bd0795c91058`.
+- Running in-training validation accuracy is not the official score and is not used here.
+
+## Interpretation and conclusion
+
+Executed; **10.6847%, highest era-A score**, +3.83pp vs control-a02 and +0.43pp vs 8:4:2:1 (within the observed 0.39–0.9pp same-config spread). Python Math 63, GSM8K 8, Arithmetic 5, MBPP 3.
+
+## Limitations
+
+Era-A lineage: 85-step SFT of the 2520-step baseline-04 pretraining model (35.23% B), four legacy sources (gsm8k/mbpp/tinygsm/smoltalk). Not comparable with the 768-step coverage-first control. Single run; the identical-configuration pair baseline-04 (5.965%) / control-a02 (6.850%) shows ~0.9pp run-to-run spread from GPU nondeterminism alone, and the 8:4:2:1 pair math-a01/local-repeat-a01 differs by 0.39pp. All selection used the 638 official validation problems.
+No replicate of this exact configuration unless stated. Observations above come from the recorded JSON/logs; interpretations are the author's and unreviewed.
+
+## Review status
+
+- Reviewer and date: none. **Awaiting independent scientific review.** Do not treat `executed` or a verified archive as scientific approval.
