@@ -2,7 +2,7 @@
 
 Owner: **amoussi** (works on pretraining, and since 2026-12-09 also SFT integration experiments).
 Scope: pretraining architecture and optimization; see [ownership contract](../baseline.md).
-Last updated: 2026-12-09. Status of every result below: **personal exploration, not yet reviewed by a teammate**.
+Last updated: 2026-12-10. Status of every result below: **personal exploration, not yet reviewed by a teammate**.
 Earlier work (PT01-PT06, Phase 1 setup) is summarized on branch `pretraining/pt-experiments`.
 
 ## Current findings
@@ -19,35 +19,87 @@ Earlier work (PT01-PT06, Phase 1 setup) is summarized on branch `pretraining/pt-
 
 ## Experiment history
 
-Scores: final % (official full 638-problem evaluation, second FINAL SCORE block). Subset counts are in each attempt's
-`metrics/final.json` on Kuma (`/scratch/amoussi/cs433-llm/attempts/<id>/`); not copied here yet.
+Official full evaluation (638 problems, second FINAL SCORE block). Per task: correct / n (accuracy). Final score = mean of the
+four task accuracies, counted from each attempt's `metrics/final_outputs.jsonl` on Kuma (`/scratch/amoussi/cs433-llm/attempts/<id>/`).
 
-| Attempt | Hypothesis and changes | Control | Final (%) | Lineage FLOPs (% of B) | Outcome and next action |
-| --- | --- | --- | --- | --- | --- |
-| 20261209-pretraining-pt08-r0-a01 | d12 'both' mixture reference (pretrain 5176 + SFT768) | Vikhyat 33.75 | 34.36 (bpb .8463) | 80.39 | Reference for PT09-PT12 |
-| 20261209-pretraining-pt08-r1-a01 | MobileLLM deep-thin 24x576 | R0 | 31.12 (bpb .8424) | 80.43 | Not better |
-| 20261209-pretraining-pt08-r2-a01 | SmolLM2-style end-of-training annealing | R0 | 30.78 (bpb .8553) | 80.39 | Not better |
-| 20261209-pretraining-pt08-r3-a01 | deep-thin + annealing | R0 | 33.41 (bpb .8486) | 80.43 | Within noise |
-| 20261209-pretraining-pt09-s1-a01 | SFT-only from R0 base, gsm8k_full:8 | S4 | FAILED at submit (missing output-dir argument, before the recorder ran) | — | Retried as a02 |
-| 20261209-pretraining-pt09-s1-a02 | same as s1-a01 | S4 | 30.19 | 80.39 | No dose effect |
-| 20261209-pretraining-pt09-s2-a01 | gsm8k_full:16 | S4 | 31.25 | 80.39 | No dose effect |
-| 20261209-pretraining-pt09-s3-a01 | gsm8k_full:32 | S4 | 32.48 | 80.39 | No dose effect |
-| 20261209-pretraining-pt09-s4-a01 | gsm8k_full:2 (= R0 recipe, noise reference) | R0 | 31.57 | 80.39 | Training noise ~2.8 points |
-| 20261209-pretraining-pt10-p1-a01 | d12, pretraining-only, 6480 steps | R0 | no SFT yet (bpb .8372) | 87.6 (pretrain) | Pending SFT-only follow-up |
-| 20261209-pretraining-pt10-p2-a01 | d14, pretraining-only, 4150 steps | P1, R0 | no SFT yet (bpb .8336, best) | 82.6 (pretrain); ~98 with d14 SFT768 | Base for PT12 |
-| 20261209-pretraining-pt10-p3-a01 | d16, pretraining-only, 2715 steps | P1, R0 | no SFT yet (bpb .8432) | 76.4 (pretrain) | Undertrained; deprioritized |
-| 20261209-pretraining-pt10-f1-a01 | d12, FineMath split, worked-calculation pages upweighted | R0 | no SFT yet (bpb .8577; mixture differs, not directly comparable) | 70.0 (pretrain) | Pending SFT-only follow-up |
-| 20261209-pretraining-pt12-c-a01 | P2 d14 base + unchanged control SFT768 (gsm8k_full:2) | R0, S4 | submitted | ~98 | Does d14 beat R0? |
-| 20261209-pretraining-pt12-w4-a01 | P2 base + SFT with 4x loss weight on supervised `<|python_start|>` | PT12-C | submitted | ~98 | Calculator use + score vs C |
-| 20261209-pretraining-pt12-w16-a01 | same, 16x | PT12-C | submitted | ~98 | Calculator use + score vs C |
+| Attempt | What changed | Control | Arithmetic (n=200) | GSM8K easy (n=147) | Python math (n=200) | MBPP easy (n=91) | **Final** | Lineage FLOPs (% of B) | Outcome |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| pt08-r0-a01 | d12 'both' mixture reference (pretrain 5176 + SFT768); bpb .8463 | Vikhyat 33.75 | 37 (18.5%) | 53 (36.1%) | 135 (67.5%) | 14 (15.4%) | **34.36** | 80.39 | Reference for PT09-PT13 |
+| pt08-r1-a01 | MobileLLM deep-thin 24x576; bpb .8424 | R0 | 31 (15.5%) | 40 (27.2%) | 135 (67.5%) | 13 (14.3%) | **31.12** | 80.43 | Not better |
+| pt08-r2-a01 | SmolLM2-style end-of-training annealing; bpb .8553 | R0 | 20 (10.0%) | 45 (30.6%) | 143 (71.5%) | 10 (11.0%) | **30.78** | 80.39 | Not better |
+| pt08-r3-a01 | deep-thin + annealing; bpb .8486 | R0 | 31 (15.5%) | 42 (28.6%) | 144 (72.0%) | 16 (17.6%) | **33.41** | 80.43 | Within noise |
+| pt09-s1-a01 | SFT-only from R0 base, gsm8k_full:8 | S4 | — | — | — | — | FAILED at submit (missing output-dir argument, before the recorder ran) | — | Retried as a02 |
+| pt09-s1-a02 | same as s1-a01 | S4 | 40 (20.0%) | 47 (32.0%) | 120 (60.0%) | 8 (8.8%) | **30.19** | 80.39 | No dose effect |
+| pt09-s2-a01 | gsm8k_full:16 | S4 | 29 (14.5%) | 44 (29.9%) | 137 (68.5%) | 11 (12.1%) | **31.25** | 80.39 | No dose effect |
+| pt09-s3-a01 | gsm8k_full:32 | S4 | 43 (21.5%) | 45 (30.6%) | 138 (69.0%) | 8 (8.8%) | **32.48** | 80.39 | No dose effect |
+| pt09-s4-a01 | gsm8k_full:2 (= R0 recipe, noise reference) | R0 | 30 (15.0%) | 47 (32.0%) | 141 (70.5%) | 8 (8.8%) | **31.57** | 80.39 | Training noise: -2.79 vs identical R0 |
+| pt10-p1-a01 | d12 pretraining-only, 6480 steps; bpb .8372 | R0 | — | — | — | — | no SFT yet | 87.6 (pretrain) | Pending SFT follow-up |
+| pt10-p2-a01 | d14 pretraining-only, 4150 steps; bpb .8336 (best) | P1, R0 | — | — | — | — | no SFT yet | 82.6 (pretrain) | Base for PT12 |
+| pt10-p3-a01 | d16 pretraining-only, 2715 steps; bpb .8432 | P1, R0 | — | — | — | — | no SFT yet | 76.4 (pretrain) | Undertrained; deprioritized |
+| pt10-f1-a01 | d12, FineMath worked-calculation pages upweighted; bpb .8577 (mixture differs) | R0 | — | — | — | — | no SFT yet | 70.0 (pretrain) | Pending SFT follow-up |
+| pt12-c-a01 | P2 d14 base + unchanged control SFT768 | R0, S4 | 36 (18.0%) | 58 (39.5%) | 139 (69.5%) | 6 (6.6%) | **33.39** | 97.94 | d14 not better than R0 (R0-C +0.97, CI [-2.57,+4.51]) |
+| pt12-w4-a01 | P2 base + 4x loss weight on supervised `<\|python_start\|>` | PT12-C | 37 (18.5%) | 51 (34.7%) | 132 (66.0%) | 8 (8.8%) | **32.00** | 97.94 | No effect (-1.39 vs C, CI [-4.47,+1.67]) |
+| pt12-w16-a01 | same, 16x | PT12-C | 32 (16.0%) | 64 (43.5%) | 144 (72.0%) | 7 (7.7%) | **34.81** | 97.94 | Within noise (+1.42 vs C, CI [-1.35,+4.23]) |
+| 20261210-…-pt13-a-a01 | R0 base + control SFT768 **without MetaMathQA** (gsm8k 2x) | R0, S4 | — | — | — | — | submitted | 80.39 | Tests the competing-style hypothesis |
+| 20261210-…-pt13-b-a01 | R0 base + SFT768 without MetaMathQA, gsm8k 8x | PT13-A, PT09-S1 | — | — | — | — | submitted | 80.39 | Does GSM8K dose work once MetaMathQA is gone? |
+| 20261210-…-pt13-a2-a01 | Replicate of PT13-A (same recipe file `20261210-pretraining-pt13-a.json`, separate run, not a retry) | PT13-A | — | — | — | — | submitted | 80.39 | Training-noise estimate for A |
+| 20261210-…-pt13-b2-a01 | Replicate of PT13-B (same recipe file `20261210-pretraining-pt13-b.json`, separate run, not a retry) | PT13-B | — | — | — | — | submitted | 80.39 | Training-noise estimate for B |
 
-Read-only diagnostics (not official scores, no training): calculator use of PT09 S1-S4, forced-calculator oracle on R0 and
-S3, and weight-averaged soups (S3+S4, S1+S3, R0+S4) in Slurm job `diagall`; outputs in `~/cs433-llm/diag/` and
-`/scratch/amoussi/cs433-llm/diag/soups/` on Kuma. Scripts are kept outside the repo (to be added if a result is used).
+Attempt IDs above omit the `20261209-pretraining-` prefix (PT13: `20261210-pretraining-`). Paired comparisons (McNemar per task, bootstrap on the final score)
+from `paired.py`; they ignore training noise (~3 points between identical runs).
+
+### Diagnostics (read-only, not official scores, no training)
+
+Jobs `diagall` 5252562 and `pt12calc` on Kuma; outputs in `~/cs433-llm/diag/` and `/scratch/amoussi/cs433-llm/diag/soups/`.
+Scripts (`pt08_calc_probe.py`, `pt12_calc_oracle.py`, `soup.py`, `soups.sh`, `paired.py`) are kept outside the repo.
+
+**Model soups** (uniform weight average of two SFT checkpoints of the R0 base, official evaluation, 90.77% of B):
+
+| Soup | Arithmetic | GSM8K easy | Python math | MBPP easy | **Final** | Mean of its two ingredients |
+| --- | --- | --- | --- | --- | --- | --- |
+| R0 + S4 | 38 (19.0%) | 51 (34.7%) | 140 (70.0%) | 13 (14.3%) | **34.49** | 32.97 |
+| S3 + S4 | 36 (18.0%) | 48 (32.7%) | 136 (68.0%) | 14 (15.4%) | **33.51** | 32.03 |
+| S1 + S3 | 37 (18.5%) | 44 (29.9%) | 124 (62.0%) | 10 (11.0%) | **30.36** | 31.34 |
+
+Each soup is within ~1.5 points of its ingredients' mean: no clear gain from averaging.
+
+**Calculator use** (answers that open `<|python_start|>`, greedy re-generation):
+
+| Model | Arithmetic: correct / calculator used | GSM8K easy: correct / calculator used |
+| --- | --- | --- |
+| R0 | 36 / 0 | 54 / 1 |
+| S4 (gsm8k 2x) | 33 / 0 | 47 / 1 |
+| S1 (8x) | 44 / 0 | 48 / 9 |
+| S2 (16x) | 28 / 0 | 43 / 12 |
+| S3 (32x) | 45 / 0 | 47 / 11 |
+| PT12-C (d14) | 35 / 0 | 59 / 2 |
+| PT12-W4 | 38 / 0 | 51 / 4 |
+| PT12-W16 | 32 / 0 | 62 / 7 |
+
+**Forced-calculator oracle** (`<|python_start|>` injected as the first answer token; not an allowed inference change):
+
+| Model | Arithmetic normal -> forced | GSM8K easy normal -> forced |
+| --- | --- | --- |
+| R0 | 36 -> **179/200** | 54 -> 45/147 |
+| S3 | 45 -> **150/200** | 47 -> 27/147 |
+
+The model completes calculator calls on arithmetic correctly but never decides to open one; forcing a call as the very first
+token hurts word problems, which need reasoning first.
+
+**What the model writes instead** (R0 outputs):
+- Arithmetic, `What is 50 minus 11?`: "To find 50 minus 11, we need to follow the order of operations, which is often remembered
+  by the acronym PEMDAS..." -> wrong (chat style, no calculator).
+- GSM8K: "16 * $0.03 = $3.2 ... $12.48 - $3.2 = $9.2" -> computed in the text, no calculator, wrong (MetaMathQA style).
+
+**Likely cause** (interpretation): GSM8K is the only SFT source with calculator calls (0.43% of SFT positions). MetaMathQA is
+GSM-only in our mixture (adapter default `gsm_only=True`): GPT-3.5-written GSM-style solutions that always compute inline, at
+9.19% of positions, ~20x more. Next: PT13 = R0 SFT recipe without MetaMathQA (one-pass check done: control768 uses ~69% of each source).
+TinyGSM (29% of positions) is not removed: its adapter renders every row in the `python_math` evaluation format
+(`solution()` code answer), so it trains the best-scoring task and does not teach inline hand computation in plain answers.
 
 ## Handoff
 
 - Known: R0 is the best completed final score on this branch (34.36); noise ~3 points; d14 is the best base by bpb.
 - Inconclusive: whether d14 improves the final score; whether the calculator decision can be taught (PT12, diagnostics).
-- Next: read PT12 and diagall results; paired tests (McNemar + bootstrap) vs controls; decide SFT follow-ups for P1/F1.
-- Blockers / missing: per-subset counts not yet copied here; records not yet exported; independent review pending.
+- Next: PT13 (SFT without MetaMathQA); SFT follow-ups for P1/F1 if budget allows.
+- Blockers / missing: records not yet exported; independent review pending.

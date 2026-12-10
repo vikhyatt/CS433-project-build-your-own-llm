@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "owner": "pretraining",
+  "track": "integration",
+  "hypothesis": "Removing MetaMathQA (GSM-style solutions that compute inline, ~20x more SFT positions than GSM8K's calculator solutions) from the control SFT mixture makes the model use the calculator on math answers and improves math accuracy; code tasks are expected to be unaffected.",
+  "control": "20261209-pretraining-pt08-r0-a01 (34.36%) and 20261209-pretraining-pt09-s4-a01 (31.57%): same base and SFT recipe with MetaMathQA",
+  "changes": [
+    "SFT-only from the saved PT08-R0 base (step 5176 model, metadata and optimizer imported by tree hash); no new pretraining. Lineage total = 80.39% of B (plan 20261207-control768); removing a source does not change steps, batch or FLOPs.",
+    "Only change vs R0/S4: metamathqa_full removed from --mixture (gsm8k_full:2,mbpp_full:2,tinygsm_full:1,magicoder_full:1,smoltalk_full:1); the other sources fill its positions in the unchanged native shuffle/packer.",
+    "Evidence (2026-12-10 diagnostics, personal exploration): arithmetic calculator use 0/200 in all 8 tested models, but 179/200 correct when the calculator call is forced (R0). GSM8K is the only SFT source with calculator calls (0.43% of occupied SFT positions); MetaMathQA in this mixture is GSM-only (adapter default gsm_only=True): GPT-3.5-written GSM-style solutions that always compute inline, 9.19% of positions (~20x GSM8K). R0's GSM answers follow that inline style.",
+    "Data selection only (whole catalog source removed from the mixture); no generated or modified text, adapter untouched. data/sft identical to R0 (MetaMathQA rows are built but not used).",
+    "One-pass check: control768 covers ~69% of each 1x source (coverage-completion analysis: 34% at 384 steps) and ends at epoch 1 (R0 sft.log); without MetaMathQA the remaining sources need ~76% of one pass, so 768 steps stay within one pass and the LR schedule is unchanged. Verify 'epoch: 1' at step 768 in sft.log.",
+    "Bookkeeping only: --run=dummy, --save-every=-1 (final step 768 is the preselected checkpoint)."
+  ],
+  "selection_rule": "Final SFT step 768 only. Compare official final_score, the four subsets, calculator use (pt08_calc_probe) and paired tests (paired.py) with PT08-R0 and PT09-S4 (two runs of the identical control recipe); differences under ~3 points are treated as noise.",
+  "stages": [
+    {
+      "name": "budget",
+      "module": "scripts.experiment_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261207-control768.json"
+      ]
+    },
+    {
+      "name": "budget-detail",
+      "module": "scripts.plan_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261207-control768.json"
+      ]
+    },
+    {
+      "name": "flops",
+      "module": "scripts.check_flops",
+      "distributed": false,
+      "args": [
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "sft",
+      "module": "scripts.chat_sft",
+      "distributed": true,
+      "args": [
+        "--source=base",
+        "--model-tag=20261209-pretraining-pt08-r0-a01",
+        "--model-step=5176",
+        "--output-tag={run_id}",
+        "--load-optimizer=1",
+        "--mixture=gsm8k_full:2,mbpp_full:2,tinygsm_full:1,magicoder_full:1,smoltalk_full:1",
+        "--num-iterations=768",
+        "--max-seq-len=1024",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--init-lr-frac=0.8",
+        "--warmup-ratio=0.0",
+        "--warmdown-ratio=0.5",
+        "--final-lr-frac=0.0",
+        "--eval-every=200",
+        "--eval-tokens=5242880",
+        "--val-every=0",
+        "--val-max-problems=400",
+        "--val-suite=data/val",
+        "--save-every=-1",
+        "--device-type=cuda",
+        "--run=dummy"
+      ]
+    },
+    {
+      "name": "evaluate",
+      "module": "scripts.evaluate",
+      "distributed": false,
+      "args": [
+        "--model=sft:{run_id}",
+        "--suite=data/val",
+        "--families=math,code",
+        "--max-problems=-1",
+        "--batch-size=256",
+        "--data-flops=0",
+        "--device-type=cuda",
+        "--output={run_dir}/metrics/final.json",
+        "--save-outputs={run_dir}/metrics/final_outputs.jsonl"
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01/base/base_checkpoints/20261209-pretraining-pt08-r0-a01/model_005176.pt",
+      "destination": "base_checkpoints/20261209-pretraining-pt08-r0-a01/model_005176.pt",
+      "sha256": "d84fc32464e1375d8c9b40e1033b5857bcda0e64b08e5f8f68896b9a0f592865",
+      "producer_run": "20261209-pretraining-pt08-r0-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01/base/base_checkpoints/20261209-pretraining-pt08-r0-a01/meta_005176.json",
+      "destination": "base_checkpoints/20261209-pretraining-pt08-r0-a01/meta_005176.json",
+      "sha256": "686be2fb621531e2acbc6739e7d799912dbbe60029c75dbc8000b7f6c2e43691",
+      "producer_run": "20261209-pretraining-pt08-r0-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01/base/base_checkpoints/20261209-pretraining-pt08-r0-a01/optim_005176_rank0.pt",
+      "destination": "base_checkpoints/20261209-pretraining-pt08-r0-a01/optim_005176_rank0.pt",
+      "sha256": "879c1e48fdbbbc2e9d45d4887d715b962a9b15740560791d5eef6eee30f1b92c",
+      "producer_run": "20261209-pretraining-pt08-r0-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01/base/data/sft",
+      "destination": "data/sft",
+      "sha256": "9ff7c53013dbca61a2070ed917f2cc96b8b6057613efc12bad8a63ff4322fd48",
+      "producer_run": "20261209-pretraining-pt08-r0-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01/base/tokenizer",
+      "destination": "tokenizer",
+      "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+      "producer_run": "20261209-pretraining-pt08-r0-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01"
+    }
+  ]
+}
