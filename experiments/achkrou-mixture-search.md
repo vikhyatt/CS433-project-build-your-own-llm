@@ -72,3 +72,7 @@ No arm above has a replicate.
 | tiny085-meta070 | 0.85/0.7/1 | 0.470 | 0.027 | 26.157 | 6.926 | 4.832 | 61.587 | PASS |
 
 Predeclared order: (1) tiny070; (2) order-smol0999 noise calibration regardless of (1); then adaptive.
+- 2026-12-10 job 5255031, `20261210-achkrou-mixture-tiny070-a01` (recipe v1, commit 38305e6): FAILED at
+  input staging before any stage ("Copied input hash mismatch"). `tree_hash` of a single file includes its
+  name, and v1 renamed the proof to `mixture_proof.json`. Recipe bug, no training. Retried with recipe v2
+  (proof staged as `audit/screen/tiny070.json`, otherwise identical) as `-a02`.
