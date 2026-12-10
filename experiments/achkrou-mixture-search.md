@@ -143,3 +143,22 @@ failed (coverage violation, SmolTalk row repeat) as expected. Realized shares, %
 
 Run 4 choice (before any outcome): meta050. Every other source scales by about the same factor (+4.9% relative), so
 only the MetaMath share changes, and the dose is large enough to exceed order noise if H4 holds.
+
+## Experiment 4: meta050 (H4, MetaMath share harmful)
+
+- Job 5259713, `20261210-achkrou-mixture-meta050-a01`, commit af4eb22, recipe
+  `configs/experiments/achkrou-mixture-meta050-v1.json`; admission, SFT 768, evaluation and execution audit
+  executed (59 min). Archive `/scratch/achkrou/cs433-llm/archives/20261210-achkrou-mixture-meta050-a01`
+  verified (140 files). Step-768 model SHA256 1ce2c5532a017d742a0f84ee54f9028abfd3b41d832d22ebd4c7bfd895b5d3ac.
+- Mixture `gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:0.5,magicoder_full:1,smoltalk_full:1`.
+  Realized shares: GSM8K 0.456, MBPP 0.026, TinyGSM 30.019, MetaMath 4.823, Magicoder 4.709, SmolTalk 59.967.
+- Total 2.4116e18 FLOPs (80.39%).
+- **Score 27.2636%**: Arithmetic 15/200 (7.5), GSM8K 32/147 (21.77), PythonMath 131/200 (65.5),
+  MBPP 13/91 (14.29). -4.89pp vs control, -6.49pp vs best observed. Lowest score in this search.
+- Observation: GSM8K fell by 17/147 (more than 11pp; no other arm with MetaMath share of at least 9.19% has GSM8K
+  below 41). Arithmetic fell to 15. MBPP 13 equals the control's.
+- Interpretation: H4 falsified with the predeclared >2pp rule. MetaMath supports GSM8K/Arithmetic. Across arms,
+  GSM8K is about 46-50 whenever MetaMath share is >= 9.19% (50 at 11.99%), so the curve looks saturated above
+  the control level: raising MetaMath is unlikely to help much, and cutting it hurts.
+- Next: screening batch 3. Run 5 is a predeclared second order replicate of the control mixture, to estimate run-to-run
+  spread so the final ranking can be read against measured noise. Run 6 is chosen after it.
