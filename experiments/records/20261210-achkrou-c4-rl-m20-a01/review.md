@@ -40,3 +40,7 @@ Status: awaiting independent scientific review. Execution: executed (Slurm job 5
   Preregistered next step: Run 3 = exact repeat of `m20` from the same start (new attempt ID
   `20261210-achkrou-c4-rl-m20r-a01`, same recipe file).
 - **Reviewer and date:** none yet (awaiting independent review).
+
+- **Durable backup (added 2026-12-10 after the run):** `/home/achkrou/cs433-llm/backups/20261210-achkrou-c4-rl-m20-a01/` in home (backed up by SCITAS), read-only.
+  Contains `model_000421.pt` (SHA256 `e89764fb465ef6d039e093756187fd1a505af8e420ca46f427acaac973a03a08`, verified against the scratch archive), its meta/ledger,
+  tokenizer, recipe, run/artifact indexes and evaluation outputs. The scratch archive is unchanged.

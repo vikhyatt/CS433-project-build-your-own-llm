@@ -710,6 +710,45 @@ collapse). Calculator calls stayed near zero throughout, so the hypothesis' tool
 supported; the score gain from math-only 2e7 RL replicated once (nondeterminism-only repeat). Code RL
 induced the MBPP visible-answer shortcut. All awaiting independent scientific review.
 
+### Campaigns 1–4 at a glance (achkrou, 2026-12-09 → 2026-12-10)
+
+- **Campaigns 1–2, mixture tuning (era B, 768-step SFT of webmathcode-01 step 5176).** Every run, mixture,
+  occupied share, subset count and score is in the era-B mixture table above and in each `review.md`. The control
+  `2,2,1,1,1,1` already uses every row the coverage rules admit, so every alternative is a reduction; all six
+  down-weightings scored below the control-mixture mean (29.38% vs 31.66%). No mixture was promoted.
+- **Campaign 3, calculator diagnostics (CPU only).** The calculator is available at evaluation and decoding is
+  greedy, yet the control makes 0 tool calls on 638 problems; Arithmetic failures are wrong mental arithmetic;
+  MBPP failures are mostly not format. Tool-call supervision exists only in GSM8K (≈0.06% of supervised tokens)
+  and the loader has no masking bug. The competing signal: `" = <number>"` occurs ≈921k times per pass in
+  MetaMathQA and ≈561k in SmolTalk, against ≈22.5k GSM8K calculator calls. The synthetic arithmetic-data plan was
+  cancelled under README §8.3. `--tool-call-weight` was implemented (`sft/arith-tool-achkrou`, `2130102`);
+  amoussi's 4× and 16× weighted runs (unreviewed) still made 0/200 Arithmetic calls.
+- **Campaign 4, native RL on the PT10-F1 lineage.** Lineage: PT10-F1 pretraining (amoussi) → control-recipe SFT768
+  (amoussi, 36.26%) → math-only RL (achkrou). Four runs, full metrics in the study plan and reviews; best mean
+  39.06% (38.99 / 39.13); 3e7 math RL collapsed code (19.59%); code RL induced the MBPP visible-answer shortcut;
+  the calculator mechanism is not supported (Arithmetic 0/200 calls everywhere); gains came from GSM8K and
+  Python Math.
+
+**Attribution.** The rise from the original 32.15% control to 36.26% comes from amoussi's PT10-F1 pretraining
+(and amoussi's control-recipe SFT on it), not from achkrou's work. achkrou's contribution in campaign 4 is the RL
+stage: 36.26% → 39.06% (mean of 38.99 / 39.13). The two 2e7 runs share RL rollout seeds and problem order, so
+their agreement reflects GPU nondeterminism only, not training-seed variance.
+
+**Durable backups (2026-12-10, home `/home/achkrou/cs433-llm/backups/`, SCITAS home is backed up; files read-only, every file
+SHA256-verified against its scratch source, see `SOURCE_SHA256SUMS` / `VERIFY.txt` in each folder):**
+
+| Checkpoint | Backup folder | Weights SHA256 |
+|---|---|---|
+| Campaign 4 Run 3 m20r, RL step 418 (39.13%) | `/home/achkrou/cs433-llm/backups/20261210-achkrou-c4-rl-m20r-a01/` | `ef939a2a4c5eb3be225f3293f4da950269c7d720d9c0eb66cb2bea69f1d2977d` |
+| Campaign 4 Run 2 m20, RL step 421 (38.99%) | `/home/achkrou/cs433-llm/backups/20261210-achkrou-c4-rl-m20-a01/` | `e89764fb465ef6d039e093756187fd1a505af8e420ca46f427acaac973a03a08` |
+| amoussi's PT15-F1 SFT768 start (36.26%), our read-only copy | `/home/achkrou/cs433-llm/backups/20261210-pretraining-pt15-f1-a01/` | `44f5f036ab3bf11484fe745282324b53631008769646ce1c7e86b1ff1ca3ea05` |
+
+Each folder holds the weights, `meta_*.json` (which carries the cumulative compute ledger), tokenizer, recipe,
+run/artifact indexes and the evaluation outputs. No optimizer state exists for these checkpoints (native RL
+saves weights only; amoussi's import had none). amoussi's originals were not touched.
+
+All of the above: **awaiting independent scientific review.**
+
 ### Missing evidence and discrepancies
 
 - Era-A tinygsm-down and mbpp-down: the recorder archives were deleted, leaving only saved `final.json` files. Their

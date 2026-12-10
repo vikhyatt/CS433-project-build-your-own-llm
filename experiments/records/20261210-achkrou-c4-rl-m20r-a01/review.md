@@ -34,3 +34,7 @@ text still says "Run 2"; it is unchanged so the configuration is byte-identical.
 - **Conclusion:** the m20 gain replicates (38.99, 39.13); the mechanism is not calculator use. Next:
   optional Run 4 dose test `m30` (rationale in the study plan, written before submission).
 - **Reviewer and date:** none yet (awaiting independent review).
+
+- **Durable backup (added 2026-12-10 after the run):** `/home/achkrou/cs433-llm/backups/20261210-achkrou-c4-rl-m20r-a01/` in home (backed up by SCITAS), read-only.
+  Contains `model_000418.pt` (SHA256 `ef939a2a4c5eb3be225f3293f4da950269c7d720d9c0eb66cb2bea69f1d2977d`, verified against the scratch archive), its meta/ledger,
+  tokenizer, recipe, run/artifact indexes and evaluation outputs. The scratch archive is unchanged.
