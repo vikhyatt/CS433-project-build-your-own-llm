@@ -191,3 +191,95 @@ Run 5 (predeclared): order-tiny0999.
   (rough, n=3) SD, meta050 is about 5 SD below the replicate mean, tiny070 about 3.4 SD below, smoltalk0.9 about
   2.6 SD below, and tiny070-smol080 matches the mean. No arm exceeds the replicate range.
 - Run 6 choice (before outcome): tiny080-smol090 (H5).
+
+## Experiment 6: tiny080-smol090 (H5, chat share near control is the sensitive axis)
+
+- Job 5259962, `20261210-achkrou-mixture-t080s090-a01`, commit 9f4c395, recipe
+  `configs/experiments/achkrou-mixture-tiny080-smol090-v1.json`; admission, SFT 768, evaluation and execution
+  audit executed (59 min). Archive `/scratch/achkrou/cs433-llm/archives/20261210-achkrou-mixture-t080s090-a01`
+  verified (140 files). Step-768 model SHA256 9625f708a0be14f9803f399830ff4458ec027b41297ee608ccb48f16afc04a1f.
+- Mixture `gsm8k_full:2,mbpp_full:2,tinygsm_full:0.8,metamathqa_full:1,magicoder_full:1,smoltalk_full:0.9`.
+  Realized shares: GSM8K 0.495, MBPP 0.028, TinyGSM 25.871, MetaMath 10.390, Magicoder 5.090, SmolTalk 58.126.
+- Total 2.4116e18 FLOPs (80.39%).
+- **Score 30.5341%**: Arithmetic 30/200, GSM8K 43/147, PythonMath 125/200, MBPP 14/91.
+  -1.62pp vs control, -3.22pp vs best observed.
+- Interpretation: above the predeclared 29.8 falsification bound and 0.11pp below the lowest control-mixture
+  replicate, so H5 is not contradicted. Like tiny070-smol080, this constant-chat reallocation is not distinguishable
+  from the control mixture. It gave the best MBPP of the search (14) and the lowest PythonMath among constant-chat
+  arms (125).
+
+## Final report (2026-12-10)
+
+All six authorized GPU runs were used, plus three screening jobs. No new mixture beat the operational control.
+
+### Ranking of all valid 768-step SFT experiments from parent webmathcode-01 step 5176 (official full 638)
+
+| # | Run | Kind | SmolTalk % | TinyGSM % | MetaMath % | Arith/200 | GSM8K/147 | PyMath/200 | MBPP/91 | Score |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Complete Magicoder (vagrawal) | other Magicoder pool | 57.18 | 28.66 | 9.19 | 33 | 48 | 137 | 11 | 32.44 |
+| 2 | order-smol0999 (this search) | control replicate | 57.15 | 28.67 | 9.20 | 27 | 46 | 148 | 9 | 32.17 |
+| 3 | coverage768 control (vagrawal) | control | 57.18 | 28.66 | 9.19 | 28 | 49 | 134 | 13 | 32.15 |
+| 4 | tiny070-smol080 (this search) | mixture | 57.19 | 25.09 | 11.51 | 37 | 48 | 139 | 5 | 31.54 |
+| 5 | More MetaMath/Magicoder (vagrawal) | mixture | 53.08 | 28.66 | 11.99 | 27 | 50 | 130 | 11 | 31.15 |
+| 6 | init_lr_frac 1.0 (achkrou) | LR | 57.18 | 28.66 | 9.19 | 23 | 43 | 142 | 11 | 30.96 |
+| 7 | warmdown 0.2 (achkrou) | schedule | 57.18 | 28.66 | 9.19 | 21 | 49 | 129 | 14 | 30.93 |
+| 8 | order-tiny0999 (this search) | control replicate | 57.19 | 28.64 | 9.19 | 29 | 36 | 143 | 11 | 30.64 |
+| 9 | tiny080-smol090 (this search) | mixture | 58.13 | 25.87 | 10.39 | 30 | 43 | 125 | 14 | 30.53 |
+| 10 | SmolTalk 0.9 (achkrou) | mixture | 54.57 | 30.41 | 9.76 | 29 | 48 | 121 | 9 | 29.39 |
+| 11 | Half initial LR (vagrawal) | LR | 57.18 | 28.66 | 9.19 | 25 | 44 | 119 | 12 | 28.78 |
+| 12 | More TinyGSM (vagrawal) | mixture | 50.18 | 35.66 | 9.19 | 23 | 41 | 136 | 7 | 28.77 |
+| 13 | tiny070 (this search) | mixture | 62.56 | 21.95 | 10.06 | 20 | 49 | 125 | 8 | 28.66 |
+| 14 | meta050 (this search) | mixture | 59.97 | 30.02 | 4.82 | 15 | 32 | 131 | 13 | 27.26 |
+
+Excluded: six-source-8331 (failed packing admission, no training) and infrastructure-failed attempts (screen-01-a01,
+smoke-a01, tiny070-a01), all preserved above. The team best of 33.754971% is a different lineage, not reproduced here.
+
+### Best mixture
+
+The control mixture is still the best: `gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1`.
+Realized shares: GSM8K 0.434, MBPP 0.024, TinyGSM 28.656, MetaMath 9.194, Magicoder 4.513, SmolTalk 57.178.
+- Its original run is `20261203-vagrawal-coverage768-01-sft-a01` (commit 34fdaa25), score 32.1548% (28/49/134/13).
+  Checkpoint SHA256 872f66f7ce9237d0447ee30771ca37fc8b238ab1a25f958defbc2bd9dc52953b, archive
+  `/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage768-01-sft-a01`. Cumulative 2.4116e18 FLOPs (80.39%).
+- Its two order replicates in this search scored 32.1707 and 30.6444, so the three-run mean is 31.66 (SD 0.88).
+- The highest-scoring run in this search is order-smol0999 (32.1707%). It is the same mixture, so it is not a mixture
+  improvement and is not promoted: recipe `configs/experiments/achkrou-mixture-order-smol0999-v1.json`, commit 82cadbf,
+  checkpoint 13d9e997ec1f1d4bdb447bf6f71cffe778108bc01242319741a862677346627f, archive
+  `/scratch/achkrou/cs433-llm/archives/20261210-achkrou-mixture-order0999-a01`, 2.4116e18 FLOPs.
+- "Complete Magicoder" (32.44) changes the Magicoder pool rather than the weights, and it is inside the replicate range.
+
+### Hypotheses
+
+- **H1, TinyGSM share is excessive.** Not supported. tiny070 scored 28.66, about 3.4 replicate SDs below the mean.
+  Raising TinyGSM, by lowering SmolTalk, also hurt (28.77).
+- **H3, reallocating TinyGSM to the curated sources at constant chat share helps.** Not supported. Both doses (31.54,
+  30.53) fall inside or at the edge of the replicate range. The move costs nothing, but it gains nothing either.
+- **H4, MetaMath share is harmful.** Falsified. Halving it gave 27.26, the worst result; GSM8K dropped to 32/147.
+  MetaMath is the most load-bearing source for GSM8K. GSM8K shows no gain above the control's 9.19% share.
+- **H5, chat share near about 57% is the sensitive axis.** Supported, but not proven. Every arm with SmolTalk outside
+  57.2-58.1% scored 27.3-31.2. The two constant-chat arms scored 31.54 and 30.53, and the control replicates 30.6-32.2.
+  Raising chat share (60-62.6%) hurt the most.
+- **Order noise.** Measured. With identical shares, the overall score spans 1.5pp; subsets span up to 13/147 (GSM8K)
+  and 14/200 (PythonMath). Single-run subset differences of this size cannot be attributed to the mixture.
+
+### Limitations
+
+- No mixture has a replicate. The order SD comes from only three runs of one mixture, and noise may differ between
+  mixtures.
+- Every comparison is a single training run evaluated once. Evaluation binomial SE on the overall score is about 1.7pp.
+  This is in addition to training-order variance, which each run's single score already contains.
+- Candidates and the run-6 choice were selected adaptively, using the official validation scores of earlier runs. The
+  best-of-N maximum is therefore biased upward. A "best" checkpoint picked this way needs confirmation that is not
+  selected on the same 638 problems.
+- The feasible space is one-sided. Limit-1 sources can only be down-weighted, and only by about 25-30% of tokens before
+  the pool cannot sustain 768 updates, so larger chat or MetaMath shares require cutting other sources.
+- None of these results has been independently reviewed. Status: executed, awaiting independent scientific review.
+
+### Recommendation
+
+Keep the coverage768 control mixture and the working reference at 32.154762%. Within the coverage-limited six-source
+space, the mixture surface around the control is flat or concave at the precision available. The only reliable
+signals are negative: do not cut MetaMath, and do not move SmolTalk share far from about 57%. Further mixture-weight
+sweeps are unlikely to produce a credible gain beyond about 1.5pp of order noise. A better use of compute is
+replicates, which would turn any future claim into a mean ± SD comparison, or levers outside the mixture, such as the
+parent pretraining lineage behind the 33.75 team best, or new eligible data that expands the limit-1 pools.

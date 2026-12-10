@@ -877,3 +877,12 @@ Paired conditional95% interval[-6.655613880167452, -0.03931024332810056]pp,not t
 variance. Final768,all10 optimizer initial LRs exactly halved,other settings/data/
 packing/parent identical;80.3869%B. Keep original0.8 control;no restart or promotion.
 Independent scientific review pending. Calculator audit complete;Python deferred.
+
+## achkrou SFT mixture search completed, 2026-12-10
+
+[Log and final report](achkrou-mixture-search.md). Six 768-step SFT arms from webmathcode-01 step 5176, mixture only,
+full638 (counts Arith/GSM8K/PyMath/MBPP): tiny070 20/49/125/8 **28.66%**; order-smol0999 27/46/148/9 **32.17%**;
+tiny070-smol080 37/48/139/5 **31.54%**; meta050 15/32/131/13 **27.26%**; order-tiny0999 29/36/143/11 **30.64%**;
+tiny080-smol090 30/43/125/14 **30.53%**. Each is 2.4116e18 FLOPs (80.39%). Control-mixture order replicates:
+32.15/32.17/30.64. No new mixture exceeds that range. Halving MetaMath hurts GSM8K badly. Reference unchanged;
+awaiting independent scientific review.

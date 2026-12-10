@@ -465,3 +465,11 @@ Paired conditional95% interval[-6.655613880167452, -0.03931024332810056]pp,not t
 variance. Final768,all10 optimizer initial LRs exactly halved,other settings/data/
 packing/parent identical;80.3869%B. Keep original0.8 control;no restart or promotion.
 Independent scientific review pending. Calculator audit complete;Python deferred.
+
+## achkrou SFT mixture search (six runs), 2026-12-10
+
+[Log and final report](../achkrou-mixture-search.md). The CPU native-packing screen and the pinned-proof admission
+gate are `scripts/sft_mixture_screen.py`. Same parent/LR/schedule/768/full638 as the coverage768 control; only the
+mixture changed. Scores: tiny070 28.66, order-smol0999 (control replicate) 32.17, tiny070-smol080 31.54,
+meta050 27.26, order-tiny0999 (control replicate) 30.64, tiny080-smol090 30.53. The control mixture remains best
+(replicate mean 31.66, SD 0.88). Not promoted. Awaiting independent scientific review.
