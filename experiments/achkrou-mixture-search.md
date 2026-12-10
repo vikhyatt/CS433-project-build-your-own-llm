@@ -175,3 +175,19 @@ Executed in 14 min; archive verified (41 files). Self-tests behaved as expected 
 | tiny080-smol090 | 0.8/1/0.9 | 0.495 | 0.028 | 25.871 | 10.390 | 5.090 | 58.126 | PASS |
 
 Run 5 (predeclared): order-tiny0999.
+
+## Experiment 5: order-tiny0999 (noise calibration, predeclared)
+
+- Job 5259871, `20261210-achkrou-mixture-ordertiny-a01`, commit 6ed477c, recipe
+  `configs/experiments/achkrou-mixture-order-tiny0999-v1.json`; all stages executed (58 min). Archive
+  `/scratch/achkrou/cs433-llm/archives/20261210-achkrou-mixture-ordertiny-a01` verified (140 files).
+  Step-768 model SHA256 27e2dcab0c840b5fd94d0ce7c4408e4a3fdd155e3c06fa9ff0ad5452463ee435.
+- Shares within 0.02pp of control (TinyGSM 28.637, MetaMath 9.193, Magicoder 4.521, SmolTalk 57.190). 2.4116e18 FLOPs.
+- **Score 30.6444%**: Arithmetic 29/200, GSM8K 36/147, PythonMath 143/200, MBPP 11/91.
+  -1.51pp vs control, -3.11pp vs best observed.
+- Control-mixture replicates (same shares, different native order): 32.155 / 32.171 / 30.644. Mean 31.66, sample
+  SD 0.88. Subset ranges from order alone: Arithmetic 27-29, GSM8K 36-49, PythonMath 134-148, MBPP 9-13.
+- Interpretation: from order alone, the overall score moves by about 1.5pp and GSM8K by up to 13/147. In units of this
+  (rough, n=3) SD, meta050 is about 5 SD below the replicate mean, tiny070 about 3.4 SD below, smoltalk0.9 about
+  2.6 SD below, and tiny070-smol080 matches the mean. No arm exceeds the replicate range.
+- Run 6 choice (before outcome): tiny080-smol090 (H5).
