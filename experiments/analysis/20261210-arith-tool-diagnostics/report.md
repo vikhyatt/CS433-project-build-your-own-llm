@@ -195,3 +195,231 @@ none is in the bare "What is A op B?" form that Arithmetic uses.
 - Packed tool tokens are an estimate from per-pass counts and presentation ratios, not exact native packing
   positions.
 - amoussi's forced-call result is unreviewed external evidence.
+
+---
+
+# Phase B′: rule check, tool-call supervision audit and optional loss weighting (2026-12-10)
+
+Status: **awaiting independent scientific review**. CPU work only: no Slurm job was submitted.
+
+**The synthetic-arithmetic plan (old Phase B) is cancelled.** README §8.3 and handout §7.3 forbid generated
+training text, and the handout FAQ says so directly. No arithmetic training text was created.
+
+## Step 1: rule check
+
+The handout PDF text was extracted with the Python standard library, because no PDF tool was installed and
+downloading one was not permitted. Page numbers are the PDF's printed page numbers.
+
+**1. Changing the SFT loss or procedure.** Not forbidden, and not explicitly listed.
+- Handout §7.7 (p. 11) lists the files that must stay fixed: "Default code scripts should be kept fixed. Do not
+  modify the following files…". The list covers evaluation, the data pipeline and catalog, the tokenizer,
+  `nanochat/optim.py` and the RL stage. `scripts/chat_sft.py` is not in it.
+- Handout §7.5 (p. 11): "If you write new training code, use ledger_add_stage."
+- README §7: "Everything else may be changed" and "If you write a new training loop, add its FLOPs with
+  `train_flops(...)`".
+- Handout §5.3.4 (p. 8), "What you can change", lists only the chat_sft flags (mixture, length, batch, LRs,
+  optimizer state, checkpoints). Loss weighting is not mentioned.
+- Handout §7 (p. 11): "When in doubt, ask on the course forum before doing it."
+- Assessment: allowed, as a change to a non-fixed training script. The FLOPs and ledger are unchanged, because
+  the per-token weights add no model FLOPs.
+
+**2. Repeating a catalog source beyond the team's cap.** Allowed by the course.
+- Handout §7.2 (p. 11): "You may select, filter, deduplicate, repeat, reweight and mix datasets in any way."
+- README §8.2 says the same. The handout FAQ (p. 14): "You may only select from the catalog: which datasets,
+  which documents, how much of each, and in what order."
+- The two-copy cap is the team's own coverage policy (AGENTS.md, user requirement of 2026-12-03). Going beyond it
+  needs "a declared, audited plan".
+
+**3. Using a teammate's checkpoint as the SFT parent.** Allowed within the team.
+- Handout §7.1 (p. 11): "All model weights start from random initialization. You may not use pretrained weights
+  in any form (initialization, distillation from logits, merging)." This refers to weights from outside the
+  project. amoussi's PT10-F1 base starts from random init (`init_from: null` in its ledger).
+- AGENTS.md: "Reusing a team checkpoint is allowed only with its complete recorded lineage."
+- The final submission runner must rebuild every ancestor from scratch (handout §5.4, AGENTS.md), so PT10-F1's
+  data filter and pretraining code would become part of it.
+
+**4. Other team context.** AGENTS.md's 2026-12-05 entry ("Do not modify targets, add loss weights or submit a
+calculator-data intervention") applied only to that authorization. vagrawal's research report lists "a bounded
+source-weight or SFT-objective intervention" as a possible next step, after first measuring loss on the call
+spans.
+
+## Step 2a: loss-mask audit (native loader)
+
+Script: [`scripts/tool_mask_audit.py`](../../../scripts/tool_mask_audit.py). Output:
+[`tool_mask_audit.json`](tool_mask_audit.json).
+
+**Method**
+- The script runs the unmodified `sft_data_generator_bos_bestfit` from `scripts/chat_sft.py` on the built
+  `gsm8k_full` source, with the control lineage's data and tokenizer.
+- It inspects the first consumed micro-batch: 32 rows × 1024 tokens, 575 tool calls.
+- Targets are masked per conversation, and best-fit packing never splits a conversation. So a GSM8K
+  conversation gets the same per-token targets whichever rows it is packed with. The full control-mixture replay
+  needs a Slurm allocation and was not run.
+
+**Result: no bug.**
+
+| Check | Result |
+|---|---|
+| `<|python_start|>` supervised | 575 / 575 |
+| Expression tokens supervised | 2,272 / 2,272 |
+| `<|python_end|>` supervised | 575 / 575 |
+| `<|output_start|>` / `<|output_end|>` masked | 575 / 575 each |
+| Calculator-output tokens masked | 837 / 837 |
+| The 3 tokens after `<|output_end|>` supervised | 1,725 / 1,725 |
+| Unclosed calls | 0 |
+
+- **Token IDs are identical.** Training uses 32764/32765/32766/32767. The engine detects the same IDs with
+  `tokenizer.encode_special` (`nanochat/engine.py` lines 202 and 311, on the same tokenizer).
+- **The format matches.** Example row: `3 + 2 = <|python_start|>3+2<|python_end|><|output_start|>5<|output_end|>5
+  parts`. The call comes right after `" ="` and a separate bare-space token (ID 32).
+
+**Decision point in generation.** In the control's raw greedy replay, Arithmetic answers contain `" ="` 447
+times. In 446 of them the next token is that same bare space, exactly the context where GSM8K training continues
+with `<|python_start|>`. The model then writes digits ("90 * 37 = 3690"). In the training data, this context is
+followed by digits much more often:
+
+| Source | `" = <number>"` occurrences per pass |
+|---|---:|
+| MetaMathQA | 921,036 |
+| SmolTalk | 560,925 |
+| TinyGSM | 1,762,207 (mostly code assignments) |
+| GSM8K | 1,881 |
+
+GSM8K has 22,554 calculator calls per pass, of which about 30k are packed in the control. So the working
+explanation is **under-exposure, or more precisely competition**: the same context is far more often followed by
+written-out numbers.
+
+## Step 2b: model propensity
+
+**Not run.** It needs forward passes of the 768-step checkpoint, which is model compute. AGENTS.md requires that
+on Slurm, not a login node. Every Kuma partition is GPU-only, and the `academic` QOS requires one GPU per job (as
+`sacctmgr` and `sinfo` show), so there is no GPU-free Slurm path. Following the instruction, I stopped rather
+than submit a job.
+
+**Existing evidence that covers part of 2b**
+- **vagrawal's calculator-span audit** (job 5211768, teacher forcing on GSM8K reference text). For the control at
+  step 768, P(`<|python_start|>`) at the reference call position averages 0.90 (top-1 95%) on 64 packed training
+  rows and 0.85 (top-1 90%) on 373 held-out rows. P(`<|python_end|>`) is ≥ 0.99, and expression operators are
+  about 0.99. The base model gives these about 0. **Inside GSM8K-style text the call is already highly
+  probable.**
+- **amoussi's greedy re-generations** (unreviewed). Arithmetic calculator use is 0/200 in every model tested,
+  including PT12-W4 and PT12-W16 (4× and 16× loss weight on `<|python_start|>`) and PT13 (MetaMathQA removed).
+  PT13 raised GSM8K calculator use to 52–88/147.
+
+## Step 3: optional tool-call loss weight (implemented, not yet run)
+
+**Code**
+- `nanochat/sft_weights.py` (new): `tool_call_mask`, `tool_call_weights` and `weighted_sft_loss`.
+- `scripts/chat_sft.py`: a new flag `--tool-call-weight`, default 1.0.
+  - With the default, the training step runs the original `loss = model(x, y)` line unchanged.
+  - With any other value, it computes per-token cross-entropy (`loss_reduction='none'`) and applies the weights.
+  - The logged `train_loss` stays the unweighted mean, so it is comparable with unweighted runs.
+  - The packing generator is unchanged (its AST is identical, which a test checks), so the consumed data stream is
+    identical.
+- `scripts/sft_mixture_screen.py`: `admit` and `check` take an optional, repeatable `--sft-extra key=value`.
+  - Admission accepts exactly the declared extra chat_sft flags, and the post-run check verifies them in the final
+    checkpoint's `user_config`.
+  - With no extra declared, behaviour and records are unchanged.
+  - Fixed flags, the mixture and `output-tag`/`run` cannot be overridden.
+
+**Weighted tokens.** The preregistered setting is **5.0** on supervised `<|python_start|>`, expression and
+`<|python_end|>` targets. Calculator outputs stay masked, and every other supervised target keeps weight 1.0.
+
+**Normalization.** loss = Σ(w·CE) / N_supervised, with the same denominator as the default mean, not Σw. The
+reasons:
+1. At w = 1 it equals the default loss.
+2. Only the call tokens' gradients are scaled by 5. Every other token's gradient is unchanged.
+3. Dividing by Σw would shrink all other gradients in call-dense micro-batches, which would tie the effective
+   learning rate to data composition.
+
+The overall loss scale rises by a factor of 1 + 4·0.061% ≈ 1.0025, which is negligible.
+
+**Share of weighted tokens (estimate, control packing).**
+- About 179.8k of 293.31M supervised targets get weight 5, i.e. 0.061%.
+- Their share of the total loss weight is 5·179.8k / (293.31M + 4·179.8k) ≈ **0.31%**.
+- The effective gradient share is much smaller, because these tokens' loss is already small in GSM8K context
+  (P ≈ 0.85–0.99).
+- An exact count needs the full native replay, a Slurm allocation; it can be added to the admission job.
+
+**FLOPs are unchanged.** There is no extra model compute, and the ledger and budget terms are identical.
+
+**Proof that the default is unchanged**
+
+| Test | Result |
+|---|---|
+| `tests/test_sft_tool_weights.py` (8 tests: mask positions, values, two calls, last column, w = 1 equals the default mean loss, w = 5 normalization, default branch is the original call, loader AST unchanged) and `tests/test_sft_mixture_screen.py` | 18 tests pass |
+| Tiny-model check on CPU: `model(x, y)` run twice | bit-identical |
+| Weighted path at w = 1 vs `model(x, y)` | difference 0.0 |
+
+**Side effect.** Six existing guard tests from earlier teammate studies now fail, because they pin
+`scripts/chat_sft.py` to the control's SHA256:
+- `test_research_diagnostics`, `test_rl_collapse`, `test_rl_study`, `test_sft_lr_calculator`, and two in
+  `test_sft_followup`.
+
+Those tests are unchanged and their studies' records stay valid. Any edit to chat_sft.py trips them.
+
+**Not done (needs a Slurm job):** a fresh Stage A packing proof (`sft_mixture_screen.py screen`). The edit changes
+the `scripts/chat_sft.py` and `scripts/sft_mixture_screen.py` hashes inside the proof identity, and there is no
+CPU-only partition. Kuma smoke checks (`runs/kuma/smoke.sbatch`) also need a GPU job.
+
+## Step 4: parent checkpoint
+
+**Candidate: amoussi's PT10-F1 base.**
+- Attempt `20261209-pretraining-pt10-f1-a01`, step 5176, d12, `window_pattern=L`.
+- Code commit `60a525674c2f7335d96025a43afa324824febd59`, branch `origin/pretraining/pt08-depth-anneal`. Status
+  `executed`; unreviewed personal exploration; W&B disabled (`run: dummy`).
+- Location: `/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-f1-a01/base/base_checkpoints/…`. This
+  is scratch, in amoussi's directory, not durable storage.
+- Pretraining mixture: fineweb 0.2 / finemath_rest 0.229 / finemath_calc 0.229 / codeparrot 0.343.
+- Ledger: C_pretrain = 2.100013e18 FLOPs, `init_from: null` (random init).
+
+Hashes, verified today:
+
+| File | Recorder tree hash (matches the PT15-F1 recipe pin) | Raw SHA256 |
+|---|---|---|
+| `model_005176.pt` | `0b662a953dfd100c97cae39b52c0c5d3be86ea892bc7fe7179eff5c2fb6b9014` | `b0e9206e35e283cbe5c6540e56935475c7e8a4b8be9384ef418ac6cd54eff240` |
+| `meta_005176.json` | `00c71803ddeedf2e7c5549504e020c0748d1adae1e3d640bca1ab28947b09a33` | `f3da2652874b0bc722c3a80baf8ec16d4997fd0478fd6585976862871bf3cef9` |
+| `optim_005176_rank0.pt` | `196b8445c8326480f5abe7f06a0095fab9ee40626fc382c15a1f876eba0bd65a` | `20c083c0984f2b768cc75d59f6bfe2a3615f18d4f52a00995eda02ab3ba1221c` |
+
+**Its SFT runs.** PT15-F1 scored **36.26%** (49/48/145/14) and PT15-F1r **36.62%** (56/52/142/11), mean
+**36.44%**.
+- Recipe `configs/experiments/20261210-pretraining-pt15-f1.json`, on amoussi's branch.
+- chat_sft flags are identical to our control: mixture `2,2,1,1,1,1`, 768 steps, max_seq_len 1024, batch 512/32,
+  LRs 0.3/0.008/0.02, init 0.8, warmup 0.0, warmdown 0.5, final 0.0, `load-optimizer=1`, eval-every 200,
+  eval-tokens 5242880, `val-every 0`.
+- Differences:
+  1. `--save-every=-1` (control: 25). This is bookkeeping and doesn't affect training.
+  2. `--run=dummy`: no W&B, which goes against the team's mandatory W&B rule.
+  3. No packing-admission stage.
+  4. The `data/sft` tree hash differs (`9ff7c530…` vs `d9c362e6…`), only because amoussi's tree holds extra
+     sources. All six used sources have identical manifest fingerprints.
+  5. The tokenizer tree hash is identical (`a0ad5a34…`).
+- amoussi reports calculator use on these runs as Arithmetic 0/200 and GSM8K 1–4/147.
+
+**FLOPs on this base**
+
+| Configuration | Total FLOPs | Share of 3e18 |
+|---|---:|---:|
+| One SFT run: 2.100e18 + 3.116e17 | 2.4116e18 | 80.39% |
+| 2-run average (base + 2 × SFT) | 2.7232e18 | 90.77% |
+
+**Fallback: the control parent** `20261201-vagrawal-webmathcode-01-data-a02` step 5176 (2.100e18). It has three
+control-mixture runs (32.15/32.17/30.64, mean 31.66), the existing admission tooling hard-codes it, and its
+lineage is reviewed. Using PT10-F1 would also need `sft_mixture_screen.py` to accept a declared parent, since
+FIXED_SFT and the execution check pin vagrawal's parent.
+
+## Step 5: gate assessment
+
+The preregistered run (5× on call tokens) is close to experiments already run by amoussi:
+
+| Run | Weighting | Arithmetic tool calls | GSM8K easy tool calls | Score |
+|---|---|---:|---:|---:|
+| PT12-W4 | 4× on `<|python_start|>` | 0/200 | 4/147 | 32.00 |
+| PT12-W16 | 16× on `<|python_start|>` | 0/200 | 7/147 | 34.81 |
+| PT12-C | none (unweighted control) | — | 2/147 | 33.39 |
+| PT13 (four runs) | none; MetaMathQA removed | 0/200 | 52–88/147 | 24.18–24.85 |
+
+Forced first-token calls score 179/200 on Arithmetic.
+
+Together with 2a and the teacher-forced evidence, the most likely outcome of a 5× run is the third preregistered
+branch: Arithmetic tool calls stay near zero. Nothing is submitted until the user decides.

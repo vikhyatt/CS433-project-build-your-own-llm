@@ -74,6 +74,8 @@ parser.add_argument("--val-suite", type=str, default="data/val", help="validatio
 parser.add_argument("--save-every", type=int, default=-1, help="save a checkpoint every N steps (-1 = only at the end)")
 # Data mixture
 parser.add_argument("--mixture", type=str, default="gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1", help="SFT mixture over built SFT sources, see tasks/registry.py")
+# Optional loss weighting (campaign 3); 1.0 keeps the original unweighted loss path unchanged
+parser.add_argument("--tool-call-weight", type=float, default=1.0, help="loss weight on supervised calculator-call tokens (<|python_start|>, expression, <|python_end|>); 1.0 = original loss, see nanochat/sft_weights.py")
 args = parser.parse_args()
 user_config = vars(args).copy()
 # -----------------------------------------------------------------------------
@@ -315,6 +317,13 @@ def sft_data_generator_bos_bestfit(split, buffer_size=100):
         yield inputs, targets
 
 train_loader = sft_data_generator_bos_bestfit("train")
+if args.tool_call_weight != 1.0:
+    from nanochat.sft_weights import weighted_sft_loss
+    assert args.tool_call_weight > 0, "--tool-call-weight must be positive"
+    python_start_id = tokenizer.encode_special("<|python_start|>")
+    python_end_id = tokenizer.encode_special("<|python_end|>")
+    print0(f"Tool-call loss weight: {args.tool_call_weight} on <|python_start|>/expression/<|python_end|> targets "
+           f"(ids {python_start_id}/{python_end_id}); normalized by the number of supervised targets")
 build_val_loader = lambda: sft_data_generator_bos_bestfit("val")
 progress = 0 # will go from 0 to 1 over the course of the epoch
 
@@ -424,8 +433,13 @@ while True:
     synchronize()
     t0 = time.time()
     for micro_step in range(grad_accum_steps):
-        loss = model(x, y)
-        train_loss = loss.detach() # for logging
+        if args.tool_call_weight == 1.0:
+            loss = model(x, y) # original path: default training is unchanged
+            train_loss = loss.detach() # for logging
+        else:
+            per_token = model(x, y, loss_reduction='none')
+            loss, unweighted = weighted_sft_loss(per_token, x, y, python_start_id, python_end_id, args.tool_call_weight)
+            train_loss = unweighted.detach() # log the unweighted mean, comparable with unweighted runs
         loss = loss / grad_accum_steps # each .backward() is a grad sum => normalize loss here
         if scaler is not None:
             scaler.scale(loss).backward()

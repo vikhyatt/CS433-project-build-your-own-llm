@@ -1,0 +1,708 @@
+{
+ "schema": "tool-mask-audit/v1",
+ "mixture": "gsm8k_full:2",
+ "base_dir": "/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-c2-t085s095-a01/base",
+ "tokenizer_special_ids": {
+  "<|python_start|>": 32764,
+  "<|python_end|>": 32765,
+  "<|output_start|>": 32766,
+  "<|output_end|>": 32767
+ },
+ "engine_detects": "nanochat/engine.py get_special('<|python_start|>') etc. via tokenizer.encode_special: same tokenizer",
+ "totals_first_microbatch": {
+  "rows_scanned": 32,
+  "rows_with_calls": 32,
+  "calls": 575,
+  "ps_supervised": 575,
+  "pe_supervised": 575,
+  "expr_tokens": 2272,
+  "expr_supervised": 2272,
+  "os_masked": 575,
+  "oe_masked": 575,
+  "output_tokens": 837,
+  "output_masked": 837,
+  "after_output_supervised": 1725,
+  "after_output_tokens": 1725,
+  "unclosed": 0
+ },
+ "rows": [
+  {
+   "row": 0,
+   "tokens": [
+    {
+     "pos": 203,
+     "id": 42,
+     "text": "*",
+     "loss_mask": 1
+    },
+    {
+     "pos": 204,
+     "id": 48,
+     "text": "0",
+     "loss_mask": 1
+    },
+    {
+     "pos": 205,
+     "id": 46,
+     "text": ".",
+     "loss_mask": 1
+    },
+    {
+     "pos": 206,
+     "id": 5147,
+     "text": "58",
+     "loss_mask": 1
+    },
+    {
+     "pos": 207,
+     "id": 4391,
+     "text": " =",
+     "loss_mask": 1
+    },
+    {
+     "pos": 208,
+     "id": 875,
+     "text": " $",
+     "loss_mask": 1
+    },
+    {
+     "pos": 209,
+     "id": 32764,
+     "text": "<|python_start|>",
+     "loss_mask": 1
+    },
+    {
+     "pos": 210,
+     "id": 2586,
+     "text": "31",
+     "loss_mask": 1
+    },
+    {
+     "pos": 211,
+     "id": 42,
+     "text": "*",
+     "loss_mask": 1
+    },
+    {
+     "pos": 212,
+     "id": 452,
+     "text": "20",
+     "loss_mask": 1
+    },
+    {
+     "pos": 213,
+     "id": 42,
+     "text": "*",
+     "loss_mask": 1
+    },
+    {
+     "pos": 214,
+     "id": 48,
+     "text": "0",
+     "loss_mask": 1
+    },
+    {
+     "pos": 215,
+     "id": 46,
+     "text": ".",
+     "loss_mask": 1
+    },
+    {
+     "pos": 216,
+     "id": 5147,
+     "text": "58",
+     "loss_mask": 1
+    },
+    {
+     "pos": 217,
+     "id": 32765,
+     "text": "<|python_end|>",
+     "loss_mask": 1
+    },
+    {
+     "pos": 218,
+     "id": 32766,
+     "text": "<|output_start|>",
+     "loss_mask": 0
+    },
+    {
+     "pos": 219,
+     "id": 2534,
+     "text": "35",
+     "loss_mask": 0
+    },
+    {
+     "pos": 220,
+     "id": 57,
+     "text": "9",
+     "loss_mask": 0
+    },
+    {
+     "pos": 221,
+     "id": 46,
+     "text": ".",
+     "loss_mask": 0
+    },
+    {
+     "pos": 222,
+     "id": 1903,
+     "text": "60",
+     "loss_mask": 0
+    },
+    {
+     "pos": 223,
+     "id": 32767,
+     "text": "<|output_end|>",
+     "loss_mask": 0
+    },
+    {
+     "pos": 224,
+     "id": 2534,
+     "text": "35",
+     "loss_mask": 1
+    },
+    {
+     "pos": 225,
+     "id": 57,
+     "text": "9",
+     "loss_mask": 1
+    },
+    {
+     "pos": 226,
+     "id": 46,
+     "text": ".",
+     "loss_mask": 1
+    },
+    {
+     "pos": 227,
+     "id": 1903,
+     "text": "60",
+     "loss_mask": 1
+    },
+    {
+     "pos": 228,
+     "id": 10,
+     "text": "\n",
+     "loss_mask": 1
+    },
+    {
+     "pos": 229,
+     "id": 1066,
+     "text": "This",
+     "loss_mask": 1
+    }
+   ],
+   "decoded_window": "*0.58 = $<|python_start|>31*20*0.58<|python_end|><|output_start|>359.60<|output_end|>359.60\nThis"
+  },
+  {
+   "row": 1,
+   "tokens": [
+    {
+     "pos": 79,
+     "id": 51,
+     "text": "3",
+     "loss_mask": 1
+    },
+    {
+     "pos": 80,
+     "id": 3304,
+     "text": " +",
+     "loss_mask": 1
+    },
+    {
+     "pos": 81,
+     "id": 32,
+     "text": " ",
+     "loss_mask": 1
+    },
+    {
+     "pos": 82,
+     "id": 50,
+     "text": "2",
+     "loss_mask": 1
+    },
+    {
+     "pos": 83,
+     "id": 4391,
+     "text": " =",
+     "loss_mask": 1
+    },
+    {
+     "pos": 84,
+     "id": 32,
+     "text": " ",
+     "loss_mask": 1
+    },
+    {
+     "pos": 85,
+     "id": 32764,
+     "text": "<|python_start|>",
+     "loss_mask": 1
+    },
+    {
+     "pos": 86,
+     "id": 51,
+     "text": "3",
+     "loss_mask": 1
+    },
+    {
+     "pos": 87,
+     "id": 43,
+     "text": "+",
+     "loss_mask": 1
+    },
+    {
+     "pos": 88,
+     "id": 50,
+     "text": "2",
+     "loss_mask": 1
+    },
+    {
+     "pos": 89,
+     "id": 32765,
+     "text": "<|python_end|>",
+     "loss_mask": 1
+    },
+    {
+     "pos": 90,
+     "id": 32766,
+     "text": "<|output_start|>",
+     "loss_mask": 0
+    },
+    {
+     "pos": 91,
+     "id": 53,
+     "text": "5",
+     "loss_mask": 0
+    },
+    {
+     "pos": 92,
+     "id": 32767,
+     "text": "<|output_end|>",
+     "loss_mask": 0
+    },
+    {
+     "pos": 93,
+     "id": 53,
+     "text": "5",
+     "loss_mask": 1
+    },
+    {
+     "pos": 94,
+     "id": 3105,
+     "text": " parts",
+     "loss_mask": 1
+    },
+    {
+     "pos": 95,
+     "id": 826,
+     "text": " where",
+     "loss_mask": 1
+    },
+    {
+     "pos": 96,
+     "id": 32,
+     "text": " ",
+     "loss_mask": 1
+    },
+    {
+     "pos": 97,
+     "id": 51,
+     "text": "3",
+     "loss_mask": 1
+    },
+    {
+     "pos": 98,
+     "id": 3105,
+     "text": " parts",
+     "loss_mask": 1
+    }
+   ],
+   "decoded_window": "3 + 2 = <|python_start|>3+2<|python_end|><|output_start|>5<|output_end|>5 parts where 3 parts"
+  },
+  {
+   "row": 2,
+   "tokens": [
+    {
+     "pos": 90,
+     "id": 853,
+     "text": "12",
+     "loss_mask": 1
+    },
+    {
+     "pos": 91,
+     "id": 48,
+     "text": "0",
+     "loss_mask": 1
+    },
+    {
+     "pos": 92,
+     "id": 19194,
+     "text": "-$",
+     "loss_mask": 1
+    },
+    {
+     "pos": 93,
+     "id": 2273,
+     "text": "90",
+     "loss_mask": 1
+    },
+    {
+     "pos": 94,
+     "id": 4391,
+     "text": " =",
+     "loss_mask": 1
+    },
+    {
+     "pos": 95,
+     "id": 875,
+     "text": " $",
+     "loss_mask": 1
+    },
+    {
+     "pos": 96,
+     "id": 32764,
+     "text": "<|python_start|>",
+     "loss_mask": 1
+    },
+    {
+     "pos": 97,
+     "id": 853,
+     "text": "12",
+     "loss_mask": 1
+    },
+    {
+     "pos": 98,
+     "id": 48,
+     "text": "0",
+     "loss_mask": 1
+    },
+    {
+     "pos": 99,
+     "id": 45,
+     "text": "-",
+     "loss_mask": 1
+    },
+    {
+     "pos": 100,
+     "id": 2273,
+     "text": "90",
+     "loss_mask": 1
+    },
+    {
+     "pos": 101,
+     "id": 32765,
+     "text": "<|python_end|>",
+     "loss_mask": 1
+    },
+    {
+     "pos": 102,
+     "id": 32766,
+     "text": "<|output_start|>",
+     "loss_mask": 0
+    },
+    {
+     "pos": 103,
+     "id": 1026,
+     "text": "30",
+     "loss_mask": 0
+    },
+    {
+     "pos": 104,
+     "id": 32767,
+     "text": "<|output_end|>",
+     "loss_mask": 0
+    },
+    {
+     "pos": 105,
+     "id": 1026,
+     "text": "30",
+     "loss_mask": 1
+    },
+    {
+     "pos": 106,
+     "id": 10,
+     "text": "\n",
+     "loss_mask": 1
+    },
+    {
+     "pos": 107,
+     "id": 6015,
+     "text": "Since",
+     "loss_mask": 1
+    },
+    {
+     "pos": 108,
+     "id": 262,
+     "text": " the",
+     "loss_mask": 1
+    },
+    {
+     "pos": 109,
+     "id": 3583,
+     "text": " difference",
+     "loss_mask": 1
+    },
+    {
+     "pos": 110,
+     "id": 1145,
+     "text": " between",
+     "loss_mask": 1
+    }
+   ],
+   "decoded_window": "120-$90 = $<|python_start|>120-90<|python_end|><|output_start|>30<|output_end|>30\nSince the difference between"
+  },
+  {
+   "row": 3,
+   "tokens": [
+    {
+     "pos": 138,
+     "id": 853,
+     "text": "12",
+     "loss_mask": 1
+    },
+    {
+     "pos": 139,
+     "id": 1869,
+     "text": " /",
+     "loss_mask": 1
+    },
+    {
+     "pos": 140,
+     "id": 32,
+     "text": " ",
+     "loss_mask": 1
+    },
+    {
+     "pos": 141,
+     "id": 50,
+     "text": "2",
+     "loss_mask": 1
+    },
+    {
+     "pos": 142,
+     "id": 4391,
+     "text": " =",
+     "loss_mask": 1
+    },
+    {
+     "pos": 143,
+     "id": 32,
+     "text": " ",
+     "loss_mask": 1
+    },
+    {
+     "pos": 144,
+     "id": 32764,
+     "text": "<|python_start|>",
+     "loss_mask": 1
+    },
+    {
+     "pos": 145,
+     "id": 853,
+     "text": "12",
+     "loss_mask": 1
+    },
+    {
+     "pos": 146,
+     "id": 47,
+     "text": "/",
+     "loss_mask": 1
+    },
+    {
+     "pos": 147,
+     "id": 50,
+     "text": "2",
+     "loss_mask": 1
+    },
+    {
+     "pos": 148,
+     "id": 32765,
+     "text": "<|python_end|>",
+     "loss_mask": 1
+    },
+    {
+     "pos": 149,
+     "id": 32766,
+     "text": "<|output_start|>",
+     "loss_mask": 0
+    },
+    {
+     "pos": 150,
+     "id": 54,
+     "text": "6",
+     "loss_mask": 0
+    },
+    {
+     "pos": 151,
+     "id": 32767,
+     "text": "<|output_end|>",
+     "loss_mask": 0
+    },
+    {
+     "pos": 152,
+     "id": 54,
+     "text": "6",
+     "loss_mask": 1
+    },
+    {
+     "pos": 153,
+     "id": 1678,
+     "text": " mar",
+     "loss_mask": 1
+    },
+    {
+     "pos": 154,
+     "id": 7120,
+     "text": "bles",
+     "loss_mask": 1
+    },
+    {
+     "pos": 155,
+     "id": 8348,
+     "text": " Carl",
+     "loss_mask": 1
+    },
+    {
+     "pos": 156,
+     "id": 1634,
+     "text": " didn",
+     "loss_mask": 1
+    },
+    {
+     "pos": 157,
+     "id": 744,
+     "text": "'t",
+     "loss_mask": 1
+    }
+   ],
+   "decoded_window": "12 / 2 = <|python_start|>12/2<|python_end|><|output_start|>6<|output_end|>6 marbles Carl didn't"
+  },
+  {
+   "row": 4,
+   "tokens": [
+    {
+     "pos": 264,
+     "id": 639,
+     "text": " -",
+     "loss_mask": 1
+    },
+    {
+     "pos": 265,
+     "id": 32,
+     "text": " ",
+     "loss_mask": 1
+    },
+    {
+     "pos": 266,
+     "id": 452,
+     "text": "20",
+     "loss_mask": 1
+    },
+    {
+     "pos": 267,
+     "id": 1934,
+     "text": " minutes",
+     "loss_mask": 1
+    },
+    {
+     "pos": 268,
+     "id": 4391,
+     "text": " =",
+     "loss_mask": 1
+    },
+    {
+     "pos": 269,
+     "id": 32,
+     "text": " ",
+     "loss_mask": 1
+    },
+    {
+     "pos": 270,
+     "id": 32764,
+     "text": "<|python_start|>",
+     "loss_mask": 1
+    },
+    {
+     "pos": 271,
+     "id": 452,
+     "text": "20",
+     "loss_mask": 1
+    },
+    {
+     "pos": 272,
+     "id": 45,
+     "text": "-",
+     "loss_mask": 1
+    },
+    {
+     "pos": 273,
+     "id": 646,
+     "text": "10",
+     "loss_mask": 1
+    },
+    {
+     "pos": 274,
+     "id": 32765,
+     "text": "<|python_end|>",
+     "loss_mask": 1
+    },
+    {
+     "pos": 275,
+     "id": 32766,
+     "text": "<|output_start|>",
+     "loss_mask": 0
+    },
+    {
+     "pos": 276,
+     "id": 646,
+     "text": "10",
+     "loss_mask": 0
+    },
+    {
+     "pos": 277,
+     "id": 32767,
+     "text": "<|output_end|>",
+     "loss_mask": 0
+    },
+    {
+     "pos": 278,
+     "id": 646,
+     "text": "10",
+     "loss_mask": 1
+    },
+    {
+     "pos": 279,
+     "id": 1934,
+     "text": " minutes",
+     "loss_mask": 1
+    },
+    {
+     "pos": 280,
+     "id": 10,
+     "text": "\n",
+     "loss_mask": 1
+    },
+    {
+     "pos": 281,
+     "id": 35,
+     "text": "#",
+     "loss_mask": 1
+    },
+    {
+     "pos": 282,
+     "id": 35,
+     "text": "#",
+     "loss_mask": 1
+    },
+    {
+     "pos": 283,
+     "id": 35,
+     "text": "#",
+     "loss_mask": 1
+    }
+   ],
+   "decoded_window": " - 20 minutes = <|python_start|>20-10<|python_end|><|output_start|>10<|output_end|>10 minutes\n###"
+  }
+ ]
+}

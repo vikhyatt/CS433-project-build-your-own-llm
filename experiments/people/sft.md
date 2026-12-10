@@ -691,6 +691,14 @@ script `scripts/arith_tool_diagnostics.py`. The analysis covers nine 768-step ru
 - Tool-call supervision comes only from GSM8K, about 0.061% of supervised tokens.
 - Synthetic arithmetic training data is forbidden (README §8.3, "templated arithmetic"), so no such data was
   created. Awaiting independent scientific review.
+- **Phase B′ (2026-12-10, CPU only).** The handout §7 (p. 11) fixed-file list does not include `scripts/chat_sft.py`, so
+  loss weighting is allowed. The native-loader audit finds no masking, ID or format bug. At the decision point
+  (`" = "` followed by a bare space) the model writes digits, which is what MetaMathQA and SmolTalk teach about
+  50× more often than GSM8K calls.
+- Implemented: optional `--tool-call-weight` (`nanochat/sft_weights.py`). It is normalized by the supervised-token
+  count, the default path is unchanged, and it breaks six guard tests that pin `chat_sft.py`.
+- amoussi's PT12-W4/W16 (4×/16× on `<|python_start|>`) left Arithmetic tool calls at 0/200, so the preregistered
+  5× run is expected to give the "stays near zero" outcome. Waiting for the user's decision; no GPU job submitted.
 
 ### Missing evidence and discrepancies
 
