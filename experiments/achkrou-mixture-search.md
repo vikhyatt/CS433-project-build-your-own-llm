@@ -283,3 +283,28 @@ signals are negative: do not cut MetaMath, and do not move SmolTalk share far fr
 sweeps are unlikely to produce a credible gain beyond about 1.5pp of order noise. A better use of compute is
 replicates, which would turn any future claim into a mean ± SD comparison, or levers outside the mixture, such as the
 parent pretraining lineage behind the 33.75 team best, or new eligible data that expands the limit-1 pools.
+
+## Campaign 2 (branch `sft/mixture-optimization-achkrou`, from 13a2b59), 2026-12-10
+
+New evidence since the first campaign, from amoussi's `origin/pretraining/pt08-depth-anneal` (personal exploration,
+unreviewed, on a different pretraining base):
+- Two identical SFT runs scored 34.36 and 31.57.
+- Removing MetaMathQA cost about 10pp; this was replicated four times.
+- The model never opens the calculator on Arithmetic (0/200), but scores 179/200 when the call is forced.
+- No SFT-side lever changed this. The largest gain came from pretraining (F1 base, mean 36.44).
+
+Supervised-token analysis of the control proof:
+- SmolTalk supplies 60.4% of supervised tokens versus 57.2% of positions. 78.6% of its positions are supervised.
+- Magicoder supplies 3.06% of supervised tokens versus 4.51% of positions, because only 50.5% of its positions are
+  supervised (long prompts).
+- TinyGSM and MetaMath each have 71% of their positions supervised.
+
+8331 investigation: under the 8331 weights, the estimated pool is 286.6M target positions, against 394.0M needed (the
+control's pool is 574.0M). The coverage violation is a genuine capacity failure, not an identity-accounting bug. The
+control self-test reproduces vagrawal's recorded per-source unique rows exactly.
+
+Screening batch 4 (`-a02`, job 5260711, commit ae31a52): tiny085-smol095, tiny090 and mag070 all PASS; the shares are in
+its [review](records/20261210-achkrou-mixture-screen-04-a02/review.md). `-a01` (job 5260710) failed at storage
+preflight because the publisher had exited.
+
+GPU training is awaiting user authorization, because the six-run allowance of campaign 1 is used up.

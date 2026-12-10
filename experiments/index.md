@@ -60,6 +60,8 @@ The 2026-12-10 search log is in [achkrou-mixture-search.md](achkrou-mixture-sear
 | 2026-12-10 | [`20261210-achkrou-mixture-screen-03-a01`](records/20261210-achkrou-mixture-screen-03-a01/review.md) | 5259850 | `b74a03b` | `achkrou-mixture-screen-03-v1.json` | Mixture screening batch 3 | completed (validation only) | — | 41 |
 | 2026-12-10 | [`20261210-achkrou-mixture-ordertiny-a01`](records/20261210-achkrou-mixture-ordertiny-a01/review.md) | 5259871 | `6ed477c` | `achkrou-mixture-order-tiny0999-v1.json` | Order replicate 2 of control mixture (`tinygsm_full` 0.999) | completed: SFT + full-638 evaluation | **30.6444%** (29/36/143/11) | 140 |
 | 2026-12-10 | [`20261210-achkrou-mixture-t080s090-a01`](records/20261210-achkrou-mixture-t080s090-a01/review.md) | 5259962 | `9f4c395` | `achkrou-mixture-tiny080-smol090-v1.json` | H5 `tinygsm_full` 0.8 + `smoltalk_full` 0.9 | completed: SFT + full-638 evaluation | **30.5341%** (30/43/125/14) | 140 |
+| 2026-12-10 | `20261210-achkrou-mixture-screen-04-a01` | 5260710 | `ae31a52` | `achkrou-mixture-screen-04-v1.json` (`sft/mixture-optimization-achkrou`) | screening batch 4 | failed in 15 s: stale home-quota snapshot (publisher exited); no recorder run | — | n/a |
+| 2026-12-10 | [`20261210-achkrou-mixture-screen-04-a02`](records/20261210-achkrou-mixture-screen-04-a02/review.md) | 5260711 | `ae31a52` | `achkrou-mixture-screen-04-v1.json` (`sft/mixture-optimization-achkrou`) | Screening batch 4: tiny085-smol095, tiny090, mag070 (no training) | completed (validation only); all 3 PASS | — | 40 |
 
 
 **Code-cap scheduling recovery:** [receipt](launches/20261208-codecap-scheduler-recovery.json).

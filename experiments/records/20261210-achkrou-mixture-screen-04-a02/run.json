@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "id": "20261210-achkrou-mixture-screen-04-a02",
+  "recipe": {
+    "version": 1,
+    "owner": "achkrou",
+    "track": "sft",
+    "control": "20261203-vagrawal-coverage768-01-sft-a01",
+    "hypothesis": "Stage A screening only (no training): native CPU replay of the unchanged SFT packer decides which six-source mixtures can sustain 768 updates under the per-row presentation limits, and records realized occupied-position shares. Includes validator self-tests against the recorded control and smoltalk0.9 proofs and known-invalid fixtures.",
+    "changes": [
+      "No policy training or evaluation.",
+      "Screens configs/screens/20261210-achkrou-mixture-screen-04.json with CUDA hidden.",
+      "Inputs are the control's hash-pinned SFT sources and tokenizer."
+    ],
+    "selection_rule": "A candidate is eligible for GPU training only with status PASS in its own proof file; the stage fails if any declared self-test expectation is unmet.",
+    "inputs": [
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/data/sft",
+        "destination": "data/sft",
+        "sha256": "d9c362e6971b3e25e731a55735984550941b73bd15fa0584039394f8f552b999",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/tokenizer",
+        "destination": "tokenizer",
+        "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      }
+    ],
+    "stages": [
+      {
+        "name": "screen",
+        "module": "scripts.sft_mixture_screen",
+        "distributed": false,
+        "args": [
+          "screen",
+          "--run-dir={run_dir}",
+          "--candidates=configs/screens/20261210-achkrou-mixture-screen-04.json",
+          "--workers=8"
+        ]
+      }
+    ]
+  },
+  "commands": [
+    {
+      "name": "screen",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.sft_mixture_screen",
+        "screen",
+        "--run-dir=/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-mixture-screen-04-a02",
+        "--candidates=configs/screens/20261210-achkrou-mixture-screen-04.json",
+        "--workers=8"
+      ]
+    }
+  ],
+  "commit": "ae31a52457c1f8ca86261c4e2e33982aec0e3a2c",
+  "started_at": "2026-12-10T08:26:59+00:00",
+  "status": "executed",
+  "python": "3.10.21 (main, Sep 29 2026, 14:59:52) [Clang 22.1.3 ]",
+  "executable": "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+  "platform": "Linux-5.14.0-427.42.1.el9_4.x86_64-x86_64-with-glibc2.34",
+  "host": "kl008",
+  "nproc": 1,
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0",
+    "CUDA_VISIBLE_DEVICES": "",
+    "WANDB_MODE": "online",
+    "WANDB_RUN_GROUP": "20261210-achkrou-mixture-screen-04-a02",
+    "WANDB_DIR": "/home/achkrou/cs433-llm/telemetry/20261210-achkrou-mixture-screen-04-a02",
+    "SLURM_JOB_ID": "5260711",
+    "SLURM_JOB_NODELIST": "kl008",
+    "SLURM_JOB_ACCOUNT": "cs-433",
+    "SLURM_JOB_PARTITION": "l40s",
+    "SLURM_CPUS_PER_TASK": "8",
+    "SLURM_JOB_QOS": "academic",
+    "PYTHONUNBUFFERED": "1",
+    "HF_HOME": "/scratch/achkrou/cs433-llm/cache/huggingface",
+    "UV_CACHE_DIR": "/scratch/achkrou/cs433-llm/cache/uv",
+    "UV_PROJECT_ENVIRONMENT": "/home/achkrou/CS433-project-build-your-own-llm/.venv",
+    "KUMA_HOME_ROOT": "/home/achkrou/cs433-llm",
+    "KUMA_RUN_ROOT": "/scratch/achkrou/cs433-llm",
+    "KUMA_ARCHIVE_ROOT": "/scratch/achkrou/cs433-llm/archives",
+    "KUMA_ARCHIVE_POLICY": "scratch",
+    "KUMA_QUOTA_SNAPSHOT": "/home/achkrou/cs433-llm/storage/home-quota.json",
+    "TORCHINDUCTOR_CACHE_DIR": "/scratch/achkrou/cs433-llm/cache/torchinductor",
+    "TRITON_CACHE_DIR": "/scratch/achkrou/cs433-llm/cache/triton",
+    "CUDA_CACHE_PATH": "/scratch/achkrou/cs433-llm/cache/cuda",
+    "XDG_CACHE_HOME": "/scratch/achkrou/cs433-llm/cache/xdg",
+    "WANDB_CACHE_DIR": "/scratch/achkrou/cs433-llm/cache/wandb",
+    "WANDB_DATA_DIR": "/scratch/achkrou/cs433-llm/cache/wandb-data",
+    "TMPDIR": "/scratch/achkrou/cs433-llm/tmp",
+    "UV_LINK_MODE": "copy"
+  },
+  "base_dir": "/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-mixture-screen-04-a02/base",
+  "stages": [
+    {
+      "name": "screen",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.sft_mixture_screen",
+        "screen",
+        "--run-dir=/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-mixture-screen-04-a02",
+        "--candidates=configs/screens/20261210-achkrou-mixture-screen-04.json",
+        "--workers=8"
+      ],
+      "started_at": "2026-12-10T08:27:48+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-10T08:37:52+00:00",
+      "seconds": 603.7190486406907
+    }
+  ],
+  "finished_at": "2026-12-10T08:37:52+00:00"
+}
