@@ -259,18 +259,7 @@ def flags(args):
     return result
 
 
-def parse_extra(pairs):
-    """Explicitly declared extra chat_sft flags (key=value), e.g. tool-call-weight=5.0. None/empty = no extras."""
-    extra = {}
-    for pair in pairs or []:
-        key, sep, value = pair.partition("=")
-        if not sep or not key or key in FIXED_SFT or key in {"mixture", "output-tag", "run"} or key in extra:
-            raise ValueError(f"Invalid declared extra SFT flag: {pair!r}")
-        extra[key] = value
-    return extra
-
-
-def check_recipe(run, mixture, steps, sft_extra=None):
+def check_recipe(run, mixture, steps):
     recipe = read(run / "recipe.json")
     modules = [s["module"] for s in recipe["stages"]]
     if modules.count("scripts.chat_sft") != 1 or modules.count("scripts.evaluate") != 1:
@@ -281,7 +270,7 @@ def check_recipe(run, mixture, steps, sft_extra=None):
     if admit > modules.index("scripts.chat_sft"):
         raise ValueError("Admission must precede SFT")
     sft = flags(recipe["stages"][modules.index("scripts.chat_sft")]["args"])
-    expected = {**FIXED_SFT, "mixture": mixture, "num-iterations": str(steps), **(sft_extra or {})}
+    expected = {**FIXED_SFT, "mixture": mixture, "num-iterations": str(steps)}
     extra = set(sft) - set(expected) - {"output-tag", "run"}
     if extra or any(sft.get(k) != v for k, v in expected.items()):
         raise ValueError(f"SFT flags differ from the fixed control configuration: {sorted(extra)} / "
@@ -302,8 +291,7 @@ def admit(args):
     parse_mixture(args.mixture)
     if proof["loader_config"] != LOADER_CONFIG or proof["limits"] != LIMITS:
         raise ValueError("Loader configuration or coverage limits differ from the proof")
-    sft_extra = parse_extra(args.sft_extra)
-    check_recipe(run, args.mixture, args.steps, sft_extra)
+    check_recipe(run, args.mixture, args.steps)
     current = identity()
     if current != proof["identity"]:
         diff = [k for k in current if current[k] != proof["identity"].get(k)]
@@ -320,8 +308,6 @@ def admit(args):
                                                   "recipe fixed SFT flags + official evaluation",
                                                   "code/data/tokenizer identity", "native prefix replay",
                                                   "independent accounting/coverage re-derivation"]}}
-    if sft_extra:  # recorded only when declared, so default admissions write the same record as before
-        admitted["admission"]["declared_sft_extra"] = sft_extra
     write(run / "metrics/mixture_packing.json", admitted)
     print("PASS: pinned proof admitted for", args.mixture, flush=True)
     for name, s in proof["sources"].items():
@@ -335,7 +321,7 @@ def check(args):
         raise ValueError("Admitted proof missing or does not match")
     meta = read(run / "base/chatsft_checkpoints" / run.name / f"meta_{args.steps:06d}.json")
     config = meta["user_config"]
-    for key, value in {**FIXED_SFT, "mixture": args.mixture, **parse_extra(args.sft_extra)}.items():
+    for key, value in {**FIXED_SFT, "mixture": args.mixture}.items():
         actual = config.get(key.replace("-", "_"))
         if str(actual) != value and not (isinstance(actual, (int, float)) and float(actual) == float(value)):
             raise ValueError(f"Final checkpoint metadata {key}={actual!r}, expected {value}")
@@ -356,8 +342,6 @@ def main():
         p.add_argument("--run-dir", required=True)
         p.add_argument("--mixture", required=True)
         p.add_argument("--steps", type=int, default=STEPS)
-        p.add_argument("--sft-extra", action="append", default=None,
-                       help="explicitly declared extra chat_sft flag key=value (repeatable); default: none")
         if name == "admit":
             p.add_argument("--proof", required=True)
     args = parser.parse_args()
