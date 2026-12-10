@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "steps": 768,
+ "owner": "achkrou",
+ "note": "Batch 5 (campaign 2). Weights are native epoch/prefix weights, not shares.",
+ "candidates": [
+  {
+   "name": "selftest-control",
+   "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1",
+   "expect": "pass",
+   "purpose": "Validator self-test: original control must pass and reproduce its recorded per-source unique consumed rows exactly.",
+   "expect_unique_rows": {
+    "gsm8k_full": 6351,
+    "mbpp_full": 398,
+    "tinygsm_full": 465922,
+    "metamathqa_full": 159963,
+    "magicoder_full": 26116,
+    "smoltalk_full": 315525
+   }
+  },
+  {
+   "name": "selftest-invalid-exhaust",
+   "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:0.3,metamathqa_full:0.3,magicoder_full:0.3,smoltalk_full:0.3",
+   "expect": "fail",
+   "purpose": "Validator self-test: a pool far below 768 updates must fail (exhaustion or limit-1 repeat)."
+  },
+  {
+   "name": "tiny085-smol0949",
+   "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:0.85,metamathqa_full:1,magicoder_full:1,smoltalk_full:0.949",
+   "purpose": "Order variant of tiny085-smol095 (shares within ~0.03pp, different native shuffle) for a two-run mean."
+  },
+  {
+   "name": "gsm1",
+   "mixture": "gsm8k_full:1,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1",
+   "purpose": "GSM8K is the only source with calculator calls; halving its presentations tests whether that dose matters for GSM8K/Arithmetic."
+  },
+  {
+   "name": "tiny095-smol095",
+   "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:0.95,metamathqa_full:1,magicoder_full:1,smoltalk_full:0.95",
+   "purpose": "Near-control: curated sources (MetaMath/Magicoder/GSM8K/MBPP) gain ~5% relative share at constant TinyGSM:SmolTalk ratio."
+  }
+ ]
+}
