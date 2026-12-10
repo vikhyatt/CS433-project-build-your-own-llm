@@ -92,3 +92,19 @@ Predeclared order: (1) tiny070; (2) order-smol0999 noise calibration regardless 
   Arms moving TinyGSM in either direction (+: 28.77, 29.39; -: 28.66) all scored below control. Either the
   control is near an optimum or it is a favourable draw under large order noise.
 - Next: predeclared noise calibration order-smol0999.
+
+## Experiment 2: order-smol0999 (noise calibration, predeclared)
+
+- Job 5259102, `20261210-achkrou-mixture-order0999-a01`, commit 82cadbf, recipe
+  `configs/experiments/achkrou-mixture-order-smol0999-v1.json`; all stages executed. Archive
+  `/scratch/achkrou/cs433-llm/archives/20261210-achkrou-mixture-order0999-a01` verified (140 files).
+  Step-768 model SHA256 13d9e997ec1f1d4bdb447bf6f71cffe778108bc01242319741a862677346627f.
+- Shares within 0.03pp of control (TinyGSM 28.674, MetaMath 9.199, Magicoder 4.518, SmolTalk 57.151) with a
+  different native shuffle order. Total 2.4116e18 FLOPs.
+- **Score 32.1707%**: Arithmetic 27/200, GSM8K 46/147, PythonMath 148/200 (74.0), MBPP 9/91.
+  +0.02pp vs control, -1.58pp vs best observed.
+- Observation: order alone moved PythonMath by +14/200 and MBPP by -4/91; the overall score barely moved in
+  this one pair. Interpretation: subset-level differences of several points between single runs are not
+  attributable to mixture. tiny070's -3.5pp overall exceeds this pair's overall difference, but one pair does
+  not estimate the overall variance.
+- Next: tiny070-smol080 (H3), constant chat share.
