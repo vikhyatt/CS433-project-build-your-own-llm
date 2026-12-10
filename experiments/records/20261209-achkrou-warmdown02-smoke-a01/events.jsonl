@@ -1,0 +1,4 @@
+{"time": "2026-12-09T20:11:36+00:00", "event": "started"}
+{"time": "2026-12-09T20:12:11+00:00", "event": "stage_started", "name": "smoke", "argv": ["/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python", "-m", "scripts.kuma_smoke"]}
+{"time": "2026-12-09T20:15:51+00:00", "event": "stage_finished", "name": "smoke", "argv": ["/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python", "-m", "scripts.kuma_smoke"], "started_at": "2026-12-09T20:12:11+00:00", "exit_code": 0, "finished_at": "2026-12-09T20:15:51+00:00", "seconds": 220.04333472298458}
+{"time": "2026-12-09T20:15:51+00:00", "event": "finished", "status": "executed"}

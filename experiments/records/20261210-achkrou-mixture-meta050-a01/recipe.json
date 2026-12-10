@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "owner": "achkrou",
+  "track": "sft",
+  "control": "20261203-vagrawal-coverage768-01-sft-a01",
+  "selection_rule": "Preselect final checkpoint 768. Evaluate all 638 official validation problems and compare the equal-weight four-subset mean to 32.154762%.",
+  "hypothesis": "H4: MetaMath share is mildly harmful at the control level (all three arms that raised it scored below control). Halving the MetaMath weight lowers its realized share 9.19->4.82% while every other source scales up proportionally (~+4.9% relative), so relative balance among the remaining sources is preserved.",
+  "changes": [
+    "SFT mixture only: gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:0.5,magicoder_full:1,smoltalk_full:1 (control gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1).",
+    "Realized occupied-position shares from the pinned Stage A proof: gsm8k_full 0.456%, magicoder_full 4.709%, mbpp_full 0.026%, metamathqa_full 4.823%, smoltalk_full 59.967%, tinygsm_full 30.019%.",
+    "Parent checkpoint, optimizer loading, architecture, LRs/schedule, batch, context, 768 steps and official evaluation unchanged.",
+    "Packing admission: hash-pinned Stage A proof checked against code/data/tokenizer identity, recipe flags and a fresh native prefix replay.",
+    "Prediction: Score at or above control (32.15%), with GSM8K and Arithmetic not falling by more than evaluation noise; a drop >2pp falsifies H4."
+  ],
+  "inputs": [
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/data/sft",
+      "destination": "data/sft",
+      "sha256": "d9c362e6971b3e25e731a55735984550941b73bd15fa0584039394f8f552b999",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/tokenizer",
+      "destination": "tokenizer",
+      "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-webmathcode-01-data-a02/base/base_checkpoints/20261201-vagrawal-webmathcode-01-data-a02/model_005176.pt",
+      "destination": "base_checkpoints/20261201-vagrawal-webmathcode-01-data-a02/model_005176.pt",
+      "sha256": "ab6064868abedc1aeb30fb59081d1e752c86d1063b94f58d718487a047f064ca",
+      "producer_run": "20261201-vagrawal-webmathcode-01-data-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-webmathcode-01-data-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-webmathcode-01-data-a02/base/base_checkpoints/20261201-vagrawal-webmathcode-01-data-a02/meta_005176.json",
+      "destination": "base_checkpoints/20261201-vagrawal-webmathcode-01-data-a02/meta_005176.json",
+      "sha256": "8614801abec61ea36d4b66ad97392c2a2502f67fe72d5a17435ff64f23e0e018",
+      "producer_run": "20261201-vagrawal-webmathcode-01-data-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-webmathcode-01-data-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-webmathcode-01-data-a02/base/base_checkpoints/20261201-vagrawal-webmathcode-01-data-a02/optim_005176_rank0.pt",
+      "destination": "base_checkpoints/20261201-vagrawal-webmathcode-01-data-a02/optim_005176_rank0.pt",
+      "sha256": "6d6d4ba1c3297af5dabbd9828126205a6ba2818c75d4c24267ad27a50499977d",
+      "producer_run": "20261201-vagrawal-webmathcode-01-data-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-webmathcode-01-data-a02"
+    },
+    {
+      "source": "/scratch/achkrou/cs433-llm/archives/20261210-achkrou-mixture-screen-02-a01/metrics/screen/meta050.json",
+      "destination": "audit/screen/meta050.json",
+      "sha256": "50a5b17ebbeed087d60c5964e8296ea7a1519391e0e1f8cb833f6c31f9a2d087",
+      "producer_run": "20261210-achkrou-mixture-screen-02-a01",
+      "uri": "file:///scratch/achkrou/cs433-llm/archives/20261210-achkrou-mixture-screen-02-a01"
+    }
+  ],
+  "stages": [
+    {
+      "name": "budget",
+      "module": "scripts.experiment_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261201-sftscale-768.json"
+      ]
+    },
+    {
+      "name": "budget-detail",
+      "module": "scripts.plan_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261201-sftscale-768.json"
+      ]
+    },
+    {
+      "name": "flops",
+      "module": "scripts.check_flops",
+      "distributed": false,
+      "args": [
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "packing-admission",
+      "module": "scripts.sft_mixture_screen",
+      "distributed": false,
+      "args": [
+        "admit",
+        "--run-dir={run_dir}",
+        "--proof={base_dir}/audit/screen/meta050.json",
+        "--mixture=gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:0.5,magicoder_full:1,smoltalk_full:1",
+        "--steps=768"
+      ]
+    },
+    {
+      "name": "sft",
+      "module": "scripts.chat_sft",
+      "distributed": true,
+      "args": [
+        "--source=base",
+        "--model-tag=20261201-vagrawal-webmathcode-01-data-a02",
+        "--model-step=5176",
+        "--output-tag={run_id}",
+        "--load-optimizer=1",
+        "--mixture=gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:0.5,magicoder_full:1,smoltalk_full:1",
+        "--num-iterations=768",
+        "--max-seq-len=1024",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--init-lr-frac=0.8",
+        "--warmup-ratio=0.0",
+        "--warmdown-ratio=0.5",
+        "--final-lr-frac=0.0",
+        "--eval-every=200",
+        "--eval-tokens=5242880",
+        "--val-every=0",
+        "--val-max-problems=400",
+        "--val-suite=data/val",
+        "--save-every=25",
+        "--device-type=cuda",
+        "--run={run_id}-sft"
+      ]
+    },
+    {
+      "name": "evaluate",
+      "module": "scripts.evaluate",
+      "distributed": false,
+      "args": [
+        "--model=sft:{run_id}",
+        "--suite=data/val",
+        "--families=math,code",
+        "--max-problems=-1",
+        "--batch-size=256",
+        "--data-flops=0",
+        "--device-type=cuda",
+        "--output={run_dir}/metrics/final.json",
+        "--save-outputs={run_dir}/metrics/final_outputs.jsonl"
+      ]
+    },
+    {
+      "name": "execution-audit",
+      "module": "scripts.sft_mixture_screen",
+      "distributed": false,
+      "args": [
+        "check",
+        "--run-dir={run_dir}",
+        "--mixture=gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:0.5,magicoder_full:1,smoltalk_full:1",
+        "--steps=768"
+      ]
+    }
+  ]
+}

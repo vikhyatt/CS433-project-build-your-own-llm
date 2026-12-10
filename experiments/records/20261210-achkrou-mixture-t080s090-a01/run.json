@@ -1,0 +1,449 @@
+{
+  "version": 1,
+  "id": "20261210-achkrou-mixture-t080s090-a01",
+  "recipe": {
+    "version": 1,
+    "owner": "achkrou",
+    "track": "sft",
+    "control": "20261203-vagrawal-coverage768-01-sft-a01",
+    "selection_rule": "Preselect final checkpoint 768. Evaluate all 638 official validation problems and compare the equal-weight four-subset mean to 32.154762%.",
+    "hypothesis": "H5: chat share near the control level (~57-58%) is the sensitive axis; arms that moved SmolTalk share away from it (50.2, 53.1, 54.6, 60.0, 62.6%) all scored 27.3-31.2%, while the one constant-chat arm (tiny070-smol080) matched the control-mixture replicate mean. At chat 58.13%, a milder TinyGSM->MetaMath/Magicoder/GSM8K/MBPP reallocation (TinyGSM 25.87, MetaMath 10.39, Magicoder 5.09) is predicted neutral-to-positive.",
+    "changes": [
+      "SFT mixture only: gsm8k_full:2,mbpp_full:2,tinygsm_full:0.8,metamathqa_full:1,magicoder_full:1,smoltalk_full:0.9 (control gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1).",
+      "Realized occupied-position shares from the pinned Stage A proof: gsm8k_full 0.495%, magicoder_full 5.090%, mbpp_full 0.028%, metamathqa_full 10.390%, smoltalk_full 58.126%, tinygsm_full 25.871%.",
+      "Parent checkpoint, optimizer loading, architecture, LRs/schedule, batch, context, 768 steps and official evaluation unchanged.",
+      "Packing admission: hash-pinned Stage A proof checked against code/data/tokenizer identity, recipe flags and a fresh native prefix replay.",
+      "Prediction: Score within the control-mixture replicate range (30.64-32.17) or above; below 29.8 (one replicate SD under the lowest replicate) contradicts H5."
+    ],
+    "inputs": [
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/data/sft",
+        "destination": "data/sft",
+        "sha256": "d9c362e6971b3e25e731a55735984550941b73bd15fa0584039394f8f552b999",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/tokenizer",
+        "destination": "tokenizer",
+        "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-webmathcode-01-data-a02/base/base_checkpoints/20261201-vagrawal-webmathcode-01-data-a02/model_005176.pt",
+        "destination": "base_checkpoints/20261201-vagrawal-webmathcode-01-data-a02/model_005176.pt",
+        "sha256": "ab6064868abedc1aeb30fb59081d1e752c86d1063b94f58d718487a047f064ca",
+        "producer_run": "20261201-vagrawal-webmathcode-01-data-a02",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-webmathcode-01-data-a02"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-webmathcode-01-data-a02/base/base_checkpoints/20261201-vagrawal-webmathcode-01-data-a02/meta_005176.json",
+        "destination": "base_checkpoints/20261201-vagrawal-webmathcode-01-data-a02/meta_005176.json",
+        "sha256": "8614801abec61ea36d4b66ad97392c2a2502f67fe72d5a17435ff64f23e0e018",
+        "producer_run": "20261201-vagrawal-webmathcode-01-data-a02",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-webmathcode-01-data-a02"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-webmathcode-01-data-a02/base/base_checkpoints/20261201-vagrawal-webmathcode-01-data-a02/optim_005176_rank0.pt",
+        "destination": "base_checkpoints/20261201-vagrawal-webmathcode-01-data-a02/optim_005176_rank0.pt",
+        "sha256": "6d6d4ba1c3297af5dabbd9828126205a6ba2818c75d4c24267ad27a50499977d",
+        "producer_run": "20261201-vagrawal-webmathcode-01-data-a02",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-webmathcode-01-data-a02"
+      },
+      {
+        "source": "/scratch/achkrou/cs433-llm/archives/20261210-achkrou-mixture-screen-03-a01/metrics/screen/tiny080-smol090.json",
+        "destination": "audit/screen/tiny080-smol090.json",
+        "sha256": "f1d2df1499a40ac4a2126f1a7d2324bae604b105cabab7e7412e1f4568683ce8",
+        "producer_run": "20261210-achkrou-mixture-screen-03-a01",
+        "uri": "file:///scratch/achkrou/cs433-llm/archives/20261210-achkrou-mixture-screen-03-a01"
+      }
+    ],
+    "stages": [
+      {
+        "name": "budget",
+        "module": "scripts.experiment_budget",
+        "distributed": false,
+        "args": [
+          "--plan=configs/plans/20261201-sftscale-768.json"
+        ]
+      },
+      {
+        "name": "budget-detail",
+        "module": "scripts.plan_budget",
+        "distributed": false,
+        "args": [
+          "--plan=configs/plans/20261201-sftscale-768.json"
+        ]
+      },
+      {
+        "name": "flops",
+        "module": "scripts.check_flops",
+        "distributed": false,
+        "args": [
+          "--depth=12",
+          "--aspect-ratio=64",
+          "--head-dim=128",
+          "--max-seq-len=1024",
+          "--window-pattern=L"
+        ]
+      },
+      {
+        "name": "packing-admission",
+        "module": "scripts.sft_mixture_screen",
+        "distributed": false,
+        "args": [
+          "admit",
+          "--run-dir={run_dir}",
+          "--proof={base_dir}/audit/screen/tiny080-smol090.json",
+          "--mixture=gsm8k_full:2,mbpp_full:2,tinygsm_full:0.8,metamathqa_full:1,magicoder_full:1,smoltalk_full:0.9",
+          "--steps=768"
+        ]
+      },
+      {
+        "name": "sft",
+        "module": "scripts.chat_sft",
+        "distributed": true,
+        "args": [
+          "--source=base",
+          "--model-tag=20261201-vagrawal-webmathcode-01-data-a02",
+          "--model-step=5176",
+          "--output-tag={run_id}",
+          "--load-optimizer=1",
+          "--mixture=gsm8k_full:2,mbpp_full:2,tinygsm_full:0.8,metamathqa_full:1,magicoder_full:1,smoltalk_full:0.9",
+          "--num-iterations=768",
+          "--max-seq-len=1024",
+          "--batch-size=512",
+          "--device-batch-size=32",
+          "--embedding-lr=0.3",
+          "--unembedding-lr=0.008",
+          "--matrix-lr=0.02",
+          "--init-lr-frac=0.8",
+          "--warmup-ratio=0.0",
+          "--warmdown-ratio=0.5",
+          "--final-lr-frac=0.0",
+          "--eval-every=200",
+          "--eval-tokens=5242880",
+          "--val-every=0",
+          "--val-max-problems=400",
+          "--val-suite=data/val",
+          "--save-every=25",
+          "--device-type=cuda",
+          "--run={run_id}-sft"
+        ]
+      },
+      {
+        "name": "evaluate",
+        "module": "scripts.evaluate",
+        "distributed": false,
+        "args": [
+          "--model=sft:{run_id}",
+          "--suite=data/val",
+          "--families=math,code",
+          "--max-problems=-1",
+          "--batch-size=256",
+          "--data-flops=0",
+          "--device-type=cuda",
+          "--output={run_dir}/metrics/final.json",
+          "--save-outputs={run_dir}/metrics/final_outputs.jsonl"
+        ]
+      },
+      {
+        "name": "execution-audit",
+        "module": "scripts.sft_mixture_screen",
+        "distributed": false,
+        "args": [
+          "check",
+          "--run-dir={run_dir}",
+          "--mixture=gsm8k_full:2,mbpp_full:2,tinygsm_full:0.8,metamathqa_full:1,magicoder_full:1,smoltalk_full:0.9",
+          "--steps=768"
+        ]
+      }
+    ]
+  },
+  "commands": [
+    {
+      "name": "budget",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.experiment_budget",
+        "--plan=configs/plans/20261201-sftscale-768.json"
+      ]
+    },
+    {
+      "name": "budget-detail",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.plan_budget",
+        "--plan=configs/plans/20261201-sftscale-768.json"
+      ]
+    },
+    {
+      "name": "flops",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.check_flops",
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "packing-admission",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.sft_mixture_screen",
+        "admit",
+        "--run-dir=/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-mixture-t080s090-a01",
+        "--proof=/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-mixture-t080s090-a01/base/audit/screen/tiny080-smol090.json",
+        "--mixture=gsm8k_full:2,mbpp_full:2,tinygsm_full:0.8,metamathqa_full:1,magicoder_full:1,smoltalk_full:0.9",
+        "--steps=768"
+      ]
+    },
+    {
+      "name": "sft",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.chat_sft",
+        "--source=base",
+        "--model-tag=20261201-vagrawal-webmathcode-01-data-a02",
+        "--model-step=5176",
+        "--output-tag=20261210-achkrou-mixture-t080s090-a01",
+        "--load-optimizer=1",
+        "--mixture=gsm8k_full:2,mbpp_full:2,tinygsm_full:0.8,metamathqa_full:1,magicoder_full:1,smoltalk_full:0.9",
+        "--num-iterations=768",
+        "--max-seq-len=1024",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--init-lr-frac=0.8",
+        "--warmup-ratio=0.0",
+        "--warmdown-ratio=0.5",
+        "--final-lr-frac=0.0",
+        "--eval-every=200",
+        "--eval-tokens=5242880",
+        "--val-every=0",
+        "--val-max-problems=400",
+        "--val-suite=data/val",
+        "--save-every=25",
+        "--device-type=cuda",
+        "--run=20261210-achkrou-mixture-t080s090-a01-sft"
+      ]
+    },
+    {
+      "name": "evaluate",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.evaluate",
+        "--model=sft:20261210-achkrou-mixture-t080s090-a01",
+        "--suite=data/val",
+        "--families=math,code",
+        "--max-problems=-1",
+        "--batch-size=256",
+        "--data-flops=0",
+        "--device-type=cuda",
+        "--output=/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-mixture-t080s090-a01/metrics/final.json",
+        "--save-outputs=/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-mixture-t080s090-a01/metrics/final_outputs.jsonl"
+      ]
+    },
+    {
+      "name": "execution-audit",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.sft_mixture_screen",
+        "check",
+        "--run-dir=/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-mixture-t080s090-a01",
+        "--mixture=gsm8k_full:2,mbpp_full:2,tinygsm_full:0.8,metamathqa_full:1,magicoder_full:1,smoltalk_full:0.9",
+        "--steps=768"
+      ]
+    }
+  ],
+  "commit": "9f4c395b599be17bd120f3d282c5bdbd1cf878ae",
+  "started_at": "2026-12-10T06:02:38+00:00",
+  "status": "executed",
+  "python": "3.10.21 (main, Sep 29 2026, 14:59:52) [Clang 22.1.3 ]",
+  "executable": "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+  "platform": "Linux-5.14.0-427.42.1.el9_4.x86_64-x86_64-with-glibc2.34",
+  "host": "kl010",
+  "nproc": 1,
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "WANDB_MODE": "online",
+    "WANDB_RUN_GROUP": "20261210-achkrou-mixture-t080s090-a01",
+    "WANDB_DIR": "/home/achkrou/cs433-llm/telemetry/20261210-achkrou-mixture-t080s090-a01",
+    "SLURM_JOB_ID": "5259962",
+    "SLURM_JOB_NODELIST": "kl010",
+    "SLURM_JOB_ACCOUNT": "cs-433",
+    "SLURM_JOB_PARTITION": "l40s",
+    "SLURM_CPUS_PER_TASK": "8",
+    "SLURM_JOB_QOS": "academic",
+    "PYTHONUNBUFFERED": "1",
+    "HF_HOME": "/scratch/achkrou/cs433-llm/cache/huggingface",
+    "UV_CACHE_DIR": "/scratch/achkrou/cs433-llm/cache/uv",
+    "UV_PROJECT_ENVIRONMENT": "/home/achkrou/CS433-project-build-your-own-llm/.venv",
+    "KUMA_HOME_ROOT": "/home/achkrou/cs433-llm",
+    "KUMA_RUN_ROOT": "/scratch/achkrou/cs433-llm",
+    "KUMA_ARCHIVE_ROOT": "/scratch/achkrou/cs433-llm/archives",
+    "KUMA_ARCHIVE_POLICY": "scratch",
+    "KUMA_QUOTA_SNAPSHOT": "/home/achkrou/cs433-llm/storage/home-quota.json",
+    "TORCHINDUCTOR_CACHE_DIR": "/scratch/achkrou/cs433-llm/cache/torchinductor",
+    "TRITON_CACHE_DIR": "/scratch/achkrou/cs433-llm/cache/triton",
+    "CUDA_CACHE_PATH": "/scratch/achkrou/cs433-llm/cache/cuda",
+    "XDG_CACHE_HOME": "/scratch/achkrou/cs433-llm/cache/xdg",
+    "WANDB_CACHE_DIR": "/scratch/achkrou/cs433-llm/cache/wandb",
+    "WANDB_DATA_DIR": "/scratch/achkrou/cs433-llm/cache/wandb-data",
+    "TMPDIR": "/scratch/achkrou/cs433-llm/tmp",
+    "UV_LINK_MODE": "copy"
+  },
+  "base_dir": "/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-mixture-t080s090-a01/base",
+  "stages": [
+    {
+      "name": "budget",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.experiment_budget",
+        "--plan=configs/plans/20261201-sftscale-768.json"
+      ],
+      "started_at": "2026-12-10T06:03:32+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-10T06:03:49+00:00",
+      "seconds": 16.90512349223718
+    },
+    {
+      "name": "budget-detail",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.plan_budget",
+        "--plan=configs/plans/20261201-sftscale-768.json"
+      ],
+      "started_at": "2026-12-10T06:03:49+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-10T06:03:55+00:00",
+      "seconds": 6.8416530238464475
+    },
+    {
+      "name": "flops",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.check_flops",
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ],
+      "started_at": "2026-12-10T06:03:55+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-10T06:04:09+00:00",
+      "seconds": 13.891992748714983
+    },
+    {
+      "name": "packing-admission",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.sft_mixture_screen",
+        "admit",
+        "--run-dir=/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-mixture-t080s090-a01",
+        "--proof=/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-mixture-t080s090-a01/base/audit/screen/tiny080-smol090.json",
+        "--mixture=gsm8k_full:2,mbpp_full:2,tinygsm_full:0.8,metamathqa_full:1,magicoder_full:1,smoltalk_full:0.9",
+        "--steps=768"
+      ],
+      "started_at": "2026-12-10T06:04:09+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-10T06:04:23+00:00",
+      "seconds": 13.507373231928796
+    },
+    {
+      "name": "sft",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.chat_sft",
+        "--source=base",
+        "--model-tag=20261201-vagrawal-webmathcode-01-data-a02",
+        "--model-step=5176",
+        "--output-tag=20261210-achkrou-mixture-t080s090-a01",
+        "--load-optimizer=1",
+        "--mixture=gsm8k_full:2,mbpp_full:2,tinygsm_full:0.8,metamathqa_full:1,magicoder_full:1,smoltalk_full:0.9",
+        "--num-iterations=768",
+        "--max-seq-len=1024",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--init-lr-frac=0.8",
+        "--warmup-ratio=0.0",
+        "--warmdown-ratio=0.5",
+        "--final-lr-frac=0.0",
+        "--eval-every=200",
+        "--eval-tokens=5242880",
+        "--val-every=0",
+        "--val-max-problems=400",
+        "--val-suite=data/val",
+        "--save-every=25",
+        "--device-type=cuda",
+        "--run=20261210-achkrou-mixture-t080s090-a01-sft"
+      ],
+      "started_at": "2026-12-10T06:04:23+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-10T06:49:37+00:00",
+      "seconds": 2713.7175364336
+    },
+    {
+      "name": "evaluate",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.evaluate",
+        "--model=sft:20261210-achkrou-mixture-t080s090-a01",
+        "--suite=data/val",
+        "--families=math,code",
+        "--max-problems=-1",
+        "--batch-size=256",
+        "--data-flops=0",
+        "--device-type=cuda",
+        "--output=/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-mixture-t080s090-a01/metrics/final.json",
+        "--save-outputs=/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-mixture-t080s090-a01/metrics/final_outputs.jsonl"
+      ],
+      "started_at": "2026-12-10T06:49:37+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-10T06:50:30+00:00",
+      "seconds": 53.38631018716842
+    },
+    {
+      "name": "execution-audit",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.sft_mixture_screen",
+        "check",
+        "--run-dir=/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-mixture-t080s090-a01",
+        "--mixture=gsm8k_full:2,mbpp_full:2,tinygsm_full:0.8,metamathqa_full:1,magicoder_full:1,smoltalk_full:0.9",
+        "--steps=768"
+      ],
+      "started_at": "2026-12-10T06:50:30+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-10T06:50:31+00:00",
+      "seconds": 0.7413557432591915
+    }
+  ],
+  "finished_at": "2026-12-10T06:50:31+00:00"
+}

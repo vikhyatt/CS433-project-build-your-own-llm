@@ -1,0 +1,65 @@
+{
+  "steps": 768,
+  "parent": "20261201-vagrawal-webmathcode-01-data-a02",
+  "parent_step": 5176,
+  "expected_cumulative_flops": 2411606962002198528,
+  "selected_checkpoint_sha256": "e52240becd11d7e94e54dda939b1704669528e21d2e6db54d9ca52ba09782450",
+  "coverage": {
+    "gsm8k_full": {
+      "unique_rows": 6574,
+      "presentations": 10265,
+      "repeated_presentations": 3691,
+      "max_presentations": 2,
+      "first_repeat": {
+        "step": 18,
+        "unique_rows_so_far": 220
+      },
+      "limit": 2
+    },
+    "mbpp_full": {
+      "unique_rows": 408,
+      "presentations": 642,
+      "repeated_presentations": 234,
+      "max_presentations": 2,
+      "first_repeat": {
+        "step": 43,
+        "unique_rows_so_far": 27
+      },
+      "limit": 2
+    },
+    "tinygsm_full": {
+      "unique_rows": 494263,
+      "presentations": 494263,
+      "repeated_presentations": 0,
+      "max_presentations": 1,
+      "first_repeat": null,
+      "limit": 1
+    },
+    "metamathqa_full": {
+      "unique_rows": 169673,
+      "presentations": 169673,
+      "repeated_presentations": 0,
+      "max_presentations": 1,
+      "first_repeat": null,
+      "limit": 1
+    },
+    "magicoder_full": {
+      "unique_rows": 27591,
+      "presentations": 27591,
+      "repeated_presentations": 0,
+      "max_presentations": 1,
+      "first_repeat": null,
+      "limit": 1
+    },
+    "smoltalk_full": {
+      "unique_rows": 301037,
+      "presentations": 301037,
+      "repeated_presentations": 0,
+      "max_presentations": 1,
+      "first_repeat": null,
+      "limit": 1
+    }
+  },
+  "review_status": "awaiting independent scientific review",
+  "limits": "Novelty measured by deterministic CPU replay of the exact unchanged loader/inputs; runtime steps/mixture/fingerprints checked. Not an independent GPU scientific review."
+}

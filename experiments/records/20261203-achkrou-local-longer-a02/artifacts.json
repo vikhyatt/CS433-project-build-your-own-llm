@@ -1,0 +1,158 @@
+{
+  "base/base_checkpoints/20261130-vagrawal-baseline-04-baseline-a01/meta_002520.json": {
+    "bytes": 2321,
+    "sha256": "e807fdce64a2e38b58f9d3b29c95cbdef96a06e5fad6a27725253cc22a840afd"
+  },
+  "base/base_checkpoints/20261130-vagrawal-baseline-04-baseline-a01/model_002520.pt": {
+    "bytes": 792761399,
+    "sha256": "dca17515c1d76386d94bbbdf5e80956b55d6e96ce5418cab85f79d1470de6418"
+  },
+  "base/base_checkpoints/20261130-vagrawal-baseline-04-baseline-a01/optim_002520_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "334581f0d4597e97a37da90c83d64058d21161aedefd059caddcfd1dfa442f7c"
+  },
+  "base/chatsft_checkpoints/20261203-achkrou-local-longer-a02/meta_000025.json": {
+    "bytes": 2711,
+    "sha256": "cd60b236f70f2086edc3f8ba54ecc601cb0a626397363f757a0fb2fc034baeb7"
+  },
+  "base/chatsft_checkpoints/20261203-achkrou-local-longer-a02/meta_000050.json": {
+    "bytes": 2712,
+    "sha256": "6ae97d899c0c2fdb19955588205c80ecea0fcbcbef45db00415e0c830358858b"
+  },
+  "base/chatsft_checkpoints/20261203-achkrou-local-longer-a02/meta_000075.json": {
+    "bytes": 2712,
+    "sha256": "f2e1a8848042ce787914a408a051c3056f4e718dc637810031fe20d7cca596ef"
+  },
+  "base/chatsft_checkpoints/20261203-achkrou-local-longer-a02/meta_000100.json": {
+    "bytes": 2714,
+    "sha256": "042ee92333301713c940f094114166834a3d9b7eef9dbb1a9724d1605776b7e4"
+  },
+  "base/chatsft_checkpoints/20261203-achkrou-local-longer-a02/model_000025.pt": {
+    "bytes": 792761399,
+    "sha256": "51740eb5506989df7230056285bc3b53e796575bc3af77bfc8381970e96d8e71"
+  },
+  "base/chatsft_checkpoints/20261203-achkrou-local-longer-a02/model_000050.pt": {
+    "bytes": 792761399,
+    "sha256": "2432245f0c71f64c8063bf7f3c3efa20e85b1dba37a8954fc5ba739d052ebba8"
+  },
+  "base/chatsft_checkpoints/20261203-achkrou-local-longer-a02/model_000075.pt": {
+    "bytes": 792761399,
+    "sha256": "087bfde5db89414caf0654cecce5ba64b37644f619d4260902f02cfdb4d1a84f"
+  },
+  "base/chatsft_checkpoints/20261203-achkrou-local-longer-a02/model_000100.pt": {
+    "bytes": 792761399,
+    "sha256": "55fc7db37949aa061eb79eb476624637bf26906a1f09f51be5c6ebe0cee7816e"
+  },
+  "base/chatsft_checkpoints/20261203-achkrou-local-longer-a02/optim_000025_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "da6683f36b8ac945d6d496e1161f486bb8c1757f550c40fdeb4acf8f5c0257a8"
+  },
+  "base/chatsft_checkpoints/20261203-achkrou-local-longer-a02/optim_000050_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "ae7051c59ff333e29ec2d92728ad56d7fa5e3e2890df864707cb610fd44607b8"
+  },
+  "base/chatsft_checkpoints/20261203-achkrou-local-longer-a02/optim_000075_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "a7b4b9b82f88e4b74404f3cea87865e148e1138250f73cd44c560a15b6f6368c"
+  },
+  "base/chatsft_checkpoints/20261203-achkrou-local-longer-a02/optim_000100_rank0.pt": {
+    "bytes": 1245708288,
+    "sha256": "1be9712f7acc8602732099458973bb47e6fa20e236f2f1de206f3f06ee4dbb08"
+  },
+  "base/data/sft/gsm8k/manifest.json": {
+    "bytes": 1348,
+    "sha256": "4c6350c3414a0f09bcdffa6c0187c4c8551c931fa6c00124417daf2a20bbb495"
+  },
+  "base/data/sft/gsm8k/train.jsonl": {
+    "bytes": 6711072,
+    "sha256": "7ff2337ba0f8be1bf39b094031250468a7850dcf8ca030a04e5e2b53ceb8bf78"
+  },
+  "base/data/sft/gsm8k/val.jsonl": {
+    "bytes": 347860,
+    "sha256": "5f9f9bb4eff05d85dbe396e9be0eb14fa5a0ea9f692297470e28964f4631e340"
+  },
+  "base/data/sft/mbpp/manifest.json": {
+    "bytes": 2848,
+    "sha256": "debfbbfa3fa64d193dbb39dcfca3f42cceb94b958c97c8f67866746b12cb0516"
+  },
+  "base/data/sft/mbpp/train.jsonl": {
+    "bytes": 203494,
+    "sha256": "957ca1bd5c80aba6d56c7d413de8cd86c2ed11bf78cec74676ac80b4112a127f"
+  },
+  "base/data/sft/mbpp/val.jsonl": {
+    "bytes": 11448,
+    "sha256": "7d5b25e80297e5db13fcc717cbdaa2d65b140bdcc8a6bfb44daddca04a715d28"
+  },
+  "base/data/sft/smoltalk/manifest.json": {
+    "bytes": 2896,
+    "sha256": "afd44071ec446a6ee27dc2dad1f605c36cc2ea7691ebdec9e62ca0fe00c05fdb"
+  },
+  "base/data/sft/smoltalk/train.jsonl": {
+    "bytes": 187789398,
+    "sha256": "d2824ac80ab0caf4bc50c25f5de926a49fa6577c2b69d9707285593e77c7c82d"
+  },
+  "base/data/sft/smoltalk/val.jsonl": {
+    "bytes": 2061173,
+    "sha256": "7f84e27eccf6b7fc8cbb8e8d3d02ce03e1eef7c6ecaa5c6a0445f9899a5be94e"
+  },
+  "base/data/sft/tinygsm/manifest.json": {
+    "bytes": 1714,
+    "sha256": "38176769d7fbf1f9989a4c383be94e1ad52089aab6587969a77f2fedd0b4e828"
+  },
+  "base/data/sft/tinygsm/train.jsonl": {
+    "bytes": 17680810,
+    "sha256": "0b1d0a20a7f468488bb5f52a3a31e69f051345ba22d44c2b4dfe8cf6c0d6afcd"
+  },
+  "base/data/sft/tinygsm/val.jsonl": {
+    "bytes": 414671,
+    "sha256": "da46997db666c8cad27fd34419066700950c343d2733186bc30389604fb22e9a"
+  },
+  "base/tokenizer/token_bytes.pt": {
+    "bytes": 132649,
+    "sha256": "39a41bced1efd7f665e37c213136951d540daf04b0300e1387d85881fa85b996"
+  },
+  "base/tokenizer/tokenizer.pkl": {
+    "bytes": 405051,
+    "sha256": "38d623aecdf3741068dc96b41bb5c0bac837d480b99cb2c14268a7b0ce90e459"
+  },
+  "environment.json": {
+    "bytes": 4209,
+    "sha256": "298cce67973f40286cc92a6c006669ae1e4057ebc39afac0951903780751c75a"
+  },
+  "events.jsonl": {
+    "bytes": 7936,
+    "sha256": "6890241b8f2dff95a69923d250b13abd08d6178b449d0f5f142a2366610452a9"
+  },
+  "logs/budget-detail.log": {
+    "bytes": 1277,
+    "sha256": "643388c9b37780695f9a36b4eaf2df1bf66f6e8ede1839df1b218151c823f3ac"
+  },
+  "logs/budget.log": {
+    "bytes": 101,
+    "sha256": "4c6470d53842916d152fea555dd5a75147abd6f548738c413ebf0dd531015cc0"
+  },
+  "logs/flops.log": {
+    "bytes": 231,
+    "sha256": "a004d394cd7b805fd8a830064d3960cb9150d54e58ca2b12286607992d52cb37"
+  },
+  "logs/sft.log": {
+    "bytes": 177176,
+    "sha256": "79f5737df334ea28744884ba4aabd6d6d3fa287cac1e160ddcbd7f41151cb428"
+  },
+  "recipe.json": {
+    "bytes": 6424,
+    "sha256": "cc54417cf63116645233dd820e35b7de9dd165e1fa56e8805a0c0b7f1fefb503"
+  },
+  "run.json": {
+    "bytes": 12727,
+    "sha256": "7d243bb79c1d422f1ef73f1fb8f2f8fa013fecf29fc0876fecea2ad6548fa6ec"
+  },
+  "source.tar": {
+    "bytes": 4577280,
+    "sha256": "9f6213d04e5672fe4d963f22559db872311d231c6b99a15a4a3258f9f2df771d"
+  },
+  "source_hashes.json": {
+    "bytes": 53698,
+    "sha256": "418e9e29d0aec0ebf2381853b37078d084697ac5cb31357b962a7b4fb573d2db"
+  }
+}

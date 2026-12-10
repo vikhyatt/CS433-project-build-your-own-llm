@@ -1,0 +1,562 @@
+{
+  "base/audit/screen/order-tiny0999.json": {
+    "bytes": 9019,
+    "sha256": "a51c61e171a4a90acc4dd0676b3654bad749a382b3c505b90d6f26c45091390c"
+  },
+  "base/base_checkpoints/20261201-vagrawal-webmathcode-01-data-a02/meta_005176.json": {
+    "bytes": 3713,
+    "sha256": "abeca61a7c892030165cd6ceb7fdfe58d698c1a14ffe95ed0d3dbbe842f85e66"
+  },
+  "base/base_checkpoints/20261201-vagrawal-webmathcode-01-data-a02/model_005176.pt": {
+    "bytes": 792761399,
+    "sha256": "5da1a0e89d2b6c7c947e17a4469e91da370e482eccd1719b95f8a1d76c5f88c7"
+  },
+  "base/base_checkpoints/20261201-vagrawal-webmathcode-01-data-a02/optim_005176_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "e9cc347948081efd33bbb94a013d52669d5c4d85c40f65b18a27af94a8e62f4d"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/meta_000025.json": {
+    "bytes": 3522,
+    "sha256": "6d24575f9004970203cae0ecb36b047c8daacab3cb0b5cde511c45793408f2a5"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/meta_000050.json": {
+    "bytes": 3522,
+    "sha256": "3046ea76e553a6f77e1ead51039854619963672c027326fcebc7a4c5fddd73d0"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/meta_000075.json": {
+    "bytes": 3522,
+    "sha256": "73fd4bda7b96e1cf957a6db88e93581e46632f73187231f491f3246d3c18430b"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/meta_000100.json": {
+    "bytes": 3523,
+    "sha256": "883db07c8ae61bcd23b848084d20f5b69f03b2b25b290a12abf5ec2d0e99fb03"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/meta_000125.json": {
+    "bytes": 3522,
+    "sha256": "57bef2eb41c1f50ad869f40878a0309d418486fe158d83a988c7e6e9244fc6fe"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/meta_000150.json": {
+    "bytes": 3524,
+    "sha256": "b3d9adcaa6455d3cb4b43189b7557a9e2cecce45ce673da6b0d0be73edbe7ee6"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/meta_000175.json": {
+    "bytes": 3524,
+    "sha256": "1b64e337b1be313b55dc17a4a2d91362075568f1e3228c82efdd65a3fba430d7"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/meta_000200.json": {
+    "bytes": 3525,
+    "sha256": "2982e9722acc9413f3943739d8e71f06c558ed794ae40fbe57a42342efa73122"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/meta_000225.json": {
+    "bytes": 3524,
+    "sha256": "a027a36a4947fcf8dbb4bcb73b6f5fd400e8a9133091f77cf45ef20d281fc622"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/meta_000250.json": {
+    "bytes": 3524,
+    "sha256": "14f1caa4f22bfddb834a7c1c8efc06ab6d2263c1b55e23553f7ff207716bebd7"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/meta_000275.json": {
+    "bytes": 3526,
+    "sha256": "832c6db231ab495cccedae13529b3586b89a565cf7a2d94d7b46978afaacf013"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/meta_000300.json": {
+    "bytes": 3526,
+    "sha256": "2d799cca3cfdd810a3f3c5257fba71c42f034a9b17346050d0a8094dc00354e4"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/meta_000325.json": {
+    "bytes": 3526,
+    "sha256": "83dadd2ac4c55a1e599e16a786406fee228b7e48233d2058ccd4409f109755ee"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/meta_000350.json": {
+    "bytes": 3524,
+    "sha256": "532b17177ff6def46e6e58b50ca7a7eddc44b11b237d2e594e1233339c3ab888"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/meta_000375.json": {
+    "bytes": 3524,
+    "sha256": "c181274baf7627bdc7697d4359e68fb349d8e8cd26f565c4103c3fa0256421b1"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/meta_000400.json": {
+    "bytes": 3526,
+    "sha256": "a606c00161edbe779845a5e06e4327eca24f140f6d05dd60a9990ced86931cd4"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/meta_000425.json": {
+    "bytes": 3526,
+    "sha256": "dcaf31504a1dfded697f8606b8896a8229d00e7cc37e6677cf3d09fe9fc20ee0"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/meta_000450.json": {
+    "bytes": 3526,
+    "sha256": "6366d7fa5dad16753622e236d49b25c9073371faf62601b9bf887c2a467b9903"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/meta_000475.json": {
+    "bytes": 3525,
+    "sha256": "cd20d29d362b196d8253069612fe07906d97549c41222137b3102e086b7b7fc2"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/meta_000500.json": {
+    "bytes": 3524,
+    "sha256": "1709501fc5d0537c0c0982f73e097ec4db331543022e6e87a5a196d586b6ea57"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/meta_000525.json": {
+    "bytes": 3526,
+    "sha256": "22aba31668ed168c39f3250d1de9137613af787263efe396f6a744019a817ac3"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/meta_000550.json": {
+    "bytes": 3526,
+    "sha256": "7edf7a113a5089a69e8d13ca5933cfc1fe94cdef87b598e6632a89cbf229f1d4"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/meta_000575.json": {
+    "bytes": 3526,
+    "sha256": "a704ce338eebfd1f95bce38d8f1030fab3fcfb735d441bcb6b62bf63ca22e595"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/meta_000600.json": {
+    "bytes": 3525,
+    "sha256": "b595d98a96eace6de01ff70fdf496b1f27fd9dcb911eacf9d2ec0e80aabace0c"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/meta_000625.json": {
+    "bytes": 3523,
+    "sha256": "5a9abf6723ccce24a3e9d6c95506924201e7b1d13af7389270e9440c593f615f"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/meta_000650.json": {
+    "bytes": 3526,
+    "sha256": "0aa84f985e18097d45811d457422f030eee99bcb94f98e3da984d6b317aa4a85"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/meta_000675.json": {
+    "bytes": 3526,
+    "sha256": "b8605caede80ea99d67208799f4ac68c5e4652671987e088cd4387ad5062a893"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/meta_000700.json": {
+    "bytes": 3526,
+    "sha256": "49be9fa7c3bfe707bdca01fcf1acc066a216276132e388db083fdf7b97606e7e"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/meta_000725.json": {
+    "bytes": 3525,
+    "sha256": "581cf8d4dd49e8ce2d053d1452ebb4ccc229af646744475bdd9dde4cedbc2d10"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/meta_000750.json": {
+    "bytes": 3524,
+    "sha256": "37bb4f7b9c1d4fe9ccf4f4d330ec20bdddf6844584acaf7a01ca1277bb32a747"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/meta_000768.json": {
+    "bytes": 3526,
+    "sha256": "e7b8090b1e310595e924d5cc3dcaa745494e369367ca5b257fb1db7a4fa21601"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/model_000025.pt": {
+    "bytes": 792761399,
+    "sha256": "308795036a91ac38c8b8d54c8d314d7b8e176d5b3130b17285345d8e11a8ded8"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/model_000050.pt": {
+    "bytes": 792761399,
+    "sha256": "999ba8dcd6a0995a6db82cc356d83a2d74f473f73f3b8a20f02e46fbe9bb7a31"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/model_000075.pt": {
+    "bytes": 792761399,
+    "sha256": "9f6a89eb0ac3c803c8a0cdd197407e780def5156816ee21c7b9f8333431fddd5"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/model_000100.pt": {
+    "bytes": 792761399,
+    "sha256": "3c6bd861fb58437c5e4264b5cdc2da00bd68dfe489807c011aedcd806786b394"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/model_000125.pt": {
+    "bytes": 792761399,
+    "sha256": "cf06eae3018644ee4945b19d3d285156c77928be3647e3573f764e9bc66c9f2a"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/model_000150.pt": {
+    "bytes": 792761399,
+    "sha256": "bd79053ba00aff59e75b607d030ccf23a56512bd907badd0fc18ac22fe73dbda"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/model_000175.pt": {
+    "bytes": 792761399,
+    "sha256": "723d3749b9e74f779328d592671da631894ca5c5b1b2bd6dd80ec8207cceeb19"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/model_000200.pt": {
+    "bytes": 792761399,
+    "sha256": "837e881ede90924200bab7b5baafd7331ffaa77bcb1344ad7b71144a2ad5310b"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/model_000225.pt": {
+    "bytes": 792761399,
+    "sha256": "163fb1626641ee091f8032c0479f0c59305d7892027a8a74496108832f9efede"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/model_000250.pt": {
+    "bytes": 792761399,
+    "sha256": "0cb9a50f923443971a92c4613c99404e8c70ad178741de72d7fb044391b8b4db"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/model_000275.pt": {
+    "bytes": 792761399,
+    "sha256": "6a091a326e1686552a90d3d7982ed9e701fa98d9b35967246c402525b3b607cf"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/model_000300.pt": {
+    "bytes": 792761399,
+    "sha256": "12461c1fcb60f37ee56113ab19819df3c324bbf77c62ec88fb58b8c123bb2660"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/model_000325.pt": {
+    "bytes": 792761399,
+    "sha256": "a987eb9a0d95b47a46b987c94163551097e54ddbf9f396cc04df40e2c92026a1"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/model_000350.pt": {
+    "bytes": 792761399,
+    "sha256": "db5f4992bcec9abb0fe345d56c231e92aac34f04d45daa49467abd12f3d43005"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/model_000375.pt": {
+    "bytes": 792761399,
+    "sha256": "1493487449dcd7ed7bc7ffb719de597c4fba77044356ba398265e2e243220a8c"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/model_000400.pt": {
+    "bytes": 792761399,
+    "sha256": "9688e8502074e9dfde62894baede79672763330c6c427a910c51b80f19dc7f17"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/model_000425.pt": {
+    "bytes": 792761399,
+    "sha256": "1e5ce09b22512e8630886eb123026e6ca7fac9e818d3500a8806595ac6bf6ae0"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/model_000450.pt": {
+    "bytes": 792761399,
+    "sha256": "fdb319001371242e6f7cb3ba570c912b2da19a4a2db56c9b2c9b765821630b7e"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/model_000475.pt": {
+    "bytes": 792761399,
+    "sha256": "bb1946f98d8e78e564fd0c038c545fdf78f7dbafaedda35d6d25a2c8311b1515"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/model_000500.pt": {
+    "bytes": 792761399,
+    "sha256": "5cae3fea10c7b3cb7e0e01deb8b566daf24d9ecf6f42d3facdeecc5b2df69408"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/model_000525.pt": {
+    "bytes": 792761399,
+    "sha256": "bbf093c9801258576e646c71b0ea96b4d6a314e329eab72bcff86976d6b19006"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/model_000550.pt": {
+    "bytes": 792761399,
+    "sha256": "790184dccffad14f7f89505fdd840456728bc3817a3b59e0453cd83638bcbeb3"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/model_000575.pt": {
+    "bytes": 792761399,
+    "sha256": "5569b46a2b0a415a471f592ca191fe89d4ba9204eed20120cc592183cdaa78ea"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/model_000600.pt": {
+    "bytes": 792761399,
+    "sha256": "8fb1333068a8861b448648e3714dd1438f226b9933a1d17e6cce768c706868d8"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/model_000625.pt": {
+    "bytes": 792761399,
+    "sha256": "9aac112921a2f65ce953e7a793ec3614ffa838275f2a67da654c6f547c563d7b"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/model_000650.pt": {
+    "bytes": 792761399,
+    "sha256": "fadfe46c6950cd723c43b6f573ae1f3395eee1f715ec68bac9317fc19d813792"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/model_000675.pt": {
+    "bytes": 792761399,
+    "sha256": "b6750464e65300d0355000cc3a286a14e30ef14aad838f540be6202deb9b691b"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/model_000700.pt": {
+    "bytes": 792761399,
+    "sha256": "846418eae9f2b3a73ec479befcb4534956a2d9134204c29873fc788284efd05a"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/model_000725.pt": {
+    "bytes": 792761399,
+    "sha256": "dae89f6bf716fe019d74f14826597d6993e47144f7147189036d4c4688cc48fa"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/model_000750.pt": {
+    "bytes": 792761399,
+    "sha256": "3262058e97a1d4f1f2f9e967ad304335623698cfdbf3bca15196f1d268414b34"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/model_000768.pt": {
+    "bytes": 792761399,
+    "sha256": "27e2dcab0c840b5fd94d0ce7c4408e4a3fdd155e3c06fa9ff0ad5452463ee435"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/optim_000025_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "ebdc8bdfac726e06767a49c764e576a5736dfb30a9883090ee63534f513f4733"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/optim_000050_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "6613063eef19963a4483a6bdde5ffcbc83fd3b98a8483a071b0945096da4e764"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/optim_000075_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "2b4e439b9479ff1e853148d91f84b76b90a0bfa85bf97b626b7115de29f45efa"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/optim_000100_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "b0bdb42a53aa1d74ac76cf0e15463410dfd8595f57b29fe8aa8659b34f4d7588"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/optim_000125_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "8798181b550459d06f949feefd2cafe1531d87ecfc40fdead18c0fbec0c011df"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/optim_000150_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "068bd5dbfbd64ea74d5ad4fc4e68948bb279a681e5aef4fdc9f1e719d5f586ad"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/optim_000175_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "3805f977fbbbce5ff55c0175af6d58eafc669c9457c644ca16ec05ac600592fa"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/optim_000200_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "2a7a08ddc5c2a76ce8e359774684c128da2ca8ff00147cd5d6489038df5a4aac"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/optim_000225_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "fed8fdaa53e690c711a70a256ee8a4f1e3106897adb305a254a28891df52ddd6"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/optim_000250_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "5e3de52b99693c286e31aaadf2391ada4975966a3f3bdea6746e6bc4b00e672b"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/optim_000275_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "f3c7892587a76b2070dbc842617dd6a917909f0726b760c335d9043a19e14747"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/optim_000300_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "2b8e05f49f797adcce1edbf91674e8c9bde16b7242e760acf6a969e1c6b6024d"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/optim_000325_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "61349db24923eb11213ecdd21b025404b52037531c103ee2176594a2f87345d3"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/optim_000350_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "d41daff66fccc9a87702267df47109021c9b8fa55b3a7a7ce4b51f8b55fd0707"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/optim_000375_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "6395cc3c17d1fcc80fb6f35ee6656cfa9a21c8c433642fcbc7643063f323906a"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/optim_000400_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "56380571e2551cfd94b6dbc33c095ba805d5844c61d498c1ca6eb6a21c0c13e7"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/optim_000425_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "128aeea503c13e28171b80468f0a94d6b5008af521c68bd2f08ed9b12a09ad5f"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/optim_000450_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "2d4568e9e22abc0750fc3bb75fcc97e8d547d2798036a40d38e72c970d876757"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/optim_000475_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "e5f9dce28881b9532d40f10c48e36de73370e175c72ab2ee12c22c38d02585f1"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/optim_000500_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "edd8104834f9f1bbf1ccd23b6cf85e61466b0df9d617c65fb79d14ccfb08470c"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/optim_000525_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "af08068d582e800b2c564adb78e33ed55acecea23e478bfe99984f8a20c00b11"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/optim_000550_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "72e639cad2248df2bcab0de7072629f83ef3d6b7213a91b0da5e9b9ef461206d"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/optim_000575_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "4c79362bab3836203c95d45651be82dc4f8fd60f691fffe820c2ff7c7fd166ef"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/optim_000600_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "c37a301f68454f18f2c976569f619fc6da42b3c26b145c7c734f4bd4f973a7ac"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/optim_000625_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "febbf83ee8f9c5790e31e472fdb8201a602c84c91f99a3b4562830f2c2a0698b"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/optim_000650_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "1bd7b371184692aa3316bc566038ec867e60654977bf5716fe78e6a81c16a7a7"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/optim_000675_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "baed6aaa508f827053ffe549c8fad6975ee70af30ad1b966c7c44e24f06411ee"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/optim_000700_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "16dcd57601b93abc1ce3679212b424fa6041adbd472ad5afd0825785a5c401fc"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/optim_000725_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "0b558a79160fb2cedfe5e83cc6907908cfaa67712f542cbe1394b510b3a082ae"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/optim_000750_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "b872dd4d835cecadc77955b130d883cf236d0421d6dce9e356fdb63119c20f13"
+  },
+  "base/chatsft_checkpoints/20261210-achkrou-mixture-ordertiny-a01/optim_000768_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "c065215f4279226f3936cdfac5657d7197ce808e65045be1d2c59830335874ab"
+  },
+  "base/data/sft/gsm8k_full/manifest.json": {
+    "bytes": 1374,
+    "sha256": "87af841d03d68fd4fa9acd112ba3430ee0aa5e44e26c9c5e0adb2f0979683fd6"
+  },
+  "base/data/sft/gsm8k_full/train.jsonl": {
+    "bytes": 6711072,
+    "sha256": "7ff2337ba0f8be1bf39b094031250468a7850dcf8ca030a04e5e2b53ceb8bf78"
+  },
+  "base/data/sft/gsm8k_full/val.jsonl": {
+    "bytes": 347860,
+    "sha256": "5f9f9bb4eff05d85dbe396e9be0eb14fa5a0ea9f692297470e28964f4631e340"
+  },
+  "base/data/sft/magicoder_complete_full/manifest.json": {
+    "bytes": 1482,
+    "sha256": "e0ede6ffd984a9993620e43d09faa8536975536069657642902c81d771df2caa"
+  },
+  "base/data/sft/magicoder_complete_full/train.jsonl": {
+    "bytes": 75037696,
+    "sha256": "cc0ebac54c6ebd9b8db0718973e304cb222260a9b32e44129ac5b363074f4ad6"
+  },
+  "base/data/sft/magicoder_complete_full/val.jsonl": {
+    "bytes": 1115981,
+    "sha256": "177ffcd724da90986d55e611da2483ae5e843690bf2464a71ddf6f49c5ec8ca1"
+  },
+  "base/data/sft/magicoder_full/manifest.json": {
+    "bytes": 1405,
+    "sha256": "88db5d569557ee93ca0ab5fae02a4a7238f4fe38a128678799764fd2836f31e4"
+  },
+  "base/data/sft/magicoder_full/train.jsonl": {
+    "bytes": 88686619,
+    "sha256": "45f7aa4cbdb248eb71207e59bfae6e1b702879ea8346bb99284aae3e1b9a0442"
+  },
+  "base/data/sft/magicoder_full/val.jsonl": {
+    "bytes": 1148805,
+    "sha256": "1cdbda6dce83eccd947481842d7777cb3acb76b771f58ec0a19d41bcd874d356"
+  },
+  "base/data/sft/mbpp_full/manifest.json": {
+    "bytes": 2874,
+    "sha256": "3a08dd3006635e0c302f223719f7dda069363e5f3cc790891b4603bacee80582"
+  },
+  "base/data/sft/mbpp_full/train.jsonl": {
+    "bytes": 203494,
+    "sha256": "957ca1bd5c80aba6d56c7d413de8cd86c2ed11bf78cec74676ac80b4112a127f"
+  },
+  "base/data/sft/mbpp_full/val.jsonl": {
+    "bytes": 11448,
+    "sha256": "7d5b25e80297e5db13fcc717cbdaa2d65b140bdcc8a6bfb44daddca04a715d28"
+  },
+  "base/data/sft/metamathqa_full/manifest.json": {
+    "bytes": 1386,
+    "sha256": "c090bd4a8a993ef37a14fc9e3a3ebb68785b4ae2788871de8c650355dd184fb7"
+  },
+  "base/data/sft/metamathqa_full/train.jsonl": {
+    "bytes": 195608318,
+    "sha256": "053bb6223df99f866fe15eb55972d0c3043415f5ffd0faa299bde17e3fc23202"
+  },
+  "base/data/sft/metamathqa_full/val.jsonl": {
+    "bytes": 421781,
+    "sha256": "21628c6932eca87c4275a75ebe84c8943445207c50fdc0521fdef15188c86e89"
+  },
+  "base/data/sft/smoltalk_complete_full/manifest.json": {
+    "bytes": 1767,
+    "sha256": "441134715cad03c999d9da8935e74276e2d710ac9bd60918fc954bc71a863e84"
+  },
+  "base/data/sft/smoltalk_complete_full/train.jsonl": {
+    "bytes": 582769653,
+    "sha256": "4732b5fc49618a14d8b58cfcbf5467d316633173758fca4032e623741bfcae76"
+  },
+  "base/data/sft/smoltalk_complete_full/val.jsonl": {
+    "bytes": 1057276,
+    "sha256": "c9e6916b54a56bf667a45d74b088161632bee90dfce01a7d8c98723016a0f486"
+  },
+  "base/data/sft/smoltalk_full/manifest.json": {
+    "bytes": 2902,
+    "sha256": "39cf4f0c7f5e8e9a830c13dcc91487835afc70c7cae9b74e773c4ae87c1a70a6"
+  },
+  "base/data/sft/smoltalk_full/train.jsonl": {
+    "bytes": 1868754995,
+    "sha256": "bf2212bbf3558becc07bae8c6ec6808e990007255e933e4ab91954c5e60f66de"
+  },
+  "base/data/sft/smoltalk_full/val.jsonl": {
+    "bytes": 2061173,
+    "sha256": "7f84e27eccf6b7fc8cbb8e8d3d02ce03e1eef7c6ecaa5c6a0445f9899a5be94e"
+  },
+  "base/data/sft/tinygsm_full/manifest.json": {
+    "bytes": 1720,
+    "sha256": "b59a294b01f6149b1329aea37d160ecfc97b651027eab058a4c028745ab611cc"
+  },
+  "base/data/sft/tinygsm_full/train.jsonl": {
+    "bytes": 571589234,
+    "sha256": "12872c5e40092ebaf5453f8e36d6a3a96c00ee7920d53a9a7dba3c40f535412a"
+  },
+  "base/data/sft/tinygsm_full/val.jsonl": {
+    "bytes": 414671,
+    "sha256": "da46997db666c8cad27fd34419066700950c343d2733186bc30389604fb22e9a"
+  },
+  "base/tokenizer/token_bytes.pt": {
+    "bytes": 132649,
+    "sha256": "39a41bced1efd7f665e37c213136951d540daf04b0300e1387d85881fa85b996"
+  },
+  "base/tokenizer/tokenizer.pkl": {
+    "bytes": 405051,
+    "sha256": "38d623aecdf3741068dc96b41bb5c0bac837d480b99cb2c14268a7b0ce90e459"
+  },
+  "environment.json": {
+    "bytes": 6226,
+    "sha256": "06ca1fd5d825bef5f8102bf16c8719f10797579779e1f8ed49a45fe47fbd1a70"
+  },
+  "events.jsonl": {
+    "bytes": 10625,
+    "sha256": "cdf4bbbc4b12566d058cf8d41ec9b595a5dab022f0455cfee26d603e9e397ffc"
+  },
+  "logs/budget-detail.log": {
+    "bytes": 1277,
+    "sha256": "24ffa3e8248d2d5d3d6a71045271bdd3a8f9943ff00461de2811b4b44246ab63"
+  },
+  "logs/budget.log": {
+    "bytes": 101,
+    "sha256": "c00fb68d20f59778b4b8a5c0094e19446daba6099c30ef6974e69abcf6e77fe4"
+  },
+  "logs/evaluate.log": {
+    "bytes": 2122,
+    "sha256": "551f6182b3b76151478e2375b0667ff7f978c66a9790b2e8f8dfcf8b78f622e9"
+  },
+  "logs/execution-audit.log": {
+    "bytes": 58,
+    "sha256": "9f7aedb3e1332f91096ae1fcf7a728f32166f0fa7e0a24556c0e501c9b5440bf"
+  },
+  "logs/flops.log": {
+    "bytes": 231,
+    "sha256": "a004d394cd7b805fd8a830064d3960cb9150d54e58ca2b12286607992d52cb37"
+  },
+  "logs/packing-admission.log": {
+    "bytes": 682,
+    "sha256": "6a50142a296028287a171c58bc0de97d8baf4c07ba98d64305dece3b4920cb3f"
+  },
+  "logs/sft.log": {
+    "bytes": 128648,
+    "sha256": "83ade86ffb8503d6c10a9b808d91e661cfb3967457fe5904a233217c65c80993"
+  },
+  "metrics/final.json": {
+    "bytes": 1294,
+    "sha256": "1d08121dde25825e13df040bb4f849a31599bf540b2e7d0681ae6feedabeb4f6"
+  },
+  "metrics/final_outputs.jsonl": {
+    "bytes": 283031,
+    "sha256": "4865e33b8919863f13862e02cc0f77323203ae0f25b987aba248093e56829422"
+  },
+  "metrics/final_protocol_audit.json": {
+    "bytes": 1821,
+    "sha256": "c682e319225b36cdff1989f328f631683a0dde88441caa11de355200a98c8be8"
+  },
+  "metrics/mixture_packing.json": {
+    "bytes": 9571,
+    "sha256": "7be4938e20a367f9174f7a69a1fc10bec8d96332434dc6a32643ea6833ec389a"
+  },
+  "recipe.json": {
+    "bytes": 7193,
+    "sha256": "1cbdf645768d32544fe2d3bf8c29f445e7f8552f4fcb61ed9b484b9967804f81"
+  },
+  "run.json": {
+    "bytes": 17966,
+    "sha256": "5e05527862627479313e9ee6b56907cce37140b9711322b2005b7bb5d6d7c91f"
+  },
+  "source.tar": {
+    "bytes": 47513600,
+    "sha256": "dde3eb57a99584b8b3e6ece6d3a1750ddafc33c7de50b2be6d72af8a0dd2dcb7"
+  },
+  "source_hashes.json": {
+    "bytes": 559502,
+    "sha256": "93112e8c5e8be4f9b65ea2f4f7f5b845c660ecdc46953c3d602f75d03e3fb5ac"
+  }
+}

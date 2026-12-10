@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "id": "20261210-achkrou-mixture-smoke-a02",
+  "recipe": {
+    "version": 1,
+    "owner": "vagrawal",
+    "track": "smoke",
+    "hypothesis": "Verify Kuma l40s environment, data access, training, evaluation, submission packaging and W&B before baseline compute.",
+    "control": "none: diagnostic tiny-model run, never a submission candidate",
+    "changes": [],
+    "selection_rule": "All original runs/smoke_cpu.sh commands succeed. Scores are diagnostic only.",
+    "inputs": [],
+    "stages": [
+      {
+        "name": "smoke",
+        "module": "scripts.kuma_smoke",
+        "distributed": false,
+        "args": []
+      }
+    ]
+  },
+  "commands": [
+    {
+      "name": "smoke",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.kuma_smoke"
+      ]
+    }
+  ],
+  "commit": "19a415fb0a78349ee046ad84e69d9c94bbd39c8d",
+  "started_at": "2026-12-09T23:48:54+00:00",
+  "status": "executed",
+  "python": "3.10.21 (main, Sep 29 2026, 14:59:52) [Clang 22.1.3 ]",
+  "executable": "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+  "platform": "Linux-5.14.0-427.42.1.el9_4.x86_64-x86_64-with-glibc2.34",
+  "host": "kl012",
+  "nproc": 1,
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "WANDB_MODE": "online",
+    "WANDB_RUN_GROUP": "20261210-achkrou-mixture-smoke-a02",
+    "WANDB_DIR": "/home/achkrou/cs433-llm/telemetry/20261210-achkrou-mixture-smoke-a02",
+    "SLURM_JOB_ID": "5253268",
+    "SLURM_JOB_NODELIST": "kl012",
+    "SLURM_JOB_ACCOUNT": "cs-433",
+    "SLURM_JOB_PARTITION": "l40s",
+    "SLURM_CPUS_PER_TASK": "8",
+    "SLURM_JOB_QOS": "academic",
+    "PYTHONUNBUFFERED": "1",
+    "HF_HOME": "/scratch/achkrou/cs433-llm/cache/huggingface",
+    "UV_CACHE_DIR": "/scratch/achkrou/cs433-llm/cache/uv",
+    "UV_PROJECT_ENVIRONMENT": "/home/achkrou/CS433-project-build-your-own-llm/.venv",
+    "KUMA_HOME_ROOT": "/home/achkrou/cs433-llm",
+    "KUMA_RUN_ROOT": "/scratch/achkrou/cs433-llm",
+    "KUMA_ARCHIVE_ROOT": "/scratch/achkrou/cs433-llm/archives",
+    "KUMA_ARCHIVE_POLICY": "scratch",
+    "KUMA_QUOTA_SNAPSHOT": "/home/achkrou/cs433-llm/storage/home-quota.json",
+    "TORCHINDUCTOR_CACHE_DIR": "/scratch/achkrou/cs433-llm/cache/torchinductor",
+    "TRITON_CACHE_DIR": "/scratch/achkrou/cs433-llm/cache/triton",
+    "CUDA_CACHE_PATH": "/scratch/achkrou/cs433-llm/cache/cuda",
+    "XDG_CACHE_HOME": "/scratch/achkrou/cs433-llm/cache/xdg",
+    "WANDB_CACHE_DIR": "/scratch/achkrou/cs433-llm/cache/wandb",
+    "WANDB_DATA_DIR": "/scratch/achkrou/cs433-llm/cache/wandb-data",
+    "TMPDIR": "/scratch/achkrou/cs433-llm/tmp",
+    "UV_LINK_MODE": "copy"
+  },
+  "base_dir": "/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-mixture-smoke-a02/base",
+  "stages": [
+    {
+      "name": "smoke",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.kuma_smoke"
+      ],
+      "started_at": "2026-12-09T23:49:06+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-09T23:52:42+00:00",
+      "seconds": 215.9241965468973
+    }
+  ],
+  "finished_at": "2026-12-09T23:52:42+00:00"
+}

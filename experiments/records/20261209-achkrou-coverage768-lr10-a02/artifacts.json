@@ -1,0 +1,558 @@
+{
+  "base/audit/catalog_capacity.json": {
+    "bytes": 11205,
+    "sha256": "faee695a20102e14f6b17e28459aa3d066b6ea398e71a674ec40050af6deb646"
+  },
+  "base/audit/coverage_allocation.json": {
+    "bytes": 8276,
+    "sha256": "3b7706b7bff293de69c47a8193a5f09de5c1968d9149d9a2223ec24f43846bc6"
+  },
+  "base/base_checkpoints/20261201-vagrawal-webmathcode-01-data-a02/meta_005176.json": {
+    "bytes": 3713,
+    "sha256": "abeca61a7c892030165cd6ceb7fdfe58d698c1a14ffe95ed0d3dbbe842f85e66"
+  },
+  "base/base_checkpoints/20261201-vagrawal-webmathcode-01-data-a02/model_005176.pt": {
+    "bytes": 792761399,
+    "sha256": "5da1a0e89d2b6c7c947e17a4469e91da370e482eccd1719b95f8a1d76c5f88c7"
+  },
+  "base/base_checkpoints/20261201-vagrawal-webmathcode-01-data-a02/optim_005176_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "e9cc347948081efd33bbb94a013d52669d5c4d85c40f65b18a27af94a8e62f4d"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/meta_000025.json": {
+    "bytes": 3510,
+    "sha256": "d82f967c9bc94ec2f5534f0ec79cad64badf1de374d01a446e45ad648ab6ad05"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/meta_000050.json": {
+    "bytes": 3510,
+    "sha256": "e4cddc1801166b4f0bcb9a64a1ff7ab1d221ecaca9aa093926e3316a384c3458"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/meta_000075.json": {
+    "bytes": 3510,
+    "sha256": "761914224aef1059ea79570d0f013e0b812ff52f08a00a3537f7e5977461420f"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/meta_000100.json": {
+    "bytes": 3511,
+    "sha256": "3c7f83753368605542e39aab549781e718700fc19029d870fac351851f6fbf0e"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/meta_000125.json": {
+    "bytes": 3510,
+    "sha256": "959f8b1f0b4555a9441896ccd118c4f3fcb6788391f6dd646cb3d02c498b2c9c"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/meta_000150.json": {
+    "bytes": 3512,
+    "sha256": "97cb1c0bb6727c85184052a4b3a543c114990fbf875842def34206330327881b"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/meta_000175.json": {
+    "bytes": 3512,
+    "sha256": "1efc8697acb1f1d327358b9141119f1342919964e0dc1f7906457c9d9d4eab42"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/meta_000200.json": {
+    "bytes": 3514,
+    "sha256": "3a85a24393d8673d4cf17e7c5e6fe45ab19106758b01f4ab97a6996a2f4aced3"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/meta_000225.json": {
+    "bytes": 3513,
+    "sha256": "0912bde49dd77ef871d40bbda8a037636f7069068482980d1f22eb7a75afbd9f"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/meta_000250.json": {
+    "bytes": 3513,
+    "sha256": "612bae535e0a9c8cf3e8c9870b757451a6360723dfc41538750f32bb7448f975"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/meta_000275.json": {
+    "bytes": 3515,
+    "sha256": "7e6182be4cc71bac1323efb14ed5b996c52adfe2af0f8121811e9c021254818e"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/meta_000300.json": {
+    "bytes": 3515,
+    "sha256": "55a3cffd8572d7da2697f4668ae30acad47297ed560077de52a7dc20246d3554"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/meta_000325.json": {
+    "bytes": 3515,
+    "sha256": "a90f3ebaa633ca341ed0d4ffcb1524376cd8be07713694c5b8817c74b373dd05"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/meta_000350.json": {
+    "bytes": 3513,
+    "sha256": "433c55de60370aaefee57b84a17f94dd7fc78723876dcf7a35dd71590ef482e2"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/meta_000375.json": {
+    "bytes": 3513,
+    "sha256": "5320f1c4192981954816273a08346d8f1ecbf728e570343d9f1f8fb05a632593"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/meta_000400.json": {
+    "bytes": 3515,
+    "sha256": "7cb1b4c210a71d1ac8c5316a9159bac759e7cb81b1b9615627465f25a523808c"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/meta_000425.json": {
+    "bytes": 3515,
+    "sha256": "ea7497186396835d7b8a0e3495574029f1937283f0f3558af62c126537f70e54"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/meta_000450.json": {
+    "bytes": 3515,
+    "sha256": "c8da1e4d3713b2cc702844e707685f57361106436a46b3ab02a02dcf8074517d"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/meta_000475.json": {
+    "bytes": 3514,
+    "sha256": "947d5089c689c3e6ded93b84feeb54f7871d97007fcd9fecf74a3706efc73971"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/meta_000500.json": {
+    "bytes": 3513,
+    "sha256": "bf0fc7ce3a4426ad746d8cd96ba217d69d6999b1f4ed291063318375d6002798"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/meta_000525.json": {
+    "bytes": 3515,
+    "sha256": "d397e8027e687e2580cdab08f6b1776d9a1d39c60d4280c8b6425b77b1239e8d"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/meta_000550.json": {
+    "bytes": 3515,
+    "sha256": "daf7639f5438dbb50b44d055aef5e3b00d0ecab1071c3ba0e992b26cfed73503"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/meta_000575.json": {
+    "bytes": 3515,
+    "sha256": "687c50edb1d156838206c3a4fb15f79044731e071fb7f3bc535446b9bf2eec1d"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/meta_000600.json": {
+    "bytes": 3513,
+    "sha256": "2609296d8c5162c9eb1a6786399d9372a568e3e3aa72f027c057503094074516"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/meta_000625.json": {
+    "bytes": 3511,
+    "sha256": "e4671243115993f5fa8fe99e8ba3651de2b1f73166fd4df081d83639c8ec3ff7"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/meta_000650.json": {
+    "bytes": 3514,
+    "sha256": "35f699c321665c192db48348ad9e17578e82d007e6a6264f8bb5687c8e3b2641"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/meta_000675.json": {
+    "bytes": 3514,
+    "sha256": "cc0e84eaa3a71b868720a657531aac3f1bbe846dc4775c19e463808379cce8ee"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/meta_000700.json": {
+    "bytes": 3514,
+    "sha256": "e565f5ed7ee516e778055fce78e991353e1ca35e873f4d5eb76dbd66923401d8"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/meta_000725.json": {
+    "bytes": 3513,
+    "sha256": "bbda2d197d3b13ce9df08a10ddbda86aa46f2008a9f039d12c630c7555383731"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/meta_000750.json": {
+    "bytes": 3512,
+    "sha256": "763cda8ae0c0736db440c9f09c6be3b924b9c12349a155d5576c6a82b222c528"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/meta_000768.json": {
+    "bytes": 3514,
+    "sha256": "2b126e4cd711ea3d52e83bc1156706ba144fb7ddcd440b9b2cb281d25e938b53"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/model_000025.pt": {
+    "bytes": 792761399,
+    "sha256": "dc4e725840bf9e16421189e33df984543f58b386bae2696a6afd2768b148f1ea"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/model_000050.pt": {
+    "bytes": 792761399,
+    "sha256": "727d56746efad435243ffd62e26a30fb73aeedc22489318d63314a9634f4a114"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/model_000075.pt": {
+    "bytes": 792761399,
+    "sha256": "751c70e966f106137883b26c1965535ae7439434ad5c903bf43aa5a7c8788a73"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/model_000100.pt": {
+    "bytes": 792761399,
+    "sha256": "a93a0cb6a4ff395826da2951012e33fb68e6c591fd098b2c7ba4d486e92c5902"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/model_000125.pt": {
+    "bytes": 792761399,
+    "sha256": "4935c4b06e5dfa50d715cde522ea26df214008943125a793d8591957f20f35e1"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/model_000150.pt": {
+    "bytes": 792761399,
+    "sha256": "514c6c9a3ce46a395172020ad4486c1e33cf4b2bdbaa4351082c41e08bbd1ee1"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/model_000175.pt": {
+    "bytes": 792761399,
+    "sha256": "b00d41328e3ab81b5d4f7289b29cd28fd8764013ca5e7a647ba2d41535430f73"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/model_000200.pt": {
+    "bytes": 792761399,
+    "sha256": "3bc7d5c33194c085a2b8eec5aca4ae40b411ef4d4274786a396a124a57d4c114"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/model_000225.pt": {
+    "bytes": 792761399,
+    "sha256": "52566a2edebbe634f3e9573523838fe74cc07e68b3ffffe778e61dd809871f0f"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/model_000250.pt": {
+    "bytes": 792761399,
+    "sha256": "ec50d026f29b5c5f63f8412ff5e1c58c9afc71565b414e447178b56399646012"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/model_000275.pt": {
+    "bytes": 792761399,
+    "sha256": "478c5ed11ab2ab3befa459f200a84015a6bacb44b9844600d085f813ded8c18e"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/model_000300.pt": {
+    "bytes": 792761399,
+    "sha256": "5a9c12041f3c49a74a586eb3671dfdef64eafe49ab6c72fc9865832630eab376"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/model_000325.pt": {
+    "bytes": 792761399,
+    "sha256": "6c9df9539acd1902f0e6ad6720b89478c9f45931e4b1fdd15110e9477fb080e8"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/model_000350.pt": {
+    "bytes": 792761399,
+    "sha256": "c81d3315a5458e9cd28def5b455f542d18addfcb4e1059ab03cb20b44e0fa81d"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/model_000375.pt": {
+    "bytes": 792761399,
+    "sha256": "1f96276436fe95980a7f0116cd387fcbad11a37e0abc37b273dfa25d591829b8"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/model_000400.pt": {
+    "bytes": 792761399,
+    "sha256": "498cdd56945588b5c3f331b20f382fc935e5a807c143f659bbfe4f628e5c584f"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/model_000425.pt": {
+    "bytes": 792761399,
+    "sha256": "acc0ab1188cb22d40e5c6d67b8e8b1236cd0f49e7df965c91dcf4278eb10e844"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/model_000450.pt": {
+    "bytes": 792761399,
+    "sha256": "9e52195c723e60e8f2a38b3341571cc1e9a5f11290c6a269e8543225fd4b6be5"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/model_000475.pt": {
+    "bytes": 792761399,
+    "sha256": "bd97a3de956deda1cfaab91365728263fa8b497ae7923799e3d0931fdd236d71"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/model_000500.pt": {
+    "bytes": 792761399,
+    "sha256": "cba20865024719e48f978f3d9df4cc4ff5c81cbf86a053aeb8295ee61f7aa533"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/model_000525.pt": {
+    "bytes": 792761399,
+    "sha256": "a3a7876a31be6d9e9ef26afe59eaf561d2aafd4e22e48e081fce627785359783"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/model_000550.pt": {
+    "bytes": 792761399,
+    "sha256": "8887be6df2d4062a80181b8f072491e95d2b1f5530e2498c974e066e2e05d66b"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/model_000575.pt": {
+    "bytes": 792761399,
+    "sha256": "4b74b25cb7822520c7f02932ccc05949209f81b97b5441fa51169d06609cc282"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/model_000600.pt": {
+    "bytes": 792761399,
+    "sha256": "e7f68df3ebb1e49f8ff8f92d67cabc5ee0088c03a626209dfc607563d00c2e0a"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/model_000625.pt": {
+    "bytes": 792761399,
+    "sha256": "7be5cbd0bd4ed96789284613b146476b93b62d2fe558f9fcb2f1da68f355dad8"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/model_000650.pt": {
+    "bytes": 792761399,
+    "sha256": "f6284c104355e0ed46222e5a10309e12f1fbb88418d0c7f0b5abc1b6a83eac89"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/model_000675.pt": {
+    "bytes": 792761399,
+    "sha256": "f3d2b18da6e242d359e84dec113a69f1a66be4857129e8ceb887b6f0f38c97ee"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/model_000700.pt": {
+    "bytes": 792761399,
+    "sha256": "bba39023d3321cb154b838c5ddf87d565280a81994815ba71dbb3266158ba27e"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/model_000725.pt": {
+    "bytes": 792761399,
+    "sha256": "3f520b4a64ee22d6fad7be0b6344379d629e7ef7b9e83eef4b7e56b29720173c"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/model_000750.pt": {
+    "bytes": 792761399,
+    "sha256": "d5fcb666736c84d732f50eb337d2999357be2c464621a7e43650e80ef6e18526"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/model_000768.pt": {
+    "bytes": 792761399,
+    "sha256": "7e8e3931794c30bd43ed32757a706da0b89493dbaad74ee8ff264b1950ec5246"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/optim_000025_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "a442c02b6a426afb5ff0df69c1feaae53c4aae44bf2807df25a56691556522da"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/optim_000050_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "2135c1a4550ec753b468701b0885c87c90213e13c05286f8eaf3bda1b49efc7b"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/optim_000075_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "20f9c215ebfc9efd2940f2ac4ddcf1710b1a2c9a2d98f6f1bf01bcda266e97b3"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/optim_000100_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "021e5fad29a5a65913ca3954eaf4d0fcf464820f4734f6f5551510cf83f972b0"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/optim_000125_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "7c13a10c0e4102ab070664b793ad376c3edb7e16e549f4b91770bedd0d30e03c"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/optim_000150_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "fadd8708e219c58e95a814ce0d552f480d14add50d7e78e30ddb658f23da7396"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/optim_000175_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "97ce089d4914a3782f87e34c077922a335ddd23fc4a74b967d86d385a10fd6ab"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/optim_000200_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "95a581e6ff48618750e6e02a33d3d5c19f002b42d4de83901ed7e9182d7b86f3"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/optim_000225_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "76ee6b75e30dba43b901642af652296e128625f16a05f7d30cd83d62757216bd"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/optim_000250_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "33777b2e1eccc7e7c59062e452d20c349eb2ab5727ee371628144b483600e986"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/optim_000275_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "d31f93b4cc6ca68092b3258465f283bd25ce16eed532eeeca83ad8e874eb4759"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/optim_000300_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "9523fbea5a9ff972b09bcb7955d3f38ea35c56bcca117b5b9c514ea0a6f71083"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/optim_000325_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "bda9bd155d911c790493d71af901208c5b2c2b118a1ffadbecc43c50e53190cd"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/optim_000350_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "93afb651ecc4ff9c8e6d7ad0b94138988b9497566d024b41e911697597430f0c"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/optim_000375_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "aea77a986369412f8d408d74f7d2fe5b515389e49e6bd8e802943f35679bbb52"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/optim_000400_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "0973122f27e79e3e71893a0cdfb7a5139b80c223a1891372050b71ad02ab7dc9"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/optim_000425_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "250ad626aed5bc961aa5569d50352ce0a41d5c9f703a0fd17d5666ac87a04a6e"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/optim_000450_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "c1ca670c481e6206f888989b3cfc3af945e0abf42fd289ec852f99e3952a7a35"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/optim_000475_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "cf847d6fa676ee56ed382e75e77322f2853437b7464e4e4159e47d6d65d8adc3"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/optim_000500_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "2f9758c87e3c1a38acb51eef094aaf35a1fd4830d8b64afcd94f99ec282254ae"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/optim_000525_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "ee8f30a0a04af387dd6fea014304b60b0366106814461fe1a5d2d5cb316ab140"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/optim_000550_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "d1ef9aa4472464e9bf171a5567395274031c6184a52fe1733f136d906d291211"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/optim_000575_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "5853ac0a279ce72b840b2b4a8250f8ebda18257e8a0257ea652ce25705140b0d"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/optim_000600_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "a3d3abac94cbb267df8f6c9464db9f49c1788195ee9a8c0f43399d2f21515705"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/optim_000625_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "15bf0720c151bfe5527bb8246d14d2869d1b24f4a3b2ff9077ccdee23430552c"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/optim_000650_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "217f01be0513e4196dc10f42221884489a6ce88db385fbe4196857c2a0812830"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/optim_000675_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "1a83541a00413f43298c9b4f6bd1f69d2399d6f2fbaf9f83738980981c15c957"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/optim_000700_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "4b96a425de94e55ccd806a63c7e1702d72ef55e6dae50aa428e620a832bbd2d2"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/optim_000725_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "a71061ecc240a1c1162561b3274602c6421886838fca6bf654e1627424831c20"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/optim_000750_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "fe2f5f18c65e40b13ff9654d9c9a6484579d2f80f0a1bb93480479c5d330c66c"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-coverage768-lr10-a02/optim_000768_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "01ad17a83ec7ce3b868776c37d41d889e5b0c31c8e2a87a3e313437362eda928"
+  },
+  "base/data/sft/gsm8k_full/manifest.json": {
+    "bytes": 1374,
+    "sha256": "87af841d03d68fd4fa9acd112ba3430ee0aa5e44e26c9c5e0adb2f0979683fd6"
+  },
+  "base/data/sft/gsm8k_full/train.jsonl": {
+    "bytes": 6711072,
+    "sha256": "7ff2337ba0f8be1bf39b094031250468a7850dcf8ca030a04e5e2b53ceb8bf78"
+  },
+  "base/data/sft/gsm8k_full/val.jsonl": {
+    "bytes": 347860,
+    "sha256": "5f9f9bb4eff05d85dbe396e9be0eb14fa5a0ea9f692297470e28964f4631e340"
+  },
+  "base/data/sft/magicoder_complete_full/manifest.json": {
+    "bytes": 1482,
+    "sha256": "e0ede6ffd984a9993620e43d09faa8536975536069657642902c81d771df2caa"
+  },
+  "base/data/sft/magicoder_complete_full/train.jsonl": {
+    "bytes": 75037696,
+    "sha256": "cc0ebac54c6ebd9b8db0718973e304cb222260a9b32e44129ac5b363074f4ad6"
+  },
+  "base/data/sft/magicoder_complete_full/val.jsonl": {
+    "bytes": 1115981,
+    "sha256": "177ffcd724da90986d55e611da2483ae5e843690bf2464a71ddf6f49c5ec8ca1"
+  },
+  "base/data/sft/magicoder_full/manifest.json": {
+    "bytes": 1405,
+    "sha256": "88db5d569557ee93ca0ab5fae02a4a7238f4fe38a128678799764fd2836f31e4"
+  },
+  "base/data/sft/magicoder_full/train.jsonl": {
+    "bytes": 88686619,
+    "sha256": "45f7aa4cbdb248eb71207e59bfae6e1b702879ea8346bb99284aae3e1b9a0442"
+  },
+  "base/data/sft/magicoder_full/val.jsonl": {
+    "bytes": 1148805,
+    "sha256": "1cdbda6dce83eccd947481842d7777cb3acb76b771f58ec0a19d41bcd874d356"
+  },
+  "base/data/sft/mbpp_full/manifest.json": {
+    "bytes": 2874,
+    "sha256": "3a08dd3006635e0c302f223719f7dda069363e5f3cc790891b4603bacee80582"
+  },
+  "base/data/sft/mbpp_full/train.jsonl": {
+    "bytes": 203494,
+    "sha256": "957ca1bd5c80aba6d56c7d413de8cd86c2ed11bf78cec74676ac80b4112a127f"
+  },
+  "base/data/sft/mbpp_full/val.jsonl": {
+    "bytes": 11448,
+    "sha256": "7d5b25e80297e5db13fcc717cbdaa2d65b140bdcc8a6bfb44daddca04a715d28"
+  },
+  "base/data/sft/metamathqa_full/manifest.json": {
+    "bytes": 1386,
+    "sha256": "c090bd4a8a993ef37a14fc9e3a3ebb68785b4ae2788871de8c650355dd184fb7"
+  },
+  "base/data/sft/metamathqa_full/train.jsonl": {
+    "bytes": 195608318,
+    "sha256": "053bb6223df99f866fe15eb55972d0c3043415f5ffd0faa299bde17e3fc23202"
+  },
+  "base/data/sft/metamathqa_full/val.jsonl": {
+    "bytes": 421781,
+    "sha256": "21628c6932eca87c4275a75ebe84c8943445207c50fdc0521fdef15188c86e89"
+  },
+  "base/data/sft/smoltalk_complete_full/manifest.json": {
+    "bytes": 1767,
+    "sha256": "441134715cad03c999d9da8935e74276e2d710ac9bd60918fc954bc71a863e84"
+  },
+  "base/data/sft/smoltalk_complete_full/train.jsonl": {
+    "bytes": 582769653,
+    "sha256": "4732b5fc49618a14d8b58cfcbf5467d316633173758fca4032e623741bfcae76"
+  },
+  "base/data/sft/smoltalk_complete_full/val.jsonl": {
+    "bytes": 1057276,
+    "sha256": "c9e6916b54a56bf667a45d74b088161632bee90dfce01a7d8c98723016a0f486"
+  },
+  "base/data/sft/smoltalk_full/manifest.json": {
+    "bytes": 2902,
+    "sha256": "39cf4f0c7f5e8e9a830c13dcc91487835afc70c7cae9b74e773c4ae87c1a70a6"
+  },
+  "base/data/sft/smoltalk_full/train.jsonl": {
+    "bytes": 1868754995,
+    "sha256": "bf2212bbf3558becc07bae8c6ec6808e990007255e933e4ab91954c5e60f66de"
+  },
+  "base/data/sft/smoltalk_full/val.jsonl": {
+    "bytes": 2061173,
+    "sha256": "7f84e27eccf6b7fc8cbb8e8d3d02ce03e1eef7c6ecaa5c6a0445f9899a5be94e"
+  },
+  "base/data/sft/tinygsm_full/manifest.json": {
+    "bytes": 1720,
+    "sha256": "b59a294b01f6149b1329aea37d160ecfc97b651027eab058a4c028745ab611cc"
+  },
+  "base/data/sft/tinygsm_full/train.jsonl": {
+    "bytes": 571589234,
+    "sha256": "12872c5e40092ebaf5453f8e36d6a3a96c00ee7920d53a9a7dba3c40f535412a"
+  },
+  "base/data/sft/tinygsm_full/val.jsonl": {
+    "bytes": 414671,
+    "sha256": "da46997db666c8cad27fd34419066700950c343d2733186bc30389604fb22e9a"
+  },
+  "base/tokenizer/token_bytes.pt": {
+    "bytes": 132649,
+    "sha256": "39a41bced1efd7f665e37c213136951d540daf04b0300e1387d85881fa85b996"
+  },
+  "base/tokenizer/tokenizer.pkl": {
+    "bytes": 405051,
+    "sha256": "38d623aecdf3741068dc96b41bb5c0bac837d480b99cb2c14268a7b0ce90e459"
+  },
+  "environment.json": {
+    "bytes": 4209,
+    "sha256": "775115b325346bb0f4d8756f81155318cb22b7f7430c01248969c8aaebf06a77"
+  },
+  "events.jsonl": {
+    "bytes": 9629,
+    "sha256": "429a3b46e9a19409467cd85cdcf06d086a2b973bac6fe89fe94bcb676b20ee09"
+  },
+  "logs/budget-detail.log": {
+    "bytes": 1277,
+    "sha256": "24ffa3e8248d2d5d3d6a71045271bdd3a8f9943ff00461de2811b4b44246ab63"
+  },
+  "logs/budget.log": {
+    "bytes": 101,
+    "sha256": "c00fb68d20f59778b4b8a5c0094e19446daba6099c30ef6974e69abcf6e77fe4"
+  },
+  "logs/evaluate.log": {
+    "bytes": 2117,
+    "sha256": "3696e3ce65a76ad4f40a570c82e543a06e3eb11848473fe66e38332a476cbd31"
+  },
+  "logs/execution-audit.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "logs/flops.log": {
+    "bytes": 231,
+    "sha256": "a004d394cd7b805fd8a830064d3960cb9150d54e58ca2b12286607992d52cb37"
+  },
+  "logs/sft.log": {
+    "bytes": 128503,
+    "sha256": "b7ed37dabbc90b617aa065c7ecfd7e304bbcea5276329f5fcaefcafe36c8f486"
+  },
+  "metrics/final.json": {
+    "bytes": 1290,
+    "sha256": "6fbc6cdf36e8a79d1de57356eafedefadc61a37ad35396bfaafc176a18e3b966"
+  },
+  "metrics/final_outputs.jsonl": {
+    "bytes": 285916,
+    "sha256": "87d8f3da8231ddd5e5b6363093ed33d44c2a661581f7c68b667bae85b4b9ef0b"
+  },
+  "metrics/final_protocol_audit.json": {
+    "bytes": 2342,
+    "sha256": "c1f5ba1db29985908a1f5e6597527f36a6000524a6ffa8817c0f867c1a07bad8"
+  },
+  "recipe.json": {
+    "bytes": 6151,
+    "sha256": "13e84471abf67a8f5d2363c7c684f31fc9347f575d68aaad4f12c0f9a5525c13"
+  },
+  "run.json": {
+    "bytes": 15344,
+    "sha256": "901cfb0a0087adacc71482ab56220bfd24ffb1ec727d77ece491770b15a8d7d9"
+  },
+  "source.tar": {
+    "bytes": 47390720,
+    "sha256": "e34e8bddcf147c6bf9e9fa59525e97abeff997aeb469b09a67ab844130fb36b1"
+  },
+  "source_hashes.json": {
+    "bytes": 557441,
+    "sha256": "f10be70bbb020c48bf5d19e908ecd509d3a6bf73d7baca2545dd79ee923c7429"
+  }
+}

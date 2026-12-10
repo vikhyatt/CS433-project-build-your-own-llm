@@ -1,0 +1,34 @@
+{
+  "base/base_checkpoints/20261130-vagrawal-baseline-04-baseline-a01/model_002520.pt": {
+    "bytes": 792761399,
+    "sha256": "dca17515c1d76386d94bbbdf5e80956b55d6e96ce5418cab85f79d1470de6418"
+  },
+  "base/base_checkpoints/20261130-vagrawal-baseline-04-baseline-a01/optim_002520_rank0.pt": {
+    "bytes": 1023410176,
+    "sha256": "83f7754106086879c978abce10a6026160d3ce66f482c80be14f2b7882fdd6a6"
+  },
+  "environment.json": {
+    "bytes": 4209,
+    "sha256": "11e3fc0561f4543207b80a088b6e98c9f360b034f95a668cd9ae98f0f35ff3d7"
+  },
+  "events.jsonl": {
+    "bytes": 1145,
+    "sha256": "04917dcffbd812ad7e8bc72cf40402991324b96eca1406abadcf23bdc5b96625"
+  },
+  "recipe.json": {
+    "bytes": 6604,
+    "sha256": "c4b011dc273811fe39361577a6804520f970b0feb8052e6466ed4e7a82b35217"
+  },
+  "run.json": {
+    "bytes": 10820,
+    "sha256": "8887a19e7e615a10bc22e65f1eb0def71761001d9a9a383644d94fe7df1d44ad"
+  },
+  "source.tar": {
+    "bytes": 4597760,
+    "sha256": "55bc4fe558579b23cd5e6f5fd6b4107311ccf3b26a64941b3d6c0fea5093d7d4"
+  },
+  "source_hashes.json": {
+    "bytes": 54088,
+    "sha256": "c9cbc29ee9d90fbf4ca6a903380b16421b254f2a1f1c01e9a090be6791dc05dc"
+  }
+}

@@ -1,0 +1,558 @@
+{
+  "base/audit/catalog_capacity.json": {
+    "bytes": 11205,
+    "sha256": "faee695a20102e14f6b17e28459aa3d066b6ea398e71a674ec40050af6deb646"
+  },
+  "base/audit/coverage_allocation.json": {
+    "bytes": 8276,
+    "sha256": "3b7706b7bff293de69c47a8193a5f09de5c1968d9149d9a2223ec24f43846bc6"
+  },
+  "base/base_checkpoints/20261201-vagrawal-webmathcode-01-data-a02/meta_005176.json": {
+    "bytes": 3713,
+    "sha256": "abeca61a7c892030165cd6ceb7fdfe58d698c1a14ffe95ed0d3dbbe842f85e66"
+  },
+  "base/base_checkpoints/20261201-vagrawal-webmathcode-01-data-a02/model_005176.pt": {
+    "bytes": 792761399,
+    "sha256": "5da1a0e89d2b6c7c947e17a4469e91da370e482eccd1719b95f8a1d76c5f88c7"
+  },
+  "base/base_checkpoints/20261201-vagrawal-webmathcode-01-data-a02/optim_005176_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "e9cc347948081efd33bbb94a013d52669d5c4d85c40f65b18a27af94a8e62f4d"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/meta_000025.json": {
+    "bytes": 3502,
+    "sha256": "cb84ab768806c771fbc0faef337141eb7b979e46ec1a61ab1ce8e815efaecedb"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/meta_000050.json": {
+    "bytes": 3502,
+    "sha256": "01d801c42b1050d41c6b4335247ccac73c3ee557371bbee479008eb3a45115e6"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/meta_000075.json": {
+    "bytes": 3502,
+    "sha256": "d485252f5006e5d9be736502eecfd15b12f42768a13864a35892b046e5ad0958"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/meta_000100.json": {
+    "bytes": 3503,
+    "sha256": "769deb9eeb84631b3411625ff4caa1b29666b8eac6aa4be62ffa7c5c9b74a652"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/meta_000125.json": {
+    "bytes": 3502,
+    "sha256": "a31d32bab9607f52044fd0564e833c001ae2bafa66f7b2313536081a2cce8e7a"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/meta_000150.json": {
+    "bytes": 3504,
+    "sha256": "942cd2e7a07c0463afaf1de21a168d49c1cc7ff3da85bdba4756db2ba5d74a02"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/meta_000175.json": {
+    "bytes": 3504,
+    "sha256": "38cd9ae9e81843138a6e9d28ecd53fd8bf7e48e84413e7b45cadbbdd763099fb"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/meta_000200.json": {
+    "bytes": 3506,
+    "sha256": "d32756160bf045106ee7380648743331d51feab9d1a70694d8ca750754333abb"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/meta_000225.json": {
+    "bytes": 3505,
+    "sha256": "c5008f905fff355d56e2cff6c5548209f6f89745b9a48247e6b4c4861c989d67"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/meta_000250.json": {
+    "bytes": 3505,
+    "sha256": "22e48ba14a02d2a33c5f1d17b3f36e7208e5bd33a5576f6bfecab0a439d67183"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/meta_000275.json": {
+    "bytes": 3507,
+    "sha256": "9eb4c6f757761af01698b90f102a689d8db77053ac013214a7190599bce34032"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/meta_000300.json": {
+    "bytes": 3507,
+    "sha256": "ea09aac054978bc5c5bca62a0d20bf3ba38f0129f0b04e3489f3b29411588308"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/meta_000325.json": {
+    "bytes": 3507,
+    "sha256": "c10a0a3ae11850d5d821792e7da6c1c976511019e5781c075e6705ae90717a8a"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/meta_000350.json": {
+    "bytes": 3505,
+    "sha256": "d5ff0060e8adc784689fbd68ded61ffe1a81b37d146ff686ef589abc36cda2e4"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/meta_000375.json": {
+    "bytes": 3505,
+    "sha256": "c3f037e399ec03cdc26e0cc47eca9746a5c74e384c1b528b31f495c348174567"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/meta_000400.json": {
+    "bytes": 3507,
+    "sha256": "e7901a87d4246be5c351e8fe9fe4a3560dc9cec2ff407bd2a34a78405e43b888"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/meta_000425.json": {
+    "bytes": 3507,
+    "sha256": "d2a1fd63706583ff5b1cbb00c3ba32d00ac24bd21b21244a022cea8dee06aff1"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/meta_000450.json": {
+    "bytes": 3507,
+    "sha256": "9d8e1eb04653e427d30751b75a6ff01df73ebdb6446b23f6fff34ed9283feb68"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/meta_000475.json": {
+    "bytes": 3506,
+    "sha256": "93697f4d118e9087ca7d63d9e5bf5cfb18d77194190bb8b36ebf5b5b68956554"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/meta_000500.json": {
+    "bytes": 3505,
+    "sha256": "a1987e17914b58de3d5c6787472a2dc76877c76b8a68661b46516b150e4fae6e"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/meta_000525.json": {
+    "bytes": 3507,
+    "sha256": "a2e4e2b8b067a74fd612fe03595df29aa2458368f6040b98574a3446aa48742f"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/meta_000550.json": {
+    "bytes": 3507,
+    "sha256": "ff2f4e1f9c851a5035292128b7005202cb15a8d30f380ee0aea1c919e9741afa"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/meta_000575.json": {
+    "bytes": 3507,
+    "sha256": "5919342697215a5cd8bcb3b349849523fc363bb1f8b6ff851ea10a1b40520433"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/meta_000600.json": {
+    "bytes": 3506,
+    "sha256": "6afbd9736b4e5574260a9e9021cc6031164aa5e199e7230d84b25a4019c5c67f"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/meta_000625.json": {
+    "bytes": 3504,
+    "sha256": "3f8c5285b7ec6ab06e908b6603eccd395d5893f30c47251169a8dbca96125545"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/meta_000650.json": {
+    "bytes": 3507,
+    "sha256": "eb0d8dfa4f357344874b84fc4c9550527b9a41fb6a8e5b50850b2a5b99799337"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/meta_000675.json": {
+    "bytes": 3507,
+    "sha256": "95fbb5767d1185826529a1cec93ff013e7ae3a967030f0e1ecef092ed99ac58a"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/meta_000700.json": {
+    "bytes": 3507,
+    "sha256": "21e1d20ee46cda69072b986d1dfdf21cc0359093f69d75c659b0bda14c4aafa9"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/meta_000725.json": {
+    "bytes": 3506,
+    "sha256": "f48ff414463123813d2f55c1c8eefe4fac14dc29a14a8cf85b20d44318210c07"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/meta_000750.json": {
+    "bytes": 3505,
+    "sha256": "f494d4e340d429fa77840b92395f9e89f592e470a4def2c0dd3f713c6aa0d7bb"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/meta_000768.json": {
+    "bytes": 3506,
+    "sha256": "3de1fb379afdd92890d2f9cd60d5c9b1c7f2fe7f560f1adbed0930347e2da114"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/model_000025.pt": {
+    "bytes": 792761399,
+    "sha256": "81b68f6f701a61519661be8a4e46892f95719274be607f4e511ca0e7bc7d26e3"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/model_000050.pt": {
+    "bytes": 792761399,
+    "sha256": "26f4d6f77f2086da191a747146f12897d0cc53dcdd6ac0e72aba529e23c2efc8"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/model_000075.pt": {
+    "bytes": 792761399,
+    "sha256": "2facbf0918c5bd263a31a335c84b8d944047c62b2a74ef26b52db857d93341fe"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/model_000100.pt": {
+    "bytes": 792761399,
+    "sha256": "8a71f9a330c880fdffbe176ef756ea7bcf04f208886330ac125ea59a3a565be6"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/model_000125.pt": {
+    "bytes": 792761399,
+    "sha256": "0ff8754fb4ecd93b4232c984b191be79e6025997f202434815af403591f5d3f4"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/model_000150.pt": {
+    "bytes": 792761399,
+    "sha256": "d4bb3054bce15f74d6f01a6b641e56fb6f751c7a947bf7839da960334516e814"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/model_000175.pt": {
+    "bytes": 792761399,
+    "sha256": "c3338c0d7fc6145a0fc72cd3ca203bf9248977a41c419493258e94065ab92c47"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/model_000200.pt": {
+    "bytes": 792761399,
+    "sha256": "9af13cbc1153d46b486a75dbb4a4e0427f6c2abbbc0decdebcea57109460aff7"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/model_000225.pt": {
+    "bytes": 792761399,
+    "sha256": "6cbbaebb139b9550a477bbc729d56590e10e44394a3367853626c249c3c37849"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/model_000250.pt": {
+    "bytes": 792761399,
+    "sha256": "a391eb2039d8e77fd43772629538adb2dab531a5818571d10cce90ed3396425a"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/model_000275.pt": {
+    "bytes": 792761399,
+    "sha256": "80abd5e7b2afc3218cbf90a625dec0e18573148ba38dcbab94b6d772cae6a591"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/model_000300.pt": {
+    "bytes": 792761399,
+    "sha256": "43272cc7c03abf03f7071a770f26127ac4cd2beb0a70611e8519e9281de35925"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/model_000325.pt": {
+    "bytes": 792761399,
+    "sha256": "db6a2b956e871588c3822b948faf16ab24b37a746802da6560463dfaa6f94429"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/model_000350.pt": {
+    "bytes": 792761399,
+    "sha256": "f8183802ec02efdc64b207199d97459afa7bde7b44478c6814dd018ea966489f"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/model_000375.pt": {
+    "bytes": 792761399,
+    "sha256": "e81e339a45dc5c5cc0d7e28e7649eb78537eae10c9840371f846efa6fefee37f"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/model_000400.pt": {
+    "bytes": 792761399,
+    "sha256": "120bd0f84f7d4bd4d226a023a22b1461da221858c78c4f15161bd4790d27717d"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/model_000425.pt": {
+    "bytes": 792761399,
+    "sha256": "2f73553a4e6c739a557860d0971cbe8e1df43ba776df892dd7271e7f1f4b88c5"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/model_000450.pt": {
+    "bytes": 792761399,
+    "sha256": "9aca706389795810c00b1f95614cfcf4f393df3173c9b70ddf84f02853e979ba"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/model_000475.pt": {
+    "bytes": 792761399,
+    "sha256": "46ba9305e26d181baf1f2d143ff0f8b5ffc9f5ff2c684de0758c9d35d6a527d7"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/model_000500.pt": {
+    "bytes": 792761399,
+    "sha256": "69e16e44f6546302edb3e2e9b0ea1149651c24803aff0b8f54df44de82c64bf2"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/model_000525.pt": {
+    "bytes": 792761399,
+    "sha256": "8cf91d20c01b6e31b224cd518fde2fdaea16023b1a721b1502dd28428bb0f93b"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/model_000550.pt": {
+    "bytes": 792761399,
+    "sha256": "dcd0f26717c8c8ac7284f8f940019a7e38e59335f1a454f61482079f0db30fd6"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/model_000575.pt": {
+    "bytes": 792761399,
+    "sha256": "8af840135b50e657eaff63deadce5c0c295648da0bc565905e51d61833db8f7f"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/model_000600.pt": {
+    "bytes": 792761399,
+    "sha256": "3849b11875a5f5a230e3d6e6fc7ff84fc9580d84b7e9e9c6d668925363d69821"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/model_000625.pt": {
+    "bytes": 792761399,
+    "sha256": "5056f25d53e56885a9bae52e7d3111a2e89edce813382255e796ff25c34140e8"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/model_000650.pt": {
+    "bytes": 792761399,
+    "sha256": "48a7f5eccd5515a62e45834770a21237e404ea3605234939d69687b2b41d13e5"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/model_000675.pt": {
+    "bytes": 792761399,
+    "sha256": "96030458be84b806311c62e38f2dfdb33194e16768a20eb1be2cae69ed130d1c"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/model_000700.pt": {
+    "bytes": 792761399,
+    "sha256": "4d06ae8fdd0fa2cc1540987b0766909d7d4e4963a258e2647325a6f5d0d83e6d"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/model_000725.pt": {
+    "bytes": 792761399,
+    "sha256": "68aa24a76b8edb5c2a975d592418166079f06ac08ea5fa2cda4012c8e43365f1"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/model_000750.pt": {
+    "bytes": 792761399,
+    "sha256": "93729687911a631a5320d4de13fa91c60a13b4b3a53b3cc41827fbc810714d69"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/model_000768.pt": {
+    "bytes": 792761399,
+    "sha256": "53cc38a3431833e8bb63068610142082e69b912d5ba21d66f22835486452153c"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/optim_000025_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "b6a0cfb096fdc6e6cd2c6d99c8a3f3612dea1eac9afa5e4afdf7eadf45455200"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/optim_000050_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "43d2fd20d4778266cde72546b59b6f4dd1ff3e1fdc68b574a59279341e5fad05"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/optim_000075_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "1a88d97376ecf33ea4632b8d5430f36ab030cec11f5528074027847a76c4d9dc"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/optim_000100_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "0e78a6aec3be130fdd324d338683f1714831074a1bf1472b0268fc039b3919c5"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/optim_000125_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "b5b96a270497544e49ec2ca3595b9825d94e87133ad54d70bce50d6206a30ee5"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/optim_000150_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "f77c3e3ac4a138a7e764d0d26ed10a549b57a22c3268c338e867ec1e8c0b5f20"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/optim_000175_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "1c2dd6fa628decb770defe9f777707eab1fe0071a6fab325c422cf2d97a17f16"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/optim_000200_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "237dc69311b6c76020f84692895631a8dae9b6e95897aca3060403ab31b6e061"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/optim_000225_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "d754fa1e42bf80b0abbc6c71bf1f77f24d5ccc443a503e1917ca95d403886d6d"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/optim_000250_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "739e108f95952cfcfe611d40ac14c423028457c52627d833b8b673e450345a9e"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/optim_000275_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "15d3206f9fbe46d6b955c119fa1085a3b16195105925b3a938a7e608ead03ed5"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/optim_000300_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "1b6b1c2e5d14c5179b305f1a65231e53b346fe3c265d095dcc9dadf2cb881c7f"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/optim_000325_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "3837746ae0db7125e55f672c295ed0069d58d6772be07cd8fa8ec0ab4a081bd7"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/optim_000350_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "3c72226772f1c92254521dee8f39ded3af13331a852ad6ec9d850e9c9eb9a34d"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/optim_000375_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "c3752efb9f711e01b5fe626b8f57c2a9dead685906352b400425df831e479bea"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/optim_000400_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "aaa60a0e4676260f62ada32a0318ddc457e91119852249024c6f350b476a002e"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/optim_000425_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "8926460c5c3a19e3d55cf9d3a2d28e41f5d65ad4b1ac4d53135f123f8d586fcd"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/optim_000450_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "bc3a7b654c084a130d9504f91626bd2cbdc76e4be9836c5df1f740b48b51f033"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/optim_000475_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "ef20fef69403616ae54cd2cf07fcc475b687ef5c0c8fa8d3369d94e3d6daa23b"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/optim_000500_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "2dcf3fd43ac18a3a515bf8fc22156fc7a5fff3bc68699a9f63e178c84f938988"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/optim_000525_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "baf3a920bf83e913951ccce83f460ca7e6ad3b5a23d077472cd9fd6c26692c91"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/optim_000550_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "e47f52eb8685b1b02e5a9dbeb079c1f0b00783c28e274a28ec71ff45855737e8"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/optim_000575_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "9f95d2c4e48c3fc22b8e6abb4620bd7d436109c643dedf1816a9251d17f52998"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/optim_000600_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "c2f83a5b99f1085775b384e4fa85b27da2455a6eb84cf38ef4cd2d0ba02c103e"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/optim_000625_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "65d5c712b3df51da66a54aebf22d664b7d7c87813e2c5f6026c94183f5bed2f5"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/optim_000650_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "87808368956fa419f13ba4de89ab2c0e7a19082f7cc170ebba943a5c3e55ad65"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/optim_000675_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "82bf426120045328e1cf1d9c498ad71134301a41d02b0aaa5d2a5754879068b8"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/optim_000700_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "711883ea3eb8ea0ae74850d97f5c22e24c184eeb12c38aeb0ae9845b76fd4c2c"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/optim_000725_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "6e07613294c5260d08c9368e15724da6abc3f987ccd976367db5216c9c8e318f"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/optim_000750_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "5fd37bded102c6caa8e3bb225fa1802fbd253a5a498aa66c2dea427c5441aeb9"
+  },
+  "base/chatsft_checkpoints/20261209-achkrou-warmdown02-768-a01/optim_000768_rank0.pt": {
+    "bytes": 1246165237,
+    "sha256": "808ad8b8068d03e88d817c9530e80c13861f3f00ec7850b970d466cae3310518"
+  },
+  "base/data/sft/gsm8k_full/manifest.json": {
+    "bytes": 1374,
+    "sha256": "87af841d03d68fd4fa9acd112ba3430ee0aa5e44e26c9c5e0adb2f0979683fd6"
+  },
+  "base/data/sft/gsm8k_full/train.jsonl": {
+    "bytes": 6711072,
+    "sha256": "7ff2337ba0f8be1bf39b094031250468a7850dcf8ca030a04e5e2b53ceb8bf78"
+  },
+  "base/data/sft/gsm8k_full/val.jsonl": {
+    "bytes": 347860,
+    "sha256": "5f9f9bb4eff05d85dbe396e9be0eb14fa5a0ea9f692297470e28964f4631e340"
+  },
+  "base/data/sft/magicoder_complete_full/manifest.json": {
+    "bytes": 1482,
+    "sha256": "e0ede6ffd984a9993620e43d09faa8536975536069657642902c81d771df2caa"
+  },
+  "base/data/sft/magicoder_complete_full/train.jsonl": {
+    "bytes": 75037696,
+    "sha256": "cc0ebac54c6ebd9b8db0718973e304cb222260a9b32e44129ac5b363074f4ad6"
+  },
+  "base/data/sft/magicoder_complete_full/val.jsonl": {
+    "bytes": 1115981,
+    "sha256": "177ffcd724da90986d55e611da2483ae5e843690bf2464a71ddf6f49c5ec8ca1"
+  },
+  "base/data/sft/magicoder_full/manifest.json": {
+    "bytes": 1405,
+    "sha256": "88db5d569557ee93ca0ab5fae02a4a7238f4fe38a128678799764fd2836f31e4"
+  },
+  "base/data/sft/magicoder_full/train.jsonl": {
+    "bytes": 88686619,
+    "sha256": "45f7aa4cbdb248eb71207e59bfae6e1b702879ea8346bb99284aae3e1b9a0442"
+  },
+  "base/data/sft/magicoder_full/val.jsonl": {
+    "bytes": 1148805,
+    "sha256": "1cdbda6dce83eccd947481842d7777cb3acb76b771f58ec0a19d41bcd874d356"
+  },
+  "base/data/sft/mbpp_full/manifest.json": {
+    "bytes": 2874,
+    "sha256": "3a08dd3006635e0c302f223719f7dda069363e5f3cc790891b4603bacee80582"
+  },
+  "base/data/sft/mbpp_full/train.jsonl": {
+    "bytes": 203494,
+    "sha256": "957ca1bd5c80aba6d56c7d413de8cd86c2ed11bf78cec74676ac80b4112a127f"
+  },
+  "base/data/sft/mbpp_full/val.jsonl": {
+    "bytes": 11448,
+    "sha256": "7d5b25e80297e5db13fcc717cbdaa2d65b140bdcc8a6bfb44daddca04a715d28"
+  },
+  "base/data/sft/metamathqa_full/manifest.json": {
+    "bytes": 1386,
+    "sha256": "c090bd4a8a993ef37a14fc9e3a3ebb68785b4ae2788871de8c650355dd184fb7"
+  },
+  "base/data/sft/metamathqa_full/train.jsonl": {
+    "bytes": 195608318,
+    "sha256": "053bb6223df99f866fe15eb55972d0c3043415f5ffd0faa299bde17e3fc23202"
+  },
+  "base/data/sft/metamathqa_full/val.jsonl": {
+    "bytes": 421781,
+    "sha256": "21628c6932eca87c4275a75ebe84c8943445207c50fdc0521fdef15188c86e89"
+  },
+  "base/data/sft/smoltalk_complete_full/manifest.json": {
+    "bytes": 1767,
+    "sha256": "441134715cad03c999d9da8935e74276e2d710ac9bd60918fc954bc71a863e84"
+  },
+  "base/data/sft/smoltalk_complete_full/train.jsonl": {
+    "bytes": 582769653,
+    "sha256": "4732b5fc49618a14d8b58cfcbf5467d316633173758fca4032e623741bfcae76"
+  },
+  "base/data/sft/smoltalk_complete_full/val.jsonl": {
+    "bytes": 1057276,
+    "sha256": "c9e6916b54a56bf667a45d74b088161632bee90dfce01a7d8c98723016a0f486"
+  },
+  "base/data/sft/smoltalk_full/manifest.json": {
+    "bytes": 2902,
+    "sha256": "39cf4f0c7f5e8e9a830c13dcc91487835afc70c7cae9b74e773c4ae87c1a70a6"
+  },
+  "base/data/sft/smoltalk_full/train.jsonl": {
+    "bytes": 1868754995,
+    "sha256": "bf2212bbf3558becc07bae8c6ec6808e990007255e933e4ab91954c5e60f66de"
+  },
+  "base/data/sft/smoltalk_full/val.jsonl": {
+    "bytes": 2061173,
+    "sha256": "7f84e27eccf6b7fc8cbb8e8d3d02ce03e1eef7c6ecaa5c6a0445f9899a5be94e"
+  },
+  "base/data/sft/tinygsm_full/manifest.json": {
+    "bytes": 1720,
+    "sha256": "b59a294b01f6149b1329aea37d160ecfc97b651027eab058a4c028745ab611cc"
+  },
+  "base/data/sft/tinygsm_full/train.jsonl": {
+    "bytes": 571589234,
+    "sha256": "12872c5e40092ebaf5453f8e36d6a3a96c00ee7920d53a9a7dba3c40f535412a"
+  },
+  "base/data/sft/tinygsm_full/val.jsonl": {
+    "bytes": 414671,
+    "sha256": "da46997db666c8cad27fd34419066700950c343d2733186bc30389604fb22e9a"
+  },
+  "base/tokenizer/token_bytes.pt": {
+    "bytes": 132649,
+    "sha256": "39a41bced1efd7f665e37c213136951d540daf04b0300e1387d85881fa85b996"
+  },
+  "base/tokenizer/tokenizer.pkl": {
+    "bytes": 405051,
+    "sha256": "38d623aecdf3741068dc96b41bb5c0bac837d480b99cb2c14268a7b0ce90e459"
+  },
+  "environment.json": {
+    "bytes": 6226,
+    "sha256": "11c97bfc5d3703138a99161e18f7cb234178028aa35047f0d3600f95106f942a"
+  },
+  "events.jsonl": {
+    "bytes": 9602,
+    "sha256": "1ffdfe8a6c3fbe5c68846cbe94a7383f471c1dcc4aeeb476667630497d4fa371"
+  },
+  "logs/budget-detail.log": {
+    "bytes": 1277,
+    "sha256": "24ffa3e8248d2d5d3d6a71045271bdd3a8f9943ff00461de2811b4b44246ab63"
+  },
+  "logs/budget.log": {
+    "bytes": 101,
+    "sha256": "c00fb68d20f59778b4b8a5c0094e19446daba6099c30ef6974e69abcf6e77fe4"
+  },
+  "logs/evaluate.log": {
+    "bytes": 2107,
+    "sha256": "6fd6968d9e1f706d423957a053d895b6e31efd908d91adaf0e8ee8d05f8ce925"
+  },
+  "logs/execution-audit.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "logs/flops.log": {
+    "bytes": 231,
+    "sha256": "a004d394cd7b805fd8a830064d3960cb9150d54e58ca2b12286607992d52cb37"
+  },
+  "logs/sft.log": {
+    "bytes": 128057,
+    "sha256": "21d3e595248d639ee0f7031015b2d1ccf81d688a1aa5fc93dab23696831ad285"
+  },
+  "metrics/final.json": {
+    "bytes": 1291,
+    "sha256": "75fa8c4aa14d26b07249f4942308340d21b4baf648e48a602fc86924ea582686"
+  },
+  "metrics/final_outputs.jsonl": {
+    "bytes": 293677,
+    "sha256": "c6b9d585238dd1119c3c3807d2dc1050958b531f2f2774e8f1374d8d76233263"
+  },
+  "metrics/final_protocol_audit.json": {
+    "bytes": 2342,
+    "sha256": "2cfcd9757e4324ab96ad266a6351fd0fb095529e9f70a2ab3e378c68e4d1c200"
+  },
+  "recipe.json": {
+    "bytes": 6416,
+    "sha256": "d639745ddbf28f529c164f04ca5b25e406096bc35a028f254f3043cf09924d97"
+  },
+  "run.json": {
+    "bytes": 15576,
+    "sha256": "4a29534cc99e133116270e9afc5f5edaa1b42a086dee691912432c813654635c"
+  },
+  "source.tar": {
+    "bytes": 47390720,
+    "sha256": "103c45c537b798678f7dd105606d50d6a8cbd3f7474d52f63ffa0e57a1c6c0ce"
+  },
+  "source_hashes.json": {
+    "bytes": 557439,
+    "sha256": "16ecb01b1ea61a6cb5081f57adf147ceaa26e9d3607c02531bb1f3a496a12604"
+  }
+}

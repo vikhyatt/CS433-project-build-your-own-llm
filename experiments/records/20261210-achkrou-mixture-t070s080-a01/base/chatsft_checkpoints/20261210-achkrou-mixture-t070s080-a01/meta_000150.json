@@ -1,0 +1,100 @@
+{
+  "step": 150,
+  "val_bpb": 0.5610345552988932,
+  "model_config": {
+    "sequence_len": 1024,
+    "vocab_size": 32768,
+    "n_layer": 12,
+    "n_head": 6,
+    "n_kv_head": 6,
+    "n_embd": 768,
+    "window_pattern": "L"
+  },
+  "user_config": {
+    "run": "20261210-achkrou-mixture-t070s080-a01-sft",
+    "device_type": "cuda",
+    "source": "base",
+    "model_tag": "20261201-vagrawal-webmathcode-01-data-a02",
+    "model_step": 5176,
+    "output_tag": "20261210-achkrou-mixture-t070s080-a01",
+    "load_optimizer": 1,
+    "num_iterations": 768,
+    "max_seq_len": 1024,
+    "device_batch_size": 32,
+    "batch_size": 512,
+    "embedding_lr": 0.3,
+    "unembedding_lr": 0.008,
+    "matrix_lr": 0.02,
+    "init_lr_frac": 0.8,
+    "warmup_ratio": 0.0,
+    "warmdown_ratio": 0.5,
+    "final_lr_frac": 0.0,
+    "eval_every": 200,
+    "eval_tokens": 5242880,
+    "val_every": 0,
+    "val_max_problems": 400,
+    "val_suite": "data/val",
+    "save_every": 25,
+    "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:0.7,metamathqa_full:1,magicoder_full:1,smoltalk_full:0.8"
+  },
+  "max_seq_len": 1024,
+  "device_batch_size": 32,
+  "batch_size": 512,
+  "total_batch_size": 524288,
+  "compute_ledger": {
+    "stages": [
+      {
+        "uid": "b2191509ecca445399d3ed2ea0da7b75",
+        "stage": "base_train",
+        "flops": 2.100013061124391e+18,
+        "finished_at": "2026-12-01T20:17:26+00:00",
+        "run": "20261201-vagrawal-webmathcode-01-data-a02-pretrain",
+        "model_tag": "20261201-vagrawal-webmathcode-01-data-a02",
+        "step": 5176,
+        "tokens": 2713714688,
+        "mixture": {
+          "fineweb": 0.5714285714285714,
+          "finemath": 0.2857142857142857,
+          "codeparrot": 0.14285714285714285
+        },
+        "init_from": null,
+        "data": {
+          "pretrain": {
+            "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98",
+            "finemath": "0e656ab4c196cc669cd9a791e7b58a0177ccc696edaa6480d24e6768b1b16651",
+            "codeparrot": "00fd9e700dc9febca5f55e59443b9e0109060ecc443e847066887c8254e02372"
+          }
+        },
+        "source_tokens": {
+          "fineweb": 1550694400,
+          "finemath": 775347200,
+          "codeparrot": 387673088
+        },
+        "mixture_unit": "packed"
+      },
+      {
+        "uid": "85dfd4e31da649669f9f2587d4a4b199",
+        "stage": "sft",
+        "flops": 6.08581837651968e+16,
+        "finished_at": "2026-12-10T02:36:05+00:00",
+        "run": "20261210-achkrou-mixture-t070s080-a01-sft",
+        "model_tag": "20261210-achkrou-mixture-t070s080-a01",
+        "step": 150,
+        "tokens": 78643200,
+        "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:0.7,metamathqa_full:1,magicoder_full:1,smoltalk_full:0.8",
+        "parent": "base:20261201-vagrawal-webmathcode-01-data-a02:5176",
+        "data": {
+          "sft": {
+            "gsm8k_full": "4c3b4ec36023113555c862109f80c7e4e7dc9ee8f42d6828ecbfe9d9a128e7f7",
+            "mbpp_full": "4babcd09c4df9607b7f415c08bc08310cb47fe8a2f97815b0b553ba5f28f5d25",
+            "tinygsm_full": "3fadca75e4abdb70c49313a40390ee95c67e384f1d815eae7cd1910e932b1711",
+            "metamathqa_full": "bfe4304281d23f67b8b4cc98de471de944141767641584cffcebfa4cb47df6b6",
+            "magicoder_full": "41a05bfec644648c2c659a3b3457591f6f95a4fc7688621fd078e02889a723bc",
+            "smoltalk_full": "ed33288a6cb6968d88763fadb919e94e43e6d9b76f420f84ade811ce5ae72b53"
+          }
+        }
+      }
+    ],
+    "train_flops": 2.1608712448895877e+18
+  }
+}

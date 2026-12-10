@@ -1,0 +1,343 @@
+{
+  "version": 1,
+  "id": "20261201-achkrou-sft-control-a01",
+  "recipe": {
+    "version": 1,
+    "owner": "achkrou",
+    "track": "sft",
+    "hypothesis": "Reproduce the baseline SFT procedure from the exact pretrained baseline-04 checkpoint and optimizer state.",
+    "control": "20261130-vagrawal-baseline-04-baseline-a01",
+    "changes": [
+      "Reuse exact baseline-04 pretrained checkpoint at step 2520.",
+      "Import tokenizer and four SFT datasets without rebuilding.",
+      "Remove pretraining execution; preserve its FLOPs in the parent ledger.",
+      "Keep baseline SFT hyperparameters and evaluation settings unchanged."
+    ],
+    "selection_rule": "Use the final SFT checkpoint for the initial control. Later checkpoint sweeps must predeclare candidate steps, select highest full validation final_score, break ties by lower cumulative FLOPs then earlier step.",
+    "inputs": [
+      {
+        "source": "/home/vagrawal/cs433-llm/archives/20261130-vagrawal-baseline-04-baseline-a01/base/base_checkpoints/20261130-vagrawal-baseline-04-baseline-a01/model_002520.pt",
+        "destination": "base_checkpoints/20261130-vagrawal-baseline-04-baseline-a01/model_002520.pt",
+        "sha256": "11d803f304105be3e35817b7790b15a0a973056c9a366bf0c4ab89296f044e90",
+        "producer_run": "20261130-vagrawal-baseline-04-baseline-a01",
+        "uri": "file:///home/vagrawal/cs433-llm/archives/20261130-vagrawal-baseline-04-baseline-a01"
+      },
+      {
+        "source": "/home/vagrawal/cs433-llm/archives/20261130-vagrawal-baseline-04-baseline-a01/base/base_checkpoints/20261130-vagrawal-baseline-04-baseline-a01/optim_002520_rank0.pt",
+        "destination": "base_checkpoints/20261130-vagrawal-baseline-04-baseline-a01/optim_002520_rank0.pt",
+        "sha256": "1df1e4f2f933cc1c4ea21ba51c2368f7b7962e03e57f416b32fb736bc57bbb93",
+        "producer_run": "20261130-vagrawal-baseline-04-baseline-a01",
+        "uri": "file:///home/vagrawal/cs433-llm/archives/20261130-vagrawal-baseline-04-baseline-a01"
+      },
+      {
+        "source": "/home/vagrawal/cs433-llm/archives/20261130-vagrawal-baseline-04-baseline-a01/base/base_checkpoints/20261130-vagrawal-baseline-04-baseline-a01/meta_002520.json",
+        "destination": "base_checkpoints/20261130-vagrawal-baseline-04-baseline-a01/meta_002520.json",
+        "sha256": "fc0fceea055e9434ca00eca3e227b687096d4f271535747157b6dbd23c1ef09a",
+        "producer_run": "20261130-vagrawal-baseline-04-baseline-a01",
+        "uri": "file:///home/vagrawal/cs433-llm/archives/20261130-vagrawal-baseline-04-baseline-a01"
+      },
+      {
+        "source": "/home/vagrawal/cs433-llm/archives/20261130-vagrawal-baseline-04-baseline-a01/base/tokenizer",
+        "destination": "tokenizer",
+        "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+        "producer_run": "20261130-vagrawal-baseline-04-baseline-a01",
+        "uri": "file:///home/vagrawal/cs433-llm/archives/20261130-vagrawal-baseline-04-baseline-a01"
+      },
+      {
+        "source": "/home/vagrawal/cs433-llm/archives/20261130-vagrawal-baseline-04-baseline-a01/base/data/sft/gsm8k",
+        "destination": "data/sft/gsm8k",
+        "sha256": "4d076e19012b64c686abd9155ce203b95f89bf83ed25ce2a789172145049531d",
+        "producer_run": "20261130-vagrawal-baseline-04-baseline-a01",
+        "uri": "file:///home/vagrawal/cs433-llm/archives/20261130-vagrawal-baseline-04-baseline-a01"
+      },
+      {
+        "source": "/home/vagrawal/cs433-llm/archives/20261130-vagrawal-baseline-04-baseline-a01/base/data/sft/mbpp",
+        "destination": "data/sft/mbpp",
+        "sha256": "4f41c444a429bf408af17e22ad0ca1c613c7f7c5ea1ef324e1c38588e9bc9051",
+        "producer_run": "20261130-vagrawal-baseline-04-baseline-a01",
+        "uri": "file:///home/vagrawal/cs433-llm/archives/20261130-vagrawal-baseline-04-baseline-a01"
+      },
+      {
+        "source": "/home/vagrawal/cs433-llm/archives/20261130-vagrawal-baseline-04-baseline-a01/base/data/sft/tinygsm",
+        "destination": "data/sft/tinygsm",
+        "sha256": "7e03f50f9b7187d8906fb91889b0c57015c018df0b9571afd9fb01a581565ee2",
+        "producer_run": "20261130-vagrawal-baseline-04-baseline-a01",
+        "uri": "file:///home/vagrawal/cs433-llm/archives/20261130-vagrawal-baseline-04-baseline-a01"
+      },
+      {
+        "source": "/home/vagrawal/cs433-llm/archives/20261130-vagrawal-baseline-04-baseline-a01/base/data/sft/smoltalk",
+        "destination": "data/sft/smoltalk",
+        "sha256": "2207d47bda8055869d792bb38da75401a088272cf104e34c15b132fd8d053832",
+        "producer_run": "20261130-vagrawal-baseline-04-baseline-a01",
+        "uri": "file:///home/vagrawal/cs433-llm/archives/20261130-vagrawal-baseline-04-baseline-a01"
+      }
+    ],
+    "stages": [
+      {
+        "name": "budget",
+        "module": "scripts.experiment_budget",
+        "distributed": false,
+        "args": [
+          "--plan=configs/plans/team_baseline_v1.json"
+        ]
+      },
+      {
+        "name": "budget-detail",
+        "module": "scripts.plan_budget",
+        "distributed": false,
+        "args": [
+          "--plan=configs/plans/team_baseline_v1.json"
+        ]
+      },
+      {
+        "name": "flops",
+        "module": "scripts.check_flops",
+        "distributed": false,
+        "args": [
+          "--depth=12",
+          "--aspect-ratio=64",
+          "--head-dim=128",
+          "--max-seq-len=1024",
+          "--window-pattern=L"
+        ]
+      },
+      {
+        "name": "sft",
+        "module": "scripts.chat_sft",
+        "distributed": true,
+        "args": [
+          "--source=base",
+          "--model-tag=20261130-vagrawal-baseline-04-baseline-a01",
+          "--model-step=2520",
+          "--output-tag={run_id}",
+          "--load-optimizer=1",
+          "--mixture=gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1",
+          "--num-iterations=-1",
+          "--max-seq-len=1024",
+          "--batch-size=512",
+          "--device-batch-size=32",
+          "--embedding-lr=0.3",
+          "--unembedding-lr=0.008",
+          "--matrix-lr=0.02",
+          "--init-lr-frac=0.8",
+          "--warmup-ratio=0.0",
+          "--warmdown-ratio=0.5",
+          "--final-lr-frac=0.0",
+          "--eval-every=200",
+          "--eval-tokens=5242880",
+          "--val-every=0",
+          "--val-max-problems=400",
+          "--val-suite=data/val",
+          "--save-every=25",
+          "--device-type=cuda",
+          "--run={run_id}-sft"
+        ]
+      },
+      {
+        "name": "evaluate",
+        "module": "scripts.evaluate",
+        "distributed": false,
+        "args": [
+          "--model=sft:{run_id}",
+          "--suite=data/val",
+          "--families=math,code",
+          "--max-problems=-1",
+          "--batch-size=256",
+          "--data-flops=0",
+          "--device-type=cuda",
+          "--output={run_dir}/metrics/final.json",
+          "--save-outputs={run_dir}/metrics/final_outputs.jsonl"
+        ]
+      }
+    ]
+  },
+  "commands": [
+    {
+      "name": "budget",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.experiment_budget",
+        "--plan=configs/plans/team_baseline_v1.json"
+      ]
+    },
+    {
+      "name": "budget-detail",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.plan_budget",
+        "--plan=configs/plans/team_baseline_v1.json"
+      ]
+    },
+    {
+      "name": "flops",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.check_flops",
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "sft",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.chat_sft",
+        "--source=base",
+        "--model-tag=20261130-vagrawal-baseline-04-baseline-a01",
+        "--model-step=2520",
+        "--output-tag=20261201-achkrou-sft-control-a01",
+        "--load-optimizer=1",
+        "--mixture=gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1",
+        "--num-iterations=-1",
+        "--max-seq-len=1024",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--init-lr-frac=0.8",
+        "--warmup-ratio=0.0",
+        "--warmdown-ratio=0.5",
+        "--final-lr-frac=0.0",
+        "--eval-every=200",
+        "--eval-tokens=5242880",
+        "--val-every=0",
+        "--val-max-problems=400",
+        "--val-suite=data/val",
+        "--save-every=25",
+        "--device-type=cuda",
+        "--run=20261201-achkrou-sft-control-a01-sft"
+      ]
+    },
+    {
+      "name": "evaluate",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.evaluate",
+        "--model=sft:20261201-achkrou-sft-control-a01",
+        "--suite=data/val",
+        "--families=math,code",
+        "--max-problems=-1",
+        "--batch-size=256",
+        "--data-flops=0",
+        "--device-type=cuda",
+        "--output=/home/achkrou/cs433-llm/archives/20261201-achkrou-sft-control-a01/metrics/final.json",
+        "--save-outputs=/home/achkrou/cs433-llm/archives/20261201-achkrou-sft-control-a01/metrics/final_outputs.jsonl"
+      ]
+    }
+  ],
+  "commit": "d58d4efadc6b97aee872a304c2cfbec3879e4cd5",
+  "started_at": "2026-12-01T23:08:13+00:00",
+  "status": "failed",
+  "python": "3.10.21 (main, Sep 29 2026, 14:59:52) [Clang 22.1.3 ]",
+  "executable": "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+  "platform": "Linux-5.14.0-427.42.1.el9_4.x86_64-x86_64-with-glibc2.34",
+  "host": "kl010",
+  "nproc": 1,
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "SLURM_JOB_ID": "5168298",
+    "SLURM_JOB_NODELIST": "kl010",
+    "SLURM_JOB_ACCOUNT": "cs-433",
+    "SLURM_JOB_PARTITION": "l40s",
+    "SLURM_CPUS_PER_TASK": "6",
+    "SLURM_JOB_QOS": "academic",
+    "PYTHONUNBUFFERED": "1",
+    "TMPDIR": "/tmp/5168298"
+  },
+  "base_dir": "/home/achkrou/cs433-llm/archives/20261201-achkrou-sft-control-a01/base",
+  "stages": [
+    {
+      "name": "budget",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.experiment_budget",
+        "--plan=configs/plans/team_baseline_v1.json"
+      ],
+      "started_at": "2026-12-01T23:08:58+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-01T23:09:21+00:00",
+      "seconds": 23.352467881981283
+    },
+    {
+      "name": "budget-detail",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.plan_budget",
+        "--plan=configs/plans/team_baseline_v1.json"
+      ],
+      "started_at": "2026-12-01T23:09:21+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-01T23:09:25+00:00",
+      "seconds": 3.5437926365993917
+    },
+    {
+      "name": "flops",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.check_flops",
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ],
+      "started_at": "2026-12-01T23:09:25+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-01T23:09:38+00:00",
+      "seconds": 13.716707127634436
+    },
+    {
+      "name": "sft",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.chat_sft",
+        "--source=base",
+        "--model-tag=20261130-vagrawal-baseline-04-baseline-a01",
+        "--model-step=2520",
+        "--output-tag=20261201-achkrou-sft-control-a01",
+        "--load-optimizer=1",
+        "--mixture=gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1",
+        "--num-iterations=-1",
+        "--max-seq-len=1024",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--init-lr-frac=0.8",
+        "--warmup-ratio=0.0",
+        "--warmdown-ratio=0.5",
+        "--final-lr-frac=0.0",
+        "--eval-every=200",
+        "--eval-tokens=5242880",
+        "--val-every=0",
+        "--val-max-problems=400",
+        "--val-suite=data/val",
+        "--save-every=25",
+        "--device-type=cuda",
+        "--run=20261201-achkrou-sft-control-a01-sft"
+      ],
+      "started_at": "2026-12-01T23:09:38+00:00",
+      "exit_code": 1,
+      "finished_at": "2026-12-01T23:09:49+00:00",
+      "seconds": 11.143794683739543
+    }
+  ],
+  "error": "RuntimeError: Stage sft failed with exit code 1",
+  "finished_at": "2026-12-01T23:09:49+00:00"
+}

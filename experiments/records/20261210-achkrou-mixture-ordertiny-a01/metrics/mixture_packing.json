@@ -1,0 +1,282 @@
+{
+  "admission": {
+    "checks": [
+      "schema/status",
+      "mixture/horizon",
+      "loader config/limits",
+      "recipe fixed SFT flags + official evaluation",
+      "code/data/tokenizer identity",
+      "native prefix replay",
+      "independent accounting/coverage re-derivation"
+    ],
+    "prefix_replayed_steps": 8,
+    "proof_path": "/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-mixture-ordertiny-a01/base/audit/screen/order-tiny0999.json",
+    "proof_sha256": "a51c61e171a4a90acc4dd0676b3654bad749a382b3c505b90d6f26c45091390c"
+  },
+  "candidate": "order-tiny0999",
+  "identity": {
+    "code_sha256": {
+      "nanochat/datapipe.py": "3fedf0bf9115bf53bd1131bcf17ec4dafa80bde3c5d633f710855f142d9761f2",
+      "nanochat/tokenizer.py": "28a5daae4093d4e37bb23411c52872d21a5536da33ec265fb3182522f5e10a75",
+      "scripts/chat_sft.py": "c2c54ae49f43175dbe5d79f5e62a696821bc8fa713a081c735e8f03d395c13c5",
+      "scripts/sft_coverage_study.py": "2619e000fa0c55c5e846ad4c031b55b940be466754fe4d422e18d090bd7f7313",
+      "scripts/sft_mixture_screen.py": "1ee35df14af238ae89e7cd19978f27ac03bcd66afd9038aa4ee1744b16733866",
+      "scripts/sft_scale_study.py": "1c3b32eea21c579f38886957a05e0c2f42e87517f386802bae11c7512004cb28",
+      "tasks/common.py": "1e2202bc2ad1804e5505529a1429ed2159e02c2f719aa37075aa226cca549a4b",
+      "tasks/customjson.py": "9710cadfc5a7753343af7b6264132c2aa4593924cbc4b1e5b9fd9a8b1f74b408",
+      "tasks/registry.py": "e08dfaa8189bfd509bf4973c7a06abc01595f9e554ed078dcc8145d6a78b3877"
+    },
+    "sft_sources": {
+      "gsm8k_full": {
+        "fingerprint": "4c3b4ec36023113555c862109f80c7e4e7dc9ee8f42d6828ecbfe9d9a128e7f7",
+        "pool_rows": 7100,
+        "tree_sha256": "97e9305643261d32af0a7197d8d4065b9ba1869814e269d1b4874dcadffb22fb"
+      },
+      "magicoder_full": {
+        "fingerprint": "41a05bfec644648c2c659a3b3457591f6f95a4fc7688621fd078e02889a723bc",
+        "pool_rows": 37784,
+        "tree_sha256": "11659b873866093d3bbd1800084bbf56c867af3065f496fd8da85744109b5d4e"
+      },
+      "mbpp_full": {
+        "fingerprint": "4babcd09c4df9607b7f415c08bc08310cb47fe8a2f97815b0b553ba5f28f5d25",
+        "pool_rows": 446,
+        "tree_sha256": "198077061d2e19d706d2657ee182cf9c8ea0cd3d71d12aa287e3fc52ef15e523"
+      },
+      "metamathqa_full": {
+        "fingerprint": "bfe4304281d23f67b8b4cc98de471de944141767641584cffcebfa4cb47df6b6",
+        "pool_rows": 233209,
+        "tree_sha256": "5300623aef34130c258374643a96a713c971414fd42249471e8f32a3895255e8"
+      },
+      "smoltalk_full": {
+        "fingerprint": "ed33288a6cb6968d88763fadb919e94e43e6d9b76f420f84ade811ce5ae72b53",
+        "pool_rows": 459707,
+        "tree_sha256": "c6dc7696b94d692a88062d1a460a1e689f3a8e72523a763284f85f8645ef0bfb"
+      },
+      "tinygsm_full": {
+        "fingerprint": "3fadca75e4abdb70c49313a40390ee95c67e384f1d815eae7cd1910e932b1711",
+        "pool_rows": 679132,
+        "tree_sha256": "2adbf7c08743e394001b3f78ebbfd15d8b83169938f94baa0acdc2d5760ede64"
+      }
+    },
+    "tokenizer_tree_sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db"
+  },
+  "limits": {
+    "gsm8k_full": 2,
+    "magicoder_full": 1,
+    "mbpp_full": 2,
+    "metamathqa_full": 1,
+    "smoltalk_full": 1,
+    "tinygsm_full": 1
+  },
+  "loader_config": {
+    "batch_size": 512,
+    "buffer_size": 100,
+    "device_batch_size": 32,
+    "grad_accum_steps": 16,
+    "max_seq_len": 1024,
+    "row_capacity": 1025,
+    "world_size": 1
+  },
+  "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:0.999,metamathqa_full:1,magicoder_full:1,smoltalk_full:1",
+  "packing": {
+    "768": {
+      "coverage": {
+        "gsm8k_full": {
+          "first_repeat": {
+            "step": 14,
+            "unique_rows_so_far": 185
+          },
+          "limit": 2,
+          "max_presentations": 2,
+          "presentations": 9653,
+          "repeated_presentations": 3297,
+          "unique_rows": 6356
+        },
+        "magicoder_full": {
+          "first_repeat": null,
+          "limit": 1,
+          "max_presentations": 1,
+          "presentations": 26129,
+          "repeated_presentations": 0,
+          "unique_rows": 26129
+        },
+        "mbpp_full": {
+          "first_repeat": {
+            "step": 23,
+            "unique_rows_so_far": 15
+          },
+          "limit": 2,
+          "max_presentations": 2,
+          "presentations": 601,
+          "repeated_presentations": 202,
+          "unique_rows": 399
+        },
+        "metamathqa_full": {
+          "first_repeat": null,
+          "limit": 1,
+          "max_presentations": 1,
+          "presentations": 160086,
+          "repeated_presentations": 0,
+          "unique_rows": 160086
+        },
+        "smoltalk_full": {
+          "first_repeat": null,
+          "limit": 1,
+          "max_presentations": 1,
+          "presentations": 315708,
+          "repeated_presentations": 0,
+          "unique_rows": 315708
+        },
+        "tinygsm_full": {
+          "first_repeat": null,
+          "limit": 1,
+          "max_presentations": 1,
+          "presentations": 465706,
+          "repeated_presentations": 0,
+          "unique_rows": 465706
+        }
+      },
+      "occupied_position_shares": {
+        "gsm8k_full": 0.004346409303067681,
+        "magicoder_full": 0.04521250622370224,
+        "mbpp_full": 0.00024405963945508093,
+        "metamathqa_full": 0.09193374568675489,
+        "smoltalk_full": 0.5718967454110909,
+        "tinygsm_full": 0.28636653373592913
+      },
+      "per_source": {
+        "gsm8k_full": {
+          "conversations": 9653,
+          "supervised_positions": 1006715,
+          "target_positions": 1712886
+        },
+        "magicoder_full": {
+          "conversations": 26129,
+          "supervised_positions": 8988832,
+          "target_positions": 17817896
+        },
+        "mbpp_full": {
+          "conversations": 601,
+          "supervised_positions": 58077,
+          "target_positions": 96182
+        },
+        "metamathqa_full": {
+          "conversations": 160086,
+          "supervised_positions": 25797753,
+          "target_positions": 36230372
+        },
+        "smoltalk_full": {
+          "conversations": 315708,
+          "supervised_positions": 177171580,
+          "target_positions": 225380046
+        },
+        "tinygsm_full": {
+          "conversations": 465706,
+          "supervised_positions": 80348189,
+          "target_positions": 112854817
+        }
+      },
+      "totals": {
+        "compute_positions": 402653184,
+        "padding_positions": 8560985,
+        "supervised_positions": 293371146
+      }
+    }
+  },
+  "purpose": "Second order-noise replicate of the control mixture (shares within ~0.03pp, different native shuffle).",
+  "schema": "sft-mixture-proof/v1",
+  "sources": {
+    "gsm8k_full": {
+      "conversations": 9653,
+      "epoch_weight": 2.0,
+      "first_repeat": {
+        "step": 14,
+        "unique_rows_so_far": 185
+      },
+      "max_presentations": 2,
+      "occupied_share": 0.004346409303067681,
+      "pool_rows": 7100,
+      "repeated_presentations": 3297,
+      "supervised_positions": 1006715,
+      "target_positions": 1712886,
+      "unique_pool_fraction": 0.8952112676056339,
+      "unique_rows": 6356
+    },
+    "magicoder_full": {
+      "conversations": 26129,
+      "epoch_weight": 1.0,
+      "first_repeat": null,
+      "max_presentations": 1,
+      "occupied_share": 0.04521250622370224,
+      "pool_rows": 37784,
+      "repeated_presentations": 0,
+      "supervised_positions": 8988832,
+      "target_positions": 17817896,
+      "unique_pool_fraction": 0.691536099936481,
+      "unique_rows": 26129
+    },
+    "mbpp_full": {
+      "conversations": 601,
+      "epoch_weight": 2.0,
+      "first_repeat": {
+        "step": 23,
+        "unique_rows_so_far": 15
+      },
+      "max_presentations": 2,
+      "occupied_share": 0.00024405963945508093,
+      "pool_rows": 446,
+      "repeated_presentations": 202,
+      "supervised_positions": 58077,
+      "target_positions": 96182,
+      "unique_pool_fraction": 0.8946188340807175,
+      "unique_rows": 399
+    },
+    "metamathqa_full": {
+      "conversations": 160086,
+      "epoch_weight": 1.0,
+      "first_repeat": null,
+      "max_presentations": 1,
+      "occupied_share": 0.09193374568675489,
+      "pool_rows": 233209,
+      "repeated_presentations": 0,
+      "supervised_positions": 25797753,
+      "target_positions": 36230372,
+      "unique_pool_fraction": 0.6864486362018618,
+      "unique_rows": 160086
+    },
+    "smoltalk_full": {
+      "conversations": 315708,
+      "epoch_weight": 1.0,
+      "first_repeat": null,
+      "max_presentations": 1,
+      "occupied_share": 0.5718967454110909,
+      "pool_rows": 459707,
+      "repeated_presentations": 0,
+      "supervised_positions": 177171580,
+      "target_positions": 225380046,
+      "unique_pool_fraction": 0.6867591748657297,
+      "unique_rows": 315708
+    },
+    "tinygsm_full": {
+      "conversations": 465706,
+      "epoch_weight": 0.999,
+      "first_repeat": null,
+      "max_presentations": 1,
+      "occupied_share": 0.28636653373592913,
+      "pool_rows": 679132,
+      "repeated_presentations": 0,
+      "supervised_positions": 80348189,
+      "target_positions": 112854817,
+      "unique_pool_fraction": 0.685737087929887,
+      "unique_rows": 465706
+    }
+  },
+  "status": "PASS",
+  "steps": 768,
+  "stream": {
+    "full_sha256": "620ea31bfb44eac0d87ed9c8ea5be33599d21cdb8f4d3abb4b49a82ba485f061",
+    "microbatches": 12288,
+    "prefix_sha256": "5f973f8f7861ee47085a1101d6172062e86bdbfcd9d1c94ebd07946cee52a5f2",
+    "prefix_steps": 8
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:0.9",
+  "steps": 768,
+  "packing": {
+    "768": {
+      "totals": {
+        "compute_positions": 402653184,
+        "supervised_positions": 292222152,
+        "padding_positions": 8833420
+      },
+      "per_source": {
+        "smoltalk_full": {
+          "conversations": 301037,
+          "target_positions": 214923621,
+          "supervised_positions": 168975796
+        },
+        "metamathqa_full": {
+          "conversations": 169673,
+          "target_positions": 38424039,
+          "supervised_positions": 27363218
+        },
+        "tinygsm_full": {
+          "conversations": 494263,
+          "target_positions": 119745760,
+          "supervised_positions": 85252505
+        },
+        "magicoder_full": {
+          "conversations": 27591,
+          "target_positions": 18801095,
+          "supervised_positions": 9497389
+        },
+        "gsm8k_full": {
+          "conversations": 10265,
+          "target_positions": 1822474,
+          "supervised_positions": 1071348
+        },
+        "mbpp_full": {
+          "conversations": 642,
+          "target_positions": 102775,
+          "supervised_positions": 61896
+        }
+      },
+      "occupied_position_shares": {
+        "gsm8k_full": 0.004627685470859203,
+        "mbpp_full": 0.0002609696348302113,
+        "tinygsm_full": 0.3040623425897945,
+        "metamathqa_full": 0.09756757408447383,
+        "magicoder_full": 0.047740354138244824,
+        "smoltalk_full": 0.5457410740817975
+      },
+      "coverage": {
+        "gsm8k_full": {
+          "unique_rows": 6574,
+          "presentations": 10265,
+          "repeated_presentations": 3691,
+          "max_presentations": 2,
+          "first_repeat": {
+            "step": 18,
+            "unique_rows_so_far": 220
+          },
+          "limit": 2
+        },
+        "mbpp_full": {
+          "unique_rows": 408,
+          "presentations": 642,
+          "repeated_presentations": 234,
+          "max_presentations": 2,
+          "first_repeat": {
+            "step": 43,
+            "unique_rows_so_far": 27
+          },
+          "limit": 2
+        },
+        "tinygsm_full": {
+          "unique_rows": 494263,
+          "presentations": 494263,
+          "repeated_presentations": 0,
+          "max_presentations": 1,
+          "first_repeat": null,
+          "limit": 1
+        },
+        "metamathqa_full": {
+          "unique_rows": 169673,
+          "presentations": 169673,
+          "repeated_presentations": 0,
+          "max_presentations": 1,
+          "first_repeat": null,
+          "limit": 1
+        },
+        "magicoder_full": {
+          "unique_rows": 27591,
+          "presentations": 27591,
+          "repeated_presentations": 0,
+          "max_presentations": 1,
+          "first_repeat": null,
+          "limit": 1
+        },
+        "smoltalk_full": {
+          "unique_rows": 301037,
+          "presentations": 301037,
+          "repeated_presentations": 0,
+          "max_presentations": 1,
+          "first_repeat": null,
+          "limit": 1
+        }
+      }
+    }
+  },
+  "limits": {
+    "gsm8k_full": 2,
+    "mbpp_full": 2,
+    "tinygsm_full": 1,
+    "metamathqa_full": 1,
+    "magicoder_full": 1,
+    "smoltalk_full": 1
+  },
+  "source_sha256": "478f663218c4e6cc6cee62f8e776551f4fa32ff95423d740961341187a8c3039",
+  "validation": "Native loader replay with fixed-share tolerance removed. Exhaustion, supervision, token accounting and physical-row coverage checks retained."
+}
