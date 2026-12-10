@@ -1,0 +1,151 @@
+{
+  "models": {
+    "parent": {
+      "final_score": 0.36259419152276295,
+      "families": {
+        "code": 0.4394230769230769,
+        "math": 0.285765306122449
+      },
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "accuracy": 0.15384615384615385
+        },
+        "code/python_math": {
+          "n": 200,
+          "accuracy": 0.725
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "accuracy": 0.245
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "accuracy": 0.32653061224489793
+        }
+      },
+      "tools": {
+        "math/arithmetic": {
+          "n": 200,
+          "correct": 49,
+          "tool_calls": 0,
+          "outputs_with_call": 0,
+          "correct_with_call": 0,
+          "share_correct_with_call": null,
+          "unclosed_calls": 0,
+          "mean_completion_tokens": 85.935,
+          "token_limit_hits": 6
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "correct": 48,
+          "tool_calls": 5,
+          "outputs_with_call": 2,
+          "correct_with_call": 1,
+          "share_correct_with_call": 0.5,
+          "unclosed_calls": 0,
+          "mean_completion_tokens": 120.64625850340136,
+          "token_limit_hits": 2
+        },
+        "code/python_math": {
+          "n": 200,
+          "correct": 145,
+          "tool_calls": 0,
+          "outputs_with_call": 0,
+          "correct_with_call": 0,
+          "share_correct_with_call": null,
+          "unclosed_calls": 0,
+          "mean_completion_tokens": 133.805,
+          "token_limit_hits": 0
+        },
+        "code/mbpp_easy": {
+          "n": 91,
+          "correct": 14,
+          "tool_calls": 0,
+          "outputs_with_call": 0,
+          "correct_with_call": 0,
+          "share_correct_with_call": null,
+          "unclosed_calls": 0,
+          "mean_completion_tokens": 109.52747252747253,
+          "token_limit_hits": 6
+        }
+      },
+      "raw_sha256": "eb7f3068d4c1c5edf00cf6b0d9615cebb48f0674394d24afa50cd124a666251a",
+      "outputs_sha256": "83ec63e5ade7ed09659e502d4870a2ad93e4aa8a5de086f90f7f84d3ee325823"
+    },
+    "final": {
+      "final_score": 0.37285648874934585,
+      "families": {
+        "code": 0.4284340659340659,
+        "math": 0.31727891156462584
+      },
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "accuracy": 0.13186813186813187
+        },
+        "code/python_math": {
+          "n": 200,
+          "accuracy": 0.725
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "accuracy": 0.24
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "accuracy": 0.3945578231292517
+        }
+      },
+      "tools": {
+        "math/arithmetic": {
+          "n": 200,
+          "correct": 48,
+          "tool_calls": 0,
+          "outputs_with_call": 0,
+          "correct_with_call": 0,
+          "share_correct_with_call": null,
+          "unclosed_calls": 0,
+          "mean_completion_tokens": 66.23,
+          "token_limit_hits": 3
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "correct": 58,
+          "tool_calls": 2,
+          "outputs_with_call": 1,
+          "correct_with_call": 0,
+          "share_correct_with_call": 0.0,
+          "unclosed_calls": 0,
+          "mean_completion_tokens": 101.33333333333333,
+          "token_limit_hits": 0
+        },
+        "code/python_math": {
+          "n": 200,
+          "correct": 145,
+          "tool_calls": 0,
+          "outputs_with_call": 0,
+          "correct_with_call": 0,
+          "share_correct_with_call": null,
+          "unclosed_calls": 0,
+          "mean_completion_tokens": 126.085,
+          "token_limit_hits": 0
+        },
+        "code/mbpp_easy": {
+          "n": 91,
+          "correct": 12,
+          "tool_calls": 0,
+          "outputs_with_call": 0,
+          "correct_with_call": 0,
+          "share_correct_with_call": null,
+          "unclosed_calls": 0,
+          "mean_completion_tokens": 37.7032967032967,
+          "token_limit_hits": 0
+        }
+      },
+      "raw_sha256": "c103bbd5adcff5f064521eb3da232dc2e652b4d03f4a1714190bd8e65fca8a42",
+      "outputs_sha256": "45b810f0437f934abca61e49074b14f6746606bc4d4409a9ed4dade803f51940"
+    }
+  },
+  "limits": "Calculator calls counted as <|python_start|> tokens in the raw greedy completions of the unmodified official solver; a call is not proof the calculator result was used. Correctness is the official decision."
+}
