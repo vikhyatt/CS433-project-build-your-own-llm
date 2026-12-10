@@ -62,6 +62,7 @@ The 2026-12-10 search log is in [achkrou-mixture-search.md](achkrou-mixture-sear
 | 2026-12-10 | [`20261210-achkrou-mixture-t080s090-a01`](records/20261210-achkrou-mixture-t080s090-a01/review.md) | 5259962 | `9f4c395` | `achkrou-mixture-tiny080-smol090-v1.json` | H5 `tinygsm_full` 0.8 + `smoltalk_full` 0.9 | completed: SFT + full-638 evaluation | **30.5341%** (30/43/125/14) | 140 |
 | 2026-12-10 | `20261210-achkrou-mixture-screen-04-a01` | 5260710 | `ae31a52` | `achkrou-mixture-screen-04-v1.json` (`sft/mixture-optimization-achkrou`) | screening batch 4 | failed in 15 s: stale home-quota snapshot (publisher exited); no recorder run | — | n/a |
 | 2026-12-10 | [`20261210-achkrou-mixture-screen-04-a02`](records/20261210-achkrou-mixture-screen-04-a02/review.md) | 5260711 | `ae31a52` | `achkrou-mixture-screen-04-v1.json` (`sft/mixture-optimization-achkrou`) | Screening batch 4: tiny085-smol095, tiny090, mag070 (no training) | completed (validation only); all 3 PASS | — | 40 |
+| 2026-12-10 | [`20261210-achkrou-mixture-screen-05-a01`](records/20261210-achkrou-mixture-screen-05-a01/review.md) | 5260785 | `39a7cab` | `achkrou-mixture-screen-05-v1.json` (`sft/mixture-optimization-achkrou`) | Screening batch 5: tiny085-smol0949, gsm1, tiny095-smol095 (no training) | completed (validation only); all 3 PASS | — | 40 |
 
 
 **Code-cap scheduling recovery:** [receipt](launches/20261208-codecap-scheduler-recovery.json).

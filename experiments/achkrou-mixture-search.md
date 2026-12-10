@@ -308,3 +308,12 @@ its [review](records/20261210-achkrou-mixture-screen-04-a02/review.md). `-a01` (
 preflight because the publisher had exited.
 
 GPU training is awaiting user authorization, because the six-run allowance of campaign 1 is used up.
+
+Screening batch 5 (job 5260785, commit 39a7cab): tiny085-smol0949, gsm1 and tiny095-smol095 all PASS
+([review](records/20261210-achkrou-mixture-screen-05-a01/review.md)).
+
+### Campaign 2 GPU run ledger (authorization: 12 runs)
+
+| # | Attempt | Job | Commit | Mixture | Score |
+|---|---|---|---|---|---|
+| 1 | `20261210-achkrou-c2-t085s095-a01` | pending | — | `2,2,0.85,1,1,0.95` | — |
