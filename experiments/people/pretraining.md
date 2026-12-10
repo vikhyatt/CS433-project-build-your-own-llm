@@ -2,19 +2,22 @@
 
 Owner: **amoussi** (works on pretraining, and since 2026-12-09 also SFT integration experiments).
 Scope: pretraining architecture and optimization; see [ownership contract](../baseline.md).
-Last updated: 2026-12-10. Status of every result below: **personal exploration, not yet reviewed by a teammate**.
+Last updated: 2026-12-10 (PT15). Status of every result below: **personal exploration, not yet reviewed by a teammate**.
 Earlier work (PT01-PT06, Phase 1 setup) is summarized on branch `pretraining/pt-experiments`.
 
 ## Current findings
 
-- Reference for this branch: PT08-R0 (d12 'both' mixture, 5176 steps + control SFT768, 80.39% of B): **34.36%**.
-- Training noise is large: PT09-S4 repeats the R0 recipe with the same seed and scored 31.57% (2.79 points lower,
-  GPU nondeterminism). Single-run differences under ~3 points are treated as noise.
-- Lower base validation bpb does not reliably give a higher final score: PT08-R1 had bpb 0.8424 (< R0 0.8463) but 31.12%.
-- PT10 (pretraining only, no final score yet): at roughly the full budget, d14 (P2) reached the best bpb (0.8336) with less
-  compute than a longer d12 run (P1, 0.8372); d16 (P3) is undertrained at 2715 steps (0.8432).
-- The SFT model almost never opens the calculator (PT08 diagnostic: 0/200 arithmetic answers), although team audits show it
-  completes calls correctly once opened. PT12 tests a loss weight on the calculator-opening token.
+- **Best recipe so far: PT10-F1 base + R0's SFT (PT15-F1), 36.26 and 36.62 in two independent runs (mean 36.44), at 80.39% of B.**
+  The R0 recipe averages 32.97 over its two runs (R0 34.36, S4 31.57): +3.5 points, above the ~3-point run-to-run noise.
+  The gain is where F1 was designed to act: arithmetic 49 and 56/200 vs 37 and 30 for the R0 recipe; GSM8K, Python math and
+  MBPP unchanged. F1 only changes the FineMath part of pretraining: pages with >= 2 worked calculations upweighted.
+- Training noise is large: PT09-S4 repeats the R0 recipe with the same seed and scored 31.57% (2.79 points below R0).
+  Single-run differences under ~3 points are treated as noise; recipes are compared on the mean of two runs.
+- Lower base validation bpb does not reliably give a higher final score (PT08-R1; PT10-P1/P2 after SFT).
+- Longer d12 pretraining (PT15-P1, 98% of B) and a d14 base (PT12-C) do not beat R0.
+- The SFT model never opens the calculator on arithmetic (0/200 in every model tested), although it gets 179/200 when the
+  call is forced. SFT-side levers (GSM8K dose, token weight, removing MetaMathQA) did not fix this; removing MetaMathQA
+  cost 10 points (PT13). Arithmetic is a pretraining skill here, and F1 improved it.
 - Exploration compute: not yet totalled (each attempt's ledger is in its record).
 
 ## Experiment history
@@ -44,10 +47,10 @@ four task accuracies, counted from each attempt's `metrics/final_outputs.jsonl` 
 | 20261210-…-pt13-b-a01 | R0 base + SFT768 without MetaMathQA, gsm8k 8x | PT13-A, PT09-S1 | 14 (7.0%) | 19 (12.9%) | 137 (68.5%) | 10 (11.0%) | **24.85** | 80.39 | -9.51 vs R0 (CI [-13.03,-5.99]); GSM calculator use 88/147 |
 | 20261210-…-pt13-a2-a01 | Replicate of PT13-A (same recipe file `20261210-pretraining-pt13-a.json`, separate run, not a retry) | PT13-A | 16 (8.0%) | 19 (12.9%) | 133 (66.5%) | 9 (9.9%) | **24.33** | 80.39 | Replicates A: -10.03 vs R0 (CI [-13.46,-6.66]); GSM calculator use 55/147 |
 | 20261210-…-pt13-b2-a01 | Replicate of PT13-B (same recipe file `20261210-pretraining-pt13-b.json`, separate run, not a retry) | PT13-B | 14 (7.0%) | 15 (10.2%) | 135 (67.5%) | 11 (12.1%) | **24.20** | 80.39 | Replicates B: -10.16 vs R0 (CI [-13.78,-6.57]); GSM calculator use 88/147 |
-| 20261210-…-pt15-p1-a01 | SFT-only (R0's SFT768) on the saved PT10-P1 base (d12, 6480 pretraining steps) | R0, S4 | — | — | — | — | submitted | 98.02 | Completes PT10-P1 |
-| 20261210-…-pt15-p1r-a01 | Replicate of PT15-P1 (same recipe `20261210-pretraining-pt15-p1.json`, separate run) | PT15-P1 | — | — | — | — | submitted | 98.02 | Noise estimate |
-| 20261210-…-pt15-f1-a01 | SFT-only (R0's SFT768) on the saved PT10-F1 base (worked-calculation FineMath upweighted) | R0, S4 | — | — | — | — | submitted | 80.39 | Completes PT10-F1; targets hand arithmetic |
-| 20261210-…-pt15-f1r-a01 | Replicate of PT15-F1 (same recipe `20261210-pretraining-pt15-f1.json`, separate run) | PT15-F1 | — | — | — | — | submitted | 80.39 | Noise estimate |
+| 20261210-…-pt15-p1-a01 | SFT-only (R0's SFT768) on the saved PT10-P1 base (d12, 6480 pretraining steps) | R0, S4 | 28 (14.0%) | 47 (32.0%) | 145 (72.5%) | 12 (13.2%) | **32.91** | 98.02 | Longer d12 pretraining does not help: -1.44 vs R0 (CI [-4.75,+2.02]) |
+| 20261210-…-pt15-p1r-a01 | Replicate of PT15-P1 (same recipe `20261210-pretraining-pt15-p1.json`, separate run) | PT15-P1 | 30 (15.0%) | 58 (39.5%) | 147 (73.5%) | 6 (6.6%) | **33.64** | 98.02 | Replicate: -0.72 vs R0 (CI [-4.26,+2.75]); P1 mean 33.28 |
+| 20261210-…-pt15-f1-a01 | SFT-only (R0's SFT768) on the saved PT10-F1 base (worked-calculation FineMath upweighted) | R0, S4 | 49 (24.5%) | 48 (32.7%) | 145 (72.5%) | 14 (15.4%) | **36.26** | 80.39 | **Best recipe so far**: +1.90 vs R0 (CI [-1.57,+5.41]); arithmetic 49 vs 37 |
+| 20261210-…-pt15-f1r-a01 | Replicate of PT15-F1 (same recipe `20261210-pretraining-pt15-f1.json`, separate run) | PT15-F1 | 56 (28.0%) | 52 (35.4%) | 142 (71.0%) | 11 (12.1%) | **36.62** | 80.39 | Replicate: +2.26 vs R0 (CI [-1.04,+5.66]); arithmetic 56 vs 37 (McNemar p=0.001); F1 mean 36.44 vs R0-recipe mean 32.97 |
 
 Attempt IDs above omit the `20261209-pretraining-` prefix (PT13, PT15: `20261210-pretraining-`). Paired comparisons (McNemar per task, bootstrap on the final score)
 from `paired.py`; they ignore training noise (~3 points between identical runs).
