@@ -1,0 +1,10 @@
+{
+  "comment": "PT16-F: F1 totals (fineweb 14 / FineMath 32 / codeparrot 24); FineMath split into three exclusive buckets (scripts/pt16_math_filter.py): worked word problems 8, other worked-calculation pages 8 (together = F1's 16 calc units), rest 16. Word problems get ~50% of the calculation part instead of their natural ~21%. Packed shares.",
+  "sources": {
+    "fineweb": 14,
+    "finemath_restx": 16,
+    "finemath_calcx": 8,
+    "finemath_wp": 8,
+    "codeparrot": 24
+  }
+}

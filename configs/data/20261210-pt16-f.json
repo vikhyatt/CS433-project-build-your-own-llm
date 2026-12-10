@@ -1,0 +1,47 @@
+{
+  "comment": "PT16-F: like 20261209-pt10-f1, but FineMath-4+ is split by select-only rules (scripts/pt16_math_filter.py) into three exclusive buckets: finemath_wp (pages with >= 1 worked word problem, all 64 shards), finemath_calcx (>= 2 worked calculations and not a word-problem page, all 64 shards) and finemath_restx (all other pages, first 32 shards). No document is modified; rule-based, data_flops 0.",
+  "pretrain": {
+    "fineweb": {
+      "registry": "fineweb",
+      "num_shards": 4
+    },
+    "finemath_wp": {
+      "registry": "finemath",
+      "num_shards": 64,
+      "filter": "scripts.pt16_math_filter:word_problem",
+      "data_flops": 0
+    },
+    "finemath_calcx": {
+      "registry": "finemath",
+      "num_shards": 64,
+      "filter": "scripts.pt16_math_filter:calc_not_wp",
+      "data_flops": 0
+    },
+    "finemath_restx": {
+      "registry": "finemath",
+      "num_shards": 32,
+      "filter": "scripts.pt16_math_filter:rest_not_wp",
+      "data_flops": 0
+    },
+    "codeparrot": {
+      "registry": "codeparrot",
+      "num_shards": 10
+    }
+  },
+  "sft": {
+    "gsm8k": {
+      "registry": "gsm8k"
+    },
+    "mbpp": {
+      "registry": "mbpp"
+    },
+    "tinygsm": {
+      "registry": "tinygsm",
+      "max_docs": 21000
+    },
+    "smoltalk": {
+      "registry": "smoltalk",
+      "max_docs": 46000
+    }
+  }
+}

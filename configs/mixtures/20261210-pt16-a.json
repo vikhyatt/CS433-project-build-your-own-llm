@@ -1,0 +1,9 @@
+{
+  "comment": "PT16-A: F1 sources with a stronger worked-calculation dose: FineMath 32 units split 8 rest / 24 calc (F1: 16/16). FineWeb and CodeParrot unchanged. Packed shares of pretraining tokens.",
+  "sources": {
+    "fineweb": 14,
+    "finemath_rest": 8,
+    "finemath_calc": 24,
+    "codeparrot": 24
+  }
+}

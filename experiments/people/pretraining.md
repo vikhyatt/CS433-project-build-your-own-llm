@@ -51,8 +51,12 @@ four task accuracies, counted from each attempt's `metrics/final_outputs.jsonl` 
 | 20261210-…-pt15-p1r-a01 | Replicate of PT15-P1 (same recipe `20261210-pretraining-pt15-p1.json`, separate run) | PT15-P1 | 30 (15.0%) | 58 (39.5%) | 147 (73.5%) | 6 (6.6%) | **33.64** | 98.02 | Replicate: -0.72 vs R0 (CI [-4.26,+2.75]); P1 mean 33.28 |
 | 20261210-…-pt15-f1-a01 | SFT-only (R0's SFT768) on the saved PT10-F1 base (worked-calculation FineMath upweighted) | R0, S4 | 49 (24.5%) | 48 (32.7%) | 145 (72.5%) | 14 (15.4%) | **36.26** | 80.39 | **Best recipe so far**: +1.90 vs R0 (CI [-1.57,+5.41]); arithmetic 49 vs 37 |
 | 20261210-…-pt15-f1r-a01 | Replicate of PT15-F1 (same recipe `20261210-pretraining-pt15-f1.json`, separate run) | PT15-F1 | 56 (28.0%) | 52 (35.4%) | 142 (71.0%) | 11 (12.1%) | **36.62** | 80.39 | Replicate: +2.26 vs R0 (CI [-1.04,+5.66]); arithmetic 56 vs 37 (McNemar p=0.001); F1 mean 36.44 vs R0-recipe mean 32.97 |
+| 20261210-…-pt16-a-a01 | F1 with worked-calculation dose 24 (FineMath 8 rest / 24 calc), full pipeline | F1 (mean 36.44) | — | — | — | — | submitted | 80.39 | Arithmetic dose-response |
+| 20261210-…-pt16-c-a01 | F1 data at d14, 4150 steps, full pipeline | F1 | — | — | — | — | submitted | ~97.9 | Capacity with good data |
+| 20261210-…-pt16-d-a01 | F1 data at d12, 6480 steps, CodeParrot kept at F1's absolute tokens, full pipeline | F1 | — | — | — | — | submitted | 98.02 | More training without extra code repetition |
+| 20261210-…-pt16-f-a01 | F1 totals with FineMath worked word problems upweighted (wp 8 / calcx 8 / restx 16), full pipeline | F1 | — | — | — | — | submitted | 80.39 | Planning (GSM8K, Python math) |
 
-Attempt IDs above omit the `20261209-pretraining-` prefix (PT13, PT15: `20261210-pretraining-`). Paired comparisons (McNemar per task, bootstrap on the final score)
+Attempt IDs above omit the `20261209-pretraining-` prefix (PT13, PT15, PT16: `20261210-pretraining-`). Paired comparisons (McNemar per task, bootstrap on the final score)
 from `paired.py`; they ignore training noise (~3 points between identical runs).
 
 ### Diagnostics (read-only, not official scores, no training)
@@ -121,6 +125,26 @@ TinyGSM (29% of positions) is not removed: its adapter renders every row in the 
 - MBPP easy: 72 of 77 failures define the correct function name and run but fail the tests; 5 syntax/no code.
 - Python math: 63 of 65 failures have the right `solution()` but compute the wrong value; 2 syntax.
 - No format/extraction bucket worth targeting: the failures are capability (multi-digit arithmetic, reasoning, code logic).
+
+**F1 failure diagnosis** (2026-12-10; diagnostic only):
+- Calculator use unchanged (arithmetic 0/200, GSM8K 1-4/147): F1's gain is hand arithmetic.
+- 3-digit addition/subtraction: many wrong answers have a wrong units digit (no carry needed) or the wrong length, i.e.
+  magnitude guessing rather than digit-wise computation. The fixed tokenizer splits numbers into 1-2 digit chunks from the
+  left (`126` -> `12|6`), so operand digits do not align by place value (cf. Singh & Strouse 2024, Tokenization counts).
+- GSM8K: wrong inline calculations fall from 29% (R0) to 24% / 19% (F1 / F1r), but accuracy is flat: failures without
+  any arithmetic slip rise from 49 to 58 / 65. GSM8K is now limited mainly by planning, not arithmetic.
+- Correct answer written then overwritten: rare (arithmetic 3-4, GSM8K 13-16 wrong answers).
+- Answer style varies between SFT runs of the same base (PEMDAS template in 63 vs 129 of 200 arithmetic answers) without
+  tracking accuracy (F1r has more PEMDAS answers and more correct ones).
+- Pretraining data: F1 read each worked-calculation page at most once (finemath_calc epoch 1); the pool has 844,989 pages /
+  6.64B characters (~1.7-1.9B tokens, estimated), of which F1 used ~0.62B. CodeParrot was read 3 times (epoch 3).
+
+**PT16 word-problem filter check** (2,000-page FineMath-4+ sample from the public datasets API; `scripts/pt16_math_filter.py`):
+a page qualifies if a question cue ("how many", "how much", ...) has >= 2 numbers in the preceding 300 characters and a
+worked calculation in the following 600. Keeps 3.2% of pages / 5.2% of text; 9 of 10 hand-checked pages were worked word
+problems (a looser first rule had ~4/8 precision and was discarded). 56 of its 65 pages also satisfy the F1 rule.
+Capacity audit (F1 log): FineWeb, finemath_rest and finemath_calc stay in their first pass (finemath_calc ~0.35 pass);
+CodeParrot ~3 passes, so PT16 does not oversample code (code selection deprioritized for that reason).
 
 ## Handoff
 

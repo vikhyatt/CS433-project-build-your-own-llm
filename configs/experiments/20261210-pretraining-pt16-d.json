@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "owner": "pretraining",
+  "track": "integration",
+  "hypothesis": "Using the free budget for longer d12 pretraining on F1's data, without extra code repetition, improves the final model: more steps on less-exhausted web/math sources rather than a 4th pass over CodeParrot.",
+  "control": "20261210-pretraining-pt15-f1-a01 (36.26) and 20261210-pretraining-pt15-f1r-a01 (36.62): the F1 recipe (base 20261209-pretraining-pt10-f1-a01 + the same SFT768)",
+  "changes": [
+    "Changes vs F1: --num-iterations=6480 (x1.252 tokens) and mixture configs/mixtures/20261210-pt16-d.json: CodeParrot kept at F1's absolute token count (19.17/70, ~3 passes); fineweb/finemath_rest/finemath_calc share the rest in F1's 14:16:16 ratio (15.47/17.68/17.68). Plan 20261209-pt10-p1: 98.02% of B.",
+    "Combines a longer horizon with a modest mixture shift (code share 34.3% -> 27.4%); not a pure duration ablation. PT15-P1 (longer d12, old data) did not beat R0.",
+    "Then the unchanged coverage-first control SFT768 (gsm8k_full:2 six-source mixture, LR frac 0.8, optimizer loaded) and the official full evaluation, in the same attempt. Bookkeeping: --run=dummy, --save-every=-1 (final steps preselected)."
+  ],
+  "selection_rule": "Final SFT step 768 only. Compare official final_score and the four subsets with the two F1 runs (mean 36.44); paired tests (paired.py). Single-run differences under ~3 points are treated as noise; a promising arm gets a second SFT run before any conclusion. F1 itself has been pretrained once, so pretraining variability is not measured.",
+  "stages": [
+    {
+      "name": "budget",
+      "module": "scripts.experiment_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261209-pt10-p1.json"
+      ]
+    },
+    {
+      "name": "budget-detail",
+      "module": "scripts.plan_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261209-pt10-p1.json"
+      ]
+    },
+    {
+      "name": "flops",
+      "module": "scripts.check_flops",
+      "distributed": false,
+      "args": [
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "data-pretrain",
+      "module": "scripts.prepare_data",
+      "distributed": false,
+      "args": [
+        "--config=configs/data/20261209-pt10-f1.json",
+        "--num-workers=8"
+      ]
+    },
+    {
+      "name": "tokenizer",
+      "module": "scripts.tok_train",
+      "distributed": false,
+      "args": []
+    },
+    {
+      "name": "data-sft",
+      "module": "scripts.prepare_data",
+      "distributed": false,
+      "args": [
+        "--config=configs/data/20261203-sft-full-catalog-v1.json",
+        "--only=gsm8k_full,mbpp_full,tinygsm_full,metamathqa_full,magicoder_full,smoltalk_full",
+        "--num-workers=8"
+      ]
+    },
+    {
+      "name": "pretrain",
+      "module": "scripts.base_train",
+      "distributed": true,
+      "args": [
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L",
+        "--mixture=configs/mixtures/20261210-pt16-d.json",
+        "--num-iterations=6480",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--scalar-lr=0.5",
+        "--weight-decay=0.28",
+        "--warmup-steps=40",
+        "--warmdown-ratio=0.65",
+        "--final-lr-frac=0.05",
+        "--eval-every=250",
+        "--eval-tokens=10485760",
+        "--sample-every=2000",
+        "--save-every=-1",
+        "--resume-from-step=-1",
+        "--device-type=cuda",
+        "--model-tag={run_id}",
+        "--run=dummy",
+        "--mixture-unit=packed",
+        "--max-source-epochs=1",
+        "--repeat-sources=codeparrot,finemath_calc"
+      ]
+    },
+    {
+      "name": "sft",
+      "module": "scripts.chat_sft",
+      "distributed": true,
+      "args": [
+        "--source=base",
+        "--model-tag={run_id}",
+        "--model-step=6480",
+        "--output-tag={run_id}",
+        "--load-optimizer=1",
+        "--mixture=gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1",
+        "--num-iterations=768",
+        "--max-seq-len=1024",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--init-lr-frac=0.8",
+        "--warmup-ratio=0.0",
+        "--warmdown-ratio=0.5",
+        "--final-lr-frac=0.0",
+        "--eval-every=200",
+        "--eval-tokens=5242880",
+        "--val-every=0",
+        "--val-max-problems=400",
+        "--val-suite=data/val",
+        "--save-every=-1",
+        "--device-type=cuda",
+        "--run=dummy"
+      ]
+    },
+    {
+      "name": "evaluate",
+      "module": "scripts.evaluate",
+      "distributed": false,
+      "args": [
+        "--model=sft:{run_id}",
+        "--suite=data/val",
+        "--families=math,code",
+        "--max-problems=-1",
+        "--batch-size=256",
+        "--data-flops=0",
+        "--device-type=cuda",
+        "--output={run_dir}/metrics/final.json",
+        "--save-outputs={run_dir}/metrics/final_outputs.jsonl"
+      ]
+    }
+  ],
+  "inputs": []
+}

@@ -1,0 +1,9 @@
+{
+  "comment": "PT16-D': F1 mixture for 6480 steps (x1.252 tokens) with CodeParrot kept at F1's ABSOLUTE token count (share 24/70 / 1.252 = 19.17/70, ~3 passes as in F1); the freed share goes to FineWeb / finemath_rest / finemath_calc in F1's 14:16:16 ratio. Weights x100 (integers), packed shares.",
+  "sources": {
+    "fineweb": 1547,
+    "finemath_rest": 1768,
+    "finemath_calc": 1768,
+    "codeparrot": 1917
+  }
+}
