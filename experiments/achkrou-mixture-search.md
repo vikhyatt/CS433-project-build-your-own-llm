@@ -126,3 +126,20 @@ Predeclared order: (1) tiny070; (2) order-smol0999 noise calibration regardless 
 - Pattern across arms: every arm that raised MetaMath share (tiny070 10.06, this 11.51, vagrawal 11.99) scored
   below control; lowering MetaMath is untested. Next: screening batch 2 (MetaMath-down), then train its best-
   motivated PASS candidate.
+
+## Screening batch 2 (MetaMath-down; job 5259681, `20261210-achkrou-mixture-screen-02-a01`, commit 98f680b)
+
+Executed in 16 min; archive verified (43 files). Self-tests: control reproduced its shares; the exhaust fixture
+failed (coverage violation, SmolTalk row repeat) as expected. Realized shares, %:
+
+| Candidate | Weights tiny/meta/smol | GSM8K | MBPP | TinyGSM | MetaMath | Magicoder | SmolTalk | Status |
+|---|---|---|---|---|---|---|---|---|
+| meta070 | 1/0.7/1 | 0.448 | 0.025 | 29.474 | 6.619 | 4.610 | 58.824 | PASS |
+| meta050 | 1/0.5/1 | 0.456 | 0.026 | 30.019 | 4.823 | 4.709 | 59.967 | PASS |
+| meta030 | 1/0.3/1 | 0.467 | 0.026 | 30.576 | 2.939 | 4.812 | 61.179 | PASS |
+| meta070-smol095 | 1/0.7/0.95 | 0.461 | 0.026 | 30.371 | 6.828 | 4.750 | 57.565 | PASS |
+| meta050-smol090 | 1/0.5/0.9 | 0.489 | 0.027 | 31.938 | 5.121 | 5.015 | 57.411 | PASS |
+| tiny090-meta070 | 0.9/0.7/1 | 0.461 | 0.026 | 27.313 | 6.826 | 4.780 | 60.592 | PASS |
+
+Run 4 choice (before any outcome): meta050. Every other source scales by about the same factor (+4.9% relative), so
+only the MetaMath share changes, and the dose is large enough to exceed order noise if H4 holds.
