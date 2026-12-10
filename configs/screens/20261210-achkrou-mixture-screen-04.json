@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "steps": 768,
+ "owner": "achkrou",
+ "note": "Batch 4 (campaign sft/mixture-optimization-achkrou). Weights are native epoch/prefix weights, not shares; realized shares come only from this replay.",
+ "candidates": [
+  {
+   "name": "selftest-control",
+   "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1",
+   "expect": "pass",
+   "purpose": "Validator self-test: original control must pass and reproduce its recorded per-source unique consumed rows exactly.",
+   "expect_unique_rows": {
+    "gsm8k_full": 6351,
+    "mbpp_full": 398,
+    "tinygsm_full": 465922,
+    "metamathqa_full": 159963,
+    "magicoder_full": 26116,
+    "smoltalk_full": 315525
+   }
+  },
+  {
+   "name": "selftest-invalid-exhaust",
+   "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:0.3,metamathqa_full:0.3,magicoder_full:0.3,smoltalk_full:0.3",
+   "expect": "fail",
+   "purpose": "Validator self-test: a pool far below 768 updates must fail (exhaustion or limit-1 repeat)."
+  },
+  {
+   "name": "tiny085-smol095",
+   "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:0.85,metamathqa_full:1,magicoder_full:1,smoltalk_full:0.95",
+   "purpose": "P1: keep chat share near the only no-loss zone (57-58.5%) and raise MetaMath share slightly; MetaMath is the one source with a replicated positive causal effect on math (meta050; amoussi PT13)."
+  },
+  {
+   "name": "tiny090",
+   "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:0.9,metamathqa_full:1,magicoder_full:1,smoltalk_full:1",
+   "purpose": "P2: the open TinyGSM 0.9 proposal; mild dose of tiny070 (-3.50pp) to test dose-response."
+  },
+  {
+   "name": "mag070",
+   "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:0.7,smoltalk_full:1",
+   "purpose": "P3: Magicoder is the only large source never reduced; tests whether it drives Python Math/MBPP (it supplies 4.5% of positions but 3.1% of supervised tokens)."
+  }
+ ]
+}
