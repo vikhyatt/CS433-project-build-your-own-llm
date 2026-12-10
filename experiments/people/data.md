@@ -885,3 +885,36 @@ ETA331.2min at this snapshot. Real model admission/budget/FLOPs passed.
 [Native training W&B](https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-llm/runs/x1gntbid).
 Other parent jobs5249920/21/22 await priority; SFT pair5249923/24 awaits parent.
 No candidate quality results or scientific promotion. Review pending.
+
+
+## Completed: five95%-budget candidates,10 December2026
+
+[Full results/uncertainty](analysis/20261210-budget95-results.md),
+[machine-readable evidence](analysis/20261210-budget95-results.json). All six
+policy-stage jobs COMPLETED0:0, all admission/execution gates and five full638
+evaluations pass. All final lineages94.992863%B, RL/data-model compute0.
+No candidate reaches40%; highest observed35.5851% is balanced80/15.
+
+| Model | Arithmetic/200 | GSM/147 | Python-math/200 | MBPP/91 | Overall% | PT/SFT/RL/total%B |
+|---|---:|---:|---:|---:|---:|---|
+| control | 28 | 49 | 134 | 13 | 32.1548 | 70.00/10.39/0.00/80.39 |
+| both | 43 | 44 | 143 | 11 | 33.7550 | 70.00/10.39/0.00/80.39 |
+| Pretraining-heavy | 30 | 53 | 143 | 15 | 34.7595 | 84.61/10.39/0.00/94.99 |
+| Balanced allocation | 38 | 58 | 137 | 14 | 35.5851 | 79.99/15.00/0.00/94.99 |
+| Math-heavy85/10 | 39 | 52 | 138 | 8 | 33.1663 | 85.00/9.99/0.00/94.99 |
+| SFT native repetition | 32 | 54 | 150 | 8 | 34.1315 | 74.99/20.00/0.00/94.99 |
+| SFT unique-first | 29 | 48 | 154 | 11 | 34.0602 | 74.99/20.00/0.00/94.99 |
+
+- Pretraining-heavy: [recipe](records/20261209-vagrawal-budget95-01-pt-heavy-integration-a04/recipe.json), [review](records/20261209-vagrawal-budget95-01-pt-heavy-integration-a04/review.md); control `20261203-vagrawal-coverage768-01-sft-a01`, finalSFT768.
+- Balanced allocation: [recipe](records/20261209-vagrawal-budget95-01-balanced-integration-a04/recipe.json), [review](records/20261209-vagrawal-budget95-01-balanced-integration-a04/review.md); control `20261203-vagrawal-coverage768-01-sft-a01`, finalSFT1109.
+- Math-heavy85/10: [recipe](records/20261209-vagrawal-budget95-01-math85-integration-a04/recipe.json), [review](records/20261209-vagrawal-budget95-01-math85-integration-a04/review.md); control `20261203-vagrawal-coverage768-01-sft-a01`, finalSFT739.
+- SFT native repetition: [recipe](records/20261209-vagrawal-budget95-01-repeat-native-sft-a04/recipe.json), [review](records/20261209-vagrawal-budget95-01-repeat-native-sft-a04/review.md); control `20261203-vagrawal-coverage768-01-sft-a01`, finalSFT1479.
+- SFT unique-first: [recipe](records/20261209-vagrawal-budget95-01-unique-first-sft-a04/recipe.json), [review](records/20261209-vagrawal-budget95-01-unique-first-sft-a04/review.md); control `20261209-vagrawal-budget95-01-repeat-native-sft-a04`, finalSFT1479.
+
+Balanced+1.8301pp vs previous high, conditional95% interval[-1.7950,+5.4729]pp.
+Ordering pair overall-0.0712pp, interval[-3.3404,+3.2239]pp; more unique coverage
+improves code counts but loses math counts. No training replicates/multiplicity
+correction or automatic reference promotion. Same-parent ordering pair is clean;
+allocation arms jointly change horizon/mixture/schedule.523 compared-model+41
+parent compact indexed files and all matched outputs checked. Archive receipts
+verified; scratch temporary. Independent scientific review pending.

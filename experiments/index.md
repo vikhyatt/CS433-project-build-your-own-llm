@@ -618,3 +618,5 @@ Independent scientific review pending. Calculator audit complete;Python deferred
 2026-12-09 revision4: smoke5249917 Priority-pending; prep5249918 and policy jobs5249919/20/21/22/23/24 dependency-pending.47 local/Kuma checks pass; corrected global coverage replay pending. [Receipt](launches/20261209-budget95-recovery-a04.json).
 
 2026-12-09: a04 smoke/preparation completed0:0; corrected coverage gate passes. PT-heavy5249919 training361/6256; other parents Priority-pending, SFT pair Dependency-pending. [Prep review](records/20261209-vagrawal-budget95-01-prep-a04/review.md). No quality scores.
+
+2026-12-10: all five budget95 candidates completed/evaluated; balanced35.5851% highest observed, no40%. [Results](analysis/20261210-budget95-results.md). All runtime/evidence checks pass, scientific review pending.

@@ -1,6 +1,6 @@
 # Vikhyat's experiment handoff: results, reproducibility and the SFT control
 
-Prepared 8 December 2026. Owner: Vikhyat (`vagrawal`), primarily data experiments;
+Prepared 8 December 2026; results updated10 December2026. Owner: Vikhyat (`vagrawal`), primarily data experiments;
 separately authorized SFT/optimization/RL studies are labeled below. Start here
 for onboarding. [SUMMARY.md](SUMMARY.md) and [index.md](index.md) preserve the
 chronological history, failed attempts and recovery details.
@@ -30,9 +30,9 @@ cd CS433-project-build-your-own-llm
 **Which control?** Use coverage-first SFT 768,32.154762%, LR fraction0.8. The old
 capped-pool768 recipe (25.95%), original85-step SFT, half-LR 0.4 variant and a trained
 SFT checkpoint are different things. The current operational reference is fixed;
-it is awaiting independent scientific review. Highest observed overall score is
-33.754971% with a different pretraining mixture, not an automatically promoted
-reference. This handoff does not authorize a new training sweep.
+it is awaiting independent scientific review. As of10 December, highest observed overall score is35.585099% in the95%-budget
+balanced80/15 recipe; see the [completed five-run study](analysis/20261210-budget95-results.md).
+This is not an automatically promoted reference. This handoff does not authorize a new training sweep.
 
 ## What the current SFT control actually does
 
@@ -476,3 +476,21 @@ design, including any generated hash-only inputs. Do not use an older `*-templat
 file as proof of what actually ran. W&B supplements the local recorder; archived
 metrics/outputs, hashes and reviews remain authoritative. All candidates remain
 subject to independent scientific review; no invented sign-offs.
+
+
+## 10 December update:95%-budget study
+
+Current results branch: `experiments/budget95-allocation-20261209`. The earlier
+handoff branch remains the original control handoff. All five new designs
+completed. Operational SFT control stays unchanged; highest observed is35.5851%
+for PT79.9947%+SFT14.9982%, awaiting scientific review.
+
+| Model | Arithmetic/200 | GSM/147 | Python-math/200 | MBPP/91 | Overall% | PT/SFT/RL/total%B |
+|---|---:|---:|---:|---:|---:|---|
+| Pretraining-heavy | 30 | 53 | 143 | 15 | 34.7595 | 84.61/10.39/0.00/94.99 |
+| Balanced allocation | 38 | 58 | 137 | 14 | 35.5851 | 79.99/15.00/0.00/94.99 |
+| Math-heavy85/10 | 39 | 52 | 138 | 8 | 33.1663 | 85.00/9.99/0.00/94.99 |
+| SFT native repetition | 32 | 54 | 150 | 8 | 34.1315 | 74.99/20.00/0.00/94.99 |
+| SFT unique-first | 29 | 48 | 154 | 11 | 34.0602 | 74.99/20.00/0.00/94.99 |
+
+[Detailed results, uncertainty, exact recipes and runtime branches](analysis/20261210-budget95-results.md). No candidate reaches40%.

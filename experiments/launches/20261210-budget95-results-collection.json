@@ -1,0 +1,62 @@
+{
+  "package": "/home/vagrawal/cs433-llm/launches/20261210-budget95-results-a04.tgz",
+  "sha256": "b7bc91d28bb8a5c455332be52fabd05910836d4ba80bd5e850649a791c1fbf0b",
+  "checks": {
+    "pt_heavy": {
+      "run_id": "20261209-vagrawal-budget95-01-pt-heavy-integration-a04",
+      "source_commit": "7305ec946d6cdeaa06cb37277c93a1c8b224ad46",
+      "archive_index_sha256": "f4b50578a314d7d5248187a460bc7349691e7581a382ca378fa877fc6fd40935",
+      "compact_indexed_files_checked": 77,
+      "archive_receipt_verified": true
+    },
+    "balanced": {
+      "run_id": "20261209-vagrawal-budget95-01-balanced-integration-a04",
+      "source_commit": "06cbfd19d742bc25f6c2eeec31234858b8b440b2",
+      "archive_index_sha256": "305cf647ad1f5a1b0d2bc44cc9402f8da4cb9f6f13892b108330c331b4818dac",
+      "compact_indexed_files_checked": 89,
+      "archive_receipt_verified": true
+    },
+    "math85": {
+      "run_id": "20261209-vagrawal-budget95-01-math85-integration-a04",
+      "source_commit": "2f6a58e0d96371a55b366805c1e255a1502e83e2",
+      "archive_index_sha256": "1c897d2bf1c6804c61437c583bec8a9390f88f3e00dc3229460f910debf889d3",
+      "compact_indexed_files_checked": 76,
+      "archive_receipt_verified": true
+    },
+    "parent": {
+      "run_id": "20261209-vagrawal-budget95-01-parent-pretrain-a04",
+      "source_commit": "4e0184d39992c3cccc927c616f4752c56e43c29b",
+      "archive_index_sha256": "77e3e5b169a681b18b06384829374b725b657d6db0618a024d051282c0aaa11d",
+      "compact_indexed_files_checked": 41,
+      "archive_receipt_verified": true
+    },
+    "repeat": {
+      "run_id": "20261209-vagrawal-budget95-01-repeat-native-sft-a04",
+      "source_commit": "525684bf9d444116a081fdec9b2e5695654b86bd",
+      "archive_index_sha256": "471efcc6dea370ccacbabaf137f36240a598a3ac45b7b24d2b11f6c59272de41",
+      "compact_indexed_files_checked": 81,
+      "archive_receipt_verified": true
+    },
+    "unique": {
+      "run_id": "20261209-vagrawal-budget95-01-unique-first-sft-a04",
+      "source_commit": "2a7a3790a12ab7323e8923390fd4615609d4c0df",
+      "archive_index_sha256": "ce7a6a8622acbbe13818ad949dbac2863d3b7997faff4c9943f3fedb463d077e",
+      "compact_indexed_files_checked": 81,
+      "archive_receipt_verified": true
+    },
+    "control": {
+      "run_id": "20261203-vagrawal-coverage768-01-sft-a01",
+      "source_commit": "34fdaa252881d29f0f18c53a4237bed78a403d25",
+      "archive_index_sha256": "ab83f4a887ff8ccd6b377c9e13a2277a1c515e1045a047e867539f1c1ed1d4c5",
+      "compact_indexed_files_checked": 0,
+      "archive_receipt_verified": true
+    },
+    "both": {
+      "run_id": "20261207-vagrawal-both-01-data-a01",
+      "source_commit": "fe2abc12d53846dccb1b01f6ab873d2aaf6eaba5",
+      "archive_index_sha256": "4462d79f03d20e3d7097ad85c3cacf2d1974b31cf101a4c3edfc63a3d492ada9",
+      "compact_indexed_files_checked": 0,
+      "archive_receipt_verified": true
+    }
+  }
+}

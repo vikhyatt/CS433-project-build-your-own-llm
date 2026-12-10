@@ -1,0 +1,425 @@
+{
+  "version": 1,
+  "id": "20261209-vagrawal-budget95-01-parent-pretrain-a04",
+  "recipe": {
+    "version": 1,
+    "owner": "vagrawal",
+    "track": "integration",
+    "control": "20261203-vagrawal-coverage768-01-sft-a01",
+    "selection_rule": "Predeclared final SFT horizon for each of five candidates; same official638/default solver/oneGPU/batch256. No retrospective intermediate selection. Shared PT-only ancestor is never reported as a final candidate.",
+    "hypothesis": "Shared random-initialized75%B parent for the exact matched20%-SFT ordering contrast; not a final candidate.",
+    "changes": [
+      "User2026-12-09 authorizes FIVE candidate configurations at nominal95%B; four random-initialized PT parents, with one shared75% parent reused by the two matched20%-SFT ordering arms. No policy weights outside recorded project lineage.",
+      "All candidate lineages use7024 total global updates at512x1024, costing94.992862837%B. Four variants keep FineWeb20% of PT tokens, maximal safe absolute two-pass CodeParrot quota, residual first-pass FineMath; fifth keeps FineWeb14%B and gives residual85%-PT compute to FineMath. Stop rather than repeat web/math or exceed two code passes.",
+      "SFT uses all six uncapped catalog sources. PT-heavy and balanced use exact native control mixture GSM/MBPP2, four large sources1. Longer20%-SFT pair doubles these copy counts: GSM/MBPP4, large sources2. Repetition arm uses native shuffle. Unique-first arm only reorders the same finite mixture into stable physical-row occurrence layers, preserving all source text, tokenizer, masks, packing and optimizer. Native100-conversation buffer permits at most100 distinct deferred rows at repetition boundaries.",
+      "SFT20% pair shares exact pretrained model+metadata+optimizer and differs only in training-order permutation. It explicitly tests the user-authorized repetition-priority exception; it is not mislabeled unique-only. All source occupied/supervised shares, unique rows, repeated presentations and first-repeat positions are gated/reported.",
+      "Architecture, global/micro batch, context, numerical optimizer, LR flags and official evaluation remain fixed. Horizon scaling changes normalized LR annealing and native PT token-horizon weight-decay scaling; resolved settings must be recorded. No speculative LR increase: half-LR previously performed worse.",
+      "Use cs-433/l40s/academic oneGPU, online W&B, existing pinned environment, independent immutable checkouts and fresh output IDs. Live H100 academic QOS is denied; current packed compute loader explicitly disallows distributed world sizes. Full provided smoke plus new order-wrapper GPU smoke, actual FLOPs, first-pass capacity and exact current native packing proofs gate every candidate.",
+      "Final checkpoint per arm preselected before scores; all638 official problems, unchanged oneGPU/batch256/default solver. Preserve failures and outputs. No guarantee of40%; independent scientific review pending."
+    ],
+    "inputs": [
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/data/sft",
+        "destination": "data/sft",
+        "sha256": "d9c362e6971b3e25e731a55735984550941b73bd15fa0584039394f8f552b999",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/tokenizer",
+        "destination": "tokenizer",
+        "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/metrics/catalog_capacity.json",
+        "destination": "audit/catalog_capacity.json",
+        "sha256": "9d9396ff1c5f0b36f83f435b3e0704f53cd5c074fec0f2bb48b838f9ad5da583",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/metrics/coverage_allocation.json",
+        "destination": "audit/coverage_allocation.json",
+        "sha256": "0ce73846ee01817d9b3ed70675b3e756eef18c6a90001880400ff0930f72ce11",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261209-vagrawal-budget95-01-prep-a04/base/data/fineweb",
+        "destination": "data/fineweb",
+        "sha256": "e8e62521ec735a70858ec29717ee6fd7a00ca09581fd0f08e0cdcfd48845b5b1",
+        "producer_run": "20261209-vagrawal-budget95-01-prep-a04",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261209-vagrawal-budget95-01-prep-a04"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261209-vagrawal-budget95-01-prep-a04/base/data/finemath",
+        "destination": "data/finemath",
+        "sha256": "aa070b70971179fa49cc47acaa18864194c4737dcea8f56c322868685debaf96",
+        "producer_run": "20261209-vagrawal-budget95-01-prep-a04",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261209-vagrawal-budget95-01-prep-a04"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261209-vagrawal-budget95-01-prep-a04/base/data/codeparrot",
+        "destination": "data/codeparrot",
+        "sha256": "fed5753f7e3580cd5c7c6e49a207bcfa456035a51ceae7cbdc8fd6743646a1b3",
+        "producer_run": "20261209-vagrawal-budget95-01-prep-a04",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261209-vagrawal-budget95-01-prep-a04"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261209-vagrawal-budget95-01-prep-a04/metrics/allocation.json",
+        "destination": "audit/allocation.json",
+        "sha256": "b5801e64b6c14de7dac05a559a292517fd1c015f13cea88c8b061d0f768b7ef2",
+        "producer_run": "20261209-vagrawal-budget95-01-prep-a04",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261209-vagrawal-budget95-01-prep-a04"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261209-vagrawal-budget95-01-prep-a04/metrics/packing-shared-parent.json",
+        "destination": "audit/packing-shared-parent.json",
+        "sha256": "ec0dfdaf429707ca47a2ccf094f410cd20e911676602f5969e8820208cb642d4",
+        "producer_run": "20261209-vagrawal-budget95-01-prep-a04",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261209-vagrawal-budget95-01-prep-a04"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261209-vagrawal-budget95-01-prep-a04/metrics/proof_reuse.json",
+        "destination": "audit/proof_reuse.json",
+        "sha256": "32792cbbed187d012f5b299b7f5ada24b198634762a95c8ad13a126d425b4318",
+        "producer_run": "20261209-vagrawal-budget95-01-prep-a04",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261209-vagrawal-budget95-01-prep-a04"
+      }
+    ],
+    "stages": [
+      {
+        "name": "input-admission",
+        "module": "scripts.budget95_study",
+        "distributed": false,
+        "args": [
+          "admit",
+          "--kind=shared-parent",
+          "--run-dir={run_dir}"
+        ]
+      },
+      {
+        "name": "budget",
+        "module": "scripts.experiment_budget",
+        "distributed": false,
+        "args": [
+          "--plan=configs/plans/20261209-budget95-shared-parent.json"
+        ]
+      },
+      {
+        "name": "budget-detail",
+        "module": "scripts.plan_budget",
+        "distributed": false,
+        "args": [
+          "--plan=configs/plans/20261209-budget95-shared-parent.json"
+        ]
+      },
+      {
+        "name": "flops",
+        "module": "scripts.check_flops",
+        "distributed": false,
+        "args": [
+          "--depth=12",
+          "--aspect-ratio=64",
+          "--head-dim=128",
+          "--max-seq-len=1024",
+          "--window-pattern=L"
+        ]
+      },
+      {
+        "name": "pretrain",
+        "module": "scripts.base_train",
+        "distributed": true,
+        "args": [
+          "--depth=12",
+          "--aspect-ratio=64",
+          "--head-dim=128",
+          "--max-seq-len=1024",
+          "--window-pattern=L",
+          "--mixture=fineweb:567808,finemath:1453056,codeparrot:818176",
+          "--num-iterations=5545",
+          "--batch-size=512",
+          "--device-batch-size=32",
+          "--embedding-lr=0.3",
+          "--unembedding-lr=0.008",
+          "--matrix-lr=0.02",
+          "--scalar-lr=0.5",
+          "--weight-decay=0.28",
+          "--warmup-steps=40",
+          "--warmdown-ratio=0.65",
+          "--final-lr-frac=0.05",
+          "--eval-every=250",
+          "--eval-tokens=10485760",
+          "--sample-every=2000",
+          "--save-every=250",
+          "--resume-from-step=-1",
+          "--device-type=cuda",
+          "--model-tag={run_id}",
+          "--run={run_id}-pretrain",
+          "--mixture-unit=packed",
+          "--max-source-epochs=2",
+          "--repeat-sources="
+        ]
+      },
+      {
+        "name": "source-allocation",
+        "module": "scripts.budget95_study",
+        "distributed": false,
+        "args": [
+          "source-check",
+          "--kind=shared-parent",
+          "--run-dir={run_dir}"
+        ]
+      }
+    ]
+  },
+  "commands": [
+    {
+      "name": "input-admission",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.budget95_study",
+        "admit",
+        "--kind=shared-parent",
+        "--run-dir=/scratch/vagrawal/cs433-llm/attempts/20261209-vagrawal-budget95-01-parent-pretrain-a04"
+      ]
+    },
+    {
+      "name": "budget",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.experiment_budget",
+        "--plan=configs/plans/20261209-budget95-shared-parent.json"
+      ]
+    },
+    {
+      "name": "budget-detail",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.plan_budget",
+        "--plan=configs/plans/20261209-budget95-shared-parent.json"
+      ]
+    },
+    {
+      "name": "flops",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.check_flops",
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "pretrain",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.base_train",
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L",
+        "--mixture=fineweb:567808,finemath:1453056,codeparrot:818176",
+        "--num-iterations=5545",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--scalar-lr=0.5",
+        "--weight-decay=0.28",
+        "--warmup-steps=40",
+        "--warmdown-ratio=0.65",
+        "--final-lr-frac=0.05",
+        "--eval-every=250",
+        "--eval-tokens=10485760",
+        "--sample-every=2000",
+        "--save-every=250",
+        "--resume-from-step=-1",
+        "--device-type=cuda",
+        "--model-tag=20261209-vagrawal-budget95-01-parent-pretrain-a04",
+        "--run=20261209-vagrawal-budget95-01-parent-pretrain-a04-pretrain",
+        "--mixture-unit=packed",
+        "--max-source-epochs=2",
+        "--repeat-sources="
+      ]
+    },
+    {
+      "name": "source-allocation",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.budget95_study",
+        "source-check",
+        "--kind=shared-parent",
+        "--run-dir=/scratch/vagrawal/cs433-llm/attempts/20261209-vagrawal-budget95-01-parent-pretrain-a04"
+      ]
+    }
+  ],
+  "commit": "4e0184d39992c3cccc927c616f4752c56e43c29b",
+  "started_at": "2026-12-09T19:11:47+00:00",
+  "status": "executed",
+  "python": "3.10.21 (main, Sep 29 2026, 14:59:52) [Clang 22.1.3 ]",
+  "executable": "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+  "platform": "Linux-5.14.0-427.42.1.el9_4.x86_64-x86_64-with-glibc2.34",
+  "host": "kl017",
+  "nproc": 1,
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "WANDB_MODE": "online",
+    "WANDB_RUN_GROUP": "20261209-vagrawal-budget95-01-parent-pretrain-a04",
+    "WANDB_DIR": "/home/vagrawal/cs433-llm/telemetry/20261209-vagrawal-budget95-01-parent-pretrain-a04",
+    "SLURM_JOB_ID": "5249922",
+    "SLURM_JOB_NODELIST": "kl017",
+    "SLURM_JOB_ACCOUNT": "cs-433",
+    "SLURM_JOB_PARTITION": "l40s",
+    "SLURM_CPUS_PER_TASK": "8",
+    "SLURM_JOB_QOS": "academic",
+    "PYTHONUNBUFFERED": "1",
+    "HF_HOME": "/scratch/vagrawal/cs433-llm/cache/huggingface",
+    "UV_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/uv",
+    "UV_PROJECT_ENVIRONMENT": "/home/vagrawal/cs433-llm/environment/.venv",
+    "KUMA_HOME_ROOT": "/home/vagrawal/cs433-llm",
+    "KUMA_RUN_ROOT": "/scratch/vagrawal/cs433-llm",
+    "KUMA_ARCHIVE_ROOT": "/scratch/vagrawal/cs433-llm/archives",
+    "KUMA_ARCHIVE_POLICY": "scratch",
+    "KUMA_QUOTA_SNAPSHOT": "/home/vagrawal/cs433-llm/storage/home-quota.json",
+    "TORCHINDUCTOR_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/torchinductor",
+    "TRITON_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/triton",
+    "CUDA_CACHE_PATH": "/scratch/vagrawal/cs433-llm/cache/cuda",
+    "XDG_CACHE_HOME": "/scratch/vagrawal/cs433-llm/cache/xdg",
+    "WANDB_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/wandb",
+    "WANDB_DATA_DIR": "/scratch/vagrawal/cs433-llm/cache/wandb-data",
+    "TMPDIR": "/scratch/vagrawal/cs433-llm/tmp",
+    "UV_LINK_MODE": "copy"
+  },
+  "base_dir": "/scratch/vagrawal/cs433-llm/attempts/20261209-vagrawal-budget95-01-parent-pretrain-a04/base",
+  "stages": [
+    {
+      "name": "input-admission",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.budget95_study",
+        "admit",
+        "--kind=shared-parent",
+        "--run-dir=/scratch/vagrawal/cs433-llm/attempts/20261209-vagrawal-budget95-01-parent-pretrain-a04"
+      ],
+      "started_at": "2026-12-09T19:13:49+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-09T19:14:18+00:00",
+      "seconds": 28.419653128366917
+    },
+    {
+      "name": "budget",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.experiment_budget",
+        "--plan=configs/plans/20261209-budget95-shared-parent.json"
+      ],
+      "started_at": "2026-12-09T19:14:18+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-09T19:14:29+00:00",
+      "seconds": 11.598746822215617
+    },
+    {
+      "name": "budget-detail",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.plan_budget",
+        "--plan=configs/plans/20261209-budget95-shared-parent.json"
+      ],
+      "started_at": "2026-12-09T19:14:29+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-09T19:14:34+00:00",
+      "seconds": 4.34529621899128
+    },
+    {
+      "name": "flops",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.check_flops",
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ],
+      "started_at": "2026-12-09T19:14:34+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-09T19:14:46+00:00",
+      "seconds": 12.74863021587953
+    },
+    {
+      "name": "pretrain",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.base_train",
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L",
+        "--mixture=fineweb:567808,finemath:1453056,codeparrot:818176",
+        "--num-iterations=5545",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--scalar-lr=0.5",
+        "--weight-decay=0.28",
+        "--warmup-steps=40",
+        "--warmdown-ratio=0.65",
+        "--final-lr-frac=0.05",
+        "--eval-every=250",
+        "--eval-tokens=10485760",
+        "--sample-every=2000",
+        "--save-every=250",
+        "--resume-from-step=-1",
+        "--device-type=cuda",
+        "--model-tag=20261209-vagrawal-budget95-01-parent-pretrain-a04",
+        "--run=20261209-vagrawal-budget95-01-parent-pretrain-a04-pretrain",
+        "--mixture-unit=packed",
+        "--max-source-epochs=2",
+        "--repeat-sources="
+      ],
+      "started_at": "2026-12-09T19:14:46+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-10T00:36:25+00:00",
+      "seconds": 19298.635304411873
+    },
+    {
+      "name": "source-allocation",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.budget95_study",
+        "source-check",
+        "--kind=shared-parent",
+        "--run-dir=/scratch/vagrawal/cs433-llm/attempts/20261209-vagrawal-budget95-01-parent-pretrain-a04"
+      ],
+      "started_at": "2026-12-10T00:36:25+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-10T00:36:26+00:00",
+      "seconds": 0.9768562237732112
+    }
+  ],
+  "finished_at": "2026-12-10T00:36:26+00:00"
+}
