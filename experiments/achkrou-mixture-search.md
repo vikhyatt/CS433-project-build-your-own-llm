@@ -162,3 +162,16 @@ only the MetaMath share changes, and the dose is large enough to exceed order no
   the control level: raising MetaMath is unlikely to help much, and cutting it hurts.
 - Next: screening batch 3. Run 5 is a predeclared second order replicate of the control mixture, to estimate run-to-run
   spread so the final ranking can be read against measured noise. Run 6 is chosen after it.
+
+## Screening batch 3 (job 5259850, `20261210-achkrou-mixture-screen-03-a01`, commit b74a03b)
+
+Executed in 14 min; archive verified (41 files). Self-tests behaved as expected (control reproduced; exhaust failed).
+
+| Candidate | Weights tiny/mag/smol | GSM8K | MBPP | TinyGSM | MetaMath | Magicoder | SmolTalk | Status |
+|---|---|---|---|---|---|---|---|---|
+| order-tiny0999 | 0.999/1/1 | 0.435 | 0.024 | 28.637 | 9.193 | 4.521 | 57.190 | PASS |
+| order-mag0999 | 1/0.999/1 | 0.435 | 0.024 | 28.671 | 9.198 | 4.512 | 57.161 | PASS |
+| tiny085-smol095 | 0.85/1/0.95 | 0.470 | 0.026 | 26.221 | 9.925 | 4.830 | 58.527 | PASS |
+| tiny080-smol090 | 0.8/1/0.9 | 0.495 | 0.028 | 25.871 | 10.390 | 5.090 | 58.126 | PASS |
+
+Run 5 (predeclared): order-tiny0999.
