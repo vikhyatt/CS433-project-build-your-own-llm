@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "owner": "achkrou",
+  "track": "sft",
+  "control": "20261203-vagrawal-coverage768-01-sft-a01",
+  "hypothesis": "Stage A screening only (no training): native CPU replay of the unchanged SFT packer decides which six-source mixtures can sustain 768 updates under the per-row presentation limits, and records realized occupied-position shares. Includes validator self-tests against the recorded control and smoltalk0.9 proofs and known-invalid fixtures.",
+  "changes": [
+    "No policy training or evaluation.",
+    "Screens configs/screens/20261210-achkrou-mixture-screen-02.json with CUDA hidden.",
+    "Inputs are the control's hash-pinned SFT sources and tokenizer."
+  ],
+  "selection_rule": "A candidate is eligible for GPU training only with status PASS in its own proof file; the stage fails if any declared self-test expectation is unmet.",
+  "inputs": [
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/data/sft",
+      "destination": "data/sft",
+      "sha256": "d9c362e6971b3e25e731a55735984550941b73bd15fa0584039394f8f552b999",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/tokenizer",
+      "destination": "tokenizer",
+      "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    }
+  ],
+  "stages": [
+    {
+      "name": "screen",
+      "module": "scripts.sft_mixture_screen",
+      "distributed": false,
+      "args": [
+        "screen",
+        "--run-dir={run_dir}",
+        "--candidates=configs/screens/20261210-achkrou-mixture-screen-02.json",
+        "--workers=8"
+      ]
+    }
+  ]
+}

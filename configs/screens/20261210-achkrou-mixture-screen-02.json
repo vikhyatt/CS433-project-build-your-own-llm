@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "steps": 768,
+ "owner": "achkrou",
+ "note": "Batch 2 of the achkrou SFT mixture search (MetaMath-down direction). Weights are native epoch/prefix weights, not shares; realized shares come only from this replay.",
+ "candidates": [
+  {
+   "name": "selftest-control",
+   "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1",
+   "expect": "pass",
+   "purpose": "Validator self-test: original control must pass and reproduce its recorded per-source unique consumed rows exactly.",
+   "expect_unique_rows": {
+    "gsm8k_full": 6351,
+    "mbpp_full": 398,
+    "tinygsm_full": 465922,
+    "metamathqa_full": 159963,
+    "magicoder_full": 26116,
+    "smoltalk_full": 315525
+   }
+  },
+  {
+   "name": "selftest-invalid-exhaust",
+   "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:0.3,metamathqa_full:0.3,magicoder_full:0.3,smoltalk_full:0.3",
+   "expect": "fail",
+   "purpose": "Validator self-test: a pool far below 768 updates must fail (exhaustion or limit-1 repeat)."
+  },
+  {
+   "name": "meta070",
+   "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:0.7,magicoder_full:1,smoltalk_full:1",
+   "purpose": "H4: MetaMath share is mildly harmful (all four arms that raised MetaMath share scored below control); lower MetaMath only."
+  },
+  {
+   "name": "meta050",
+   "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:0.5,magicoder_full:1,smoltalk_full:1",
+   "purpose": "H4, stronger dose."
+  },
+  {
+   "name": "meta030",
+   "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:0.3,magicoder_full:1,smoltalk_full:1",
+   "purpose": "H4, strongest dose; capacity probe."
+  },
+  {
+   "name": "meta070-smol095",
+   "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:0.7,magicoder_full:1,smoltalk_full:0.95",
+   "purpose": "H4 with chat share held near control."
+  },
+  {
+   "name": "meta050-smol090",
+   "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:0.5,magicoder_full:1,smoltalk_full:0.9",
+   "purpose": "H4 stronger dose with chat share held near control."
+  },
+  {
+   "name": "tiny090-meta070",
+   "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:0.9,metamathqa_full:0.7,magicoder_full:1,smoltalk_full:1",
+   "purpose": "H4 with a small TinyGSM reduction."
+  }
+ ]
+}

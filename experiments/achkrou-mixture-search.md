@@ -108,3 +108,21 @@ Predeclared order: (1) tiny070; (2) order-smol0999 noise calibration regardless 
   attributable to mixture. tiny070's -3.5pp overall exceeds this pair's overall difference, but one pair does
   not estimate the overall variance.
 - Next: tiny070-smol080 (H3), constant chat share.
+
+## Experiment 3: tiny070-smol080 (H3, constant chat share, TinyGSM -> MetaMath/Magicoder/GSM8K/MBPP)
+
+- Job 5259463, `20261210-achkrou-mixture-t070s080-a01`, commit c0c8762, recipe
+  `configs/experiments/achkrou-mixture-tiny070-smol080-v1.json`; admission, SFT 768, evaluation and execution
+  audit executed (58 min). Archive `/scratch/achkrou/cs433-llm/archives/20261210-achkrou-mixture-t070s080-a01`
+  verified (140 files). Step-768 model SHA256 124b0397540f5f8c05f57478dc51e5d561c40b1d0a70af9db3bd4d988f077a78.
+- Mixture `gsm8k_full:2,mbpp_full:2,tinygsm_full:0.7,metamathqa_full:1,magicoder_full:1,smoltalk_full:0.8`.
+  Realized shares: GSM8K 0.548, MBPP 0.032, TinyGSM 25.090, MetaMath 11.509, Magicoder 5.634, SmolTalk 57.187.
+- Total 2.4116e18 FLOPs (80.39%).
+- **Score 31.5369%**: Arithmetic 37/200 (18.5), GSM8K 48/147 (32.65), PythonMath 139/200 (69.5),
+  MBPP 5/91 (5.49). -0.62pp vs control, -2.22pp vs best observed.
+- Observation: highest Arithmetic of any arm (37 vs 28 control); MBPP lowest (5) despite +1.1pp Magicoder share.
+  Interpretation: H3 not supported; the overall change is within one evaluation SE. With chat share fixed, the
+  TinyGSM-vs-other-math trade-off is roughly flat. More Magicoder share did not raise MBPP.
+- Pattern across arms: every arm that raised MetaMath share (tiny070 10.06, this 11.51, vagrawal 11.99) scored
+  below control; lowering MetaMath is untested. Next: screening batch 2 (MetaMath-down), then train its best-
+  motivated PASS candidate.
