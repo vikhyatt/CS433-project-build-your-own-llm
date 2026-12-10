@@ -76,3 +76,19 @@ Predeclared order: (1) tiny070; (2) order-smol0999 noise calibration regardless 
   input staging before any stage ("Copied input hash mismatch"). `tree_hash` of a single file includes its
   name, and v1 renamed the proof to `mixture_proof.json`. Recipe bug, no training. Retried with recipe v2
   (proof staged as `audit/screen/tiny070.json`, otherwise identical) as `-a02`.
+
+## Experiment 1: tiny070 (H1, TinyGSM share excessive)
+
+- Job 5255207, `20261210-achkrou-mixture-tiny070-a02`, commit 5df24b5, recipe
+  `configs/experiments/achkrou-mixture-tiny070-v2.json`; admission, SFT 768, evaluation and execution audit
+  executed. Archive `/scratch/achkrou/cs433-llm/archives/20261210-achkrou-mixture-tiny070-a02` verified (140 files).
+  Step-768 model SHA256 b7b583f27d0316f058c488321f0be02428046963af82e5cff537664ab2227709.
+- Mixture `gsm8k_full:2,mbpp_full:2,tinygsm_full:0.7,metamathqa_full:1,magicoder_full:1,smoltalk_full:1`.
+  Realized shares: GSM8K 0.480, MBPP 0.027, TinyGSM 21.946, MetaMath 10.057, Magicoder 4.926, SmolTalk 62.564.
+- Total 2.4116e18 FLOPs (80.39%).
+- **Score 28.6561%**: Arithmetic 20/200 (10.0), GSM8K 49/147 (33.33), PythonMath 125/200 (62.5),
+  MBPP 8/91 (8.79). -3.50pp vs control, -5.10pp vs best observed 33.75.
+- Interpretation: H1 not supported. Lowering TinyGSM did not help; arithmetic, PythonMath and MBPP fell.
+  Arms moving TinyGSM in either direction (+: 28.77, 29.39; -: 28.66) all scored below control. Either the
+  control is near an optimum or it is a favourable draw under large order noise.
+- Next: predeclared noise calibration order-smol0999.
