@@ -11,7 +11,10 @@
   "parent_meta_sha256": "7048dc7704eb8b23fe74d13cfad1178aa1547cfd9e91859956e031f0bfbd776c",
   "parent_origin": "/scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt15-f1-a01 (read-only; copied to /scratch/achkrou/cs433-llm/imports/20261210-pretraining-pt15-f1-a01)",
   "parent_lineage": {
-    "stages": ["base_train", "sft"],
+    "stages": [
+      "base_train",
+      "sft"
+    ],
     "base_uid": "3e4a01e5dd2640ac8b533587649963ad",
     "base_model_tag": "20261209-pretraining-pt10-f1-a01",
     "base_step": 5176,
@@ -37,24 +40,68 @@
   "rl_data_origin": "20261205-vagrawal-rlreadiness-01-diagnostic-a01 (built by the unchanged scripts.prepare_data --rl); same fingerprints as the ledgers of vagrawal's four native RL runs",
   "fixed_file_reference": {
     "record": "experiments/records/20261205-vagrawal-native-rl-01-smoke-a01",
-    "files": ["scripts/chat_rl.py", "nanochat/rl.py", "nanochat/rl_exclude.json", "nanochat/engine.py", "nanochat/execution.py"],
+    "files": [
+      "scripts/chat_rl.py",
+      "nanochat/rl.py",
+      "nanochat/rl_exclude.json",
+      "nanochat/engine.py",
+      "nanochat/execution.py"
+    ],
     "meaning": "These fixed files must be byte-identical to the executed native-RL smoke; the provided end-to-end smoke is not re-run because no pipeline, model or training code changes in this study."
   },
   "parent_plan": {
     "models": {
-      "policy": {"depth": 12, "aspect_ratio": 64, "head_dim": 128, "max_seq_len": 1024, "window_pattern": "L", "vocab_size": 32768}
+      "policy": {
+        "depth": 12,
+        "aspect_ratio": 64,
+        "head_dim": 128,
+        "max_seq_len": 1024,
+        "window_pattern": "L",
+        "vocab_size": 32768
+      }
     },
     "train": [
-      {"model": "policy", "stage": "pretraining", "steps": 5176, "batch_size": 512},
-      {"model": "policy", "stage": "sft", "steps": 768, "batch_size": 512}
+      {
+        "model": "policy",
+        "stage": "pretraining",
+        "steps": 5176,
+        "batch_size": 512
+      },
+      {
+        "model": "policy",
+        "stage": "sft",
+        "steps": 768,
+        "batch_size": 512
+      }
     ],
     "data": []
   },
   "arms": {
-    "h10x10": {"math_tokens": 10000000, "code_tokens": 10000000, "role": "Run 1 (preregistered)"},
-    "h15x15": {"math_tokens": 15000000, "code_tokens": 15000000, "role": "Run 2 if Run 1 improves (adapted scale-up; see study plan)"},
-    "m20": {"math_tokens": 20000000, "code_tokens": 0, "role": "Run 2 if flat with no tool calls, or if only math improves (adapted from 4e7)"},
-    "c20": {"math_tokens": 0, "code_tokens": 20000000, "role": "Run 2 if only code improves"}
+    "h10x10": {
+      "math_tokens": 10000000,
+      "code_tokens": 10000000,
+      "role": "Run 1 (preregistered)"
+    },
+    "h15x15": {
+      "math_tokens": 15000000,
+      "code_tokens": 15000000,
+      "role": "Run 2 if Run 1 improves (adapted scale-up; see study plan)"
+    },
+    "m20": {
+      "math_tokens": 20000000,
+      "code_tokens": 0,
+      "role": "Run 2 if flat with no tool calls, or if only math improves (adapted from 4e7)"
+    },
+    "c20": {
+      "math_tokens": 0,
+      "code_tokens": 20000000,
+      "role": "Run 2 if only code improves"
+    },
+    "m30": {
+      "math_tokens": 30000000,
+      "code_tokens": 0,
+      "role": "Run 4 (optional dose test after m20 replicated; rationale in study plan)"
+    }
   },
   "selection_rule": "Final checkpoint after the token budgets are exhausted; all 638 official validation problems, one GPU, batch 256, default greedy solver, saved outputs. Intermediate saves are for recovery only; no validation-selected checkpoint.",
   "fixed": "Native problem pool/exclusions, rewards, sampling, optimizer, LR schedule and train/eval code unchanged (README 5.5). No data creation or rewriting.",
