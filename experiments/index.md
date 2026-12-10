@@ -65,6 +65,9 @@ The 2026-12-10 search log is in [achkrou-mixture-search.md](achkrou-mixture-sear
 | 2026-12-10 | [`20261210-achkrou-mixture-screen-05-a01`](records/20261210-achkrou-mixture-screen-05-a01/review.md) | 5260785 | `39a7cab` | `achkrou-mixture-screen-05-v1.json` (`sft/mixture-optimization-achkrou`) | Screening batch 5: tiny085-smol0949, gsm1, tiny095-smol095 (no training) | completed (validation only); all 3 PASS | — | 40 |
 | 2026-12-10 | [`20261210-achkrou-c2-t085s095-a01`](records/20261210-achkrou-c2-t085s095-a01/review.md) | 5260822 | `18adcfe` | `achkrou-mixture-tiny085-smol095-v1.json` (`sft/mixture-optimization-achkrou`) | C2-1 `tinygsm_full` 0.85 + `smoltalk_full` 0.95 (campaign 2, run 1/12) | completed: SFT + full-638 evaluation | **28.8711%** (24/41/138/6) | 140 |
 
+**achkrou campaign 3, Phase A (2026-12-10, read-only CPU analysis, no Slurm job, branch `sft/arith-tool-achkrou`):** [Arithmetic tool-use, MBPP and tool-supervision diagnostics](analysis/20261210-arith-tool-diagnostics/report.md). The control makes 0 calculator calls on all 638 problems; Arithmetic losses are wrong mental computation; tool-call tokens are ≈0.061% of supervised tokens, all of them GSM8K. The proposed synthetic arithmetic data (Phase B) is forbidden by README §8.3 and was not started. Awaiting independent scientific review.
+
+
 
 **Code-cap scheduling recovery:** [receipt](launches/20261208-codecap-scheduler-recovery.json).
 Preparation5233394 passed all scientific stages and archive/export checks, then

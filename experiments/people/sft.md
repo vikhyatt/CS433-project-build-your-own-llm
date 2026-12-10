@@ -676,6 +676,22 @@ tiny070-smol080 at 31.5369% (−0.62pp). The best era-A score is 10.6847% (8:3:3
 **Recommendation.** Keep the coverage768 control mixture and the 32.154762% working reference. Future SFT claims
 should replicate each arm across training orders.
 
+### Campaign 3 Phase A: Arithmetic tool use (2026-12-10, read-only)
+
+[Report](../analysis/20261210-arith-tool-diagnostics/report.md), [numbers](../analysis/20261210-arith-tool-diagnostics/diagnostics.json),
+script `scripts/arith_tool_diagnostics.py`. The analysis covers nine 768-step runs, plus the control's raw greedy replay.
+
+- The calculator is available at inference: the engine executes `<|python_start|>expr<|python_end|>`.
+- Decoding is greedy, so seed replicates of one checkpoint are identical.
+- The control emits 0 tool calls on all 638 problems.
+- Arithmetic failures are wrong computation in short prose. Extraction explains at most 3 of 172 control failures,
+  and truncation explains 3–16 per run.
+- 3-digit addition and subtraction are about 1% across runs.
+- MBPP: about 17% of control failures are format-related. Most are assert failures, which is logic.
+- Tool-call supervision comes only from GSM8K, about 0.061% of supervised tokens.
+- Synthetic arithmetic training data is forbidden (README §8.3, "templated arithmetic"), so no such data was
+  created. Awaiting independent scientific review.
+
 ### Missing evidence and discrepancies
 
 - Era-A tinygsm-down and mbpp-down: the recorder archives were deleted, leaving only saved `final.json` files. Their

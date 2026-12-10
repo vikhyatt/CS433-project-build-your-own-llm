@@ -1,0 +1,654 @@
+{
+ "arith_by_bin_pooled": {
+  "1-digit composite": {
+   "accuracy": 0.3333333333333333,
+   "correct": 39,
+   "n": 117
+  },
+  "2-digit add": {
+   "accuracy": 0.11965811965811966,
+   "correct": 42,
+   "n": 351
+  },
+  "2-digit multiply": {
+   "accuracy": 0.24806201550387597,
+   "correct": 96,
+   "n": 387
+  },
+  "2-digit subtract": {
+   "accuracy": 0.16216216216216217,
+   "correct": 54,
+   "n": 333
+  },
+  "3-digit add": {
+   "accuracy": 0.015873015873015872,
+   "correct": 5,
+   "n": 315
+  },
+  "3-digit subtract": {
+   "accuracy": 0.010101010101010102,
+   "correct": 3,
+   "n": 297
+  }
+ },
+ "control_raw_replay": {
+  "arith_examples": [
+   {
+    "id": "arithmetic/2dm-1411",
+    "raw_text": "To find 90 times 37, we need to multiply 90 by 37. \n\n90 * 37 = 3690\n\nSo, 90 times 37 is 3690."
+   },
+   {
+    "id": "arithmetic/3da-1885",
+    "raw_text": "To find 126 plus 390, we need to add the numbers together. 126 is 126 + 390, which equals 456."
+   },
+   {
+    "id": "arithmetic/3ds-50",
+    "raw_text": "To find 298 minus 787, we first need to subtract 787 from 298. \n\n298 - 787 = 8\n\nSo, 298 minus 787 equals 8."
+   },
+   {
+    "id": "arithmetic/3ds-1352",
+    "raw_text": "To find 709 minus 312, we first need to subtract 312 from 709. \n\n709 - 312 = 333\n\nSo, 709 minus 312 equals 333."
+   },
+   {
+    "id": "arithmetic/2dm-1227",
+    "raw_text": "To find 30 times 15, we need to multiply 30 by 15. \n\n30 * 15 = 300\n\nSo, 30 times 15 is 300."
+   },
+   {
+    "id": "arithmetic/2da-1637",
+    "raw_text": "To find 5 plus 34, we can start by adding 34 to 5. This gives us 5 + 34 = 39. Therefore, 5 plus 34 equals 39."
+   }
+  ],
+  "by_subset": {
+   "arithmetic": {
+    "correct_from_raw": 28,
+    "has_####": 0,
+    "problems": 200,
+    "stop_terminal_token": 194,
+    "stop_token_limit": 6,
+    "tool_closed": 0,
+    "tool_open": 0,
+    "tool_output": 0,
+    "wrong_extracted_but_correct_value_in_text": 3
+   },
+   "gsm8k_easy": {
+    "correct_from_raw": 49,
+    "has_####": 131,
+    "problems": 147,
+    "stop_terminal_token": 144,
+    "stop_token_limit": 3,
+    "tool_closed": 0,
+    "tool_open": 0,
+    "tool_output": 0,
+    "wrong_extracted_but_correct_value_in_text": 18
+   },
+   "mbpp_easy": {
+    "has_####": 0,
+    "problems": 91,
+    "stop_terminal_token": 86,
+    "stop_token_limit": 5,
+    "tool_closed": 0,
+    "tool_open": 0,
+    "tool_output": 0
+   },
+   "python_math": {
+    "has_####": 0,
+    "problems": 200,
+    "stop_terminal_token": 199,
+    "stop_token_limit": 1,
+    "tool_closed": 0,
+    "tool_open": 0,
+    "tool_output": 0
+   }
+  },
+  "sha256": "91dedb4417f587b022e73289849c111fa9443a0fd49b560bb4bf28ecd2be443a",
+  "source": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-trajectories-01-diagnostic-a01/metrics/control768_raw.jsonl"
+ },
+ "mbpp_failures": {
+  "control": {
+   "correct": 13,
+   "failed_asserts": 57,
+   "runtime_error:IndexError": 1,
+   "runtime_error:KeyError": 1,
+   "runtime_error:TypeError": 6,
+   "signature_arity_mismatch": 7,
+   "syntax_error": 1,
+   "truncated_unclosed_block": 5
+  },
+  "meta050": {
+   "correct": 13,
+   "failed_asserts": 54,
+   "runtime_error:IndexError": 2,
+   "runtime_error:KeyError": 1,
+   "runtime_error:TypeError": 7,
+   "runtime_error:UnboundLocalError": 1,
+   "signature_arity_mismatch": 3,
+   "syntax_error": 9,
+   "timeout": 1
+  },
+  "order-smol0999": {
+   "correct": 9,
+   "failed_asserts": 59,
+   "runtime_error:AttributeError": 1,
+   "runtime_error:IndexError": 2,
+   "runtime_error:KeyError": 1,
+   "runtime_error:TypeError": 10,
+   "signature_arity_mismatch": 4,
+   "syntax_error": 4,
+   "wrong_function_name": 1
+  },
+  "order-tiny0999": {
+   "correct": 11,
+   "failed_asserts": 61,
+   "runtime_error:KeyError": 1,
+   "runtime_error:TypeError": 6,
+   "runtime_error:ValueError": 1,
+   "signature_arity_mismatch": 8,
+   "syntax_error": 3
+  },
+  "smoltalk09": {
+   "correct": 9,
+   "failed_asserts": 57,
+   "runtime_error:AttributeError": 1,
+   "runtime_error:IndexError": 1,
+   "runtime_error:NameError": 1,
+   "runtime_error:TypeError": 9,
+   "runtime_error:ValueError": 1,
+   "signature_arity_mismatch": 4,
+   "syntax_error": 8
+  },
+  "tiny070": {
+   "correct": 8,
+   "failed_asserts": 58,
+   "runtime_error:AttributeError": 2,
+   "runtime_error:IndexError": 2,
+   "runtime_error:KeyError": 1,
+   "runtime_error:TypeError": 9,
+   "signature_arity_mismatch": 5,
+   "syntax_error": 5,
+   "wrong_function_name": 1
+  },
+  "tiny070-smol080": {
+   "correct": 5,
+   "failed_asserts": 56,
+   "runtime_error:IndexError": 1,
+   "runtime_error:KeyError": 1,
+   "runtime_error:NameError": 1,
+   "runtime_error:TypeError": 9,
+   "signature_arity_mismatch": 5,
+   "syntax_error": 12,
+   "wrong_function_name": 1
+  },
+  "tiny080-smol090": {
+   "correct": 14,
+   "failed_asserts": 53,
+   "runtime_error:AttributeError": 1,
+   "runtime_error:KeyError": 1,
+   "runtime_error:NameError": 1,
+   "runtime_error:RecursionError": 1,
+   "runtime_error:TypeError": 7,
+   "runtime_error:ZeroDivisionError": 1,
+   "signature_arity_mismatch": 4,
+   "syntax_error": 8
+  },
+  "tiny085-smol095": {
+   "correct": 6,
+   "failed_asserts": 57,
+   "runtime_error:AttributeError": 2,
+   "runtime_error:IndexError": 2,
+   "runtime_error:TypeError": 12,
+   "signature_arity_mismatch": 2,
+   "syntax_error": 9,
+   "wrong_function_name": 1
+  }
+ },
+ "runs": {
+  "control": {
+   "arith_by_bin": {
+    "1-digit composite": {
+     "correct": 6,
+     "n": 13
+    },
+    "2-digit add": {
+     "correct": 6,
+     "n": 39
+    },
+    "2-digit multiply": {
+     "correct": 9,
+     "n": 43
+    },
+    "2-digit subtract": {
+     "correct": 6,
+     "n": 37
+    },
+    "3-digit add": {
+     "correct": 1,
+     "n": 35
+    },
+    "3-digit subtract": {
+     "correct": 0,
+     "n": 33
+    }
+   },
+   "arith_correct": 28,
+   "arith_outcomes": {
+    "correct": 28,
+    "numerically_wrong": 166,
+    "truncated_then_wrong": 6
+   },
+   "gsm_outcomes": {
+    "correct": 49,
+    "numerically_wrong": 95,
+    "truncated_then_wrong": 3
+   },
+   "mixture": "2,2,1,1,1,1",
+   "outputs": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage768-01-sft-a01/metrics/final_outputs.jsonl",
+   "outputs_sha256": "d43b9e5748e245f6d8258df460f98b4013c97f64b5cd0bc9ec9339734bb3f9d8"
+  },
+  "meta050": {
+   "arith_by_bin": {
+    "1-digit composite": {
+     "correct": 1,
+     "n": 13
+    },
+    "2-digit add": {
+     "correct": 1,
+     "n": 39
+    },
+    "2-digit multiply": {
+     "correct": 9,
+     "n": 43
+    },
+    "2-digit subtract": {
+     "correct": 4,
+     "n": 37
+    },
+    "3-digit add": {
+     "correct": 0,
+     "n": 35
+    },
+    "3-digit subtract": {
+     "correct": 0,
+     "n": 33
+    }
+   },
+   "arith_correct": 15,
+   "arith_outcomes": {
+    "correct": 15,
+    "numerically_wrong": 178,
+    "truncated_then_wrong": 7
+   },
+   "gsm_outcomes": {
+    "correct": 32,
+    "numerically_wrong": 110,
+    "truncated_then_wrong": 5
+   },
+   "mixture": "2,2,1,0.5,1,1",
+   "outputs": "/scratch/achkrou/cs433-llm/archives/20261210-achkrou-mixture-meta050-a01/metrics/final_outputs.jsonl",
+   "outputs_sha256": "a7095e9e5caddc52e351651643079682878336df90c3d348268b6f6c8dc1131d"
+  },
+  "order-smol0999": {
+   "arith_by_bin": {
+    "1-digit composite": {
+     "correct": 5,
+     "n": 13
+    },
+    "2-digit add": {
+     "correct": 4,
+     "n": 39
+    },
+    "2-digit multiply": {
+     "correct": 9,
+     "n": 43
+    },
+    "2-digit subtract": {
+     "correct": 7,
+     "n": 37
+    },
+    "3-digit add": {
+     "correct": 2,
+     "n": 35
+    },
+    "3-digit subtract": {
+     "correct": 0,
+     "n": 33
+    }
+   },
+   "arith_correct": 27,
+   "arith_outcomes": {
+    "correct": 27,
+    "numerically_wrong": 157,
+    "truncated_then_wrong": 16
+   },
+   "gsm_outcomes": {
+    "correct": 46,
+    "numerically_wrong": 99,
+    "truncated_then_wrong": 2
+   },
+   "mixture": "2,2,1,1,1,0.999",
+   "outputs": "/scratch/achkrou/cs433-llm/archives/20261210-achkrou-mixture-order0999-a01/metrics/final_outputs.jsonl",
+   "outputs_sha256": "b14148bd9125d4bab16a26b5b0cdf0a4015bb455dac1743db22c4a460b2f410f"
+  },
+  "order-tiny0999": {
+   "arith_by_bin": {
+    "1-digit composite": {
+     "correct": 4,
+     "n": 13
+    },
+    "2-digit add": {
+     "correct": 5,
+     "n": 39
+    },
+    "2-digit multiply": {
+     "correct": 12,
+     "n": 43
+    },
+    "2-digit subtract": {
+     "correct": 7,
+     "n": 37
+    },
+    "3-digit add": {
+     "correct": 0,
+     "n": 35
+    },
+    "3-digit subtract": {
+     "correct": 1,
+     "n": 33
+    }
+   },
+   "arith_correct": 29,
+   "arith_outcomes": {
+    "correct": 29,
+    "numerically_wrong": 166,
+    "truncated_then_wrong": 5
+   },
+   "gsm_outcomes": {
+    "correct": 36,
+    "numerically_wrong": 108,
+    "truncated_then_wrong": 3
+   },
+   "mixture": "2,2,0.999,1,1,1",
+   "outputs": "/scratch/achkrou/cs433-llm/archives/20261210-achkrou-mixture-ordertiny-a01/metrics/final_outputs.jsonl",
+   "outputs_sha256": "4865e33b8919863f13862e02cc0f77323203ae0f25b987aba248093e56829422"
+  },
+  "smoltalk09": {
+   "arith_by_bin": {
+    "1-digit composite": {
+     "correct": 3,
+     "n": 13
+    },
+    "2-digit add": {
+     "correct": 7,
+     "n": 39
+    },
+    "2-digit multiply": {
+     "correct": 11,
+     "n": 43
+    },
+    "2-digit subtract": {
+     "correct": 7,
+     "n": 37
+    },
+    "3-digit add": {
+     "correct": 1,
+     "n": 35
+    },
+    "3-digit subtract": {
+     "correct": 0,
+     "n": 33
+    }
+   },
+   "arith_correct": 29,
+   "arith_outcomes": {
+    "correct": 29,
+    "numerically_wrong": 159,
+    "truncated_then_wrong": 12
+   },
+   "gsm_outcomes": {
+    "correct": 48,
+    "numerically_wrong": 97,
+    "truncated_then_wrong": 2
+   },
+   "mixture": "2,2,1,1,1,0.9",
+   "outputs": "/scratch/achkrou/cs433-llm/archives/20261209-achkrou-mixture-smoltalk09-a01/metrics/final_outputs.jsonl",
+   "outputs_sha256": "6d8369e79aeb9dd917d96e8210668239f3f70e5305e90d131d04577f8ddce7f4"
+  },
+  "tiny070": {
+   "arith_by_bin": {
+    "1-digit composite": {
+     "correct": 4,
+     "n": 13
+    },
+    "2-digit add": {
+     "correct": 3,
+     "n": 39
+    },
+    "2-digit multiply": {
+     "correct": 10,
+     "n": 43
+    },
+    "2-digit subtract": {
+     "correct": 3,
+     "n": 37
+    },
+    "3-digit add": {
+     "correct": 0,
+     "n": 35
+    },
+    "3-digit subtract": {
+     "correct": 0,
+     "n": 33
+    }
+   },
+   "arith_correct": 20,
+   "arith_outcomes": {
+    "correct": 20,
+    "numerically_wrong": 177,
+    "truncated_then_wrong": 3
+   },
+   "gsm_outcomes": {
+    "correct": 49,
+    "numerically_wrong": 97,
+    "truncated_then_wrong": 1
+   },
+   "mixture": "2,2,0.7,1,1,1",
+   "outputs": "/scratch/achkrou/cs433-llm/archives/20261210-achkrou-mixture-tiny070-a02/metrics/final_outputs.jsonl",
+   "outputs_sha256": "41f9736f642047d2df19c998b7c2b46ac395a4680a0c20b1c6813914e8aed90b"
+  },
+  "tiny070-smol080": {
+   "arith_by_bin": {
+    "1-digit composite": {
+     "correct": 7,
+     "n": 13
+    },
+    "2-digit add": {
+     "correct": 6,
+     "n": 39
+    },
+    "2-digit multiply": {
+     "correct": 12,
+     "n": 43
+    },
+    "2-digit subtract": {
+     "correct": 10,
+     "n": 37
+    },
+    "3-digit add": {
+     "correct": 1,
+     "n": 35
+    },
+    "3-digit subtract": {
+     "correct": 1,
+     "n": 33
+    }
+   },
+   "arith_correct": 37,
+   "arith_outcomes": {
+    "correct": 37,
+    "numerically_wrong": 154,
+    "truncated_then_wrong": 8,
+    "wrong_sign": 1
+   },
+   "gsm_outcomes": {
+    "correct": 48,
+    "numerically_wrong": 97,
+    "truncated_then_wrong": 2
+   },
+   "mixture": "2,2,0.7,1,1,0.8",
+   "outputs": "/scratch/achkrou/cs433-llm/archives/20261210-achkrou-mixture-t070s080-a01/metrics/final_outputs.jsonl",
+   "outputs_sha256": "196912f7fe3ed683ded04cfc65b019e3cd70b20bd2d7373c397f14525e667851"
+  },
+  "tiny080-smol090": {
+   "arith_by_bin": {
+    "1-digit composite": {
+     "correct": 4,
+     "n": 13
+    },
+    "2-digit add": {
+     "correct": 5,
+     "n": 39
+    },
+    "2-digit multiply": {
+     "correct": 12,
+     "n": 43
+    },
+    "2-digit subtract": {
+     "correct": 8,
+     "n": 37
+    },
+    "3-digit add": {
+     "correct": 0,
+     "n": 35
+    },
+    "3-digit subtract": {
+     "correct": 1,
+     "n": 33
+    }
+   },
+   "arith_correct": 30,
+   "arith_outcomes": {
+    "correct": 30,
+    "numerically_wrong": 163,
+    "truncated_then_wrong": 6,
+    "wrong_sign": 1
+   },
+   "gsm_outcomes": {
+    "correct": 43,
+    "numerically_wrong": 99,
+    "truncated_then_wrong": 5
+   },
+   "mixture": "2,2,0.8,1,1,0.9",
+   "outputs": "/scratch/achkrou/cs433-llm/archives/20261210-achkrou-mixture-t080s090-a01/metrics/final_outputs.jsonl",
+   "outputs_sha256": "fa65aee0f1cc9a53c40095f6d1792d8497a5e69b4ff9e7f5922376a999e942b3"
+  },
+  "tiny085-smol095": {
+   "arith_by_bin": {
+    "1-digit composite": {
+     "correct": 5,
+     "n": 13
+    },
+    "2-digit add": {
+     "correct": 5,
+     "n": 39
+    },
+    "2-digit multiply": {
+     "correct": 12,
+     "n": 43
+    },
+    "2-digit subtract": {
+     "correct": 2,
+     "n": 37
+    },
+    "3-digit add": {
+     "correct": 0,
+     "n": 35
+    },
+    "3-digit subtract": {
+     "correct": 0,
+     "n": 33
+    }
+   },
+   "arith_correct": 24,
+   "arith_outcomes": {
+    "correct": 24,
+    "no_number_extracted": 1,
+    "numerically_wrong": 162,
+    "truncated_then_wrong": 13
+   },
+   "gsm_outcomes": {
+    "correct": 41,
+    "numerically_wrong": 103,
+    "truncated_then_wrong": 3
+   },
+   "mixture": "2,2,0.85,1,1,0.95",
+   "outputs": "/scratch/achkrou/cs433-llm/archives/20261210-achkrou-c2-t085s095-a01/metrics/final_outputs.jsonl",
+   "outputs_sha256": "1bddf7c71f8d3d72bbb2ce350ce3356f0a9a5ac88414ecb21ae769ca81a54edb"
+  }
+ },
+ "schema": "arith-tool-diagnostics/v1",
+ "special_tokens": {
+  "<|assistant_end|>": 32763,
+  "<|assistant_start|>": 32762,
+  "<|bos|>": 32759,
+  "<|output_end|>": 32767,
+  "<|output_start|>": 32766,
+  "<|python_end|>": 32765,
+  "<|python_start|>": 32764,
+  "<|user_end|>": 32761,
+  "<|user_start|>": 32760
+ },
+ "suite_sha256": {
+  "code": "2d8b9a099ac3cee47d71c8ca27f4958eeafb34da17b54eccdc84289b9f9909e1",
+  "math": "51f486f5817e0890d6d12718afe7f50489f28c8626777a0e3c5add9c2c014a32"
+ },
+ "tokenizer_sha256": "38d623aecdf3741068dc96b41bb5c0bac837d480b99cb2c14268a7b0ce90e459",
+ "tool_supervision": {
+  "gsm8k_full": {
+   "conversations": 7100,
+   "file": "/scratch/achkrou/cs433-llm/archives/20261210-achkrou-c2-t085s095-a01/base/data/sft/gsm8k_full/train.jsonl",
+   "sha256": "7ff2337ba0f8be1bf39b094031250468a7850dcf8ca030a04e5e2b53ceb8bf78",
+   "supervised_tool_call_tokens": 132395,
+   "tool_calls": 22554,
+   "with_tool_call": 7009
+  },
+  "magicoder_full": {
+   "conversations": 37784,
+   "file": "/scratch/achkrou/cs433-llm/archives/20261210-achkrou-c2-t085s095-a01/base/data/sft/magicoder_full/train.jsonl",
+   "sha256": "45f7aa4cbdb248eb71207e59bfae6e1b702879ea8346bb99284aae3e1b9a0442",
+   "supervised_tool_call_tokens": 0,
+   "tool_calls": 0,
+   "with_tool_call": 0
+  },
+  "mbpp_full": {
+   "conversations": 446,
+   "file": "/scratch/achkrou/cs433-llm/archives/20261210-achkrou-c2-t085s095-a01/base/data/sft/mbpp_full/train.jsonl",
+   "sha256": "957ca1bd5c80aba6d56c7d413de8cd86c2ed11bf78cec74676ac80b4112a127f",
+   "supervised_tool_call_tokens": 0,
+   "tool_calls": 0,
+   "with_tool_call": 0
+  },
+  "metamathqa_full": {
+   "conversations": 233209,
+   "file": "/scratch/achkrou/cs433-llm/archives/20261210-achkrou-c2-t085s095-a01/base/data/sft/metamathqa_full/train.jsonl",
+   "sha256": "053bb6223df99f866fe15eb55972d0c3043415f5ffd0faa299bde17e3fc23202",
+   "supervised_tool_call_tokens": 0,
+   "tool_calls": 0,
+   "with_tool_call": 0
+  },
+  "smoltalk_full": {
+   "conversations": 459707,
+   "file": "/scratch/achkrou/cs433-llm/archives/20261210-achkrou-c2-t085s095-a01/base/data/sft/smoltalk_full/train.jsonl",
+   "sha256": "bf2212bbf3558becc07bae8c6ec6808e990007255e933e4ab91954c5e60f66de",
+   "supervised_tool_call_tokens": 0,
+   "tool_calls": 0,
+   "with_tool_call": 0
+  },
+  "tinygsm_full": {
+   "conversations": 679132,
+   "file": "/scratch/achkrou/cs433-llm/archives/20261210-achkrou-c2-t085s095-a01/base/data/sft/tinygsm_full/train.jsonl",
+   "sha256": "12872c5e40092ebaf5453f8e36d6a3a96c00ee7920d53a9a7dba3c40f535412a",
+   "supervised_tool_call_tokens": 0,
+   "tool_calls": 0,
+   "with_tool_call": 0
+  }
+ }
+}
