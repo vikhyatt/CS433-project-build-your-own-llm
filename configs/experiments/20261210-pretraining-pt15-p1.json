@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "owner": "pretraining",
+  "track": "integration",
+  "hypothesis": "A longer-trained d12 base (PT10-P1: 6480 pretraining steps instead of 5176, best d12 validation bpb 0.8372 vs R0 0.8463) gives a better final model after the unchanged R0 SFT768.",
+  "control": "20261209-pretraining-pt08-r0-a01 (34.36%) and 20261209-pretraining-pt09-s4-a01 (31.57%): R0 base with the identical SFT768",
+  "changes": [
+    "SFT-only from the saved 20261209-pretraining-pt10-p1-a01 base (step 6480 model, metadata and optimizer imported by tree hash); no new pretraining.",
+    "PT10-P1 base: R0's d12 'both' pretraining run for 6480 steps instead of 5176 (87.6% of B). Plan configs/plans/20261209-pt10-p1.json: total 98.02% of B.",
+    "SFT identical to PT08-R0 / PT09-S4 (gsm8k_full:2 six-source mixture, 768 steps, LR frac 0.8, optimizer loaded); SFT data and tokenizer imported unchanged (tokenizer hash identical to R0).",
+    "Completes PT10, whose attempts stopped after the base checkpoint. Run twice (attempt IDs -a01 and a separate replicate ID) because identical runs differ by ~3 points.",
+    "Bookkeeping only: --run=dummy, --save-every=-1 (final step 768 is the preselected checkpoint)."
+  ],
+  "selection_rule": "Final SFT step 768 only. Compare the mean of the two replicate runs (official final_score and four subsets) with R0 and S4; paired tests (paired.py). Pre-registered: adopted for the final recipe only if it beats R0 by more than training noise (~3 points).",
+  "stages": [
+    {
+      "name": "budget",
+      "module": "scripts.experiment_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261209-pt10-p1.json"
+      ]
+    },
+    {
+      "name": "budget-detail",
+      "module": "scripts.plan_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261209-pt10-p1.json"
+      ]
+    },
+    {
+      "name": "flops",
+      "module": "scripts.check_flops",
+      "distributed": false,
+      "args": [
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "sft",
+      "module": "scripts.chat_sft",
+      "distributed": true,
+      "args": [
+        "--source=base",
+        "--model-tag=20261209-pretraining-pt10-p1-a01",
+        "--model-step=6480",
+        "--output-tag={run_id}",
+        "--load-optimizer=1",
+        "--mixture=gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1",
+        "--num-iterations=768",
+        "--max-seq-len=1024",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--init-lr-frac=0.8",
+        "--warmup-ratio=0.0",
+        "--warmdown-ratio=0.5",
+        "--final-lr-frac=0.0",
+        "--eval-every=200",
+        "--eval-tokens=5242880",
+        "--val-every=0",
+        "--val-max-problems=400",
+        "--val-suite=data/val",
+        "--save-every=-1",
+        "--device-type=cuda",
+        "--run=dummy"
+      ]
+    },
+    {
+      "name": "evaluate",
+      "module": "scripts.evaluate",
+      "distributed": false,
+      "args": [
+        "--model=sft:{run_id}",
+        "--suite=data/val",
+        "--families=math,code",
+        "--max-problems=-1",
+        "--batch-size=256",
+        "--data-flops=0",
+        "--device-type=cuda",
+        "--output={run_dir}/metrics/final.json",
+        "--save-outputs={run_dir}/metrics/final_outputs.jsonl"
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-p1-a01/base/base_checkpoints/20261209-pretraining-pt10-p1-a01/model_006480.pt",
+      "destination": "base_checkpoints/20261209-pretraining-pt10-p1-a01/model_006480.pt",
+      "sha256": "48872a829afd03564ab4936772e73d0616b42bb05f4285432b9bbee9e507e030",
+      "producer_run": "20261209-pretraining-pt10-p1-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-p1-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-p1-a01/base/base_checkpoints/20261209-pretraining-pt10-p1-a01/meta_006480.json",
+      "destination": "base_checkpoints/20261209-pretraining-pt10-p1-a01/meta_006480.json",
+      "sha256": "ae36b69f061c271d1b31bb0287b64ca59d50b5942ae16518e1064a503ff67576",
+      "producer_run": "20261209-pretraining-pt10-p1-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-p1-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-p1-a01/base/base_checkpoints/20261209-pretraining-pt10-p1-a01/optim_006480_rank0.pt",
+      "destination": "base_checkpoints/20261209-pretraining-pt10-p1-a01/optim_006480_rank0.pt",
+      "sha256": "08d5cc58b737386f62e19b41238975ba728e0ebfc7ab6c971654445540d7daed",
+      "producer_run": "20261209-pretraining-pt10-p1-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-p1-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01/base/data/sft",
+      "destination": "data/sft",
+      "sha256": "9ff7c53013dbca61a2070ed917f2cc96b8b6057613efc12bad8a63ff4322fd48",
+      "producer_run": "20261209-pretraining-pt08-r0-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-p1-a01/base/tokenizer",
+      "destination": "tokenizer",
+      "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+      "producer_run": "20261209-pretraining-pt10-p1-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-p1-a01"
+    }
+  ]
+}
