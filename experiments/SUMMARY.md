@@ -887,6 +887,12 @@ tiny080-smol090 30/43/125/14 **30.53%**. Each is 2.4116e18 FLOPs (80.39%). Contr
 32.15/32.17/30.64. No new mixture exceeds that range. Halving MetaMath hurts GSM8K badly. Reference unchanged;
 awaiting independent scientific review.
 
+**Campaign 2 (branch `sft/mixture-optimization-achkrou`, 12 runs authorized, 1 used):** tiny085-smol095
+(`2,2,0.85,1,1,0.95`; occupied shares 0.470/0.026/26.221/9.925/4.830/58.527%) scored 24/41/138/6, **28.8711%**
+(−3.28pp vs 32.154762; 2.4116e18 FLOPs). The campaign then stopped because further runs had low information value.
+The control already uses every row the coverage rules admit, and all six down-weightings scored below the
+control-mixture mean (mean 29.38 vs 31.66). Reference unchanged; awaiting independent scientific review.
+
 **Earlier achkrou SFT candidates (same 768-step lineage and evaluation, 2026-12-09):**
 
 | Attempt | Change | Score | Counts (Arith/GSM8K/PyMath/MBPP) |

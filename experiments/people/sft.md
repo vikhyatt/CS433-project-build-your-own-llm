@@ -544,6 +544,7 @@ over the six sources.
 | [meta050](../records/20261210-achkrou-mixture-meta050-a01/review.md) | `2,2,1,0.5,1,1` | 0.456 | 0.026 | 30.019 | 4.823 | 4.709 | 59.967 | pass | yes | 27.2636% | 15/32/131/13 | −4.89 |
 | [order-tiny0999](../records/20261210-achkrou-mixture-ordertiny-a01/review.md) | `2,2,0.999,1,1,1` | 0.435 | 0.024 | 28.637 | 9.193 | 4.521 | 57.190 | pass | yes | 30.6444% | 29/36/143/11 | −1.51 |
 | [tiny080-smol090](../records/20261210-achkrou-mixture-t080s090-a01/review.md) | `2,2,0.8,1,1,0.9` | 0.495 | 0.028 | 25.871 | 10.390 | 5.090 | 58.126 | pass | yes | 30.5341% | 30/43/125/14 | −1.62 |
+| [tiny085-smol095](../records/20261210-achkrou-c2-t085s095-a01/review.md) (campaign 2) | `2,2,0.85,1,1,0.95` | 0.470 | 0.026 | 26.221 | 9.925 | 4.830 | 58.527 | pass | yes | 28.8711% | 24/41/138/6 | −3.28 |
 
 Full mixture strings, unique rows and presentations per source, and checkpoint SHA256s are in each review. All
 trained arms use 2.4116e18 FLOPs.
@@ -565,6 +566,9 @@ trained arms use 2.4116e18 FLOPs.
   drop, about 5 replicate SDs.
 - **tiny080-smol090, H5.** Above the predeclared 29.8% falsification bound, so H5 is not contradicted, but there is no
   improvement.
+- **tiny085-smol095, C2-1 (campaign 2).** At chat share 58.53% with MetaMath share raised to 9.93%, the score was
+  28.87%. That is below the predeclared 30.6 contradiction bound, so C2-1 is contradicted on one run. The planned
+  second order variant was not run (see the stopping decision in the [search log](../achkrou-mixture-search.md)).
 
 ### Era-A mixture experiments (85 steps, baseline-04 parent, four sources)
 
@@ -647,13 +651,17 @@ protected file.
 - Era B: the idea that the schedule could be improved by `init_lr_frac` 1.0 or warmdown 0.2. Neither gained.
 
 **Supported, but weakly**
-- Chat share near about 57% matters (H5). Every era-B arm with SmolTalk outside 57.2–58.1% scored 27.3–31.2. The two
-  constant-chat arms (31.54, 30.53) are indistinguishable from the control-mixture replicates.
+- Chat share near about 57% matters (H5): weakened. Every era-B arm with SmolTalk outside 57.2–58.1% scored
+  27.3–31.2. Of the three arms inside 57.2–58.6%, two (31.54, 30.53) are close to the control-mixture runs, but the
+  third, tiny085-smol095 at 58.53%, scored 28.87. Holding chat share alone does not protect the score.
+- Every down-weighting from the maximal-coverage control `2,2,1,1,1,1` lowered the score: six arms, mean 29.38
+  against the control-mixture mean 31.66.
 - Era A: the GSM8K-8 / TinyGSM-2–3 mixtures beat the baseline mixture by about 3–4pp. Neighbouring weightings did
   not, so this is a narrow, single-run observation.
 
 **Unresolved**
-- Whether any mixture beats the control mixture. No arm exceeded the 30.64–32.17 replicate range.
+- Whether any mixture beats the control mixture. No arm exceeded the 30.64–32.17 replicate range. Under the coverage
+  rules the control is the corner of the admissible space, so every alternative removes data.
 - MBPP behaviour: 5–14 correct, with no consistent mixture dependence.
 - Whether a longer era-A horizon helps. The only completed 120-step run was confounded.
 

@@ -316,4 +316,33 @@ Screening batch 5 (job 5260785, commit 39a7cab): tiny085-smol0949, gsm1 and tiny
 
 | # | Attempt | Job | Commit | Mixture | Score |
 |---|---|---|---|---|---|
-| 1 | `20261210-achkrou-c2-t085s095-a01` | pending | — | `2,2,0.85,1,1,0.95` | — |
+| 1 | [`20261210-achkrou-c2-t085s095-a01`](records/20261210-achkrou-c2-t085s095-a01/review.md) | 5260822 | `18adcfe` | `2,2,0.85,1,1,0.95` | **28.8711%** (24/41/138/6), −3.28pp vs 32.154762 |
+
+Run 1 (C2-1, tiny085-smol095) scored 28.8711%. That is below the predeclared contradiction bound (30.6) and below all
+three control-mixture runs. Final-step checkpoint SHA256 `be5dd206ec07079f0aacf5833fd30ff46c0f8c3693d4ec03842eca2a79c7d8b3`.
+
+### Campaign 2 stopping decision (after run 1 of 12)
+
+The campaign stops under the authorization's "information value of further runs is low" condition. The reasoning:
+
+1. **The control is the corner of the permitted space.** The coverage rule allows at most two copies of GSM8K and
+   MBPP and one copy of each large source. The control `2,2,1,1,1,1` already uses every permitted row. Any other
+   admissible mixture lowers one or more weights, which removes unique training data and shortens the pool. No
+   admissible mixture adds data.
+2. **Every down-weighting tried has scored below the control-mixture mean.** There are six of them: smoltalk09
+   29.39, tiny070 28.66, tiny070-smol080 31.54, meta050 27.26, tiny080-smol090 30.53 and tiny085-smol095 28.87. Their
+   mean is 29.38, against 31.66 for the three control-mixture runs. Five of the six fall below the lowest control
+   run (30.64). If mixture had no effect, the chance that all six land below the control mean is about 1/64 (sign
+   test; adaptive selection makes this approximate).
+3. **The second order variant of C2-1 cannot change the conclusion.** The two-run mean would reach the support bound
+   (32.15) only if the second run scored at least 35.44, and would escape the contradiction bound (30.6) only above
+   32.33. No non-control arm has exceeded 31.54.
+4. **The remaining screened candidates are smaller versions of the same down-weightings.** These are tiny090, mag070,
+   gsm1 and tiny095-smol095. Their expected effects are well below the order noise (SD ≈ 0.9pp) plus evaluation
+   noise (SE ≈ 1.7pp). Reaching 33.754971% reproducibly would need about +2.1pp over the control-mixture mean in two
+   runs. No evidence suggests that any admissible mixture produces that.
+
+Eleven authorized runs are unused. The mixture search ends without reaching 33%, so no confirmation run was
+triggered. The larger levers found by teammates lie outside this mixture study. One is the pretraining base: PT10-F1
+plus control SFT reached a mean of 36.44 (amoussi, unreviewed). Another is checkpoint averaging (R0+S4 soup 34.49).
+A third is calculator use on Arithmetic (0/200 calls opened).
