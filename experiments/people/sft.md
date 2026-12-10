@@ -700,6 +700,16 @@ script `scripts/arith_tool_diagnostics.py`. The analysis covers nine 768-step ru
 - amoussi's PT12-W4/W16 (4×/16× on `<|python_start|>`) left Arithmetic tool calls at 0/200, so the preregistered
   5× run is expected to give the "stays near zero" outcome. Waiting for the user's decision; no GPU job submitted.
 
+### Campaign 4: native RL on the PT10-F1 lineage (2026-12-10)
+
+Branch `rl/pt10f1-achkrou`; plan and results in [the study plan](../studies/rl_pt10f1_20261210.md); harness
+`scripts/rl_campaign.py` (admission, raw-capture official evaluation, tool metrics). Start: amoussi's
+PT15-F1 SFT768 (preregistered first run), re-evaluated in-job at 36.26% with outputs identical to the
+original. Results: h10x10 37.29; m20 38.99 and 39.13 (repeat; mean 39.06, +2.80); m30 19.59 (code
+collapse). Calculator calls stayed near zero throughout, so the hypothesis' tool-use mechanism is not
+supported; the score gain from math-only 2e7 RL replicated once (nondeterminism-only repeat). Code RL
+induced the MBPP visible-answer shortcut. All awaiting independent scientific review.
+
 ### Missing evidence and discrepancies
 
 - Era-A tinygsm-down and mbpp-down: the recorder archives were deleted, leaving only saved `final.json` files. Their

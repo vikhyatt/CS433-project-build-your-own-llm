@@ -911,3 +911,22 @@ All attempts, failures and recoveries are in the
 [registry](index.md#achkrou-sft-experiment-registry-2026-12-01--2026-12-10). The methodology is in
 [people/sft.md](people/sft.md#achkrou-sft-experiments-methodology-results-and-conclusions-owner-achkrou-updated-2026-12-10),
 with per-attempt reviews in `records/*achkrou*/review.md`. All are awaiting independent review.
+
+
+## achkrou campaign 4: native RL on PT15-F1 (PT10-F1 base), 2026-12-10
+
+[Study plan and results](studies/rl_pt10f1_20261210.md); branch `rl/pt10f1-achkrou`. Fixed native RL (README §5.5),
+only token budgets changed, from amoussi's PT15-F1 SFT768 (re-evaluated in-job: 36.2594%, 49/48/145/14).
+Counts Arith/GSM8K/PyMath/MBPP:
+
+| Attempt | Job | RL tokens (math/code) | Counts | Final | C_total |
+|---|---:|---|---|---:|---:|
+| `20261210-achkrou-c4-rl-h10x10-a01` | 5266019 | 1e7/1e7 | 48/58/145/12 | 37.2856% | 2.4327e18 |
+| `20261210-achkrou-c4-rl-m20-a01` | 5266733 | 2e7/0 | 51/56/154/14 | 38.9950% | 2.4326e18 |
+| `20261210-achkrou-c4-rl-m20r-a01` | 5267192 | 2e7/0 (repeat) | 50/59/152/14 | 39.1302% | 2.4326e18 |
+| `20261210-achkrou-c4-rl-m30-a01` | 5267391 | 3e7/0 | 46/53/21/8 | 19.5864% | 2.4435e18 |
+
+Calculator calls stayed near zero (Arithmetic 0/200 in every run), so the gain is not tool use. Code RL taught the MBPP
+visible-answer shortcut (11/91 literal returns), and 3e7 math-only RL collapsed code generation. The m20 gain
+replicated once, but only as a nondeterminism repeat from one start. Reference unchanged; awaiting independent
+scientific review.
