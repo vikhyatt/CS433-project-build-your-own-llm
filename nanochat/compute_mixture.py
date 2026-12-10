@@ -12,7 +12,7 @@ from nanochat.dataloader import tokenizing_distributed_data_loader_with_state_bo
 
 def compute_mixture_loader(tokenizer, B, T, mixture, device='cuda', resume_state_dict=None,
                            max_source_epochs=1, repeat_sources=(), buffer_size=1000,
-                           phases=None):
+                           phases=None, keep_tails=False):
     """phases (optional, PT08 annealing): [(start_tokens, mixture), ...] with the first start 0.
     Inside each phase, rows follow that phase's weights, counted from the phase start. Without
     phases the behaviour is exactly the original single-mixture rule."""
@@ -44,7 +44,8 @@ def compute_mixture_loader(tokenizer, B, T, mixture, device='cuda', resume_state
         resume=None if resume_state_dict is None else dict(sources={name:source_states[name]},tokens={name:encoded[name]})
         loaders[name]=tokenizing_distributed_data_loader_with_state_bos_bestfit(
             tokenizer,1,T,'train',[(name,1.0)],device='cpu',resume_state_dict=resume,
-            max_source_epochs=0 if name in repeat_sources else max_source_epochs,buffer_size=buffer_size)
+            max_source_epochs=0 if name in repeat_sources else max_source_epochs,buffer_size=buffer_size,
+            keep_tails=keep_tails)
     cuda=device=='cuda'
     cpu=torch.empty(2*B*T,dtype=torch.long,pin_memory=cuda)
     cpu_inputs,cpu_targets=cpu[:B*T].view(B,T),cpu[B*T:].view(B,T)

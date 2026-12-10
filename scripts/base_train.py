@@ -64,6 +64,7 @@ parser.add_argument("--mixture-unit", choices=("encoded", "packed"), default="en
 parser.add_argument("--repeat-sources", default="", help="Comma-separated sources allowed to cycle after all their catalog data are read; packed mode only")
 parser.add_argument("--anneal-early-mixture", default="", help="PT08: packed-mode mixture before --anneal-step (--mixture stays the overall target, used for validation)")
 parser.add_argument("--anneal-late-mixture", default="", help="PT08: packed-mode mixture from --anneal-step to the end")
+parser.add_argument("--keep-doc-tails", type=int, default=0, help="PACK: 1 = split long documents into row-sized pieces and keep cropped remainders instead of discarding them (packed mode, training only; 0 = original)")
 parser.add_argument("--anneal-step", type=int, default=0, help="PT08: first optimizer step that uses --anneal-late-mixture (0 = no annealing)")
 # Model architecture
 parser.add_argument("--depth", type=int, default=12, help="depth of the Transformer model")
@@ -387,8 +388,12 @@ if args.mixture_unit == "packed":
         raise ValueError("Annealing mixtures need --anneal-step > 0")
     train_loader = compute_mixture_loader(tokenizer, args.device_batch_size, args.max_seq_len, mixture,
         device=device, resume_state_dict=dataloader_resume_state_dict, max_source_epochs=args.max_source_epochs,
-        repeat_sources=tuple(n for n in args.repeat_sources.split(",") if n), phases=phases)
+        repeat_sources=tuple(n for n in args.repeat_sources.split(",") if n), phases=phases,
+        keep_tails=bool(args.keep_doc_tails))
+    print0(f"Document tails: {'kept (PACK)' if args.keep_doc_tails else 'discarded when cropped (original)'}")
 else:
+    if args.keep_doc_tails:
+        raise ValueError("--keep-doc-tails requires --mixture-unit=packed")
     if args.anneal_step or args.anneal_early_mixture or args.anneal_late_mixture:
         raise ValueError("Annealing requires --mixture-unit=packed")
     if args.repeat_sources:

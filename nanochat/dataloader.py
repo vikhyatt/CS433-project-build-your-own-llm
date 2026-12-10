@@ -66,7 +66,7 @@ def tokenizing_distributed_data_loader_with_state_bos_bestfit(
     tokenizer, B, T, split, mixture,
     tokenizer_threads=4, tokenizer_batch_size=128,
     device="cuda", resume_state_dict=None,
-    buffer_size=1000, max_source_epochs=0
+    buffer_size=1000, max_source_epochs=0, keep_tails=False
 ):
     """
     BOS-aligned dataloader with Best-Fit Cropping over a mixture of sources.
@@ -78,6 +78,11 @@ def tokenizing_distributed_data_loader_with_state_bos_bestfit(
     1. From buffered docs, pick the LARGEST doc that fits entirely
     2. Repeat until no doc fits
     3. When nothing fits, crop a doc to fill remaining space exactly
+
+    keep_tails (PACK, default False = original behaviour): never discard document text. A document longer than a
+    row is split into row-sized pieces (each continuation piece starts with BOS), and when a document is cropped to
+    fill a row, its remainder goes back into the buffer (with BOS) instead of being thrown away. Text is unchanged;
+    only how it is cut into rows changes. Encoded-token counters still count each document once.
 
     Yields (inputs, targets, state_dict); state_dict can be passed back as resume_state_dict.
     """
@@ -109,8 +114,13 @@ def tokenizing_distributed_data_loader_with_state_bos_bestfit(
             raise RuntimeError(f"Source {name} exhausted its allowed {max_source_epochs} pass(es); refusing repeated training documents")
         token_lists = tokenizer.encode(doc_batch, prepend=bos_token, num_threads=tokenizer_threads)
         for tokens in token_lists:
-            doc_buffer.append(tokens)
             source_tokens[name] += len(tokens)
+            if keep_tails and len(tokens) > row_capacity:
+                doc_buffer.append(tokens[:row_capacity])
+                for i in range(row_capacity, len(tokens), row_capacity - 1):
+                    doc_buffer.append([bos_token] + tokens[i:i + row_capacity - 1])
+            else:
+                doc_buffer.append(tokens)
 
     # Pre-allocate buffers once: layout is [inputs (B*T) | targets (B*T)]
     # This gives us contiguous views and a single HtoD transfer
@@ -152,6 +162,8 @@ def tokenizing_distributed_data_loader_with_state_bos_bestfit(
                     shortest_idx = min(range(len(doc_buffer)), key=lambda i: len(doc_buffer[i]))
                     doc = doc_buffer.pop(shortest_idx)
                     row_buffer[row_idx, pos:pos + remaining] = torch.tensor(doc[:remaining], dtype=torch.long)
+                    if keep_tails and len(doc) > remaining:
+                        doc_buffer.append([bos_token] + doc[remaining:])
                     pos += remaining
 
         # Copy to pinned CPU buffer, then single HtoD transfer

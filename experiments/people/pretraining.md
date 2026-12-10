@@ -51,10 +51,17 @@ four task accuracies, counted from each attempt's `metrics/final_outputs.jsonl` 
 | 20261210-…-pt15-p1r-a01 | Replicate of PT15-P1 (same recipe `20261210-pretraining-pt15-p1.json`, separate run) | PT15-P1 | 30 (15.0%) | 58 (39.5%) | 147 (73.5%) | 6 (6.6%) | **33.64** | 98.02 | Replicate: -0.72 vs R0 (CI [-4.26,+2.75]); P1 mean 33.28 |
 | 20261210-…-pt15-f1-a01 | SFT-only (R0's SFT768) on the saved PT10-F1 base (worked-calculation FineMath upweighted) | R0, S4 | 49 (24.5%) | 48 (32.7%) | 145 (72.5%) | 14 (15.4%) | **36.26** | 80.39 | **Best recipe so far**: +1.90 vs R0 (CI [-1.57,+5.41]); arithmetic 49 vs 37 |
 | 20261210-…-pt15-f1r-a01 | Replicate of PT15-F1 (same recipe `20261210-pretraining-pt15-f1.json`, separate run) | PT15-F1 | 56 (28.0%) | 52 (35.4%) | 142 (71.0%) | 11 (12.1%) | **36.62** | 80.39 | Replicate: +2.26 vs R0 (CI [-1.04,+5.66]); arithmetic 56 vs 37 (McNemar p=0.001); F1 mean 36.44 vs R0-recipe mean 32.97 |
-| 20261210-…-pt16-a-a01 | F1 with worked-calculation dose 24 (FineMath 8 rest / 24 calc), full pipeline | F1 (mean 36.44) | — | — | — | — | submitted | 80.39 | Arithmetic dose-response |
-| 20261210-…-pt16-c-a01 | F1 data at d14, 4150 steps, full pipeline | F1 | — | — | — | — | submitted | ~97.9 | Capacity with good data |
-| 20261210-…-pt16-d-a01 | F1 data at d12, 6480 steps, CodeParrot kept at F1's absolute tokens, full pipeline | F1 | — | — | — | — | submitted | 98.02 | More training without extra code repetition |
-| 20261210-…-pt16-f-a01 | F1 totals with FineMath worked word problems upweighted (wp 8 / calcx 8 / restx 16), full pipeline | F1 | — | — | — | — | submitted | 80.39 | Planning (GSM8K, Python math) |
+| 20261210-…-pt16-a-a01 | F1 with worked-calculation dose 24 (FineMath 8 rest / 24 calc), full pipeline; bpb .8640 | F1 (mean 36.44) | 44 (22.0%) | 62 (42.2%) | 132 (66.0%) | 11 (12.1%) | **35.57** | 80.39 | -0.69 vs F1 (CI [-4.36,+2.89]); arithmetic did not rise (44 vs 49/56): no dose-response. finemath_calc reached epoch 2 (repeated pages, contrary to the plan's ~0.35-pass estimate) |
+| 20261210-…-pt16-c-a01 | F1 data at d14, 4150 steps, full pipeline; bpb .8459 | F1 | 41 (20.5%) | 60 (40.8%) | 141 (70.5%) | 14 (15.4%) | **36.80** | 97.94 | +0.54 vs F1 (CI [-3.05,+4.14]); ties F1 at +18% of B |
+| 20261210-…-pt16-d-a01 | F1 data at d12, 6480 steps, CodeParrot kept at F1's absolute tokens, full pipeline; bpb .8541 | F1 | 39 (19.5%) | 61 (41.5%) | 140 (70.0%) | 11 (12.1%) | **35.77** | 98.02 | -0.49 vs F1 (CI [-4.42,+3.37]); longer training no gain; finemath_calc reached epoch 2 |
+| 20261210-…-pt16-f-a01 | F1 totals with FineMath worked word problems upweighted (wp 8 / calcx 8 / restx 16), full pipeline; bpb .8429 | F1 | 42 (21.0%) | 46 (31.3%) | 143 (71.5%) | 8 (8.8%) | **33.15** | 80.39 | -3.11 vs F1 (CI [-6.59,+0.46]); GSM8K not improved (46 vs 48/52): hypothesis not supported. finemath_wp reached epoch 2 |
+
+**PT16 summary (2026-12-10):** none of the four F1 follow-ups beats F1 (36.26 / 36.62); all are within ~3 points of it
+(training noise). Pattern seen in A, C and D (each p≈0.08-0.10, not significant alone): GSM8K up (60-62 vs 48/52),
+arithmetic down (39-44 vs 49/56), final flat. Extra budget (bigger model C, longer training D) bought nothing measurable,
+so F1 at 80.39% of B remains the recommended recipe. Val bpb is measured on each run's own mixture, so bpb is not
+comparable across PT16 mixtures. The "FINAL SCORE" values 36.83/36.83/39.15/34.09 in sft.log are the 400-problem
+in-SFT check, not official scores.
 
 Attempt IDs above omit the `20261209-pretraining-` prefix (PT13, PT15, PT16: `20261210-pretraining-`). Paired comparisons (McNemar per task, bootstrap on the final score)
 from `paired.py`; they ignore training noise (~3 points between identical runs).
@@ -145,6 +152,47 @@ worked calculation in the following 600. Keeps 3.2% of pages / 5.2% of text; 9 o
 problems (a looser first rule had ~4/8 precision and was discarded). 56 of its 65 pages also satisfy the F1 rule.
 Capacity audit (F1 log): FineWeb, finemath_rest and finemath_calc stay in their first pass (finemath_calc ~0.35 pass);
 CodeParrot ~3 passes, so PT16 does not oversample code (code selection deprioritized for that reason).
+
+**PT17 calculator reachability under RL sampling** (2026-12-10, Slurm 5267204, `pt17_calc_reach.py`, diagnostic only;
+greedy accuracies reproduce the official counts: R0 37/53, F1 49/48, PT16-A 44/62 on arithmetic/GSM8K):
+
+| Model | Subset | p(`<|python_start|>`) at 1st answer token / in top-50 | Best answer position in top-50 / top-5 | Calc samples (T=1, top-50, x16) | Accuracy with / without calc |
+|---|---|---|---|---|---|
+| R0 | arithmetic | 2.9e-10 / 0 of 200 | 173 / 12 | 8/3200 (0.2%) | 0/8 vs 7.4% |
+| F1 | arithmetic | 1.1e-8 / 0 of 200 | 197 / 33 | 6/3200 (0.2%) | 1/6 vs 11.7% |
+| A | arithmetic | 8.7e-10 / 0 of 200 | 194 / 32 | 11/3200 (0.3%) | 1/11 vs 11.4% |
+| R0 | GSM8K | 1.9e-8 / 0 of 147 | 146 / 141 | 225/2352 (9.6%) | 8.0% vs 22.2% |
+| F1 | GSM8K | 2.6e-8 / 0 of 147 | 147 / 144 | 208/2352 (8.8%) | 12.0% vs 21.9% |
+| A | GSM8K | 1.0e-8 / 0 of 147 | 147 / 140 | 202/2352 (8.6%) | 9.4% vs 25.4% |
+
+Observations: the calculator is never in the top 50 at the first answer token (the position where forcing it gives ~90% on
+arithmetic), so top-k 50 sampling cannot open it there. Mid-answer it is reachable but rare on arithmetic (0.2-0.3% of
+samples) and not more accurate. On GSM8K ~9% of samples call it, with LOWER pooled accuracy (8-12% vs 22-25%).
+Within-problem check (problems with both calculator and non-calculator samples; mean accuracy difference calc - no calc):
+GSM8K R0 -12.2 (99 problems), F1 -6.8 (94), A -12.3 (95); arithmetic R0 -15.8 (8), F1 +3.3 (6), A -4.0 (10; too few
+problems to conclude). So the GSM8K penalty is not only a harder-problem effect.
+Interpretation: RL with the fixed GSM8K problems/rewards has no positive signal for the
+calculator but a negative one on GSM8K; consistent with Vikhyat's math RL calculator fraction falling 5.5% -> 0.8%
+(`experiments/records/20261205-vagrawal-rl-collapse-01-diagnostic-a02/metrics/fixed_probes.json`).
+
+**Packing waste audit** (2026-12-10; from `dataloader_state_dict` encoded vs packed tokens in each base checkpoint's metadata;
+read counts include the ~1000-document prefetch buffer, negligible at this scale). The original best-fit packing
+(`nanochat/dataloader.py`) crops a document to fill a row and discards the rest; documents longer than a row are only ever
+used through such crops. Share of read tokens never trained on:
+
+| Run | FineWeb | FineMath rest | FineMath calc | CodeParrot |
+|---|---|---|---|---|
+| R0 | 34.1% | 55.4% (all FineMath) | — | 82.4% (epoch 3) |
+| F1 | 34.1% | 51.5% | **70.3%** | **82.4%** (epoch 3) |
+| PT16-A / C / D | 34.1% | 51.6 / 51.5 / 51.6% | 70.3% (epoch 2 / 1 / 2) | 82.4% |
+| PT16-F | 34.1% | 51.6% | 68.9% (wp 71.9%) | 82.4% |
+
+Observation: F1's model saw mostly the beginnings of worked-calculation pages and of code files; CodeParrot's 3 passes
+repeat the same file beginnings. This also explains why PT16-A/D reached finemath_calc epoch 2 (my ~0.35-pass estimate
+counted trained tokens only). **PT18-PACK** (`configs/experiments/20261210-pretraining-pt18-pack.json`, not yet run):
+F1 recipe + `--keep-doc-tails=1` (long documents split into row-sized pieces, cropped remainders kept; text unchanged,
+validation packing unchanged). Tests: `tests/test_pack_keep_tails.py` (98.7% vs 38.6% of document tokens reach rows on
+toy data).
 
 ## Handoff
 
