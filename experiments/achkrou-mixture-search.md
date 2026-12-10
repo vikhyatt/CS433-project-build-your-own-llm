@@ -50,3 +50,25 @@ No arm above has a replicate.
 - 2026-12-10 job 5252868, `20261210-achkrou-mixture-screen-01-a01`: FAILED in 2 s before recorder start
   (no run directory). Cause: `common.sh` clean-tree check; this log file was untracked when the job
   started. Infrastructure failure, not a candidate result. Retried as `-a02` after committing.
+- 2026-12-10 job 5252869, `20261210-achkrou-mixture-smoke-a01`: FAILED after 16 s in kuma_run storage
+  preflight: home-quota snapshot stale (publisher started on kuma2 had stopped). No recorder run.
+  Restarted the publisher on kuma1 (`scripts.kuma_storage start-publisher`); retried as `-a02` (job 5253268).
+- 2026-12-10 job 5252903, `20261210-achkrou-mixture-screen-01-a02` (commit 19a415f): EXECUTED, archive
+  verified (47 files). All validator self-tests passed: control and smoltalk0.9 reproduced their recorded
+  shares and per-source unique consumed rows exactly. The 8331, exhaust, over-limit and missing-source
+  fixtures failed for the expected reasons.
+- 2026-12-10 job 5253268, `20261210-achkrou-mixture-smoke-a02` (commit 19a415f): provided smoke EXECUTED.
+
+## Screening batch 1 (768 steps; realized occupied-position shares, %)
+
+| Candidate | Weights tiny/meta/smol | GSM8K | MBPP | TinyGSM | MetaMath | Magicoder | SmolTalk | Status |
+|---|---|---|---|---|---|---|---|---|
+| control | 1/1/1 | 0.434 | 0.024 | 28.656 | 9.194 | 4.513 | 57.178 | PASS |
+| order-smol0999 | 1/1/0.999 | 0.435 | 0.024 | 28.674 | 9.199 | 4.518 | 57.151 | PASS |
+| tiny070 | 0.7/1/1 | 0.480 | 0.027 | 21.946 | 10.057 | 4.926 | 62.564 | PASS |
+| tiny050 | 0.5/1/1 | 0.512 | 0.029 | 16.726 | 10.739 | 5.262 | 66.733 | PASS |
+| tiny070-smol080 | 0.7/1/0.8 | 0.548 | 0.032 | 25.090 | 11.509 | 5.634 | 57.187 | PASS |
+| tiny050-smol085 | 0.5/1/0.85 | 0.568 | 0.032 | 18.602 | 11.938 | 5.814 | 63.045 | PASS |
+| tiny085-meta070 | 0.85/0.7/1 | 0.470 | 0.027 | 26.157 | 6.926 | 4.832 | 61.587 | PASS |
+
+Predeclared order: (1) tiny070; (2) order-smol0999 noise calibration regardless of (1); then adaptive.
