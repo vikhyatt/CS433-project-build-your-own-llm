@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "steps": 768,
+  "candidates": [
+    {
+      "name": "rep48",
+      "mixture": "gsm8k_full:4,mbpp_full:8,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1",
+      "expect": "pass",
+      "limits_override": {
+        "gsm8k_full": 4,
+        "mbpp_full": 8
+      },
+      "purpose": "Campaign 5 fallback (preregistered A<10 branch): declared repetition gsm8k_full x4, mbpp_full x8 above the team's 2-copy cap; all other coverage checks unchanged"
+    }
+  ]
+}

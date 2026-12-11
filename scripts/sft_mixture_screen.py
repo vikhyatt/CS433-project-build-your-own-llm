@@ -68,8 +68,31 @@ def write(path, value):
     path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n")
 
 
-def parse_mixture(spec):
+def declared_limits(override):
+    """The team's per-source presentation limits, with an explicitly declared override (a documented deviation from
+    the 2-copy cap, e.g. {"gsm8k_full": 4, "mbpp_full": 8}). Only raises limits of the six sources, to integers."""
+    limits = dict(LIMITS)
+    for name, value in (override or {}).items():
+        if name not in LIMITS or not isinstance(value, int) or value < LIMITS[name]:
+            raise ValueError(f"Invalid declared limit override {name}={value!r}")
+        limits[name] = value
+    return limits
+
+
+def parse_limit_overrides(pairs):
+    out = {}
+    for pair in pairs or []:
+        key, sep, value = pair.partition("=")
+        if not sep or key in out or not value.isdigit():
+            raise ValueError(f"Invalid declared limit override: {pair!r}")
+        out[key] = int(value)
+    declared_limits(out)
+    return out
+
+
+def parse_mixture(spec, limits=None):
     """Exactly the six sources, each once, with 0 < epoch weight <= its presentation limit."""
+    limits = LIMITS if limits is None else limits
     weights = {}
     for part in spec.split(","):
         name, separator, epochs = part.rpartition(":")
@@ -78,8 +101,8 @@ def parse_mixture(spec):
         if name in weights:
             raise ValueError(f"Duplicate source: {name}")
         value = float(epochs)
-        if not (math.isfinite(value) and 0 < value <= LIMITS[name]):
-            raise ValueError(f"Invalid epoch weight for {name}: {value}; maximum {LIMITS[name]}")
+        if not (math.isfinite(value) and 0 < value <= limits[name]):
+            raise ValueError(f"Invalid epoch weight for {name}: {value}; maximum {limits[name]}")
         weights[name] = value
     if set(weights) != set(LIMITS):
         raise ValueError(f"Missing required sources: {sorted(set(LIMITS) - set(weights))}")
@@ -108,9 +131,10 @@ def identity():
 class StreamHasher:
     """Digest of the consumed (step, source, row) sequence, overall and for the first steps."""
 
-    def __init__(self, prefix_steps):
+    def __init__(self, prefix_steps, count_rows=False):
         self.prefix_steps, self.full, self.prefix = prefix_steps, hashlib.sha256(), hashlib.sha256()
         self.microbatches = 0
+        self.rows = {} if count_rows else None  # source -> Counter(row -> presentations), only when requested
 
     def __call__(self, step, identities):
         line = json.dumps([step, identities], separators=(",", ":")).encode()
@@ -118,23 +142,37 @@ class StreamHasher:
         if step <= self.prefix_steps:
             self.prefix.update(line)
         self.microbatches += 1
+        if self.rows is not None:
+            from collections import Counter
+            for name, row in identities:
+                self.rows.setdefault(name, Counter())[json.dumps(row)] += 1
+
+    def histogram(self):
+        """Per source: {presentations: number of rows presented that many times}."""
+        from collections import Counter
+        return {name: {str(k): v for k, v in sorted(Counter(c.values()).items())} for name, c in self.rows.items()}
 
 
-def replay(mixture, steps, prefix_steps=PREFIX_STEPS):
+def replay(mixture, steps, prefix_steps=PREFIX_STEPS, limits=None):
     """Native replay; raises on exhaustion, zero supervision, accounting or coverage failure."""
     from nanochat.tokenizer import get_tokenizer
     from scripts.sft_scale_study import audit_packing
-    hasher = StreamHasher(prefix_steps)
+    declared = limits is not None and limits != LIMITS
+    hasher = StreamHasher(prefix_steps, count_rows=declared)
     report = audit_packing(mixture, get_tokenizer(), horizons=(steps,),
-                           source_shares={name: 0.0 for name in SOURCES}, coverage_limits=LIMITS,
+                           source_shares={name: 0.0 for name in SOURCES}, coverage_limits=LIMITS if limits is None else limits,
                            share_tolerance=None, on_microbatch=hasher)
     if hasher.microbatches != steps * LOADER_CONFIG["grad_accum_steps"]:
         raise ValueError("Observed microbatch count does not equal the training horizon")
-    return report, {"prefix_steps": prefix_steps, "prefix_sha256": hasher.prefix.hexdigest(),
-                    "full_sha256": hasher.full.hexdigest(), "microbatches": hasher.microbatches}
+    stream = {"prefix_steps": prefix_steps, "prefix_sha256": hasher.prefix.hexdigest(),
+              "full_sha256": hasher.full.hexdigest(), "microbatches": hasher.microbatches}
+    if declared:
+        stream["presentation_histogram"] = hasher.histogram()
+    return report, stream
 
 
-def independent_checks(packing, steps, weights, pools):
+def independent_checks(packing, steps, weights, pools, limits=None):
+    limits = LIMITS if limits is None else limits
     """Re-derive the admission conditions from the report instead of trusting the observer alone."""
     totals, per_source, coverage = packing["totals"], packing["per_source"], packing["coverage"]
     compute = steps * LOADER_CONFIG["batch_size"] * LOADER_CONFIG["max_seq_len"]
@@ -156,9 +194,9 @@ def independent_checks(packing, steps, weights, pools):
         # Coverage counts identities per consumed microbatch; per_source counts packed renders.
         if cov["presentations"] != c["conversations"]:
             raise ValueError(f"{name}: coverage presentations disagree with packed conversations")
-        if cov["max_presentations"] > LIMITS[name] or cov["limit"] != LIMITS[name]:
+        if cov["max_presentations"] > limits[name] or cov["limit"] != limits[name]:
             raise ValueError(f"Coverage policy violation: {name}")
-        available = min(LIMITS[name], math.ceil(weights[name])) * pools[name]
+        available = min(limits[name], math.ceil(weights[name])) * pools[name]
         if cov["unique_rows"] > pools[name] or cov["presentations"] > available:
             raise ValueError(f"{name}: consumed more rows than its declared epoch views contain")
 
@@ -180,15 +218,18 @@ def source_table(packing, weights, pools):
 
 def screen_one(candidate, steps, ident):
     """Worker: a complete proof dict for one candidate; never raises for candidate failures."""
+    limits = declared_limits(candidate.get("limits_override"))
     proof = {"schema": SCHEMA, "candidate": candidate["name"], "mixture": candidate["mixture"], "steps": steps,
-             "purpose": candidate.get("purpose", ""), "loader_config": LOADER_CONFIG, "limits": LIMITS,
+             "purpose": candidate.get("purpose", ""), "loader_config": LOADER_CONFIG, "limits": limits,
              "identity": ident, "status": "FAIL"}
+    if limits != LIMITS:  # recorded only when declared, so default proofs keep their previous form
+        proof["declared_limits_override"] = candidate["limits_override"]
     try:
-        weights = parse_mixture(candidate["mixture"])
-        report, stream = replay(candidate["mixture"], steps)
+        weights = parse_mixture(candidate["mixture"], limits)
+        report, stream = replay(candidate["mixture"], steps, limits=limits)
         packing = report[str(steps)]
         pools = {n: ident["sft_sources"][n]["pool_rows"] for n in SOURCES}
-        independent_checks(packing, steps, weights, pools)
+        independent_checks(packing, steps, weights, pools, limits)
         proof.update(status="PASS", packing=report, stream=stream, sources=source_table(packing, weights, pools))
     except Exception as e:  # candidate-level failure is recorded evidence
         proof["failure"] = {"type": type(e).__name__, "message": str(e),
@@ -259,18 +300,55 @@ def flags(args):
     return result
 
 
-def check_recipe(run, mixture, steps):
+def parse_extra(pairs):
+    """Explicitly declared extra chat_sft flags (key=value), e.g. tool-call-weight=5.0. None/empty = no extras."""
+    extra = {}
+    for pair in pairs or []:
+        key, sep, value = pair.partition("=")
+        if not sep or not key or key in FIXED_SFT or key in {"mixture", "output-tag", "run"} or key in extra:
+            raise ValueError(f"Invalid declared extra SFT flag: {pair!r}")
+        extra[key] = value
+    return extra
+
+
+OVERRIDABLE = ("model-tag", "model-step", "save-every")
+
+
+def parse_overrides(pairs):
+    """Explicitly declared replacements of fixed control flags (key=value), limited to the parent identity and the
+    checkpoint cadence, e.g. model-tag=<parent> model-step=5176 save-every=-1. None/empty = the pinned control."""
+    out = {}
+    for pair in pairs or []:
+        key, sep, value = pair.partition("=")
+        if not sep or key not in OVERRIDABLE or key in out or not value:
+            raise ValueError(f"Invalid declared fixed-flag override: {pair!r}")
+        out[key] = value
+    return out
+
+
+def fixed_sft(overrides=None):
+    return {**FIXED_SFT, **(overrides or {})}
+
+
+SFT_MODULES = ("scripts.chat_sft", "scripts.chat_sft_ablation")  # the ablation entry point only with declared extras
+
+
+def check_recipe(run, mixture, steps, sft_extra=None, overrides=None):
     recipe = read(run / "recipe.json")
     modules = [s["module"] for s in recipe["stages"]]
-    if modules.count("scripts.chat_sft") != 1 or modules.count("scripts.evaluate") != 1:
+    sft_modules = [m for m in modules if m in SFT_MODULES]
+    if len(sft_modules) != 1 or modules.count("scripts.evaluate") != 1:
         raise ValueError("Expected exactly one SFT and one evaluation stage")
+    sft_module = sft_modules[0]
+    if sft_extra and sft_module != "scripts.chat_sft_ablation":
+        raise ValueError("Declared extra SFT flags require scripts.chat_sft_ablation (chat_sft.py is the control)")
     names = [s["name"] for s in recipe["stages"]]
     admit = next(i for i, s in enumerate(recipe["stages"]) if s["module"] == "scripts.sft_mixture_screen"
                  and s["args"][:1] == ["admit"])
-    if admit > modules.index("scripts.chat_sft"):
+    if admit > modules.index(sft_module):
         raise ValueError("Admission must precede SFT")
-    sft = flags(recipe["stages"][modules.index("scripts.chat_sft")]["args"])
-    expected = {**FIXED_SFT, "mixture": mixture, "num-iterations": str(steps)}
+    sft = flags(recipe["stages"][modules.index(sft_module)]["args"])
+    expected = {**fixed_sft(overrides), "mixture": mixture, "num-iterations": str(steps), **(sft_extra or {})}
     extra = set(sft) - set(expected) - {"output-tag", "run"}
     if extra or any(sft.get(k) != v for k, v in expected.items()):
         raise ValueError(f"SFT flags differ from the fixed control configuration: {sorted(extra)} / "
@@ -288,30 +366,86 @@ def admit(args):
         raise ValueError("Proof is not a passing sft-mixture-proof/v1")
     if proof["mixture"] != args.mixture or proof["steps"] != args.steps or args.steps != STEPS:
         raise ValueError("Mixture/horizon do not match the proof")
-    parse_mixture(args.mixture)
-    if proof["loader_config"] != LOADER_CONFIG or proof["limits"] != LIMITS:
+    limit_override = parse_limit_overrides(args.limit_override)
+    limits = declared_limits(limit_override)
+    parse_mixture(args.mixture, limits)
+    if proof["loader_config"] != LOADER_CONFIG or proof["limits"] != limits:
         raise ValueError("Loader configuration or coverage limits differ from the proof")
-    check_recipe(run, args.mixture, args.steps)
+    sft_extra = parse_extra(args.sft_extra)
+    overrides = parse_overrides(args.fixed_override)
+    check_recipe(run, args.mixture, args.steps, sft_extra, overrides)
     current = identity()
     if current != proof["identity"]:
         diff = [k for k in current if current[k] != proof["identity"].get(k)]
         raise ValueError(f"Current code/data/tokenizer identity differs from the proof: {diff}")
-    _, stream = replay(args.mixture, proof["stream"]["prefix_steps"], proof["stream"]["prefix_steps"])
+    _, stream = replay(args.mixture, proof["stream"]["prefix_steps"], proof["stream"]["prefix_steps"], limits)
     if stream["prefix_sha256"] != proof["stream"]["prefix_sha256"]:
         raise ValueError("Fresh native replay does not reproduce the proof's consumed stream prefix")
     packing = proof["packing"][str(args.steps)]
-    independent_checks(packing, args.steps, parse_mixture(args.mixture),
-                       {n: current["sft_sources"][n]["pool_rows"] for n in SOURCES})
+    independent_checks(packing, args.steps, parse_mixture(args.mixture, limits),
+                       {n: current["sft_sources"][n]["pool_rows"] for n in SOURCES}, limits)
     admitted = {**proof, "admission": {"proof_sha256": digest(args.proof), "proof_path": str(args.proof),
                                        "prefix_replayed_steps": stream["prefix_steps"],
                                        "checks": ["schema/status", "mixture/horizon", "loader config/limits",
                                                   "recipe fixed SFT flags + official evaluation",
                                                   "code/data/tokenizer identity", "native prefix replay",
                                                   "independent accounting/coverage re-derivation"]}}
+    if sft_extra:  # recorded only when declared, so default admissions write the same record as before
+        admitted["admission"]["declared_sft_extra"] = sft_extra
+    if overrides:  # likewise recorded only when declared
+        admitted["admission"]["declared_fixed_overrides"] = overrides
+    if limit_override:  # likewise recorded only when declared
+        admitted["admission"]["declared_limits_override"] = limit_override
     write(run / "metrics/mixture_packing.json", admitted)
     print("PASS: pinned proof admitted for", args.mixture, flush=True)
     for name, s in proof["sources"].items():
         print(f"  {name}: {100 * s['occupied_share']:.3f}% occupied, unique {s['unique_rows']}/{s['pool_rows']}")
+
+
+def declared_execution_check(run, steps, parent, pstep, mixture, proof, limits):
+    """sft_coverage_study.check (unchanged, read-only) with the declared limits instead of the team cap: same
+    cumulative-compute, lineage, horizon, model/mixture/optimizer, fingerprint, coverage, update-log, runtime and
+    full-result checks, written to the same final_protocol_audit.json."""
+    import re
+    from nanochat.compute import ledger_from_meta
+    from scripts.sft_coverage_study import STEP_FLOPS
+    meta = read(run / "base/chatsft_checkpoints" / run.name / f"meta_{steps:06d}.json")
+    prior = read(run / "base/base_checkpoints" / parent / f"meta_{pstep:06d}.json")
+    before, after = ledger_from_meta(prior), ledger_from_meta(meta)
+    expected = (pstep + steps) * STEP_FLOPS
+    if not math.isclose(after["train_flops"], expected, rel_tol=1e-12) or before["train_flops"] != pstep * STEP_FLOPS:
+        raise ValueError("Cumulative compute mismatch")
+    if after["stages"][:-1] != before["stages"] or after["stages"][-1]["parent"] != f"base:{parent}:{pstep}":
+        raise ValueError("Parent lineage mismatch")
+    if meta["step"] != steps or meta["batch_size"] != 512 or meta["max_seq_len"] != 1024 or meta["device_batch_size"] != 32:
+        raise ValueError("Actual horizon/batch/context mismatch")
+    if (meta["model_config"] != prior["model_config"] or meta["user_config"]["mixture"] != mixture
+            or meta["user_config"]["load_optimizer"] != 1):
+        raise ValueError("Model/mixture/optimizer policy drift")
+    fps = {s: read(run / "base/data/sft" / s / "manifest.json")["fingerprint"] for s in limits}
+    if after["stages"][-1]["data"]["sft"] != fps:
+        raise ValueError("SFT ledger mismatch")
+    coverage = proof["packing"][str(steps)]["coverage"]
+    if set(coverage) != set(limits) or any(c["max_presentations"] > limits[s] for s, c in coverage.items()):
+        raise ValueError("Declared presentation limits failed")
+    log = (run / "logs/sft.log").read_text()
+    losses = re.findall(r"step (\d+) .*?\| loss: ([^ ]+)", log)
+    if [int(s) for s, _ in losses] != list(range(1, steps + 1)) or any(not math.isfinite(float(v)) for _, v in losses):
+        raise ValueError("Missing/nonfinite updates")
+    for setting in ["Distributed world size: 1", "COMPUTE_DTYPE: torch.bfloat16", "using PyTorch SDPA fallback",
+                    "Loaded optimizer state from pretrained checkpoint"]:
+        if setting not in log:
+            raise ValueError("Missing runtime proof: " + setting)
+    result = read(run / "metrics/final.json")
+    if (sorted(v["n"] for v in result["summary"]["subsets"].values()) != [91, 147, 200, 200]
+            or not math.isclose(result["budget"]["total_flops"], expected, rel_tol=1e-12)):
+        raise ValueError("Incomplete official result or incorrect budget")
+    write(run / "metrics/final_protocol_audit.json", dict(
+        steps=steps, parent=parent, parent_step=pstep, expected_cumulative_flops=expected,
+        selected_checkpoint_sha256=digest(run / "base/chatsft_checkpoints" / run.name / f"model_{steps:06d}.pt"),
+        coverage=coverage, declared_limits=limits, review_status="awaiting independent scientific review",
+        limits_note="Declared deviation from the team's 2-copy cap; presentations measured by deterministic CPU "
+                    "replay of the exact unchanged loader/inputs. Not an independent GPU scientific review."))
 
 
 def check(args):
@@ -321,11 +455,22 @@ def check(args):
         raise ValueError("Admitted proof missing or does not match")
     meta = read(run / "base/chatsft_checkpoints" / run.name / f"meta_{args.steps:06d}.json")
     config = meta["user_config"]
-    for key, value in {**FIXED_SFT, "mixture": args.mixture}.items():
+    overrides = parse_overrides(args.fixed_override)
+    for key, value in {**fixed_sft(overrides), "mixture": args.mixture, **parse_extra(args.sft_extra)}.items():
         actual = config.get(key.replace("-", "_"))
         if str(actual) != value and not (isinstance(actual, (int, float)) and float(actual) == float(value)):
             raise ValueError(f"Final checkpoint metadata {key}={actual!r}, expected {value}")
-    execution_check("balanced768", str(run), design=(args.steps, PARENT, PARENT_STEP, None),
+    parent = overrides.get("model-tag", PARENT)
+    parent_step = int(overrides.get("model-step", PARENT_STEP))
+    limit_override = parse_limit_overrides(args.limit_override)
+    if proof.get("admission", {}).get("declared_limits_override", {}) != limit_override:
+        raise ValueError("Declared limit override differs from the admitted proof")
+    if limit_override:
+        declared_execution_check(run, args.steps, parent, parent_step, args.mixture, proof,
+                                 declared_limits(limit_override))
+        print("PASS: actual execution matches the admitted mixture proof (declared limits)", flush=True)
+        return
+    execution_check("balanced768", str(run), design=(args.steps, parent, parent_step, None),
                     mixture=args.mixture, proof=proof)
     print("PASS: actual execution matches the admitted mixture proof", flush=True)
 
@@ -342,6 +487,12 @@ def main():
         p.add_argument("--run-dir", required=True)
         p.add_argument("--mixture", required=True)
         p.add_argument("--steps", type=int, default=STEPS)
+        p.add_argument("--sft-extra", action="append", default=None,
+                       help="explicitly declared extra chat_sft flag key=value (repeatable); default: none")
+        p.add_argument("--limit-override", action="append", default=None,
+                       help="declared presentation limit above the team cap, source=n (repeatable); default: none")
+        p.add_argument("--fixed-override", action="append", default=None,
+                       help=f"declared replacement of a fixed flag in {OVERRIDABLE} as key=value (repeatable)")
         if name == "admit":
             p.add_argument("--proof", required=True)
     args = parser.parse_args()
