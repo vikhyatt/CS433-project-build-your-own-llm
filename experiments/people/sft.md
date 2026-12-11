@@ -747,7 +747,7 @@ All results below are awaiting independent scientific review; scores are single 
   `ef939a2a4c5eb3be225f3293f4da950269c7d720d9c0eb66cb2bea69f1d2977d`, lineage amoussi's PT10-F1 (5176 steps) →
   control SFT768 (PT15-F1) → native math RL 2e7, C_total 2.4326e18 (81.09% of B).
 - **Attribution:** the 32 → 36% step is amoussi's pretraining (F1); our contribution is RL (36.26 → 39.06 mean).
-- **Not yet done for the candidate:** `runs/experiment.sh` from scratch, `make_submission`, `evaluate --submission`.
+- **Not yet done for the candidate (as of campaign 7):** `runs/experiment.sh` from scratch, `make_submission`, `evaluate --submission`. Done in campaign 8 (2026-12-11): full rerun `20261211-achkrou-c8-full-a01` reproduced within noise (see Campaign 8 below).
 - **Branches:** campaigns 4 and 7 docs/recipes are pushed (`rl/pt10f1-achkrou`, `pt/pt10f1-fullbudget-achkrou`);
   campaign-5 code (`--mask-inline-results`, `--tool-call-weight`) stays on the local branch `exp/calc-mask-achkrou`.
 - **Backups (home, SHA256-verified):** campaign-4 m20/m20r and PT15-F1 copies; PT16-D base+SFT
@@ -779,7 +779,7 @@ Branch `docs/report-achkrou`, which consolidates campaigns 1–7 (records, recip
 - Noise: SE ≈ 1.75 per checkpoint. Paired bootstrap: PT10-F1 vs control SFT +4.10 [+0.63, +7.60]; RL m20r vs its start +2.87 [−0.04, +5.74]. Replicate SDs 0.88 (control SFT), 0.25 (PT10-F1 SFT), 0.10 (RL, same seed).
 - Decontamination re-check with the unchanged `scripts/decontaminate.py` on the exact SFT/RL training files: 0 flagged.
 - `chat_sft_ablation.py` with its features off: byte-identical to the control after removing the declared blocks, and identical loss and gradients on a fixed batch (`tests/test_chat_sft_ablation.py`).
-- Reproducibility: [`../report/reproducibility.md`](../report/reproducibility.md). GPU jobs: tiny a01 (clean-tree check), a02 (tokenizer needs 4 FineWeb shards unless `--smoke-test`) and a03 (SFT saves step N−1 with a single micro-step) failed on tiny-mode configuration. a04 passed end to end. Full rerun a01 (job 5273567).
+- Reproducibility: [`../report/reproducibility.md`](../report/reproducibility.md). GPU jobs: tiny a01 (clean-tree check), a02 (tokenizer needs 4 FineWeb shards unless `--smoke-test`) and a03 (SFT saves step N−1 with a single micro-step) failed on tiny-mode configuration. a04 passed end to end. Full rerun a01 (job 5273567, 8 h 44 min) passed all six `compare_rerun` checks: fingerprints 11/11, tokenizer, ledger (pretraining/SFT identical, RL rel. diff 6.5e-5), score 39.45 vs 39.13 (Δ +0.32, 95% CI [−3.04, +3.62]), no collapse, packaging `status: OK, within budget`. Package backed up to `~/cs433-llm/backups/20261211-achkrou-c8-full-a01/` (SHA256 verified). Repackage with the corrected data card before submission.
 - Process slip: commit `13149f0` was made while `tests/test_kuma` failed (missing team log directive in `runs/kuma/reproduce.sbatch`). It was fixed in `14b769b`; later commits are gated on the test exit code.
 
 ### Campaigns 1–4 at a glance (achkrou, 2026-12-09 → 2026-12-10)

@@ -60,6 +60,74 @@ SFT and RL data preparation ran in earlier attempts; their times were not record
 
 All three failures were configuration errors in the tiny mode on my side, not infrastructure failures. None of them touched the full recipe.
 
-## Full-scale rerun
+| 5 | `20261211-achkrou-c8-full-a01` | 5273567 | full | **COMPLETED** in 8 h 43 min 47 s (sacct elapsed), exit 0, on commit `4cf48ae`, node kl010, 1× L40S. Started 2026-12-11T03:13:11Z, finished 11:56:45Z (`run_info.txt`). |
 
-Pending.
+## Full-scale rerun (`20261211-achkrou-c8-full-a01`)
+
+Fresh `NANOCHAT_BASE_DIR` (`/scratch/achkrou/cs433-llm/repro/20261211-achkrou-c8-full-a01/base`), fresh clone of
+`4cf48ae`, `runs/experiment.sh` with no environment switches (`repro_scale=full`). Every ancestor was rebuilt from
+raw catalog downloads: pretraining data, tokenizer, pretraining 5176 steps, SFT data, SFT 768 steps, RL data, RL 2e7
+math tokens (step 418), official evaluation, `make_submission`, `evaluate --submission`.
+
+Comparison: `python -m scripts.report.compare_rerun --dir <attempt dir>`; full output in
+[`data/rerun_20261211-achkrou-c8-full-a01.json`](data/rerun_20261211-achkrou-c8-full-a01.json). All six checks pass.
+
+| Check | Criterion | Result |
+|---|---|---|
+| Data fingerprints | 11 manifests (fineweb, finemath_calc, finemath_rest, codeparrot; 6 SFT `*_full`; RL gsm8k) equal the lineage manifests: fingerprint and counts, exact | PASS, 11/11 |
+| Tokenizer | `tokenizer.pkl`, `token_bytes.pt` SHA256 equal the PT10-F1 originals | PASS |
+| Ledger | pretraining and SFT within 1e-6 relative, RL within 1%, total < 3e18 | PASS: base_train 2.100013061124391e18 and sft 3.115939008778076e17, both identical (rel. diff 0); rl 2.1011498e16 vs 2.1012874e16 (rel. diff 6.5e-5); total 2.4326185e18 vs 2.4326198e18; RL final step 418 as in the candidate |
+| Score | paired bootstrap (10k, stratified, seed 0) rerun − candidate; 95% CI contains 0 | PASS: 39.45 vs 39.13, Δ +0.32, 95% CI [−3.04, +3.62], P(Δ ≤ 0) = 0.43 |
+| No collapse | every subset ≥ candidate − 3 binomial SE | PASS |
+| Packaging | `evaluate --submission` prints `status: OK, within budget`; no WARNING except the FA3 fallback | PASS; warnings found: only the 3 Flash-Attention-3 fallback lines |
+
+Per-subset results (official evaluation, all 638 problems, batch 256; counts from the outputs):
+
+| Subset | n | Candidate (correct, %) | Rerun (correct, %) | Rerun gained / lost vs candidate | 3-SE lower bound |
+|---|---:|---:|---:|---:|---:|
+| Arithmetic | 200 | 50 (25.00) | 50 (25.00) | 21 / 21 | 15.81 |
+| GSM8K easy | 147 | 59 (40.14) | 71 (48.30) | 25 / 13 | 28.01 |
+| Python Math | 200 | 152 (76.00) | 147 (73.50) | 16 / 21 | 66.94 |
+| MBPP easy | 91 | 14 (15.38) | 10 (10.99) | 2 / 6 | 4.04 |
+| **Final** | | **39.13** | **39.45** | | |
+
+`evaluate --submission` on the packaged directory printed the same per-subset numbers and FINAL SCORE 39.45, with
+C_pretrain 2.100e18 (70.00%), C_SFT 3.116e17 (10.39%), C_RL 2.101e16 (0.70%), C_total 2.433e18 (81.09% of B),
+`status: OK, within budget`, C_data 0.
+
+Observations:
+- Data and tokenizer are bit-identical to the lineage; pretraining and SFT compute ledgers are identical because token
+  counts are deterministic. Weights are not: the rerun's step-418 SHA256 is
+  `dc9c0e6b2fe3eaa89ad31d398ad36e4cc4c8b599afedac19b45315ef8ac47a2b`, the candidate's is
+  `ef939a2a4c5eb3be225f3293f4da950269c7d720d9c0eb66cb2bea69f1d2977d`. No bitwise GPU replay is claimed.
+- The rerun's final score is within noise of the candidate's; 125 of 638 problems flip (64 gained, 61 lost; split per
+  subset in the table above). GSM8K easy moved most (+8.2 points), MBPP easy −4.4 points; measured
+  against the unpaired SE of a subset difference (about 5.7 and 5.0 points) these are 1.4 and 0.9 SE. A single
+  retraining cannot separate training variance from evaluation noise; no effect is claimed.
+- `chat_sft` printed an in-training validation of 35.98 at step 768. That is the trainer's 400-problem subset check,
+  not the official 638-problem evaluation, and is not comparable with the lineage SFT score (36.26).
+- Wall time 8 h 44 min against the lineage's stage sum of about 8 h 34 min (table above, without the SFT/RL data
+  preparation, which was not recorded). Training loops: pretraining 286.89 min, SFT 41.53 min (trainer log).
+- The package was built with the data card committed at `4cf48ae`, which still credits the control SFT to amoussi
+  alone. The card was corrected afterwards (`ac21b60`: vagrawal's recipe, run by amoussi). **The final submission must
+  be repackaged with the corrected card** (and the team name filled in).
+
+Evidence:
+- attempt directory (scratch, not durable): `/scratch/achkrou/cs433-llm/repro/20261211-achkrou-c8-full-a01/`;
+- compact copies in Git: [`data/rerun_c8_full_a01/`](data/rerun_c8_full_a01/) (`run_info.txt`, `SHA256SUMS`,
+  `MANIFESTS.sha256`, `submission.json`, `d12_f1_rl.json`, `BACKUP_SHA256SUMS`) and the per-problem outputs
+  [`data/outputs/rerun_c8_full_a01.jsonl.gz`](data/outputs/rerun_c8_full_a01.jsonl.gz) (source hash in
+  `data/outputs/SOURCES.sha256`);
+- home backup: `~/cs433-llm/backups/20261211-achkrou-c8-full-a01/` (read-only): the full submission package
+  (`policy/model_000418.pt`, `meta_000418.json`, tokenizer, data card, data manifest, runner, `submission.json`),
+  RL `meta_000418.json`, `evidence/`, `logs/experiment.log`; 25 files, SHA256s computed on scratch and verified on the
+  home copy (`sha256sum -c`: OK). The packaged policy is byte-identical to the rerun's RL step 418. Intermediate RL
+  steps 100–400, the SFT checkpoint/optimizer and the pretraining checkpoint/optimizer stay on scratch only (home
+  headroom was 4.32 GiB before the backup).
+
+Note on the comparison script: its first run reported the 4 pretraining fingerprints as "missing in rerun". The
+script looked for them under `base/data/pretrain/<name>/`; `prepare_data` writes pretraining sources to
+`base/data/<name>/` (the `pretrain/` folder exists only in the committed lineage copies). The four manifests were
+compared by hand first (fingerprint and counts equal), then the script's path was fixed; the criterion is unchanged.
+
+Status: **awaiting independent scientific review**.

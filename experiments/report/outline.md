@@ -55,6 +55,8 @@ attributions with all three contributors.
 ## Team to-dos before 17 December
 - Independent scientific review of the candidate and the key comparisons, recorded in each `review.md`.
 - Agree on the final submission (m20r is our candidate; amoussi's and vagrawal's results may change it). Then merge
-  the needed branches into the submission branch, rebuild on a fresh base directory, tag and package.
+  the needed branches into the submission branch, rebuild on a fresh base directory, tag and package. The
+  campaign-8 rerun reproduced m20r within noise, but its package carries the pre-correction data card: repackage
+  with the corrected card.
 - Fill the remaining data-card fields (`data_card_draft.json`: team names and final notes).
 - Write the prose sections marked above and fit everything into 4 pages.

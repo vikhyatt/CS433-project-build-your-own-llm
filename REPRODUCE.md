@@ -37,7 +37,9 @@ whole run takes about 10 hours; the stage times of the original runs are in
 | Compare a rerun with the lineage | `python -m scripts.report.compare_rerun --dir <rerun dir>` | Fingerprints, tokenizer, ledger, score within noise, no collapse, packaging status. |
 
 On Kuma, `runs/kuma/reproduce.sbatch` runs the runner from a fresh clone of a pinned commit on a fresh base
-directory and saves evidence. The full-scale rerun results are in
+directory and saves evidence. The full-scale rerun `20261211-achkrou-c8-full-a01` (job 5273567, 8 h 44 min on
+1× L40S) passed every check: data fingerprints and tokenizer identical, ledger within rounding, score 39.45 vs the
+candidate's 39.13 (within noise), no collapse, `status: OK, within budget`. Details in
 [`experiments/report/reproducibility.md`](experiments/report/reproducibility.md).
 
 ## Credits

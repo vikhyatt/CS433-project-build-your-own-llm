@@ -12,3 +12,4 @@ add2c583002c5297dd95bdaf84ab5a61fde166b2467c519c498f6271b1ba7d5b  /scratch/achkr
 aeafb791751f75e51699c78bd761674a0a181a7ec6347932f1c82d055c013f95  /scratch/achkrou/cs433-llm/archives/20261210-achkrou-c5-calcmask-a01/metrics/final_outputs.jsonl  ->  experiments/report/data/outputs/c5_calcmask.jsonl.gz
 27cfb308bd9ba0386bb1c87c5a3a85b19b2648615b4b8f3e256082cdcd127828  /scratch/achkrou/cs433-llm/archives/20261210-achkrou-c5-rep48-a01/metrics/final_outputs.jsonl  ->  experiments/report/data/outputs/c5_rep48.jsonl.gz
 4b48d7e4a0529dfd28bdf396d49643e9e14366ed2894c7e640a1cf86bca5e9d4  /scratch/achkrou/cs433-llm/archives/20261210-achkrou-c5-rl-rep48m20-a01/metrics/final_outputs.jsonl  ->  experiments/report/data/outputs/c5_rl-rep48m20.jsonl.gz
+5a5015f765ecc2f80e0cf2be46eea3ae2f24ab1ca4076e3652745159ae43d4af  /scratch/achkrou/cs433-llm/repro/20261211-achkrou-c8-full-a01/evidence/d12_f1_rl_outputs.jsonl  ->  experiments/report/data/outputs/rerun_c8_full_a01.jsonl.gz

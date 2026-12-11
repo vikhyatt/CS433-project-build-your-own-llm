@@ -56,13 +56,16 @@ second collaborator.
 ## Reproducibility
 
 - **GPU nondeterminism.** A from-scratch rerun cannot be bitwise identical. We compare data fingerprints exactly,
-  ledgers within rounding and scores within noise ([`reproducibility.md`](reproducibility.md)).
+  ledgers within rounding and scores within noise ([`reproducibility.md`](reproducibility.md)). The full rerun
+  reproduced the candidate within noise (39.45 vs 39.13) with different weights; one rerun cannot separate
+  training variance from evaluation noise.
 - **Team code differs from this branch.** The candidate's pretraining and SFT stages ran amoussi's team code. Its
   extra features (anneal phases, `--tool-start-weight`) are off in the lineage. `scripts/verify_runner.py` checks
   that the runner's arguments equal the executed ones and that the protected files are identical. The remaining code
   differences are listed in `DOCUMENTED_CODE_DIFFS`.
 - **Scratch storage.** Checkpoints and archives are on scratch: no backup, 30-day deletion. Only compact records
-  and the rerun backup (when it fits the home quota) are in home or Git.
+  and the rerun's submission package (home backup, SHA256-verified) are in home or Git; the rerun's pretraining and
+  SFT checkpoints are on scratch only.
 
 ## Process
 

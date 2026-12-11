@@ -3,7 +3,7 @@
     python -m scripts.report.compare_rerun --dir /scratch/$USER/cs433-llm/repro/<attempt> [--out experiments/report/data/rerun_<attempt>.json]
 
 Checks (a FAIL in any of them is a hard stop; nothing is tuned to pass):
-  1. data fingerprints: every rerun manifest (base/data/<kind>/<name>/manifest.json) has the fingerprint and counts of
+  1. data fingerprints: every rerun manifest (base/data/<name>/ for pretraining, base/data/<kind>/<name>/ for sft/rl) has the fingerprint and counts of
      the committed lineage manifest (experiments/report/lineage/manifests/<kind>/<name>/manifest.json): exact;
   2. tokenizer: tokenizer.pkl / token_bytes.pt SHA256 equal the PT10-F1 originals (hashes recorded below);
   3. ledger: per-stage FLOPs of the rerun's final RL checkpoint vs the candidate's meta_000418.json: pretraining and
@@ -53,7 +53,9 @@ def main():
     fp = {}
     for lin in sorted(LINEAGE.glob("*/*/manifest.json")):
         kind, name = lin.parts[-3], lin.parts[-2]
-        new = d / "base/data" / kind / name / "manifest.json"
+        # prepare_data writes pretraining sources to base/data/<name>/ and SFT/RL sources to base/data/<kind>/<name>/;
+        # the committed lineage copies group pretraining sources under pretrain/ only for readability.
+        new = d / "base/data" / (name if kind == "pretrain" else f"{kind}/{name}") / "manifest.json"
         a = json.loads(lin.read_text())
         if not new.exists():
             fp[f"{kind}/{name}"] = dict(ok=False, why="missing in rerun"); continue

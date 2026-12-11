@@ -1,0 +1,9 @@
+attempt=20261211-achkrou-c8-full-a01
+commit=4cf48aeb045d4fa2748e91e6bbbdd6a3a171fe68
+slurm_job_id=5273567
+node=kl010
+repro_scale=full
+started=2026-12-11T03:13:11Z
+NVIDIA L40S
+exit_code=0
+finished=2026-12-11T11:56:45Z
