@@ -1,21 +1,35 @@
 #!/bin/bash
 # =============================================================================
-# CS-433 experiment runner: rebuilds the candidate model F1 from scratch.
-# Candidate status: personal exploration, not yet reviewed by a teammate; NOT submitted.
+# CS-433 experiment runner: rebuilds the submission candidate from scratch.
+#
+# Written by amoussi for the F1 model (pretraining + SFT, branch pretraining/pt08-depth-anneal, commit bbe5e31);
+# extended by achkrou (branch docs/report-achkrou) with the RL stage that produced the candidate, its official
+# evaluation and packaging, a dry-run mode for scripts/verify_runner.py, and an opt-in small-scale test mode.
+# The data, tokenizer, pretraining and SFT commands are amoussi's, unchanged.
 #
 #   data (FineWeb 4 shards; FineMath-4+ split by a select-only rule into worked-calculation pages and the rest;
-#         CodeParrot; six SFT catalog sources)  ->  fixed tokenizer
+#         CodeParrot; six SFT catalog sources; the fixed RL problems)  ->  fixed tokenizer
 #   ->  pretrain d12, 5176 steps, fineweb 14 / finemath_rest 16 / finemath_calc 16 / codeparrot 24   (70.00% of B)
 #   ->  SFT 768 steps from the base model + optimizer (coverage-first control SFT, unchanged)        (10.39% of B)
+#   ->  native RL, math only: 2e7 sampled math tokens, 0 code tokens (fixed scripts/chat_rl.py)      (~0.70% of B)
 #   ->  official evaluation  ->  packaging
 #
-# Total: 80.39% of the 3e18 FLOP budget. Exploration attempts (Kuma, 1x L40S):
-#   pretraining 20261209-pretraining-pt10-f1-a01;
-#   SFT + evaluation 20261210-pretraining-pt15-f1-a01 (36.26) and 20261210-pretraining-pt15-f1r-a01 (36.62).
-# See experiments/studies/f1_worked_calculations_20261210.md.
+# Total: ~81.09% of the 3e18 FLOP budget (ledger of the candidate: 2.4326e18). Exploration attempts (Kuma, 1x L40S):
+#   pretraining 20261209-pretraining-pt10-f1-a01 (amoussi);
+#   SFT + evaluation 20261210-pretraining-pt15-f1-a01 (36.26, amoussi) and -pt15-f1r-a01 (36.62);
+#   RL 20261210-achkrou-c4-rl-m20r-a01 (39.13, step 418; the submission candidate) and -m20-a01 (38.99, step 421).
+# The final RL checkpoint (budget exhaustion) is packaged; it is preselected, not chosen on validation.
+# See experiments/report/reproducibility.md and experiments/studies/rl_pt10f1_20261210.md.
 #
-#   bash runs/experiment.sh                     # 1 GPU
+#   bash runs/experiment.sh                     # 1 GPU (the candidate was trained on 1 GPU)
 #   NPROC=4 bash runs/experiment.sh             # 4 GPUs on one node
+#
+# Optional environment variables (none is needed; with none set, the exact full recipe above runs):
+#   NANOCHAT_BASE_DIR   where data/checkpoints go (default $HOME/.cache/nanochat)
+#   WANDB_RUN           wandb run name (default dummy = no wandb); only names the run
+#   DRY_RUN=1           print every command instead of running it (used by scripts/verify_runner.py)
+#   REPRO_SCALE=tiny    SMALL-SCALE RUNNER TEST ONLY: tiny data configs, depth 4, a few steps, 1e5 RL tokens.
+#                       Never a submission candidate.
 # =============================================================================
 set -e
 export OMP_NUM_THREADS=1
@@ -24,13 +38,48 @@ NPROC="${NPROC:-1}"
 WANDB_RUN="${WANDB_RUN:-dummy}"
 TAG="${TAG:-d12_f1}"                   # tag of the base checkpoint
 SFT_TAG="${SFT_TAG:-d12_f1_sft}"       # tag of the SFT checkpoint
+RL_TAG="${RL_TAG:-d12_f1_rl}"          # tag of the RL checkpoint (the submitted model)
+OUT="${OUT:-submission}"
+
+# ---- full recipe (the default) ----------------------------------------------------------------------------------
+PT_DATA_CONFIG=configs/data/20261209-pt10-f1.json
+SFT_DATA_CONFIG=configs/data/20261203-sft-full-catalog-v1.json
+DEPTH=12
+PT_ITERS=5176
+PT_BATCH=512
+DEVICE_BATCH=32
+PT_EVAL_TOKENS=10485760
+PT_EVAL_EVERY=250
+PT_SAMPLE_EVERY=2000
+SFT_ITERS=768
+SFT_BATCH=512
+SFT_EVAL_EVERY=200
+SFT_EVAL_TOKENS=5242880
+RL_MATH_TOKENS=20000000
+RL_CODE_TOKENS=0
+RL_SAVE_EVERY=100
+if [ "${REPRO_SCALE:-}" = "tiny" ]; then
+    echo "REPRO_SCALE=tiny: SMALL-SCALE RUNNER TEST, not the submission recipe"
+    PT_DATA_CONFIG=configs/data/repro-tiny-pretrain.json
+    SFT_DATA_CONFIG=configs/data/repro-tiny-sft.json
+    DEPTH=4; PT_ITERS=20; PT_BATCH=32; DEVICE_BATCH=32; PT_EVAL_TOKENS=65536; PT_EVAL_EVERY=10; PT_SAMPLE_EVERY=-1
+    SFT_ITERS=10; SFT_BATCH=32; SFT_EVAL_EVERY=5; SFT_EVAL_TOKENS=65536
+    RL_MATH_TOKENS=100000; RL_SAVE_EVERY=1000
+elif [ -n "${REPRO_SCALE:-}" ]; then
+    echo "Unknown REPRO_SCALE=${REPRO_SCALE} (only 'tiny')"; exit 1
+fi
+
+run() { echo "+ $*"; if [ -z "${DRY_RUN:-}" ]; then "$@"; fi; }
+
 mkdir -p "$NANOCHAT_BASE_DIR"
 
 # Python environment (uv, pinned lockfile)
-command -v uv &> /dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
-[ -d ".venv" ] || uv venv
-uv sync --frozen --extra gpu
-source .venv/bin/activate
+if [ -z "${DRY_RUN:-}" ]; then
+    command -v uv &> /dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
+    [ -d ".venv" ] || uv venv
+    uv sync --frozen --extra gpu
+    source .venv/bin/activate
+fi
 
 if [ "$NPROC" -gt 1 ]; then LAUNCH="torchrun --standalone --nproc_per_node=$NPROC -m"; SEP="--"; else LAUNCH="python -m"; SEP=""; fi
 
@@ -38,44 +87,55 @@ if [ "$NPROC" -gt 1 ]; then LAUNCH="torchrun --standalone --nproc_per_node=$NPRO
 # Step 1: pretraining data (standard pipeline: dedup + decontamination + manifests).
 # finemath_calc / finemath_rest: FineMath-4+ pages with >= 2 / < 2 explicit worked numeric calculations
 # (scripts/pt10_math_filter.py; select-only, documents never modified, rule-based so data_flops = 0).
-python -m scripts.prepare_data --config=configs/data/20261209-pt10-f1.json --num-workers=8
+run python -m scripts.prepare_data --config=$PT_DATA_CONFIG --num-workers=8
 
 # Step 2: tokenizer (fixed: unmodified fineweb, four shards, default settings)
-python -m scripts.tok_train
+run python -m scripts.tok_train
 
-# Step 3: SFT data (six full catalog sources, coverage-first control)
-python -m scripts.prepare_data --config=configs/data/20261203-sft-full-catalog-v1.json \
+# Step 3: SFT data (six full catalog sources, coverage-first control) and the fixed RL problems
+run python -m scripts.prepare_data --config=$SFT_DATA_CONFIG \
     --only=gsm8k_full,mbpp_full,tinygsm_full,metamathqa_full,magicoder_full,smoltalk_full --num-workers=8
+run python -m scripts.prepare_data --rl
 
 # -----------------------------------------------------------------------------
 # Step 4: pretraining, d12, 5176 steps (plan configs/plans/20261207-control768.json)
-$LAUNCH scripts.base_train $SEP \
-    --depth=12 --aspect-ratio=64 --head-dim=128 --max-seq-len=1024 --window-pattern=L \
+run $LAUNCH scripts.base_train $SEP \
+    --depth=$DEPTH --aspect-ratio=64 --head-dim=128 --max-seq-len=1024 --window-pattern=L \
     --mixture=configs/mixtures/20261209-pt10-f1.json \
-    --num-iterations=5176 --batch-size=512 --device-batch-size=32 \
+    --num-iterations=$PT_ITERS --batch-size=$PT_BATCH --device-batch-size=$DEVICE_BATCH \
     --embedding-lr=0.3 --unembedding-lr=0.008 --matrix-lr=0.02 --scalar-lr=0.5 --weight-decay=0.28 \
     --warmup-steps=40 --warmdown-ratio=0.65 --final-lr-frac=0.05 \
-    --eval-every=250 --eval-tokens=10485760 --sample-every=2000 --save-every=-1 --resume-from-step=-1 \
+    --eval-every=$PT_EVAL_EVERY --eval-tokens=$PT_EVAL_TOKENS --sample-every=$PT_SAMPLE_EVERY --save-every=-1 --resume-from-step=-1 \
     --mixture-unit=packed --max-source-epochs=1 --repeat-sources=codeparrot,finemath_calc \
     --device-type=cuda --model-tag=$TAG --run=$WANDB_RUN
 
 # -----------------------------------------------------------------------------
 # Step 5: SFT, 768 steps from the base model and its optimizer (unchanged coverage-first control SFT).
-# The final step 768 is the submitted checkpoint (preselected, not chosen on validation).
-$LAUNCH scripts.chat_sft $SEP \
-    --source=base --model-tag=$TAG --model-step=5176 --output-tag=$SFT_TAG --load-optimizer=1 \
+run $LAUNCH scripts.chat_sft $SEP \
+    --source=base --model-tag=$TAG --model-step=$PT_ITERS --output-tag=$SFT_TAG --load-optimizer=1 \
     --mixture=gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1 \
-    --num-iterations=768 --max-seq-len=1024 --batch-size=512 --device-batch-size=32 \
+    --num-iterations=$SFT_ITERS --max-seq-len=1024 --batch-size=$SFT_BATCH --device-batch-size=$DEVICE_BATCH \
     --embedding-lr=0.3 --unembedding-lr=0.008 --matrix-lr=0.02 \
     --init-lr-frac=0.8 --warmup-ratio=0.0 --warmdown-ratio=0.5 --final-lr-frac=0.0 \
-    --eval-every=200 --eval-tokens=5242880 --val-every=0 --val-max-problems=400 --val-suite=data/val \
+    --eval-every=$SFT_EVAL_EVERY --eval-tokens=$SFT_EVAL_TOKENS --val-every=0 --val-max-problems=400 --val-suite=data/val \
     --save-every=-1 --device-type=cuda --run=$WANDB_RUN
 
 # -----------------------------------------------------------------------------
-# Step 6: evaluation on the validation suite (official solver, one GPU) + budget report
-mkdir -p results
-python -m scripts.evaluate --model=sft:$SFT_TAG:768 --suite=data/val --families=math,code --max-problems=-1 \
-    --batch-size=256 --data-flops=0 --device-type=cuda --output=results/${SFT_TAG}.json
+# Step 6: native RL (fixed scripts/chat_rl.py), math only: 2e7 sampled math tokens, 0 code tokens, from SFT step 768.
+# Runs until the token budget is exhausted; the final checkpoint is the submitted model (step 418 in the candidate run).
+run $LAUNCH scripts.chat_rl $SEP \
+    --source=sft --model-tag=$SFT_TAG --model-step=$SFT_ITERS --output-tag=$RL_TAG \
+    --math-tokens=$RL_MATH_TOKENS --code-tokens=$RL_CODE_TOKENS --save-every=$RL_SAVE_EVERY \
+    --run=$WANDB_RUN --device-type=cuda
 
-# Step 7: packaging (then fill in how_used / notes in submission/data_card.json)
-python -m scripts.make_submission --model sft:$SFT_TAG:768 --runner runs/experiment.sh --out submission/
+# -----------------------------------------------------------------------------
+# Step 7: evaluation on the validation suite (official solver, one GPU) + budget report
+run mkdir -p results
+run python -m scripts.evaluate --model=rl:$RL_TAG --suite=data/val --families=math,code --max-problems=-1 \
+    --batch-size=256 --data-flops=0 --device-type=cuda --output=results/${RL_TAG}.json \
+    --save-outputs=results/${RL_TAG}_outputs.jsonl
+
+# Step 8: packaging (the data card notes are in experiments/report/data_card_draft.json), then the graders' check
+run python -m scripts.make_submission --model rl:$RL_TAG --runner runs/experiment.sh \
+    --data-card experiments/report/data_card_draft.json --out $OUT/
+run python -m scripts.evaluate --submission $OUT/

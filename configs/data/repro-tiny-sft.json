@@ -1,0 +1,11 @@
+{
+  "comment": "SMALL-SCALE RUNNER TEST ONLY (REPRO_SCALE=tiny in runs/experiment.sh; never a submission candidate). Same source names and registries as configs/data/20261203-sft-full-catalog-v1.json, capped documents.",
+  "sft": {
+    "gsm8k_full": {"registry": "gsm8k", "max_docs": 2000, "data_flops": 0},
+    "mbpp_full": {"registry": "mbpp", "data_flops": 0},
+    "tinygsm_full": {"registry": "tinygsm", "max_docs": 2000, "data_flops": 0},
+    "metamathqa_full": {"registry": "metamathqa", "max_docs": 2000, "data_flops": 0},
+    "magicoder_full": {"registry": "magicoder", "max_docs": 2000, "data_flops": 0},
+    "smoltalk_full": {"registry": "smoltalk", "max_docs": 2000, "data_flops": 0}
+  }
+}

@@ -1,0 +1,339 @@
+{
+  "name": "finemath_rest",
+  "kind": "pretrain",
+  "pipeline_version": "1.1",
+  "spec": {
+    "registry": "finemath",
+    "num_shards": 32,
+    "filter": "scripts.pt10_math_filter:not_worked_calculation",
+    "data_flops": 0
+  },
+  "inputs": [
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/0.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/1.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/2.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/3.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/4.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/5.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/6.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/7.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/8.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/9.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/10.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/11.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/12.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/13.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/14.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/15.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/16.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/17.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/18.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/19.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/20.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/21.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/22.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/23.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/24.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/25.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/26.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/27.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/28.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/29.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/30.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/31.parquet",
+      "sha256": null
+    }
+  ],
+  "counts": {
+    "raw": 3349760,
+    "empty": 0,
+    "filtered": 423163,
+    "duplicates": 0,
+    "contaminated": 14,
+    "train": 2924583,
+    "val": 2000
+  },
+  "train_chars": 13503528284,
+  "decontamination": {
+    "suites": [
+      {
+        "file": "code_val.jsonl",
+        "dir": "val",
+        "sha256": "2d8b9a099ac3cee47d71c8ca27f4958eeafb34da17b54eccdc84289b9f9909e1"
+      },
+      {
+        "file": "math_val.jsonl",
+        "dir": "val",
+        "sha256": "51f486f5817e0890d6d12718afe7f50489f28c8626777a0e3c5add9c2c014a32"
+      }
+    ],
+    "ngram": 13,
+    "ngram_short": 8,
+    "removed": 14,
+    "examples": [
+      {
+        "eval_items": [
+          "arithmetic/1dc-1483"
+        ],
+        "text": "# Visual to text codingLesson 2: Calculator\n\nYears 5-6; 7-8\n\n### Cross-curricular approach...\n\nThis lesson can be used by Mathematics teachers keen to include programming and logical thinking as part "
+      },
+      {
+        "eval_items": [
+          "python_math/5iSfH79XU0fJS5xK"
+        ],
+        "text": "Door #1\nDoor #2\nDoor #3\nDoor #4\nDoor #5\n100\n\nKeith grew 33 pumpkins. Sandy grew 43 pumpkins. How many cantaloupes do they have combined?\n\nWhat is 76 pumpkins.\n\n100\nThere were 135 pencils in the cup at"
+      },
+      {
+        "eval_items": [
+          "arithmetic/1dc-86"
+        ],
+        "text": "100\n\nHow can you write nineteen and eighty-two hundredths\n\n19.82\n\n100\n\nWhich number is in the tenths place value?\n\n2.482\n\n4\n\n100\n\nThe place value position of the 5 in 125,487\n\nThousands place\n\n100\n\nTr"
+      },
+      {
+        "eval_items": [
+          "mbpp_easy/62"
+        ],
+        "text": "GeeksforGeeks App\nOpen App\nBrowser\nContinue\n\nPython program to find smallest number in a list\n\nWe are given a list of numbers and our task is to write a Python program to find the smallest number in g"
+      },
+      {
+        "eval_items": [
+          "mbpp_easy/49"
+        ],
+        "text": "\ufeff Python: Extract every first or specified element from a given two-dimensional list - w3resource\n\n# Python: Extract every first or specified element from a given two-dimensional list\n\n## Python List:"
+      },
+      {
+        "eval_items": [
+          "mbpp_easy/62"
+        ],
+        "text": "# Write a program to get 100 integers from standard input and print the minimum number python\n\nLast update on August 19 2022 21:50:49 (UTC/GMT +8 hours)\n\n## Python Basic: Exercise-148 with Solution\n\nW"
+      },
+      {
+        "eval_items": [
+          "arithmetic/1dc-523"
+        ],
+        "text": "KS1 Maths Quiz - Year 2 Calculation - Addition (Questions)\n\nThis quiz addresses the requirements of the National Curriculum KS1 Maths and Numeracy for children aged 6 and 7 in year 2. Specifically thi"
+      },
+      {
+        "eval_items": [
+          "arithmetic/1dc-807"
+        ],
+        "text": "Subtracting Fractions\nMultiplying Fractions\nCelebrities\nDividing Fractions\nMixed Numbers\n100\n\nWhen adding fractions, they must have the same ______.\n\nWhat is denominator?\n\n100\n\nWhen subtracting fracti"
+      },
+      {
+        "eval_items": [
+          "arithmetic/1dc-512"
+        ],
+        "text": "\ufeff Classroom Jeopardy!\u00ae\n GAME NAME: BITS AND PIECES III- DECIMALS SINGLE JEOPARDY!\u00ae\n\nCATEGORY 1\n\nCATEGORY 2\n\nCATEGORY 3\n\nCATEGORY 4\n\nCATEGORY 5\n\nCATEGORY 6\n\n FULL SIZECATEGORY ABBREVIATEDCATEGORY Expla"
+      },
+      {
+        "eval_items": [
+          "mbpp_easy/397"
+        ],
+        "text": "Sticky\n\n## DSA interview question: Topic Wise ( 50+Questions )\n\nHi Guzz.. Today we are talk about 50+ DSA interview questions on Arrays ,Matrices and Linked list. So before going to below questions yo"
+      },
+      {
+        "eval_items": [
+          "gsm8k_easy/873"
+        ],
+        "text": "# Practice: Word Problems A Plan for Problem Solving\n\n```NAME ________________________________________ DATE ______________ PERIOD _____\nPractice: Word Problems\nA Plan for Problem Solving\nUse the four-"
+      },
+      {
+        "eval_items": [
+          "arithmetic/1dc-128"
+        ],
+        "text": "Multiply\nREDUCE FRACTIONS\nReciprical\nFractions\nWORD PROBLEMS\n100\nwhat is 2 times 2 times 2\n8\n100\nwhat is 30/90 reduced ?\n1/3\n100\nwhat is 1/1?\n1\n100\nif carlos ate half of the pizza what half is it ?\n1/"
+      },
+      {
+        "eval_items": [
+          "arithmetic/1dc-523"
+        ],
+        "text": "1 + 2 + 3 gives the answer 6. So does 3 + 2 + 1. It doesn't matter what order you add the numbers in, you still get the same answer.\n\n# Calculate the Total - Adding Numbers\n\nThis Math quiz is called '"
+      },
+      {
+        "eval_items": [
+          "arithmetic/1dc-86"
+        ],
+        "text": "# What is 1/4 + 2/4?\n\nHere's how we add\n\n 1 4\n+\n 2 4\n\n## Step 1\n\nSince our denominators match, we can add the numerators.\n\n1 + 2 = 3\n\n 3 4\n\n## Step 2\n\nNow, do we need to simplify this fraction?\n\nFirst"
+      }
+    ]
+  },
+  "data_flops": 0.0,
+  "outputs": [
+    {
+      "file": "train/part_00000.parquet",
+      "bytes": 475915429,
+      "content_sha256": "039dbf2c5c419e8c82fed6b085a033ce0323ebbed2e7b365cd177913e5062afc"
+    },
+    {
+      "file": "train/part_00001.parquet",
+      "bytes": 476347007,
+      "content_sha256": "e467ea2b51c142fd8f9a0c858def3d8c50c72b05c160a60334333dc0ea710434"
+    },
+    {
+      "file": "train/part_00002.parquet",
+      "bytes": 476307316,
+      "content_sha256": "00e978a14a86656c8ac1ebae212e9ee251ecef4d38f18a55a488458cc824ba27"
+    },
+    {
+      "file": "train/part_00003.parquet",
+      "bytes": 477883263,
+      "content_sha256": "60094074be0cda5a9788c2119cbddb1c59d2a43bb96b1aab2aa0de0fb665d87a"
+    },
+    {
+      "file": "train/part_00004.parquet",
+      "bytes": 478992123,
+      "content_sha256": "6b0c4c8b4fda9647ac0ac6b53e636a2ce0ee7e3d4950694eb7800653bd206cf2"
+    },
+    {
+      "file": "train/part_00005.parquet",
+      "bytes": 477646626,
+      "content_sha256": "f00986679ac6b8c7392e718ae6dc7ccaf5b62c86904cd7d0282fc6ee32136eb7"
+    },
+    {
+      "file": "train/part_00006.parquet",
+      "bytes": 476778995,
+      "content_sha256": "dc21b95332c684c8ce5ddea3cd6ec41fe9289fa07bb5c1e7935d7df8df76086c"
+    },
+    {
+      "file": "train/part_00007.parquet",
+      "bytes": 475819400,
+      "content_sha256": "6e57736cf107b78792a65e3635ebcce021df0c700078012e6dacc8208a254e27"
+    },
+    {
+      "file": "train/part_00008.parquet",
+      "bytes": 479277652,
+      "content_sha256": "41e7ca14231961a4de4dc370ccd5deeefe9caa4ea189c45f7ca49d85d920a14a"
+    },
+    {
+      "file": "train/part_00009.parquet",
+      "bytes": 480588392,
+      "content_sha256": "8046fb434b2a361fb67ef4f31cdc951e87303de29f85d052495e3ad23b973e5a"
+    },
+    {
+      "file": "train/part_00010.parquet",
+      "bytes": 477686996,
+      "content_sha256": "0ef008c4feb2361875700a0ccf6f713b253beae7da857d6b43ebbbcb3421c118"
+    },
+    {
+      "file": "train/part_00011.parquet",
+      "bytes": 478923401,
+      "content_sha256": "652434dea467db917d98d89c46320f0eae423757d389d2b95589249dd0df9ffb"
+    },
+    {
+      "file": "train/part_00012.parquet",
+      "bytes": 478150317,
+      "content_sha256": "efb73ac4308da192a3e7c1cd730b8ff0c92bbc8680bea01489a276c61a798b12"
+    },
+    {
+      "file": "train/part_00013.parquet",
+      "bytes": 475978036,
+      "content_sha256": "8bfe465afba6b093edd2bda0a496673f84e8dddfbafa1b4d61235e15ac6a63ff"
+    },
+    {
+      "file": "train/part_00014.parquet",
+      "bytes": 296366114,
+      "content_sha256": "d13aa5c26478c05f62dae1f688c9ddaf60fea4c316adf71a0c7c71591e6b968c"
+    },
+    {
+      "file": "val/part_00000.parquet",
+      "bytes": 4806609,
+      "content_sha256": "7da3c3483b6f0b21d37f2c49278c52f02c42df1b7e9f7f6fc863da948e1c7f06"
+    }
+  ],
+  "fingerprint": "4522ccab2a835ca13b9be4097966dc6cbbd541a9ad1dafc30144b50006d77920",
+  "built_at": "2026-12-09T15:48:53+00:00"
+}

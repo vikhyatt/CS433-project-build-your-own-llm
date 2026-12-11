@@ -1,0 +1,513 @@
+{
+  "version": 1,
+  "id": "20261209-pretraining-pt08-r0-a01",
+  "recipe": {
+    "version": 1,
+    "owner": "pretraining",
+    "track": "integration",
+    "hypothesis": "Reference: rebuild Vikhyat's best design (d12, 'both' pretraining mixture, coverage-first SFT768) on data prepared in this attempt.",
+    "control": "PT08-R0 (20261209-pretraining-pt08-r0-a01): d12 'both' + control SFT768, rebuilt; archived original 20261207-vagrawal-both-01-data-a01 (33.7550%) is a cross-data reference only",
+    "changes": [
+      "Integration study on Vikhyat's working reference: pretraining sources/mixture 20261207-both (FineWeb/FineMath/CodeParrot 14/32/24 of 70%B), coverage-first SFT768 control and official evaluation unchanged.",
+      "Data rebuilt in this attempt with the standard pipeline from the same committed configs (20261201-math-code-v1, 20261203-sft-full-catalog-v1 six full sources) and the fixed default tokenizer; no imports from other attempts. Bytes may differ from the archived originals, so PT08-R0 is the reference for R1-R3, not the archived 33.75%.",
+      "Bookkeeping only: --run=dummy (no W&B), pretraining --save-every=-1 and SFT --save-every=-1 (final checkpoints only; final selection unchanged); the study-specific admission/source-check/audit stages of 20261207-vagrawal-both are omitted because they hard-code the d12 'both' study.",
+      "R0: no change to the design; replay of 20261207-vagrawal-both-01-data-a01 settings."
+    ],
+    "selection_rule": "Final SFT step 768 only (preselected). Compare FineWeb/mixture val bpb and official final_score with PT08-R0; a difference under ~3 points is treated as noise.",
+    "stages": [
+      {
+        "name": "budget",
+        "module": "scripts.experiment_budget",
+        "distributed": false,
+        "args": [
+          "--plan=configs/plans/20261207-control768.json"
+        ]
+      },
+      {
+        "name": "budget-detail",
+        "module": "scripts.plan_budget",
+        "distributed": false,
+        "args": [
+          "--plan=configs/plans/20261207-control768.json"
+        ]
+      },
+      {
+        "name": "flops",
+        "module": "scripts.check_flops",
+        "distributed": false,
+        "args": [
+          "--depth=12",
+          "--aspect-ratio=64",
+          "--head-dim=128",
+          "--max-seq-len=1024",
+          "--window-pattern=L"
+        ]
+      },
+      {
+        "name": "data-pretrain",
+        "module": "scripts.prepare_data",
+        "distributed": false,
+        "args": [
+          "--config=configs/data/20261201-math-code-v1.json",
+          "--num-workers=8"
+        ]
+      },
+      {
+        "name": "tokenizer",
+        "module": "scripts.tok_train",
+        "distributed": false,
+        "args": []
+      },
+      {
+        "name": "data-sft",
+        "module": "scripts.prepare_data",
+        "distributed": false,
+        "args": [
+          "--config=configs/data/20261203-sft-full-catalog-v1.json",
+          "--only=gsm8k_full,mbpp_full,tinygsm_full,metamathqa_full,magicoder_full,smoltalk_full",
+          "--num-workers=8"
+        ]
+      },
+      {
+        "name": "pretrain",
+        "module": "scripts.base_train",
+        "distributed": true,
+        "args": [
+          "--depth=12",
+          "--aspect-ratio=64",
+          "--head-dim=128",
+          "--max-seq-len=1024",
+          "--window-pattern=L",
+          "--mixture=configs/mixtures/20261207-both.json",
+          "--num-iterations=5176",
+          "--batch-size=512",
+          "--device-batch-size=32",
+          "--embedding-lr=0.3",
+          "--unembedding-lr=0.008",
+          "--matrix-lr=0.02",
+          "--scalar-lr=0.5",
+          "--weight-decay=0.28",
+          "--warmup-steps=40",
+          "--warmdown-ratio=0.65",
+          "--final-lr-frac=0.05",
+          "--eval-every=250",
+          "--eval-tokens=10485760",
+          "--sample-every=2000",
+          "--save-every=-1",
+          "--resume-from-step=-1",
+          "--device-type=cuda",
+          "--model-tag={run_id}",
+          "--run=dummy",
+          "--mixture-unit=packed",
+          "--max-source-epochs=1",
+          "--repeat-sources=codeparrot"
+        ]
+      },
+      {
+        "name": "sft",
+        "module": "scripts.chat_sft",
+        "distributed": true,
+        "args": [
+          "--source=base",
+          "--model-tag={run_id}",
+          "--model-step=5176",
+          "--output-tag={run_id}",
+          "--load-optimizer=1",
+          "--mixture=gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1",
+          "--num-iterations=768",
+          "--max-seq-len=1024",
+          "--batch-size=512",
+          "--device-batch-size=32",
+          "--embedding-lr=0.3",
+          "--unembedding-lr=0.008",
+          "--matrix-lr=0.02",
+          "--init-lr-frac=0.8",
+          "--warmup-ratio=0.0",
+          "--warmdown-ratio=0.5",
+          "--final-lr-frac=0.0",
+          "--eval-every=200",
+          "--eval-tokens=5242880",
+          "--val-every=0",
+          "--val-max-problems=400",
+          "--val-suite=data/val",
+          "--save-every=-1",
+          "--device-type=cuda",
+          "--run=dummy"
+        ]
+      },
+      {
+        "name": "evaluate",
+        "module": "scripts.evaluate",
+        "distributed": false,
+        "args": [
+          "--model=sft:{run_id}",
+          "--suite=data/val",
+          "--families=math,code",
+          "--max-problems=-1",
+          "--batch-size=256",
+          "--data-flops=0",
+          "--device-type=cuda",
+          "--output={run_dir}/metrics/final.json",
+          "--save-outputs={run_dir}/metrics/final_outputs.jsonl"
+        ]
+      }
+    ],
+    "inputs": []
+  },
+  "commands": [
+    {
+      "name": "budget",
+      "argv": [
+        "/home/amoussi/cs433-llm/repo/.venv/bin/python",
+        "-m",
+        "scripts.experiment_budget",
+        "--plan=configs/plans/20261207-control768.json"
+      ]
+    },
+    {
+      "name": "budget-detail",
+      "argv": [
+        "/home/amoussi/cs433-llm/repo/.venv/bin/python",
+        "-m",
+        "scripts.plan_budget",
+        "--plan=configs/plans/20261207-control768.json"
+      ]
+    },
+    {
+      "name": "flops",
+      "argv": [
+        "/home/amoussi/cs433-llm/repo/.venv/bin/python",
+        "-m",
+        "scripts.check_flops",
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "data-pretrain",
+      "argv": [
+        "/home/amoussi/cs433-llm/repo/.venv/bin/python",
+        "-m",
+        "scripts.prepare_data",
+        "--config=configs/data/20261201-math-code-v1.json",
+        "--num-workers=8"
+      ]
+    },
+    {
+      "name": "tokenizer",
+      "argv": [
+        "/home/amoussi/cs433-llm/repo/.venv/bin/python",
+        "-m",
+        "scripts.tok_train"
+      ]
+    },
+    {
+      "name": "data-sft",
+      "argv": [
+        "/home/amoussi/cs433-llm/repo/.venv/bin/python",
+        "-m",
+        "scripts.prepare_data",
+        "--config=configs/data/20261203-sft-full-catalog-v1.json",
+        "--only=gsm8k_full,mbpp_full,tinygsm_full,metamathqa_full,magicoder_full,smoltalk_full",
+        "--num-workers=8"
+      ]
+    },
+    {
+      "name": "pretrain",
+      "argv": [
+        "/home/amoussi/cs433-llm/repo/.venv/bin/python",
+        "-m",
+        "scripts.base_train",
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L",
+        "--mixture=configs/mixtures/20261207-both.json",
+        "--num-iterations=5176",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--scalar-lr=0.5",
+        "--weight-decay=0.28",
+        "--warmup-steps=40",
+        "--warmdown-ratio=0.65",
+        "--final-lr-frac=0.05",
+        "--eval-every=250",
+        "--eval-tokens=10485760",
+        "--sample-every=2000",
+        "--save-every=-1",
+        "--resume-from-step=-1",
+        "--device-type=cuda",
+        "--model-tag=20261209-pretraining-pt08-r0-a01",
+        "--run=dummy",
+        "--mixture-unit=packed",
+        "--max-source-epochs=1",
+        "--repeat-sources=codeparrot"
+      ]
+    },
+    {
+      "name": "sft",
+      "argv": [
+        "/home/amoussi/cs433-llm/repo/.venv/bin/python",
+        "-m",
+        "scripts.chat_sft",
+        "--source=base",
+        "--model-tag=20261209-pretraining-pt08-r0-a01",
+        "--model-step=5176",
+        "--output-tag=20261209-pretraining-pt08-r0-a01",
+        "--load-optimizer=1",
+        "--mixture=gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1",
+        "--num-iterations=768",
+        "--max-seq-len=1024",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--init-lr-frac=0.8",
+        "--warmup-ratio=0.0",
+        "--warmdown-ratio=0.5",
+        "--final-lr-frac=0.0",
+        "--eval-every=200",
+        "--eval-tokens=5242880",
+        "--val-every=0",
+        "--val-max-problems=400",
+        "--val-suite=data/val",
+        "--save-every=-1",
+        "--device-type=cuda",
+        "--run=dummy"
+      ]
+    },
+    {
+      "name": "evaluate",
+      "argv": [
+        "/home/amoussi/cs433-llm/repo/.venv/bin/python",
+        "-m",
+        "scripts.evaluate",
+        "--model=sft:20261209-pretraining-pt08-r0-a01",
+        "--suite=data/val",
+        "--families=math,code",
+        "--max-problems=-1",
+        "--batch-size=256",
+        "--data-flops=0",
+        "--device-type=cuda",
+        "--output=/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01/metrics/final.json",
+        "--save-outputs=/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01/metrics/final_outputs.jsonl"
+      ]
+    }
+  ],
+  "commit": "08246310cb724668a21c09dec3101d8ae07d76e5",
+  "started_at": "2026-12-09T01:39:03+00:00",
+  "status": "executed",
+  "python": "3.10.22 (main, Oct  9 2026, 15:21:30) [Clang 22.1.3 ]",
+  "executable": "/home/amoussi/cs433-llm/repo/.venv/bin/python",
+  "platform": "Linux-5.14.0-427.42.1.el9_4.x86_64-x86_64-with-glibc2.34",
+  "host": "kl002",
+  "nproc": 1,
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "SLURM_JOB_ID": "5244081",
+    "SLURM_JOB_NODELIST": "kl002",
+    "SLURM_JOB_ACCOUNT": "cs-433",
+    "SLURM_JOB_PARTITION": "l40s",
+    "SLURM_CPUS_PER_TASK": "8",
+    "SLURM_JOB_QOS": "academic",
+    "PYTHONUNBUFFERED": "1",
+    "HF_HOME": "/scratch/amoussi/cs433-llm/cache/huggingface",
+    "TMPDIR": "/tmp/5244081"
+  },
+  "base_dir": "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01/base",
+  "stages": [
+    {
+      "name": "budget",
+      "argv": [
+        "/home/amoussi/cs433-llm/repo/.venv/bin/python",
+        "-m",
+        "scripts.experiment_budget",
+        "--plan=configs/plans/20261207-control768.json"
+      ],
+      "started_at": "2026-12-09T01:39:16+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-09T01:39:31+00:00",
+      "seconds": 14.394255227874964
+    },
+    {
+      "name": "budget-detail",
+      "argv": [
+        "/home/amoussi/cs433-llm/repo/.venv/bin/python",
+        "-m",
+        "scripts.plan_budget",
+        "--plan=configs/plans/20261207-control768.json"
+      ],
+      "started_at": "2026-12-09T01:39:31+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-09T01:39:35+00:00",
+      "seconds": 3.829395681619644
+    },
+    {
+      "name": "flops",
+      "argv": [
+        "/home/amoussi/cs433-llm/repo/.venv/bin/python",
+        "-m",
+        "scripts.check_flops",
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ],
+      "started_at": "2026-12-09T01:39:35+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-09T01:39:49+00:00",
+      "seconds": 13.820172388106585
+    },
+    {
+      "name": "data-pretrain",
+      "argv": [
+        "/home/amoussi/cs433-llm/repo/.venv/bin/python",
+        "-m",
+        "scripts.prepare_data",
+        "--config=configs/data/20261201-math-code-v1.json",
+        "--num-workers=8"
+      ],
+      "started_at": "2026-12-09T01:39:49+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-09T02:48:17+00:00",
+      "seconds": 4108.221286554821
+    },
+    {
+      "name": "tokenizer",
+      "argv": [
+        "/home/amoussi/cs433-llm/repo/.venv/bin/python",
+        "-m",
+        "scripts.tok_train"
+      ],
+      "started_at": "2026-12-09T02:48:17+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-09T02:49:02+00:00",
+      "seconds": 45.29971212008968
+    },
+    {
+      "name": "data-sft",
+      "argv": [
+        "/home/amoussi/cs433-llm/repo/.venv/bin/python",
+        "-m",
+        "scripts.prepare_data",
+        "--config=configs/data/20261203-sft-full-catalog-v1.json",
+        "--only=gsm8k_full,mbpp_full,tinygsm_full,metamathqa_full,magicoder_full,smoltalk_full",
+        "--num-workers=8"
+      ],
+      "started_at": "2026-12-09T02:49:02+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-09T02:58:25+00:00",
+      "seconds": 562.4336025188677
+    },
+    {
+      "name": "pretrain",
+      "argv": [
+        "/home/amoussi/cs433-llm/repo/.venv/bin/python",
+        "-m",
+        "scripts.base_train",
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L",
+        "--mixture=configs/mixtures/20261207-both.json",
+        "--num-iterations=5176",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--scalar-lr=0.5",
+        "--weight-decay=0.28",
+        "--warmup-steps=40",
+        "--warmdown-ratio=0.65",
+        "--final-lr-frac=0.05",
+        "--eval-every=250",
+        "--eval-tokens=10485760",
+        "--sample-every=2000",
+        "--save-every=-1",
+        "--resume-from-step=-1",
+        "--device-type=cuda",
+        "--model-tag=20261209-pretraining-pt08-r0-a01",
+        "--run=dummy",
+        "--mixture-unit=packed",
+        "--max-source-epochs=1",
+        "--repeat-sources=codeparrot"
+      ],
+      "started_at": "2026-12-09T02:58:25+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-09T07:58:24+00:00",
+      "seconds": 17999.620698033832
+    },
+    {
+      "name": "sft",
+      "argv": [
+        "/home/amoussi/cs433-llm/repo/.venv/bin/python",
+        "-m",
+        "scripts.chat_sft",
+        "--source=base",
+        "--model-tag=20261209-pretraining-pt08-r0-a01",
+        "--model-step=5176",
+        "--output-tag=20261209-pretraining-pt08-r0-a01",
+        "--load-optimizer=1",
+        "--mixture=gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1",
+        "--num-iterations=768",
+        "--max-seq-len=1024",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--init-lr-frac=0.8",
+        "--warmup-ratio=0.0",
+        "--warmdown-ratio=0.5",
+        "--final-lr-frac=0.0",
+        "--eval-every=200",
+        "--eval-tokens=5242880",
+        "--val-every=0",
+        "--val-max-problems=400",
+        "--val-suite=data/val",
+        "--save-every=-1",
+        "--device-type=cuda",
+        "--run=dummy"
+      ],
+      "started_at": "2026-12-09T07:58:24+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-09T08:43:59+00:00",
+      "seconds": 2735.2069715391845
+    },
+    {
+      "name": "evaluate",
+      "argv": [
+        "/home/amoussi/cs433-llm/repo/.venv/bin/python",
+        "-m",
+        "scripts.evaluate",
+        "--model=sft:20261209-pretraining-pt08-r0-a01",
+        "--suite=data/val",
+        "--families=math,code",
+        "--max-problems=-1",
+        "--batch-size=256",
+        "--data-flops=0",
+        "--device-type=cuda",
+        "--output=/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01/metrics/final.json",
+        "--save-outputs=/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01/metrics/final_outputs.jsonl"
+      ],
+      "started_at": "2026-12-09T08:43:59+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-09T08:44:47+00:00",
+      "seconds": 47.48413310106844
+    }
+  ],
+  "finished_at": "2026-12-09T08:44:47+00:00"
+}
