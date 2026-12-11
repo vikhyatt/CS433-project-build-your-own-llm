@@ -225,6 +225,7 @@ def main():
         sub = commands.add_parser(name)
         sub.add_argument('--run-dir', required=True)
         sub.add_argument('--arm', required=True)
+        sub.add_argument('--spec', default=str(SPEC.relative_to(ROOT)), help='study spec, relative to the repo (default: campaign 4)')
     sub = commands.add_parser('evaluate-parent')
     sub.add_argument('--run-dir', required=True)
     sub.add_argument('--reference')
@@ -233,9 +234,9 @@ def main():
     sub.add_argument('--prefix', action='append', required=True)
     args = parser.parse_args()
     if args.command == 'admit':
-        admit(args.run_dir, args.arm)
+        admit(args.run_dir, args.arm, ROOT / args.spec)
     elif args.command == 'evaluate':
-        evaluate(args.run_dir, args.arm)
+        evaluate(args.run_dir, args.arm, ROOT / args.spec)
     elif args.command == 'evaluate-parent':
         evaluate_parent(args.run_dir, args.reference)
     else:
