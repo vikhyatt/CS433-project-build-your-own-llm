@@ -8,6 +8,9 @@
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --time=16:00:00
+#SBATCH --output=/home/vagrawal/cs433-llm/slurm/%x-%j.out
+#SBATCH --error=/home/vagrawal/cs433-llm/slurm/%x-%j.err
+# (team default log paths, as in train.sbatch; achkrou submits with --output/--error under $HOME/cs433-llm/slurm)
 # Reproducibility test of runs/experiment.sh (achkrou, campaign 8): runs the committed runner, unchanged, from an
 # immutable clone of the submitted commit on a FRESH NANOCHAT_BASE_DIR, with W&B online, then records evidence
 # (logs, exit code, checkpoint hashes, results, package) under $KUMA_RUN_ROOT/repro/$ATTEMPT_ID.
