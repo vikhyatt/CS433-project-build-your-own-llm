@@ -58,6 +58,7 @@ SFT_EVAL_TOKENS=5242880
 RL_MATH_TOKENS=20000000
 RL_CODE_TOKENS=0
 RL_SAVE_EVERY=100
+TOK_ARGS=""                            # the fixed tokenizer: no options
 if [ "${REPRO_SCALE:-}" = "tiny" ]; then
     echo "REPRO_SCALE=tiny: SMALL-SCALE RUNNER TEST, not the submission recipe"
     PT_DATA_CONFIG=configs/data/repro-tiny-pretrain.json
@@ -65,6 +66,7 @@ if [ "${REPRO_SCALE:-}" = "tiny" ]; then
     DEPTH=4; PT_ITERS=20; PT_BATCH=32; DEVICE_BATCH=32; PT_EVAL_TOKENS=65536; PT_EVAL_EVERY=10; PT_SAMPLE_EVERY=-1
     SFT_ITERS=10; SFT_BATCH=32; SFT_EVAL_EVERY=5; SFT_EVAL_TOKENS=65536
     RL_MATH_TOKENS=100000; RL_SAVE_EVERY=1000
+    TOK_ARGS="--smoke-test --max-chars=50000000"   # as runs/smoke_cpu.sh: tok_train refuses a non-4-shard fineweb otherwise
 elif [ -n "${REPRO_SCALE:-}" ]; then
     echo "Unknown REPRO_SCALE=${REPRO_SCALE} (only 'tiny')"; exit 1
 fi
@@ -90,7 +92,7 @@ if [ "$NPROC" -gt 1 ]; then LAUNCH="torchrun --standalone --nproc_per_node=$NPRO
 run python -m scripts.prepare_data --config=$PT_DATA_CONFIG --num-workers=8
 
 # Step 2: tokenizer (fixed: unmodified fineweb, four shards, default settings)
-run python -m scripts.tok_train
+run python -m scripts.tok_train $TOK_ARGS
 
 # Step 3: SFT data (six full catalog sources, coverage-first control) and the fixed RL problems
 run python -m scripts.prepare_data --config=$SFT_DATA_CONFIG \
