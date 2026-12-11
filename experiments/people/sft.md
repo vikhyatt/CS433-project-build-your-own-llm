@@ -710,6 +710,25 @@ collapse). Calculator calls stayed near zero throughout, so the hypothesis' tool
 supported; the score gain from math-only 2e7 RL replicated once (nondeterminism-only repeat). Code RL
 induced the MBPP visible-answer shortcut. All awaiting independent scientific review.
 
+### Campaign 5: inline-result loss mask and fallback (2026-12-10/11)
+
+Branch `exp/calc-mask-achkrou` (local, not pushed); [study plan and results](../studies/calcmask_20261210.md).
+Parent amoussi's PT10-F1 step 5176, control SFT recipe (amoussi's runs 36.26 / 36.62%).
+**Code location:** the code for `--mask-inline-results` and `--tool-call-weight` (and the campaign-5 admission/audit harness changes) lives on the local, unpushed branch `exp/calc-mask-achkrou` (last commit `4ce9171`), so the campaign-5 recipe JSONs refer to flags not present on this branch.
+
+| Run | Attempt | Job | Commit | Configuration | Arith/GSM8K/PyMath/MBPP | Final | Calc. calls (A/G/P/M) | C_total |
+|---|---|---:|---|---|---|---:|---|---:|
+| 1 | `20261210-achkrou-c5-calcmask-a01` | 5268997 | `9ee2aa7` | control SFT + `--mask-inline-results=1 --tool-call-weight=4.0` | 36/52/150/12 | 35.39 | 0/225/0/0 | 2.4116e18 |
+| 2 | `20261210-achkrou-c5-rep48-a01` | 5270088 | `516e95d` | SFT `gsm8k_full:4,mbpp_full:8,…` (declared deviation) | 47/50/138/7 | 33.55 | 0/12/0/0 | 2.4116e18 |
+| 3 | `20261210-achkrou-c5-rl-rep48m20-a01` | 5270728 | `c2be1a7` | Run 2 + native RL 2e7 math, 0 code | 68/65/139/5 | 38.30 | 1/1/0/0 | 2.4325e18 |
+
+- The calculator was **not** unlocked: Arithmetic calls 0, 0 and 1 out of 200. The mask made calls frequent inside
+  GSM8K-formatted answers only (225 calls in Run 1).
+- Declared deviations: six team guard tests pinning `chat_sft.py` fail on this branch (not edited); Run 2 exceeds the
+  team's 2-copy cap (GSM8K 4, MBPP 8; per-row histograms recorded); no MBPP training-solution copies.
+- No lineage beat 39.06%; Run 4 skipped; the best checkpoint stays campaign-4 m20r (39.13%).
+- All awaiting independent scientific review.
+
 ### Campaigns 1–4 at a glance (achkrou, 2026-12-09 → 2026-12-10)
 
 - **Campaigns 1–2, mixture tuning (era B, 768-step SFT of webmathcode-01 step 5176).** Every run, mixture,

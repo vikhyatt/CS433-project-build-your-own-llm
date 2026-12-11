@@ -960,3 +960,20 @@ cases) the training data teaches written digits ≈921k (MetaMathQA) and ≈561k
 ≈22.5k GSM8K calculator calls. The synthetic arithmetic-data plan was cancelled under README §8.3. An optional
 `--tool-call-weight` was implemented but not run by achkrou; amoussi's 4× and 16× runs (unreviewed) still made
 0/200 Arithmetic calls. Awaiting independent scientific review.
+
+## achkrou campaign 5: inline-result loss mask on PT10-F1, 2026-12-10/11
+
+[Study plan and results](studies/calcmask_20261210.md); branch `exp/calc-mask-achkrou` (local). Parent amoussi's
+PT10-F1 step 5176 with the control SFT recipe (amoussi: 36.2594 / 36.6155%). Counts Arith/GSM8K/PyMath/MBPP:
+
+| Run | Attempt | Job | Commit | Configuration | Arith/GSM8K/PyMath/MBPP | Final | Calc. calls (A/G/P/M) | C_total |
+|---|---|---:|---|---|---|---:|---|---:|
+| 1 | `20261210-achkrou-c5-calcmask-a01` | 5268997 | `9ee2aa7` | control SFT + `--mask-inline-results=1 --tool-call-weight=4.0` | 36/52/150/12 | 35.39 | 0/225/0/0 | 2.4116e18 |
+| 2 | `20261210-achkrou-c5-rep48-a01` | 5270088 | `516e95d` | SFT `gsm8k_full:4,mbpp_full:8,…` (declared deviation) | 47/50/138/7 | 33.55 | 0/12/0/0 | 2.4116e18 |
+| 3 | `20261210-achkrou-c5-rl-rep48m20-a01` | 5270728 | `c2be1a7` | Run 2 + native RL 2e7 math, 0 code | 68/65/139/5 | 38.30 | 1/1/0/0 | 2.4325e18 |
+
+The mask (MetaMathQA 2.05%, SmolTalk 0.10% of supervised tokens; training text and fingerprints unchanged) did not
+unlock the calculator on Arithmetic; calls appeared only in GSM8K-format answers. Run 2 is a declared deviation from
+the 2-copy cap. No result beats campaign-4 m20 (39.06% mean); reference unchanged; awaiting independent scientific
+review.
+

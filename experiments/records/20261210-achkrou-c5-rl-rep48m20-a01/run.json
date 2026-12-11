@@ -1,0 +1,365 @@
+{
+  "version": 1,
+  "id": "20261210-achkrou-c5-rl-rep48m20-a01",
+  "recipe": {
+    "version": 1,
+    "owner": "achkrou",
+    "track": "integration",
+    "hypothesis": "Campaign 5 Run 3 (preregistered fallback after Run 1 A=0): math-only native RL 2e7 (campaign-4 m20 arguments, fixed chat_rl) from the declared-repetition SFT rep48 final step 768 (33.55%). Tests whether RL adds a gain similar to campaign 4 (+2.8 from 36.26) on another SFT start and amplifies calculator use.",
+    "control": "20261210-achkrou-c5-rep48-a01 step 768 (33.5515%, job 5270088); campaign-4 m20 runs from PT15-F1 (38.99 / 39.13)",
+    "changes": [
+      "Adds one native RL stage with --math-tokens=20000000 --code-tokens=0 (frozen campaign-4 m20 arguments) from the rep48 SFT checkpoint; only the starting checkpoint differs from campaign-4 m20.",
+      "Admission (scripts.rl_campaign with spec configs/studies/20261210-achkrou-c5-rl-v1.json): fixed RL files identical to the executed native-RL smoke, parent raw SHA256 and meta, full ledger lineage (PT10-F1 base_train + rep48 SFT), tokenizer, RL problem fingerprints/specs/exclusions, planned cumulative budget.",
+      "RL problems reused from 20261205-vagrawal-rlreadiness-01-diagnostic-a01 (unchanged prepare_data --rl), as in campaign 4. Planned cumulative ~2.4326e18 FLOPs (81.09% of B).",
+      "Final checkpoint evaluated through scripts.capture_eval (pass-through of the unmodified official evaluator, 638 problems, batch 256) with raw completions for tool metrics."
+    ],
+    "selection_rule": "Final native budget-exhaustion checkpoint only; all 638 official validation problems; compare with the rep48 start (33.55), the campaign-4 m20 mean (39.06) and amoussi's SFT (36.26/36.62). Differences under ~1.5 points are noise.",
+    "inputs": [
+      {
+        "source": "/scratch/achkrou/cs433-llm/archives/20261210-achkrou-c5-rep48-a01/base/chatsft_checkpoints/20261210-achkrou-c5-rep48-a01/model_000768.pt",
+        "destination": "chatsft_checkpoints/20261210-achkrou-c5-rep48-a01/model_000768.pt",
+        "sha256": "c3ff1bcac0815b2fb2f996f1369dbda0b78594f21f7f4b0bf7a0ec885e6c92db",
+        "producer_run": "20261210-achkrou-c5-rep48-a01",
+        "uri": "file:///scratch/achkrou/cs433-llm/archives/20261210-achkrou-c5-rep48-a01"
+      },
+      {
+        "source": "/scratch/achkrou/cs433-llm/archives/20261210-achkrou-c5-rep48-a01/base/chatsft_checkpoints/20261210-achkrou-c5-rep48-a01/meta_000768.json",
+        "destination": "chatsft_checkpoints/20261210-achkrou-c5-rep48-a01/meta_000768.json",
+        "sha256": "8a8c4f933d68be6102aaf661d76d3716d690b419006a1a4f02a6e3dd91286351",
+        "producer_run": "20261210-achkrou-c5-rep48-a01",
+        "uri": "file:///scratch/achkrou/cs433-llm/archives/20261210-achkrou-c5-rep48-a01"
+      },
+      {
+        "source": "/scratch/achkrou/cs433-llm/archives/20261210-achkrou-c5-rep48-a01/base/tokenizer",
+        "destination": "tokenizer",
+        "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+        "producer_run": "20261210-achkrou-c5-rep48-a01",
+        "uri": "file:///scratch/achkrou/cs433-llm/archives/20261210-achkrou-c5-rep48-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rlreadiness-01-diagnostic-a01/base/data/rl/gsm8k",
+        "destination": "data/rl/gsm8k",
+        "sha256": "7a9fcc770dd5a377b389922f60d89c778bd4c89f57f8fcfe018fb7b677aaf02c",
+        "producer_run": "20261205-vagrawal-rlreadiness-01-diagnostic-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rlreadiness-01-diagnostic-a01"
+      }
+    ],
+    "stages": [
+      {
+        "name": "admission",
+        "module": "scripts.rl_campaign",
+        "distributed": false,
+        "args": [
+          "admit",
+          "--run-dir={run_dir}",
+          "--arm=m20",
+          "--spec=configs/studies/20261210-achkrou-c5-rl-v1.json"
+        ]
+      },
+      {
+        "name": "budget",
+        "module": "scripts.experiment_budget",
+        "distributed": false,
+        "args": [
+          "--plan={run_dir}/metrics/budget_plan.json"
+        ]
+      },
+      {
+        "name": "budget-detail",
+        "module": "scripts.plan_budget",
+        "distributed": false,
+        "args": [
+          "--plan={run_dir}/metrics/budget_plan.json"
+        ]
+      },
+      {
+        "name": "flops",
+        "module": "scripts.check_flops",
+        "distributed": false,
+        "args": [
+          "--depth=12",
+          "--aspect-ratio=64",
+          "--head-dim=128",
+          "--max-seq-len=1024",
+          "--window-pattern=L"
+        ]
+      },
+      {
+        "name": "rl",
+        "module": "scripts.chat_rl",
+        "distributed": false,
+        "args": [
+          "--source=sft",
+          "--model-tag=20261210-achkrou-c5-rep48-a01",
+          "--model-step=768",
+          "--output-tag={run_id}",
+          "--math-tokens=20000000",
+          "--code-tokens=0",
+          "--save-every=100",
+          "--run={run_id}-rl",
+          "--device-type=cuda"
+        ]
+      },
+      {
+        "name": "official-evaluation",
+        "module": "scripts.rl_campaign",
+        "distributed": false,
+        "args": [
+          "evaluate",
+          "--run-dir={run_dir}",
+          "--arm=m20",
+          "--spec=configs/studies/20261210-achkrou-c5-rl-v1.json"
+        ]
+      },
+      {
+        "name": "tool-metrics",
+        "module": "scripts.rl_campaign",
+        "distributed": false,
+        "args": [
+          "metrics",
+          "--run-dir={run_dir}",
+          "--prefix=final"
+        ]
+      }
+    ]
+  },
+  "commands": [
+    {
+      "name": "admission",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.rl_campaign",
+        "admit",
+        "--run-dir=/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-c5-rl-rep48m20-a01",
+        "--arm=m20",
+        "--spec=configs/studies/20261210-achkrou-c5-rl-v1.json"
+      ]
+    },
+    {
+      "name": "budget",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.experiment_budget",
+        "--plan=/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-c5-rl-rep48m20-a01/metrics/budget_plan.json"
+      ]
+    },
+    {
+      "name": "budget-detail",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.plan_budget",
+        "--plan=/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-c5-rl-rep48m20-a01/metrics/budget_plan.json"
+      ]
+    },
+    {
+      "name": "flops",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.check_flops",
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "rl",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.chat_rl",
+        "--source=sft",
+        "--model-tag=20261210-achkrou-c5-rep48-a01",
+        "--model-step=768",
+        "--output-tag=20261210-achkrou-c5-rl-rep48m20-a01",
+        "--math-tokens=20000000",
+        "--code-tokens=0",
+        "--save-every=100",
+        "--run=20261210-achkrou-c5-rl-rep48m20-a01-rl",
+        "--device-type=cuda"
+      ]
+    },
+    {
+      "name": "official-evaluation",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.rl_campaign",
+        "evaluate",
+        "--run-dir=/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-c5-rl-rep48m20-a01",
+        "--arm=m20",
+        "--spec=configs/studies/20261210-achkrou-c5-rl-v1.json"
+      ]
+    },
+    {
+      "name": "tool-metrics",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.rl_campaign",
+        "metrics",
+        "--run-dir=/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-c5-rl-rep48m20-a01",
+        "--prefix=final"
+      ]
+    }
+  ],
+  "commit": "c2be1a759cd1295eaaf0b85a958910ad3ac5856c",
+  "started_at": "2026-12-10T23:14:39+00:00",
+  "status": "executed",
+  "python": "3.10.21 (main, Sep 29 2026, 14:59:52) [Clang 22.1.3 ]",
+  "executable": "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+  "platform": "Linux-5.14.0-427.42.1.el9_4.x86_64-x86_64-with-glibc2.34",
+  "host": "kl012",
+  "nproc": 1,
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "WANDB_MODE": "online",
+    "WANDB_RUN_GROUP": "20261210-achkrou-c5-rl-rep48m20-a01",
+    "WANDB_DIR": "/home/achkrou/cs433-llm/telemetry/20261210-achkrou-c5-rl-rep48m20-a01",
+    "SLURM_JOB_ID": "5270728",
+    "SLURM_JOB_NODELIST": "kl012",
+    "SLURM_JOB_ACCOUNT": "cs-433",
+    "SLURM_JOB_PARTITION": "l40s",
+    "SLURM_CPUS_PER_TASK": "8",
+    "SLURM_JOB_QOS": "academic",
+    "PYTHONUNBUFFERED": "1",
+    "HF_HOME": "/scratch/achkrou/cs433-llm/cache/huggingface",
+    "UV_CACHE_DIR": "/scratch/achkrou/cs433-llm/cache/uv",
+    "UV_PROJECT_ENVIRONMENT": "/home/achkrou/CS433-project-build-your-own-llm/.venv",
+    "KUMA_HOME_ROOT": "/home/achkrou/cs433-llm",
+    "KUMA_RUN_ROOT": "/scratch/achkrou/cs433-llm",
+    "KUMA_ARCHIVE_ROOT": "/scratch/achkrou/cs433-llm/archives",
+    "KUMA_ARCHIVE_POLICY": "scratch",
+    "KUMA_QUOTA_SNAPSHOT": "/home/achkrou/cs433-llm/storage/home-quota.json",
+    "TORCHINDUCTOR_CACHE_DIR": "/scratch/achkrou/cs433-llm/cache/torchinductor",
+    "TRITON_CACHE_DIR": "/scratch/achkrou/cs433-llm/cache/triton",
+    "CUDA_CACHE_PATH": "/scratch/achkrou/cs433-llm/cache/cuda",
+    "XDG_CACHE_HOME": "/scratch/achkrou/cs433-llm/cache/xdg",
+    "WANDB_CACHE_DIR": "/scratch/achkrou/cs433-llm/cache/wandb",
+    "WANDB_DATA_DIR": "/scratch/achkrou/cs433-llm/cache/wandb-data",
+    "TMPDIR": "/scratch/achkrou/cs433-llm/tmp",
+    "UV_LINK_MODE": "copy"
+  },
+  "base_dir": "/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-c5-rl-rep48m20-a01/base",
+  "stages": [
+    {
+      "name": "admission",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.rl_campaign",
+        "admit",
+        "--run-dir=/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-c5-rl-rep48m20-a01",
+        "--arm=m20",
+        "--spec=configs/studies/20261210-achkrou-c5-rl-v1.json"
+      ],
+      "started_at": "2026-12-10T23:15:07+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-10T23:15:18+00:00",
+      "seconds": 10.503247031010687
+    },
+    {
+      "name": "budget",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.experiment_budget",
+        "--plan=/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-c5-rl-rep48m20-a01/metrics/budget_plan.json"
+      ],
+      "started_at": "2026-12-10T23:15:18+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-10T23:15:22+00:00",
+      "seconds": 3.704206635709852
+    },
+    {
+      "name": "budget-detail",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.plan_budget",
+        "--plan=/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-c5-rl-rep48m20-a01/metrics/budget_plan.json"
+      ],
+      "started_at": "2026-12-10T23:15:22+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-10T23:15:25+00:00",
+      "seconds": 3.5732571110129356
+    },
+    {
+      "name": "flops",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.check_flops",
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ],
+      "started_at": "2026-12-10T23:15:25+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-10T23:15:42+00:00",
+      "seconds": 16.42667958000675
+    },
+    {
+      "name": "rl",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.chat_rl",
+        "--source=sft",
+        "--model-tag=20261210-achkrou-c5-rep48-a01",
+        "--model-step=768",
+        "--output-tag=20261210-achkrou-c5-rl-rep48m20-a01",
+        "--math-tokens=20000000",
+        "--code-tokens=0",
+        "--save-every=100",
+        "--run=20261210-achkrou-c5-rl-rep48m20-a01-rl",
+        "--device-type=cuda"
+      ],
+      "started_at": "2026-12-10T23:15:42+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-10T23:41:01+00:00",
+      "seconds": 1519.336581272073
+    },
+    {
+      "name": "official-evaluation",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.rl_campaign",
+        "evaluate",
+        "--run-dir=/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-c5-rl-rep48m20-a01",
+        "--arm=m20",
+        "--spec=configs/studies/20261210-achkrou-c5-rl-v1.json"
+      ],
+      "started_at": "2026-12-10T23:41:01+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-10T23:42:23+00:00",
+      "seconds": 82.33388377632946
+    },
+    {
+      "name": "tool-metrics",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.rl_campaign",
+        "metrics",
+        "--run-dir=/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-c5-rl-rep48m20-a01",
+        "--prefix=final"
+      ],
+      "started_at": "2026-12-10T23:42:23+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-10T23:42:23+00:00",
+      "seconds": 0.18444024911150336
+    }
+  ],
+  "finished_at": "2026-12-10T23:42:25+00:00"
+}

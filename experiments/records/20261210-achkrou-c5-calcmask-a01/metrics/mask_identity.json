@@ -1,0 +1,28 @@
+{
+  "control_generator_sha256": "5f0c48b3f4ea4909c6d4e637d77d77758aae7537aa48c268dea0d70b8ecbcb4d",
+  "control_supervised_targets": 764404,
+  "fixed_batch_loss": {
+    "control": 10.927650451660156,
+    "mask_off": 10.927650451660156,
+    "mask_on_w1": 10.925704002380371,
+    "mask_on_w4": 11.476855278015137,
+    "masked_in_row": 38,
+    "row_has_call": true,
+    "rows": [
+      [
+        30,
+        18
+      ],
+      [
+        2,
+        6
+      ]
+    ]
+  },
+  "mask_off_bit_identical": true,
+  "mask_on_inputs_identical": true,
+  "mask_on_removed_share": 0.002332536198136064,
+  "mask_on_removed_targets": 1783,
+  "microbatches": 32,
+  "status": "awaiting independent scientific review"
+}

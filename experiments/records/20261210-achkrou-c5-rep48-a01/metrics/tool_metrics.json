@@ -1,0 +1,631 @@
+{
+  "families": {
+    "code": 0.3834615384615384,
+    "math": 0.28756802721088437
+  },
+  "final_score": 0.3355147828362114,
+  "limits": "Calculator calls are <|python_start|> tokens in the raw greedy completions of the unmodified official solver; correctness is the official decision.",
+  "mbpp_train_copy": {
+    "exact_copies": 0,
+    "limits": "Lexical similarity only; a near copy can be a legitimately similar program.",
+    "n": 91,
+    "near_copies": 0,
+    "near_copies_correct": 0,
+    "rows": [
+      {
+        "best_jaccard": 0.6429,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/339"
+      },
+      {
+        "best_jaccard": 0.5,
+        "correct": true,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/173"
+      },
+      {
+        "best_jaccard": 0.6087,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/127"
+      },
+      {
+        "best_jaccard": 0.6071,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/37"
+      },
+      {
+        "best_jaccard": 0.6154,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/265"
+      },
+      {
+        "best_jaccard": 0.6,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/298"
+      },
+      {
+        "best_jaccard": 0.5333,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/258"
+      },
+      {
+        "best_jaccard": 0.5789,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/499"
+      },
+      {
+        "best_jaccard": 0.6,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/197"
+      },
+      {
+        "best_jaccard": 0.4,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/479"
+      },
+      {
+        "best_jaccard": 0.6,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/75"
+      },
+      {
+        "best_jaccard": 0.5,
+        "correct": true,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/234"
+      },
+      {
+        "best_jaccard": 0.4828,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/356"
+      },
+      {
+        "best_jaccard": 0.5625,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/240"
+      },
+      {
+        "best_jaccard": 0.6,
+        "correct": true,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/426"
+      },
+      {
+        "best_jaccard": 0.5938,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/418"
+      },
+      {
+        "best_jaccard": 0.6538,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/456"
+      },
+      {
+        "best_jaccard": 0.6316,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/116"
+      },
+      {
+        "best_jaccard": 0.5,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/40"
+      },
+      {
+        "best_jaccard": 0.3,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/435"
+      },
+      {
+        "best_jaccard": 0.6364,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/70"
+      },
+      {
+        "best_jaccard": 0.625,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/72"
+      },
+      {
+        "best_jaccard": 0.4783,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/15"
+      },
+      {
+        "best_jaccard": 0.4,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/201"
+      },
+      {
+        "best_jaccard": 0.6552,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/135"
+      },
+      {
+        "best_jaccard": 0.6667,
+        "correct": true,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/66"
+      },
+      {
+        "best_jaccard": 0.56,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/381"
+      },
+      {
+        "best_jaccard": 0.4,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/16"
+      },
+      {
+        "best_jaccard": 0.619,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/470"
+      },
+      {
+        "best_jaccard": 0.7368,
+        "correct": true,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/41"
+      },
+      {
+        "best_jaccard": 0.5,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/330"
+      },
+      {
+        "best_jaccard": 0.4722,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/312"
+      },
+      {
+        "best_jaccard": 0.4286,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/410"
+      },
+      {
+        "best_jaccard": 0.5185,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/222"
+      },
+      {
+        "best_jaccard": 0.56,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/496"
+      },
+      {
+        "best_jaccard": 0.4333,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/476"
+      },
+      {
+        "best_jaccard": 0.5385,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/465"
+      },
+      {
+        "best_jaccard": 0.625,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/308"
+      },
+      {
+        "best_jaccard": 0.5882,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/273"
+      },
+      {
+        "best_jaccard": 0.6364,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/437"
+      },
+      {
+        "best_jaccard": 0.6538,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/484"
+      },
+      {
+        "best_jaccard": 0.8333,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/101"
+      },
+      {
+        "best_jaccard": 0.5517,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/270"
+      },
+      {
+        "best_jaccard": 0.6522,
+        "correct": true,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/253"
+      },
+      {
+        "best_jaccard": 0.44,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/98"
+      },
+      {
+        "best_jaccard": 0.6923,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/422"
+      },
+      {
+        "best_jaccard": 0.3571,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/414"
+      },
+      {
+        "best_jaccard": 0.6061,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/366"
+      },
+      {
+        "best_jaccard": 0.5758,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/49"
+      },
+      {
+        "best_jaccard": 0.5938,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/62"
+      },
+      {
+        "best_jaccard": 0.5294,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/257"
+      },
+      {
+        "best_jaccard": 0.5769,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/490"
+      },
+      {
+        "best_jaccard": 0.6087,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/131"
+      },
+      {
+        "best_jaccard": 0.5806,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/251"
+      },
+      {
+        "best_jaccard": 0.4,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/436"
+      },
+      {
+        "best_jaccard": 0.6774,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/345"
+      },
+      {
+        "best_jaccard": 0.5758,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/154"
+      },
+      {
+        "best_jaccard": 0.5517,
+        "correct": true,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/58"
+      },
+      {
+        "best_jaccard": 0.4783,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/375"
+      },
+      {
+        "best_jaccard": 0.5833,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/166"
+      },
+      {
+        "best_jaccard": 0.2687,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/372"
+      },
+      {
+        "best_jaccard": 0.4118,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/281"
+      },
+      {
+        "best_jaccard": 0.75,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/162"
+      },
+      {
+        "best_jaccard": 0.625,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/333"
+      },
+      {
+        "best_jaccard": 0.6667,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/310"
+      },
+      {
+        "best_jaccard": 0.5769,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/495"
+      },
+      {
+        "best_jaccard": 0.5862,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/439"
+      },
+      {
+        "best_jaccard": 0.48,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/87"
+      },
+      {
+        "best_jaccard": 0.7391,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/453"
+      },
+      {
+        "best_jaccard": 0.4,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/378"
+      },
+      {
+        "best_jaccard": 0.4,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/242"
+      },
+      {
+        "best_jaccard": 0.5,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/241"
+      },
+      {
+        "best_jaccard": 0.5714,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/93"
+      },
+      {
+        "best_jaccard": 0.339,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/459"
+      },
+      {
+        "best_jaccard": 0.6429,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/464"
+      },
+      {
+        "best_jaccard": 0.6333,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/472"
+      },
+      {
+        "best_jaccard": 0.7037,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/328"
+      },
+      {
+        "best_jaccard": 0.5833,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/405"
+      },
+      {
+        "best_jaccard": 0.5588,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/457"
+      },
+      {
+        "best_jaccard": 0.7037,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/446"
+      },
+      {
+        "best_jaccard": 0.6957,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/271"
+      },
+      {
+        "best_jaccard": 0.75,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/420"
+      },
+      {
+        "best_jaccard": 0.7273,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/262"
+      },
+      {
+        "best_jaccard": 0.6154,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/56"
+      },
+      {
+        "best_jaccard": 0.6667,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/133"
+      },
+      {
+        "best_jaccard": 0.6786,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/415"
+      },
+      {
+        "best_jaccard": 0.619,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/397"
+      },
+      {
+        "best_jaccard": 0.5294,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/474"
+      },
+      {
+        "best_jaccard": 0.5625,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/106"
+      },
+      {
+        "best_jaccard": 0.4722,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/57"
+      },
+      {
+        "best_jaccard": 0.6774,
+        "correct": false,
+        "exact_train_copy": false,
+        "id": "mbpp_easy/138"
+      }
+    ],
+    "threshold": 0.9,
+    "train_answers": 446
+  },
+  "outputs_sha256": "27cfb308bd9ba0386bb1c87c5a3a85b19b2648615b4b8f3e256082cdcd127828",
+  "raw_sha256": "639bf9d6ac8079f38b4629e38de06109af570e35332498fd8f45453b6a33de35",
+  "subsets": {
+    "code/mbpp_easy": {
+      "accuracy": 0.07692307692307693,
+      "n": 91
+    },
+    "code/python_math": {
+      "accuracy": 0.69,
+      "n": 200
+    },
+    "math/arithmetic": {
+      "accuracy": 0.235,
+      "n": 200
+    },
+    "math/gsm8k_easy": {
+      "accuracy": 0.3401360544217687,
+      "n": 147
+    }
+  },
+  "tools": {
+    "code/mbpp_easy": {
+      "correct": 7,
+      "correct_with_call": 0,
+      "mean_completion_tokens": 166.92307692307693,
+      "n": 91,
+      "outputs_with_call": 0,
+      "share_correct_with_call": null,
+      "token_limit_hits": 14,
+      "tool_calls": 0,
+      "unclosed_calls": 0
+    },
+    "code/python_math": {
+      "correct": 138,
+      "correct_with_call": 0,
+      "mean_completion_tokens": 135.65,
+      "n": 200,
+      "outputs_with_call": 0,
+      "share_correct_with_call": null,
+      "token_limit_hits": 1,
+      "tool_calls": 0,
+      "unclosed_calls": 0
+    },
+    "math/arithmetic": {
+      "correct": 47,
+      "correct_with_call": 0,
+      "mean_completion_tokens": 77.25,
+      "n": 200,
+      "outputs_with_call": 0,
+      "share_correct_with_call": null,
+      "token_limit_hits": 5,
+      "tool_calls": 0,
+      "unclosed_calls": 0
+    },
+    "math/gsm8k_easy": {
+      "correct": 50,
+      "correct_with_call": 0,
+      "mean_completion_tokens": 132.14285714285714,
+      "n": 147,
+      "outputs_with_call": 1,
+      "share_correct_with_call": 0.0,
+      "token_limit_hits": 4,
+      "tool_calls": 12,
+      "unclosed_calls": 0
+    }
+  }
+}

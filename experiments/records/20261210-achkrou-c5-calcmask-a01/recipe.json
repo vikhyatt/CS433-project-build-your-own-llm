@@ -1,0 +1,215 @@
+{
+ "version": 1,
+ "owner": "achkrou",
+ "track": "sft",
+ "hypothesis": "Campaign 5 Run 1: at the position after an arithmetic expression and ' = ', SFT teaches written digits ~1.5M times per pass (MetaMathQA, SmolTalk) against ~22.5k GSM8K calculator calls. Excluding those competing result digits from the loss (text unchanged) while weighting GSM8K calculator-call tokens 4x should make <|python_start|> the learned continuation at ' = ' and unlock calculator use on Arithmetic (>= 10/200 calls).",
+ "control": "amoussi's 20261210-pretraining-pt15-f1-a01 (36.2594%) and 20261210-pretraining-pt15-f1r-a01 (36.6155%): same parent, data, tokenizer, plan and chat_sft flags without the mask/weight",
+ "changes": [
+  "chat_sft flags added: --mask-inline-results=1 (nanochat/sft_inline_mask.py: loss mask on result numbers after 'arithmetic expression =' in metamathqa_full and smoltalk_full assistant text; '=' and the following space stay supervised; final answers, code and \\boxed never masked) and --tool-call-weight=4.0 (nanochat/sft_weights.py, from campaign 3).",
+  "Everything else identical to amoussi's PT15-F1 control recipe: parent 20261209-pretraining-pt10-f1-a01 step 5176 model+meta+optimizer (same tree hashes), data/sft tree 9ff7c530 and tokenizer a0ad5a34 (same sources), mixture gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1, 768 steps, batch 512 / device 32, LRs 0.3/0.008/0.02, init 0.8, warmup 0, warmdown 0.5, final 0, optimizer loaded, save-every -1. --run is a real W&B name (online W&B is mandatory) instead of amoussi's 'dummy'; it does not affect training.",
+  "Training text, token ids, packing and data fingerprints are unchanged; FLOPs equal the control SFT (2.4116e18 cumulative). Declared deviation: the team's six guard tests that pin chat_sft.py fail because chat_sft.py carries the two optional flags (default paths unchanged, proven by the in-job identity stage).",
+  "In-job gates before SFT: packing screen + pinned-proof admission with the declared flags and parent override, full-pass mask audit (fails on any masked final answer, non-numeric token or GSM8K token), and a bit-identity check (mask off == control generator; mask on only removes digit targets)."
+ ],
+ "selection_rule": "Final SFT step 768 only. All 638 official validation problems with default settings. Preregistered: Arithmetic calculator calls A >= 10/200 -> math-only RL 2e7 next; A < 10 -> mask track concluded, repetition fallback. Compare with 36.26/36.62 (control), 39.06 (campaign-4 RL mean), 32.154762 (original control); differences under ~1.5 points are noise.",
+ "inputs": [
+  {
+   "source": "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-f1-a01/base/base_checkpoints/20261209-pretraining-pt10-f1-a01/model_005176.pt",
+   "destination": "base_checkpoints/20261209-pretraining-pt10-f1-a01/model_005176.pt",
+   "sha256": "0b662a953dfd100c97cae39b52c0c5d3be86ea892bc7fe7179eff5c2fb6b9014",
+   "producer_run": "20261209-pretraining-pt10-f1-a01",
+   "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-f1-a01"
+  },
+  {
+   "source": "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-f1-a01/base/base_checkpoints/20261209-pretraining-pt10-f1-a01/meta_005176.json",
+   "destination": "base_checkpoints/20261209-pretraining-pt10-f1-a01/meta_005176.json",
+   "sha256": "00c71803ddeedf2e7c5549504e020c0748d1adae1e3d640bca1ab28947b09a33",
+   "producer_run": "20261209-pretraining-pt10-f1-a01",
+   "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-f1-a01"
+  },
+  {
+   "source": "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-f1-a01/base/base_checkpoints/20261209-pretraining-pt10-f1-a01/optim_005176_rank0.pt",
+   "destination": "base_checkpoints/20261209-pretraining-pt10-f1-a01/optim_005176_rank0.pt",
+   "sha256": "196b8445c8326480f5abe7f06a0095fab9ee40626fc382c15a1f876eba0bd65a",
+   "producer_run": "20261209-pretraining-pt10-f1-a01",
+   "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-f1-a01"
+  },
+  {
+   "source": "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01/base/data/sft",
+   "destination": "data/sft",
+   "sha256": "9ff7c53013dbca61a2070ed917f2cc96b8b6057613efc12bad8a63ff4322fd48",
+   "producer_run": "20261209-pretraining-pt08-r0-a01",
+   "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01"
+  },
+  {
+   "source": "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-f1-a01/base/tokenizer",
+   "destination": "tokenizer",
+   "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+   "producer_run": "20261209-pretraining-pt10-f1-a01",
+   "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-f1-a01"
+  }
+ ],
+ "stages": [
+  {
+   "name": "budget",
+   "module": "scripts.experiment_budget",
+   "args": [
+    "--plan=configs/plans/20261207-control768.json"
+   ],
+   "distributed": false
+  },
+  {
+   "name": "budget-detail",
+   "module": "scripts.plan_budget",
+   "args": [
+    "--plan=configs/plans/20261207-control768.json"
+   ],
+   "distributed": false
+  },
+  {
+   "name": "flops",
+   "module": "scripts.check_flops",
+   "args": [
+    "--depth=12",
+    "--aspect-ratio=64",
+    "--head-dim=128",
+    "--max-seq-len=1024",
+    "--window-pattern=L"
+   ],
+   "distributed": false
+  },
+  {
+   "name": "packing-screen",
+   "module": "scripts.sft_mixture_screen",
+   "args": [
+    "screen",
+    "--run-dir={run_dir}",
+    "--candidates=configs/studies/20261210-achkrou-calcmask-screen.json",
+    "--workers=1"
+   ],
+   "distributed": false
+  },
+  {
+   "name": "packing-admission",
+   "module": "scripts.sft_mixture_screen",
+   "args": [
+    "admit",
+    "--run-dir={run_dir}",
+    "--proof={run_dir}/metrics/screen/control.json",
+    "--mixture=gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1",
+    "--steps=768",
+    "--sft-extra=mask-inline-results=1",
+    "--sft-extra=tool-call-weight=4.0",
+    "--fixed-override=model-tag=20261209-pretraining-pt10-f1-a01",
+    "--fixed-override=model-step=5176",
+    "--fixed-override=save-every=-1"
+   ],
+   "distributed": false
+  },
+  {
+   "name": "mask-audit",
+   "module": "scripts.calcmask_campaign",
+   "args": [
+    "audit",
+    "--run-dir={run_dir}",
+    "--workers=8"
+   ],
+   "distributed": false
+  },
+  {
+   "name": "mask-identity",
+   "module": "scripts.calcmask_campaign",
+   "args": [
+    "identity",
+    "--run-dir={run_dir}",
+    "--microbatches=32"
+   ],
+   "distributed": false
+  },
+  {
+   "name": "sft",
+   "module": "scripts.chat_sft",
+   "args": [
+    "--source=base",
+    "--model-tag=20261209-pretraining-pt10-f1-a01",
+    "--model-step=5176",
+    "--output-tag={run_id}",
+    "--load-optimizer=1",
+    "--mixture=gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1",
+    "--num-iterations=768",
+    "--max-seq-len=1024",
+    "--batch-size=512",
+    "--device-batch-size=32",
+    "--embedding-lr=0.3",
+    "--unembedding-lr=0.008",
+    "--matrix-lr=0.02",
+    "--init-lr-frac=0.8",
+    "--warmup-ratio=0.0",
+    "--warmdown-ratio=0.5",
+    "--final-lr-frac=0.0",
+    "--eval-every=200",
+    "--eval-tokens=5242880",
+    "--val-every=0",
+    "--val-max-problems=400",
+    "--val-suite=data/val",
+    "--save-every=-1",
+    "--device-type=cuda",
+    "--run={run_id}-sft",
+    "--mask-inline-results=1",
+    "--tool-call-weight=4.0"
+   ],
+   "distributed": true
+  },
+  {
+   "name": "evaluate",
+   "module": "scripts.evaluate",
+   "args": [
+    "--model=sft:{run_id}",
+    "--suite=data/val",
+    "--families=math,code",
+    "--max-problems=-1",
+    "--batch-size=256",
+    "--data-flops=0",
+    "--device-type=cuda",
+    "--output={run_dir}/metrics/final.json",
+    "--save-outputs={run_dir}/metrics/final_outputs.jsonl"
+   ],
+   "distributed": false
+  },
+  {
+   "name": "raw-capture",
+   "module": "scripts.capture_eval",
+   "args": [
+    "--model=sft:{run_id}",
+    "--stem={run_dir}/metrics/capture",
+    "--reference={run_dir}/metrics/final_outputs.jsonl"
+   ],
+   "distributed": false
+  },
+  {
+   "name": "tool-metrics",
+   "module": "scripts.calcmask_campaign",
+   "args": [
+    "metrics",
+    "--run-dir={run_dir}",
+    "--prefix=capture"
+   ],
+   "distributed": false
+  },
+  {
+   "name": "execution-audit",
+   "module": "scripts.sft_mixture_screen",
+   "args": [
+    "check",
+    "--run-dir={run_dir}",
+    "--mixture=gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1",
+    "--steps=768",
+    "--sft-extra=mask-inline-results=1",
+    "--sft-extra=tool-call-weight=4.0",
+    "--fixed-override=model-tag=20261209-pretraining-pt10-f1-a01",
+    "--fixed-override=model-step=5176",
+    "--fixed-override=save-every=-1"
+   ],
+   "distributed": false
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+  "coverage": {
+    "gsm8k_full": {
+      "first_repeat": {
+        "step": 4,
+        "unique_rows_so_far": 69
+      },
+      "limit": 4,
+      "max_presentations": 4,
+      "presentations": 19309,
+      "repeated_presentations": 12295,
+      "unique_rows": 7014
+    },
+    "magicoder_full": {
+      "first_repeat": null,
+      "limit": 1,
+      "max_presentations": 1,
+      "presentations": 25940,
+      "repeated_presentations": 0,
+      "unique_rows": 25940
+    },
+    "mbpp_full": {
+      "first_repeat": {
+        "step": 12,
+        "unique_rows_so_far": 41
+      },
+      "limit": 8,
+      "max_presentations": 8,
+      "presentations": 2460,
+      "repeated_presentations": 2014,
+      "unique_rows": 446
+    },
+    "metamathqa_full": {
+      "first_repeat": null,
+      "limit": 1,
+      "max_presentations": 1,
+      "presentations": 159295,
+      "repeated_presentations": 0,
+      "unique_rows": 159295
+    },
+    "smoltalk_full": {
+      "first_repeat": null,
+      "limit": 1,
+      "max_presentations": 1,
+      "presentations": 314278,
+      "repeated_presentations": 0,
+      "unique_rows": 314278
+    },
+    "tinygsm_full": {
+      "first_repeat": null,
+      "limit": 1,
+      "max_presentations": 1,
+      "presentations": 463982,
+      "repeated_presentations": 0,
+      "unique_rows": 463982
+    }
+  },
+  "declared_limits": {
+    "gsm8k_full": 4,
+    "magicoder_full": 1,
+    "mbpp_full": 8,
+    "metamathqa_full": 1,
+    "smoltalk_full": 1,
+    "tinygsm_full": 1
+  },
+  "expected_cumulative_flops": 2411606962002198528,
+  "limits_note": "Declared deviation from the team's 2-copy cap; presentations measured by deterministic CPU replay of the exact unchanged loader/inputs. Not an independent GPU scientific review.",
+  "parent": "20261209-pretraining-pt10-f1-a01",
+  "parent_step": 5176,
+  "review_status": "awaiting independent scientific review",
+  "selected_checkpoint_sha256": "b7a546426fe756bce3ce8a72a4f2c3ecd05416437ed895340d1354644ca0ffbe",
+  "steps": 768
+}
