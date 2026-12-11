@@ -1,0 +1,44 @@
+{
+  "models": {
+    "final": {
+      "counts": {
+        "n": 91,
+        "correct": 10,
+        "syntax_valid": 90,
+        "required_function": 89
+      },
+      "examples": [],
+      "output_symptoms": {
+        "math/arithmetic": {
+          "n": 200,
+          "correct": 59,
+          "total_tokens": 16397,
+          "no_extracted_number": 0,
+          "repetition_heuristic": 0
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "correct": 62,
+          "total_tokens": 24444,
+          "no_extracted_number": 0,
+          "repetition_heuristic": 0
+        },
+        "code/python_math": {
+          "n": 200,
+          "correct": 126,
+          "total_tokens": 37603,
+          "repetition_heuristic": 0
+        },
+        "code/mbpp_easy": {
+          "n": 91,
+          "correct": 10,
+          "total_tokens": 14152,
+          "repetition_heuristic": 1
+        }
+      },
+      "output_sha256": "699cb38831adfa0770ae94c4e72321be21dfbc825bb509f652062845216dea6b"
+    }
+  },
+  "source_sha256": "abeef38e597e27e4f51a42737f56f33ec8344320feba7c2849cf798a625d94b7",
+  "limits": "Conservative static flags, not a runtime proof of passing visible tests or a causal explanation for the historical reward jump. Argument-use analysis does not resolve closures/helpers. Repetition heuristic is not a gold error taxonomy. Total tokens include prompts, not completion length. No generated programs executed or training data modified."
+}

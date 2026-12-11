@@ -62,4 +62,31 @@ rules; no calculator-in-pretraining arm.
 
 ## Results
 
-(Filled in after each run.)
+### GPU job 1: `20261211-achkrou-c7-rl-pt16d-a01` (job 5271763, commit `527a93c`), [review](../records/20261211-achkrou-c7-rl-pt16d-a01/review.md)
+
+| Checkpoint | Job | Arith /200 | GSM8K /147 | PyMath /200 | MBPP /91 | Final | Calc. calls (A/G/P/M) | C_total |
+|---|---:|---:|---:|---:|---:|---:|---|---:|
+| PT16-D base 6480 (amoussi) | 5259861 | — | — | — | — | not scored | — | 2.6291e18 (87.64%) |
+| PT16-D control SFT768 (amoussi) | 5259861 | 39 | 61 | 140 | 11 | 35.77 | — | 2.9407e18 (98.02%) |
+| **RL m20 on PT16-D (`20261211-achkrou-c7-rl-pt16d-a01`)** | 5271763 | **59** | **62** | **126** | **10** | **36.42** | 0/5/0/0 | 2.9615e18 (98.72%) |
+| PT10-F1 control SFT f1 / f1r (amoussi) | — | 49 / 56 | 48 / 52 | 145 / 142 | 14 / 11 | 36.26 / 36.62 | 0/5/0/0 (f1) | 2.4116e18 (80.39%) |
+| RL m20 / m20r on PT10-F1 (campaign 4) | 5266733 / 5267192 | 51 / 50 | 56 / 59 | 154 / 152 | 14 / 14 | 38.99 / 39.13 | — | 2.4326e18 (81.09%) |
+
+RL checkpoint step 419, SHA256 `44c4ce5c…2a66683e`, backup `~/cs433-llm/backups/20261211-achkrou-c7-rl-pt16d-a01/`
+(18/18 OK). Ledger `base_train`, `sft`, `rl`, C_total 2.9615e18 ≤ 3.0e18.
+
+**Outcome: the hypothesis is not supported.** 36.42% is +0.65 over its parent and −2.64 below the campaign-4 mean
+39.06 (outside the ~1.5 band). RL raised Arithmetic (+20, as on PT10-F1) but Python Math fell 14 problems and GSM8K
+barely moved; on PT10-F1 the same RL raised Python Math by ~9.5. Spending the remaining ~18% of B on pretraining
+(amoussi's PT16-D) gave a base whose control SFT is not better (35.77 vs 36.44 mean) and whose RL response is weaker.
+
+### Section 7 decision (written before stopping)
+
+No remaining arm qualifies: the replicate requires beating 39.06; a second SFT start requires a large gain; the
+calculator-in-pretraining arm is forbidden (section 2); and "if the main run did not help … do not launch a different
+pretraining mixture without new evidence". **Campaign closed after 1 of 8 GPU jobs.** Best checkpoint overall stays
+campaign-4 m20r (39.13%).
+
+Limitations: one RL run on PT16-D and one SFT run (amoussi's); SFT run-to-run spread on PT10-F1 was 0.36 points and
+amoussi reports ~3 points elsewhere, so a single SFT start cannot rule out an unlucky PT16-D SFT. Awaiting independent
+scientific review.

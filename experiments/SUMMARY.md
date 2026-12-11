@@ -977,3 +977,19 @@ unlock the calculator on Arithmetic; calls appeared only in GSM8K-format answers
 the 2-copy cap. No result beats campaign-4 m20 (39.06% mean); reference unchanged; awaiting independent scientific
 review.
 
+## achkrou campaign 7: math RL on the full-budget F1 base (PT16-D), 2026-12-11
+
+[Study](studies/fullbudget_pt10f1_20261211.md); branch `pt/pt10f1-fullbudget-achkrou` (local). amoussi's PT16-D
+(F1 data, 6480 steps, CodeParrot at F1's absolute tokens; control SFT768 35.7711%, 98.02% of B) reused instead of
+duplicated. Counts Arith/GSM8K/PyMath/MBPP:
+
+| Checkpoint | Job | Arith /200 | GSM8K /147 | PyMath /200 | MBPP /91 | Final | Calc. calls (A/G/P/M) | C_total |
+|---|---:|---:|---:|---:|---:|---:|---|---:|
+| PT16-D base 6480 (amoussi) | 5259861 | — | — | — | — | not scored | — | 2.6291e18 (87.64%) |
+| PT16-D control SFT768 (amoussi) | 5259861 | 39 | 61 | 140 | 11 | 35.77 | — | 2.9407e18 (98.02%) |
+| **RL m20 on PT16-D (`20261211-achkrou-c7-rl-pt16d-a01`)** | 5271763 | **59** | **62** | **126** | **10** | **36.42** | 0/5/0/0 | 2.9615e18 (98.72%) |
+| PT10-F1 control SFT f1 / f1r (amoussi) | — | 49 / 56 | 48 / 52 | 145 / 142 | 14 / 11 | 36.26 / 36.62 | 0/5/0/0 (f1) | 2.4116e18 (80.39%) |
+| RL m20 / m20r on PT10-F1 (campaign 4) | 5266733 / 5267192 | 51 / 50 | 56 / 59 | 154 / 152 | 14 / 14 | 38.99 / 39.13 | — | 2.4326e18 (81.09%) |
+
+Math-only RL 2e7 added +0.65 on this base (vs +2.80 on PT10-F1): Arithmetic +20, Python Math −14. No result beats
+campaign-4 m20 (39.06% mean); reference unchanged; awaiting independent scientific review.

@@ -1,0 +1,7 @@
+{
+  "count": 638,
+  "reference_available": false,
+  "output_drift_ids": null,
+  "correctness_flip_ids": null,
+  "limits": "Same checkpoint/settings replay when reference supplied; original scores remain authoritative. Without reference this is a new diagnostic measurement, not an alignment check. Raw traces characterize this generation only."
+}

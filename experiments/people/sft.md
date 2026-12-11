@@ -729,6 +729,23 @@ Parent amoussi's PT10-F1 step 5176, control SFT recipe (amoussi's runs 36.26 / 3
 - No lineage beat 39.06%; Run 4 skipped; the best checkpoint stays campaign-4 m20r (39.13%).
 - All awaiting independent scientific review.
 
+### Campaign 7: full-budget pretraining → control SFT → math RL (2026-12-11)
+
+Branch `pt/pt10f1-fullbudget-achkrou` (local); [study](../studies/fullbudget_pt10f1_20261211.md). The survey found
+amoussi's PT16-D (full-budget F1, job 5259861), so no pretraining was launched; one GPU job ran math-only RL 2e7 on
+its control SFT768.
+
+| Checkpoint | Job | Arith /200 | GSM8K /147 | PyMath /200 | MBPP /91 | Final | Calc. calls (A/G/P/M) | C_total |
+|---|---:|---:|---:|---:|---:|---:|---|---:|
+| PT16-D base 6480 (amoussi) | 5259861 | — | — | — | — | not scored | — | 2.6291e18 (87.64%) |
+| PT16-D control SFT768 (amoussi) | 5259861 | 39 | 61 | 140 | 11 | 35.77 | — | 2.9407e18 (98.02%) |
+| **RL m20 on PT16-D (`20261211-achkrou-c7-rl-pt16d-a01`)** | 5271763 | **59** | **62** | **126** | **10** | **36.42** | 0/5/0/0 | 2.9615e18 (98.72%) |
+| PT10-F1 control SFT f1 / f1r (amoussi) | — | 49 / 56 | 48 / 52 | 145 / 142 | 14 / 11 | 36.26 / 36.62 | 0/5/0/0 (f1) | 2.4116e18 (80.39%) |
+| RL m20 / m20r on PT10-F1 (campaign 4) | 5266733 / 5267192 | 51 / 50 | 56 / 59 | 154 / 152 | 14 / 14 | 38.99 / 39.13 | — | 2.4326e18 (81.09%) |
+
+- Not a new best: 36.42 vs 39.06 (campaign-4 mean). Calculator in pretraining: forbidden (handout §7 rule 2;
+  `prepare_data` catalog check). Campaign closed after 1 of 8 GPU jobs; awaiting independent scientific review.
+
 ### Campaigns 1–4 at a glance (achkrou, 2026-12-09 → 2026-12-10)
 
 - **Campaigns 1–2, mixture tuning (era B, 768-step SFT of webmathcode-01 step 5176).** Every run, mixture,
