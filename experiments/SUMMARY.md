@@ -993,3 +993,7 @@ duplicated. Counts Arith/GSM8K/PyMath/MBPP:
 
 Math-only RL 2e7 added +0.65 on this base (vs +2.80 on PT10-F1): Arithmetic +20, Python Math −14. No result beats
 campaign-4 m20 (39.06% mean); reference unchanged; awaiting independent scientific review.
+
+## achkrou campaign 8: report material and reproducibility, 2026-12-11
+
+Branch `docs/report-achkrou`. Documentation only; no new candidate. [Report material](report/README.md): methodology, analysis (paired bootstrap 10k seed 0, error taxonomy, RL collapse, MBPP shortcut, decontamination), compute tables, figures, limitations, outline. Reproduction runner `runs/experiment.sh` (amoussi's, extended), `scripts/verify_runner.py` (40/40), [`REPRODUCE.md`](../REPRODUCE.md), and Kuma reproduction jobs recorded in [reproducibility](report/reproducibility.md) (tiny a01–a03 failed on configuration, a04 passed; full rerun job 5273567). The candidate is unchanged: campaign-4 m20r, 39.13%, 81.09% of B. Awaiting independent scientific review.

@@ -771,6 +771,17 @@ its control SFT768.
 - Not a new best: 36.42 vs 39.06 (campaign-4 mean). Calculator in pretraining: forbidden (handout §7 rule 2;
   `prepare_data` catalog check). Campaign closed after 1 of 8 GPU jobs; awaiting independent scientific review.
 
+### Campaign 8: documentation, report material and reproducibility (2026-12-11)
+
+Branch `docs/report-achkrou`, which consolidates campaigns 1–7 (records, recipes, docs and the campaign-3/5 code as the ablation-only entry point `scripts/chat_sft_ablation.py`; `scripts/chat_sft.py` stays the control). No experiment aimed at the score.
+
+- Report material: [`../report/README.md`](../report/README.md). Every number is produced by `scripts/report/*` from committed records, ledgers, outputs and manifests.
+- Noise: SE ≈ 1.75 per checkpoint. Paired bootstrap: PT10-F1 vs control SFT +4.10 [+0.63, +7.60]; RL m20r vs its start +2.87 [−0.04, +5.74]. Replicate SDs 0.88 (control SFT), 0.25 (PT10-F1 SFT), 0.10 (RL, same seed).
+- Decontamination re-check with the unchanged `scripts/decontaminate.py` on the exact SFT/RL training files: 0 flagged.
+- `chat_sft_ablation.py` with its features off: byte-identical to the control after removing the declared blocks, and identical loss and gradients on a fixed batch (`tests/test_chat_sft_ablation.py`).
+- Reproducibility: [`../report/reproducibility.md`](../report/reproducibility.md). GPU jobs: tiny a01 (clean-tree check), a02 (tokenizer needs 4 FineWeb shards unless `--smoke-test`) and a03 (SFT saves step N−1 with a single micro-step) failed on tiny-mode configuration. a04 passed end to end. Full rerun a01 (job 5273567).
+- Process slip: commit `13149f0` was made while `tests/test_kuma` failed (missing team log directive in `runs/kuma/reproduce.sbatch`). It was fixed in `14b769b`; later commits are gated on the test exit code.
+
 ### Campaigns 1–4 at a glance (achkrou, 2026-12-09 → 2026-12-10)
 
 - **Campaigns 1–2, mixture tuning (era B, 768-step SFT of webmathcode-01 step 5176).** Every run, mixture,
