@@ -151,8 +151,12 @@ Counts are out of 200 Arithmetic / 147 GSM8K / 200 Python Math / 91 MBPP.
    The manifests carry examples. For instance, mbpp_full rows matching `mbpp_easy/397` and `mbpp_easy/15` were
    removed.
 2. **Independent re-check.** The unchanged `scripts/decontaminate.py` was run on the exact six SFT `train.jsonl`
-   files and the RL problem file the candidate trained on. The input paths are recorded in `decontam.json`, and the
-   result is under `recheck` there.
+   files and the RL problem file the candidate trained on. Their manifest fingerprints equal the lineage manifests.
+   **Result: 0 flagged documents** out of 7,100 GSM8K, 446 MBPP, 679,132 TinyGSM, 233,209 MetaMathQA,
+   37,784 Magicoder and 459,707 SmolTalk SFT rows, and 7,098 RL problems. The log and inputs are in
+   `data/decontam_recheck/`, the summary in `decontam.json` under `recheck`. This is expected: the pipeline had
+   already removed the matches with the same rule. The pretraining sources were not re-scanned (about 8.4M documents);
+   their pipeline counts are in item 1.
 3. **Rule 2 (no benchmark data).** Every source registry in the lineage is a catalog registry. The check passes
    (`all_registries_in_catalog: true`). The validation pools (arithmetic, gsm8k_easy, mawps, python_math,
    mbpp_easy) are never a training source.

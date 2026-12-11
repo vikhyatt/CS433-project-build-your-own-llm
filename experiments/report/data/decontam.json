@@ -258,5 +258,31 @@
    "mbpp": 32
   }
  },
- "recheck": "not recorded"
+ "recheck": {
+  "tool": "scripts/decontaminate.py --suite data/val --jsonl <inputs> (n=13, n_short=8 defaults)",
+  "inputs": [
+   "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01/base/data/sft/gsm8k_full/train.jsonl",
+   "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01/base/data/sft/mbpp_full/train.jsonl",
+   "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01/base/data/sft/tinygsm_full/train.jsonl",
+   "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01/base/data/sft/metamathqa_full/train.jsonl",
+   "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01/base/data/sft/magicoder_full/train.jsonl",
+   "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01/base/data/sft/smoltalk_full/train.jsonl",
+   "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rlreadiness-01-diagnostic-a01/base/data/rl/gsm8k/train.jsonl"
+  ],
+  "log_tail": [
+   "Indexed 6,481 n-grams from 638 evaluation items in data/val",
+   "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01/base/data/sft/gsm8k_full/train.jsonl: 0 / 7,100 documents flagged (0.000%)",
+   "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01/base/data/sft/mbpp_full/train.jsonl: 0 / 446 documents flagged (0.000%)",
+   "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01/base/data/sft/tinygsm_full/train.jsonl: 0 / 679,132 documents flagged (0.000%)",
+   "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01/base/data/sft/metamathqa_full/train.jsonl: 0 / 233,209 documents flagged (0.000%)",
+   "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01/base/data/sft/magicoder_full/train.jsonl: 0 / 37,784 documents flagged (0.000%)",
+   "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01/base/data/sft/smoltalk_full/train.jsonl: 0 / 459,707 documents flagged (0.000%)",
+   "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rlreadiness-01-diagnostic-a01/base/data/rl/gsm8k/train.jsonl: 0 / 7,098 documents flagged (0.000%)",
+   "Wrote 0 flagged documents to /scratch/achkrou/cs433-llm/tmp/claude-273677/-home-achkrou-CS433-project-build-your-own-llm/9c63e279-e91f-41e3-a536-139f5143ece9/scratchpad/decon_flagged.jsonl"
+  ],
+  "flagged_pairs": 0,
+  "flagged_per_input": {},
+  "flagged_eval_subsets": {},
+  "examples": []
+ }
 }

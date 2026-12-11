@@ -1,5 +1,17 @@
 [
  {
+  "archive": "file:///home/achkrou/cs433-llm/archives/20261201-achkrou-sft-control-a01",
+  "archive_index_sha256": "cb758eecf9a89625ca5b52891c12ce711220dc494dcf940274e17df85e42f188",
+  "home_backup": "none",
+  "branches": [
+   "sft/coverage768-achkrou (pushed)",
+   "sft/mixture-optimization-achkrou (pushed)",
+   "sft/arith-tool-achkrou (local)",
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261201-achkrou-sft-control-a01",
   "campaign": "0 (early SFT, era A)",
   "commit": "d58d4ef",
@@ -14,9 +26,21 @@
   "final": null,
   "c_total": null,
   "step": null,
-  "sha256": "cb758eecf9a89625ca5b52891c12ce711220dc494dcf940274e17df85e42f188"
+  "sha256": "not recorded"
  },
  {
+  "archive": "file:///home/achkrou/cs433-llm/archives/20261202-achkrou-sft-balanced-a01",
+  "archive_index_sha256": "fa3c43791bf30453d67e09c745f0adc4c84a34e55ecaed53b37fed2f452cb868",
+  "home_backup": "none",
+  "branches": [
+   "sft/coverage768-achkrou (pushed)",
+   "sft/mixture-optimization-achkrou (pushed)",
+   "sft/arith-tool-achkrou (local)",
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261202-achkrou-sft-balanced-a01",
   "campaign": "0 (early SFT, era A)",
   "commit": "a12e1ae",
@@ -41,9 +65,21 @@
   "final": 7.034929356357927,
   "c_total": 1.0569037913889178e+18,
   "step": 85,
-  "sha256": "fa3c43791bf30453d67e09c745f0adc4c84a34e55ecaed53b37fed2f452cb868"
+  "sha256": "ac6bb8823669101827e6034726d0584ece4594d18eb2bdde52ef4ef695712ddb"
  },
  {
+  "archive": "file:///scratch/achkrou/cs433-llm/archives/20261202-achkrou-sft-code-a01",
+  "archive_index_sha256": "b0725d8253099c6281de26a7ddc4779757ce1ef7b7e8ecb60847e4efceb141ea",
+  "home_backup": "none",
+  "branches": [
+   "sft/coverage768-achkrou (pushed)",
+   "sft/mixture-optimization-achkrou (pushed)",
+   "sft/arith-tool-achkrou (local)",
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261202-achkrou-sft-code-a01",
   "campaign": "0 (early SFT, era A)",
   "commit": "7a19721",
@@ -68,9 +104,21 @@
   "final": 6.424515960230245,
   "c_total": 1.0569037913889178e+18,
   "step": 85,
-  "sha256": "b0725d8253099c6281de26a7ddc4779757ce1ef7b7e8ecb60847e4efceb141ea"
+  "sha256": "4e872c5479ce6e517b58b2c644ec057f1ec3931ec91ecbc0f7c89425fbfe0a49"
  },
  {
+  "archive": "file:///home/achkrou/cs433-llm/archives/20261202-achkrou-sft-control-a02",
+  "archive_index_sha256": "1a4a59964067cdd7483a575d182923f7be66ccf8cd9efa6f5e02b1e7e14ea671",
+  "home_backup": "none",
+  "branches": [
+   "sft/coverage768-achkrou (pushed)",
+   "sft/mixture-optimization-achkrou (pushed)",
+   "sft/arith-tool-achkrou (local)",
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261202-achkrou-sft-control-a02",
   "campaign": "0 (early SFT, era A)",
   "commit": "d58d4ef",
@@ -95,9 +143,21 @@
   "final": 6.850340136054422,
   "c_total": 1.0569037913889178e+18,
   "step": 85,
-  "sha256": "1a4a59964067cdd7483a575d182923f7be66ccf8cd9efa6f5e02b1e7e14ea671"
+  "sha256": "b86e0d2922bdb9d39f711dca76cd5a9c27080857819a754614cf314a2e2120ca"
  },
  {
+  "archive": "file:///home/achkrou/cs433-llm/archives/20261202-achkrou-sft-math-a01",
+  "archive_index_sha256": "3c25a2d76eb533c0fcf9dec0bef2d62106aa7f646a72d6f794c3df13045c0d8e",
+  "home_backup": "none",
+  "branches": [
+   "sft/coverage768-achkrou (pushed)",
+   "sft/mixture-optimization-achkrou (pushed)",
+   "sft/arith-tool-achkrou (local)",
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261202-achkrou-sft-math-a01",
   "campaign": "0 (early SFT, era A)",
   "commit": "274d075",
@@ -122,9 +182,21 @@
   "final": 10.250130821559392,
   "c_total": 1.0569037913889178e+18,
   "step": 85,
-  "sha256": "3c25a2d76eb533c0fcf9dec0bef2d62106aa7f646a72d6f794c3df13045c0d8e"
+  "sha256": "b8a7c76addaa3674f20ab58b2c99f9210f6af5fe4f84e5632da2c2332a71ecb4"
  },
  {
+  "archive": "file:///home/achkrou/cs433-llm/archives/20261203-achkrou-local-longer-a01",
+  "archive_index_sha256": "5a332ba7e1b195585239591562babd25c2e5ccf49bbf03939a54334ab2f59a22",
+  "home_backup": "none",
+  "branches": [
+   "sft/coverage768-achkrou (pushed)",
+   "sft/mixture-optimization-achkrou (pushed)",
+   "sft/arith-tool-achkrou (local)",
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261203-achkrou-local-longer-a01",
   "campaign": "0 (early SFT, era A)",
   "commit": "a512304",
@@ -139,9 +211,21 @@
   "final": null,
   "c_total": 1.032560517882839e+18,
   "step": 25,
-  "sha256": "5a332ba7e1b195585239591562babd25c2e5ccf49bbf03939a54334ab2f59a22"
+  "sha256": "73ad1aebd9eacdf84906dcdf76dd2f9a37799c84edcfd7727a2b2d26744a2904"
  },
  {
+  "archive": "file:///home/achkrou/cs433-llm/archives/20261203-achkrou-local-longer-a02",
+  "archive_index_sha256": "3d9e5813b752ed66015e9be7a4599e2a4b06612e3dde1722d8041c382e840cd7",
+  "home_backup": "none",
+  "branches": [
+   "sft/coverage768-achkrou (pushed)",
+   "sft/mixture-optimization-achkrou (pushed)",
+   "sft/arith-tool-achkrou (local)",
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261203-achkrou-local-longer-a02",
   "campaign": "0 (early SFT, era A)",
   "commit": "6f1f04d",
@@ -156,9 +240,21 @@
   "final": null,
   "c_total": 1.0629896097654374e+18,
   "step": 100,
-  "sha256": "3d9e5813b752ed66015e9be7a4599e2a4b06612e3dde1722d8041c382e840cd7"
+  "sha256": "55fc7db37949aa061eb79eb476624637bf26906a1f09f51be5c6ebe0cee7816e"
  },
  {
+  "archive": "file:///home/achkrou/cs433-llm/archives/20261203-achkrou-local-longer-compact-a01",
+  "archive_index_sha256": "74d6a0ca25be1a0e18f8d2f5fb0c38e5929cfb626d39e5bfec8cea269d32ffb7",
+  "home_backup": "none",
+  "branches": [
+   "sft/coverage768-achkrou (pushed)",
+   "sft/mixture-optimization-achkrou (pushed)",
+   "sft/arith-tool-achkrou (local)",
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261203-achkrou-local-longer-compact-a01",
   "campaign": "0 (early SFT, era A)",
   "commit": "98c35d1",
@@ -183,9 +279,21 @@
   "final": 8.114926739926739,
   "c_total": 1.0646124946658427e+18,
   "step": 104,
-  "sha256": "74d6a0ca25be1a0e18f8d2f5fb0c38e5929cfb626d39e5bfec8cea269d32ffb7"
+  "sha256": "11a45f5e07911c5c6d463d6bcdea0eea54de277cb47440e7f78f33cf896c68fe"
  },
  {
+  "archive": "not recorded",
+  "archive_index_sha256": "not recorded",
+  "home_backup": "none",
+  "branches": [
+   "sft/coverage768-achkrou (pushed)",
+   "sft/mixture-optimization-achkrou (pushed)",
+   "sft/arith-tool-achkrou (local)",
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261203-achkrou-local-mbpp-down-a01",
   "campaign": "0 (early SFT, era A)",
   "commit": "not recorded",
@@ -200,9 +308,21 @@
   "final": null,
   "c_total": null,
   "step": null,
-  "sha256": "e5f950e66f5ed26c67002323c2dbfa40c9b22ac1f92f7ed08469097775b8f5ea"
+  "sha256": "not recorded"
  },
  {
+  "archive": "file:///home/achkrou/cs433-llm/archives/20261203-achkrou-local-mbpp3-tinygsm3-a01",
+  "archive_index_sha256": "555707c472d7d664dde7850833418f9894af47866bb0386aea881f0d65f92d98",
+  "home_backup": "none",
+  "branches": [
+   "sft/coverage768-achkrou (pushed)",
+   "sft/mixture-optimization-achkrou (pushed)",
+   "sft/arith-tool-achkrou (local)",
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261203-achkrou-local-mbpp3-tinygsm3-a01",
   "campaign": "0 (early SFT, era A)",
   "commit": "347bb69",
@@ -227,9 +347,21 @@
   "final": 10.6847200418629,
   "c_total": 1.0569037913889178e+18,
   "step": 85,
-  "sha256": "555707c472d7d664dde7850833418f9894af47866bb0386aea881f0d65f92d98"
+  "sha256": "27de3ecbf05f7609ef395e8358ae0eccaf6e229f55d6044e9c56bd0795c91058"
  },
  {
+  "archive": "file:///home/achkrou/cs433-llm/archives/20261203-achkrou-local-mbpp3-tinygsm4-a01",
+  "archive_index_sha256": "81322d7a88febb0e0bc4cb907ed7b8260890fcdc093f2a1dadcab4e653e998de",
+  "home_backup": "none",
+  "branches": [
+   "sft/coverage768-achkrou (pushed)",
+   "sft/mixture-optimization-achkrou (pushed)",
+   "sft/arith-tool-achkrou (local)",
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261203-achkrou-local-mbpp3-tinygsm4-a01",
   "campaign": "0 (early SFT, era A)",
   "commit": "ca6fd95",
@@ -244,9 +376,21 @@
   "final": null,
   "c_total": null,
   "step": null,
-  "sha256": "81322d7a88febb0e0bc4cb907ed7b8260890fcdc093f2a1dadcab4e653e998de"
+  "sha256": "not recorded"
  },
  {
+  "archive": "file:///scratch/achkrou/cs433-llm/archives/20261203-achkrou-local-mbpp3-tinygsm4-a02",
+  "archive_index_sha256": "7e408827b3519698caad00ae343fd8afc8dd30dfa5d51b5eff577a6dd1cb4906",
+  "home_backup": "none",
+  "branches": [
+   "sft/coverage768-achkrou (pushed)",
+   "sft/mixture-optimization-achkrou (pushed)",
+   "sft/arith-tool-achkrou (local)",
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261203-achkrou-local-mbpp3-tinygsm4-a02",
   "campaign": "0 (early SFT, era A)",
   "commit": "ca6fd95",
@@ -271,9 +415,21 @@
   "final": 8.340201465201465,
   "c_total": 1.0569037913889178e+18,
   "step": 85,
-  "sha256": "7e408827b3519698caad00ae343fd8afc8dd30dfa5d51b5eff577a6dd1cb4906"
+  "sha256": "7d9eac06ce2e0095da071e4a68a4d9a1145fbf46a0e9b985095c8b5f58403e4f"
  },
  {
+  "archive": "file:///home/achkrou/cs433-llm/archives/20261203-achkrou-local-repeat-a01",
+  "archive_index_sha256": "29c90bccc40f8127fbb2d7993c771950d19de63055e0e2d5f46aec4876867597",
+  "home_backup": "none",
+  "branches": [
+   "sft/coverage768-achkrou (pushed)",
+   "sft/mixture-optimization-achkrou (pushed)",
+   "sft/arith-tool-achkrou (local)",
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261203-achkrou-local-repeat-a01",
   "campaign": "0 (early SFT, era A)",
   "commit": "a512304",
@@ -298,9 +454,21 @@
   "final": 9.864926739926737,
   "c_total": 1.0569037913889178e+18,
   "step": 85,
-  "sha256": "29c90bccc40f8127fbb2d7993c771950d19de63055e0e2d5f46aec4876867597"
+  "sha256": "8f5921de831c303d1e0ad7e878f3154a22499a646cb597860c55b7c7a524f9be"
  },
  {
+  "archive": "not recorded",
+  "archive_index_sha256": "not recorded",
+  "home_backup": "none",
+  "branches": [
+   "sft/coverage768-achkrou (pushed)",
+   "sft/mixture-optimization-achkrou (pushed)",
+   "sft/arith-tool-achkrou (local)",
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261203-achkrou-local-tinygsm-down-a01",
   "campaign": "0 (early SFT, era A)",
   "commit": "not recorded",
@@ -315,9 +483,21 @@
   "final": null,
   "c_total": null,
   "step": null,
-  "sha256": "c29af71478225456f831212519aa6711319173766fc4993e492322297aafd15f"
+  "sha256": "not recorded"
  },
  {
+  "archive": "file:///home/achkrou/cs433-llm/archives/20261203-achkrou-local-tinygsm-up-a01",
+  "archive_index_sha256": "8776757a4359ea09c952fb7a510d869159f4c9880875bd92c12a4f7ea7841d63",
+  "home_backup": "none",
+  "branches": [
+   "sft/coverage768-achkrou (pushed)",
+   "sft/mixture-optimization-achkrou (pushed)",
+   "sft/arith-tool-achkrou (local)",
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261203-achkrou-local-tinygsm-up-a01",
   "campaign": "0 (early SFT, era A)",
   "commit": "a512304",
@@ -342,9 +522,21 @@
   "final": 10.010334903192046,
   "c_total": 1.0569037913889178e+18,
   "step": 85,
-  "sha256": "8776757a4359ea09c952fb7a510d869159f4c9880875bd92c12a4f7ea7841d63"
+  "sha256": "a8dc49fe46696b991a1f34bf3b041a30b6b8812aed7cbbcc457c4f3718051afa"
  },
  {
+  "archive": "file:///home/achkrou/cs433-llm/archives/20261203-achkrou-sft-math-heavy-a01",
+  "archive_index_sha256": "4d34ba78b1707ae5a7620d49dcdcf5d5dc11ed02d75b5c32987cc9652293c706",
+  "home_backup": "none",
+  "branches": [
+   "sft/coverage768-achkrou (pushed)",
+   "sft/mixture-optimization-achkrou (pushed)",
+   "sft/arith-tool-achkrou (local)",
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261203-achkrou-sft-math-heavy-a01",
   "campaign": "0 (early SFT, era A)",
   "commit": "06e6b1b",
@@ -369,9 +561,21 @@
   "final": 6.784994767137624,
   "c_total": 1.0569037913889178e+18,
   "step": 85,
-  "sha256": "4d34ba78b1707ae5a7620d49dcdcf5d5dc11ed02d75b5c32987cc9652293c706"
+  "sha256": "cef1db51e8bd358e08401e7a656e9b8678fe6e3036d109dd45eb31e67b427e7b"
  },
  {
+  "archive": "file:///scratch/achkrou/cs433-llm/archives/20261209-achkrou-coverage768-lr10-a02",
+  "archive_index_sha256": "bd028575e4f53a7194687ee136b49af9466309f4417ed11bf160b81c7d5b5e3f",
+  "home_backup": "none",
+  "branches": [
+   "sft/coverage768-achkrou (pushed)",
+   "sft/mixture-optimization-achkrou (pushed)",
+   "sft/arith-tool-achkrou (local)",
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261209-achkrou-coverage768-lr10-a02",
   "campaign": "1 (SFT schedule/mixture, era B)",
   "commit": "c9cb4b7",
@@ -396,9 +600,21 @@
   "final": 30.959903192046045,
   "c_total": 2.4116069620021985e+18,
   "step": 768,
-  "sha256": "bd028575e4f53a7194687ee136b49af9466309f4417ed11bf160b81c7d5b5e3f"
+  "sha256": "7e8e3931794c30bd43ed32757a706da0b89493dbaad74ee8ff264b1950ec5246"
  },
  {
+  "archive": "file:///scratch/achkrou/cs433-llm/archives/20261209-achkrou-mixture-smoltalk09-a01",
+  "archive_index_sha256": "176d42d6bc714102664669e6ec544603b9ae6ad9201d32a8ca6e062c27d04430",
+  "home_backup": "none",
+  "branches": [
+   "sft/coverage768-achkrou (pushed)",
+   "sft/mixture-optimization-achkrou (pushed)",
+   "sft/arith-tool-achkrou (local)",
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261209-achkrou-mixture-smoltalk09-a01",
   "campaign": "1 (SFT schedule/mixture, era B)",
   "commit": "985487e",
@@ -423,9 +639,21 @@
   "final": 29.385792778649922,
   "c_total": 2.4116069620021985e+18,
   "step": 768,
-  "sha256": "176d42d6bc714102664669e6ec544603b9ae6ad9201d32a8ca6e062c27d04430"
+  "sha256": "e52240becd11d7e94e54dda939b1704669528e21d2e6db54d9ca52ba09782450"
  },
  {
+  "archive": "file:///scratch/achkrou/cs433-llm/archives/20261209-achkrou-six-source-8331-768-a01",
+  "archive_index_sha256": "d783267999826503aed935ecf444a82428bced61934a06da49f766bb69b8e418",
+  "home_backup": "none",
+  "branches": [
+   "sft/coverage768-achkrou (pushed)",
+   "sft/mixture-optimization-achkrou (pushed)",
+   "sft/arith-tool-achkrou (local)",
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261209-achkrou-six-source-8331-768-a01",
   "campaign": "1 (SFT schedule/mixture, era B)",
   "commit": "509ef3a",
@@ -440,9 +668,21 @@
   "final": null,
   "c_total": null,
   "step": null,
-  "sha256": "d783267999826503aed935ecf444a82428bced61934a06da49f766bb69b8e418"
+  "sha256": "not recorded"
  },
  {
+  "archive": "file:///scratch/achkrou/cs433-llm/archives/20261209-achkrou-six-source-smoke-a01",
+  "archive_index_sha256": "5a519e9fa0fd9cf406bd1233443c6177efe109ca810e5dd78e4734395553b906",
+  "home_backup": "none",
+  "branches": [
+   "sft/coverage768-achkrou (pushed)",
+   "sft/mixture-optimization-achkrou (pushed)",
+   "sft/arith-tool-achkrou (local)",
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261209-achkrou-six-source-smoke-a01",
   "campaign": "1 (SFT schedule/mixture, era B)",
   "commit": "509ef3a",
@@ -457,9 +697,21 @@
   "final": null,
   "c_total": null,
   "step": null,
-  "sha256": "5a519e9fa0fd9cf406bd1233443c6177efe109ca810e5dd78e4734395553b906"
+  "sha256": "not recorded"
  },
  {
+  "archive": "file:///scratch/achkrou/cs433-llm/archives/20261209-achkrou-warmdown02-768-a01",
+  "archive_index_sha256": "f27ba1d6475e03aa292dccdfd07d19854ee897d83da08bd54845b38deb7bc38b",
+  "home_backup": "none",
+  "branches": [
+   "sft/coverage768-achkrou (pushed)",
+   "sft/mixture-optimization-achkrou (pushed)",
+   "sft/arith-tool-achkrou (local)",
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261209-achkrou-warmdown02-768-a01",
   "campaign": "1 (SFT schedule/mixture, era B)",
   "commit": "17fe209",
@@ -484,9 +736,21 @@
   "final": 30.929487179487182,
   "c_total": 2.4116069620021985e+18,
   "step": 768,
-  "sha256": "f27ba1d6475e03aa292dccdfd07d19854ee897d83da08bd54845b38deb7bc38b"
+  "sha256": "53cc38a3431833e8bb63068610142082e69b912d5ba21d66f22835486452153c"
  },
  {
+  "archive": "file:///scratch/achkrou/cs433-llm/archives/20261209-achkrou-warmdown02-smoke-a01",
+  "archive_index_sha256": "82e5bf1282125b3049b877dca23f636460dfafaa14aa6a3c8481ff879e6a8cac",
+  "home_backup": "none",
+  "branches": [
+   "sft/coverage768-achkrou (pushed)",
+   "sft/mixture-optimization-achkrou (pushed)",
+   "sft/arith-tool-achkrou (local)",
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261209-achkrou-warmdown02-smoke-a01",
   "campaign": "1 (SFT schedule/mixture, era B)",
   "commit": "17fe209",
@@ -501,9 +765,20 @@
   "final": null,
   "c_total": null,
   "step": null,
-  "sha256": "82e5bf1282125b3049b877dca23f636460dfafaa14aa6a3c8481ff879e6a8cac"
+  "sha256": "not recorded"
  },
  {
+  "archive": "file:///scratch/achkrou/cs433-llm/archives/20261210-achkrou-c2-t085s095-a01",
+  "archive_index_sha256": "a370769232a352501cc936594a9a43f0e6685ff144d0334d379426f3105f2f23",
+  "home_backup": "none",
+  "branches": [
+   "sft/mixture-optimization-achkrou (pushed)",
+   "sft/arith-tool-achkrou (local)",
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261210-achkrou-c2-t085s095-a01",
   "campaign": "1-2 (SFT mixture)",
   "commit": "18adcfe",
@@ -528,9 +803,18 @@
   "final": 28.871140763997904,
   "c_total": 2.4116069620021985e+18,
   "step": 768,
-  "sha256": "a370769232a352501cc936594a9a43f0e6685ff144d0334d379426f3105f2f23"
+  "sha256": "be5dd206ec07079f0aacf5833fd30ff46c0f8c3693d4ec03842eca2a79c7d8b3"
  },
  {
+  "archive": "file:///scratch/achkrou/cs433-llm/archives/20261210-achkrou-c4-rl-h10x10-a01",
+  "archive_index_sha256": "af6ed39ec9636c4aa588a9fc3499e8be0d5881a66b282764caca4c30ed65ee8d",
+  "home_backup": "none",
+  "branches": [
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261210-achkrou-c4-rl-h10x10-a01",
   "campaign": "4 (native RL)",
   "commit": "b74e238",
@@ -558,6 +842,15 @@
   "sha256": "41a43ce02cf6df513a79a26fb5ea81e4ac0e0104ed3d91d3a7dd2b63ff9eb95b"
  },
  {
+  "archive": "file:///scratch/achkrou/cs433-llm/archives/20261210-achkrou-c4-rl-m20-a01",
+  "archive_index_sha256": "fa1b3483dcb797116269f5b85cb232ca252b3b53b7d1cfe97dffa9f5428ad55d",
+  "home_backup": "/home/achkrou/cs433-llm/backups/20261210-achkrou-c4-rl-m20-a01",
+  "branches": [
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261210-achkrou-c4-rl-m20-a01",
   "campaign": "4 (native RL)",
   "commit": "8d975f8",
@@ -585,6 +878,15 @@
   "sha256": "e89764fb465ef6d039e093756187fd1a505af8e420ca46f427acaac973a03a08"
  },
  {
+  "archive": "file:///scratch/achkrou/cs433-llm/archives/20261210-achkrou-c4-rl-m20r-a01",
+  "archive_index_sha256": "302c391f6bda909126cc6c2ab8aa38bbaa4a30bbae965692c5d2fe6b233bcf86",
+  "home_backup": "/home/achkrou/cs433-llm/backups/20261210-achkrou-c4-rl-m20r-a01",
+  "branches": [
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261210-achkrou-c4-rl-m20r-a01",
   "campaign": "4 (native RL)",
   "commit": "c6f045a",
@@ -612,6 +914,15 @@
   "sha256": "ef939a2a4c5eb3be225f3293f4da950269c7d720d9c0eb66cb2bea69f1d2977d"
  },
  {
+  "archive": "file:///scratch/achkrou/cs433-llm/archives/20261210-achkrou-c4-rl-m30-a01",
+  "archive_index_sha256": "a06e325efaac060cdedde0b01e6b43b9f0cc5feed788e869674e3202f123dd4d",
+  "home_backup": "none",
+  "branches": [
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261210-achkrou-c4-rl-m30-a01",
   "campaign": "4 (native RL)",
   "commit": "3a1e140",
@@ -639,6 +950,15 @@
   "sha256": "623c5d857df3bf0a1b9dd38953c387ca048b1e4f22ce829e3533e5357ead6ea3"
  },
  {
+  "archive": "file:///scratch/achkrou/cs433-llm/archives/20261210-achkrou-c5-calcmask-a01",
+  "archive_index_sha256": "3697dcf2475f027bf309e50ce00336dcf694d7958ebd6299d247856e5467fb2a",
+  "home_backup": "none",
+  "branches": [
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261210-achkrou-c5-calcmask-a01",
   "campaign": "5 (calculator mask / fallback)",
   "commit": "9ee2aa7",
@@ -666,6 +986,15 @@
   "sha256": "3f6b4e51ad891ee7c811f0b2033e383f4bdc02ff24343f2cb142802dac2c7ef9"
  },
  {
+  "archive": "file:///scratch/achkrou/cs433-llm/archives/20261210-achkrou-c5-rep48-a01",
+  "archive_index_sha256": "4f3df67a576e50839c5ebec4887eb26d33eba3c566c2d5842d4e5da6faae6aab",
+  "home_backup": "none",
+  "branches": [
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261210-achkrou-c5-rep48-a01",
   "campaign": "5 (calculator mask / fallback)",
   "commit": "516e95d",
@@ -693,6 +1022,15 @@
   "sha256": "b7a546426fe756bce3ce8a72a4f2c3ecd05416437ed895340d1354644ca0ffbe"
  },
  {
+  "archive": "file:///scratch/achkrou/cs433-llm/archives/20261210-achkrou-c5-rl-rep48m20-a01",
+  "archive_index_sha256": "7abb517007ac57baf8ef2eb7f89cd92c04c1c1b4a917aa26ffdbfd1cc646775d",
+  "home_backup": "none",
+  "branches": [
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261210-achkrou-c5-rl-rep48m20-a01",
   "campaign": "5 (calculator mask / fallback)",
   "commit": "c2be1a7",
@@ -720,6 +1058,18 @@
   "sha256": "c12a67f9f26c8707ac13c97c61ceb0485dc90fe6808593f373d6bd2d78f93fd0"
  },
  {
+  "archive": "file:///scratch/achkrou/cs433-llm/archives/20261210-achkrou-mixture-meta050-a01",
+  "archive_index_sha256": "8af3932ec291995db6f7430fef5913d5bed177a7b005183a4433bb8470600afb",
+  "home_backup": "none",
+  "branches": [
+   "sft/coverage768-achkrou (pushed)",
+   "sft/mixture-optimization-achkrou (pushed)",
+   "sft/arith-tool-achkrou (local)",
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261210-achkrou-mixture-meta050-a01",
   "campaign": "1-2 (SFT mixture)",
   "commit": "af4eb22",
@@ -744,9 +1094,21 @@
   "final": 27.263605442176868,
   "c_total": 2.4116069620021985e+18,
   "step": 768,
-  "sha256": "8af3932ec291995db6f7430fef5913d5bed177a7b005183a4433bb8470600afb"
+  "sha256": "1ce2c5532a017d742a0f84ee54f9028abfd3b41d832d22ebd4c7bfd895b5d3ac"
  },
  {
+  "archive": "file:///scratch/achkrou/cs433-llm/archives/20261210-achkrou-mixture-order0999-a01",
+  "archive_index_sha256": "245818ba85fccfd7d459c2d5e298624007d1835487885de81b3844c7e8365f3c",
+  "home_backup": "none",
+  "branches": [
+   "sft/coverage768-achkrou (pushed)",
+   "sft/mixture-optimization-achkrou (pushed)",
+   "sft/arith-tool-achkrou (local)",
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261210-achkrou-mixture-order0999-a01",
   "campaign": "1-2 (SFT mixture)",
   "commit": "82cadbf",
@@ -771,9 +1133,21 @@
   "final": 32.17065672422815,
   "c_total": 2.4116069620021985e+18,
   "step": 768,
-  "sha256": "245818ba85fccfd7d459c2d5e298624007d1835487885de81b3844c7e8365f3c"
+  "sha256": "13d9e997ec1f1d4bdb447bf6f71cffe778108bc01242319741a862677346627f"
  },
  {
+  "archive": "file:///scratch/achkrou/cs433-llm/archives/20261210-achkrou-mixture-ordertiny-a01",
+  "archive_index_sha256": "64d059cd8bfd50e8727095d1a412f29a63860d8d9bdbc579f48069877c7e26cc",
+  "home_backup": "none",
+  "branches": [
+   "sft/coverage768-achkrou (pushed)",
+   "sft/mixture-optimization-achkrou (pushed)",
+   "sft/arith-tool-achkrou (local)",
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261210-achkrou-mixture-ordertiny-a01",
   "campaign": "1-2 (SFT mixture)",
   "commit": "6ed477c",
@@ -798,9 +1172,21 @@
   "final": 30.644427001569856,
   "c_total": 2.4116069620021985e+18,
   "step": 768,
-  "sha256": "64d059cd8bfd50e8727095d1a412f29a63860d8d9bdbc579f48069877c7e26cc"
+  "sha256": "27e2dcab0c840b5fd94d0ce7c4408e4a3fdd155e3c06fa9ff0ad5452463ee435"
  },
  {
+  "archive": "file:///scratch/achkrou/cs433-llm/archives/20261210-achkrou-mixture-screen-01-a02",
+  "archive_index_sha256": "fbf479718706742f169eeedd6982406a4eaf759191071f799618f1014d17c326",
+  "home_backup": "none",
+  "branches": [
+   "sft/coverage768-achkrou (pushed)",
+   "sft/mixture-optimization-achkrou (pushed)",
+   "sft/arith-tool-achkrou (local)",
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261210-achkrou-mixture-screen-01-a02",
   "campaign": "1-2 (SFT mixture)",
   "commit": "19a415f",
@@ -815,9 +1201,21 @@
   "final": null,
   "c_total": null,
   "step": null,
-  "sha256": "fbf479718706742f169eeedd6982406a4eaf759191071f799618f1014d17c326"
+  "sha256": "not recorded"
  },
  {
+  "archive": "file:///scratch/achkrou/cs433-llm/archives/20261210-achkrou-mixture-screen-02-a01",
+  "archive_index_sha256": "206fa441fa8ee080c8c3f339bc8591664e25e210d8339760e5915c42f1066c19",
+  "home_backup": "none",
+  "branches": [
+   "sft/coverage768-achkrou (pushed)",
+   "sft/mixture-optimization-achkrou (pushed)",
+   "sft/arith-tool-achkrou (local)",
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261210-achkrou-mixture-screen-02-a01",
   "campaign": "1-2 (SFT mixture)",
   "commit": "98f680b",
@@ -832,9 +1230,21 @@
   "final": null,
   "c_total": null,
   "step": null,
-  "sha256": "206fa441fa8ee080c8c3f339bc8591664e25e210d8339760e5915c42f1066c19"
+  "sha256": "not recorded"
  },
  {
+  "archive": "file:///scratch/achkrou/cs433-llm/archives/20261210-achkrou-mixture-screen-03-a01",
+  "archive_index_sha256": "c54ec621ee35c38b5ecb3137ab183109195fe22eee73e361158bb7cf272b4539",
+  "home_backup": "none",
+  "branches": [
+   "sft/coverage768-achkrou (pushed)",
+   "sft/mixture-optimization-achkrou (pushed)",
+   "sft/arith-tool-achkrou (local)",
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261210-achkrou-mixture-screen-03-a01",
   "campaign": "1-2 (SFT mixture)",
   "commit": "b74a03b",
@@ -849,9 +1259,20 @@
   "final": null,
   "c_total": null,
   "step": null,
-  "sha256": "c54ec621ee35c38b5ecb3137ab183109195fe22eee73e361158bb7cf272b4539"
+  "sha256": "not recorded"
  },
  {
+  "archive": "file:///scratch/achkrou/cs433-llm/archives/20261210-achkrou-mixture-screen-04-a02",
+  "archive_index_sha256": "0a1ab94d1fbd48b0bdf147958cfe37c8a443c94a05d79552e37148a3521e4f38",
+  "home_backup": "none",
+  "branches": [
+   "sft/mixture-optimization-achkrou (pushed)",
+   "sft/arith-tool-achkrou (local)",
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261210-achkrou-mixture-screen-04-a02",
   "campaign": "1-2 (SFT mixture)",
   "commit": "ae31a52",
@@ -869,6 +1290,17 @@
   "sha256": "not recorded"
  },
  {
+  "archive": "file:///scratch/achkrou/cs433-llm/archives/20261210-achkrou-mixture-screen-05-a01",
+  "archive_index_sha256": "e16f3750ab925a0109677c47681128a12cc5e0d0091c15cfff7333d060e79c21",
+  "home_backup": "none",
+  "branches": [
+   "sft/mixture-optimization-achkrou (pushed)",
+   "sft/arith-tool-achkrou (local)",
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261210-achkrou-mixture-screen-05-a01",
   "campaign": "1-2 (SFT mixture)",
   "commit": "39a7cab",
@@ -886,6 +1318,18 @@
   "sha256": "not recorded"
  },
  {
+  "archive": "file:///scratch/achkrou/cs433-llm/archives/20261210-achkrou-mixture-smoke-a02",
+  "archive_index_sha256": "b3822e4dfb7bd708a421f6bfc66acd559b861706d1b22083beef19659aef04a5",
+  "home_backup": "none",
+  "branches": [
+   "sft/coverage768-achkrou (pushed)",
+   "sft/mixture-optimization-achkrou (pushed)",
+   "sft/arith-tool-achkrou (local)",
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261210-achkrou-mixture-smoke-a02",
   "campaign": "1-2 (SFT mixture)",
   "commit": "19a415f",
@@ -900,9 +1344,21 @@
   "final": null,
   "c_total": null,
   "step": null,
-  "sha256": "b3822e4dfb7bd708a421f6bfc66acd559b861706d1b22083beef19659aef04a5"
+  "sha256": "not recorded"
  },
  {
+  "archive": "file:///scratch/achkrou/cs433-llm/archives/20261210-achkrou-mixture-t070s080-a01",
+  "archive_index_sha256": "035f8a6b65974ab61c2a6b1e9507f8b175fee9c6d6714aa50206d9a7e78351d8",
+  "home_backup": "none",
+  "branches": [
+   "sft/coverage768-achkrou (pushed)",
+   "sft/mixture-optimization-achkrou (pushed)",
+   "sft/arith-tool-achkrou (local)",
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261210-achkrou-mixture-t070s080-a01",
   "campaign": "1-2 (SFT mixture)",
   "commit": "c0c8762",
@@ -927,9 +1383,21 @@
   "final": 31.536891679748823,
   "c_total": 2.4116069620021985e+18,
   "step": 768,
-  "sha256": "035f8a6b65974ab61c2a6b1e9507f8b175fee9c6d6714aa50206d9a7e78351d8"
+  "sha256": "124b0397540f5f8c05f57478dc51e5d561c40b1d0a70af9db3bd4d988f077a78"
  },
  {
+  "archive": "file:///scratch/achkrou/cs433-llm/archives/20261210-achkrou-mixture-t080s090-a01",
+  "archive_index_sha256": "2e530df59f3de8c44af4ace046c43d959960009d32529c8056bee69f49ab8db0",
+  "home_backup": "none",
+  "branches": [
+   "sft/coverage768-achkrou (pushed)",
+   "sft/mixture-optimization-achkrou (pushed)",
+   "sft/arith-tool-achkrou (local)",
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261210-achkrou-mixture-t080s090-a01",
   "campaign": "1-2 (SFT mixture)",
   "commit": "9f4c395",
@@ -954,9 +1422,21 @@
   "final": 30.53407901622187,
   "c_total": 2.4116069620021985e+18,
   "step": 768,
-  "sha256": "2e530df59f3de8c44af4ace046c43d959960009d32529c8056bee69f49ab8db0"
+  "sha256": "9625f708a0be14f9803f399830ff4458ec027b41297ee608ccb48f16afc04a1f"
  },
  {
+  "archive": "file:///scratch/achkrou/cs433-llm/archives/20261210-achkrou-mixture-tiny070-a01",
+  "archive_index_sha256": "f548d7bf7ba4b54b6479696b52f75aec5064d02f6b4e56f20b644ef5493883f7",
+  "home_backup": "none",
+  "branches": [
+   "sft/coverage768-achkrou (pushed)",
+   "sft/mixture-optimization-achkrou (pushed)",
+   "sft/arith-tool-achkrou (local)",
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261210-achkrou-mixture-tiny070-a01",
   "campaign": "1-2 (SFT mixture)",
   "commit": "38305e6",
@@ -971,9 +1451,21 @@
   "final": null,
   "c_total": null,
   "step": null,
-  "sha256": "f548d7bf7ba4b54b6479696b52f75aec5064d02f6b4e56f20b644ef5493883f7"
+  "sha256": "not recorded"
  },
  {
+  "archive": "file:///scratch/achkrou/cs433-llm/archives/20261210-achkrou-mixture-tiny070-a02",
+  "archive_index_sha256": "398503d4d19fc72333163d7816a2261ce38d3002a141a4e6fea5f5d991834dca",
+  "home_backup": "none",
+  "branches": [
+   "sft/coverage768-achkrou (pushed)",
+   "sft/mixture-optimization-achkrou (pushed)",
+   "sft/arith-tool-achkrou (local)",
+   "rl/pt10f1-achkrou (pushed)",
+   "exp/calc-mask-achkrou (local)",
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261210-achkrou-mixture-tiny070-a02",
   "campaign": "1-2 (SFT mixture)",
   "commit": "5df24b5",
@@ -998,9 +1490,16 @@
   "final": 28.65613553113553,
   "c_total": 2.4116069620021985e+18,
   "step": 768,
-  "sha256": "398503d4d19fc72333163d7816a2261ce38d3002a141a4e6fea5f5d991834dca"
+  "sha256": "b7b583f27d0316f058c488321f0be02428046963af82e5cff537664ab2227709"
  },
  {
+  "archive": "file:///scratch/achkrou/cs433-llm/archives/20261211-achkrou-c7-rl-pt16d-a01",
+  "archive_index_sha256": "40c47117650d1398b647f210937f657c32a7401497e1c4d3be42b6f98e95ad52",
+  "home_backup": "/home/achkrou/cs433-llm/backups/20261211-achkrou-c7-rl-pt16d-a01",
+  "branches": [
+   "pt/pt10f1-fullbudget-achkrou (pushed)",
+   "docs/report-achkrou (local)"
+  ],
   "id": "20261211-achkrou-c7-rl-pt16d-a01",
   "campaign": "7 (RL on full-budget base)",
   "commit": "527a93c",
