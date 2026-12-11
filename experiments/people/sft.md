@@ -729,9 +729,32 @@ Parent amoussi's PT10-F1 step 5176, control SFT recipe (amoussi's runs 36.26 / 3
 - No lineage beat 39.06%; Run 4 skipped; the best checkpoint stays campaign-4 m20r (39.13%).
 - All awaiting independent scientific review.
 
+### Status after campaigns 1–7 (achkrou, 2026-12-11)
+
+All results below are awaiting independent scientific review; scores are single official evaluations (638 problems).
+
+| Campaign | What was tested | Best result | Outcome |
+|---|---|---:|---|
+| 1–2 | SFT mixture down-weightings (era B) | below control | no mixture promoted |
+| 3 | calculator diagnostics (CPU) | — | model never calls the calculator on Arithmetic |
+| 4 | native RL from PT10-F1 control SFT (amoussi's base) | **39.13** (m20r; mean 39.06 with m20) | **best lineage** (+2.8 over 36.26) |
+| 5 | inline-result loss mask; GSM8K×4/MBPP×8 SFT; RL on it | 38.30 | calculator not unlocked |
+| 7 | math RL 2e7 on amoussi's full-budget F1 base (PT16-D) | 36.42 | longer pretraining did not carry through |
+
+- **Recommended candidate:** campaign-4 m20r, `20261210-achkrou-c4-rl-m20r-a01` step 418, SHA256
+  `ef939a2a4c5eb3be225f3293f4da950269c7d720d9c0eb66cb2bea69f1d2977d`, lineage amoussi's PT10-F1 (5176 steps) →
+  control SFT768 (PT15-F1) → native math RL 2e7, C_total 2.4326e18 (81.09% of B).
+- **Attribution:** the 32 → 36% step is amoussi's pretraining (F1); our contribution is RL (36.26 → 39.06 mean).
+- **Not yet done for the candidate:** `runs/experiment.sh` from scratch, `make_submission`, `evaluate --submission`.
+- **Branches:** campaigns 4 and 7 docs/recipes are pushed (`rl/pt10f1-achkrou`, `pt/pt10f1-fullbudget-achkrou`);
+  campaign-5 code (`--mask-inline-results`, `--tool-call-weight`) stays on the local branch `exp/calc-mask-achkrou`.
+- **Backups (home, SHA256-verified):** campaign-4 m20/m20r and PT15-F1 copies; PT16-D base+SFT
+  (`20261210-pretraining-pt16-d-a01`); campaign-7 RL (`20261211-achkrou-c7-rl-pt16d-a01`), all under
+  `~/cs433-llm/backups/`.
+
 ### Campaign 7: full-budget pretraining → control SFT → math RL (2026-12-11)
 
-Branch `pt/pt10f1-fullbudget-achkrou` (local); [study](../studies/fullbudget_pt10f1_20261211.md). The survey found
+Branch `pt/pt10f1-fullbudget-achkrou` (pushed); [study](../studies/fullbudget_pt10f1_20261211.md). The survey found
 amoussi's PT16-D (full-budget F1, job 5259861), so no pretraining was launched; one GPU job ran math-only RL 2e7 on
 its control SFT768.
 

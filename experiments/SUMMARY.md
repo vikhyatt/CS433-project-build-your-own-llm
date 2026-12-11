@@ -979,7 +979,7 @@ review.
 
 ## achkrou campaign 7: math RL on the full-budget F1 base (PT16-D), 2026-12-11
 
-[Study](studies/fullbudget_pt10f1_20261211.md); branch `pt/pt10f1-fullbudget-achkrou` (local). amoussi's PT16-D
+[Study](studies/fullbudget_pt10f1_20261211.md); branch `pt/pt10f1-fullbudget-achkrou` (pushed). amoussi's PT16-D
 (F1 data, 6480 steps, CodeParrot at F1's absolute tokens; control SFT768 35.7711%, 98.02% of B) reused instead of
 duplicated. Counts Arith/GSM8K/PyMath/MBPP:
 
