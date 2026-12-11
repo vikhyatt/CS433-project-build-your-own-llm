@@ -14,7 +14,7 @@
 # Reproducibility test of runs/experiment.sh (achkrou, campaign 8): runs the committed runner, unchanged, from an
 # immutable clone of the submitted commit on a FRESH NANOCHAT_BASE_DIR, with W&B online, then records evidence
 # (logs, exit code, checkpoint hashes, results, package) under $KUMA_RUN_ROOT/repro/$ATTEMPT_ID.
-#   sbatch ... --export=ALL,ATTEMPT_ID=<new id>[,REPRO_SCALE=tiny] runs/kuma/reproduce.sbatch
+#   sbatch ... --export=ALL,ATTEMPT_ID=<new id>,COMMIT=$(git rev-parse HEAD)[,REPRO_SCALE=tiny] runs/kuma/reproduce.sbatch
 # REPRO_SCALE=tiny is the runner's opt-in small-scale test; without it the exact full recipe runs.
 set -euo pipefail
 : "${SLURM_JOB_ID:?Submit with sbatch}"
@@ -23,13 +23,14 @@ cd "${SLURM_SUBMIT_DIR:?Submit from the committed repository root}"
 source runs/kuma/paths.sh
 test "${SLURM_JOB_ACCOUNT:?}" = cs-433
 test "${SLURM_JOB_PARTITION:?}" = l40s
-test -z "$(git status --porcelain --untracked-files=all)"
-COMMIT=$(git rev-parse HEAD)
+: "${COMMIT:?Pass the committed revision to reproduce: --export=ALL,COMMIT=$(git rev-parse HEAD),...}"
+git cat-file -e "$COMMIT^{commit}"     # the job runs that commit in a fresh clone; later edits of the checkout do not matter
 DIR="$KUMA_RUN_ROOT/repro/$ATTEMPT_ID"
 test ! -e "$DIR"                       # never reuse an attempt ID or a base directory
 mkdir -p "$DIR/logs" "$DIR/evidence"
 git clone --quiet --no-hardlinks "$SLURM_SUBMIT_DIR" "$DIR/src"
 git -C "$DIR/src" checkout --quiet "$COMMIT"
+test -z "$(git -C "$DIR/src" status --porcelain --untracked-files=all)"
 ln -s "$UV_PROJECT_ENVIRONMENT" "$DIR/src/.venv"   # the pinned environment (uv sync --frozen makes no change)
 { echo "attempt=$ATTEMPT_ID"; echo "commit=$COMMIT"; echo "slurm_job_id=$SLURM_JOB_ID"; echo "node=$(hostname)";
   echo "repro_scale=${REPRO_SCALE:-full}"; echo "started=$(date -u +%FT%TZ)"; nvidia-smi --query-gpu=name --format=csv,noheader; } \
