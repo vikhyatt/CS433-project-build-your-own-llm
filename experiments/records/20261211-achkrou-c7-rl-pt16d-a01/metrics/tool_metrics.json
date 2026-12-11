@@ -1,0 +1,78 @@
+{
+  "models": {
+    "final": {
+      "final_score": 0.36416470434327575,
+      "families": {
+        "code": 0.3699450549450549,
+        "math": 0.3583843537414966
+      },
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "accuracy": 0.10989010989010989
+        },
+        "code/python_math": {
+          "n": 200,
+          "accuracy": 0.63
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "accuracy": 0.295
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "accuracy": 0.4217687074829932
+        }
+      },
+      "tools": {
+        "math/arithmetic": {
+          "n": 200,
+          "correct": 59,
+          "tool_calls": 0,
+          "outputs_with_call": 0,
+          "correct_with_call": 0,
+          "share_correct_with_call": null,
+          "unclosed_calls": 0,
+          "mean_completion_tokens": 68.11,
+          "token_limit_hits": 0
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "correct": 62,
+          "tool_calls": 5,
+          "outputs_with_call": 1,
+          "correct_with_call": 0,
+          "share_correct_with_call": 0.0,
+          "unclosed_calls": 0,
+          "mean_completion_tokens": 108.74829931972789,
+          "token_limit_hits": 1
+        },
+        "code/python_math": {
+          "n": 200,
+          "correct": 126,
+          "tool_calls": 0,
+          "outputs_with_call": 0,
+          "correct_with_call": 0,
+          "share_correct_with_call": null,
+          "unclosed_calls": 0,
+          "mean_completion_tokens": 132.335,
+          "token_limit_hits": 0
+        },
+        "code/mbpp_easy": {
+          "n": 91,
+          "correct": 10,
+          "tool_calls": 0,
+          "outputs_with_call": 0,
+          "correct_with_call": 0,
+          "share_correct_with_call": null,
+          "unclosed_calls": 0,
+          "mean_completion_tokens": 84.75824175824175,
+          "token_limit_hits": 3
+        }
+      },
+      "raw_sha256": "5e5afff67e5bab3091378f22187d52135c9c2188541148413f0f622373be7112",
+      "outputs_sha256": "699cb38831adfa0770ae94c4e72321be21dfbc825bb509f652062845216dea6b"
+    }
+  },
+  "limits": "Calculator calls counted as <|python_start|> tokens in the raw greedy completions of the unmodified official solver; a call is not proof the calculator result was used. Correctness is the official decision."
+}
