@@ -64,7 +64,9 @@ if [ "${REPRO_SCALE:-}" = "tiny" ]; then
     PT_DATA_CONFIG=configs/data/repro-tiny-pretrain.json
     SFT_DATA_CONFIG=configs/data/repro-tiny-sft.json
     DEPTH=4; PT_ITERS=20; PT_BATCH=32; DEVICE_BATCH=32; PT_EVAL_TOKENS=65536; PT_EVAL_EVERY=10; PT_SAMPLE_EVERY=-1
-    SFT_ITERS=10; SFT_BATCH=32; SFT_EVAL_EVERY=5; SFT_EVAL_TOKENS=65536
+    # SFT batch = 2 x device batch: with a single micro-step per update chat_sft's prefetch ends one update early and
+    # saves step SFT_ITERS-1; with >= 2 micro-steps (16 in the full recipe) the last checkpoint is step SFT_ITERS
+    SFT_ITERS=10; SFT_BATCH=64; SFT_EVAL_EVERY=5; SFT_EVAL_TOKENS=65536
     RL_MATH_TOKENS=100000; RL_SAVE_EVERY=1000
     TOK_ARGS="--smoke-test --max-chars=50000000"   # as runs/smoke_cpu.sh: tok_train refuses a non-4-shard fineweb otherwise
 elif [ -n "${REPRO_SCALE:-}" ]; then
