@@ -1,0 +1,41 @@
+{
+  "comment": "PT10-F1: like 20261201-math-code-v1, but FineMath-4+ is split by a select-only rule (scripts/pt10_math_filter.py) into finemath_calc (pages with >=2 explicit worked numeric calculations, all 64 shards) and finemath_rest (the exact complement, first 32 shards). No document is modified; rule-based, data_flops 0.",
+  "pretrain": {
+    "fineweb": {
+      "registry": "fineweb",
+      "num_shards": 4
+    },
+    "finemath_calc": {
+      "registry": "finemath",
+      "num_shards": 64,
+      "filter": "scripts.pt10_math_filter:worked_calculation",
+      "data_flops": 0
+    },
+    "finemath_rest": {
+      "registry": "finemath",
+      "num_shards": 32,
+      "filter": "scripts.pt10_math_filter:not_worked_calculation",
+      "data_flops": 0
+    },
+    "codeparrot": {
+      "registry": "codeparrot",
+      "num_shards": 10
+    }
+  },
+  "sft": {
+    "gsm8k": {
+      "registry": "gsm8k"
+    },
+    "mbpp": {
+      "registry": "mbpp"
+    },
+    "tinygsm": {
+      "registry": "tinygsm",
+      "max_docs": 21000
+    },
+    "smoltalk": {
+      "registry": "smoltalk",
+      "max_docs": 46000
+    }
+  }
+}
