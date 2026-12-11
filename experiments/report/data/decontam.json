@@ -1,0 +1,262 @@
+{
+ "method": "Decontamination evidence for the submission lineage (rubric B/C).\n\n    python -m scripts.report.decontam [--flagged FLAGGED.jsonl --log DECON.log]   -> experiments/report/data/decontam.json\n\n1. Pipeline decontamination per source: counts.contaminated / decontamination.removed from the committed lineage\n   manifests (experiments/report/lineage/manifests/*), the 13/8-gram rule of nanochat/datapipe.py against data/val.\n2. Independent re-check: scripts/decontaminate.py (unchanged) run on the exact SFT train.jsonl files and the RL gsm8k\n   problems the candidate was trained on (paths recorded in the output); its flagged-pair report is summarised here.\n3. Rule 2 (\"any benchmark datasets are forbidden\"): every source registry in the lineage is a catalog registry;\n   none is a benchmark suite (data/val pools: arithmetic, gsm8k_easy, mawps, python_math, mbpp_easy).\n4. nanochat/rl_exclude.json (course staff): RL problem keys overlapping the evaluation pools, dropped by the pipeline.",
+ "pipeline": {
+  "pretrain/codeparrot": {
+   "manifest": "experiments/report/lineage/manifests/pretrain/codeparrot/manifest.json",
+   "counts": {
+    "raw": 477028,
+    "empty": 0,
+    "filtered": 0,
+    "duplicates": 4750,
+    "contaminated": 0,
+    "train": 470278,
+    "val": 2000
+   },
+   "ngram": 13,
+   "ngram_short": 8,
+   "removed": 0,
+   "fingerprint": "00fd9e700dc9febca5f55e59443b9e0109060ecc443e847066887c8254e02372",
+   "example_eval_items": []
+  },
+  "pretrain/finemath_calc": {
+   "manifest": "experiments/report/lineage/manifests/pretrain/finemath_calc/manifest.json",
+   "counts": {
+    "raw": 6699493,
+    "empty": 0,
+    "filtered": 5853134,
+    "duplicates": 0,
+    "contaminated": 35,
+    "train": 844989,
+    "val": 1335
+   },
+   "ngram": 13,
+   "ngram_short": 8,
+   "removed": 35,
+   "fingerprint": "6d99846116883b507f91f25841a843b6ecab10ea83262f85c22cc6c22468a202",
+   "example_eval_items": [
+    "arithmetic/1dc-1483",
+    "arithmetic/1dc-549",
+    "arithmetic/1dc-86",
+    "arithmetic/2da-743",
+    "gsm8k_easy/1091",
+    "gsm8k_easy/1143",
+    "gsm8k_easy/1232",
+    "gsm8k_easy/1234",
+    "gsm8k_easy/1246",
+    "mbpp_easy/127"
+   ]
+  },
+  "pretrain/finemath_rest": {
+   "manifest": "experiments/report/lineage/manifests/pretrain/finemath_rest/manifest.json",
+   "counts": {
+    "raw": 3349760,
+    "empty": 0,
+    "filtered": 423163,
+    "duplicates": 0,
+    "contaminated": 14,
+    "train": 2924583,
+    "val": 2000
+   },
+   "ngram": 13,
+   "ngram_short": 8,
+   "removed": 14,
+   "fingerprint": "4522ccab2a835ca13b9be4097966dc6cbbd541a9ad1dafc30144b50006d77920",
+   "example_eval_items": [
+    "arithmetic/1dc-128",
+    "arithmetic/1dc-1483",
+    "arithmetic/1dc-512",
+    "arithmetic/1dc-523",
+    "arithmetic/1dc-807",
+    "arithmetic/1dc-86",
+    "gsm8k_easy/873",
+    "mbpp_easy/397",
+    "mbpp_easy/49",
+    "mbpp_easy/62",
+    "python_math/5iSfH79XU0fJS5xK"
+   ]
+  },
+  "pretrain/fineweb": {
+   "manifest": "experiments/report/lineage/manifests/pretrain/fineweb/manifest.json",
+   "counts": {
+    "raw": 4188430,
+    "empty": 0,
+    "filtered": 0,
+    "duplicates": 4070,
+    "contaminated": 0,
+    "train": 4182360,
+    "val": 2000
+   },
+   "ngram": 13,
+   "ngram_short": 8,
+   "removed": 0,
+   "fingerprint": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98",
+   "example_eval_items": []
+  },
+  "rl/gsm8k": {
+   "manifest": "experiments/report/lineage/manifests/rl/gsm8k/manifest.json",
+   "counts": {
+    "raw": 7473,
+    "empty": 0,
+    "filtered": 0,
+    "duplicates": 0,
+    "contaminated": 2,
+    "train": 7098,
+    "val": 373
+   },
+   "ngram": 13,
+   "ngram_short": 8,
+   "removed": 2,
+   "fingerprint": "e03f6abf66c5ba950e6c2640156436f1f55d9b1f4acce45d08c777a286b96760",
+   "example_eval_items": []
+  },
+  "sft/gsm8k_full": {
+   "manifest": "experiments/report/lineage/manifests/sft/gsm8k_full/manifest.json",
+   "counts": {
+    "raw": 7473,
+    "empty": 0,
+    "filtered": 0,
+    "duplicates": 0,
+    "contaminated": 0,
+    "train": 7100,
+    "val": 373
+   },
+   "ngram": 13,
+   "ngram_short": 8,
+   "removed": 0,
+   "fingerprint": "4c3b4ec36023113555c862109f80c7e4e7dc9ee8f42d6828ecbfe9d9a128e7f7",
+   "example_eval_items": []
+  },
+  "sft/magicoder_full": {
+   "manifest": "experiments/report/lineage/manifests/sft/magicoder_full/manifest.json",
+   "counts": {
+    "raw": 38284,
+    "empty": 0,
+    "filtered": 0,
+    "duplicates": 0,
+    "contaminated": 0,
+    "train": 37784,
+    "val": 500
+   },
+   "ngram": 13,
+   "ngram_short": 8,
+   "removed": 0,
+   "fingerprint": "41a05bfec644648c2c659a3b3457591f6f95a4fc7688621fd078e02889a723bc",
+   "example_eval_items": []
+  },
+  "sft/mbpp_full": {
+   "manifest": "experiments/report/lineage/manifests/sft/mbpp_full/manifest.json",
+   "counts": {
+    "raw": 474,
+    "empty": 0,
+    "filtered": 0,
+    "duplicates": 0,
+    "contaminated": 5,
+    "train": 446,
+    "val": 23
+   },
+   "ngram": 13,
+   "ngram_short": 8,
+   "removed": 5,
+   "fingerprint": "4babcd09c4df9607b7f415c08bc08310cb47fe8a2f97815b0b553ba5f28f5d25",
+   "example_eval_items": [
+    "mbpp_easy/15",
+    "mbpp_easy/173",
+    "mbpp_easy/328",
+    "mbpp_easy/397",
+    "mbpp_easy/72"
+   ]
+  },
+  "sft/metamathqa_full": {
+   "manifest": "experiments/report/lineage/manifests/sft/metamathqa_full/manifest.json",
+   "counts": {
+    "raw": 240000,
+    "empty": 0,
+    "filtered": 0,
+    "duplicates": 6291,
+    "contaminated": 0,
+    "train": 233209,
+    "val": 500
+   },
+   "ngram": 13,
+   "ngram_short": 8,
+   "removed": 0,
+   "fingerprint": "bfe4304281d23f67b8b4cc98de471de944141767641584cffcebfa4cb47df6b6",
+   "example_eval_items": []
+  },
+  "sft/smoltalk_full": {
+   "manifest": "experiments/report/lineage/manifests/sft/smoltalk_full/manifest.json",
+   "counts": {
+    "raw": 460341,
+    "empty": 0,
+    "filtered": 0,
+    "duplicates": 129,
+    "contaminated": 5,
+    "train": 459707,
+    "val": 500
+   },
+   "ngram": 13,
+   "ngram_short": 8,
+   "removed": 5,
+   "fingerprint": "ed33288a6cb6968d88763fadb919e94e43e6d9b76f420f84ade811ce5ae72b53",
+   "example_eval_items": [
+    "mbpp_easy/127",
+    "mbpp_easy/166",
+    "mbpp_easy/397",
+    "mbpp_easy/436"
+   ]
+  },
+  "sft/tinygsm_full": {
+   "manifest": "experiments/report/lineage/manifests/sft/tinygsm_full/manifest.json",
+   "counts": {
+    "raw": 696830,
+    "empty": 0,
+    "filtered": 0,
+    "duplicates": 17197,
+    "contaminated": 1,
+    "train": 679132,
+    "val": 500
+   },
+   "ngram": 13,
+   "ngram_short": 8,
+   "removed": 1,
+   "fingerprint": "3fadca75e4abdb70c49313a40390ee95c67e384f1d815eae7cd1910e932b1711",
+   "example_eval_items": [
+    "gsm8k_easy/733"
+   ]
+  }
+ },
+ "registries": {
+  "pretrain/codeparrot": "codeparrot",
+  "pretrain/finemath_calc": "finemath",
+  "pretrain/finemath_rest": "finemath",
+  "pretrain/fineweb": "fineweb",
+  "rl/gsm8k": "gsm8k",
+  "sft/gsm8k_full": "gsm8k",
+  "sft/magicoder_full": "magicoder",
+  "sft/mbpp_full": "mbpp",
+  "sft/metamathqa_full": "metamathqa",
+  "sft/smoltalk_full": "smoltalk",
+  "sft/tinygsm_full": "tinygsm"
+ },
+ "all_registries_in_catalog": true,
+ "rl_exclude": {
+  "about": "Written by the course staff. Keys (nanochat.datapipe.doc_key) of the RL problems that overlap the evaluation pools (the public datasets that both suites are drawn from); the data pipeline drops them.",
+  "pool_sizes": {
+   "arithmetic": 10681,
+   "gsm8k_easy": 440,
+   "mawps": 1315,
+   "python_math": 1316,
+   "mbpp_easy": 274
+  },
+  "ngram": [
+   13,
+   8
+  ],
+  "excluded_keys_per_source": {
+   "gsm8k": 2,
+   "tinygsm": 55,
+   "mbpp": 32
+  }
+ },
+ "recheck": "not recorded"
+}

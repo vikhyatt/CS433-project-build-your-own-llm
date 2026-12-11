@@ -1,0 +1,5 @@
+# sacct snapshot taken 2026-12-11T02:32:13Z: teammates' jobs our results depend on
+5247443|amoussi|pt10f1|COMPLETED|2026-12-09T14:36:07|07:24:06|26646|billing=2141,cpu=8,energy=60140675,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=47200M,node=1
+5259483|amoussi|pt15f1|COMPLETED|2026-12-10T03:43:21|00:54:35|3275|billing=2141,cpu=8,energy=6352336,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=47200M,node=1
+5259485|amoussi|pt15f1r|COMPLETED|2026-12-10T03:43:21|00:47:05|2825|billing=2141,cpu=8,energy=5692172,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=47200M,node=1
+5259861|amoussi|pt16d|COMPLETED|2026-12-10T06:03:20|09:34:31|34471|billing=2141,cpu=8,energy=90642464,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=47200M,node=1

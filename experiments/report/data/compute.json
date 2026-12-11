@@ -1,0 +1,546 @@
+{
+ "method": "Compute tables (rubric D) and total exploration compute (handout FAQ).\n\n    python -m scripts.report.compute    -> experiments/report/data/compute.json\n\nPer-lineage table: C_pretrain / C_SFT / C_RL from the checkpoint ledger (stage flops), shares of B = 3e18, C_total,\ndeclared C_data (sum of data_flops in the lineage manifests), RL math/code sampled tokens.\nExploration compute: for every achkrou record in experiments/records, the ledger stages trained IN that attempt\n(stage model_tag == attempt id) are new compute; inherited parent stages are not double counted. GPU-hours from the\ncommitted sacct snapshots (experiments/report/data/sacct_*.psv; every job requested one GPU, so GPU-h = elapsed h).",
+ "B": 3e+18,
+ "lineages": {
+  "submission candidate: PT10-F1 -> control SFT -> RL 2e7 math (m20r)": {
+   "source": "experiments/records/20261210-achkrou-c4-rl-m20r-a01/base/chatrl_checkpoints/20261210-achkrou-c4-rl-m20r-a01/meta_000418.json",
+   "pretrain": 2.100013061124391e+18,
+   "sft": 3.115939008778076e+17,
+   "rl": 2.1012874228195056e+16,
+   "rl_math_tokens": 20023105.0,
+   "rl_code_tokens": 0.0,
+   "stages": [
+    {
+     "stage": "base_train",
+     "model_tag": "20261209-pretraining-pt10-f1-a01",
+     "step": 5176,
+     "flops": 2.100013061124391e+18
+    },
+    {
+     "stage": "sft",
+     "model_tag": "20261210-pretraining-pt15-f1-a01",
+     "step": 768,
+     "flops": 3.115939008778076e+17
+    },
+    {
+     "stage": "rl",
+     "model_tag": "20261210-achkrou-c4-rl-m20r-a01",
+     "step": 418,
+     "flops": 2.1012874228195056e+16
+    }
+   ],
+   "total": 2.4326198362303933e+18,
+   "pretrain_share_of_B_pct": 70.00043537081304,
+   "sft_share_of_B_pct": 10.386463362593588,
+   "rl_share_of_B_pct": 0.7004291409398352,
+   "total_share_of_B_pct": 81.08732787434644
+  },
+  "RL 2e7 math, first run (m20)": {
+   "source": "experiments/records/20261210-achkrou-c4-rl-m20-a01/base/chatrl_checkpoints/20261210-achkrou-c4-rl-m20-a01/meta_000421.json",
+   "pretrain": 2.100013061124391e+18,
+   "sft": 3.115939008778076e+17,
+   "rl": 2.100019753006987e+16,
+   "rl_math_tokens": 20005898.0,
+   "rl_code_tokens": 0.0,
+   "stages": [
+    {
+     "stage": "base_train",
+     "model_tag": "20261209-pretraining-pt10-f1-a01",
+     "step": 5176,
+     "flops": 2.100013061124391e+18
+    },
+    {
+     "stage": "sft",
+     "model_tag": "20261210-pretraining-pt15-f1-a01",
+     "step": 768,
+     "flops": 3.115939008778076e+17
+    },
+    {
+     "stage": "rl",
+     "model_tag": "20261210-achkrou-c4-rl-m20-a01",
+     "step": 421,
+     "flops": 2.100019753006987e+16
+    }
+   ],
+   "total": 2.4326071595322685e+18,
+   "pretrain_share_of_B_pct": 70.00043537081304,
+   "sft_share_of_B_pct": 10.386463362593588,
+   "rl_share_of_B_pct": 0.7000065843356624,
+   "total_share_of_B_pct": 81.08690531774228
+  },
+  "PT10-F1 -> control SFT (amoussi, PT15-F1)": {
+   "source": "experiments/report/lineage/20261210-pretraining-pt15-f1-a01/meta_000768.json",
+   "pretrain": 2.100013061124391e+18,
+   "sft": 3.115939008778076e+17,
+   "rl": 0.0,
+   "rl_math_tokens": 0.0,
+   "rl_code_tokens": 0.0,
+   "stages": [
+    {
+     "stage": "base_train",
+     "model_tag": "20261209-pretraining-pt10-f1-a01",
+     "step": 5176,
+     "flops": 2.100013061124391e+18
+    },
+    {
+     "stage": "sft",
+     "model_tag": "20261210-pretraining-pt15-f1-a01",
+     "step": 768,
+     "flops": 3.115939008778076e+17
+    }
+   ],
+   "total": 2.4116069620021985e+18,
+   "pretrain_share_of_B_pct": 70.00043537081304,
+   "sft_share_of_B_pct": 10.386463362593588,
+   "rl_share_of_B_pct": 0.0,
+   "total_share_of_B_pct": 80.38689873340661
+  },
+  "PT16-D -> control SFT -> RL 2e7 math (campaign 7)": {
+   "source": "experiments/records/20261211-achkrou-c7-rl-pt16d-a01/base/chatrl_checkpoints/20261211-achkrou-c7-rl-pt16d-a01/meta_000419.json",
+   "pretrain": 2.629073538656502e+18,
+   "sft": 3.115939008778076e+17,
+   "rl": 2.084280997909219e+16,
+   "rl_math_tokens": 20010394.0,
+   "rl_code_tokens": 0.0,
+   "stages": [
+    {
+     "stage": "base_train",
+     "model_tag": "20261210-pretraining-pt16-d-a01",
+     "step": 6480,
+     "flops": 2.629073538656502e+18
+    },
+    {
+     "stage": "sft",
+     "model_tag": "20261210-pretraining-pt16-d-a01",
+     "step": 768,
+     "flops": 3.115939008778076e+17
+    },
+    {
+     "stage": "rl",
+     "model_tag": "20261211-achkrou-c7-rl-pt16d-a01",
+     "step": 419,
+     "flops": 2.084280997909219e+16
+    }
+   ],
+   "total": 2.9615102495134013e+18,
+   "pretrain_share_of_B_pct": 87.63578462188339,
+   "sft_share_of_B_pct": 10.386463362593588,
+   "rl_share_of_B_pct": 0.6947603326364065,
+   "total_share_of_B_pct": 98.71700831711337
+  },
+  "PT10-F1 -> rep48 SFT -> RL 2e7 math (campaign 5)": {
+   "source": "experiments/records/20261210-achkrou-c5-rl-rep48m20-a01/base/chatrl_checkpoints/20261210-achkrou-c5-rl-rep48m20-a01/meta_000420.json",
+   "pretrain": 2.100013061124391e+18,
+   "sft": 3.115939008778076e+17,
+   "rl": 2.087834174333779e+16,
+   "rl_math_tokens": 20035427.0,
+   "rl_code_tokens": 0.0,
+   "stages": [
+    {
+     "stage": "base_train",
+     "model_tag": "20261209-pretraining-pt10-f1-a01",
+     "step": 5176,
+     "flops": 2.100013061124391e+18
+    },
+    {
+     "stage": "sft",
+     "model_tag": "20261210-achkrou-c5-rep48-a01",
+     "step": 768,
+     "flops": 3.115939008778076e+17
+    },
+    {
+     "stage": "rl",
+     "model_tag": "20261210-achkrou-c5-rl-rep48m20-a01",
+     "step": 420,
+     "flops": 2.087834174333779e+16
+    }
+   ],
+   "total": 2.4324853037455365e+18,
+   "pretrain_share_of_B_pct": 70.00043537081304,
+   "sft_share_of_B_pct": 10.386463362593588,
+   "rl_share_of_B_pct": 0.6959447247779263,
+   "total_share_of_B_pct": 81.08284345818456
+  }
+ },
+ "declared_c_data_submission": 0.0,
+ "exploration_achkrou": {
+  "runs": [
+   {
+    "id": "20261201-achkrou-sft-control-a01",
+    "new_flops": 0.0,
+    "note": "no checkpoint metadata in the record (failed, smoke or CPU-only)"
+   },
+   {
+    "id": "20261202-achkrou-sft-balanced-a01",
+    "new_flops": 3.448630413361152e+16,
+    "stages": [
+     "sft"
+    ],
+    "lineage_total": 1.0569037913889178e+18
+   },
+   {
+    "id": "20261202-achkrou-sft-code-a01",
+    "new_flops": 3.448630413361152e+16,
+    "stages": [
+     "sft"
+    ],
+    "lineage_total": 1.0569037913889178e+18
+   },
+   {
+    "id": "20261202-achkrou-sft-control-a02",
+    "new_flops": 3.448630413361152e+16,
+    "stages": [
+     "sft"
+    ],
+    "lineage_total": 1.0569037913889178e+18
+   },
+   {
+    "id": "20261202-achkrou-sft-math-a01",
+    "new_flops": 3.448630413361152e+16,
+    "stages": [
+     "sft"
+    ],
+    "lineage_total": 1.0569037913889178e+18
+   },
+   {
+    "id": "20261203-achkrou-local-longer-a01",
+    "new_flops": 1.01430306275328e+16,
+    "stages": [
+     "sft"
+    ],
+    "lineage_total": 1.032560517882839e+18
+   },
+   {
+    "id": "20261203-achkrou-local-longer-a02",
+    "new_flops": 4.05721225101312e+16,
+    "stages": [
+     "sft"
+    ],
+    "lineage_total": 1.0629896097654374e+18
+   },
+   {
+    "id": "20261203-achkrou-local-longer-compact-a01",
+    "new_flops": 4.219500741053645e+16,
+    "stages": [
+     "sft"
+    ],
+    "lineage_total": 1.0646124946658427e+18
+   },
+   {
+    "id": "20261203-achkrou-local-mbpp-down-a01",
+    "new_flops": 0.0,
+    "note": "no checkpoint metadata in the record (failed, smoke or CPU-only)"
+   },
+   {
+    "id": "20261203-achkrou-local-mbpp3-tinygsm3-a01",
+    "new_flops": 3.448630413361152e+16,
+    "stages": [
+     "sft"
+    ],
+    "lineage_total": 1.0569037913889178e+18
+   },
+   {
+    "id": "20261203-achkrou-local-mbpp3-tinygsm4-a01",
+    "new_flops": 0.0,
+    "note": "no checkpoint metadata in the record (failed, smoke or CPU-only)"
+   },
+   {
+    "id": "20261203-achkrou-local-mbpp3-tinygsm4-a02",
+    "new_flops": 3.448630413361152e+16,
+    "stages": [
+     "sft"
+    ],
+    "lineage_total": 1.0569037913889178e+18
+   },
+   {
+    "id": "20261203-achkrou-local-repeat-a01",
+    "new_flops": 3.448630413361152e+16,
+    "stages": [
+     "sft"
+    ],
+    "lineage_total": 1.0569037913889178e+18
+   },
+   {
+    "id": "20261203-achkrou-local-tinygsm-down-a01",
+    "new_flops": 0.0,
+    "note": "no checkpoint metadata in the record (failed, smoke or CPU-only)"
+   },
+   {
+    "id": "20261203-achkrou-local-tinygsm-up-a01",
+    "new_flops": 3.448630413361152e+16,
+    "stages": [
+     "sft"
+    ],
+    "lineage_total": 1.0569037913889178e+18
+   },
+   {
+    "id": "20261203-achkrou-sft-math-heavy-a01",
+    "new_flops": 3.448630413361152e+16,
+    "stages": [
+     "sft"
+    ],
+    "lineage_total": 1.0569037913889178e+18
+   },
+   {
+    "id": "20261209-achkrou-coverage768-lr10-a02",
+    "new_flops": 3.115939008778076e+17,
+    "stages": [
+     "sft"
+    ],
+    "lineage_total": 2.4116069620021985e+18
+   },
+   {
+    "id": "20261209-achkrou-mixture-smoltalk09-a01",
+    "new_flops": 3.115939008778076e+17,
+    "stages": [
+     "sft"
+    ],
+    "lineage_total": 2.4116069620021985e+18
+   },
+   {
+    "id": "20261209-achkrou-six-source-8331-768-a01",
+    "new_flops": 0.0,
+    "note": "no checkpoint metadata in the record (failed, smoke or CPU-only)"
+   },
+   {
+    "id": "20261209-achkrou-six-source-smoke-a01",
+    "new_flops": 0.0,
+    "note": "no checkpoint metadata in the record (failed, smoke or CPU-only)"
+   },
+   {
+    "id": "20261209-achkrou-warmdown02-768-a01",
+    "new_flops": 3.115939008778076e+17,
+    "stages": [
+     "sft"
+    ],
+    "lineage_total": 2.4116069620021985e+18
+   },
+   {
+    "id": "20261209-achkrou-warmdown02-smoke-a01",
+    "new_flops": 0.0,
+    "note": "no checkpoint metadata in the record (failed, smoke or CPU-only)"
+   },
+   {
+    "id": "20261210-achkrou-c2-t085s095-a01",
+    "new_flops": 3.115939008778076e+17,
+    "stages": [
+     "sft"
+    ],
+    "lineage_total": 2.4116069620021985e+18
+   },
+   {
+    "id": "20261210-achkrou-c4-rl-h10x10-a01",
+    "new_flops": 2.10558033143436e+16,
+    "stages": [
+     "rl"
+    ],
+    "lineage_total": 2.432662765316542e+18
+   },
+   {
+    "id": "20261210-achkrou-c4-rl-m20-a01",
+    "new_flops": 2.100019753006987e+16,
+    "stages": [
+     "rl"
+    ],
+    "lineage_total": 2.4326071595322685e+18
+   },
+   {
+    "id": "20261210-achkrou-c4-rl-m20r-a01",
+    "new_flops": 2.1012874228195056e+16,
+    "stages": [
+     "rl"
+    ],
+    "lineage_total": 2.4326198362303933e+18
+   },
+   {
+    "id": "20261210-achkrou-c4-rl-m30-a01",
+    "new_flops": 3.189962736032136e+16,
+    "stages": [
+     "rl"
+    ],
+    "lineage_total": 2.44350658936252e+18
+   },
+   {
+    "id": "20261210-achkrou-c5-calcmask-a01",
+    "new_flops": 3.115939008778076e+17,
+    "stages": [
+     "sft"
+    ],
+    "lineage_total": 2.4116069620021985e+18
+   },
+   {
+    "id": "20261210-achkrou-c5-rep48-a01",
+    "new_flops": 3.115939008778076e+17,
+    "stages": [
+     "sft"
+    ],
+    "lineage_total": 2.4116069620021985e+18
+   },
+   {
+    "id": "20261210-achkrou-c5-rl-rep48m20-a01",
+    "new_flops": 2.087834174333779e+16,
+    "stages": [
+     "rl"
+    ],
+    "lineage_total": 2.4324853037455365e+18
+   },
+   {
+    "id": "20261210-achkrou-mixture-meta050-a01",
+    "new_flops": 3.115939008778076e+17,
+    "stages": [
+     "sft"
+    ],
+    "lineage_total": 2.4116069620021985e+18
+   },
+   {
+    "id": "20261210-achkrou-mixture-order0999-a01",
+    "new_flops": 3.115939008778076e+17,
+    "stages": [
+     "sft"
+    ],
+    "lineage_total": 2.4116069620021985e+18
+   },
+   {
+    "id": "20261210-achkrou-mixture-ordertiny-a01",
+    "new_flops": 3.115939008778076e+17,
+    "stages": [
+     "sft"
+    ],
+    "lineage_total": 2.4116069620021985e+18
+   },
+   {
+    "id": "20261210-achkrou-mixture-screen-01-a02",
+    "new_flops": 0.0,
+    "note": "no checkpoint metadata in the record (failed, smoke or CPU-only)"
+   },
+   {
+    "id": "20261210-achkrou-mixture-screen-02-a01",
+    "new_flops": 0.0,
+    "note": "no checkpoint metadata in the record (failed, smoke or CPU-only)"
+   },
+   {
+    "id": "20261210-achkrou-mixture-screen-03-a01",
+    "new_flops": 0.0,
+    "note": "no checkpoint metadata in the record (failed, smoke or CPU-only)"
+   },
+   {
+    "id": "20261210-achkrou-mixture-screen-04-a02",
+    "new_flops": 0.0,
+    "note": "no checkpoint metadata in the record (failed, smoke or CPU-only)"
+   },
+   {
+    "id": "20261210-achkrou-mixture-screen-05-a01",
+    "new_flops": 0.0,
+    "note": "no checkpoint metadata in the record (failed, smoke or CPU-only)"
+   },
+   {
+    "id": "20261210-achkrou-mixture-smoke-a02",
+    "new_flops": 0.0,
+    "note": "no checkpoint metadata in the record (failed, smoke or CPU-only)"
+   },
+   {
+    "id": "20261210-achkrou-mixture-t070s080-a01",
+    "new_flops": 3.115939008778076e+17,
+    "stages": [
+     "sft"
+    ],
+    "lineage_total": 2.4116069620021985e+18
+   },
+   {
+    "id": "20261210-achkrou-mixture-t080s090-a01",
+    "new_flops": 3.115939008778076e+17,
+    "stages": [
+     "sft"
+    ],
+    "lineage_total": 2.4116069620021985e+18
+   },
+   {
+    "id": "20261210-achkrou-mixture-tiny070-a01",
+    "new_flops": 0.0,
+    "note": "no checkpoint metadata in the record (failed, smoke or CPU-only)"
+   },
+   {
+    "id": "20261210-achkrou-mixture-tiny070-a02",
+    "new_flops": 3.115939008778076e+17,
+    "stages": [
+     "sft"
+    ],
+    "lineage_total": 2.4116069620021985e+18
+   },
+   {
+    "id": "20261211-achkrou-c7-rl-pt16d-a01",
+    "new_flops": 2.084280997909219e+16,
+    "stages": [
+     "rl"
+    ],
+    "lineage_total": 2.9615102495134013e+18
+   }
+  ],
+  "total_new_training_flops": 4.2791033624397553e+18,
+  "total_new_training_flops_share_of_B_pct": 142.63677874799183,
+  "slurm_jobs": 51,
+  "gpu_hours": 19.506944444444443,
+  "campaign8_jobs_in_snapshot": [
+   {
+    "job": "5273306",
+    "name": "llm-c8-tiny",
+    "state": "FAILED",
+    "elapsed_s": 3,
+    "gpus": 1
+   },
+   {
+    "job": "5273330",
+    "name": "llm-c8-tiny",
+    "state": "FAILED",
+    "elapsed_s": 256,
+    "gpus": 1
+   },
+   {
+    "job": "5273431",
+    "name": "llm-c8-tiny",
+    "state": "PENDING",
+    "elapsed_s": 0,
+    "gpus": 0
+   }
+  ],
+  "note": "FLOPs: training stages only (ledgers); evaluation/inference is not charged by the project. GPU-hours include smoke, evaluation, data preparation and failed jobs of campaigns 0-7; campaign-8 reproduction jobs are listed separately. Records of local (non-Kuma) runs carry FLOPs but no Slurm job."
+ },
+ "dependencies": {
+  "ledger_flops": {
+   "20261209-pretraining-pt10-f1-a01 (amoussi, base_train)": 2.100013061124391e+18,
+   "20261210-pretraining-pt15-f1-a01 (amoussi, sft)": 3.115939008778076e+17
+  },
+  "slurm": [
+   {
+    "job": "5247443",
+    "name": "pt10f1",
+    "state": "COMPLETED",
+    "elapsed_s": 26646,
+    "gpus": 1
+   },
+   {
+    "job": "5259483",
+    "name": "pt15f1",
+    "state": "COMPLETED",
+    "elapsed_s": 3275,
+    "gpus": 1
+   },
+   {
+    "job": "5259485",
+    "name": "pt15f1r",
+    "state": "COMPLETED",
+    "elapsed_s": 2825,
+    "gpus": 1
+   },
+   {
+    "job": "5259861",
+    "name": "pt16d",
+    "state": "COMPLETED",
+    "elapsed_s": 34471,
+    "gpus": 1
+   }
+  ],
+  "gpu_hours": 18.671388888888888,
+  "note": "Teammate jobs our candidate and campaign 7 depend on (PT10-F1 pretraining, PT15-F1/F1r SFT, PT16-D pretraining+SFT). PT16-D and PT15-F1r FLOPs: see their ledgers (not in the candidate lineage)."
+ }
+}

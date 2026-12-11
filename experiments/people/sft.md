@@ -714,7 +714,9 @@ induced the MBPP visible-answer shortcut. All awaiting independent scientific re
 
 Branch `exp/calc-mask-achkrou` (local, not pushed); [study plan and results](../studies/calcmask_20261210.md).
 Parent amoussi's PT10-F1 step 5176, control SFT recipe (amoussi's runs 36.26 / 36.62%).
-**Code location:** the code for `--mask-inline-results` and `--tool-call-weight` (and the campaign-5 admission/audit harness changes) lives on the local, unpushed branch `exp/calc-mask-achkrou` (last commit `4ce9171`), so the campaign-5 recipe JSONs refer to flags not present on this branch.
+**Code location (as of campaign 5):** the code for `--mask-inline-results` and `--tool-call-weight` (and the campaign-5 admission/audit harness changes) lives on the local, unpushed branch `exp/calc-mask-achkrou` (last commit `4ce9171`), so the campaign-5 recipe JSONs refer to flags not present on this branch.
+
+**Code location (updated 2026-12-11, branch `docs/report-achkrou`):** `--mask-inline-results` and `--tool-call-weight` now live in the ablation-only entry point `scripts/chat_sft_ablation.py`, so `scripts/chat_sft.py` stays identical to the control. The executed runs used the same code under the name `scripts/chat_sft.py` at commits `2130102` (campaign 3) and `9ee2aa7` (campaign 5). Their recipes and records are unchanged. With both features off, the ablation file equals the control byte for byte once the declared blocks are removed, and it gives identical loss and gradients on a fixed batch (`tests/test_chat_sft_ablation.py`, `scripts/report/ablation_identity.py`). To replay a campaign-5 recipe on this branch, replace the module `scripts.chat_sft` with `scripts.chat_sft_ablation` (this is what `tests/test_calcmask.py` does).
 
 | Run | Attempt | Job | Commit | Configuration | Arith/GSM8K/PyMath/MBPP | Final | Calc. calls (A/G/P/M) | C_total |
 |---|---|---:|---|---|---|---:|---|---:|

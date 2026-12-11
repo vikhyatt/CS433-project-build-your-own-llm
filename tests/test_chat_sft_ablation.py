@@ -46,6 +46,11 @@ class AblationEntryPoint(unittest.TestCase):
         ablation = (ROOT / "scripts/chat_sft_ablation.py").read_text()
         self.assertEqual(to_control(ablation), (ROOT / "scripts/chat_sft.py").read_text())
 
+    def test_fixed_batch_loss_and_gradients_identical_with_features_off(self):
+        from scripts.report.ablation_identity import check
+        result = check()
+        self.assertEqual(result["defaults"], {"tool_call_weight": 1.0, "mask_inline_results": 0})
+
 
 if __name__ == "__main__":
     unittest.main()

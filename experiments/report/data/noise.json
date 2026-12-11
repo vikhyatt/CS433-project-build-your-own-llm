@@ -1,0 +1,818 @@
+{
+ "method": "Noise estimates for the report (rubric C): binomial standard errors, paired bootstrap over problems, replicate spread.\n\n    python -m scripts.report.noise      -> experiments/report/data/noise.json\n\nBinomial SE: subset sqrt(p(1-p)/n); family = 1/2 sqrt(sum over its 2 subsets); final = 1/4 sqrt(sum over 4 subsets)\n(the official final score is the mean of the four subset accuracies). Paired bootstrap: 10,000 resamples, seed 0,\nproblems resampled with replacement WITHIN each subset (stratified, same indices for both checkpoints), 95% percentile\ninterval of the final-score difference B - A in points. Replicate spread: sample SD of runs of the same recipe.",
+ "seed": 0,
+ "resamples": 10000,
+ "checkpoints": {
+  "control_vagrawal": {
+   "description": "Control SFT768 on the 40/20/10 base (vagrawal)",
+   "record": "20261203-vagrawal-coverage768-01-sft-a01",
+   "counts": {
+    "arithmetic": 28,
+    "gsm8k_easy": 49,
+    "python_math": 134,
+    "mbpp_easy": 13
+   },
+   "accuracy": {
+    "arithmetic": 14.000000000000002,
+    "gsm8k_easy": 33.33333333333333,
+    "python_math": 67.0,
+    "mbpp_easy": 14.285714285714285
+   },
+   "families": {
+    "math": 23.666666666666668,
+    "code": 40.642857142857146
+   },
+   "final": 32.154761904761905,
+   "se": {
+    "subsets": {
+     "arithmetic": 2.4535688292770597,
+     "gsm8k_easy": 3.8880789567986955,
+     "python_math": 3.32490601370926,
+     "mbpp_easy": 3.6682327929506817
+    },
+    "families": {
+     "math": 2.298758250355006,
+     "code": 2.4754258130308995
+    },
+    "final": 1.6890842525903567
+   }
+  },
+  "control_order0999": {
+   "description": "Control-mixture replicate, order only (achkrou)",
+   "record": "20261210-achkrou-mixture-order0999-a01",
+   "counts": {
+    "arithmetic": 27,
+    "gsm8k_easy": 46,
+    "python_math": 148,
+    "mbpp_easy": 9
+   },
+   "accuracy": {
+    "arithmetic": 13.5,
+    "gsm8k_easy": 31.292517006802722,
+    "python_math": 74.0,
+    "mbpp_easy": 9.89010989010989
+   },
+   "families": {
+    "math": 22.396258503401363,
+    "code": 41.94505494505494
+   },
+   "final": 32.17065672422815,
+   "se": {
+    "subsets": {
+     "arithmetic": 2.4163505540380514,
+     "gsm8k_easy": 3.8244025633279444,
+     "python_math": 3.1016124838541645,
+     "mbpp_easy": 3.1294361310944394
+    },
+    "families": {
+     "math": 2.261902129093418,
+     "code": 2.203030327673642
+    },
+    "final": 1.578729225219383
+   }
+  },
+  "control_ordertiny": {
+   "description": "Control-mixture replicate, order only (achkrou)",
+   "record": "20261210-achkrou-mixture-ordertiny-a01",
+   "counts": {
+    "arithmetic": 29,
+    "gsm8k_easy": 36,
+    "python_math": 143,
+    "mbpp_easy": 11
+   },
+   "accuracy": {
+    "arithmetic": 14.499999999999998,
+    "gsm8k_easy": 24.489795918367346,
+    "python_math": 71.5,
+    "mbpp_easy": 12.087912087912088
+   },
+   "families": {
+    "math": 19.49489795918367,
+    "code": 41.793956043956044
+   },
+   "final": 30.644427001569856,
+   "se": {
+    "subsets": {
+     "arithmetic": 2.489728900904675,
+     "gsm8k_easy": 3.54680030921179,
+     "python_math": 3.1919821428071935,
+     "mbpp_easy": 3.417269635227435
+    },
+    "families": {
+     "math": 2.1667107809664428,
+     "code": 2.3380805033107523
+    },
+    "final": 1.593836256357446
+   }
+  },
+  "pt10f1_sft_f1": {
+   "description": "PT10-F1 + control SFT768 (amoussi)",
+   "record": "20261210-pretraining-pt15-f1-a01",
+   "counts": {
+    "arithmetic": 49,
+    "gsm8k_easy": 48,
+    "python_math": 145,
+    "mbpp_easy": 14
+   },
+   "accuracy": {
+    "arithmetic": 24.5,
+    "gsm8k_easy": 32.6530612244898,
+    "python_math": 72.5,
+    "mbpp_easy": 15.384615384615385
+   },
+   "families": {
+    "math": 28.5765306122449,
+    "code": 43.94230769230769
+   },
+   "final": 36.259419152276294,
+   "se": {
+    "subsets": {
+     "arithmetic": 3.0411757594719844,
+     "gsm8k_easy": 3.8677840120762683,
+     "python_math": 3.1573327350787723,
+     "mbpp_easy": 3.7822243991880127
+    },
+    "families": {
+     "math": 2.460106865771932,
+     "code": 2.463431113600151
+    },
+    "final": 1.7407339430877626
+   }
+  },
+  "pt10f1_sft_f1r": {
+   "description": "PT10-F1 + control SFT768, replicate (amoussi)",
+   "record": "20261210-pretraining-pt15-f1r-a01",
+   "counts": {
+    "arithmetic": 56,
+    "gsm8k_easy": 52,
+    "python_math": 142,
+    "mbpp_easy": 11
+   },
+   "accuracy": {
+    "arithmetic": 28.000000000000004,
+    "gsm8k_easy": 35.374149659863946,
+    "python_math": 71.0,
+    "mbpp_easy": 12.087912087912088
+   },
+   "families": {
+    "math": 31.687074829931973,
+    "code": 41.543956043956044
+   },
+   "final": 36.61551543694401,
+   "se": {
+    "subsets": {
+     "arithmetic": 3.1749015732775088,
+     "gsm8k_easy": 3.9435510964776683,
+     "python_math": 3.208582241426889,
+     "mbpp_easy": 3.417269635227435
+    },
+    "families": {
+     "math": 2.531382786666717,
+     "code": 2.343754027188404
+    },
+    "final": 1.7248972253872414
+   }
+  },
+  "rl_h10x10": {
+   "description": "RL 1e7 math + 1e7 code on PT15-F1 (achkrou)",
+   "record": "20261210-achkrou-c4-rl-h10x10-a01",
+   "counts": {
+    "arithmetic": 48,
+    "gsm8k_easy": 58,
+    "python_math": 145,
+    "mbpp_easy": 12
+   },
+   "accuracy": {
+    "arithmetic": 24.0,
+    "gsm8k_easy": 39.455782312925166,
+    "python_math": 72.5,
+    "mbpp_easy": 13.186813186813188
+   },
+   "families": {
+    "math": 31.727891156462583,
+    "code": 42.84340659340659
+   },
+   "final": 37.28564887493459,
+   "se": {
+    "subsets": {
+     "arithmetic": 3.0199337741083,
+     "gsm8k_easy": 4.0311874935238015,
+     "python_math": 3.1573327350787723,
+     "mbpp_easy": 3.5468439409269483
+    },
+    "families": {
+     "math": 2.518455509232926,
+     "code": 2.374281572459878
+    },
+    "final": 1.7305946331614048
+   }
+  },
+  "rl_m20": {
+   "description": "RL 2e7 math on PT15-F1 (achkrou)",
+   "record": "20261210-achkrou-c4-rl-m20-a01",
+   "counts": {
+    "arithmetic": 51,
+    "gsm8k_easy": 56,
+    "python_math": 154,
+    "mbpp_easy": 14
+   },
+   "accuracy": {
+    "arithmetic": 25.5,
+    "gsm8k_easy": 38.095238095238095,
+    "python_math": 77.0,
+    "mbpp_easy": 15.384615384615385
+   },
+   "families": {
+    "math": 31.797619047619047,
+    "code": 46.19230769230769
+   },
+   "final": 38.99496336996337,
+   "se": {
+    "subsets": {
+     "arithmetic": 3.0820042180373473,
+     "gsm8k_easy": 4.005333726225781,
+     "python_math": 2.975735203273302,
+     "mbpp_easy": 3.7822243991880127
+    },
+    "families": {
+     "math": 2.5269273959911125,
+     "code": 2.406253384715184
+    },
+    "final": 1.7446645391065658
+   }
+  },
+  "rl_m20r": {
+   "description": "RL 2e7 math on PT15-F1, replicate = submission candidate (achkrou)",
+   "record": "20261210-achkrou-c4-rl-m20r-a01",
+   "counts": {
+    "arithmetic": 50,
+    "gsm8k_easy": 59,
+    "python_math": 152,
+    "mbpp_easy": 14
+   },
+   "accuracy": {
+    "arithmetic": 25.0,
+    "gsm8k_easy": 40.136054421768705,
+    "python_math": 76.0,
+    "mbpp_easy": 15.384615384615385
+   },
+   "families": {
+    "math": 32.56802721088435,
+    "code": 45.69230769230769
+   },
+   "final": 39.13016745159602,
+   "se": {
+    "subsets": {
+     "arithmetic": 3.0618621784789726,
+     "gsm8k_easy": 4.042884551168823,
+     "python_math": 3.0199337741083,
+     "mbpp_easy": 3.7822243991880127
+    },
+    "families": {
+     "math": 2.5357403008825417,
+     "code": 2.419980444436128
+    },
+    "final": 1.7525898140304512
+   }
+  },
+  "rl_m30": {
+   "description": "RL 3e7 math on PT15-F1 (achkrou)",
+   "record": "20261210-achkrou-c4-rl-m30-a01",
+   "counts": {
+    "arithmetic": 46,
+    "gsm8k_easy": 53,
+    "python_math": 21,
+    "mbpp_easy": 8
+   },
+   "accuracy": {
+    "arithmetic": 23.0,
+    "gsm8k_easy": 36.054421768707485,
+    "python_math": 10.5,
+    "mbpp_easy": 8.791208791208792
+   },
+   "families": {
+    "math": 29.527210884353742,
+    "code": 9.645604395604396
+   },
+   "final": 19.58640763997907,
+   "se": {
+    "subsets": {
+     "arithmetic": 2.975735203273302,
+     "gsm8k_easy": 3.9602796985972812,
+     "python_math": 2.1676600286945367,
+     "mbpp_easy": 2.968396775836071
+    },
+    "families": {
+     "math": 2.476833426530828,
+     "code": 1.8378063975017869
+    },
+    "final": 1.5420956664129937
+   }
+  },
+  "pt16d_sft": {
+   "description": "PT16-D (full-budget F1) + control SFT768 (amoussi)",
+   "record": "20261210-pretraining-pt16-d-a01",
+   "counts": {
+    "arithmetic": 39,
+    "gsm8k_easy": 61,
+    "python_math": 140,
+    "mbpp_easy": 11
+   },
+   "accuracy": {
+    "arithmetic": 19.5,
+    "gsm8k_easy": 41.49659863945578,
+    "python_math": 70.0,
+    "mbpp_easy": 12.087912087912088
+   },
+   "families": {
+    "math": 30.498299319727895,
+    "code": 41.043956043956044
+   },
+   "final": 35.77112768184197,
+   "se": {
+    "subsets": {
+     "arithmetic": 2.8015620642777126,
+     "gsm8k_easy": 4.063854412885115,
+     "python_math": 3.24037034920393,
+     "mbpp_easy": 3.417269635227435
+    },
+    "families": {
+     "math": 2.4679780534440443,
+     "code": 2.3546619587452167
+    },
+    "final": 1.705531340392439
+   }
+  },
+  "pt16d_rl": {
+   "description": "RL 2e7 math on PT16-D SFT (achkrou)",
+   "record": "20261211-achkrou-c7-rl-pt16d-a01",
+   "counts": {
+    "arithmetic": 59,
+    "gsm8k_easy": 62,
+    "python_math": 126,
+    "mbpp_easy": 10
+   },
+   "accuracy": {
+    "arithmetic": 29.5,
+    "gsm8k_easy": 42.17687074829932,
+    "python_math": 63.0,
+    "mbpp_easy": 10.989010989010989
+   },
+   "families": {
+    "math": 35.838435374149654,
+    "code": 36.99450549450549
+   },
+   "final": 36.41647043432757,
+   "se": {
+    "subsets": {
+     "arithmetic": 3.224709289222828,
+     "gsm8k_easy": 4.073139697829584,
+     "python_math": 3.4139420030223127,
+     "mbpp_easy": 3.278539503948441
+    },
+    "families": {
+     "math": 2.5975573621209636,
+     "code": 2.3666337527673402
+    },
+    "final": 1.7570045225643587
+   }
+  },
+  "c5_calcmask": {
+   "description": "Control SFT on PT10-F1 + inline-result mask + 4x call weight (achkrou)",
+   "record": "20261210-achkrou-c5-calcmask-a01",
+   "counts": {
+    "arithmetic": 36,
+    "gsm8k_easy": 52,
+    "python_math": 150,
+    "mbpp_easy": 12
+   },
+   "accuracy": {
+    "arithmetic": 18.0,
+    "gsm8k_easy": 35.374149659863946,
+    "python_math": 75.0,
+    "mbpp_easy": 13.186813186813188
+   },
+   "families": {
+    "math": 26.687074829931973,
+    "code": 44.09340659340659
+   },
+   "final": 35.390240711669286,
+   "se": {
+    "subsets": {
+     "arithmetic": 2.716615541441225,
+     "gsm8k_easy": 3.9435510964776683,
+     "python_math": 3.0618621784789726,
+     "mbpp_easy": 3.5468439409269483
+    },
+    "families": {
+     "math": 2.3943472623311255,
+     "code": 2.342813583135148
+    },
+    "final": 1.6749383793109456
+   }
+  },
+  "c5_rep48": {
+   "description": "SFT GSM8K x4 / MBPP x8 on PT10-F1 (achkrou)",
+   "record": "20261210-achkrou-c5-rep48-a01",
+   "counts": {
+    "arithmetic": 47,
+    "gsm8k_easy": 50,
+    "python_math": 138,
+    "mbpp_easy": 7
+   },
+   "accuracy": {
+    "arithmetic": 23.5,
+    "gsm8k_easy": 34.01360544217687,
+    "python_math": 69.0,
+    "mbpp_easy": 7.6923076923076925
+   },
+   "families": {
+    "math": 28.756802721088437,
+    "code": 38.34615384615384
+   },
+   "final": 33.55147828362114,
+   "se": {
+    "subsets": {
+     "arithmetic": 2.9981244136960026,
+     "gsm8k_easy": 3.907462935476132,
+     "python_math": 3.2703210851535665,
+     "mbpp_easy": 2.7933578430867803
+    },
+    "families": {
+     "math": 2.4625706381807477,
+     "code": 2.1504562329616497
+    },
+    "final": 1.634680103102251
+   }
+  },
+  "c5_rl-rep48m20": {
+   "description": "RL 2e7 math on rep48 (achkrou)",
+   "record": "20261210-achkrou-c5-rl-rep48m20-a01",
+   "counts": {
+    "arithmetic": 68,
+    "gsm8k_easy": 65,
+    "python_math": 139,
+    "mbpp_easy": 5
+   },
+   "accuracy": {
+    "arithmetic": 34.0,
+    "gsm8k_easy": 44.21768707482993,
+    "python_math": 69.5,
+    "mbpp_easy": 5.4945054945054945
+   },
+   "families": {
+    "math": 39.10884353741497,
+    "code": 37.497252747252745
+   },
+   "final": 38.30304814233386,
+   "se": {
+    "subsets": {
+     "arithmetic": 3.349626844888845,
+     "gsm8k_easy": 4.096260827914761,
+     "python_math": 3.2555721463361857,
+     "mbpp_easy": 2.3887579162930535
+    },
+    "families": {
+     "math": 2.645720732159241,
+     "code": 2.0189672101505716
+    },
+    "final": 1.6640362667502482
+   }
+  }
+ },
+ "comparisons": [
+  {
+   "a": "control_vagrawal",
+   "b": "pt10f1_sft_f1",
+   "what": "control SFT (40/20/10 base) -> PT10-F1 SFT (pretraining change, amoussi)",
+   "observed": 4.104657247514389,
+   "ci95": [
+    0.6336342229199373,
+    7.597592883307169
+   ],
+   "p_le_0": 0.0104,
+   "per_subset": {
+    "arithmetic": {
+     "gained": 32,
+     "lost": 11
+    },
+    "gsm8k_easy": {
+     "gained": 21,
+     "lost": 22
+    },
+    "python_math": {
+     "gained": 27,
+     "lost": 16
+    },
+    "mbpp_easy": {
+     "gained": 5,
+     "lost": 4
+    }
+   }
+  },
+  {
+   "a": "pt10f1_sft_f1",
+   "b": "rl_m20r",
+   "what": "PT10-F1 SFT -> RL 2e7 math (submission candidate)",
+   "observed": 2.8707482993197293,
+   "ci95": [
+    -0.040620094191522876,
+    5.735609628466771
+   ],
+   "p_le_0": 0.0264,
+   "per_subset": {
+    "arithmetic": {
+     "gained": 15,
+     "lost": 14
+    },
+    "gsm8k_easy": {
+     "gained": 22,
+     "lost": 11
+    },
+    "python_math": {
+     "gained": 17,
+     "lost": 10
+    },
+    "mbpp_easy": {
+     "gained": 3,
+     "lost": 3
+    }
+   }
+  },
+  {
+   "a": "pt10f1_sft_f1",
+   "b": "rl_m20",
+   "what": "PT10-F1 SFT -> RL 2e7 math (first run)",
+   "observed": 2.7355442176870763,
+   "ci95": [
+    -0.12938252223966526,
+    5.681907378335949
+   ],
+   "p_le_0": 0.0299,
+   "per_subset": {
+    "arithmetic": {
+     "gained": 14,
+     "lost": 12
+    },
+    "gsm8k_easy": {
+     "gained": 23,
+     "lost": 15
+    },
+    "python_math": {
+     "gained": 16,
+     "lost": 7
+    },
+    "mbpp_easy": {
+     "gained": 2,
+     "lost": 2
+    }
+   }
+  },
+  {
+   "a": "rl_m20r",
+   "b": "rl_m30",
+   "what": "RL 2e7 -> RL 3e7 math (collapse)",
+   "observed": -19.543759811616955,
+   "ci95": [
+    -22.713893249607537,
+    -16.398286237571952
+   ],
+   "p_le_0": 1.0,
+   "per_subset": {
+    "arithmetic": {
+     "gained": 11,
+     "lost": 15
+    },
+    "gsm8k_easy": {
+     "gained": 10,
+     "lost": 16
+    },
+    "python_math": {
+     "gained": 2,
+     "lost": 133
+    },
+    "mbpp_easy": {
+     "gained": 2,
+     "lost": 8
+    }
+   }
+  },
+  {
+   "a": "pt10f1_sft_f1",
+   "b": "rl_h10x10",
+   "what": "PT10-F1 SFT -> RL 1e7 math + 1e7 code",
+   "observed": 1.0262297226582944,
+   "ci95": [
+    -2.203492935635793,
+    4.260269492412349
+   ],
+   "p_le_0": 0.2664,
+   "per_subset": {
+    "arithmetic": {
+     "gained": 10,
+     "lost": 11
+    },
+    "gsm8k_easy": {
+     "gained": 23,
+     "lost": 13
+    },
+    "python_math": {
+     "gained": 19,
+     "lost": 19
+    },
+    "mbpp_easy": {
+     "gained": 4,
+     "lost": 6
+    }
+   }
+  },
+  {
+   "a": "pt10f1_sft_f1",
+   "b": "pt16d_sft",
+   "what": "PT10-F1 SFT -> PT16-D SFT (longer pretraining, amoussi)",
+   "observed": -0.48829147043432697,
+   "ci95": [
+    -4.324110413396127,
+    3.4362244897959178
+   ],
+   "p_le_0": 0.5976,
+   "per_subset": {
+    "arithmetic": {
+     "gained": 16,
+     "lost": 26
+    },
+    "gsm8k_easy": {
+     "gained": 33,
+     "lost": 20
+    },
+    "python_math": {
+     "gained": 24,
+     "lost": 29
+    },
+    "mbpp_easy": {
+     "gained": 5,
+     "lost": 8
+    }
+   }
+  },
+  {
+   "a": "rl_m20r",
+   "b": "pt16d_rl",
+   "what": "PT10-F1 lineage (RL) -> PT16-D lineage (RL)",
+   "observed": -2.713697017268446,
+   "ci95": [
+    -6.2138278388278385,
+    0.7311616954474098
+   ],
+   "p_le_0": 0.9367,
+   "per_subset": {
+    "arithmetic": {
+     "gained": 20,
+     "lost": 11
+    },
+    "gsm8k_easy": {
+     "gained": 18,
+     "lost": 15
+    },
+    "python_math": {
+     "gained": 12,
+     "lost": 38
+    },
+    "mbpp_easy": {
+     "gained": 4,
+     "lost": 8
+    }
+   }
+  },
+  {
+   "a": "pt16d_sft",
+   "b": "pt16d_rl",
+   "what": "PT16-D SFT -> RL 2e7 math",
+   "observed": 0.6453427524856105,
+   "ci95": [
+    -2.395473574045003,
+    3.7413657770800626
+   ],
+   "p_le_0": 0.3364,
+   "per_subset": {
+    "arithmetic": {
+     "gained": 29,
+     "lost": 9
+    },
+    "gsm8k_easy": {
+     "gained": 18,
+     "lost": 17
+    },
+    "python_math": {
+     "gained": 14,
+     "lost": 28
+    },
+    "mbpp_easy": {
+     "gained": 1,
+     "lost": 2
+    }
+   }
+  },
+  {
+   "a": "pt10f1_sft_f1",
+   "b": "c5_calcmask",
+   "what": "PT10-F1 SFT -> + inline-result mask + 4x call weight",
+   "observed": -0.8691784406070109,
+   "ci95": [
+    -4.168694400837258,
+    2.346023024594453
+   ],
+   "p_le_0": 0.6935,
+   "per_subset": {
+    "arithmetic": {
+     "gained": 13,
+     "lost": 26
+    },
+    "gsm8k_easy": {
+     "gained": 23,
+     "lost": 19
+    },
+    "python_math": {
+     "gained": 17,
+     "lost": 12
+    },
+    "mbpp_easy": {
+     "gained": 2,
+     "lost": 4
+    }
+   }
+  },
+  {
+   "a": "c5_rep48",
+   "b": "c5_rl-rep48m20",
+   "what": "rep48 SFT -> RL 2e7 math",
+   "observed": 4.751569858712717,
+   "ci95": [
+    1.7514390371533233,
+    7.821428571428571
+   ],
+   "p_le_0": 0.001,
+   "per_subset": {
+    "arithmetic": {
+     "gained": 31,
+     "lost": 10
+    },
+    "gsm8k_easy": {
+     "gained": 22,
+     "lost": 7
+    },
+    "python_math": {
+     "gained": 18,
+     "lost": 17
+    },
+    "mbpp_easy": {
+     "gained": 2,
+     "lost": 4
+    }
+   }
+  }
+ ],
+ "replicates": {
+  "control mixture (3 runs; 2 differ only by sampling order)": {
+   "runs": [
+    "control_vagrawal",
+    "control_order0999",
+    "control_ordertiny"
+   ],
+   "finals": [
+    32.154761904761905,
+    32.17065672422815,
+    30.644427001569856
+   ],
+   "mean": 31.656615210186636,
+   "sd": 0.8766167284330159,
+   "range": 1.5262297226582966
+  },
+  "PT10-F1 + control SFT (2 independent SFT runs)": {
+   "runs": [
+    "pt10f1_sft_f1",
+    "pt10f1_sft_f1r"
+   ],
+   "finals": [
+    36.259419152276294,
+    36.61551543694401
+   ],
+   "mean": 36.43746729461015,
+   "sd": 0.25179809764387595,
+   "range": 0.35609628466771426
+  },
+  "RL 2e7 math from the same SFT checkpoint (2 runs; same seed, GPU nondeterminism only)": {
+   "runs": [
+    "rl_m20",
+    "rl_m20r"
+   ],
+   "finals": [
+    38.99496336996337,
+    39.13016745159602
+   ],
+   "mean": 39.0625654107797,
+   "sd": 0.09560372296654687,
+   "range": 0.13520408163265074
+  }
+ }
+}

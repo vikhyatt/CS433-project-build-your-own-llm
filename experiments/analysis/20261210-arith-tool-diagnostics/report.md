@@ -310,7 +310,7 @@ than submit a job.
 
 **Code**
 - `nanochat/sft_weights.py` (new): `tool_call_mask`, `tool_call_weights` and `weighted_sft_loss`.
-- `scripts/chat_sft.py`: a new flag `--tool-call-weight`, default 1.0.
+- `scripts/chat_sft.py`: a new flag `--tool-call-weight`, default 1.0. (On `docs/report-achkrou` this flag lives in `scripts/chat_sft_ablation.py`; `scripts/chat_sft.py` is the control.)
   - With the default, the training step runs the original `loss = model(x, y)` line unchanged.
   - With any other value, it computes per-token cross-entropy (`loss_reduction='none'`) and applies the weights.
   - The logged `train_loss` stays the unweighted mean, so it is comparable with unweighted runs.
