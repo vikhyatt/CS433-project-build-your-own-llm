@@ -1,6 +1,6 @@
 # Campaign 7 (achkrou): full-budget PT10-F1 → control SFT → math RL 2e7
 
-Status: awaiting independent scientific review. Branch `pt/pt10f1-fullbudget-achkrou` (local, from pushed
+Status: awaiting independent scientific review. Branch `pt/pt10f1-fullbudget-achkrou` (pushed; from
 `rl/pt10f1-achkrou` `3f9a2a5`). Authorization: up to 8 GPU jobs (campaign-7 brief, 2026-12-11).
 
 ## 1. Repository and team survey (2026-12-11, before any compute)
