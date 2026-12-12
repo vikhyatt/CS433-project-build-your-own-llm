@@ -622,3 +622,10 @@ Independent scientific review pending. Calculator audit complete;Python deferred
 2026-12-09: a04 smoke/preparation completed0:0; corrected coverage gate passes. PT-heavy5249919 training361/6256; other parents Priority-pending, SFT pair Dependency-pending. [Prep review](records/20261209-vagrawal-budget95-01-prep-a04/review.md). No quality scores.
 
 2026-12-10: all five budget95 candidates completed/evaluated; balanced35.5851% highest observed, no40%. [Results](analysis/20261210-budget95-results.md). All runtime/evidence checks pass, scientific review pending.
+
+**F1 smoke completion:** [record](records/20261212-vagrawal-f1-01-smoke-a01/review.md).
+Job5284085 COMPLETED/0:0 in5m38s; both FLOP checks, full provided smoke and
+nativeRL smoke passed. Archive destination verified; compact indexed files
+SHA256-checked locally. Prep5284086 pending QOSGrpGRES (shared QoS GPU limit),
+policy jobs5284087-5284091 pending dependencies. No policy result/failure yet;
+no resubmission. Independent scientific review pending.

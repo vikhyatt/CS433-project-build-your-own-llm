@@ -1,0 +1,59 @@
+{
+  "name": "mbpp",
+  "kind": "rl",
+  "pipeline_version": "1.1",
+  "spec": {
+    "registry": "mbpp"
+  },
+  "inputs": [
+    {
+      "registry": "mbpp",
+      "desc": "MBPP train/prompt/validation splits (474 problems, never the test split)"
+    }
+  ],
+  "counts": {
+    "raw": 474,
+    "empty": 0,
+    "filtered": 0,
+    "duplicates": 0,
+    "contaminated": 32,
+    "train": 420,
+    "val": 22
+  },
+  "train_chars": 152071,
+  "decontamination": {
+    "suites": [
+      {
+        "file": "code_val.jsonl",
+        "dir": "val",
+        "sha256": "2d8b9a099ac3cee47d71c8ca27f4958eeafb34da17b54eccdc84289b9f9909e1"
+      },
+      {
+        "file": "math_val.jsonl",
+        "dir": "val",
+        "sha256": "51f486f5817e0890d6d12718afe7f50489f28c8626777a0e3c5add9c2c014a32"
+      }
+    ],
+    "ngram": 13,
+    "ngram_short": 8,
+    "removed": 32,
+    "examples": [],
+    "exclude": "3d68bf343c3ed5f831d751a8729d0c4ec9905db88aa75ea6127d425a7097ec17",
+    "excluded": 32
+  },
+  "data_flops": 0.0,
+  "outputs": [
+    {
+      "file": "train.jsonl",
+      "bytes": 193159,
+      "content_sha256": "3ad247516402eef1dc4952bec8cb1be1a3dc3ac80a9f841a99b3dd6f5067abf3"
+    },
+    {
+      "file": "val.jsonl",
+      "bytes": 9829,
+      "content_sha256": "36a7b7dec6892340c469b09ad44d5e36dea615a0827c561adcbc9a1b65252ef6"
+    }
+  ],
+  "fingerprint": "8261ef1acc2f7790fd286425fe61614cc118791fea6c8a88fb424415e6da0f82",
+  "built_at": "2026-12-12T09:33:09+00:00"
+}

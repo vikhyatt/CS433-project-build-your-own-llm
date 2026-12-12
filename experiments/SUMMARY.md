@@ -1077,3 +1077,10 @@ Smoke5284085 pending priority; prep5284086, rebuild5284087, scaled5284088,
 SFT5284089, RL5284090/5284091 pending dependencies.35 local and19 Kuma preflight
 checks passed; no GPU smoke/policy result yet. All jobs use immutable separate
 checkouts and cs-433/l40s/academic1GPU.
+
+**F1 smoke completion:** [record](records/20261212-vagrawal-f1-01-smoke-a01/review.md).
+Job5284085 COMPLETED/0:0 in5m38s; both FLOP checks, full provided smoke and
+nativeRL smoke passed. Archive destination verified; compact indexed files
+SHA256-checked locally. Prep5284086 pending QOSGrpGRES (shared QoS GPU limit),
+policy jobs5284087-5284091 pending dependencies. No policy result/failure yet;
+no resubmission. Independent scientific review pending.

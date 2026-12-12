@@ -933,3 +933,10 @@ correction or automatic reference promotion. Same-parent ordering pair is clean;
 allocation arms jointly change horizon/mixture/schedule.523 compared-model+41
 parent compact indexed files and all matched outputs checked. Archive receipts
 verified; scratch temporary. Independent scientific review pending.
+
+**F1 smoke completion:** [record](../records/20261212-vagrawal-f1-01-smoke-a01/review.md).
+Job5284085 COMPLETED/0:0 in5m38s; both FLOP checks, full provided smoke and
+nativeRL smoke passed. Archive destination verified; compact indexed files
+SHA256-checked locally. Prep5284086 pending QOSGrpGRES (shared QoS GPU limit),
+policy jobs5284087-5284091 pending dependencies. No policy result/failure yet;
+no resubmission. Independent scientific review pending.

@@ -1,0 +1,18 @@
+{
+  "completed_steps": 100,
+  "source_tokens": {
+    "finemath": 327680,
+    "codeparrot": 81920
+  },
+  "source_flops": {
+    "finemath": 11338949591040.0,
+    "codeparrot": 2834737397760.0
+  },
+  "source_budget_percent": {
+    "finemath": 0.000377964986368,
+    "codeparrot": 9.4491246592e-05
+  },
+  "pretraining_flops": 14173686988800.0,
+  "row_rounding_tolerance_tokens": 256,
+  "accounting": "Consumed source-homogeneous rows, excluding prefetched batches; BOS/cropped positions included as compute positions."
+}
