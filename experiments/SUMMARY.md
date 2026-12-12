@@ -1056,3 +1056,18 @@ correction or automatic reference promotion. Same-parent ordering pair is clean;
 allocation arms jointly change horizon/mixture/schedule.523 compared-model+41
 parent compact indexed files and all matched outputs checked. Archive receipts
 verified; scratch temporary. Independent scientific review pending.
+
+## Authorized F1 reproduction and scale follow-up,12 December2026
+
+[Study](studies/f1_sft_rl_20261212.md),
+[specification](../configs/studies/20261212-f1-sft-rl-v1.json).
+No measured results yet. Faithful random-init F1 rebuild5176 (historical code<=3
+passes expressly authorized) feeds fresh original-mixture SFT1109 (~85%B) and
+one20M-math/0-code native RL child (~85.7%B). Independent scaled PT5863 with
+web20% of PT/code safe absolute2-pass quota/residual unique math split calc-rest
+feeds controlSFT1109 and its own20M math RL child (~94.99%B). Fresh shared smoke,
+RL smoke, exact current native packing and source capacity gate all updates.
+No protected/training/reward/solver edits; no tail-packing intervention.
+Original F1 weights are inaccessible, so the first comparison also changes parent
+realization; SFT-to-own-RL contrasts preserve exact parent. All final endpoints
+preselected, full638 official evaluation; results and independent review pending.

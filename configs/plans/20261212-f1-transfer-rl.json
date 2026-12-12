@@ -1,0 +1,34 @@
+{
+  "note": "F1 study: exact cumulative ancestors, native SFT1109 and optional fixed 20M math RL.",
+  "models": {
+    "policy": {
+      "depth": 12,
+      "aspect_ratio": 64,
+      "head_dim": 128,
+      "max_seq_len": 1024,
+      "window_pattern": "L",
+      "vocab_size": 32768
+    }
+  },
+  "train": [
+    {
+      "model": "policy",
+      "stage": "pretraining",
+      "steps": 5176,
+      "batch_size": 512
+    },
+    {
+      "model": "policy",
+      "stage": "sft",
+      "steps": 1109,
+      "batch_size": 512
+    },
+    {
+      "model": "policy",
+      "stage": "rl",
+      "math_tokens": 20000000,
+      "code_tokens": 0
+    }
+  ],
+  "data": []
+}

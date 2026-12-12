@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "date": "2026-12-12",
+  "track": "integration",
+  "smoke_id": "20261212-vagrawal-f1-01-smoke-a01",
+  "smoke_recipe": "configs/experiments/20261212-vagrawal-f1-01-smoke.json",
+  "prep_id": "20261212-vagrawal-f1-01-prep-a01",
+  "f1_parent": "20261212-vagrawal-f1-01-rebuild-pt-a01",
+  "f1_parent_mode": "rebuild",
+  "f1_base_uid": "3e4a01e5dd2640ac8b533587649963ad",
+  "parent_inputs": [
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-f1-a01/base/base_checkpoints/20261209-pretraining-pt10-f1-a01/model_005176.pt",
+      "destination": "base_checkpoints/20261209-pretraining-pt10-f1-a01/model_005176.pt",
+      "sha256": "0b662a953dfd100c97cae39b52c0c5d3be86ea892bc7fe7179eff5c2fb6b9014",
+      "producer_run": "20261209-pretraining-pt10-f1-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-f1-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-f1-a01/base/base_checkpoints/20261209-pretraining-pt10-f1-a01/meta_005176.json",
+      "destination": "base_checkpoints/20261209-pretraining-pt10-f1-a01/meta_005176.json",
+      "sha256": "00c71803ddeedf2e7c5549504e020c0748d1adae1e3d640bca1ab28947b09a33",
+      "producer_run": "20261209-pretraining-pt10-f1-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-f1-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-f1-a01/base/base_checkpoints/20261209-pretraining-pt10-f1-a01/optim_005176_rank0.pt",
+      "destination": "base_checkpoints/20261209-pretraining-pt10-f1-a01/optim_005176_rank0.pt",
+      "sha256": "196b8445c8326480f5abe7f06a0095fab9ee40626fc382c15a1f876eba0bd65a",
+      "producer_run": "20261209-pretraining-pt10-f1-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-f1-a01"
+    }
+  ],
+  "scaled_pretraining_steps": 5863,
+  "sft_steps": 1109,
+  "math_tokens": 20000000,
+  "code_tokens": 0,
+  "ids": {
+    "transfer-sft": "20261212-vagrawal-f1-01-sft1109-a01",
+    "transfer-rl": "20261212-vagrawal-f1-01-rl20-a01",
+    "scaled": "20261212-vagrawal-f1-01-scale95-a01",
+    "scaled-rl": "20261212-vagrawal-f1-01-scale95rl-a01",
+    "rebuild-pt": "20261212-vagrawal-f1-01-rebuild-pt-a01"
+  },
+  "plans": {
+    "transfer-sft": "configs/plans/20261212-f1-transfer-sft.json",
+    "transfer-rl": "configs/plans/20261212-f1-transfer-rl.json",
+    "scaled": "configs/plans/20261212-f1-scaled.json",
+    "scaled-rl": "configs/plans/20261212-f1-scaled-rl.json",
+    "rebuild-pt": "configs/plans/20261212-f1-rebuild-pt.json"
+  },
+  "rl_problem_producer": "20261205-vagrawal-rlreadiness-01-diagnostic-a01",
+  "rl_fingerprint": "e03f6abf66c5ba950e6c2640156436f1f55d9b1f4acce45d08c777a286b96760",
+  "controls": {
+    "transfer-sft": "20261210-pretraining-pt15-f1-a01:768 (36.2594%)",
+    "transfer-rl": "20261212-vagrawal-f1-01-sft1109-a01",
+    "scaled": "20261212-vagrawal-f1-01-sft1109-a01",
+    "scaled-rl": "20261212-vagrawal-f1-01-scale95-a01",
+    "rebuild-pt": "20261209-pretraining-pt10-f1-a01 (original F1 base, inaccessible)"
+  },
+  "hypotheses": {
+    "transfer-sft": "Does coverage-first SFT1109 improve the exact saved F1 pretrained parent relative to its controlSFT768?",
+    "transfer-rl": "Does native20M math-only RL improve the new F1 SFT1109 checkpoint?",
+    "scaled": "Can F1 worked-calculation selection at ~79.29% PT plus unchanged controlSFT1109 improve quality before RL?",
+    "scaled-rl": "Does native20M math-only RL improve the scaled F1 SFT1109 checkpoint at ~94.99% cumulative budget?",
+    "rebuild-pt": "Faithfully reproduce F1 from random init to remove dependence on inaccessible colleague files; first-pass FineWeb/math and historical at-most-three-pass CodeParrot."
+  },
+  "changes": [
+    "User authorizes F1-parent fresh SFT1109 and its independent native20M math RL child, plus one scaled random-init lineage; confirmed ~79.3%PT/15%SFT/0.7%RL rather than 2-3% RL. No additional sweep.",
+    "SFT keeps exact full six-source fingerprints/tokenizer, native mixture2,2,1,1,1,1, LR0.8, optimizer loading, global512/micro32/context1024 and schedule rule. Scaling horizon changes normalized LR progress. Never continue a completed zero-LR SFT run.",
+    "Scaled PT5863 uses FineWeb20% of packed training rows, same maximal safe absolute two-pass CodeParrot quota as completed budget95, remaining rows FineMath. Half of math targets worked-calculation pages. If first-pass capacity is smaller, cap calc before repeat and transfer residual to rest. All allocations freeze before policy updates.",
+    "FineMath select-only calculation rule copied from PT10-F1; calc64 shards, complement32 shards. Source text unchanged, catalog sources only, no generated targets. Fixed original four-shard tokenizer imported, never retrained for candidates.",
+    "Native architecture/training/packing/rewards/sampling/optimizer/solver/evaluation unchanged. RL20M math/0code, final budget-exhaustion checkpoint; no collapse-driven intermediate promotion. Failed attempts/checkpoints retained.",
+    "Every attempt uses cs-433/l40s/academic1GPU, pinned existing environment, mandatory online W&B, immutable checkouts, sealed archives and verified compact export. Fresh full provided smoke plus native RL smoke and exact current packing/capacity gates precede policy updates.",
+    "User explicitly authorizes faithful random-init F1 rebuild instead of waiting for inaccessible parent files, including historical up-to-three CodeParrot passes. This is a new F1 realization, not bitwise reproduction. Only this ancestor has the exception; scaled lineage retains <=2 passes. Rebuilt final5176 model+metadata+optimizer feed fresh SFT1109."
+  ],
+  "f1_pretraining_stage": {
+    "name": "pretrain",
+    "module": "scripts.base_train",
+    "distributed": true,
+    "args": [
+      "--depth=12",
+      "--aspect-ratio=64",
+      "--head-dim=128",
+      "--max-seq-len=1024",
+      "--window-pattern=L",
+      "--mixture=configs/mixtures/20261209-pt10-f1.json",
+      "--num-iterations=5176",
+      "--batch-size=512",
+      "--device-batch-size=32",
+      "--embedding-lr=0.3",
+      "--unembedding-lr=0.008",
+      "--matrix-lr=0.02",
+      "--scalar-lr=0.5",
+      "--weight-decay=0.28",
+      "--warmup-steps=40",
+      "--warmdown-ratio=0.65",
+      "--final-lr-frac=0.05",
+      "--eval-every=250",
+      "--eval-tokens=10485760",
+      "--sample-every=2000",
+      "--save-every=-1",
+      "--resume-from-step=-1",
+      "--device-type=cuda",
+      "--model-tag={run_id}",
+      "--run=dummy",
+      "--mixture-unit=packed",
+      "--max-source-epochs=1",
+      "--repeat-sources=codeparrot,finemath_calc"
+    ]
+  }
+}

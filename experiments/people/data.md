@@ -1,5 +1,17 @@
 # Data contributor summary
 
+**12 December F1 reproduction/scale study:**
+[design and reproducibility](../studies/f1_sft_rl_20261212.md),
+[frozen spec](../../configs/studies/20261212-f1-sft-rl-v1.json).
+User chose faithful F1 rebuild because original colleague files are unreadable.
+Rebuild5176 ->fresh controlSFT1109 ->native20M math RL; parallel scaled PT5863
+->same SFT1109 ->20M math RL (~94.99%B). Only faithful reproduction permits its
+historical code<=3 passes; scaled code<=2, web/math first pass. Exact original
+six-source SFT fingerprints, optimizer loading/LR0.8/packing remain fixed.
+No policy results yet; smoke/preparation and independent scientific review pending.
+The rebuilt parent changes realization as well as horizon versus historical F1;
+do not label it an isolated same-checkpoint duration test.
+
 **Late live loss update,4750:** [curves/table/limits](../analysis/20261208-codecap-losses-late.md).
 Current70 trainEMA1.6838/BPB0.8543,75 trainEMA1.6772/BPB0.8490; earlier combined
 1.6354/0.8576. Recent-window training means also higher for current models; own

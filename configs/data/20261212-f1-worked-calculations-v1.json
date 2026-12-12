@@ -1,0 +1,25 @@
+{
+  "comment": "F1 select-only rule copied unchanged; exact candidate tokenizer imported; no SFT pool changes.",
+  "pretrain": {
+    "fineweb": {
+      "registry": "fineweb",
+      "num_shards": 4
+    },
+    "finemath_calc": {
+      "registry": "finemath",
+      "num_shards": 64,
+      "filter": "filters.f1_worked_calculations_v1:worked_calculation",
+      "data_flops": 0
+    },
+    "finemath_rest": {
+      "registry": "finemath",
+      "num_shards": 32,
+      "filter": "filters.f1_worked_calculations_v1:not_worked_calculation",
+      "data_flops": 0
+    },
+    "codeparrot": {
+      "registry": "codeparrot",
+      "num_shards": 10
+    }
+  }
+}

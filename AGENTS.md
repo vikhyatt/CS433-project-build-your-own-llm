@@ -1,5 +1,26 @@
 # Repository instructions for people and coding agents
 
+Latest authorization,2026-12-12: F1 reproduction +SFT1109 +native20M math RL,
+and one scaled lineage near95%B. Read
+`configs/studies/20261212-f1-sft-rl-v1.json` and
+`experiments/studies/f1_sft_rl_20261212.md`. The user confirmed ~79.3%PT/15%SFT/
+0.7%RL, NOT2-3%RL. Original colleague F1 files are unreadable; the user explicitly
+chose a faithful random-init F1 rebuild5176, including its historical code<=3-pass
+exception. This exception applies only to that ancestor. Its final model+meta+
+optimizer feed fresh controlSFT1109, then an independent native20M-math/0-code RL
+child. It is a new F1 realization, so historical768 comparisons are not pure
+same-parent duration contrasts. Scaled PT5863 uses web20% of PT rows, existing
+safe two-pass absolute code quota, remaining unique FineMath; calc targets half
+of math, capped before repetition with residual transferred to rest by the frozen
+capacity-only rule. Native packing/model/optimizer/rewards/evaluation unchanged.
+No tail-packing intervention. Both SFT1109 runs keep exact six-source control
+bytes/mixture, LR0.8, optimizer loading and native schedule rule. Fresh provided
+and RL smoke, exact packing/source-capacity gates, immutable clones, online W&B,
+cs-433/l40s/academic, sealed destination checks and compact export remain required.
+Preselect finalSFT1109/final RL token endpoint; no intermediate score promotion.
+Two PT parents may run in parallel; each RL waits for its own full SFT evaluation.
+No additional sweep or automatic scientific verification/reference promotion.
+
 Revision4 recovery: prepa03 false-failed global coverage by counting inactive
 filtered aliases. Active six-source pool1417378; full profile1716675 is not the
 training population. Use v4/a04. Preserve100-row buffer/copy limits. Persist
