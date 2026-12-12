@@ -1071,3 +1071,9 @@ No protected/training/reward/solver edits; no tail-packing intervention.
 Original F1 weights are inaccessible, so the first comparison also changes parent
 realization; SFT-to-own-RL contrasts preserve exact parent. All final endpoints
 preselected, full638 official evaluation; results and independent review pending.
+
+Submission: [receipt](launches/20261212-vagrawal-f1-01.json), sourceb2c51f6.
+Smoke5284085 pending priority; prep5284086, rebuild5284087, scaled5284088,
+SFT5284089, RL5284090/5284091 pending dependencies.35 local and19 Kuma preflight
+checks passed; no GPU smoke/policy result yet. All jobs use immutable separate
+checkouts and cs-433/l40s/academic1GPU.

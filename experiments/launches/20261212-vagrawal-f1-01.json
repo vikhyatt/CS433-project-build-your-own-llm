@@ -1,0 +1,158 @@
+{
+  "submitted_at_utc": "2026-12-12T09:22:51.952411+00:00",
+  "source_commit": "b2c51f6c20886927ca6c4f88cea9010bf6b39af6",
+  "account": "cs-433",
+  "partition": "l40s",
+  "qos": "academic",
+  "gpus_per_job": 1,
+  "planned_cumulative_flops": {
+    "transfer-sft": 2549957899761745920,
+    "transfer-rl": 2.570851899009746e+18,
+    "scaled": 2828688381406347264,
+    "scaled-rl": 2.8495823806543473e+18,
+    "rebuild-pt": 2100013061124390912
+  },
+  "jobs": [
+    {
+      "kind": "smoke",
+      "job_id": "5284085",
+      "attempt_id": "20261212-vagrawal-f1-01-smoke-a01",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/f1-20261212-smoke-a01",
+      "dependency": null,
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--export=ALL",
+        "--account=cs-433",
+        "--partition=l40s",
+        "--qos=academic",
+        "--job-name=llm-f1-smoke",
+        "--time=01:00:00",
+        "--kill-on-invalid-dep=yes",
+        "runs/kuma/f1.sbatch"
+      ]
+    },
+    {
+      "kind": "prep",
+      "job_id": "5284086",
+      "attempt_id": "20261212-vagrawal-f1-01-prep-a01",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/f1-20261212-prep-a01",
+      "dependency": "smoke",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--export=ALL",
+        "--account=cs-433",
+        "--partition=l40s",
+        "--qos=academic",
+        "--job-name=llm-f1-prep",
+        "--time=12:00:00",
+        "--kill-on-invalid-dep=yes",
+        "--dependency=afterok:5284085",
+        "runs/kuma/f1.sbatch"
+      ]
+    },
+    {
+      "kind": "rebuild-pt",
+      "job_id": "5284087",
+      "attempt_id": "20261212-vagrawal-f1-01-rebuild-pt-a01",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/f1-20261212-rebuild-pt-a01",
+      "dependency": "prep",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--export=ALL",
+        "--account=cs-433",
+        "--partition=l40s",
+        "--qos=academic",
+        "--job-name=llm-f1-rebuild-pt",
+        "--time=12:00:00",
+        "--kill-on-invalid-dep=yes",
+        "--dependency=afterok:5284086",
+        "runs/kuma/f1.sbatch"
+      ]
+    },
+    {
+      "kind": "scaled",
+      "job_id": "5284088",
+      "attempt_id": "20261212-vagrawal-f1-01-scale95-a01",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/f1-20261212-scaled-a01",
+      "dependency": "prep",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--export=ALL",
+        "--account=cs-433",
+        "--partition=l40s",
+        "--qos=academic",
+        "--job-name=llm-f1-scaled",
+        "--time=12:00:00",
+        "--kill-on-invalid-dep=yes",
+        "--dependency=afterok:5284086",
+        "runs/kuma/f1.sbatch"
+      ]
+    },
+    {
+      "kind": "transfer-sft",
+      "job_id": "5284089",
+      "attempt_id": "20261212-vagrawal-f1-01-sft1109-a01",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/f1-20261212-transfer-sft-a01",
+      "dependency": "rebuild-pt",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--export=ALL",
+        "--account=cs-433",
+        "--partition=l40s",
+        "--qos=academic",
+        "--job-name=llm-f1-transfer-sft",
+        "--time=12:00:00",
+        "--kill-on-invalid-dep=yes",
+        "--dependency=afterok:5284087",
+        "runs/kuma/f1.sbatch"
+      ]
+    },
+    {
+      "kind": "transfer-rl",
+      "job_id": "5284090",
+      "attempt_id": "20261212-vagrawal-f1-01-rl20-a01",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/f1-20261212-transfer-rl-a01",
+      "dependency": "transfer-sft",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--export=ALL",
+        "--account=cs-433",
+        "--partition=l40s",
+        "--qos=academic",
+        "--job-name=llm-f1-transfer-rl",
+        "--time=12:00:00",
+        "--kill-on-invalid-dep=yes",
+        "--dependency=afterok:5284089",
+        "runs/kuma/f1.sbatch"
+      ]
+    },
+    {
+      "kind": "scaled-rl",
+      "job_id": "5284091",
+      "attempt_id": "20261212-vagrawal-f1-01-scale95rl-a01",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/f1-20261212-scaled-rl-a01",
+      "dependency": "scaled",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--export=ALL",
+        "--account=cs-433",
+        "--partition=l40s",
+        "--qos=academic",
+        "--job-name=llm-f1-scaled-rl",
+        "--time=12:00:00",
+        "--kill-on-invalid-dep=yes",
+        "--dependency=afterok:5284088",
+        "runs/kuma/f1.sbatch"
+      ]
+    }
+  ],
+  "review_status": "awaiting execution and independent review",
+  "initial_queue": "       JOBID                         NAME        STATE       TIME NODELIST(REASON)\n     5284091             llm-f1-scaled-rl      PENDING       0:00 (Dependency)\n     5284090           llm-f1-transfer-rl      PENDING       0:00 (Dependency)\n     5284089          llm-f1-transfer-sft      PENDING       0:00 (Dependency)\n     5284088                llm-f1-scaled      PENDING       0:00 (Dependency)\n     5284087            llm-f1-rebuild-pt      PENDING       0:00 (Dependency)\n     5284086                  llm-f1-prep      PENDING       0:00 (Dependency)\n     5284085                 llm-f1-smoke      PENDING       0:00 (Priority)\n"
+}

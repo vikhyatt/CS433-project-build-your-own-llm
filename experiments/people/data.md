@@ -8,7 +8,10 @@ Rebuild5176 ->fresh controlSFT1109 ->native20M math RL; parallel scaled PT5863
 ->same SFT1109 ->20M math RL (~94.99%B). Only faithful reproduction permits its
 historical code<=3 passes; scaled code<=2, web/math first pass. Exact original
 six-source SFT fingerprints, optimizer loading/LR0.8/packing remain fixed.
-No policy results yet; smoke/preparation and independent scientific review pending.
+Submitted: smoke5284085, prep5284086, F1-PT5284087, scaled5284088, SFT1109
+5284089, RL5284090/5284091. Smoke pending priority; descendants pending dependency.
+[Receipt](../launches/20261212-vagrawal-f1-01.json).35 local/19 Kuma preflight checks
+passed; GPU smoke/preparation and scientific review pending; no policy results.
 The rebuilt parent changes realization as well as horizon versus historical F1;
 do not label it an isolated same-checkpoint duration test.
 
