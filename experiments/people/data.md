@@ -962,3 +962,11 @@ math split~42%calc/58%rest, not50/50. Scaled final38.8366 versus39.4311 is not a
 established ranking (paired interval spans zero). FinalRL419/417, SFT1109,
 PT5176/5863 preselected; stage/full budgets shown above. No training replications,
 review/sign-off or working-reference promotion; archive storage is temporary.
+
+**F1 scaling diagnosis:** [measurements](../analysis/20261213-f1-scaling-diagnosis.json),
+[interpretation](../analysis/20261213-f1-results.md#scaling-diagnosis-follow-up).
+Scaled source exposure changed web+13.27%, rest-math+51.59%, calc+9.80%, code-9.95%;
+not pure duration scaling. Before RL35.70/35.72, scaled PyMath143 vs141. During RL
+scaled loses13 PyMath successes versus3; final math/code tradeoff, not a uniform
+decline. Both RL finals195/200 parseable solution() programs. No hard ceiling
+or unique causal mechanism established; no new training/inference.

@@ -1,0 +1,101 @@
+{
+  "pretraining_consumed_positions": {
+    "rebuild-pt": {
+      "fineweb": 542742528,
+      "finemath_rest": 620277760,
+      "finemath_calc": 620277760,
+      "codeparrot": 930416640
+    },
+    "scale95": {
+      "fineweb": 614779904,
+      "finemath_rest": 940258304,
+      "finemath_calc": 681050112,
+      "codeparrot": 837812224
+    }
+  },
+  "source_change_percent": {
+    "fineweb": 13.272845278120538,
+    "finemath_rest": 51.586654340145934,
+    "finemath_calc": 9.797602931951,
+    "codeparrot": -9.953005139718908
+  },
+  "python_math_static_diagnostics": {
+    "sft1109": {
+      "python_math_syntax_valid": 198,
+      "python_math_required_solution": 198,
+      "python_math_inferred_token_limit_hits": 0,
+      "sft_val_bpb": 0.28076115570324195
+    },
+    "rl20": {
+      "python_math_syntax_valid": 195,
+      "python_math_required_solution": 195,
+      "python_math_inferred_token_limit_hits": 5,
+      "sft_val_bpb": null
+    },
+    "scale95": {
+      "python_math_syntax_valid": 198,
+      "python_math_required_solution": 198,
+      "python_math_inferred_token_limit_hits": 3,
+      "sft_val_bpb": 0.2797075444078502
+    },
+    "scale95rl": {
+      "python_math_syntax_valid": 195,
+      "python_math_required_solution": 195,
+      "python_math_inferred_token_limit_hits": 4,
+      "sft_val_bpb": null
+    }
+  },
+  "sft_pair": {
+    "change_pp": 0.02616431187859758,
+    "paired_bootstrap95_pp": [
+      -3.5175333594976457,
+      3.590266875981162
+    ],
+    "equivalence_margin_pp": 2,
+    "equivalence_within2pp": false,
+    "subsets": {
+      "code/mbpp_easy": {
+        "n": 91,
+        "newly_correct": 5,
+        "regressed": 8,
+        "unchanged": 78,
+        "change_pp": -3.2967032967032965
+      },
+      "code/python_math": {
+        "n": 200,
+        "newly_correct": 23,
+        "regressed": 21,
+        "unchanged": 156,
+        "change_pp": 1.0
+      },
+      "math/arithmetic": {
+        "n": 200,
+        "newly_correct": 18,
+        "regressed": 20,
+        "unchanged": 162,
+        "change_pp": -1.0
+      },
+      "math/gsm8k_easy": {
+        "n": 147,
+        "newly_correct": 21,
+        "regressed": 16,
+        "unchanged": 110,
+        "change_pp": 3.401360544217687
+      }
+    },
+    "resamples": 20000,
+    "analysis_seed": 0,
+    "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+  },
+  "raw_sha256": {
+    "sft1109_outputs": "2f41a5c8676aade0146983d5d78aed207991c10be4e8748cad463426217b0401",
+    "sft1109_raw": "5e8989ecced406fdd1aa4d1b6d00130e27a34483fc15560937f7146bff6a5dcd",
+    "rl20_outputs": "ed69b61ee8d0a594233ed4c16b1592a1218ad411f601b71045f1132fece65eef",
+    "rl20_raw": "31936cd6e5e21f8e5460877a858981e8ffd5a6418de97f23cea82aeb0cb0b222",
+    "scale95_outputs": "486cd4ad67d837cb0317b3e50bb6473267d79df023f9585b3be0bb1ac757d377",
+    "scale95_raw": "4b3a62e492409d1f0688e1a0c97479a55e92bc64b6260d26ab524e441d92eb00",
+    "scale95rl_outputs": "9647f28ccc327f4f750849a4abe8caad10ef4aded08cf2fa815ec7ec831427cf",
+    "scale95rl_raw": "a7e63d06e5c08fb64814e3a459554996ea3a7dca7350e7dd96be691040981616"
+  },
+  "limits": "Read-only analysis of original hash-verified outputs. Static parse/function presence is not semantic correctness; inferred token-limit hits are not a disjoint failure category. Teacher-forced loss is not greedy accuracy. Different PT realization/mixture/horizon and RL trajectories prevent unique causal attribution; paired intervals exclude training variance."
+}
