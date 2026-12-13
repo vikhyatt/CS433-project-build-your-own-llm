@@ -8,7 +8,29 @@ Status of every result below: **personal exploration, not reviewed by a teammate
 
 ## 0. Where we left off (read this first)
 
-**State: PT22, PT23 and PT24 are finished (all COMPLETED). New best: finishing stage + RL = 48.67 (F1) and 49.33 (F1r), mean 49.00, at 81.19% of B.** PT25 (combination) is written; ask the user if it was submitted. Deadline: **17 December 2026**. Goal: 50% (class high reported by the user).
+**State (2026-12-13, after PT25): new best = finishing stage `short` + RL = 51.40 (F1) and 50.98 (F1r), mean 51.19, about 81.2% of B.** It passes the PT25 rule (mean > 50.0, no collapse) and is now the recipe of `runs/experiment.sh` and `experiments/report/data_card_draft.json`. Deadline: **17 December 2026**. Goal: 50% (class high reported by the user), reached on validation.
+
+**PT25 results (after RL; single runs, all three jobs COMPLETED):**
+
+| Arm | Run | Final | Arith | GSM8K | Py math | MBPP |
+|---|---|---|---|---|---|---|
+| **short** | F1 | **51.40** | 167 | 65 | 136 | 9 |
+| **short** | F1r | **50.98** | 167 | 54 | 152 | 7 |
+| w8 | F1 / F1r | 48.23 / 50.15 | 134 / 147 | 64 / 61 | 145 / 147 | 9 / 11 |
+| both | F1 / F1r | 48.20 / 50.73 | 158 / 167 | 56 / 54 | 136 / 150 | 7 / 7 |
+| short / w8 / both | C (d14) | 48.80 / 49.50 / 46.92 | 143 / 150 / 136 | 66 / 66 / 67 | 129 / 132 / 124 | 13 / 11 / 11 |
+
+Means over F1 and F1r: short 51.19, both 49.47, w8 49.19, PT22 49.00. Before RL: short 43.73 / 46.69 / 44.18 (F1 / F1r / C), w8 46.05 / 45.80 / 43.57, both 43.50 / 46.29 / 46.85.
+- The gain of `short` over PT22 is all arithmetic (167 / 167 against 130 / 138). GSM8K is lower (65 / 54 against 67 / 69) and MBPP slightly lower (9 / 7 against 11 / 9).
+- The d14 model gives no gain: not used. The margin over the other arms is within single-run noise (about 3 points), and `short` was chosen on the validation suite, so expect somewhat less on the hidden one.
+
+**Submission**
+- The runner passed its tiny test with the PT22 recipe (`runner-tiny`, job 5311240, 11:53, packaging and budget check fine). The `short` version adds one data command (`gsm8k_short`) and changes the finishing mixture; checked locally only (syntax, dry run, arguments equal PT25 `short`). It needs a new tiny test.
+- `final-rebuild` (job 5311323) was still PENDING when PT25 finished. Plan given to the user: hold it, pull the new runner into `repo`, release it. It writes to `/scratch/amoussi/cs433-llm/final-rebuild-01`, packaged model in `submission/`. Check with the user that this was done.
+- Submissions can be edited until the deadline (course announcement quoted by the user): submit early, replace later.
+- Still needed: team name in the data card, pretraining token counts checked against the rebuild, the report (4 pages), a tagged commit.
+
+**PT22-PT24 results**
 
 Counts are correct answers: arithmetic /200, GSM8K /147, python_math /200, MBPP /91.
 
@@ -31,12 +53,12 @@ Counts are correct answers: arithmetic /200, GSM8K /147, python_math /200, MBPP 
 - PT23/PT24 rule (average arithmetic >= 102, other three tasks >= 187.5): `short` 138.5 / 190, `shortsub` 129.5 / 188, `w8` 126 / 202 and `lr06` 117.5 / 195.5 pass; `lr10` 112.5 / 173 fails. `lr06` falls from 146 to 89 between the two steps, so it is unstable. `w8` keeps the other tasks best.
 - F1 and F1r share one pretraining run. Scores are on the public validation suite, used many times: expect the hidden-suite score to be somewhat lower.
 
-**PT25 (written, not run when this was written):** `configs/experiments/20261213-pretraining-pt25-combine-{f1,f1r,c}.json`. Three finishing stages, each used at step 60 and followed by 20M math RL: `short`, `w8`, `both`. Parents F1, F1r, and PT16-C (d14, plan `configs/plans/20261213-pt25-finish-rl-d14.json`, 99.27% of B). Metrics `{arm}_fin` and `{arm}_rl`. Attempt IDs end in `-a01`. Submit from `repo2`.
+**PT25 design (done; results above):** `configs/experiments/20261213-pretraining-pt25-combine-{f1,f1r,c}.json`. Three finishing stages, each used at step 60 and followed by 20M math RL: `short`, `w8`, `both`. Parents F1, F1r, and PT16-C (d14, plan `configs/plans/20261213-pt25-finish-rl-d14.json`, 99.27% of B). Metrics `{arm}_fin` and `{arm}_rl`. Attempt IDs end in `-a01`. Submit from `repo2`.
 - **Rule:** rank arms on the F1/F1r mean after RL. Replace hi + RL (49.00) only if an arm is more than 1 point higher with no collapse. Use d14 only if its best arm beats the same arm's F1/F1r mean by more than 3 points.
 
 **Next actions**
-1. Read PT25 (command in section 9), then fix the final recipe.
-2. `runs/experiment.sh` and `experiments/report/data_card_draft.json` now contain the **safe submission: hi stage step 60 + RL (PT22)**. Checked locally: syntax, dry run, and the SFT768 / finishing / RL arguments equal the PT15-F1 and PT22 recipes. Not run yet. First run it with `REPRO_SCALE=tiny` on Kuma, then the full rebuild (about 9-10 h). If PT25 wins, change step 6 of the runner (mixture, `--tool-start-weight=8`, and for `short` the data config with `gsm8k_short`) and the data card.
+1. Confirm the tiny test of the new runner and the start of `final-rebuild`; at the end check COMPLETED, FINAL SCORE, "OK, within budget" and no WARNING line.
+2. Submit version 1, then the report. No new training is planned.
 3. TA email about the one-GPU runner: still "drafted"; ask the user.
 
 **Suggested time plan:** pick the final recipe by 15 December at the latest; from-scratch rebuild (pretraining alone is about 9 h) and packaging on 16 December; report and data card in parallel.

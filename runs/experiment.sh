@@ -11,16 +11,17 @@
 #         CodeParrot; six SFT catalog sources; the fixed RL problems)  ->  fixed tokenizer
 #   ->  pretrain d12, 5176 steps, fineweb 14 / finemath_rest 16 / finemath_calc 16 / codeparrot 24   (70.00% of B)
 #   ->  SFT 768 steps from the base model + optimizer (coverage-first control SFT, unchanged)        (10.39% of B)
-#   ->  finishing SFT: GSM8K, MBPP and a little TinyGSM, 120-step schedule, step 60 is used           (~0.10% of B)
+#   ->  finishing SFT: mostly short GSM8K solutions, MBPP, a little TinyGSM; 120-step schedule, step 60  (~0.10% of B)
 #   ->  native RL, math only: 2e7 sampled math tokens, 0 code tokens (fixed scripts/chat_rl.py)      (~0.70% of B)
 #   ->  official evaluation  ->  packaging
 #
 # Total: ~81.19% of the 3e18 FLOP budget. Exploration attempts (Kuma, 1x L40S), official validation score:
 #   pretraining 20261209-pretraining-pt10-f1-a01;  SFT 20261210-pretraining-pt15-f1-a01 (36.26) and -pt15-f1r-a01 (36.62);
-#   finishing SFT + RL 20261213-pretraining-pt22-finish-rl-f1-a01 (48.67) and -f1r-a01 (49.33).
+#   finishing SFT + RL 20261213-pretraining-pt25-combine-f1-a01 (51.40) and -f1r-a01 (50.98), arm short;
+#   the same with all of GSM8K instead of mostly its short solutions: PT22, 48.67 and 49.33.
 #   Without the finishing SFT, the same RL gave 38.80 / 38.20 (PT20) and 38.99 / 39.13 (achkrou).
 # The final RL checkpoint (token budget used up) is packaged. Finishing step 60 was chosen over step 120 on the
-# validation suite (PT21, PT22); the recipe itself was also chosen on it.
+# validation suite (PT21, PT22), and so was the short-solution mixture (PT23, PT25).
 #
 #   bash runs/experiment.sh                     # 1 GPU (every exploration run used 1 GPU)
 #
@@ -114,6 +115,9 @@ run python -m scripts.tok_train $TOK_ARGS
 # Step 3: SFT data (six full catalog sources, coverage-first control) and the fixed RL problems
 run python -m scripts.prepare_data --config=$SFT_DATA_CONFIG \
     --only=gsm8k_full,mbpp_full,tinygsm_full,metamathqa_full,magicoder_full,smoltalk_full --num-workers=8
+# gsm8k_short: GSM8K rows whose solution has one or two calculator calls (scripts/pt23_gsm_filter.py; select-only,
+# text unmodified, rule-based so data_flops = 0). Used by the finishing SFT only.
+run python -m scripts.prepare_data --config=configs/data/20261213-pt23-gsm-select.json --only=gsm8k_short --num-workers=8
 run python -m scripts.prepare_data --rl
 
 # -----------------------------------------------------------------------------
@@ -140,12 +144,13 @@ run $LAUNCH scripts.chat_sft \
     --save-every=-1 --device-type=cuda --run=$WANDB_RUN
 
 # -----------------------------------------------------------------------------
-# Step 6: finishing SFT (PT21 arm hi): a short second SFT stage whose math data is only GSM8K, the one source with
-# calculator calls, so that the model also uses the calculator on plain arithmetic. MBPP and TinyGSM protect the code
-# tasks. Catalog rows only, unmodified text. The schedule is 120 steps; the step-60 checkpoint is used.
+# Step 6: finishing SFT (PT25 arm short): a short second SFT stage whose math data is only GSM8K, the one source with
+# calculator calls, mostly its solutions with one or two calls ("compute once, then stop"), so that the model also uses
+# the calculator on plain arithmetic. MBPP and TinyGSM protect the code tasks. Catalog rows only, unmodified text.
+# The schedule is 120 steps; the step-60 checkpoint is used.
 run $LAUNCH scripts.chat_sft \
     --source=sft --model-tag=$SFT_TAG --model-step=$SFT_ITERS --output-tag=$FIN_TAG --load-optimizer=0 \
-    --mixture=gsm8k_full:4,mbpp_full:4,tinygsm_full:0.04 \
+    --mixture=gsm8k_short:12,gsm8k_full:1,mbpp_full:4,tinygsm_full:0.04 \
     --num-iterations=$FIN_ITERS --max-seq-len=1024 --batch-size=64 --device-batch-size=32 \
     --embedding-lr=0.3 --unembedding-lr=0.008 --matrix-lr=0.02 \
     --init-lr-frac=0.3 --warmup-ratio=0.1 --warmdown-ratio=0.5 --final-lr-frac=0.0 \
