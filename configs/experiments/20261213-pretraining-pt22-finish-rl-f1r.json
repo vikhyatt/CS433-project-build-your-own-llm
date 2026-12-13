@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "owner": "pretraining",
+  "track": "integration",
+  "hypothesis": "PT21 hi (finishing SFT, LR fraction 0.3) made F1 call the calculator on 62/200 (step 60) and 79/200 (step 120) arithmetic problems and raised arithmetic from 49 to 86 / 78, but GSM8K and MBPP did not improve (total 39.38 / 37.43). The 2e7 math RL of PT20 gained on GSM8K and python_math instead. Running RL after the finishing stage may add the two gains. RL only sees GSM8K problems, so it can also undo the arithmetic habit.",
+  "control": "20261210-pretraining-pt15-f1r-a01 step 768 (36.62); PT20 RL without the finishing stage from the same checkpoint (38.20); 20261213-pretraining-pt21-finish-a01 hi_60 / hi_120 (39.38 / 37.43, finishing without RL, F1 parent)",
+  "changes": [
+    "Finishing stage: exactly the PT21 hi arm (same arguments), trained again here from 20261210-pretraining-pt15-f1r-a01, so this is also a replicate of PT21.",
+    "Then one native math RL stage (2e7 math tokens, 0 code, same arguments as PT20) from finishing step 60, and separately from step 120. Two separate lineages sharing the finishing run.",
+    "All four checkpoints evaluated through scripts.capture_eval (pass-through of the official evaluator). --run=dummy.",
+    "Catalog rows only, unmodified text. GSM8K/MBPP repetition beyond the team 2-copy cap as declared in PT21.",
+    "Budget: plan 20261213-pt22-finish-rl, upper bound per lineage."
+  ],
+  "selection_rule": "Run on both parents (F1 and F1r). Compare step 60 and step 120 on the MEAN of the two parents, final RL checkpoint only. Adopt the better one if its mean beats the mean of F1+RL (38.50 in PT20) by more than 2 points and no subset collapses. Otherwise keep F1+RL. Personal exploration.",
+  "stages": [
+    {
+      "name": "budget",
+      "module": "scripts.experiment_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261213-pt22-finish-rl.json"
+      ]
+    },
+    {
+      "name": "budget-detail",
+      "module": "scripts.plan_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261213-pt22-finish-rl.json"
+      ]
+    },
+    {
+      "name": "flops",
+      "module": "scripts.check_flops",
+      "distributed": false,
+      "args": [
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "data-rl",
+      "module": "scripts.prepare_data",
+      "distributed": false,
+      "args": [
+        "--rl"
+      ]
+    },
+    {
+      "name": "finish",
+      "module": "scripts.chat_sft",
+      "distributed": true,
+      "args": [
+        "--source=sft",
+        "--model-tag=20261210-pretraining-pt15-f1r-a01",
+        "--model-step=768",
+        "--output-tag={run_id}-fin",
+        "--load-optimizer=0",
+        "--mixture=gsm8k_full:4,mbpp_full:4,tinygsm_full:0.04",
+        "--num-iterations=120",
+        "--max-seq-len=1024",
+        "--batch-size=64",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--init-lr-frac=0.3",
+        "--warmup-ratio=0.1",
+        "--warmdown-ratio=0.5",
+        "--final-lr-frac=0.0",
+        "--eval-every=60",
+        "--eval-tokens=524288",
+        "--val-every=-1",
+        "--val-suite=data/val",
+        "--save-every=60",
+        "--device-type=cuda",
+        "--run=dummy"
+      ]
+    },
+    {
+      "name": "eval-fin-60",
+      "module": "scripts.capture_eval",
+      "distributed": false,
+      "args": [
+        "--model=sft:{run_id}-fin:60",
+        "--stem={run_dir}/metrics/fin_60"
+      ]
+    },
+    {
+      "name": "eval-fin-120",
+      "module": "scripts.capture_eval",
+      "distributed": false,
+      "args": [
+        "--model=sft:{run_id}-fin:120",
+        "--stem={run_dir}/metrics/fin_120"
+      ]
+    },
+    {
+      "name": "rl-60",
+      "module": "scripts.chat_rl",
+      "distributed": false,
+      "args": [
+        "--source=sft",
+        "--model-tag={run_id}-fin",
+        "--model-step=60",
+        "--output-tag={run_id}-rl60",
+        "--math-tokens=20000000",
+        "--code-tokens=0",
+        "--save-every=100",
+        "--run=dummy",
+        "--device-type=cuda"
+      ]
+    },
+    {
+      "name": "eval-rl-60",
+      "module": "scripts.capture_eval",
+      "distributed": false,
+      "args": [
+        "--model=rl:{run_id}-rl60",
+        "--stem={run_dir}/metrics/rl_60"
+      ]
+    },
+    {
+      "name": "rl-120",
+      "module": "scripts.chat_rl",
+      "distributed": false,
+      "args": [
+        "--source=sft",
+        "--model-tag={run_id}-fin",
+        "--model-step=120",
+        "--output-tag={run_id}-rl120",
+        "--math-tokens=20000000",
+        "--code-tokens=0",
+        "--save-every=100",
+        "--run=dummy",
+        "--device-type=cuda"
+      ]
+    },
+    {
+      "name": "eval-rl-120",
+      "module": "scripts.capture_eval",
+      "distributed": false,
+      "args": [
+        "--model=rl:{run_id}-rl120",
+        "--stem={run_dir}/metrics/rl_120"
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt15-f1r-a01/base/chatsft_checkpoints/20261210-pretraining-pt15-f1r-a01/model_000768.pt",
+      "destination": "chatsft_checkpoints/20261210-pretraining-pt15-f1r-a01/model_000768.pt",
+      "sha256": "46fd01ec9594de7a29907be5e37be313fb23694e8e55ee6201aac2d30c0feae9",
+      "producer_run": "20261210-pretraining-pt15-f1r-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt15-f1r-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt15-f1r-a01/base/chatsft_checkpoints/20261210-pretraining-pt15-f1r-a01/meta_000768.json",
+      "destination": "chatsft_checkpoints/20261210-pretraining-pt15-f1r-a01/meta_000768.json",
+      "sha256": "1b563ce3c58b9304589e4858d7dff58eb2c464fdc44939710c717f559b0a97de",
+      "producer_run": "20261210-pretraining-pt15-f1r-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt15-f1r-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt15-f1r-a01/base/tokenizer",
+      "destination": "tokenizer",
+      "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+      "producer_run": "20261210-pretraining-pt15-f1r-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt15-f1r-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01/base/data/sft",
+      "destination": "data/sft",
+      "sha256": "9ff7c53013dbca61a2070ed917f2cc96b8b6057613efc12bad8a63ff4322fd48",
+      "producer_run": "20261209-pretraining-pt08-r0-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01"
+    }
+  ]
+}

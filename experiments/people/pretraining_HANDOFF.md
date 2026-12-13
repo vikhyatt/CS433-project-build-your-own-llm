@@ -1,6 +1,6 @@
 # Pretraining track (amoussi): full session handoff
 
-Last updated: 2026-12-10, late evening. **Start here in a new session:** read this file first. Then read
+Last updated: 2026-12-13. **Start here in a new session:** read this file first. Then read
 `experiments/people/pretraining.md` (the results tables) and `AGENTS.md`.
 Status of every result below: **personal exploration, not reviewed by a teammate**. Never write "verified".
 
@@ -8,21 +8,34 @@ Status of every result below: **personal exploration, not reviewed by a teammate
 
 ## 0. Where we left off (read this first)
 
-| Item | State on 2026-12-10, end of session |
-|---|---|
-| **PT18-PACK** (`20261210-pretraining-pt18-pack-a01`) | **Submitted by the user, running** from `~/cs433-llm/repo` at commit `9b1eaec`. Full pipeline, about 9 h. **Do not `git pull` in `~/cs433-llm/repo` until it ends.** |
-| **PT19 E1 / E2 / E3** (SFT-only on the saved F1 base) | **Built, not committed, not submitted.** Recipes pass `scripts.experiments plan`; tests pass. Launch them from a second clone, `~/cs433-llm/repo2` (commands in §9). |
-| Best recipe | **F1** = PT10-F1 base + R0's SFT768: 36.26 / 36.62 (mean 36.44) at 80.39% of B. |
-| Target | The professor says the final score is the most important part of the grade. Another group reported just above 40%. We need about +3.6 points over F1. |
-| Uncommitted files | `experiments/people/pretraining.md` (modified), `scripts/pt19_sft_arith_filter.py`, `tests/test_pt19_sft_arith_filter.py`, `configs/data/20261210-pt19-sft-arith.json`, `configs/experiments/20261210-pretraining-pt19-{e1-mbpp16,e2-arith,e3-curve}.json`, and this file. |
+**State on 2026-12-13 (evening): PT20 and PT21 are finished. PT22 (finishing stage + RL) is written; check with the user whether it was committed and submitted.** Deadline: **17 December 2026**.
 
-**Next actions, in order:**
-1. User: commit and push the PT19 files (and this file), clone `repo2` on Kuma, and submit E1/E2/E3 (§9).
-2. About 15 min after PT18 starts, check `Document tails: kept (PACK)` in `logs/pretrain.log`. Also check that the `epoch:` counters stay at 1 (CodeParrot included) for most of the run.
-3. When the jobs end, collect the official scores and per-task counts (§9 commands). Run `paired.py` against F1 / F1r / R0, and fill the rows in `pretraining.md`.
-4. If PACK helps: run a PACK replicate. Then try PACK combined with a stricter selection of calculation pages (program-verified equations; procedure words such as "carry", "borrow", "place value").
-5. If an SFT change helps: replicate it, then stack it with the best base.
-6. Final submission: rebuild the chosen recipe from scratch with `runs/experiment.sh` (it exists for F1; update it if the recipe changes). Evaluate the packaged model with defaults, export the records, and write the report.
+Counts are correct answers (arithmetic /200, GSM8K /147, python_math /200, MBPP /91). All single runs.
+
+| Run | Final | Arith | GSM8K | Py math | MBPP | Arithmetic answers with a calculator call |
+|---|---|---|---|---|---|---|
+| PT15-F1 (parent) | 36.26 | 49 | 48 | 145 | 14 | 0 |
+| PT20 RL on F1 (81.09% B) | 38.80 | 55 | 55 | 152 | 13 | not measured |
+| PT20 RL on F1r (81.09% B) | 38.20 | 52 | 60 | 150 | 10 | not measured |
+| PT20 RL on PT16-C, d14 (98.97% B) | 38.90 | 47 | 66 | 148 | 12 | not measured |
+| PT21 lo, step 60 / 120 | 35.72 / 35.09 | 51 / 42 | 52 / 47 | 142 / 144 | 10 / 14 | 7 / 14 |
+| **PT21 hi, step 60** | **39.38** | **86** | 49 | 147 | 7 | **62** |
+| PT21 hi, step 120 | 37.43 | 78 | 45 | 136 | 11 | 79 |
+
+**Reading**
+- PT20 reproduces Chahd's F1 + RL (38.99 / 39.13). d14 + RL is no better at +18% of B. Keep d12 F1.
+- PT21: the calculator reached arithmetic for the first time (hi arm). The calls rule passed at step 120 (79 >= 20); the score rule did **not** (37.43 is +1.17, rule was > +3). Step 60 (+3.12) is the best of four evaluations, so it is optimistic and needs a replicate.
+- RL gains on GSM8K/python_math, the finishing stage gains on arithmetic: PT22 tests whether they add.
+
+**PT22:** `configs/experiments/20261213-pretraining-pt22-finish-rl-{f1,f1r}.json`, plan `configs/plans/20261213-pt22-finish-rl.json` (81.29% of B, upper bound). Each job: retrain the hi finishing stage from F1 (or F1r), evaluate steps 60 and 120 (`fin_60`, `fin_120`), then 20M math RL from each (`rl_60`, `rl_120`). Passes `plan`; not run locally. Attempt IDs `20261213-pretraining-pt22-finish-rl-{f1,f1r}-a01`.
+- **Rule:** choose step 60 or 120 on the MEAN of the two parents. Adopt if that mean beats 38.50 (PT20 mean of F1 and F1r) by more than 2 points with no subset collapse. Otherwise keep F1 + RL.
+
+**Also open**
+1. Read `hi_60_raw.jsonl` / `hi_120_raw.jsonl`: which arithmetic answers still skip the calculator, and why calls fail. Decide from that whether a stronger finishing stage is worth a run.
+2. Final submission: update `runs/experiment.sh` (needs the finishing stage if PT22 wins), rebuild from scratch, evaluate the package with defaults, data card, report. Keep at least one full day.
+3. TA email about the one-GPU runner (Phase 7): drafted; ask the user if it was sent.
+4. PT18-PACK, PT20, PT21 still need rows in `pretraining.md`. PT19 was never submitted as far as we know (E1 discouraged).
+5. Plan B (digit-position embeddings) is low priority now that the calculator works.
 
 ---
 
@@ -152,7 +165,7 @@ Findings:
 - **Pattern in A, C and D:** GSM8K up (60–62 vs 48–52) and arithmetic down (39–44 vs 49–56); each p≈0.08–0.10. Three agreeing pretraining runs make the GSM8K gain "likely real". Because F1 has only one pretraining run, its 48–52 on GSM8K may itself be unlucky.
 - Suggested but **not run:** an SFT replicate on PT16-A's base to check that GSM8K≈62 holds (about 45 min).
 
-### Phase 4: calculator line of work (closed)
+### Phase 4: calculator line of work (reopened by PT21, see Phase 8)
 Earlier diagnostics (see `pretraining.md`, "Diagnostics"):
 - The SFT model opens the calculator on **0/200 arithmetic** problems in every model.
 - **Forcing `<|python_start|>` as the first answer token: R0 36 → 179/200, S3 45 → 150/200.** Forcing it hurts GSM8K (54 → 45).
@@ -166,6 +179,7 @@ Earlier diagnostics (see `pretraining.md`, "Diagnostics"):
   - Within-problem difference (same problem): R0 −12.2 (99 problems), F1 −6.8 (94), A −12.3 (95). So it is not a difficulty effect.
   - Arithmetic within-problem: too few problems (6–10) to conclude.
 - This agrees with Vikhyat's RL diagnostic (`experiments/records/20261205-vagrawal-rl-collapse-01-diagnostic-a02/metrics/fixed_probes.json`): math RL calculator use fell from 5.5% to 0.8%.
+- **Superseded in part on 2026-12-13:** the conclusion below was drawn from first-token calls and single-stage SFT. PT21 (Phase 8) tests a separate final stage.
 - **Conclusion:** within the rules, neither SFT reweighting/loss weighting (PT09, PT12) nor RL (GSM8K-only problems, top-50) can teach the calculator. The data fixes were refused by the TA.
   - Only exception: if staff fix GSM8K's calculator outputs, rerun F1's SFT on the corrected data.
 - Access check: `/scratch/vagrawal` is private (`drwxr-x---`), so we cannot read his RL checkpoints. `/work/cs-433` is the course-wide share; he did not use it. We don't need it: his metrics are in our repo.
@@ -191,7 +205,7 @@ Earlier diagnostics (see `pretraining.md`, "Diagnostics"):
   - Recipe: `configs/experiments/20261210-pretraining-pt18-pack.json`, identical to F1 (mixture 14/16/16/24, d12, 5176 steps, SFT768, 80.39% B) plus the flag. No extra FLOPs.
   - **Confound to remember:** PACK reads each source more slowly, so CodeParrot should no longer repeat and calc pages stay at 1 pass. PACK changes "how much of each document" *and* "how much repetition" together.
 
-### Phase 6: PT19, SFT-only experiments on the saved PT10-F1 base (built, not yet run)
+### Phase 6: PT19, SFT-only experiments on the saved PT10-F1 base (committed; not submitted as far as we know on 2026-12-13)
 Each is a copy of `configs/experiments/20261210-pretraining-pt15-f1.json` (imports the F1 base by sha256) with one change:
 - **E1** `20261210-pretraining-pt19-e1-mbpp16.json`: `mbpp_full:16` (was 2). MBPP is 446 training problems, about 0.024% of SFT positions. Target: MBPP, worth 0.275 points per problem.
   - Risk: the GSM8K dose (PT09) did nothing.
@@ -210,13 +224,47 @@ Each is a copy of `configs/experiments/20261210-pretraining-pt15-f1.json` (impor
 
 ---
 
+### Phase 7: PACK result, Chahd's RL and the runner (2026-12-13)
+- **PT18-PACK: negative.** Official 33.07 (arithmetic 25, GSM8K 55, python_math 134, MBPP 14) at 80.39% of B, vs F1 36.26 / 36.62. Not checked: the `Document tails` and `epoch:` log lines. No RL on PACK, no PACK follow-ups.
+- **Chahd (branch `origin/docs/report-achkrou`), all from PT10-F1 bases.** Counts are arithmetic / GSM8K / python_math / MBPP:
+
+| Run | Counts | Final |
+|---|---|---|
+| RL 20M math, 0 code, on F1 (two runs) | 51/56/154/14 and 50/59/152/14 | **38.99 / 39.13** |
+| Full from-scratch rebuild incl. RL | 50/71/147/10 | **39.45** |
+| RL 10M math + 10M code | 48/58/145/12 | 37.29 (learns to copy the visible MBPP answer) |
+| RL 30M math | 46/53/21/8 | 19.59 (collapse) |
+| RL 20M math on PT16-D | 59/62/126/10 | 36.42 |
+| Inline-result loss mask (calcmask) | 36/52/150/12 | 35.39 |
+| rep48 SFT (gsm8k:4, mbpp:8) | 47/50/138/7 | 33.55 |
+| rep48 + RL 20M math | 68/65/139/5 | 38.30 |
+
+- Rules from this: math RL at 20M only, never 30M, no code RL. RL never opened the calculator on arithmetic.
+- Copied into our branch from Chahd's: the study notes (`experiments/studies/{rl_pt10f1_20261210,fullbudget_pt10f1_20261211,calcmask_20261210}.md`, `experiments/achkrou-mixture-search.md`) and the files the runner needs. Not copied: the wrappers (`scripts/rl_campaign.py` etc.). A full `git merge origin/docs/report-achkrou` had a single conflict (`runs/experiment.sh`) in a simulated merge on 2026-12-13.
+- Vikhyat's branch `experiments/f1-sft1109-rl-scale95-20261212` (F1 + SFT1109 + RL, and a ~95% lineage + RL): no scores at our last fetch.
+- **PT20** recipes: `configs/experiments/20261213-pretraining-pt20-rl-{f1,f1r,c}.json`, plans `configs/plans/20261213-pt20-rl-{d12,d14}.json`. Same RL arguments as Chahd's m20 except W&B is off; RL problems are built in the job by `prepare_data --rl`.
+- **Runner (`runs/experiment.sh`)**: pretraining with packed mixtures (`--mixture-unit=packed`) stops on more than one GPU ("Packed compute allocation currently requires one training GPU/process"). Our fix: accept `NPROC`, print a note if it is not 1, always train on one GPU. Checked by syntax and dry runs only (same 11 commands for NPROC 1/4/8); **no training was run with the fixed file**. It contains F1 + 20M math RL.
+
+### Phase 8: PT21, the finishing stage (2026-12-13, done; results in section 0)
+- **Finding 1:** on arithmetic, F1 / F1r write the correct full expression before `=` in 105 / 100 of 200 answers; in 84 / 77 of those the final answer is wrong (local count on `pt15_f1*_calc.jsonl`). Fixing all of them would add about 10 points: a ceiling, not a forecast.
+- **Finding 2:** 0 of 7,473 GSM8K training answers *start* with a calculator call; the call comes after an expression and `=`. So the "first answer token" studied in PT17 was the wrong place to look.
+- **Finding 3:** calls are tied to GSM8K's answer style. Chahd's calcmask run made 225 calls on GSM8K and 0 on arithmetic, where the model writes in MetaMathQA / SmolTalk chat style.
+- **Idea:** after SFT768, a short extra SFT stage with only `gsm8k_full:4,mbpp_full:4,tinygsm_full:0.04`, so GSM8K's style becomes the default for math. None of the 182 SFT stages in our and Chahd's recipes used `--source=sft`.
+- **Recipe:** `configs/experiments/20261213-pretraining-pt21-finish.json` (commit `85271e3`), plan `configs/plans/20261213-pt21-finish.json`. Two arms from PT15-F1 step 768: LR fraction 0.1 (`lo`) and 0.3 (`hi`); 120 steps of 64 rows, saved and evaluated at 60 and 120; about +0.2% of B. About 2.6 GSM8K passes (estimate). Evaluated with `scripts.capture_eval` (official evaluator plus raw text), so outputs are `metrics/{lo,hi}_{60,120}.json` and `*_raw.jsonl`, not `final.json`.
+- **Risks:** the style may not carry over to arithmetic; GSM8K may drop (calls there came with lower accuracy in PT17); four evaluations of one parent make the best one optimistic. The recipe passes the recorder's `plan` check, but this code path was never run before.
+- **Not allowed, do not do:** forcing the calculator token with a bias in the model code (it bypasses the fixed inference).
+- **Plan B, not built:** digit-position ("Abacus") embeddings, arXiv 2405.17399. Embedding lookups add no FLOPs in our accounting. It must also work with the fixed KV-cache engine, and needs a new pretraining run.
+
+---
+
 ## 4. What we know (facts) vs what we think (interpretation)
 
 **Facts**
 - F1 (36.44 mean) beats the R0 recipe (32.97 mean) by +3.5. The gain is arithmetic.
 - About ten variants since then (mixtures, d14, longer training, dose, word problems, soups, SFT dose/weights) all land within about 3 points of F1 or lower.
 - Removing MetaMathQA costs about 10 points (replicated 4 times). MetaMathQA carries most of the math skill.
-- The calculator is unreachable for RL at the first answer token, and penalised on GSM8K.
+- The calculator is unreachable for RL at the first answer token, and calls came with lower accuracy on GSM8K (PT17).
+- 20M math-only RL raised F1 to 38.99 / 39.13 (Chahd); 30M collapsed to 19.59.
 - Pretraining packing discarded 70% of read worked-calculation tokens and 82% of read CodeParrot tokens in F1.
 - R0 failure taxonomy:
   - Arithmetic: 3-digit add/sub 0/68; negative results 0/24.
@@ -229,7 +277,8 @@ Each is a copy of `configs/experiments/20261210-pretraining-pt15-f1.json` (impor
   - GSM8K slips fall (29% → 24/19%), but failures with no arithmetic slip rise, so GSM8K is planning-limited.
 
 **Interpretations (unproven)**
-- The F1 gain may be limited by packing (the model saw mostly page beginnings). PACK tests this.
+- PACK (33.07, one run) gives no support to the idea that F1 is limited by packing waste.
+- The arithmetic losses may be mostly a missing calculator call after `=`, not a wrong setup. PT21 tests this.
 - A/C/D trade arithmetic for GSM8K. The cause is unknown; A and D re-read calc pages, C did not.
 - MBPP may be under-supervised (0.024% of SFT) and harmed by code-file cropping in pretraining.
 
@@ -293,13 +342,15 @@ Each is a copy of `configs/experiments/20261210-pretraining-pt15-f1.json` (impor
 6. **GSM8K calculator-output bug:** if staff announce a fix, rerun F1's SFT. The calculator analysis might change.
 7. **Exploration compute total** is not yet summed (each record has its ledger). Records are not exported to Git; independent review is pending.
 8. `experiments/SUMMARY.md` and the shared index have not been updated with PT08–PT19.
-9. The `pretraining.md` "Handoff" section at its bottom is stale (it still says R0 is best and PT13 is next); this file supersedes it.
+9. The `pretraining.md` "Handoff" section at its bottom is stale; this file supersedes it.
 10. Tokenizer digit chunking is a likely root cause of the arithmetic errors, but the tokenizer is fixed by the rules. Nothing to do except mention it in the report.
 11. Scratch retention: attempts are about 54 GB each and auto-delete after about 30 days. Keep the F1 lineage (`pt10-f1-a01`, `pt15-f1*-a01`) and the final candidate until grading ends.
 
 ---
 
 ## 8. Summary paragraph (for the report)
+
+**Outdated, written 2026-12-10: rewrite before using it.** Since then PACK was negative (33.07), math RL on F1 gave about 39 (so "RL within noise" is wrong for F1), and PT21 is testing whether the calculator can be learned within the rules.
 
 Our current best model, F1, is a 12-layer transformer (about 110M parameters) trained from scratch with 80.4% of the 3e18
 FLOP budget: 5,176 pretraining steps on FineWeb, FineMath and CodeParrot, then 768 SFT steps on all six catalog
@@ -318,30 +369,45 @@ what PT18-PACK tests.
 
 ## 9. Commands for the next steps
 
-**Laptop (PowerShell): commit the PT19 files.**
-```powershell
-cd C:\Users\hello\CS433-project-build-your-own-llm
-git add scripts/pt19_sft_arith_filter.py tests/test_pt19_sft_arith_filter.py configs/data/20261210-pt19-sft-arith.json configs/experiments/20261210-pretraining-pt19-e1-mbpp16.json configs/experiments/20261210-pretraining-pt19-e2-arith.json configs/experiments/20261210-pretraining-pt19-e3-curve.json experiments/people/pretraining.md experiments/people/pretraining_HANDOFF.md
-git commit -m "PT19: SFT-only follow-ups on the F1 base; session handoff"
-git push -u origin pretraining/pt08-depth-anneal
-```
-
-**Kuma: create a second clone (never pull in `~/cs433-llm/repo` while PT18 runs).**
+**Kuma: state of the four jobs.**
 ```bash
-cd ~/cs433-llm && git clone -b pretraining/pt08-depth-anneal "$(git -C repo remote get-url origin)" repo2
-cd repo2 && uv sync --frozen --extra gpu && git status --short && git log -1 --oneline
-```
-If `repo2` already exists: `cd ~/cs433-llm/repo2 && git fetch && git checkout pretraining/pt08-depth-anneal && git pull`.
-
-**Kuma: submit PT19.**
-```bash
-cd ~/cs433-llm/repo2
-for e in e1-mbpp16 e2-arith e3-curve; do
-  sbatch --time=03:00:00 --job-name=pt19$e -o ~/cs433-llm/slurm/pt19$e-%j.out \
-    runs/kuma_recipe.sbatch configs/experiments/20261210-pretraining-pt19-$e.json \
-    20261210-pretraining-pt19-$e-a01 /scratch/amoussi/cs433-llm/attempts
-done
 squeue -u $USER
+squeue -u $USER --start      # Slurm's estimate, if it has one
+tail -n 1 /scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt20-*/logs/rl.log   # RL progress
+```
+
+**Kuma: PT20 scores (correct counts and budget).**
+```bash
+cd /scratch/amoussi/cs433-llm/attempts
+for f in 20261213-pretraining-pt20-*/metrics/final.json; do python3 -c "import json,sys;d=json.load(open(sys.argv[1]));s=d['summary'];print(sys.argv[1].split('/')[0], round(100*s['final_score'],2), {k.split('/')[1]:round(v['accuracy']*v['n']) for k,v in s['subsets'].items()}, 'budget %.2f%%'%(100*d['budget']['fraction_of_budget']))" $f; done
+```
+
+**Kuma: PT21 scores and calculator use.**
+```bash
+cd /scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt21-finish-a01/metrics
+for k in lo_60 lo_120 hi_60 hi_120; do python3 -c "
+import json,sys
+k=sys.argv[1]; s=json.load(open(k+'.json'))['summary']; R=[json.loads(l) for l in open(k+'_raw.jsonl')]
+print(k, round(100*s['final_score'],2), {n.split('/')[1]:round(v['accuracy']*v['n']) for n,v in s['subsets'].items()}, 'calculator:', {t:sum('<|python_start|>' in r['raw_text'] for r in R if r['id'].startswith(t)) for t in ('arithmetic','gsm8k')})" $k; done
+```
+
+**Kuma: PT22 scores and calculator use.**
+```bash
+cd /scratch/amoussi/cs433-llm/attempts
+for p in f1 f1r; do for k in fin_60 fin_120 rl_60 rl_120; do python3 -c "
+import json,sys
+p,k=sys.argv[1:]; b='20261213-pretraining-pt22-finish-rl-'+p+'-a01/metrics/'+k; s=json.load(open(b+'.json'))['summary']; R=[json.loads(l) for l in open(b+'_raw.jsonl')]
+print(p, k, round(100*s['final_score'],2), {n.split('/')[1]:round(v['accuracy']*v['n']) for n,v in s['subsets'].items()}, 'calculator:', {t:sum('<|python_start|>' in r['raw_text'] for r in R if r['id'].startswith(t)) for t in ('arithmetic','gsm8k')})" $p $k; done; done
+```
+
+**Kuma: if a job failed.** Read the end of its Slurm log (`ls -t ~/cs433-llm/slurm | head`, then `tail -50`). Never reuse an attempt ID: resubmit as `-a02`.
+
+**Kuma: submit a job from a new clone** (after the user commits and pushes):
+```bash
+cd ~/cs433-llm && git clone -b pretraining/pt08-depth-anneal "$(git -C repo remote get-url origin)" repo4
+cd repo4 && uv sync --frozen --extra gpu && git status --short && git log -1 --oneline
+sbatch --time=03:00:00 --job-name=<name> -o ~/cs433-llm/slurm/<name>-%j.out \
+  runs/kuma_recipe.sbatch configs/experiments/<recipe>.json <attempt-id> /scratch/amoussi/cs433-llm/attempts
 ```
 
 **Kuma: check PT18 health.**
@@ -350,17 +416,6 @@ A=/scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt18-pack-a01
 grep -h "Document tails" $A/logs/pretrain.log
 grep -h "epoch:" $A/logs/pretrain.log | tail -1
 ```
-
-**Kuma: collect results (official scores from `final.json` and E3 step files).**
-```bash
-cd /scratch/amoussi/cs433-llm/attempts
-for f in 20261210-pretraining-pt1[89]-*-a01/metrics/*.json; do python3 -c "import json,sys;s=json.load(open(sys.argv[1]))['summary'];print(sys.argv[1], round(100*s['final_score'],2), {k.split('/')[1]:round(100*v['accuracy'],1) for k,v in s['subsets'].items()})" $f; done
-o=metrics/final_outputs.jsonl
-python3 ~/paired.py F1=20261210-pretraining-pt15-f1-a01/$o F1r=20261210-pretraining-pt15-f1r-a01/$o R0=20261209-pretraining-pt08-r0-a01/$o \
-  PACK=20261210-pretraining-pt18-pack-a01/$o E1=20261210-pretraining-pt19-e1-mbpp16-a01/$o \
-  E2=20261210-pretraining-pt19-e2-arith-a01/$o E3=20261210-pretraining-pt19-e3-curve-a01/$o
-```
-Leave out any `X=...` whose job did not finish.
 
 **Kuma: packing waste per source** (reads base-checkpoint metadata; run on PACK to confirm the discarded share fell):
 ```bash
