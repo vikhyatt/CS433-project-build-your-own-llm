@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "track": "sft",
+  "control": "20261203-vagrawal-coverage768-01-sft-a01",
+  "hypothesis": "Prepare F1 selected FineMath and prove SFT1109/first-pass scaled capacities before any policy update.",
+  "changes": [
+    "User authorizes F1-parent fresh SFT1109 and its independent native20M math RL child, plus one scaled random-init lineage; confirmed ~79.3%PT/15%SFT/0.7%RL rather than 2-3% RL. No additional sweep.",
+    "SFT keeps exact full six-source fingerprints/tokenizer, native mixture2,2,1,1,1,1, LR0.8, optimizer loading, global512/micro32/context1024 and schedule rule. Scaling horizon changes normalized LR progress. Never continue a completed zero-LR SFT run.",
+    "Scaled PT5863 uses FineWeb20% of packed training rows, same maximal safe absolute two-pass CodeParrot quota as completed budget95, remaining rows FineMath. Half of math targets worked-calculation pages. If first-pass capacity is smaller, cap calc before repeat and transfer residual to rest. All allocations freeze before policy updates.",
+    "FineMath select-only calculation rule copied from PT10-F1; calc64 shards, complement32 shards. Source text unchanged, catalog sources only, no generated targets. Fixed original four-shard tokenizer imported, never retrained for candidates.",
+    "Native architecture/training/packing/rewards/sampling/optimizer/solver/evaluation unchanged. RL20M math/0code, final budget-exhaustion checkpoint; no collapse-driven intermediate promotion. Failed attempts/checkpoints retained.",
+    "Every attempt uses cs-433/l40s/academic1GPU, pinned existing environment, mandatory online W&B, immutable checkouts, sealed archives and verified compact export. Fresh full provided smoke plus native RL smoke and exact current packing/capacity gates precede policy updates.",
+    "User explicitly authorizes faithful random-init F1 rebuild instead of waiting for inaccessible parent files, including historical up-to-three CodeParrot passes. This is a new F1 realization, not bitwise reproduction. Only this ancestor has the exception; scaled lineage retains <=2 passes. Rebuilt final5176 model+metadata+optimizer feed fresh SFT1109."
+  ],
+  "selection_rule": "No policy updates; fresh smoke, exact native SFT1109 replay and scaled source-capacity gates all pass.",
+  "inputs": [
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/data/sft",
+      "destination": "data/sft",
+      "sha256": "d9c362e6971b3e25e731a55735984550941b73bd15fa0584039394f8f552b999",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/tokenizer",
+      "destination": "tokenizer",
+      "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/metrics/catalog_capacity.json",
+      "destination": "audit/catalog_capacity.json",
+      "sha256": "9d9396ff1c5f0b36f83f435b3e0704f53cd5c074fec0f2bb48b838f9ad5da583",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02/base/data/fineweb",
+      "destination": "data/fineweb",
+      "sha256": "e8e62521ec735a70858ec29717ee6fd7a00ca09581fd0f08e0cdcfd48845b5b1",
+      "producer_run": "20261201-vagrawal-mixprep-01-prep-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02/base/data/codeparrot",
+      "destination": "data/codeparrot",
+      "sha256": "fed5753f7e3580cd5c7c6e49a207bcfa456035a51ceae7cbdc8fd6743646a1b3",
+      "producer_run": "20261201-vagrawal-mixprep-01-prep-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261201-vagrawal-mixprep-01-prep-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261208-vagrawal-codecap-01-prep-a01/metrics/allocation.json",
+      "destination": "audit/prior_code/allocation.json",
+      "sha256": "ae14e7b1f0323b943e1314c87c5f376cc87974d7473f94f30df318c214217118",
+      "producer_run": "20261208-vagrawal-codecap-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261208-vagrawal-codecap-01-prep-a01"
+    }
+  ],
+  "stages": [
+    {
+      "name": "sft1109-packing",
+      "module": "scripts.f1_study",
+      "distributed": false,
+      "args": [
+        "packing",
+        "--run-dir={run_dir}"
+      ]
+    },
+    {
+      "name": "data-pretrain",
+      "module": "scripts.prepare_data",
+      "distributed": false,
+      "args": [
+        "--config=configs/data/20261212-f1-worked-calculations-v1.json",
+        "--num-workers=8"
+      ]
+    },
+    {
+      "name": "unique-source-capacity",
+      "module": "scripts.f1_study",
+      "distributed": false,
+      "args": [
+        "capacity",
+        "--run-dir={run_dir}"
+      ]
+    }
+  ]
+}

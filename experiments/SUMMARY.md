@@ -1084,3 +1084,25 @@ nativeRL smoke passed. Archive destination verified; compact indexed files
 SHA256-checked locally. Prep5284086 pending QOSGrpGRES (shared QoS GPU limit),
 policy jobs5284087-5284091 pending dependencies. No policy result/failure yet;
 no resubmission. Independent scientific review pending.
+
+## F1 study completed,13 December2026
+
+[Detailed results](analysis/20261213-f1-results.md), [collection](launches/20261213-f1-completion.json).
+All seven jobs COMPLETED/0:0, every gate passed, archive receipts verified;
+229 compact indexed files and all four638-problem output pairs hash-reconciled.
+
+| Model | Arithmetic/200 | GSM/147 | Python-math/200 | MBPP/91 | Overall% | PT/SFT/RL/total%B |
+|---|---:|---:|---:|---:|---:|---|
+| F1 rebuild + SFT1109 | 42 | 56 | 141 | 12 | 35.6955 | 70.0004/14.9982/0.0000/84.9986 |
+| F1 rebuild + SFT1109 + mathRL20M | 55 | 69 | 138 | 13 | 39.4311 | 70.0004/14.9982/0.6951/85.6937 |
+| Scaled F1 + SFT1109 | 40 | 61 | 143 | 9 | 35.7217 | 79.2915/14.9982/0.0000/94.2896 |
+| Scaled F1 + SFT1109 + mathRL20M | 64 | 68 | 130 | 11 | 38.8366 | 79.2915/14.9982/0.6920/94.9816 |
+
+Exact controls: each RL versus its own listed SFT parent; fresh F1 SFT1109 versus
+historical F1 SFT768 changes pretraining realization too. Highest observed new
+score39.4311%, only0.3010pp above colleague39.1302%, inconclusive. RL improves math
+but reduces Python-math. Scaled calc hit the preregistered unique-capacity cap;
+math split~42%calc/58%rest, not50/50. Scaled final38.8366 versus39.4311 is not an
+established ranking (paired interval spans zero). FinalRL419/417, SFT1109,
+PT5176/5863 preselected; stage/full budgets shown above. No training replications,
+review/sign-off or working-reference promotion; archive storage is temporary.

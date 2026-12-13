@@ -1,0 +1,30 @@
+{
+  "completed_steps": 5176,
+  "source_tokens": {
+    "fineweb": 542742528,
+    "finemath_rest": 620277760,
+    "finemath_calc": 620277760,
+    "codeparrot": 930416640
+  },
+  "source_flops": {
+    "fineweb": 4.200022952551711e+17,
+    "finemath_rest": 4.8000307596263424e+17,
+    "finemath_calc": 4.8000307596263424e+17,
+    "codeparrot": 7.200046139439514e+17
+  },
+  "source_budget_percent": {
+    "fineweb": 14.000076508505703,
+    "finemath_rest": 16.00010253208781,
+    "finemath_calc": 16.00010253208781,
+    "codeparrot": 24.000153798131713
+  },
+  "pretraining_flops": 2.100013061124391e+18,
+  "row_rounding_tolerance_tokens": 1024,
+  "accounting": "Consumed source-homogeneous rows, excluding prefetched batches; BOS/cropped positions included as compute positions.",
+  "reader_epochs": {
+    "fineweb": 1,
+    "finemath_rest": 1,
+    "finemath_calc": 1,
+    "codeparrot": 3
+  }
+}

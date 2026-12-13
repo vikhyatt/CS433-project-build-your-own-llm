@@ -1,0 +1,368 @@
+{
+  "version": 1,
+  "id": "20261212-vagrawal-f1-01-scale95rl-a01",
+  "recipe": {
+    "version": 1,
+    "owner": "vagrawal",
+    "track": "integration",
+    "control": "20261212-vagrawal-f1-01-scale95-a01",
+    "hypothesis": "Does native20M math-only RL improve the scaled F1 SFT1109 checkpoint at ~94.99% cumulative budget?",
+    "changes": [
+      "User authorizes F1-parent fresh SFT1109 and its independent native20M math RL child, plus one scaled random-init lineage; confirmed ~79.3%PT/15%SFT/0.7%RL rather than 2-3% RL. No additional sweep.",
+      "SFT keeps exact full six-source fingerprints/tokenizer, native mixture2,2,1,1,1,1, LR0.8, optimizer loading, global512/micro32/context1024 and schedule rule. Scaling horizon changes normalized LR progress. Never continue a completed zero-LR SFT run.",
+      "Scaled PT5863 uses FineWeb20% of packed training rows, same maximal safe absolute two-pass CodeParrot quota as completed budget95, remaining rows FineMath. Half of math targets worked-calculation pages. If first-pass capacity is smaller, cap calc before repeat and transfer residual to rest. All allocations freeze before policy updates.",
+      "FineMath select-only calculation rule copied from PT10-F1; calc64 shards, complement32 shards. Source text unchanged, catalog sources only, no generated targets. Fixed original four-shard tokenizer imported, never retrained for candidates.",
+      "Native architecture/training/packing/rewards/sampling/optimizer/solver/evaluation unchanged. RL20M math/0code, final budget-exhaustion checkpoint; no collapse-driven intermediate promotion. Failed attempts/checkpoints retained.",
+      "Every attempt uses cs-433/l40s/academic1GPU, pinned existing environment, mandatory online W&B, immutable checkouts, sealed archives and verified compact export. Fresh full provided smoke plus native RL smoke and exact current packing/capacity gates precede policy updates.",
+      "User explicitly authorizes faithful random-init F1 rebuild instead of waiting for inaccessible parent files, including historical up-to-three CodeParrot passes. This is a new F1 realization, not bitwise reproduction. Only this ancestor has the exception; scaled lineage retains <=2 passes. Rebuilt final5176 model+metadata+optimizer feed fresh SFT1109."
+    ],
+    "selection_rule": "Preselected final SFT1109 or native20M-token RL endpoint; full638/default solver, batch256/oneGPU. Independent review pending.",
+    "inputs": [
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261212-vagrawal-f1-01-scale95-a01/base/chatsft_checkpoints/20261212-vagrawal-f1-01-scale95-a01/model_001109.pt",
+        "destination": "chatsft_checkpoints/20261212-vagrawal-f1-01-scale95-a01/model_001109.pt",
+        "sha256": "b2095f802648f25c58921c42ceaa5307ae0148a8346a793f7dc8767efd67d306",
+        "producer_run": "20261212-vagrawal-f1-01-scale95-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261212-vagrawal-f1-01-scale95-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261212-vagrawal-f1-01-scale95-a01/base/chatsft_checkpoints/20261212-vagrawal-f1-01-scale95-a01/meta_001109.json",
+        "destination": "chatsft_checkpoints/20261212-vagrawal-f1-01-scale95-a01/meta_001109.json",
+        "sha256": "34db453aee6d96f96f3648ed691958354163f5c003c9b115f5fd736f2b00b489",
+        "producer_run": "20261212-vagrawal-f1-01-scale95-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261212-vagrawal-f1-01-scale95-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261212-vagrawal-f1-01-prep-a01/base/tokenizer",
+        "destination": "tokenizer",
+        "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+        "producer_run": "20261212-vagrawal-f1-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261212-vagrawal-f1-01-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rlreadiness-01-diagnostic-a01/base/data/rl/gsm8k",
+        "destination": "data/rl/gsm8k",
+        "sha256": "7a9fcc770dd5a377b389922f60d89c778bd4c89f57f8fcfe018fb7b677aaf02c",
+        "producer_run": "20261205-vagrawal-rlreadiness-01-diagnostic-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rlreadiness-01-diagnostic-a01"
+      }
+    ],
+    "stages": [
+      {
+        "name": "input-admission",
+        "module": "scripts.f1_study",
+        "distributed": false,
+        "args": [
+          "admit",
+          "--kind=scaled-rl",
+          "--run-dir={run_dir}"
+        ]
+      },
+      {
+        "name": "budget",
+        "module": "scripts.experiment_budget",
+        "distributed": false,
+        "args": [
+          "--plan=configs/plans/20261212-f1-scaled-rl.json"
+        ]
+      },
+      {
+        "name": "flops",
+        "module": "scripts.check_flops",
+        "distributed": false,
+        "args": [
+          "--depth=12",
+          "--aspect-ratio=64",
+          "--head-dim=128",
+          "--max-seq-len=1024",
+          "--window-pattern=L"
+        ]
+      },
+      {
+        "name": "rl",
+        "module": "scripts.chat_rl",
+        "distributed": false,
+        "args": [
+          "--source=sft",
+          "--model-tag=20261212-vagrawal-f1-01-scale95-a01",
+          "--model-step=1109",
+          "--output-tag={run_id}",
+          "--math-tokens=20000000",
+          "--code-tokens=0",
+          "--save-every=100",
+          "--run={run_id}-rl",
+          "--device-type=cuda"
+        ]
+      },
+      {
+        "name": "select-rl",
+        "module": "scripts.f1_study",
+        "distributed": false,
+        "args": [
+          "select-rl",
+          "--kind=scaled-rl",
+          "--run-dir={run_dir}"
+        ]
+      },
+      {
+        "name": "official-evaluation",
+        "module": "scripts.f1_study",
+        "distributed": false,
+        "args": [
+          "evaluate-rl",
+          "--kind=scaled-rl",
+          "--run-dir={run_dir}"
+        ]
+      },
+      {
+        "name": "execution-audit",
+        "module": "scripts.f1_study",
+        "distributed": false,
+        "args": [
+          "check",
+          "--kind=scaled-rl",
+          "--run-dir={run_dir}"
+        ]
+      }
+    ]
+  },
+  "commands": [
+    {
+      "name": "input-admission",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.f1_study",
+        "admit",
+        "--kind=scaled-rl",
+        "--run-dir=/scratch/vagrawal/cs433-llm/attempts/20261212-vagrawal-f1-01-scale95rl-a01"
+      ]
+    },
+    {
+      "name": "budget",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.experiment_budget",
+        "--plan=configs/plans/20261212-f1-scaled-rl.json"
+      ]
+    },
+    {
+      "name": "flops",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.check_flops",
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "rl",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.chat_rl",
+        "--source=sft",
+        "--model-tag=20261212-vagrawal-f1-01-scale95-a01",
+        "--model-step=1109",
+        "--output-tag=20261212-vagrawal-f1-01-scale95rl-a01",
+        "--math-tokens=20000000",
+        "--code-tokens=0",
+        "--save-every=100",
+        "--run=20261212-vagrawal-f1-01-scale95rl-a01-rl",
+        "--device-type=cuda"
+      ]
+    },
+    {
+      "name": "select-rl",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.f1_study",
+        "select-rl",
+        "--kind=scaled-rl",
+        "--run-dir=/scratch/vagrawal/cs433-llm/attempts/20261212-vagrawal-f1-01-scale95rl-a01"
+      ]
+    },
+    {
+      "name": "official-evaluation",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.f1_study",
+        "evaluate-rl",
+        "--kind=scaled-rl",
+        "--run-dir=/scratch/vagrawal/cs433-llm/attempts/20261212-vagrawal-f1-01-scale95rl-a01"
+      ]
+    },
+    {
+      "name": "execution-audit",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.f1_study",
+        "check",
+        "--kind=scaled-rl",
+        "--run-dir=/scratch/vagrawal/cs433-llm/attempts/20261212-vagrawal-f1-01-scale95rl-a01"
+      ]
+    }
+  ],
+  "commit": "95604910d37e054432a829f1fd11e1b40c4b9264",
+  "started_at": "2026-12-13T04:30:17+00:00",
+  "status": "executed",
+  "python": "3.10.21 (main, Sep 29 2026, 14:59:52) [Clang 22.1.3 ]",
+  "executable": "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+  "platform": "Linux-5.14.0-427.42.1.el9_4.x86_64-x86_64-with-glibc2.34",
+  "host": "kl008",
+  "nproc": 1,
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "WANDB_MODE": "online",
+    "WANDB_RUN_GROUP": "20261212-vagrawal-f1-01-scale95rl-a01",
+    "WANDB_DIR": "/home/vagrawal/cs433-llm/telemetry/20261212-vagrawal-f1-01-scale95rl-a01",
+    "SLURM_JOB_ID": "5284091",
+    "SLURM_JOB_NODELIST": "kl008",
+    "SLURM_JOB_ACCOUNT": "cs-433",
+    "SLURM_JOB_PARTITION": "l40s",
+    "SLURM_CPUS_PER_TASK": "8",
+    "SLURM_JOB_QOS": "academic",
+    "PYTHONUNBUFFERED": "1",
+    "HF_HOME": "/scratch/vagrawal/cs433-llm/cache/huggingface",
+    "UV_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/uv",
+    "UV_PROJECT_ENVIRONMENT": "/home/vagrawal/cs433-llm/environment/.venv",
+    "KUMA_HOME_ROOT": "/home/vagrawal/cs433-llm",
+    "KUMA_RUN_ROOT": "/scratch/vagrawal/cs433-llm",
+    "KUMA_ARCHIVE_ROOT": "/scratch/vagrawal/cs433-llm/archives",
+    "KUMA_ARCHIVE_POLICY": "scratch",
+    "KUMA_QUOTA_SNAPSHOT": "/home/vagrawal/cs433-llm/storage/home-quota.json",
+    "TORCHINDUCTOR_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/torchinductor",
+    "TRITON_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/triton",
+    "CUDA_CACHE_PATH": "/scratch/vagrawal/cs433-llm/cache/cuda",
+    "XDG_CACHE_HOME": "/scratch/vagrawal/cs433-llm/cache/xdg",
+    "WANDB_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/wandb",
+    "WANDB_DATA_DIR": "/scratch/vagrawal/cs433-llm/cache/wandb-data",
+    "TMPDIR": "/scratch/vagrawal/cs433-llm/tmp",
+    "UV_LINK_MODE": "copy"
+  },
+  "base_dir": "/scratch/vagrawal/cs433-llm/attempts/20261212-vagrawal-f1-01-scale95rl-a01/base",
+  "stages": [
+    {
+      "name": "input-admission",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.f1_study",
+        "admit",
+        "--kind=scaled-rl",
+        "--run-dir=/scratch/vagrawal/cs433-llm/attempts/20261212-vagrawal-f1-01-scale95rl-a01"
+      ],
+      "started_at": "2026-12-13T04:30:30+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T04:30:36+00:00",
+      "seconds": 5.843163046054542
+    },
+    {
+      "name": "budget",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.experiment_budget",
+        "--plan=configs/plans/20261212-f1-scaled-rl.json"
+      ],
+      "started_at": "2026-12-13T04:30:36+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T04:30:39+00:00",
+      "seconds": 3.1669723130762577
+    },
+    {
+      "name": "flops",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.check_flops",
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ],
+      "started_at": "2026-12-13T04:30:39+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T04:30:51+00:00",
+      "seconds": 12.421304838266224
+    },
+    {
+      "name": "rl",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.chat_rl",
+        "--source=sft",
+        "--model-tag=20261212-vagrawal-f1-01-scale95-a01",
+        "--model-step=1109",
+        "--output-tag=20261212-vagrawal-f1-01-scale95rl-a01",
+        "--math-tokens=20000000",
+        "--code-tokens=0",
+        "--save-every=100",
+        "--run=20261212-vagrawal-f1-01-scale95rl-a01-rl",
+        "--device-type=cuda"
+      ],
+      "started_at": "2026-12-13T04:30:52+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T04:55:35+00:00",
+      "seconds": 1483.0150585016236
+    },
+    {
+      "name": "select-rl",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.f1_study",
+        "select-rl",
+        "--kind=scaled-rl",
+        "--run-dir=/scratch/vagrawal/cs433-llm/attempts/20261212-vagrawal-f1-01-scale95rl-a01"
+      ],
+      "started_at": "2026-12-13T04:55:35+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T04:55:35+00:00",
+      "seconds": 0.7130458643659949
+    },
+    {
+      "name": "official-evaluation",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.f1_study",
+        "evaluate-rl",
+        "--kind=scaled-rl",
+        "--run-dir=/scratch/vagrawal/cs433-llm/attempts/20261212-vagrawal-f1-01-scale95rl-a01"
+      ],
+      "started_at": "2026-12-13T04:55:35+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T04:56:10+00:00",
+      "seconds": 34.70713087217882
+    },
+    {
+      "name": "execution-audit",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.f1_study",
+        "check",
+        "--kind=scaled-rl",
+        "--run-dir=/scratch/vagrawal/cs433-llm/attempts/20261212-vagrawal-f1-01-scale95rl-a01"
+      ],
+      "started_at": "2026-12-13T04:56:10+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T04:56:10+00:00",
+      "seconds": 0.06290379306301475
+    }
+  ],
+  "finished_at": "2026-12-13T04:56:10+00:00"
+}

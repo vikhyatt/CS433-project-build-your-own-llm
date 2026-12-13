@@ -1,0 +1,157 @@
+{
+  "step": 750,
+  "val_bpb": 1.0422778427238695,
+  "model_config": {
+    "sequence_len": 1024,
+    "vocab_size": 32768,
+    "n_layer": 12,
+    "n_head": 6,
+    "n_kv_head": 6,
+    "n_embd": 768,
+    "window_pattern": "L"
+  },
+  "user_config": {
+    "run": "20261212-vagrawal-f1-01-scale95-a01-pretrain",
+    "device_type": "cuda",
+    "fp8": false,
+    "fp8_recipe": "tensorwise",
+    "mixture": "fineweb:600371,finemath_rest:918221,finemath_calc:665088,codeparrot:818176",
+    "max_source_epochs": 2,
+    "mixture_unit": "packed",
+    "repeat_sources": "",
+    "depth": 12,
+    "aspect_ratio": 64,
+    "head_dim": 128,
+    "max_seq_len": 1024,
+    "window_pattern": "L",
+    "init_from": null,
+    "num_iterations": 5863,
+    "device_batch_size": 32,
+    "batch_size": 512,
+    "embedding_lr": 0.3,
+    "unembedding_lr": 0.008,
+    "weight_decay": 0.28,
+    "matrix_lr": 0.02,
+    "scalar_lr": 0.5,
+    "warmup_steps": 40,
+    "warmdown_ratio": 0.65,
+    "final_lr_frac": 0.05,
+    "resume_from_step": -1,
+    "eval_every": 250,
+    "eval_tokens": 10485760,
+    "sample_every": 2000,
+    "save_every": 250,
+    "model_tag": "20261212-vagrawal-f1-01-scale95-a01"
+  },
+  "device_batch_size": 32,
+  "max_seq_len": 1024,
+  "batch_size": 512,
+  "total_batch_size": 524288,
+  "dataloader_state_dict": {
+    "sources": {
+      "fineweb": {
+        "pq_idx": 0,
+        "rg_idx": 170,
+        "epoch": 1
+      },
+      "finemath_rest": {
+        "pq_idx": 0,
+        "rg_idx": 162,
+        "epoch": 1
+      },
+      "finemath_calc": {
+        "pq_idx": 0,
+        "rg_idx": 106,
+        "epoch": 1
+      },
+      "codeparrot": {
+        "pq_idx": 0,
+        "rg_idx": 118,
+        "epoch": 1
+      }
+    },
+    "tokens": {
+      "fineweb": 120365232,
+      "finemath_rest": 249146450,
+      "finemath_calc": 296732895,
+      "codeparrot": 608342980
+    },
+    "encoded_tokens": {
+      "fineweb": 120365232,
+      "finemath_rest": 249146450,
+      "finemath_calc": 296732895,
+      "codeparrot": 608342980
+    },
+    "packed_tokens": {
+      "fineweb": 78649344,
+      "finemath_rest": 120288256,
+      "finemath_calc": 87128064,
+      "codeparrot": 107183104
+    },
+    "batch_source_tokens": {
+      "fineweb": 6144,
+      "finemath_rest": 10240,
+      "finemath_calc": 7168,
+      "codeparrot": 9216
+    },
+    "mixture_unit": "packed"
+  },
+  "source_tokens_consumed": {
+    "fineweb": 78643200,
+    "finemath_rest": 120278016,
+    "finemath_calc": 87120896,
+    "codeparrot": 107173888
+  },
+  "mixture": {
+    "fineweb": 0.19999993337455227,
+    "finemath_rest": 0.3058844261683438,
+    "finemath_calc": 0.22155892887600204,
+    "codeparrot": 0.27255671158110184
+  },
+  "compute_ledger": {
+    "stages": [
+      {
+        "uid": "883ab1418e9b4e63bba85fb51e8ad6ec",
+        "stage": "base_train",
+        "flops": 3.04290918825984e+17,
+        "finished_at": "2026-12-12T20:03:28+00:00",
+        "run": "20261212-vagrawal-f1-01-scale95-a01-pretrain",
+        "model_tag": "20261212-vagrawal-f1-01-scale95-a01",
+        "step": 750,
+        "tokens": 393216000,
+        "mixture": {
+          "fineweb": 0.19999993337455227,
+          "finemath_rest": 0.3058844261683438,
+          "finemath_calc": 0.22155892887600204,
+          "codeparrot": 0.27255671158110184
+        },
+        "init_from": null,
+        "data": {
+          "pretrain": {
+            "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98",
+            "finemath_rest": "4bdd36881479fa3d89b309fcd0f2f754a70cf2f36131a62bafc1013d7b12199f",
+            "finemath_calc": "45f0a4816096112dc69919f2cc1f201269a2ea4dd1877505312e6ca4231ef4be",
+            "codeparrot": "00fd9e700dc9febca5f55e59443b9e0109060ecc443e847066887c8254e02372"
+          }
+        },
+        "source_tokens": {
+          "fineweb": 78643200,
+          "finemath_rest": 120278016,
+          "finemath_calc": 87120896,
+          "codeparrot": 107173888
+        },
+        "mixture_unit": "packed"
+      }
+    ],
+    "train_flops": 3.04290918825984e+17
+  },
+  "parent_ledger": {
+    "stages": [],
+    "train_flops": 0.0
+  },
+  "loop_state": {
+    "min_val_bpb": 1.0422778427238695,
+    "smooth_train_loss": 2.115568559471513,
+    "total_training_time": 2542.3736317157745
+  }
+}

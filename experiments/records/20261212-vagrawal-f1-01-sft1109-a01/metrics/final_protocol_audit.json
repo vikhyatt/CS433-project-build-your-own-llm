@@ -1,0 +1,77 @@
+{
+  "steps": 1109,
+  "parent": "20261212-vagrawal-f1-01-rebuild-pt-a01",
+  "parent_step": 5176,
+  "expected_cumulative_flops": 2549957899761745920,
+  "selected_checkpoint_sha256": "58f38d70b1b1158bdc32356dbf110582efe8558d762c6844c64b1267186b4db9",
+  "coverage": {
+    "gsm8k_full": {
+      "unique_rows": 7100,
+      "presentations": 14087,
+      "repeated_presentations": 6987,
+      "max_presentations": 2,
+      "first_repeat": {
+        "step": 15,
+        "unique_rows_so_far": 194
+      },
+      "limit": 2,
+      "eligible_pool_rows": 7100,
+      "pool_coverage_fraction": 1.0
+    },
+    "mbpp_full": {
+      "unique_rows": 446,
+      "presentations": 886,
+      "repeated_presentations": 440,
+      "max_presentations": 2,
+      "first_repeat": {
+        "step": 24,
+        "unique_rows_so_far": 17
+      },
+      "limit": 2,
+      "eligible_pool_rows": 446,
+      "pool_coverage_fraction": 1.0
+    },
+    "tinygsm_full": {
+      "unique_rows": 673296,
+      "presentations": 673296,
+      "repeated_presentations": 0,
+      "max_presentations": 1,
+      "first_repeat": null,
+      "limit": 1,
+      "eligible_pool_rows": 679132,
+      "pool_coverage_fraction": 0.9914066779359535
+    },
+    "metamathqa_full": {
+      "unique_rows": 231132,
+      "presentations": 231132,
+      "repeated_presentations": 0,
+      "max_presentations": 1,
+      "first_repeat": null,
+      "limit": 1,
+      "eligible_pool_rows": 233209,
+      "pool_coverage_fraction": 0.9910938257099855
+    },
+    "magicoder_full": {
+      "unique_rows": 37439,
+      "presentations": 37439,
+      "repeated_presentations": 0,
+      "max_presentations": 1,
+      "first_repeat": null,
+      "limit": 1,
+      "eligible_pool_rows": 37784,
+      "pool_coverage_fraction": 0.9908691509633707
+    },
+    "smoltalk_full": {
+      "unique_rows": 455685,
+      "presentations": 455685,
+      "repeated_presentations": 0,
+      "max_presentations": 1,
+      "first_repeat": null,
+      "limit": 1,
+      "eligible_pool_rows": 459707,
+      "pool_coverage_fraction": 0.9912509489740204
+    }
+  },
+  "review_status": "awaiting independent scientific review",
+  "limits": "Novelty measured by deterministic CPU replay of the exact unchanged loader/inputs; runtime steps/mixture/fingerprints checked. Not an independent GPU scientific review."
+}

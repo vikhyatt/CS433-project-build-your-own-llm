@@ -1,0 +1,283 @@
+{
+  "models": {
+    "sft1109": {
+      "run_id": "20261212-vagrawal-f1-01-sft1109-a01",
+      "score_percent": 35.69551282051282,
+      "subsets": {
+        "code/mbpp_easy": {
+          "correct": 12,
+          "n": 91,
+          "accuracy": 0.13186813186813187
+        },
+        "code/python_math": {
+          "correct": 141,
+          "n": 200,
+          "accuracy": 0.705
+        },
+        "math/arithmetic": {
+          "correct": 42,
+          "n": 200,
+          "accuracy": 0.21
+        },
+        "math/gsm8k_easy": {
+          "correct": 56,
+          "n": 147,
+          "accuracy": 0.38095238095238093
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 4.49944838637355e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.549957899761746e+18,
+        "fraction_of_budget": 0.8499859665872487,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "source_commit": "1e0afca6ef06049da9f8dcd9142123e2c972b47e"
+    },
+    "rl20": {
+      "run_id": "20261212-vagrawal-f1-01-rl20-a01",
+      "score_percent": 39.431122448979586,
+      "subsets": {
+        "code/mbpp_easy": {
+          "correct": 13,
+          "n": 91,
+          "accuracy": 0.14285714285714285
+        },
+        "code/python_math": {
+          "correct": 138,
+          "n": 200,
+          "accuracy": 0.69
+        },
+        "math/arithmetic": {
+          "correct": 55,
+          "n": 200,
+          "accuracy": 0.275
+        },
+        "math/gsm8k_easy": {
+          "correct": 69,
+          "n": 147,
+          "accuracy": 0.46938775510204084
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 4.49944838637355e+17,
+        "rl_flops": 2.0853290746547424e+16,
+        "total_flops": 2.570811190508293e+18,
+        "fraction_of_budget": 0.8569370635027643,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "source_commit": "1c367285eea942bb8c49555585a6f58a135bf437"
+    },
+    "scale95": {
+      "run_id": "20261212-vagrawal-f1-01-scale95-a01",
+      "score_percent": 35.72167713239141,
+      "subsets": {
+        "code/mbpp_easy": {
+          "correct": 9,
+          "n": 91,
+          "accuracy": 0.0989010989010989
+        },
+        "code/python_math": {
+          "correct": 143,
+          "n": 200,
+          "accuracy": 0.715
+        },
+        "math/arithmetic": {
+          "correct": 40,
+          "n": 200,
+          "accuracy": 0.2
+        },
+        "math/gsm8k_easy": {
+          "correct": 61,
+          "n": 147,
+          "accuracy": 0.41496598639455784
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.378743542768992e+18,
+        "sft_flops": 4.49944838637355e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.8286883814063473e+18,
+        "fraction_of_budget": 0.9428961271354491,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "source_commit": "9e984e1e70e85c9a1fbdc08c7bbe42a3cc9c01a1"
+    },
+    "scale95rl": {
+      "run_id": "20261212-vagrawal-f1-01-scale95rl-a01",
+      "score_percent": 38.83660387231816,
+      "subsets": {
+        "code/mbpp_easy": {
+          "correct": 11,
+          "n": 91,
+          "accuracy": 0.12087912087912088
+        },
+        "code/python_math": {
+          "correct": 130,
+          "n": 200,
+          "accuracy": 0.65
+        },
+        "math/arithmetic": {
+          "correct": 64,
+          "n": 200,
+          "accuracy": 0.32
+        },
+        "math/gsm8k_easy": {
+          "correct": 68,
+          "n": 147,
+          "accuracy": 0.46258503401360546
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.378743542768992e+18,
+        "sft_flops": 4.49944838637355e+17,
+        "rl_flops": 2.0759819300143056e+16,
+        "total_flops": 2.8494482007064904e+18,
+        "fraction_of_budget": 0.9498160669021635,
+        "within_budget": true,
+        "data_flops": 0.0
+      },
+      "source_commit": "95604910d37e054432a829f1fd11e1b40c4b9264"
+    }
+  },
+  "comparisons": {
+    "sft1109_to_rl20": {
+      "change_pp": 3.7356096284667712,
+      "paired_bootstrap95_pp": [
+        0.7804470826792256,
+        6.774923142333856
+      ],
+      "equivalence_margin_pp": 2,
+      "equivalence_within2pp": false,
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "newly_correct": 3,
+          "regressed": 2,
+          "unchanged": 86,
+          "change_pp": 1.098901098901099
+        },
+        "code/python_math": {
+          "n": 200,
+          "newly_correct": 12,
+          "regressed": 15,
+          "unchanged": 173,
+          "change_pp": -1.5
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "newly_correct": 20,
+          "regressed": 7,
+          "unchanged": 173,
+          "change_pp": 6.5
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "newly_correct": 27,
+          "regressed": 14,
+          "unchanged": 106,
+          "change_pp": 8.843537414965986
+        }
+      },
+      "resamples": 20000,
+      "analysis_seed": 0,
+      "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+    },
+    "scale95_to_scale95rl": {
+      "change_pp": 3.11492673992674,
+      "paired_bootstrap95_pp": [
+        0.06534536891679765,
+        6.176095630559909
+      ],
+      "equivalence_margin_pp": 2,
+      "equivalence_within2pp": false,
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "newly_correct": 5,
+          "regressed": 3,
+          "unchanged": 83,
+          "change_pp": 2.197802197802198
+        },
+        "code/python_math": {
+          "n": 200,
+          "newly_correct": 10,
+          "regressed": 23,
+          "unchanged": 167,
+          "change_pp": -6.5
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "newly_correct": 32,
+          "regressed": 8,
+          "unchanged": 160,
+          "change_pp": 12.0
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "newly_correct": 16,
+          "regressed": 9,
+          "unchanged": 122,
+          "change_pp": 4.761904761904762
+        }
+      },
+      "resamples": 20000,
+      "analysis_seed": 0,
+      "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+    },
+    "rl20_to_scale95rl": {
+      "change_pp": -0.5945185766614338,
+      "paired_bootstrap95_pp": [
+        -4.06134059392988,
+        2.875202773417053
+      ],
+      "equivalence_margin_pp": 2,
+      "equivalence_within2pp": false,
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "newly_correct": 4,
+          "regressed": 6,
+          "unchanged": 81,
+          "change_pp": -2.197802197802198
+        },
+        "code/python_math": {
+          "n": 200,
+          "newly_correct": 23,
+          "regressed": 31,
+          "unchanged": 146,
+          "change_pp": -4.0
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "newly_correct": 23,
+          "regressed": 14,
+          "unchanged": 163,
+          "change_pp": 4.5
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "newly_correct": 16,
+          "regressed": 17,
+          "unchanged": 114,
+          "change_pp": -0.6802721088435374
+        }
+      },
+      "resamples": 20000,
+      "analysis_seed": 0,
+      "limits": "Conditional paired stratified problem bootstrap for fixed checkpoints. No training variance or adaptive/multiple-comparison correction. Non-significance is not equivalence or proof of saturation."
+    }
+  },
+  "compact_indexed_files_checked": 229,
+  "collection_package_sha256": "bf3f7db07fafd92133d07f7f37ee416693c8c2514b65fd76438328fa0b968088",
+  "limits": "Full638/default official evaluations; fixed preselected finals. Paired uncertainty is conditional on fixed checkpoints, without training variance or adaptive/multiple-comparison correction. Original F1 parent rebuilt, not imported; no scientific review or reference promotion."
+}
