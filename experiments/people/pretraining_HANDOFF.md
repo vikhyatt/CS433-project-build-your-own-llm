@@ -36,7 +36,7 @@ Counts are correct answers: arithmetic /200, GSM8K /147, python_math /200, MBPP 
 
 **Next actions**
 1. Read PT25 (command in section 9), then fix the final recipe.
-2. Add the finishing stage to `runs/experiment.sh` (now: pretraining, SFT768, RL, package), rebuild from scratch, evaluate the package, data card, report. **Safe submission today: hi stage step 60 + RL.**
+2. `runs/experiment.sh` and `experiments/report/data_card_draft.json` now contain the **safe submission: hi stage step 60 + RL (PT22)**. Checked locally: syntax, dry run, and the SFT768 / finishing / RL arguments equal the PT15-F1 and PT22 recipes. Not run yet. First run it with `REPRO_SCALE=tiny` on Kuma, then the full rebuild (about 9-10 h). If PT25 wins, change step 6 of the runner (mixture, `--tool-start-weight=8`, and for `short` the data config with `gsm8k_short`) and the data card.
 3. TA email about the one-GPU runner: still "drafted"; ask the user.
 
 **Suggested time plan:** pick the final recipe by 15 December at the latest; from-scratch rebuild (pretraining alone is about 9 h) and packaging on 16 December; report and data card in parallel.

@@ -3,7 +3,7 @@
 # CS-433 experiment runner: rebuilds the submission candidate from scratch.
 #
 # Written by amoussi for the F1 model (pretraining + SFT, branch pretraining/pt08-depth-anneal, commit bbe5e31);
-# extended by achkrou (branch docs/report-achkrou) with the RL stage that produced the candidate, its official
+# extended by achkrou (branch docs/report-achkrou) with the RL stage, the official
 # evaluation and packaging, a dry-run mode for scripts/verify_runner.py, and an opt-in small-scale test mode.
 # The data, tokenizer, pretraining and SFT commands are amoussi's, unchanged.
 #
@@ -11,17 +11,18 @@
 #         CodeParrot; six SFT catalog sources; the fixed RL problems)  ->  fixed tokenizer
 #   ->  pretrain d12, 5176 steps, fineweb 14 / finemath_rest 16 / finemath_calc 16 / codeparrot 24   (70.00% of B)
 #   ->  SFT 768 steps from the base model + optimizer (coverage-first control SFT, unchanged)        (10.39% of B)
+#   ->  finishing SFT: GSM8K, MBPP and a little TinyGSM, 120-step schedule, step 60 is used           (~0.10% of B)
 #   ->  native RL, math only: 2e7 sampled math tokens, 0 code tokens (fixed scripts/chat_rl.py)      (~0.70% of B)
 #   ->  official evaluation  ->  packaging
 #
-# Total: ~81.09% of the 3e18 FLOP budget (ledger of the candidate: 2.4326e18). Exploration attempts (Kuma, 1x L40S):
-#   pretraining 20261209-pretraining-pt10-f1-a01 (amoussi);
-#   SFT + evaluation 20261210-pretraining-pt15-f1-a01 (36.26, amoussi) and -pt15-f1r-a01 (36.62);
-#   RL 20261210-achkrou-c4-rl-m20r-a01 (39.13, step 418; the submission candidate) and -m20-a01 (38.99, step 421).
-# The final RL checkpoint (budget exhaustion) is packaged; it is preselected, not chosen on validation.
-# See experiments/report/reproducibility.md and experiments/studies/rl_pt10f1_20261210.md.
+# Total: ~81.19% of the 3e18 FLOP budget. Exploration attempts (Kuma, 1x L40S), official validation score:
+#   pretraining 20261209-pretraining-pt10-f1-a01;  SFT 20261210-pretraining-pt15-f1-a01 (36.26) and -pt15-f1r-a01 (36.62);
+#   finishing SFT + RL 20261213-pretraining-pt22-finish-rl-f1-a01 (48.67) and -f1r-a01 (49.33).
+#   Without the finishing SFT, the same RL gave 38.80 / 38.20 (PT20) and 38.99 / 39.13 (achkrou).
+# The final RL checkpoint (token budget used up) is packaged. Finishing step 60 was chosen over step 120 on the
+# validation suite (PT21, PT22); the recipe itself was also chosen on it.
 #
-#   bash runs/experiment.sh                     # 1 GPU (the candidate was trained on 1 GPU)
+#   bash runs/experiment.sh                     # 1 GPU (every exploration run used 1 GPU)
 #
 # NPROC (number of GPUs) is accepted, but every stage always runs on ONE GPU, whatever its value:
 #   - the pretraining loader (--mixture-unit=packed, nanochat/compute_mixture.py) supports one process only and
@@ -43,6 +44,7 @@ NPROC="${NPROC:-1}"
 WANDB_RUN="${WANDB_RUN:-dummy}"
 TAG="${TAG:-d12_f1}"                   # tag of the base checkpoint
 SFT_TAG="${SFT_TAG:-d12_f1_sft}"       # tag of the SFT checkpoint
+FIN_TAG="${FIN_TAG:-d12_f1_fin}"       # tag of the finishing SFT checkpoint
 RL_TAG="${RL_TAG:-d12_f1_rl}"          # tag of the RL checkpoint (the submitted model)
 OUT="${OUT:-submission}"
 
@@ -60,6 +62,9 @@ SFT_ITERS=768
 SFT_BATCH=512
 SFT_EVAL_EVERY=200
 SFT_EVAL_TOKENS=5242880
+FIN_ITERS=120                          # length of the finishing LR schedule
+FIN_STEP=60                            # the finishing checkpoint that RL starts from
+FIN_EVAL_TOKENS=524288
 RL_MATH_TOKENS=20000000
 RL_CODE_TOKENS=0
 RL_SAVE_EVERY=100
@@ -72,6 +77,7 @@ if [ "${REPRO_SCALE:-}" = "tiny" ]; then
     # SFT batch = 2 x device batch: with a single micro-step per update chat_sft's prefetch ends one update early and
     # saves step SFT_ITERS-1; with >= 2 micro-steps (16 in the full recipe) the last checkpoint is step SFT_ITERS
     SFT_ITERS=10; SFT_BATCH=64; SFT_EVAL_EVERY=5; SFT_EVAL_TOKENS=65536
+    FIN_ITERS=4; FIN_STEP=2; FIN_EVAL_TOKENS=65536
     RL_MATH_TOKENS=100000; RL_SAVE_EVERY=1000
     TOK_ARGS="--smoke-test --max-chars=50000000"   # as runs/smoke_cpu.sh: tok_train refuses a non-4-shard fineweb otherwise
 elif [ -n "${REPRO_SCALE:-}" ]; then
@@ -134,21 +140,34 @@ run $LAUNCH scripts.chat_sft \
     --save-every=-1 --device-type=cuda --run=$WANDB_RUN
 
 # -----------------------------------------------------------------------------
-# Step 6: native RL (fixed scripts/chat_rl.py), math only: 2e7 sampled math tokens, 0 code tokens, from SFT step 768.
-# Runs until the token budget is exhausted; the final checkpoint is the submitted model (step 418 in the candidate run).
+# Step 6: finishing SFT (PT21 arm hi): a short second SFT stage whose math data is only GSM8K, the one source with
+# calculator calls, so that the model also uses the calculator on plain arithmetic. MBPP and TinyGSM protect the code
+# tasks. Catalog rows only, unmodified text. The schedule is 120 steps; the step-60 checkpoint is used.
+run $LAUNCH scripts.chat_sft \
+    --source=sft --model-tag=$SFT_TAG --model-step=$SFT_ITERS --output-tag=$FIN_TAG --load-optimizer=0 \
+    --mixture=gsm8k_full:4,mbpp_full:4,tinygsm_full:0.04 \
+    --num-iterations=$FIN_ITERS --max-seq-len=1024 --batch-size=64 --device-batch-size=32 \
+    --embedding-lr=0.3 --unembedding-lr=0.008 --matrix-lr=0.02 \
+    --init-lr-frac=0.3 --warmup-ratio=0.1 --warmdown-ratio=0.5 --final-lr-frac=0.0 \
+    --eval-every=$FIN_STEP --eval-tokens=$FIN_EVAL_TOKENS --val-every=-1 --val-suite=data/val \
+    --save-every=$FIN_STEP --device-type=cuda --run=$WANDB_RUN
+
+# -----------------------------------------------------------------------------
+# Step 7: native RL (fixed scripts/chat_rl.py), math only: 2e7 sampled math tokens, 0 code tokens, from finishing step 60.
+# Runs until the token budget is exhausted; the final checkpoint is the submitted model.
 run $LAUNCH scripts.chat_rl \
-    --source=sft --model-tag=$SFT_TAG --model-step=$SFT_ITERS --output-tag=$RL_TAG \
+    --source=sft --model-tag=$FIN_TAG --model-step=$FIN_STEP --output-tag=$RL_TAG \
     --math-tokens=$RL_MATH_TOKENS --code-tokens=$RL_CODE_TOKENS --save-every=$RL_SAVE_EVERY \
     --run=$WANDB_RUN --device-type=cuda
 
 # -----------------------------------------------------------------------------
-# Step 7: evaluation on the validation suite (official solver, one GPU) + budget report
+# Step 8: evaluation on the validation suite (official solver, one GPU) + budget report
 run mkdir -p results
 run python -m scripts.evaluate --model=rl:$RL_TAG --suite=data/val --families=math,code --max-problems=-1 \
     --batch-size=256 --data-flops=0 --device-type=cuda --output=results/${RL_TAG}.json \
     --save-outputs=results/${RL_TAG}_outputs.jsonl
 
-# Step 8: packaging (the data card notes are in experiments/report/data_card_draft.json), then the graders' check
+# Step 9: packaging (the data card notes are in experiments/report/data_card_draft.json), then the graders' check
 run python -m scripts.make_submission --model rl:$RL_TAG --runner runs/experiment.sh \
     --data-card experiments/report/data_card_draft.json --out $OUT/
 run python -m scripts.evaluate --submission $OUT/
