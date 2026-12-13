@@ -1106,3 +1106,16 @@ math split~42%calc/58%rest, not50/50. Scaled final38.8366 versus39.4311 is not a
 established ranking (paired interval spans zero). FinalRL419/417, SFT1109,
 PT5176/5863 preselected; stage/full budgets shown above. No training replications,
 review/sign-off or working-reference promotion; archive storage is temporary.
+
+## Colleague PT25 calculator-finishing audit,13 December2026
+
+[Detailed audit](analysis/20261213-pt25-audit/report.md), [metrics/hashes](analysis/20261213-pt25-audit/results.json), [independent replay](records/20261213-vagrawal-pt25-01-diagnostic-a01/review.md). This is an external integration study, not a new candidate from our data sweep. Same F1 PT5176 and controlSFT768 parents ->fresh-optimizer specialist SFT (120-step schedule, select60) ->unchanged native20M-math RL. Short mixture GSM-short12/GSM-full1/MBPP4/TinyGSM0.04; rule selects unchanged1–2-call conversations. Other source/mask/solver/RL changes are absent on selected short lineage.
+
+| Realization/stage | Arithmetic/200 | GSM/147 | Python-math/200 | MBPP/91 | Overall% | PT/SFT/RL/total%B |
+|---|---:|---:|---:|---:|---:|---|
+| F1 finishing60 |146|44|133|5|43.7316|70.000435/10.487894/0/80.488329|
+| F1 finishing60 +RL20M |167|65|136|9|51.4019|70.000435/10.487894/0.700901/81.189230|
+| F1r finishing60 |139|52|144|9|46.6911|70.000435/10.487894/0/80.488329|
+| F1r finishing60 +RL20M |167|54|152|7|50.9818|70.000435/10.487894/0.701632/81.189961|
+
+Independent read-only job5312886 COMPLETED/0:0,2m37s: both full638 final replays have zero output/correctness drift; archive destination verified and compact record imported. Arithmetic tool-use182/200 and165/200; MBPP remains weak. Both share one PT realization. Selection is validation-adaptive; no hidden-test guarantee.133 short-training rows cross full-source internal holdout (distinct from official evaluation; audited GSM/MBPP pools have zero original decontamination hits). W&B dummy/repetition/gate evidence deviate from our stricter team protocol, not demonstrated course-method prohibitions. Full from-scratch submission job5311323 pending; no full submission certification or operational reference promotion. Audit awaits an independent reviewer.

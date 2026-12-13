@@ -1,5 +1,8 @@
 # Data contributor summary
 
+**13 December PT25 independent audit:** [report](../analysis/20261213-pt25-audit/report.md). Colleague short finals51.4019%/50.9818% at81.19%B. Read-only job5312886 completed; both638-problem canonical replays match every answer/correctness label. No policy training/reference promotion. Full submission reconstruction pending; internal split and stricter team-protocol qualifications documented.
+
+
 **12 December F1 reproduction/scale study:**
 [design and reproducibility](../studies/f1_sft_rl_20261212.md),
 [frozen spec](../../configs/studies/20261212-f1-sft-rl-v1.json).

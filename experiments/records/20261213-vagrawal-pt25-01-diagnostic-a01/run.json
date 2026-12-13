@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "id": "20261213-vagrawal-pt25-01-diagnostic-a01",
+  "recipe": {
+    "version": 1,
+    "owner": "vagrawal",
+    "track": "integration",
+    "hypothesis": "Independently reproduce both reported PT25 short-arm final scores using unchanged canonical evaluator/solver/model code. No policy training.",
+    "control": "Reported metrics/short_rl.json on two colleague checkpoints",
+    "changes": [
+      "Read-only fixed-checkpoint full638 evaluation, original solver/greedy/max512/batch256/oneGPU; capture raw outputs and compare against original indexed outputs. No scoring, prompt, reward, data, optimizer or model changes.",
+      "Both source snapshots match all26 pinned protected/reference files; selected model binaries SHA256-checked against each original artifact index. Fixed four-shard tokenizer tree hash retained.",
+      "No new executable source, model or training change; existing successful provided smoke/source/lock remain unchanged. New recipe-only commit; immutable isolated checkout, cs-433/l40s/academic1GPU, online W&B and ordinary sealed archive/export.",
+      "This diagnostic never changes published final selections. Official data contamination, input preservation, lineage and runner review are recorded separately."
+    ],
+    "selection_rule": "Both complete638 evaluations must match original correctness and ideally raw outputs; record any drift explicitly, no policy selection or training.",
+    "inputs": [
+      {
+        "source": "/scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1-a01/base/chatrl_checkpoints/20261213-pretraining-pt25-combine-f1-a01-short-rl/model_000438.pt",
+        "destination": "chatrl_checkpoints/20261213-pretraining-pt25-combine-f1-a01-short-rl/model_000438.pt",
+        "sha256": "28158183ce78c5c081512e745832eec00fe9299334c0e17a2ca8159b027cab36",
+        "producer_run": "20261213-pretraining-pt25-combine-f1-a01",
+        "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1-a01"
+      },
+      {
+        "source": "/scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1-a01/base/chatrl_checkpoints/20261213-pretraining-pt25-combine-f1-a01-short-rl/meta_000438.json",
+        "destination": "chatrl_checkpoints/20261213-pretraining-pt25-combine-f1-a01-short-rl/meta_000438.json",
+        "sha256": "08bc72fc2bf882317756bbec098533d626ad7afae903163b129b2e216715e3f7",
+        "producer_run": "20261213-pretraining-pt25-combine-f1-a01",
+        "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1-a01"
+      },
+      {
+        "source": "/scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1-a01/metrics/short_rl_outputs.jsonl",
+        "destination": "audit/f1/short_rl_outputs.jsonl",
+        "sha256": "5dddb4cfec8ff0521758025bfebf0784d4bf6d699aebd343aeff78c2e3d839a6",
+        "producer_run": "20261213-pretraining-pt25-combine-f1-a01",
+        "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1-a01"
+      },
+      {
+        "source": "/scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1r-a01/base/chatrl_checkpoints/20261213-pretraining-pt25-combine-f1r-a01-short-rl/model_000445.pt",
+        "destination": "chatrl_checkpoints/20261213-pretraining-pt25-combine-f1r-a01-short-rl/model_000445.pt",
+        "sha256": "b3659e59744bf8eb51821320b8271444d2a56c716e3d6fc6bced2ff2f9fe5e2d",
+        "producer_run": "20261213-pretraining-pt25-combine-f1r-a01",
+        "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1r-a01"
+      },
+      {
+        "source": "/scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1r-a01/base/chatrl_checkpoints/20261213-pretraining-pt25-combine-f1r-a01-short-rl/meta_000445.json",
+        "destination": "chatrl_checkpoints/20261213-pretraining-pt25-combine-f1r-a01-short-rl/meta_000445.json",
+        "sha256": "262f2ea12ffb957a2827bda48e3bf8d520aeb51c61fefa8ba648e4a1c3214031",
+        "producer_run": "20261213-pretraining-pt25-combine-f1r-a01",
+        "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1r-a01"
+      },
+      {
+        "source": "/scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1r-a01/metrics/short_rl_outputs.jsonl",
+        "destination": "audit/f1r/short_rl_outputs.jsonl",
+        "sha256": "6bd2f5a7cdb09cbfedbea0b8285d8c838cf6fda45fc4d6584c43ae9181fc58a7",
+        "producer_run": "20261213-pretraining-pt25-combine-f1r-a01",
+        "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1r-a01"
+      },
+      {
+        "source": "/scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1-a01/base/tokenizer",
+        "destination": "tokenizer",
+        "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+        "producer_run": "20261213-pretraining-pt25-combine-f1-a01",
+        "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1-a01"
+      }
+    ],
+    "stages": [
+      {
+        "name": "evaluate-f1",
+        "module": "scripts.capture_eval",
+        "distributed": false,
+        "args": [
+          "--model=rl:20261213-pretraining-pt25-combine-f1-a01-short-rl:438",
+          "--reference={base_dir}/audit/f1/short_rl_outputs.jsonl",
+          "--stem={run_dir}/metrics/f1"
+        ]
+      },
+      {
+        "name": "evaluate-f1r",
+        "module": "scripts.capture_eval",
+        "distributed": false,
+        "args": [
+          "--model=rl:20261213-pretraining-pt25-combine-f1r-a01-short-rl:445",
+          "--reference={base_dir}/audit/f1r/short_rl_outputs.jsonl",
+          "--stem={run_dir}/metrics/f1r"
+        ]
+      }
+    ]
+  },
+  "commands": [
+    {
+      "name": "evaluate-f1",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.capture_eval",
+        "--model=rl:20261213-pretraining-pt25-combine-f1-a01-short-rl:438",
+        "--reference=/scratch/vagrawal/cs433-llm/attempts/20261213-vagrawal-pt25-01-diagnostic-a01/base/audit/f1/short_rl_outputs.jsonl",
+        "--stem=/scratch/vagrawal/cs433-llm/attempts/20261213-vagrawal-pt25-01-diagnostic-a01/metrics/f1"
+      ]
+    },
+    {
+      "name": "evaluate-f1r",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.capture_eval",
+        "--model=rl:20261213-pretraining-pt25-combine-f1r-a01-short-rl:445",
+        "--reference=/scratch/vagrawal/cs433-llm/attempts/20261213-vagrawal-pt25-01-diagnostic-a01/base/audit/f1r/short_rl_outputs.jsonl",
+        "--stem=/scratch/vagrawal/cs433-llm/attempts/20261213-vagrawal-pt25-01-diagnostic-a01/metrics/f1r"
+      ]
+    }
+  ],
+  "commit": "01caa10b2a7e28b9ddda9fe01d86b8e31a38812e",
+  "started_at": "2026-12-13T17:10:12+00:00",
+  "status": "executed",
+  "python": "3.10.21 (main, Sep 29 2026, 14:59:52) [Clang 22.1.3 ]",
+  "executable": "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+  "platform": "Linux-5.14.0-427.42.1.el9_4.x86_64-x86_64-with-glibc2.34",
+  "host": "kl018",
+  "nproc": 1,
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "WANDB_MODE": "online",
+    "WANDB_RUN_GROUP": "20261213-vagrawal-pt25-01-diagnostic-a01",
+    "WANDB_DIR": "/home/vagrawal/cs433-llm/telemetry/20261213-vagrawal-pt25-01-diagnostic-a01",
+    "SLURM_JOB_ID": "5312886",
+    "SLURM_JOB_NODELIST": "kl018",
+    "SLURM_JOB_ACCOUNT": "cs-433",
+    "SLURM_JOB_PARTITION": "l40s",
+    "SLURM_CPUS_PER_TASK": "8",
+    "SLURM_JOB_QOS": "academic",
+    "PYTHONUNBUFFERED": "1",
+    "HF_HOME": "/scratch/vagrawal/cs433-llm/cache/huggingface",
+    "UV_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/uv",
+    "UV_PROJECT_ENVIRONMENT": "/home/vagrawal/cs433-llm/environment/.venv",
+    "KUMA_HOME_ROOT": "/home/vagrawal/cs433-llm",
+    "KUMA_RUN_ROOT": "/scratch/vagrawal/cs433-llm",
+    "KUMA_ARCHIVE_ROOT": "/scratch/vagrawal/cs433-llm/archives",
+    "KUMA_ARCHIVE_POLICY": "scratch",
+    "KUMA_QUOTA_SNAPSHOT": "/home/vagrawal/cs433-llm/storage/home-quota.json",
+    "TORCHINDUCTOR_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/torchinductor",
+    "TRITON_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/triton",
+    "CUDA_CACHE_PATH": "/scratch/vagrawal/cs433-llm/cache/cuda",
+    "XDG_CACHE_HOME": "/scratch/vagrawal/cs433-llm/cache/xdg",
+    "WANDB_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/wandb",
+    "WANDB_DATA_DIR": "/scratch/vagrawal/cs433-llm/cache/wandb-data",
+    "TMPDIR": "/scratch/vagrawal/cs433-llm/tmp",
+    "UV_LINK_MODE": "copy"
+  },
+  "base_dir": "/scratch/vagrawal/cs433-llm/attempts/20261213-vagrawal-pt25-01-diagnostic-a01/base",
+  "stages": [
+    {
+      "name": "evaluate-f1",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.capture_eval",
+        "--model=rl:20261213-pretraining-pt25-combine-f1-a01-short-rl:438",
+        "--reference=/scratch/vagrawal/cs433-llm/attempts/20261213-vagrawal-pt25-01-diagnostic-a01/base/audit/f1/short_rl_outputs.jsonl",
+        "--stem=/scratch/vagrawal/cs433-llm/attempts/20261213-vagrawal-pt25-01-diagnostic-a01/metrics/f1"
+      ],
+      "started_at": "2026-12-13T17:10:48+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T17:11:28+00:00",
+      "seconds": 39.521842311136425
+    },
+    {
+      "name": "evaluate-f1r",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.capture_eval",
+        "--model=rl:20261213-pretraining-pt25-combine-f1r-a01-short-rl:445",
+        "--reference=/scratch/vagrawal/cs433-llm/attempts/20261213-vagrawal-pt25-01-diagnostic-a01/base/audit/f1r/short_rl_outputs.jsonl",
+        "--stem=/scratch/vagrawal/cs433-llm/attempts/20261213-vagrawal-pt25-01-diagnostic-a01/metrics/f1r"
+      ],
+      "started_at": "2026-12-13T17:11:28+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T17:12:18+00:00",
+      "seconds": 50.68471303815022
+    }
+  ],
+  "finished_at": "2026-12-13T17:12:19+00:00"
+}

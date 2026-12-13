@@ -1,5 +1,8 @@
 # Shared experiment index
 
+**13 December PT25 independent audit:** [report](analysis/20261213-pt25-audit/report.md). Colleague short finals51.4019%/50.9818% at81.19%B. Read-only job5312886 completed; both638-problem canonical replays match every answer/correctness label. No policy training/reference promotion. Full submission reconstruction pending; internal split and stricter team-protocol qualifications documented.
+
+
 **12 December F1 study submitted:** [launch receipt](launches/20261212-vagrawal-f1-01.json), [design](studies/f1_sft_rl_20261212.md). Source `b2c51f6c20886927ca6c4f88cea9010bf6b39af6`; seven independent checkouts. Smoke5284085 PENDING/Priority; prep5284086 and all descendants PENDING/Dependency at the checked snapshot. RebuildPT5284087 -> SFT1109 5284089 -> mathRL20M 5284090; parallel scaledPT+SFT5284088 -> mathRL20M5284091. All cs-433/l40s/academic1GPU, online W&B.35 local checks and19 pinned-environment Kuma preflight checks passed. GPU smoke, capacity gates and policy execution have not yet occurred; no quality result. Scaled final target~94.99%B; faithful rebuilt F1 final~85.7%B. Independent scientific review pending.
 
 **Code-cap scheduling recovery:** [receipt](launches/20261208-codecap-scheduler-recovery.json).
