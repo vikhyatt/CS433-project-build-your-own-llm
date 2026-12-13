@@ -30,8 +30,17 @@ Counts are correct answers (arithmetic /200, GSM8K /147, python_math /200, MBPP 
 **PT22:** `configs/experiments/20261213-pretraining-pt22-finish-rl-{f1,f1r}.json`, plan `configs/plans/20261213-pt22-finish-rl.json` (81.29% of B, upper bound). Each job: retrain the hi finishing stage from F1 (or F1r), evaluate steps 60 and 120 (`fin_60`, `fin_120`), then 20M math RL from each (`rl_60`, `rl_120`). Passes `plan`; not run locally. Attempt IDs `20261213-pretraining-pt22-finish-rl-{f1,f1r}-a01`.
 - **Rule:** choose step 60 or 120 on the MEAN of the two parents. Adopt if that mean beats 38.50 (PT20 mean of F1 and F1r) by more than 2 points with no subset collapse. Otherwise keep F1 + RL.
 
+**PT21 raw answers (read 2026-12-13, hi arm):** with a calculator call, 57/62 arithmetic answers are right at step 60 (60/79 at step 120); without one, 29/138 (18/121). Calls at step 60 by question: addition 44/74, multiplication 12/43, subtraction 4/70, parentheses 2/13. At step 120, 19 answers with a call are wrong, often because the model continues after the correct result. On GSM8K, 138 of 147 answers call the calculator; the errors we read are wrong plans, not wrong calculations.
+
+**Road to 50% (class high reported by the user):** with GSM8K 60, python_math 151 and MBPP 12 (PT20 level), arithmetic must reach about 140/200 (now 86). Score by arithmetic: 120 -> 47.4, 140 -> 49.9, 150 -> 51.1. This is arithmetic on the scoring formula, not a forecast.
+
+**PT23 and PT24 (written 2026-12-13; ask the user if submitted).** Both change the PT21 hi finishing stage from PT15-F1, evaluated at steps 60 and 120:
+- `20261213-pretraining-pt23-select`: which GSM8K rows. Arms `short` (solutions with 1-2 calls) and `shortsub` (also more subtraction). Filters in `scripts/pt23_gsm_filter.py`, data config `configs/data/20261213-pt23-gsm-select.json`.
+- `20261213-pretraining-pt24-strength`: how strong. Arms `lr06`, `lr10` (LR fraction 0.6, 1.0) and `w8` (loss weight 8 on the calculator-start token).
+- **Rule:** average arithmetic correct over steps 60 and 120 (hi: 82). Promising if >= 102 and the other three tasks lose no more than 10 problems in total against hi. Then repeat from F1r and add RL before adopting.
+
 **Also open**
-1. Read `hi_60_raw.jsonl` / `hi_120_raw.jsonl`: which arithmetic answers still skip the calculator, and why calls fail. Decide from that whether a stronger finishing stage is worth a run.
+1. Combine the best PT23 and PT24 settings with the order that PT22 supports (finishing then RL). If PT22 shows RL destroys the calculator habit, test RL first, then finishing.
 2. Final submission: update `runs/experiment.sh` (needs the finishing stage if PT22 wins), rebuild from scratch, evaluate the package with defaults, data card, report. Keep at least one full day.
 3. TA email about the one-GPU runner (Phase 7): drafted; ask the user if it was sent.
 4. PT18-PACK, PT20, PT21 still need rows in `pretraining.md`. PT19 was never submitted as far as we know (E1 discouraged).
@@ -398,6 +407,15 @@ for p in f1 f1r; do for k in fin_60 fin_120 rl_60 rl_120; do python3 -c "
 import json,sys
 p,k=sys.argv[1:]; b='20261213-pretraining-pt22-finish-rl-'+p+'-a01/metrics/'+k; s=json.load(open(b+'.json'))['summary']; R=[json.loads(l) for l in open(b+'_raw.jsonl')]
 print(p, k, round(100*s['final_score'],2), {n.split('/')[1]:round(v['accuracy']*v['n']) for n,v in s['subsets'].items()}, 'calculator:', {t:sum('<|python_start|>' in r['raw_text'] for r in R if r['id'].startswith(t)) for t in ('arithmetic','gsm8k')})" $p $k; done; done
+```
+
+**Kuma: PT23 / PT24 scores and calculator use.**
+```bash
+cd /scratch/amoussi/cs433-llm/attempts
+for f in 20261213-pretraining-pt2[34]-*/metrics/*_raw.jsonl; do python3 -c "
+import json,sys
+b=sys.argv[1][:-len('_raw.jsonl')]; s=json.load(open(b+'.json'))['summary']; R=[json.loads(l) for l in open(b+'_raw.jsonl')]
+print(b.split('/')[-1], round(100*s['final_score'],2), {n.split('/')[1]:round(v['accuracy']*v['n']) for n,v in s['subsets'].items()}, 'calculator:', {t:sum('<|python_start|>' in r['raw_text'] for r in R if r['id'].startswith(t)) for t in ('arithmetic','gsm8k')})" $f; done
 ```
 
 **Kuma: if a job failed.** Read the end of its Slurm log (`ls -t ~/cs433-llm/slurm | head`, then `tail -50`). Never reuse an attempt ID: resubmit as `-a02`.
