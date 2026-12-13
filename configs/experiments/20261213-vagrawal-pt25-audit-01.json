@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "track": "integration",
+  "hypothesis": "Independently reproduce both reported PT25 short-arm final scores using unchanged canonical evaluator/solver/model code. No policy training.",
+  "control": "Reported metrics/short_rl.json on two colleague checkpoints",
+  "changes": [
+    "Read-only fixed-checkpoint full638 evaluation, original solver/greedy/max512/batch256/oneGPU; capture raw outputs and compare against original indexed outputs. No scoring, prompt, reward, data, optimizer or model changes.",
+    "Both source snapshots match all26 pinned protected/reference files; selected model binaries SHA256-checked against each original artifact index. Fixed four-shard tokenizer tree hash retained.",
+    "No new executable source, model or training change; existing successful provided smoke/source/lock remain unchanged. New recipe-only commit; immutable isolated checkout, cs-433/l40s/academic1GPU, online W&B and ordinary sealed archive/export.",
+    "This diagnostic never changes published final selections. Official data contamination, input preservation, lineage and runner review are recorded separately."
+  ],
+  "selection_rule": "Both complete638 evaluations must match original correctness and ideally raw outputs; record any drift explicitly, no policy selection or training.",
+  "inputs": [
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1-a01/base/chatrl_checkpoints/20261213-pretraining-pt25-combine-f1-a01-short-rl/model_000438.pt",
+      "destination": "chatrl_checkpoints/20261213-pretraining-pt25-combine-f1-a01-short-rl/model_000438.pt",
+      "sha256": "28158183ce78c5c081512e745832eec00fe9299334c0e17a2ca8159b027cab36",
+      "producer_run": "20261213-pretraining-pt25-combine-f1-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1-a01/base/chatrl_checkpoints/20261213-pretraining-pt25-combine-f1-a01-short-rl/meta_000438.json",
+      "destination": "chatrl_checkpoints/20261213-pretraining-pt25-combine-f1-a01-short-rl/meta_000438.json",
+      "sha256": "08bc72fc2bf882317756bbec098533d626ad7afae903163b129b2e216715e3f7",
+      "producer_run": "20261213-pretraining-pt25-combine-f1-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1-a01/metrics/short_rl_outputs.jsonl",
+      "destination": "audit/f1/short_rl_outputs.jsonl",
+      "sha256": "5dddb4cfec8ff0521758025bfebf0784d4bf6d699aebd343aeff78c2e3d839a6",
+      "producer_run": "20261213-pretraining-pt25-combine-f1-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1r-a01/base/chatrl_checkpoints/20261213-pretraining-pt25-combine-f1r-a01-short-rl/model_000445.pt",
+      "destination": "chatrl_checkpoints/20261213-pretraining-pt25-combine-f1r-a01-short-rl/model_000445.pt",
+      "sha256": "b3659e59744bf8eb51821320b8271444d2a56c716e3d6fc6bced2ff2f9fe5e2d",
+      "producer_run": "20261213-pretraining-pt25-combine-f1r-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1r-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1r-a01/base/chatrl_checkpoints/20261213-pretraining-pt25-combine-f1r-a01-short-rl/meta_000445.json",
+      "destination": "chatrl_checkpoints/20261213-pretraining-pt25-combine-f1r-a01-short-rl/meta_000445.json",
+      "sha256": "262f2ea12ffb957a2827bda48e3bf8d520aeb51c61fefa8ba648e4a1c3214031",
+      "producer_run": "20261213-pretraining-pt25-combine-f1r-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1r-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1r-a01/metrics/short_rl_outputs.jsonl",
+      "destination": "audit/f1r/short_rl_outputs.jsonl",
+      "sha256": "6bd2f5a7cdb09cbfedbea0b8285d8c838cf6fda45fc4d6584c43ae9181fc58a7",
+      "producer_run": "20261213-pretraining-pt25-combine-f1r-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1r-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1-a01/base/tokenizer",
+      "destination": "tokenizer",
+      "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+      "producer_run": "20261213-pretraining-pt25-combine-f1-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1-a01"
+    }
+  ],
+  "stages": [
+    {
+      "name": "evaluate-f1",
+      "module": "scripts.capture_eval",
+      "distributed": false,
+      "args": [
+        "--model=rl:20261213-pretraining-pt25-combine-f1-a01-short-rl:438",
+        "--reference={base_dir}/audit/f1/short_rl_outputs.jsonl",
+        "--stem={run_dir}/metrics/f1"
+      ]
+    },
+    {
+      "name": "evaluate-f1r",
+      "module": "scripts.capture_eval",
+      "distributed": false,
+      "args": [
+        "--model=rl:20261213-pretraining-pt25-combine-f1r-a01-short-rl:445",
+        "--reference={base_dir}/audit/f1r/short_rl_outputs.jsonl",
+        "--stem={run_dir}/metrics/f1r"
+      ]
+    }
+  ]
+}
