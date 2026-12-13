@@ -1,0 +1,27 @@
+{
+  "comment": "PT26: the sources of the PT25 finishing stage 'short' (same specs as 20261213-pt23-gsm-select) plus one rule-based selection of TinyGSM (scripts/pt26_tinygsm_filter.py): stories whose start or change is unknown and whose program agrees with the text. Select-only, data_flops 0; no text is modified.",
+  "sft": {
+    "gsm8k_full": {
+      "registry": "gsm8k",
+      "data_flops": 0
+    },
+    "mbpp_full": {
+      "registry": "mbpp",
+      "data_flops": 0
+    },
+    "tinygsm_full": {
+      "registry": "tinygsm",
+      "data_flops": 0
+    },
+    "gsm8k_short": {
+      "registry": "gsm8k",
+      "filter": "scripts.pt23_gsm_filter:short_solution",
+      "data_flops": 0
+    },
+    "tinygsm_unknown": {
+      "registry": "tinygsm",
+      "filter": "scripts.pt26_tinygsm_filter:unknown_start_or_change",
+      "data_flops": 0
+    }
+  }
+}

@@ -24,9 +24,19 @@ Means over F1 and F1r: short 51.19, both 49.47, w8 49.19, PT22 49.00. Before RL:
 - The gain of `short` over PT22 is all arithmetic (167 / 167 against 130 / 138). GSM8K is lower (65 / 54 against 67 / 69) and MBPP slightly lower (9 / 7 against 11 / 9).
 - The d14 model gives no gain: not used. The margin over the other arms is within single-run noise (about 3 points), and `short` was chosen on the validation suite, so expect somewhat less on the hidden one.
 
+**PT25 `short` F1 raw answers (read 2026-12-13; files in `nanochat-preproc/pt25_f1/`, scripts `diag_pt25.py`, `diag2_pt25.py`; one run, categories by regex):**
+- Arithmetic, 33 wrong: 16 computed the right result, then did an extra step; 11 made no calculator call; 6 other. With a call 160/182 right, without 7/18.
+- GSM8K, 82 wrong: 72 have a call but the right result never appears (wrong plan), 8 computed it then changed it, 2 without a call. Longest third of the questions 9/49, the other two thirds 27/49 and 29/49.
+- Python math, 64 wrong: 49 come from two question types (90 of the 200 problems): "had some, took/gave N, now M, how many at first?" 11/39 and "had N, some moved, now M, how many moved?" 30/51. 43 of these 49 use the right numbers with + and - swapped or the wrong sign. The other 110 problems: 95 right.
+- MBPP, 82 wrong: 20 hit the token limit (17 of them print whitespace forever); 23 are not valid Python (18 of them cut by the limit); the rest run or crash with wrong logic.
+
+**PT26 (written 2026-12-13, not run when this was written):** `configs/experiments/20261213-pretraining-pt26-unknown-{f1,f1r}.json`, data config `configs/data/20261213-pt26-tinygsm-unknown.json`, filter `scripts/pt26_tinygsm_filter.py` (tests `tests/test_pt26_tinygsm_filter.py`). PT25 `short` plus TinyGSM stories whose start or change is unknown **and** whose program agrees with the text (about a third of the simple ones disagree with our reading, partly wrong programs). Local run of the real pipeline on the TinyGSM shard: 142 selected, 4 duplicates, 0 contaminated, 132 train + 6 val. Arms `unk12` / `unk36` (weight 12 / 36, about 4 / 11 presentations), step 60, then the same RL. Metrics `{arm}_fin`, `{arm}_rl`.
+- **Rule:** adopt an arm only if both parents score above 51.19, the mean is at least 52.2, and no subset collapses. Otherwise keep PT25 `short` (the recipe of `final-rebuild`).
+- Submit from `repo2`, never from `repo` while `final-rebuild` runs.
+
 **Submission**
 - The runner passed its tiny test with the PT22 recipe (`runner-tiny`, job 5311240, 11:53, packaging and budget check fine). The `short` version adds one data command (`gsm8k_short`) and changes the finishing mixture; checked locally only (syntax, dry run, arguments equal PT25 `short`). It needs a new tiny test.
-- `final-rebuild` (job 5311323) was still PENDING when PT25 finished. Plan given to the user: hold it, pull the new runner into `repo`, release it. It writes to `/scratch/amoussi/cs433-llm/final-rebuild-01`, packaged model in `submission/`. Check with the user that this was done.
+- `final-rebuild` (job 5311323) was held, `repo` was pulled to `3af6071` (PT25 `short` runner), then it was released together with a new tiny test `runner-tiny2` (job 5311920); both were pending at that point. It writes to `/scratch/amoussi/cs433-llm/final-rebuild-01`, packaged model in `submission/`.
 - Submissions can be edited until the deadline (course announcement quoted by the user): submit early, replace later.
 - Still needed: team name in the data card, pretraining token counts checked against the rebuild, the report (4 pages), a tagged commit.
 
@@ -58,7 +68,7 @@ Counts are correct answers: arithmetic /200, GSM8K /147, python_math /200, MBPP 
 
 **Next actions**
 1. Confirm the tiny test of the new runner and the start of `final-rebuild`; at the end check COMPLETED, FINAL SCORE, "OK, within budget" and no WARNING line.
-2. Submit version 1, then the report. No new training is planned.
+2. Submit version 1, then the report. Read PT26; if it wins, redo the finishing stage and RL from the rebuilt SFT checkpoint for version 2.
 3. TA email about the one-GPU runner: still "drafted"; ask the user.
 
 **Suggested time plan:** pick the final recipe by 15 December at the latest; from-scratch rebuild (pretraining alone is about 9 h) and packaging on 16 December; report and data card in parallel.
