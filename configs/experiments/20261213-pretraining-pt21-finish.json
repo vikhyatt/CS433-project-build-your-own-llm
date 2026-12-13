@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "owner": "pretraining",
+  "track": "integration",
+  "hypothesis": "F1 writes the correct full expression followed by '=' on 100-105 of 200 arithmetic problems and then guesses the result wrong on 77-84 of them. GSM8K is the only source that continues '=' with a calculator call, but in one mixed SFT stage its answer style is drowned by MetaMathQA and SmolTalk (calls stay inside GSM8K-style answers: calcmask run 225 calls on GSM8K, 0 on arithmetic). A short FINAL SFT stage without the two chat-style sources makes the GSM8K answer style, including its calls, the default for math prompts while the skills of SFT768 are kept.",
+  "control": "20261210-pretraining-pt15-f1-a01 step 768 (36.26; 49/48/145/14; 0/200 arithmetic answers open the calculator), the starting checkpoint",
+  "changes": [
+    "One extra native chat_sft stage from the SFT768 checkpoint (--source=sft, unmodified script): gsm8k_full:4, mbpp_full:4, tinygsm_full:0.04 (the two code sources protect python_math and MBPP). No MetaMathQA, SmolTalk or Magicoder in this stage.",
+    "Catalog rows only, unmodified text, selection and repetition only; same built SFT data as F1 (tree hash). Declared deviation: GSM8K/MBPP rows are repeated beyond the team 2-copy cap (up to 2 in SFT768 + up to 4 here; 120 steps consume about 66% of the listed stream, so about 2.6 GSM8K passes, estimated from the control's packing audit).",
+    "Two arms, separate lineages from the same parent: init LR fraction 0.1 (lo) and 0.3 (hi). 120 steps of 64 rows, fresh optimizer, 10% warmup, linear decay over the last half. Evaluated at 60 and 120.",
+    "About +0.2% of B per arm (plan 20261213-pt21-finish). Evaluation through scripts.capture_eval (pass-through of the official evaluator) to count calculator calls. --run=dummy."
+  ],
+  "selection_rule": "Primary reading: arithmetic answers that contain a calculator call at step 120 (control 0/200) and arithmetic accuracy. Go (then add 2e7 math RL and a replicate) if calls >= 20/200 and the final score beats 36.26 by more than 3 points at step 120. Stop this line if calls stay below 10/200 in both arms. Four evaluations of one parent are exploratory: the best of them is optimistic and needs a replicate.",
+  "stages": [
+    {
+      "name": "budget",
+      "module": "scripts.experiment_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261213-pt21-finish.json"
+      ]
+    },
+    {
+      "name": "budget-detail",
+      "module": "scripts.plan_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261213-pt21-finish.json"
+      ]
+    },
+    {
+      "name": "flops",
+      "module": "scripts.check_flops",
+      "distributed": false,
+      "args": [
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "finish-lo",
+      "module": "scripts.chat_sft",
+      "distributed": true,
+      "args": [
+        "--source=sft",
+        "--model-tag=20261210-pretraining-pt15-f1-a01",
+        "--model-step=768",
+        "--output-tag={run_id}-lo",
+        "--load-optimizer=0",
+        "--mixture=gsm8k_full:4,mbpp_full:4,tinygsm_full:0.04",
+        "--num-iterations=120",
+        "--max-seq-len=1024",
+        "--batch-size=64",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--init-lr-frac=0.1",
+        "--warmup-ratio=0.1",
+        "--warmdown-ratio=0.5",
+        "--final-lr-frac=0.0",
+        "--eval-every=60",
+        "--eval-tokens=524288",
+        "--val-every=-1",
+        "--val-suite=data/val",
+        "--save-every=60",
+        "--device-type=cuda",
+        "--run=dummy"
+      ]
+    },
+    {
+      "name": "eval-lo-60",
+      "module": "scripts.capture_eval",
+      "distributed": false,
+      "args": [
+        "--model=sft:{run_id}-lo:60",
+        "--stem={run_dir}/metrics/lo_60"
+      ]
+    },
+    {
+      "name": "eval-lo-120",
+      "module": "scripts.capture_eval",
+      "distributed": false,
+      "args": [
+        "--model=sft:{run_id}-lo:120",
+        "--stem={run_dir}/metrics/lo_120"
+      ]
+    },
+    {
+      "name": "finish-hi",
+      "module": "scripts.chat_sft",
+      "distributed": true,
+      "args": [
+        "--source=sft",
+        "--model-tag=20261210-pretraining-pt15-f1-a01",
+        "--model-step=768",
+        "--output-tag={run_id}-hi",
+        "--load-optimizer=0",
+        "--mixture=gsm8k_full:4,mbpp_full:4,tinygsm_full:0.04",
+        "--num-iterations=120",
+        "--max-seq-len=1024",
+        "--batch-size=64",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--init-lr-frac=0.3",
+        "--warmup-ratio=0.1",
+        "--warmdown-ratio=0.5",
+        "--final-lr-frac=0.0",
+        "--eval-every=60",
+        "--eval-tokens=524288",
+        "--val-every=-1",
+        "--val-suite=data/val",
+        "--save-every=60",
+        "--device-type=cuda",
+        "--run=dummy"
+      ]
+    },
+    {
+      "name": "eval-hi-60",
+      "module": "scripts.capture_eval",
+      "distributed": false,
+      "args": [
+        "--model=sft:{run_id}-hi:60",
+        "--stem={run_dir}/metrics/hi_60"
+      ]
+    },
+    {
+      "name": "eval-hi-120",
+      "module": "scripts.capture_eval",
+      "distributed": false,
+      "args": [
+        "--model=sft:{run_id}-hi:120",
+        "--stem={run_dir}/metrics/hi_120"
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt15-f1-a01/base/chatsft_checkpoints/20261210-pretraining-pt15-f1-a01/model_000768.pt",
+      "destination": "chatsft_checkpoints/20261210-pretraining-pt15-f1-a01/model_000768.pt",
+      "sha256": "d5db71a05a7ebc8d8881f9a725374d488daa0263c0678f1e0eb6eb55ca81fa87",
+      "producer_run": "20261210-pretraining-pt15-f1-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt15-f1-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt15-f1-a01/base/chatsft_checkpoints/20261210-pretraining-pt15-f1-a01/meta_000768.json",
+      "destination": "chatsft_checkpoints/20261210-pretraining-pt15-f1-a01/meta_000768.json",
+      "sha256": "7b47e7681019eb555f94f317d0a525acbbce099b50c0b62284ddc495f8a451a8",
+      "producer_run": "20261210-pretraining-pt15-f1-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt15-f1-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt15-f1-a01/base/tokenizer",
+      "destination": "tokenizer",
+      "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+      "producer_run": "20261210-pretraining-pt15-f1-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt15-f1-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01/base/data/sft",
+      "destination": "data/sft",
+      "sha256": "9ff7c53013dbca61a2070ed917f2cc96b8b6057613efc12bad8a63ff4322fd48",
+      "producer_run": "20261209-pretraining-pt08-r0-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01"
+    }
+  ]
+}

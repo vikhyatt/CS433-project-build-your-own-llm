@@ -1,0 +1,34 @@
+{
+  "note": "PT21: F1 lineage (pretraining 5176 + SFT768) + a short finishing SFT stage (120 steps of 64 rows). Each PT21 arm is a separate lineage with ONE finishing stage.",
+  "models": {
+    "policy": {
+      "depth": 12,
+      "aspect_ratio": 64,
+      "head_dim": 128,
+      "max_seq_len": 1024,
+      "window_pattern": "L",
+      "vocab_size": 32768
+    }
+  },
+  "train": [
+    {
+      "model": "policy",
+      "stage": "pretraining",
+      "steps": 5176,
+      "batch_size": 512
+    },
+    {
+      "model": "policy",
+      "stage": "sft",
+      "steps": 768,
+      "batch_size": 512
+    },
+    {
+      "model": "policy",
+      "stage": "sft",
+      "steps": 120,
+      "batch_size": 64
+    }
+  ],
+  "data": []
+}
