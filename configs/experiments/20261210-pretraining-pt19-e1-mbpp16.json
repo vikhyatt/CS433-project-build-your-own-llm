@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "owner": "pretraining",
+  "track": "integration",
+  "hypothesis": "More exposure to the 446 MBPP training problems (mbpp_full:16 instead of 2; MBPP is only ~0.024% of SFT positions in F1) improves MBPP easy, the weakest subset (11-14/91) and the most valuable per problem (0.275 points each), by teaching the exact prompt-with-test to function format and simple specification-to-code mapping.",
+  "control": "20261210-pretraining-pt15-f1-a01 (36.26) and 20261210-pretraining-pt15-f1r-a01 (36.62): the same saved PT10-F1 base with the unchanged SFT768 (mean 36.44)",
+  "changes": [
+    "Only change vs PT15-F1: SFT mixture mbpp_full:16 (was 2). Same saved PT10-F1 base, imported SFT data, 768 steps, LRs, schedule and evaluation; 80.39% of B.",
+    "The SFT stream grows by 14 x 446 short conversations (<0.3% of positions), so the other sources' consumed fractions change negligibly. MBPP rows repeat up to 16 times: memorization risk is disclosed; the validation MBPP problems (test split) are decontaminated by the standard pipeline.",
+    "Bookkeeping only: --run=dummy, --save-every=-1 (final step 768 preselected)."
+  ],
+  "selection_rule": "Final SFT step 768 only. Compare with the two F1 runs (mean 36.44, MBPP 14 and 11/91) on the official final score and the four subsets; paired.py. MBPP must rise clearly (>= +6 problems) without losing the final score; a promising result gets a replicate before adoption.",
+  "stages": [
+    {
+      "name": "budget",
+      "module": "scripts.experiment_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261207-control768.json"
+      ]
+    },
+    {
+      "name": "budget-detail",
+      "module": "scripts.plan_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261207-control768.json"
+      ]
+    },
+    {
+      "name": "flops",
+      "module": "scripts.check_flops",
+      "distributed": false,
+      "args": [
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "sft",
+      "module": "scripts.chat_sft",
+      "distributed": true,
+      "args": [
+        "--source=base",
+        "--model-tag=20261209-pretraining-pt10-f1-a01",
+        "--model-step=5176",
+        "--output-tag={run_id}",
+        "--load-optimizer=1",
+        "--mixture=gsm8k_full:2,mbpp_full:16,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1",
+        "--num-iterations=768",
+        "--max-seq-len=1024",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--init-lr-frac=0.8",
+        "--warmup-ratio=0.0",
+        "--warmdown-ratio=0.5",
+        "--final-lr-frac=0.0",
+        "--eval-every=200",
+        "--eval-tokens=5242880",
+        "--val-every=0",
+        "--val-max-problems=400",
+        "--val-suite=data/val",
+        "--save-every=-1",
+        "--device-type=cuda",
+        "--run=dummy"
+      ]
+    },
+    {
+      "name": "evaluate",
+      "module": "scripts.evaluate",
+      "distributed": false,
+      "args": [
+        "--model=sft:{run_id}",
+        "--suite=data/val",
+        "--families=math,code",
+        "--max-problems=-1",
+        "--batch-size=256",
+        "--data-flops=0",
+        "--device-type=cuda",
+        "--output={run_dir}/metrics/final.json",
+        "--save-outputs={run_dir}/metrics/final_outputs.jsonl"
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-f1-a01/base/base_checkpoints/20261209-pretraining-pt10-f1-a01/model_005176.pt",
+      "destination": "base_checkpoints/20261209-pretraining-pt10-f1-a01/model_005176.pt",
+      "sha256": "0b662a953dfd100c97cae39b52c0c5d3be86ea892bc7fe7179eff5c2fb6b9014",
+      "producer_run": "20261209-pretraining-pt10-f1-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-f1-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-f1-a01/base/base_checkpoints/20261209-pretraining-pt10-f1-a01/meta_005176.json",
+      "destination": "base_checkpoints/20261209-pretraining-pt10-f1-a01/meta_005176.json",
+      "sha256": "00c71803ddeedf2e7c5549504e020c0748d1adae1e3d640bca1ab28947b09a33",
+      "producer_run": "20261209-pretraining-pt10-f1-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-f1-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-f1-a01/base/base_checkpoints/20261209-pretraining-pt10-f1-a01/optim_005176_rank0.pt",
+      "destination": "base_checkpoints/20261209-pretraining-pt10-f1-a01/optim_005176_rank0.pt",
+      "sha256": "196b8445c8326480f5abe7f06a0095fab9ee40626fc382c15a1f876eba0bd65a",
+      "producer_run": "20261209-pretraining-pt10-f1-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-f1-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01/base/data/sft",
+      "destination": "data/sft",
+      "sha256": "9ff7c53013dbca61a2070ed917f2cc96b8b6057613efc12bad8a63ff4322fd48",
+      "producer_run": "20261209-pretraining-pt08-r0-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-f1-a01/base/tokenizer",
+      "destination": "tokenizer",
+      "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+      "producer_run": "20261209-pretraining-pt10-f1-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-f1-a01"
+    }
+  ]
+}

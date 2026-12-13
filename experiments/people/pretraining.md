@@ -194,6 +194,15 @@ F1 recipe + `--keep-doc-tails=1` (long documents split into row-sized pieces, cr
 validation packing unchanged). Tests: `tests/test_pack_keep_tails.py` (98.7% vs 38.6% of document tokens reach rows on
 toy data).
 
+**PT19 SFT-only follow-ups on the saved PT10-F1 base** (built 2026-12-10, not yet run; each changes one thing vs PT15-F1):
+- E1 `20261210-pretraining-pt19-e1-mbpp16.json`: mbpp_full:16 (was 2; MBPP is ~0.024% of SFT positions). Target MBPP.
+- E2 `20261210-pretraining-pt19-e2-arith.json`: + metamathqa_arith:2, MetaMathQA answers with >= 1 program-verified correct
+  multi-digit calculation and no wrong one (`scripts/pt19_sft_arith_filter.py`, tests `tests/test_pt19_sft_arith_filter.py`;
+  keeps 79/309 = 25.6% of GSM-derived rows, 21.2% of their text, on a public-API sample; 0 false "wrong" flags after fixes).
+  SFT data rebuilt with `configs/data/20261210-pt19-sft-arith.json`. Target arithmetic.
+- E3 `20261210-pretraining-pt19-e3-curve.json`: --save-every=128 + official evaluation at steps 128-640 (diagnostic) and 768
+  (third F1 SFT replicate). Target: best SFT step per task.
+
 ## Handoff
 
 - Known: R0 is the best completed final score on this branch (34.36); noise ~3 points; d14 is the best base by bpb.

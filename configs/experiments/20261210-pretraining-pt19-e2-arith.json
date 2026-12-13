@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "owner": "pretraining",
+  "track": "integration",
+  "hypothesis": "MetaMathQA carries the arithmetic learned in SFT (removing it cost ~10 points, arithmetic 37 -> 14-16/200). Adding two extra copies of its answers that contain a program-verified correct multi-digit calculation and no wrong one (scripts/pt19_sft_arith_filter.py; ~26% of GSM-derived rows / ~21% of their text on a 309-row sample) improves 3-digit addition/subtraction (0/68 in R0) and GSM8K arithmetic.",
+  "control": "20261210-pretraining-pt15-f1-a01 (36.26) and 20261210-pretraining-pt15-f1r-a01 (36.62): the same saved PT10-F1 base with the unchanged SFT768 (mean 36.44)",
+  "changes": [
+    "SFT mixture adds metamathqa_arith:2 (the filtered subset of the same catalog source; each selected row appears up to 3 times in the stream). Text is never modified; rule-based selection, data_flops 0. Same saved PT10-F1 base, 768 steps, LRs, schedule, evaluation; 80.39% of B.",
+    "SFT data is rebuilt by the standard pipeline with configs/data/20261210-pt19-sft-arith.json (the coverage-first catalog config plus metamathqa_arith) instead of importing R0's data/sft, so the six original sources are rebuilt identically (fingerprints must match R0's ledger) and the new source is added.",
+    "The stream grows by ~2 x 60k rows (MetaMathQA positions ~9% -> ~13%); other sources' consumed fractions fall slightly (~69% -> ~66%). Disclosed as part of the intervention.",
+    "Bookkeeping only: --run=dummy, --save-every=-1 (final step 768 preselected)."
+  ],
+  "selection_rule": "Final SFT step 768 only. Compare with the two F1 runs (mean 36.44, arithmetic 49/56) on the final score and the four subsets; paired.py. Arithmetic must rise clearly (> +10 problems) without a final-score loss; a promising result gets a replicate.",
+  "stages": [
+    {
+      "name": "budget",
+      "module": "scripts.experiment_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261207-control768.json"
+      ]
+    },
+    {
+      "name": "budget-detail",
+      "module": "scripts.plan_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261207-control768.json"
+      ]
+    },
+    {
+      "name": "flops",
+      "module": "scripts.check_flops",
+      "distributed": false,
+      "args": [
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "data-sft",
+      "module": "scripts.prepare_data",
+      "distributed": false,
+      "args": [
+        "--config=configs/data/20261210-pt19-sft-arith.json",
+        "--only=gsm8k_full,mbpp_full,tinygsm_full,metamathqa_full,magicoder_full,smoltalk_full,metamathqa_arith",
+        "--num-workers=8"
+      ]
+    },
+    {
+      "name": "sft",
+      "module": "scripts.chat_sft",
+      "distributed": true,
+      "args": [
+        "--source=base",
+        "--model-tag=20261209-pretraining-pt10-f1-a01",
+        "--model-step=5176",
+        "--output-tag={run_id}",
+        "--load-optimizer=1",
+        "--mixture=gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1,metamathqa_arith:2",
+        "--num-iterations=768",
+        "--max-seq-len=1024",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--init-lr-frac=0.8",
+        "--warmup-ratio=0.0",
+        "--warmdown-ratio=0.5",
+        "--final-lr-frac=0.0",
+        "--eval-every=200",
+        "--eval-tokens=5242880",
+        "--val-every=0",
+        "--val-max-problems=400",
+        "--val-suite=data/val",
+        "--save-every=-1",
+        "--device-type=cuda",
+        "--run=dummy"
+      ]
+    },
+    {
+      "name": "evaluate",
+      "module": "scripts.evaluate",
+      "distributed": false,
+      "args": [
+        "--model=sft:{run_id}",
+        "--suite=data/val",
+        "--families=math,code",
+        "--max-problems=-1",
+        "--batch-size=256",
+        "--data-flops=0",
+        "--device-type=cuda",
+        "--output={run_dir}/metrics/final.json",
+        "--save-outputs={run_dir}/metrics/final_outputs.jsonl"
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-f1-a01/base/base_checkpoints/20261209-pretraining-pt10-f1-a01/model_005176.pt",
+      "destination": "base_checkpoints/20261209-pretraining-pt10-f1-a01/model_005176.pt",
+      "sha256": "0b662a953dfd100c97cae39b52c0c5d3be86ea892bc7fe7179eff5c2fb6b9014",
+      "producer_run": "20261209-pretraining-pt10-f1-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-f1-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-f1-a01/base/base_checkpoints/20261209-pretraining-pt10-f1-a01/meta_005176.json",
+      "destination": "base_checkpoints/20261209-pretraining-pt10-f1-a01/meta_005176.json",
+      "sha256": "00c71803ddeedf2e7c5549504e020c0748d1adae1e3d640bca1ab28947b09a33",
+      "producer_run": "20261209-pretraining-pt10-f1-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-f1-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-f1-a01/base/base_checkpoints/20261209-pretraining-pt10-f1-a01/optim_005176_rank0.pt",
+      "destination": "base_checkpoints/20261209-pretraining-pt10-f1-a01/optim_005176_rank0.pt",
+      "sha256": "196b8445c8326480f5abe7f06a0095fab9ee40626fc382c15a1f876eba0bd65a",
+      "producer_run": "20261209-pretraining-pt10-f1-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-f1-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-f1-a01/base/tokenizer",
+      "destination": "tokenizer",
+      "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+      "producer_run": "20261209-pretraining-pt10-f1-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt10-f1-a01"
+    }
+  ]
+}

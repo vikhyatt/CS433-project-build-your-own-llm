@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "owner": "pretraining",
+  "track": "integration",
+  "hypothesis": "Reproduces achkrou's campaign-4 result in our setup: native math-only RL (2e7 math tokens, 0 code) from the PT15-F1 SFT768 checkpoint raises the official score from 36.26 to about 39 (achkrou: 38.99 and 39.13; full rebuild 39.45), mainly through GSM8K and Python math.",
+  "control": "20261210-pretraining-pt15-f1-a01 step 768 (36.26), the starting checkpoint; reference results 20261210-achkrou-c4-rl-m20-a01 (38.99) and 20261210-achkrou-c4-rl-m20r-a01 (39.13)",
+  "changes": [
+    "Adds one native RL stage (fixed scripts/chat_rl.py and nanochat/rl.py, unmodified) with --math-tokens=20000000 --code-tokens=0 --save-every=100, the same arguments as configs/experiments/20261210-achkrou-c4-rl-m20.json on branch docs/report-achkrou. No new pretraining or SFT.",
+    "Starting checkpoint imported from our own attempt by tree hash (the hashes achkrou recorded for the same files).",
+    "RL problems are built here by the fixed prepare_data --rl instead of imported (vagrawal's scratch is private). The gsm8k RL fingerprint must be e03f6abf... as in achkrou's ledger.",
+    "achkrou's admission/raw-capture wrappers (scripts/rl_campaign.py) are not used; the official scripts.evaluate is called directly with the PT15 arguments. --run=dummy.",
+    "Budget: plan 20261213-pt20-rl-d12 (about 81.1% of B). 3e7 math tokens collapsed to 19.59 in achkrou Run 4: do not raise the dose."
+  ],
+  "selection_rule": "Final RL checkpoint (token budget exhausted) only; intermediate saves are for recovery. Official 638-problem score and four subsets against the starting checkpoint (paired.py). Success: within about 3 points of 39.1 and no subset collapse.",
+  "stages": [
+    {
+      "name": "budget",
+      "module": "scripts.experiment_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261213-pt20-rl-d12.json"
+      ]
+    },
+    {
+      "name": "budget-detail",
+      "module": "scripts.plan_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261213-pt20-rl-d12.json"
+      ]
+    },
+    {
+      "name": "flops",
+      "module": "scripts.check_flops",
+      "distributed": false,
+      "args": [
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "data-rl",
+      "module": "scripts.prepare_data",
+      "distributed": false,
+      "args": [
+        "--rl"
+      ]
+    },
+    {
+      "name": "rl",
+      "module": "scripts.chat_rl",
+      "distributed": false,
+      "args": [
+        "--source=sft",
+        "--model-tag=20261210-pretraining-pt15-f1-a01",
+        "--model-step=768",
+        "--output-tag={run_id}",
+        "--math-tokens=20000000",
+        "--code-tokens=0",
+        "--save-every=100",
+        "--run=dummy",
+        "--device-type=cuda"
+      ]
+    },
+    {
+      "name": "evaluate",
+      "module": "scripts.evaluate",
+      "distributed": false,
+      "args": [
+        "--model=rl:{run_id}",
+        "--suite=data/val",
+        "--families=math,code",
+        "--max-problems=-1",
+        "--batch-size=256",
+        "--data-flops=0",
+        "--device-type=cuda",
+        "--output={run_dir}/metrics/final.json",
+        "--save-outputs={run_dir}/metrics/final_outputs.jsonl"
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt15-f1-a01/base/chatsft_checkpoints/20261210-pretraining-pt15-f1-a01/model_000768.pt",
+      "destination": "chatsft_checkpoints/20261210-pretraining-pt15-f1-a01/model_000768.pt",
+      "sha256": "d5db71a05a7ebc8d8881f9a725374d488daa0263c0678f1e0eb6eb55ca81fa87",
+      "producer_run": "20261210-pretraining-pt15-f1-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt15-f1-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt15-f1-a01/base/chatsft_checkpoints/20261210-pretraining-pt15-f1-a01/meta_000768.json",
+      "destination": "chatsft_checkpoints/20261210-pretraining-pt15-f1-a01/meta_000768.json",
+      "sha256": "7b47e7681019eb555f94f317d0a525acbbce099b50c0b62284ddc495f8a451a8",
+      "producer_run": "20261210-pretraining-pt15-f1-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt15-f1-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt15-f1-a01/base/tokenizer",
+      "destination": "tokenizer",
+      "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+      "producer_run": "20261210-pretraining-pt15-f1-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt15-f1-a01"
+    }
+  ]
+}

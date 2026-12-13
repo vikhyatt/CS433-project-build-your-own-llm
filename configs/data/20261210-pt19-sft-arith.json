@@ -1,0 +1,44 @@
+{
+  "comment": "PT19-E2: the coverage-first SFT catalog config (20261203-sft-full-catalog-v1) plus metamathqa_arith, the MetaMathQA conversations kept by scripts.pt19_sft_arith_filter:multidigit_arith (>= 1 program-verified correct multi-digit calculation, no wrong one). Select-only, rule-based, data_flops 0; no text is modified.",
+  "sft": {
+    "gsm8k_full": {
+      "registry": "gsm8k",
+      "data_flops": 0
+    },
+    "mbpp_full": {
+      "registry": "mbpp",
+      "data_flops": 0
+    },
+    "tinygsm_full": {
+      "registry": "tinygsm",
+      "data_flops": 0
+    },
+    "metamathqa_full": {
+      "registry": "metamathqa",
+      "data_flops": 0
+    },
+    "magicoder_full": {
+      "registry": "magicoder",
+      "data_flops": 0
+    },
+    "smoltalk_full": {
+      "registry": "smoltalk",
+      "data_flops": 0
+    },
+    "magicoder_complete_full": {
+      "registry": "magicoder",
+      "filter": "scripts.sft_quality_study:complete_conversation",
+      "data_flops": 0
+    },
+    "smoltalk_complete_full": {
+      "registry": "smoltalk",
+      "filter": "scripts.sft_quality_study:complete_conversation",
+      "data_flops": 0
+    },
+    "metamathqa_arith": {
+      "registry": "metamathqa",
+      "filter": "scripts.pt19_sft_arith_filter:multidigit_arith",
+      "data_flops": 0
+    }
+  }
+}
