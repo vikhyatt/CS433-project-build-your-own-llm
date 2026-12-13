@@ -8,7 +8,40 @@ Status of every result below: **personal exploration, not reviewed by a teammate
 
 ## 0. Where we left off (read this first)
 
-**State on 2026-12-13 (evening): PT20 and PT21 are finished. PT22 (finishing stage + RL) is written; check with the user whether it was committed and submitted.** Deadline: **17 December 2026**.
+**State: PT22, PT23 and PT24 are finished (all COMPLETED). New best: finishing stage + RL = 48.67 (F1) and 49.33 (F1r), mean 49.00, at 81.19% of B.** PT25 (combination) is written; ask the user if it was submitted. Deadline: **17 December 2026**. Goal: 50% (class high reported by the user).
+
+Counts are correct answers: arithmetic /200, GSM8K /147, python_math /200, MBPP /91.
+
+| Run | Final | Arith | GSM8K | Py math | MBPP |
+|---|---|---|---|---|---|
+| PT22 F1: hi stage step 60 / 120, no RL | 39.17 / 37.91 | 91 / 73 | 47 / 47 | 143 / 140 | 7 / 12 |
+| PT22 F1r: hi stage step 60 / 120, no RL | 39.28 / 38.57 | 87 / 70 | 55 / 51 | 137 / 145 | 7 / 11 |
+| **PT22 F1 + RL, from step 60** | **48.67** | **130** | 67 | 144 | 11 |
+| **PT22 F1r + RL, from step 60** | **49.33** | **138** | 69 | 143 | 9 |
+| PT22 F1 / F1r + RL, from step 120 | 46.66 / 45.74 | 121 / 113 | 69 / 56 | 132 / 146 | 12 / 14 |
+| PT23 `short`, step 60 / 120, no RL | 43.39 / 45.32 | 147 / 130 | 42 / 51 | 132 / 139 | 5 / 11 |
+| PT23 `shortsub`, step 60 / 120, no RL | 42.65 / 43.68 | 131 / 128 | 46 / 45 | 130 / 136 | 8 / 11 |
+| PT24 `lr06`, step 60 / 120, no RL | 46.22 / 39.37 | 146 / 89 | 51 / 52 | 139 / 131 | 7 / 11 |
+| PT24 `lr10`, step 60 / 120, no RL | 39.64 / 36.69 | 118 / 107 | 43 / 37 | 134 / 123 | 3 / 6 |
+| PT24 `w8`, step 60 / 120, no RL | 45.63 / 43.97 | 131 / 121 | 50 / 52 | 144 / 138 | 10 / 10 |
+
+**Reading**
+- PT22 passes its rule clearly (mean 49.00, needed > 40.50) on both parents. RL raised arithmetic by 39-51 problems although it trains on GSM8K only. Why is not known yet: the raw answers of PT22-PT24 have not been read.
+- The hi stage replicated three times at step 60 without RL: 39.38, 39.17, 39.28.
+- PT23/PT24 rule (average arithmetic >= 102, other three tasks >= 187.5): `short` 138.5 / 190, `shortsub` 129.5 / 188, `w8` 126 / 202 and `lr06` 117.5 / 195.5 pass; `lr10` 112.5 / 173 fails. `lr06` falls from 146 to 89 between the two steps, so it is unstable. `w8` keeps the other tasks best.
+- F1 and F1r share one pretraining run. Scores are on the public validation suite, used many times: expect the hidden-suite score to be somewhat lower.
+
+**PT25 (written, not run when this was written):** `configs/experiments/20261213-pretraining-pt25-combine-{f1,f1r,c}.json`. Three finishing stages, each used at step 60 and followed by 20M math RL: `short`, `w8`, `both`. Parents F1, F1r, and PT16-C (d14, plan `configs/plans/20261213-pt25-finish-rl-d14.json`, 99.27% of B). Metrics `{arm}_fin` and `{arm}_rl`. Attempt IDs end in `-a01`. Submit from `repo2`.
+- **Rule:** rank arms on the F1/F1r mean after RL. Replace hi + RL (49.00) only if an arm is more than 1 point higher with no collapse. Use d14 only if its best arm beats the same arm's F1/F1r mean by more than 3 points.
+
+**Next actions**
+1. Read PT25 (command in section 9), then fix the final recipe.
+2. Add the finishing stage to `runs/experiment.sh` (now: pretraining, SFT768, RL, package), rebuild from scratch, evaluate the package, data card, report. **Safe submission today: hi stage step 60 + RL.**
+3. TA email about the one-GPU runner: still "drafted"; ask the user.
+
+**Suggested time plan:** pick the final recipe by 15 December at the latest; from-scratch rebuild (pretraining alone is about 9 h) and packaging on 16 December; report and data card in parallel.
+
+**Earlier results and the plans behind PT22-PT24 (history)**
 
 Counts are correct answers (arithmetic /200, GSM8K /147, python_math /200, MBPP /91). All single runs.
 
@@ -34,17 +67,12 @@ Counts are correct answers (arithmetic /200, GSM8K /147, python_math /200, MBPP 
 
 **Road to 50% (class high reported by the user):** with GSM8K 60, python_math 151 and MBPP 12 (PT20 level), arithmetic must reach about 140/200 (now 86). Score by arithmetic: 120 -> 47.4, 140 -> 49.9, 150 -> 51.1. This is arithmetic on the scoring formula, not a forecast.
 
-**PT23 and PT24 (written 2026-12-13; ask the user if submitted).** Both change the PT21 hi finishing stage from PT15-F1, evaluated at steps 60 and 120:
+**PT23 and PT24.** Both change the PT21 hi finishing stage from PT15-F1, evaluated at steps 60 and 120:
 - `20261213-pretraining-pt23-select`: which GSM8K rows. Arms `short` (solutions with 1-2 calls) and `shortsub` (also more subtraction). Filters in `scripts/pt23_gsm_filter.py`, data config `configs/data/20261213-pt23-gsm-select.json`.
 - `20261213-pretraining-pt24-strength`: how strong. Arms `lr06`, `lr10` (LR fraction 0.6, 1.0) and `w8` (loss weight 8 on the calculator-start token).
 - **Rule:** average arithmetic correct over steps 60 and 120 (hi: 82). Promising if >= 102 and the other three tasks lose no more than 10 problems in total against hi. Then repeat from F1r and add RL before adopting.
 
-**Also open**
-1. Combine the best PT23 and PT24 settings with the order that PT22 supports (finishing then RL). If PT22 shows RL destroys the calculator habit, test RL first, then finishing.
-2. Final submission: update `runs/experiment.sh` (needs the finishing stage if PT22 wins), rebuild from scratch, evaluate the package with defaults, data card, report. Keep at least one full day.
-3. TA email about the one-GPU runner (Phase 7): drafted; ask the user if it was sent.
-4. PT18-PACK, PT20, PT21 still need rows in `pretraining.md`. PT19 was never submitted as far as we know (E1 discouraged).
-5. Plan B (digit-position embeddings) is low priority now that the calculator works.
+**Also open:** PT18-PT25 still need rows in `pretraining.md`. PT19 was never submitted as far as we know (E1 discouraged). Plan B (digit-position embeddings) is no longer needed.
 
 ---
 
@@ -83,7 +111,7 @@ Counts are correct answers (arithmetic /200, GSM8K /147, python_math /200, MBPP 
   - `pt08_calc_probe.py`, `pt12_calc_oracle.py`, `soup.py`, `soups.sh`, `diag_all.sh`, `pt17_calc_reach.py`, `pt17_diag.sh`.
   - The older handoff, `HANDOFF.md` (PP01–PT12 era), is also there.
 - **Kuma:**
-  - Code: `~/cs433-llm/repo`, plus `~/cs433-llm/repo2` for parallel jobs (to create, §9).
+  - Code: `~/cs433-llm/repo`, plus clones `repo2` and `repo3` for parallel jobs (who uses which: section 0).
   - Attempts: `/scratch/amoussi/cs433-llm/attempts/<attempt-id>/`, with `logs/*.log`, `metrics/final.json`, `metrics/final_outputs.jsonl` and `base/base_checkpoints/...`.
   - Slurm logs: `~/cs433-llm/slurm/<name>-<jobid>.out`.
   - Diagnostic outputs: `~/cs433-llm/diag/` (pt17 jsonl here); soups in `/scratch/amoussi/cs433-llm/diag/soups/`.
@@ -378,7 +406,7 @@ what PT18-PACK tests.
 
 ## 9. Commands for the next steps
 
-**Kuma: state of the four jobs.**
+**Kuma: state of the jobs.**
 ```bash
 squeue -u $USER
 squeue -u $USER --start      # Slurm's estimate, if it has one
@@ -416,6 +444,12 @@ for f in 20261213-pretraining-pt2[34]-*/metrics/*_raw.jsonl; do python3 -c "
 import json,sys
 b=sys.argv[1][:-len('_raw.jsonl')]; s=json.load(open(b+'.json'))['summary']; R=[json.loads(l) for l in open(b+'_raw.jsonl')]
 print(b.split('/')[-1], round(100*s['final_score'],2), {n.split('/')[1]:round(v['accuracy']*v['n']) for n,v in s['subsets'].items()}, 'calculator:', {t:sum('<|python_start|>' in r['raw_text'] for r in R if r['id'].startswith(t)) for t in ('arithmetic','gsm8k')})" $f; done
+```
+
+**Kuma: PT25 scores.** (`sacct -X -u $USER -S 2026-12-13 --format=JobID,JobName%20,State%20,Elapsed` shows whether jobs completed.)
+```bash
+cd /scratch/amoussi/cs433-llm/attempts
+grep -E "easy:|python_math:|arithmetic:|FINAL SCORE" 20261213-pretraining-pt25-*/logs/eval-*.log | sed 's/20261213-pretraining-//'
 ```
 
 **Kuma: if a job failed.** Read the end of its Slurm log (`ls -t ~/cs433-llm/slurm | head`, then `tail -50`). Never reuse an attempt ID: resubmit as `-a02`.
