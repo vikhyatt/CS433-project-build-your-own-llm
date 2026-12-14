@@ -5,10 +5,12 @@ The current package candidate is the **fresh PT25 rebuild**, RL step 441, produc
 - [Submission plan and progress](PLAN.md)
 - [Compiled report draft](../../output/pdf/cs433-report-draft.pdf) and [source in the course LaTeX template](../report/main.tex)
 - [Package inventory and compute ledger](rebuild_inventory.json), [verified original backup](package_backup.json), [candidate with completed data card](package_candidate.json)
-- [Saved paired comparisons](paired_comparisons.json), [recorded compute subtotal](exploration_compute.json)
+- [Saved paired comparisons](paired_comparisons.json), [matched parent ledgers](matched_lineage.json), [recorded compute subtotal](exploration_compute.json)
 - [Data contributor summary](../people/data.md) and [cross-study results](../SUMMARY.md)
 - [Chahd's RL dose study](../../configs/studies/20261210-achkrou-rl-pt10f1-v1.json), [20M repeat](../records/20261210-achkrou-c4-rl-m20r-a01/review.md), [30M failure](../records/20261210-achkrou-c4-rl-m30-a01/review.md), [original SFT and RL branch](https://github.com/vikhyatt/CS433-project-build-your-own-llm/tree/3f9a2a5df4da5cdbe4ff8e04e8b16d0ffad4b429)
 - [Amoussi's F1 and finishing results](pretraining_results.json), [original branch and handoff](https://github.com/vikhyatt/CS433-project-build-your-own-llm/tree/5f62cf323a7530693f9d4b2d5be50f4dbb6db9a0), [independent PT25 audit](../analysis/20261213-pt25-audit/report.md)
+
+Recompute the eight paired intervals with `python experiments/final_handoff/reproduce_paired_comparisons.py <attempt-root>`. The script validates the original output hashes before comparison.
 
 The selected code path is integrated here. The imported historical recipes retain their original source commit and external checkpoint ancestry. Use those revisions for historical reconstructions. The model package is separate from Git because it contains a large binary. The recorded home backup is on Kuma and must still be delivered by a course-approved, grader-accessible method. The package score and ledger should be attached alongside the tagged source commit.
 

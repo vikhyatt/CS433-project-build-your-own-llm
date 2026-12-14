@@ -1,5 +1,7 @@
 # Shared experiment summary and comparison controls
 
+**Submission synthesis (14 December):** [Report and reproducible handoff](final_handoff/README.md). Archived colleague branches and matched parent evidence are indexed there. The PT25 exploratory validation scores and the separately trained package score have separate checkpoint identities.
+
 **Late live loss update,4750:** [curves/table/limits](analysis/20261208-codecap-losses-late.md).
 Current70 trainEMA1.6838/BPB0.8543,75 trainEMA1.6772/BPB0.8490; earlier combined
 1.6354/0.8576. Recent-window training means also higher for current models; own
