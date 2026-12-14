@@ -1,10 +1,11 @@
 # CS433 submission handoff
 
-The current package candidate is the **fresh PT25 rebuild**, RL step 441, produced on one L40S by job `5311323` using the audited runner from `3af6071`. The producer recorded **49.77% validation** and the package ledger records **81.1903% of the budget**. The published exploratory scores of **51.40% and 50.98%** refer to RL438 and RL445 respectively, whose answers independently reproduced across the full 638 questions. Use the correct score for each checkpoint.
+The first-choice candidate is **PT25 short RL438**, which reproduced **51.40%** in an independent official checkpoint replay. It has a separate one-policy package staged from verified weights and all 12 fingerprint-matched source manifests. Its default packaged evaluation is queued for final confirmation. The fallback and from-scratch reproduction evidence is **RL441**, produced on one L40S by job `5311323` using the audited runner from `3af6071`. Independent packaged job `5332328` reproduced **49.77% validation** at **81.1903% of the budget** and passed the required smoke and FLOP checks. Use the correct score for each checkpoint.
 
 - [Submission plan and progress](PLAN.md)
 - [Compiled report draft](../../output/pdf/cs433-report-draft.pdf) and [source in the course LaTeX template](../report/main.tex)
-- [Package inventory and compute ledger](rebuild_inventory.json), [verified original backup](package_backup.json), [candidate with completed data card](package_candidate.json), [verified transferable tar](package_tar_receipt.json)
+- [First-choice RL438 package](package_rl438.json) and [packaged evaluation recipe](../../configs/experiments/20261214-vagrawal-pt25-package-eval.json)
+- [Fallback package inventory and compute ledger](rebuild_inventory.json), [verified original backup](package_backup.json), [candidate with completed data card](package_candidate.json), [verified transferable tar](package_tar_receipt.json)
 - [Saved paired comparisons](paired_comparisons.json), [matched parent ledgers](matched_lineage.json), [recorded compute subtotal](exploration_compute.json), [code-output diagnostics](code_trace_audit.json), [calculator failure analysis](calculator_failure_audit.json)
 - [Data contributor summary](../people/data.md) and [cross-study results](../SUMMARY.md)
 - [Chahd's RL dose study](../../configs/studies/20261210-achkrou-rl-pt10f1-v1.json), [20M repeat](../records/20261210-achkrou-c4-rl-m20r-a01/review.md), [30M failure](../records/20261210-achkrou-c4-rl-m30-a01/review.md), [original SFT and RL branch](https://github.com/vikhyatt/CS433-project-build-your-own-llm/tree/3f9a2a5df4da5cdbe4ff8e04e8b16d0ffad4b429)

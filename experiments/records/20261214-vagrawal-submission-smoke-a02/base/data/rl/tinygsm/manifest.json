@@ -1,0 +1,60 @@
+{
+  "name": "tinygsm",
+  "kind": "rl",
+  "pipeline_version": "1.1",
+  "spec": {
+    "registry": "tinygsm",
+    "max_docs": 50000
+  },
+  "inputs": [
+    {
+      "registry": "tinygsm",
+      "desc": "TinyGSM, first shard (~700K problems with Python solutions, python_math format; LLM-generated)"
+    }
+  ],
+  "counts": {
+    "raw": 696830,
+    "empty": 0,
+    "filtered": 0,
+    "duplicates": 17197,
+    "contaminated": 55,
+    "train": 50000,
+    "val": 500
+  },
+  "train_chars": 36943553,
+  "decontamination": {
+    "suites": [
+      {
+        "file": "code_val.jsonl",
+        "dir": "val",
+        "sha256": "2d8b9a099ac3cee47d71c8ca27f4958eeafb34da17b54eccdc84289b9f9909e1"
+      },
+      {
+        "file": "math_val.jsonl",
+        "dir": "val",
+        "sha256": "51f486f5817e0890d6d12718afe7f50489f28c8626777a0e3c5add9c2c014a32"
+      }
+    ],
+    "ngram": 13,
+    "ngram_short": 8,
+    "removed": 55,
+    "examples": [],
+    "exclude": "7090ad94321b1ad733937e74ef1d2825074683149cbf6c90be5336966fe68aef",
+    "excluded": 55
+  },
+  "data_flops": 0.0,
+  "outputs": [
+    {
+      "file": "train.jsonl",
+      "bytes": 42133957,
+      "content_sha256": "f5470b76e36dd01ab5a28230d3d66e610ac5cfb2adafd7307a81616cd3086aa9"
+    },
+    {
+      "file": "val.jsonl",
+      "bytes": 414996,
+      "content_sha256": "c10ca026864941b2c62c049f191c4698f61ddfd80e74cfa1c97da2a6ad976ea6"
+    }
+  ],
+  "fingerprint": "063b14ebd41271d7864b6ee92792b0f76bc4bb74729040fb49559e7cb0309eac",
+  "built_at": "2026-12-14T22:16:48+00:00"
+}

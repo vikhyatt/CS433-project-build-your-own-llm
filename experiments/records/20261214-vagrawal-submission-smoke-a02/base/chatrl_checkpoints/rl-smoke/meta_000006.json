@@ -1,0 +1,80 @@
+{
+  "model_config": {
+    "sequence_len": 256,
+    "vocab_size": 8192,
+    "n_layer": 4,
+    "n_head": 4,
+    "n_kv_head": 4,
+    "n_embd": 256,
+    "window_pattern": "L"
+  },
+  "compute_ledger": {
+    "stages": [
+      {
+        "uid": "848b404d3af9494695c221888d1c26e5",
+        "stage": "base_train",
+        "flops": 14173686988800.0,
+        "finished_at": "2026-12-14T22:15:26+00:00",
+        "run": "20261214-vagrawal-submission-smoke-a02-pretrain",
+        "model_tag": "smoke",
+        "step": 100,
+        "tokens": 409600,
+        "mixture": {
+          "finemath": 0.8,
+          "codeparrot": 0.2
+        },
+        "init_from": null,
+        "data": {
+          "pretrain": {
+            "finemath": "bc61688974877021e6ad814896b2aca9f3cce531ebbd94227ffac3ecb9ce6a7b",
+            "codeparrot": "922c3db8860907ea8438fda4e1865de24ffe1c80c503e1b213c0184c98537d39"
+          }
+        },
+        "source_tokens": {
+          "finemath": 327680,
+          "codeparrot": 81920
+        },
+        "mixture_unit": "packed"
+      },
+      {
+        "uid": "85ad3b4ad8f945f283f1c754b629a838",
+        "stage": "sft",
+        "flops": 5669474795520.0,
+        "finished_at": "2026-12-14T22:15:39+00:00",
+        "run": "20261214-vagrawal-submission-smoke-a02-sft",
+        "model_tag": "smoke",
+        "step": 40,
+        "tokens": 163840,
+        "mixture": "gsm8k:0.2,mbpp:1",
+        "parent": "base:smoke:None",
+        "data": {
+          "sft": {
+            "gsm8k": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+            "mbpp": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5"
+          }
+        }
+      },
+      {
+        "uid": "3e0ef78e10df41988ac146dcf2ef697f",
+        "stage": "rl",
+        "flops": 13954234315616.0,
+        "finished_at": "2026-12-14T22:17:16+00:00",
+        "run": "20261214-vagrawal-submission-smoke-a02-rl-smoke",
+        "model_tag": "rl-smoke",
+        "step": 6,
+        "rollout_flops": 3872092125536.0,
+        "math_tokens": 145878.0,
+        "code_tokens": 114534.0,
+        "data": {
+          "rl": {
+            "gsm8k": "e03f6abf66c5ba950e6c2640156436f1f55d9b1f4acce45d08c777a286b96760",
+            "tinygsm": "063b14ebd41271d7864b6ee92792b0f76bc4bb74729040fb49559e7cb0309eac",
+            "mbpp": "8261ef1acc2f7790fd286425fe61614cc118791fea6c8a88fb424415e6da0f82"
+          }
+        },
+        "parent": "sft:smoke:None"
+      }
+    ],
+    "train_flops": 33797396099936.0
+  }
+}

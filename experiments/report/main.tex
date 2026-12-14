@@ -11,7 +11,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We study how to allocate a $3\times10^{18}$ FLOP budget for a randomly initialized language model evaluated on grade-school mathematics and Python. Scaling general web data, increasing pretraining, and extending supervised instruction tuning yield smaller or inconsistent gains on the downstream tasks. Output inspection identifies a more specific bottleneck: our early model almost never invokes its available calculator on standalone arithmetic. An additional supervised stage on existing calculator demonstrations, followed by the course's unmodified math reinforcement learning, raises the best observed validation score from 38.80\% for the same parent with direct reinforcement learning to 51.40\%. A second supervised parent sharing the same pretraining checkpoint reaches 50.98\%. Both solve 167 of 200 arithmetic problems. The selected recipes use about 81.19\% of the budget. A fresh end-to-end package from the same recipe scores 49.77\%, and Python function synthesis remains weak.
+We study how to allocate a $3\times10^{18}$ FLOP budget for a randomly initialized language model evaluated on grade-school mathematics and Python. Scaling general web data, increasing pretraining, and extending supervised instruction tuning yield smaller or inconsistent gains on the downstream tasks. Output inspection identifies a more specific bottleneck: our early model almost never invokes its available calculator on standalone arithmetic. An additional supervised stage on existing calculator demonstrations, followed by the course's unmodified math reinforcement learning, raises the best observed validation score from 38.80\% for the same parent with direct reinforcement learning to 51.40\%. A second supervised parent sharing the same pretraining checkpoint reaches 50.98\%. Both solve 167 of 200 arithmetic problems. The selected recipes use about 81.19\% of the budget. An independent evaluation of the fresh end-to-end rebuild gives 49.77\%, and Python function synthesis remains weak.
 \end{abstract}
 
 \section{Problem and evaluation}
@@ -67,7 +67,7 @@ General-GSM finishing plus RL also reaches 48.67\% and 49.33\%, showing that the
 
 \begin{table}[t]
 \centering
-\caption{Fresh package compute from its checkpoint ledger. Both SFT stages count.}
+\caption{First-choice RL438 package compute from its checkpoint ledger. Both SFT stages count.}
 \label{tab:compute}
 \small
 \setlength{\tabcolsep}{3pt}
@@ -78,9 +78,9 @@ Stage & FLOPs & Budget share \\
 Pretraining, 5176 steps & $2.1000131\times10^{18}$ & 70.0004\% \\
 Broad SFT, 768 steps & $3.1159390\times10^{17}$ & 10.3865\% \\
 Finish, step 60 & $3.0429092\times10^{15}$ & 0.1014\% \\
-RL, math 20M/code 0 & $2.1058861\times10^{16}$ & 0.7020\% \\
+RL, math 20M/code 0 & $2.1027026\times10^{16}$ & 0.7009\% \\
 \midrule
-Cumulative & $2.4357087\times10^{18}$ & 81.1903\% \\
+Cumulative & $2.4356769\times10^{18}$ & 81.1892\% \\
 Data selection & 0 & Separate \\
 \bottomrule
 \end{tabular}
@@ -89,7 +89,7 @@ Data selection & 0 & Separate \\
 \subsection{Trade-offs and evidence limits}
 Arithmetic explains 14 of the 12.60 net percentage points in F1's change from direct RL. GSM8K adds 1.70 points, while Python-math and MBPP jointly lose 3.10. MBPP remains at 9/91 and 7/91 in the two selected runs. A static audit of the two final models shows that 59 of 82 and 66 of 84 incorrect MBPP completions parse and define the requested function. The other 23 and 18 fail parsing. Separately, the traces flag 20 and 13 failures at the token limit, so some of these counts overlap. In Python-math, 111 of 112 incorrect answers still parse and provide the required function. Syntax and interface checks therefore explain only part of the remaining errors. The traces distinguish execution from answer selection. Of F1's 33 incorrect arithmetic outputs, 16 have a matching numeric tool result and 11 never make a call. F1r fails on the same number of questions, with only four matching tool results and 25 missing calls. On GSM8K, a call without a matching result accounts for 72 of 82 and 88 of 93 errors. These are trace categories rather than labels for the underlying reasoning error. We also observed that a code-focused pretraining comparison failed to improve MBPP after the same coverage SFT. More code exposure does not establish better function-contract execution under these recipes.
 
-Both F1 starts inherit one pretrained checkpoint. We reran evaluation independently and exactly reproduced all 638 answers and correctness labels for each selected checkpoint. A fresh pretraining-to-package run gives 49.77\% under the same recipe, illustrating end-to-end variability. The paired intervals describe uncertainty over problems for fixed checkpoints. They do not include training variability or account for using validation results to choose settings. We report the best observed validation result separately from the fresh package result.
+Both F1 starts inherit one pretrained checkpoint. We reran evaluation independently and exactly reproduced all 638 answers and correctness labels for each selected checkpoint. An independent packaged evaluation of the fresh pretraining-to-package run gives 49.77\% under the same recipe, illustrating end-to-end variability. The 51.40\% candidate uses its original weights with tokenizer and data fingerprints matched to the rebuild. The paired intervals describe uncertainty over problems for fixed checkpoints. They do not include training variability or account for using validation results to choose settings. We report the best observed validation result separately from the fresh package result.
 
 \section{Data integrity and reproducibility}
 All training data are catalog sources prepared through the standard pipeline with exact deduplication and official validation decontamination. The selected GSM8K conversations match unchanged catalog conversations. Our audit independently reapplied the official overlap check against all released validation problems to GSM8K-full, the short alias and MBPP training data, finding zero flagged matches in those pools. The original preparation independently splits the short alias, which puts 133 of its training conversations in the full source's internal validation. That limits interpretation of internal validation loss. The course's task validation suite is distinct, and we use official task scores for comparisons. A canonical split is the basis of the follow-up matched selection study.

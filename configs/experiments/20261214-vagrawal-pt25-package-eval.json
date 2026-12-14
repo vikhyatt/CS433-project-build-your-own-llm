@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "track": "integration",
+  "hypothesis": "The packaged PT25 exploration checkpoint RL438 independently reproduces 51.401949% on the full official validation suite.",
+  "control": "Original PT25 short_rl result and independent read-only checkpoint replay 5312886.",
+  "changes": [
+    "Evaluate the assembled one-policy package with the original solver and default settings. The exact weights and tokenizer match the independently replayed original; every rebuilt manifest matches its original ledger fingerprint. No optimizer updates."
+  ],
+  "selection_rule": "All 638 problems, exact original subset counts, within budget and identical official predictions.",
+  "inputs": [
+    {
+      "source": "/home/vagrawal/cs433-llm/final/pt25-f1-rl438-candidate",
+      "destination": "pt25-package",
+      "sha256": "2bcb6f1ded1c42d11f526ea0e89796fe192537865f3f11a8f5ccab41e6537cf4",
+      "producer_run": "20261213-pretraining-pt25-combine-f1-a01",
+      "uri": "file:///home/vagrawal/cs433-llm/final/pt25-f1-rl438-candidate"
+    }
+  ],
+  "stages": [
+    {
+      "name": "final-package-evaluate",
+      "module": "scripts.evaluate",
+      "distributed": false,
+      "args": [
+        "--submission={base_dir}/pt25-package",
+        "--output={run_dir}/metrics/final.json",
+        "--save-outputs={run_dir}/metrics/final_outputs.jsonl"
+      ]
+    }
+  ]
+}
