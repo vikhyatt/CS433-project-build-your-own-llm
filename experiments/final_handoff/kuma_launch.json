@@ -35,7 +35,8 @@
       "recipe": "configs/experiments/20261214-vagrawal-submission-smoke.json",
       "attempt": "20261214-vagrawal-submission-smoke-a02",
       "checkout": "/home/vagrawal/cs433-llm/checkouts/submission-20261214-quota-a02-submission-smoke",
-      "commit": "0a39013454cbccea0e7eb758fe894f5b3e988f75"
+      "commit": "0a39013454cbccea0e7eb758fe894f5b3e988f75",
+      "outcome": "Completed 0:0. Both FLOP checks, provided smoke, native RL smoke and full package replay passed. RL441 scored 49.7668%."
     },
     "gsm-short": {
       "job_id": 5332329,
@@ -53,5 +54,12 @@
       "checkout": "/home/vagrawal/cs433-llm/checkouts/submission-20261214-quota-a02-gsm-general",
       "commit": "0a39013454cbccea0e7eb758fe894f5b3e988f75"
     }
+  },
+  "package_rl438": {
+    "job_id": 5332602,
+    "recipe": "configs/experiments/20261214-vagrawal-pt25-package-eval.json",
+    "attempt": "20261214-vagrawal-pt25-package-eval-a01",
+    "commit": "7638f30a7f207f3ef96f19b3c197ce0e36894f95",
+    "checkout": "/home/vagrawal/cs433-llm/checkouts/submission-rl438-package-eval-a01"
   }
 }

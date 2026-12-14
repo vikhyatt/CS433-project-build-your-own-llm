@@ -4,7 +4,7 @@ The first-choice candidate is **PT25 short RL438**, which reproduced **51.40%** 
 
 - [Submission plan and progress](PLAN.md)
 - [Compiled report draft](../../output/pdf/cs433-report-draft.pdf) and [source in the course LaTeX template](../report/main.tex)
-- [First-choice RL438 package](package_rl438.json) and [packaged evaluation recipe](../../configs/experiments/20261214-vagrawal-pt25-package-eval.json)
+- [First-choice RL438 package](package_rl438.json), [verified tar](package_rl438_tar_receipt.json) and [packaged evaluation recipe](../../configs/experiments/20261214-vagrawal-pt25-package-eval.json)
 - [Fallback package inventory and compute ledger](rebuild_inventory.json), [verified original backup](package_backup.json), [candidate with completed data card](package_candidate.json), [verified transferable tar](package_tar_receipt.json)
 - [Saved paired comparisons](paired_comparisons.json), [matched parent ledgers](matched_lineage.json), [recorded compute subtotal](exploration_compute.json), [code-output diagnostics](code_trace_audit.json), [calculator failure analysis](calculator_failure_audit.json)
 - [Data contributor summary](../people/data.md) and [cross-study results](../SUMMARY.md)
