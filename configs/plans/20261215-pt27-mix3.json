@@ -1,0 +1,64 @@
+{
+  "note": "PT27 mix3: one pretraining and one SFT768, then three branches of finishing SFT (120 steps, upper bound: step 60 is used) + native RL (2e7 math tokens), whose weights are averaged. Every branch is counted.",
+  "models": {
+    "policy": {
+      "depth": 12,
+      "aspect_ratio": 64,
+      "head_dim": 128,
+      "max_seq_len": 1024,
+      "window_pattern": "L",
+      "vocab_size": 32768
+    }
+  },
+  "train": [
+    {
+      "model": "policy",
+      "stage": "pretraining",
+      "steps": 5176,
+      "batch_size": 512
+    },
+    {
+      "model": "policy",
+      "stage": "sft",
+      "steps": 768,
+      "batch_size": 512
+    },
+    {
+      "model": "policy",
+      "stage": "sft",
+      "steps": 120,
+      "batch_size": 64
+    },
+    {
+      "model": "policy",
+      "stage": "rl",
+      "math_tokens": 20000000,
+      "code_tokens": 0
+    },
+    {
+      "model": "policy",
+      "stage": "sft",
+      "steps": 120,
+      "batch_size": 64
+    },
+    {
+      "model": "policy",
+      "stage": "rl",
+      "math_tokens": 20000000,
+      "code_tokens": 0
+    },
+    {
+      "model": "policy",
+      "stage": "sft",
+      "steps": 120,
+      "batch_size": 64
+    },
+    {
+      "model": "policy",
+      "stage": "rl",
+      "math_tokens": 20000000,
+      "code_tokens": 0
+    }
+  ],
+  "data": []
+}

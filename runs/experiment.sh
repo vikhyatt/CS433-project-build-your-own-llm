@@ -11,17 +11,22 @@
 #         CodeParrot; six SFT catalog sources; the fixed RL problems)  ->  fixed tokenizer
 #   ->  pretrain d12, 5176 steps, fineweb 14 / finemath_rest 16 / finemath_calc 16 / codeparrot 24   (70.00% of B)
 #   ->  SFT 768 steps from the base model + optimizer (coverage-first control SFT, unchanged)        (10.39% of B)
-#   ->  finishing SFT: mostly short GSM8K solutions, MBPP, a little TinyGSM; 120-step schedule, step 60  (~0.10% of B)
-#   ->  native RL, math only: 2e7 sampled math tokens, 0 code tokens (fixed scripts/chat_rl.py)      (~0.70% of B)
+#   ->  three branches from this SFT model, each:
+#         finishing SFT: mostly short GSM8K solutions, MBPP, a little TinyGSM; 120-step schedule, step 60 (~0.10% of B)
+#         native RL, math only: 2e7 sampled math tokens, 0 code tokens (fixed scripts/chat_rl.py)         (~0.70% of B)
+#       The branches differ only in the weight of tinygsm_unknown in the finishing mixture: 0, 12, 36.
+#   ->  uniform average of the weights of the three RL models (scripts/soup.py, no training): ONE model, submitted
 #   ->  official evaluation  ->  packaging
 #
-# Total: ~81.19% of the 3e18 FLOP budget. Exploration attempts (Kuma, 1x L40S), official validation score:
+# Total: ~82.8% of the 3e18 FLOP budget (the ledger of the average counts every stage of the three branches). Exploration attempts (Kuma, 1x L40S), official validation score:
 #   pretraining 20261209-pretraining-pt10-f1-a01;  SFT 20261210-pretraining-pt15-f1-a01 (36.26) and -pt15-f1r-a01 (36.62);
-#   finishing SFT + RL 20261213-pretraining-pt25-combine-f1-a01 (51.40) and -f1r-a01 (50.98), arm short;
+#   average of the three branches (PT27, 14 December): 55.10 from F1, 53.46 from F1r; one branch alone (PT25 short,
+#   PT26 unk12 / unk36): 51.40, 51.30, 51.56 from F1 and 50.98, 52.17, 49.94 from F1r;
 #   the same with all of GSM8K instead of mostly its short solutions: PT22, 48.67 and 49.33.
 #   Without the finishing SFT, the same RL gave 38.80 / 38.20 (PT20) and 38.99 / 39.13 (achkrou).
-# The final RL checkpoint (token budget used up) is packaged. Finishing step 60 was chosen over step 120 on the
+# Every branch uses its final RL checkpoint (token budget used up). Finishing step 60 was chosen over step 120 on the
 # validation suite (PT21, PT22), and so was the short-solution mixture (PT23, PT25).
+# The three averaged branches were fixed before scoring the average.
 #
 #   bash runs/experiment.sh                     # 1 GPU (every exploration run used 1 GPU)
 #
@@ -29,7 +34,7 @@
 #   - the pretraining loader (--mixture-unit=packed, nanochat/compute_mixture.py) supports one process only and
 #     stops with an error under torchrun with more than one GPU;
 #   - SFT loads the pretraining optimizer state, which is saved per GPU, so it needs the same number of GPUs.
-# With NPROC > 1 the script prints a note and runs the same commands as with NPROC=1. Expect about 9 h on 1x L40S.
+# With NPROC > 1 the script prints a note and runs the same commands as with NPROC=1. Expect about 10 h on 1x L40S.
 #
 # Optional environment variables (none is needed; with none set, the exact full recipe above runs):
 #   NANOCHAT_BASE_DIR   where data/checkpoints go (default $HOME/.cache/nanochat)
@@ -45,8 +50,9 @@ NPROC="${NPROC:-1}"
 WANDB_RUN="${WANDB_RUN:-dummy}"
 TAG="${TAG:-d12_f1}"                   # tag of the base checkpoint
 SFT_TAG="${SFT_TAG:-d12_f1_sft}"       # tag of the SFT checkpoint
-FIN_TAG="${FIN_TAG:-d12_f1_fin}"       # tag of the finishing SFT checkpoint
-RL_TAG="${RL_TAG:-d12_f1_rl}"          # tag of the RL checkpoint (the submitted model)
+FIN_TAG="${FIN_TAG:-d12_f1_fin}"       # tag of the finishing SFT checkpoints (+ -short, -unk12, -unk36)
+RL_TAG="${RL_TAG:-d12_f1_rl}"          # tag of the RL checkpoints (+ the same suffixes)
+SOUP_TAG="${SOUP_TAG:-d12_f1_mix3}"    # name of the averaged model (the submitted model)
 OUT="${OUT:-submission}"
 
 # ---- full recipe (the default) ----------------------------------------------------------------------------------
@@ -118,6 +124,9 @@ run python -m scripts.prepare_data --config=$SFT_DATA_CONFIG \
 # gsm8k_short: GSM8K rows whose solution has one or two calculator calls (scripts/pt23_gsm_filter.py; select-only,
 # text unmodified, rule-based so data_flops = 0). Used by the finishing SFT only.
 run python -m scripts.prepare_data --config=configs/data/20261213-pt23-gsm-select.json --only=gsm8k_short --num-workers=8
+# tinygsm_unknown: TinyGSM stories whose start or change is unknown and whose program agrees with the text
+# (scripts/pt26_tinygsm_filter.py; select-only, data_flops = 0). Used by the finishing SFT only.
+run python -m scripts.prepare_data --config=configs/data/20261213-pt26-tinygsm-unknown.json --only=tinygsm_unknown --num-workers=8
 run python -m scripts.prepare_data --rl
 
 # -----------------------------------------------------------------------------
@@ -144,35 +153,48 @@ run $LAUNCH scripts.chat_sft \
     --save-every=-1 --device-type=cuda --run=$WANDB_RUN
 
 # -----------------------------------------------------------------------------
-# Step 6: finishing SFT (PT25 arm short): a short second SFT stage whose math data is only GSM8K, the one source with
-# calculator calls, mostly its solutions with one or two calls ("compute once, then stop"), so that the model also uses
-# the calculator on plain arithmetic. MBPP and TinyGSM protect the code tasks. Catalog rows only, unmodified text.
-# The schedule is 120 steps; the step-60 checkpoint is used.
-run $LAUNCH scripts.chat_sft \
-    --source=sft --model-tag=$SFT_TAG --model-step=$SFT_ITERS --output-tag=$FIN_TAG --load-optimizer=0 \
-    --mixture=gsm8k_short:12,gsm8k_full:1,mbpp_full:4,tinygsm_full:0.04 \
-    --num-iterations=$FIN_ITERS --max-seq-len=1024 --batch-size=64 --device-batch-size=32 \
-    --embedding-lr=0.3 --unembedding-lr=0.008 --matrix-lr=0.02 \
-    --init-lr-frac=0.3 --warmup-ratio=0.1 --warmdown-ratio=0.5 --final-lr-frac=0.0 \
-    --eval-every=$FIN_STEP --eval-tokens=$FIN_EVAL_TOKENS --val-every=-1 --val-suite=data/val \
-    --save-every=$FIN_STEP --device-type=cuda --run=$WANDB_RUN
+# Steps 6 and 7, once per branch.
+# Step 6: finishing SFT: a short second SFT stage whose math data is only GSM8K, the one source with calculator calls,
+# mostly its solutions with one or two calls ("compute once, then stop"), so that the model also uses the calculator on
+# plain arithmetic. MBPP and TinyGSM protect the code tasks. Catalog rows only, unmodified text. The schedule is 120
+# steps; the step-60 checkpoint is used.
+# Step 7: native RL (fixed scripts/chat_rl.py), math only: 2e7 sampled math tokens, 0 code tokens, from finishing step
+# 60. Runs until the token budget is exhausted.
+FIN_MIXTURE=gsm8k_short:12,gsm8k_full:1,mbpp_full:4,tinygsm_full:0.04
+branch() { # name, finishing mixture
+    run $LAUNCH scripts.chat_sft \
+        --source=sft --model-tag=$SFT_TAG --model-step=$SFT_ITERS --output-tag=$FIN_TAG-$1 --load-optimizer=0 \
+        --mixture=$2 \
+        --num-iterations=$FIN_ITERS --max-seq-len=1024 --batch-size=64 --device-batch-size=32 \
+        --embedding-lr=0.3 --unembedding-lr=0.008 --matrix-lr=0.02 \
+        --init-lr-frac=0.3 --warmup-ratio=0.1 --warmdown-ratio=0.5 --final-lr-frac=0.0 \
+        --eval-every=$FIN_STEP --eval-tokens=$FIN_EVAL_TOKENS --val-every=-1 --val-suite=data/val \
+        --save-every=$FIN_STEP --device-type=cuda --run=$WANDB_RUN
+    run $LAUNCH scripts.chat_rl \
+        --source=sft --model-tag=$FIN_TAG-$1 --model-step=$FIN_STEP --output-tag=$RL_TAG-$1 \
+        --math-tokens=$RL_MATH_TOKENS --code-tokens=$RL_CODE_TOKENS --save-every=$RL_SAVE_EVERY \
+        --run=$WANDB_RUN --device-type=cuda
+}
+branch short $FIN_MIXTURE
+branch unk12 $FIN_MIXTURE,tinygsm_unknown:12
+branch unk36 $FIN_MIXTURE,tinygsm_unknown:36
 
 # -----------------------------------------------------------------------------
-# Step 7: native RL (fixed scripts/chat_rl.py), math only: 2e7 sampled math tokens, 0 code tokens, from finishing step 60.
-# Runs until the token budget is exhausted; the final checkpoint is the submitted model.
-run $LAUNCH scripts.chat_rl \
-    --source=sft --model-tag=$FIN_TAG --model-step=$FIN_STEP --output-tag=$RL_TAG \
-    --math-tokens=$RL_MATH_TOKENS --code-tokens=$RL_CODE_TOKENS --save-every=$RL_SAVE_EVERY \
-    --run=$WANDB_RUN --device-type=cuda
+# Step 8: the submitted model: uniform average of the weights of the three final RL checkpoints (no training)
+RL_DIR="$NANOCHAT_BASE_DIR/chatrl_checkpoints/$RL_TAG"
+MODEL="$NANOCHAT_BASE_DIR/soup_checkpoints/$SOUP_TAG"
+run rm -rf "$MODEL"   # only a previous average made by this script: scripts.soup refuses an existing directory
+run python -m scripts.soup --out="$MODEL" --tokenizer="$NANOCHAT_BASE_DIR/tokenizer" \
+    "$RL_DIR-short" "$RL_DIR-unk12" "$RL_DIR-unk36"
 
 # -----------------------------------------------------------------------------
-# Step 8: evaluation on the validation suite (official solver, one GPU) + budget report
+# Step 9: evaluation on the validation suite (official solver, one GPU) + budget report
 run mkdir -p results
-run python -m scripts.evaluate --model=rl:$RL_TAG --suite=data/val --families=math,code --max-problems=-1 \
-    --batch-size=256 --data-flops=0 --device-type=cuda --output=results/${RL_TAG}.json \
-    --save-outputs=results/${RL_TAG}_outputs.jsonl
+run python -m scripts.evaluate --model="$MODEL" --suite=data/val --families=math,code --max-problems=-1 \
+    --batch-size=256 --data-flops=0 --device-type=cuda --output=results/${SOUP_TAG}.json \
+    --save-outputs=results/${SOUP_TAG}_outputs.jsonl
 
-# Step 9: packaging (the data card notes are in experiments/report/data_card_draft.json), then the graders' check
-run python -m scripts.make_submission --model rl:$RL_TAG --runner runs/experiment.sh \
+# Step 10: packaging (the data card notes are in experiments/report/data_card_draft.json), then the graders' check
+run python -m scripts.make_submission --model "$MODEL" --runner runs/experiment.sh \
     --data-card experiments/report/data_card_draft.json --out $OUT/
 run python -m scripts.evaluate --submission $OUT/

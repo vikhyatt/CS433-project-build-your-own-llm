@@ -34,6 +34,10 @@
       "how_used": "SFT only. Full allowed TinyGSM first shard (python_math format); mixture weight 1 (at most one presentation per row). Also in the finishing SFT: first 4% of the shuffled source."
     },
     {
+      "name": "tinygsm_unknown",
+      "how_used": "Finishing SFT only, in two of the three averaged branches (mixture weight 12 and 36; absent from the third). TinyGSM stories whose start or change is unknown and whose program agrees with the text, selected by a rule-based select-only filter (scripts/pt26_tinygsm_filter.py; text never modified; data_flops 0). Rows are repeated."
+    },
+    {
       "name": "metamathqa_full",
       "how_used": "SFT only. Full allowed MetaMathQA subset; mixture weight 1."
     },
@@ -50,6 +54,6 @@
       "how_used": "RL only: the fixed native RL math problems (GSM8K train, nanochat/rl.py, minus nanochat/rl_exclude.json), unchanged scripts/chat_rl.py; budget of 2e7 sampled math tokens, 0 code tokens."
     }
   ],
-  "notes": "Submitted model: final native-RL checkpoint of one lineage built by runs/experiment.sh: PT10-F1 pretraining (d12, 5176 steps) -> coverage-first SFT (768 steps) -> finishing SFT (mostly GSM8K solutions with one or two calculator calls, plus full GSM8K, MBPP, 4% of TinyGSM; step 60 of a 120-step schedule of 64 rows) -> math-only native RL (2e7 sampled math tokens, 0 code). About 81.2% of B; the exact cost is in the checkpoint ledger. C_data = 0: every filter is rule-based (data_flops 0). All data from the catalog through the standard pipeline; pretraining sources only in pretraining, post-training sources only in SFT, RL problems fixed. No generated or rewritten text; filters only select, and some sources are repeated. The recipe, including the finishing step and its mixture, was chosen on the public validation suite. Contributions: amoussi (PT10-F1 data/pretraining, SFT on it, finishing SFT), vagrawal (coverage-first SFT recipe, earlier native RL runs), achkrou (RL campaign, mixture and calculator studies).",
-  "_source": "Edited by hand for the finishing SFT + RL recipe (PT25 arm short). Pretraining token counts come from the PT10-F1 exploration run and must be checked against the manifests and ledger of the final rebuild; make_submission fills name/kind/spec/counts/data_flops and keeps how_used."
+  "notes": "Submitted model: one model, the uniform average of the weights of three final native-RL checkpoints that share one pretraining and one SFT run, built by runs/experiment.sh: PT10-F1 pretraining (d12, 5176 steps) -> coverage-first SFT (768 steps) -> three branches, each: finishing SFT (mostly GSM8K solutions with one or two calculator calls, plus full GSM8K, MBPP, 4% of TinyGSM, and tinygsm_unknown with weight 0, 12 or 36; step 60 of a 120-step schedule of 64 rows) -> math-only native RL (2e7 sampled math tokens, 0 code) -> uniform weight average (scripts/soup.py, no training). About 82.8% of B, counting every stage of the three branches; the exact cost is in the checkpoint ledger. C_data = 0: every filter is rule-based (data_flops 0). All data from the catalog through the standard pipeline; pretraining sources only in pretraining, post-training sources only in SFT, RL problems fixed. No generated or rewritten text; filters only select, and some sources are repeated. The recipe, including the finishing step and its mixture, was chosen on the public validation suite. Contributions: amoussi (PT10-F1 data/pretraining, SFT on it, finishing SFT), vagrawal (coverage-first SFT recipe, earlier native RL runs), achkrou (RL campaign, mixture and calculator studies).",
+  "_source": "Edited by hand for the finishing SFT + RL + weight average recipe (PT27 mix3). Pretraining token counts come from the PT10-F1 exploration run and must be checked against the manifests and ledger of the final rebuild; make_submission fills name/kind/spec/counts/data_flops and keeps how_used."
 }
