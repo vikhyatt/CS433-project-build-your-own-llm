@@ -1,12 +1,18 @@
 # Pretraining track (amoussi): full session handoff
 
-Last updated: 2026-12-13. **Start here in a new session:** read this file first. Then read
+Last updated: 2026-12-14. **Start here in a new session:** read this file first. Then read
 `experiments/people/pretraining.md` (the results tables) and `AGENTS.md`.
 Status of every result below: **personal exploration, not reviewed by a teammate**. Never write "verified".
 
 ---
 
 ## 0. Where we left off (read this first)
+
+**Update (2026-12-14): `final-rebuild` (5311323) COMPLETED, 8:45, 49.77 (arithmetic 146, GSM8K 67, python_math 139, MBPP 10) at 81.19% of B.** The packaged submission gives the same score, no data problems. Copy (757 MB, identical) in `~/cs433-llm/final/submission-v1`. Open: team name in its data card, pretraining token counts not yet checked against the rebuild. The user reports that the TA asks for a higher performance, so two experiments are prepared (not run when this was written):
+- **Diagnosis (PT25 `short` F1):** MBPP: 17 of 91 answers print spaces until the limit, 16 of them right after the `def` line. Each space is one token, and of 446 MBPP training programs only 176 use clean 4-space indentation (first indents of 1-9 spaces and tabs). Possible cause, not proven. Arithmetic: 16 of 33 errors compute the right result, then add a step. python_math: "start unknown" 8/25 and "did ..." questions 42/66. GSM8K: 72 of 82 errors are wrong plans.
+- **PT27 (no training):** `runs/kuma_pt27_soup.sbatch` + `scripts/soup.py`: weight averages of the finished PT25/PT26 RL models. Primary `mix3` (short + unk12 + unk36) on F1 and F1r; secondary `all5` and `mix6` (both parents). Earlier two-model SFT soups gave no clear gain; averaging after RL is new.
+- **PT28:** `configs/experiments/20261214-pretraining-pt28-clean-{f1,f1r}.json`, filters `scripts/pt28_filters.py`, data config `configs/data/20261214-pt28-clean.json`. Arm `cln`: PT26 `unk12` with only cleanly indented MBPP programs (180 train rows). Arm `clnone`: `cln` plus GSM8K solutions with one call whose output is the answer (245 rows).
+- **Rule for both:** adopt only if both parents score above 51.19, the mean is at least 52.2, and no subset collapses. A new recipe needs a new from-scratch rebuild (about 9 h): decide by 15 December evening.
 
 **State (2026-12-13, after PT25): new best = finishing stage `short` + RL = 51.40 (F1) and 50.98 (F1r), mean 51.19, about 81.2% of B.** It passes the PT25 rule (mean > 50.0, no collapse) and is now the recipe of `runs/experiment.sh` and `experiments/report/data_card_draft.json`. Deadline: **17 December 2026**. Goal: 50% (class high reported by the user), reached on validation.
 
@@ -28,10 +34,12 @@ Means over F1 and F1r: short 51.19, both 49.47, w8 49.19, PT22 49.00. Before RL:
 - Arithmetic, 33 wrong: 16 computed the right result, then did an extra step; 11 made no calculator call; 6 other. With a call 160/182 right, without 7/18.
 - GSM8K, 82 wrong: 72 have a call but the right result never appears (wrong plan), 8 computed it then changed it, 2 without a call. Longest third of the questions 9/49, the other two thirds 27/49 and 29/49.
 - Python math, 64 wrong: 49 come from two question types (90 of the 200 problems): "had some, took/gave N, now M, how many at first?" 11/39 and "had N, some moved, now M, how many moved?" 30/51. 43 of these 49 use the right numbers with + and - swapped or the wrong sign. The other 110 problems: 95 right.
-- MBPP, 82 wrong: 20 hit the token limit (17 of them print whitespace forever); 23 are not valid Python (18 of them cut by the limit); the rest run or crash with wrong logic.
+- MBPP, 82 wrong: 41 run and give a wrong result, 16 crash, 5 syntax errors, 20 never end (17 print spaces forever, 3 repeat code). The tokenizer has no multi-space token here: each space of indentation is one token. These space loops are 0 in PT15-F1 and R0, 1 / 4 in PT21 hi (steps 60 / 120), 15 in PT25 short before RL, 17 after. Cause unknown. Ruled out as the cause: MBPP row 649 (201 spaces in a row), which a local simulation of the mixture puts at about step 80 for `short`, after the step 60 we use. Space loops across PT22-PT25 (counted on Kuma): step 60 with the `short` mixture 13-17 on F1, F1r and C; with the full-GSM8K mixture (hi, w8) about 1 on F1 but 12 on F1r; step 120 4-6 for those. They barely change the score: after RL, d12 runs with 0-1 loops have MBPP 9 and 11, runs with 12-17 loops have 7, 7, 9, 9, 11 and 7. Decision: do not chase them.
 
 **PT26 (written 2026-12-13, not run when this was written):** `configs/experiments/20261213-pretraining-pt26-unknown-{f1,f1r}.json`, data config `configs/data/20261213-pt26-tinygsm-unknown.json`, filter `scripts/pt26_tinygsm_filter.py` (tests `tests/test_pt26_tinygsm_filter.py`). PT25 `short` plus TinyGSM stories whose start or change is unknown **and** whose program agrees with the text (about a third of the simple ones disagree with our reading, partly wrong programs). Local run of the real pipeline on the TinyGSM shard: 142 selected, 4 duplicates, 0 contaminated, 132 train + 6 val. Arms `unk12` / `unk36` (weight 12 / 36, about 4 / 11 presentations), step 60, then the same RL. Metrics `{arm}_fin`, `{arm}_rl`.
 - **Rule:** adopt an arm only if both parents score above 51.19, the mean is at least 52.2, and no subset collapses. Otherwise keep PT25 `short` (the recipe of `final-rebuild`).
+- **PT26 results (2026-12-13, after RL, F1 / F1r): `unk12` 51.30 / 52.17 (mean 51.74); `unk36` 51.56 / 49.94 (mean 50.75); PT25 `short` was 51.40 / 50.98 (mean 51.19).** Neither arm passes the rule (`unk12` mean is below 52.2; `unk36` fails F1r), so PT25 `short` stays the final recipe. `unk12` python_math: 72.5 / 79.5 against 68.0 / 76.0 for `short`. The +0.55 mean gain is within run-to-run noise.
+- `runner-tiny2` (5311920) COMPLETED, within budget, submission packaged, only Flash Attention warnings. `final-rebuild` (5311323) reported as running by the user on 2026-12-13.
 - Submit from `repo2`, never from `repo` while `final-rebuild` runs.
 
 **Submission**
