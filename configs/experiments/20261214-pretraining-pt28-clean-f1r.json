@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "owner": "pretraining",
+  "track": "integration",
+  "hypothesis": "(1) Each space is one token, and MBPP training programs mix 1-9 spaces and tabs; 17 of 91 MBPP answers of PT25 short (F1) never stop printing spaces. Training the finishing stage only on MBPP programs indented by multiples of four (176 of 446) should remove these loops and raise MBPP. (2) 16 of 33 wrong arithmetic answers compute the right result and then add a step; repeating GSM8K solutions with one call whose output is the answer (245) should reduce that.",
+  "control": "20261213-pretraining-pt26-unknown-{f1,f1r}-a01 unk12_rl (51.30 / 52.17, mean 51.74); adoption threshold from PT25 short (mean 51.19)",
+  "changes": [
+    "cln: unk12 mixture with mbpp_full:4 replaced by mbpp_clean:10 (about the same number of MBPP presentations, fewer distinct programs). clnone: cln plus gsm8k_one:36.",
+    "Parent, schedule, step 60 and the RL stage are those of PT25 short and PT26.",
+    "Catalog rows only, unmodified text. Both rules were written after reading this recipe's wrong validation answers; they use no validation problem, and the pipeline decontaminates against the suite.",
+    "Budget plan configs/plans/20261213-pt22-finish-rl.json (upper bound, same steps and tokens). scripts.capture_eval is a pass-through of the official evaluator. --run=dummy."
+  ],
+  "selection_rule": "Final RL checkpoint of each arm. Adopt an arm only if BOTH parents score above 51.19 (the PT25 short mean), its F1/F1r mean is at least 52.2, and no subset collapses; otherwise keep PT25 short. Diagnostics: MBPP answers that hit the token limit (F1 short: 20), arithmetic answers changed after the right result (F1 short: 16). The winner is optimistic on validation. Personal exploration.",
+  "stages": [
+    {
+      "name": "budget",
+      "module": "scripts.experiment_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261213-pt22-finish-rl.json"
+      ]
+    },
+    {
+      "name": "budget-detail",
+      "module": "scripts.plan_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261213-pt22-finish-rl.json"
+      ]
+    },
+    {
+      "name": "flops",
+      "module": "scripts.check_flops",
+      "distributed": false,
+      "args": [
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "data-sft",
+      "module": "scripts.prepare_data",
+      "distributed": false,
+      "args": [
+        "--config=configs/data/20261214-pt28-clean.json",
+        "--only=gsm8k_full,tinygsm_full,gsm8k_short,tinygsm_unknown,mbpp_clean,gsm8k_one",
+        "--num-workers=8"
+      ]
+    },
+    {
+      "name": "data-rl",
+      "module": "scripts.prepare_data",
+      "distributed": false,
+      "args": [
+        "--rl"
+      ]
+    },
+    {
+      "name": "finish-cln",
+      "module": "scripts.chat_sft",
+      "distributed": true,
+      "args": [
+        "--source=sft",
+        "--model-tag=20261210-pretraining-pt15-f1r-a01",
+        "--model-step=768",
+        "--output-tag={run_id}-cln",
+        "--load-optimizer=0",
+        "--mixture=gsm8k_short:12,gsm8k_full:1,mbpp_clean:10,tinygsm_full:0.04,tinygsm_unknown:12",
+        "--num-iterations=120",
+        "--max-seq-len=1024",
+        "--batch-size=64",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--init-lr-frac=0.3",
+        "--warmup-ratio=0.1",
+        "--warmdown-ratio=0.5",
+        "--final-lr-frac=0.0",
+        "--eval-every=60",
+        "--eval-tokens=524288",
+        "--val-every=-1",
+        "--val-suite=data/val",
+        "--save-every=60",
+        "--device-type=cuda",
+        "--run=dummy"
+      ]
+    },
+    {
+      "name": "eval-cln_fin",
+      "module": "scripts.capture_eval",
+      "distributed": false,
+      "args": [
+        "--model=sft:{run_id}-cln:60",
+        "--stem={run_dir}/metrics/cln_fin"
+      ]
+    },
+    {
+      "name": "rl-cln",
+      "module": "scripts.chat_rl",
+      "distributed": false,
+      "args": [
+        "--source=sft",
+        "--model-tag={run_id}-cln",
+        "--model-step=60",
+        "--output-tag={run_id}-cln-rl",
+        "--math-tokens=20000000",
+        "--code-tokens=0",
+        "--save-every=100",
+        "--run=dummy",
+        "--device-type=cuda"
+      ]
+    },
+    {
+      "name": "eval-cln_rl",
+      "module": "scripts.capture_eval",
+      "distributed": false,
+      "args": [
+        "--model=rl:{run_id}-cln-rl",
+        "--stem={run_dir}/metrics/cln_rl"
+      ]
+    },
+    {
+      "name": "finish-clnone",
+      "module": "scripts.chat_sft",
+      "distributed": true,
+      "args": [
+        "--source=sft",
+        "--model-tag=20261210-pretraining-pt15-f1r-a01",
+        "--model-step=768",
+        "--output-tag={run_id}-clnone",
+        "--load-optimizer=0",
+        "--mixture=gsm8k_short:12,gsm8k_full:1,gsm8k_one:36,mbpp_clean:10,tinygsm_full:0.04,tinygsm_unknown:12",
+        "--num-iterations=120",
+        "--max-seq-len=1024",
+        "--batch-size=64",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--init-lr-frac=0.3",
+        "--warmup-ratio=0.1",
+        "--warmdown-ratio=0.5",
+        "--final-lr-frac=0.0",
+        "--eval-every=60",
+        "--eval-tokens=524288",
+        "--val-every=-1",
+        "--val-suite=data/val",
+        "--save-every=60",
+        "--device-type=cuda",
+        "--run=dummy"
+      ]
+    },
+    {
+      "name": "eval-clnone_fin",
+      "module": "scripts.capture_eval",
+      "distributed": false,
+      "args": [
+        "--model=sft:{run_id}-clnone:60",
+        "--stem={run_dir}/metrics/clnone_fin"
+      ]
+    },
+    {
+      "name": "rl-clnone",
+      "module": "scripts.chat_rl",
+      "distributed": false,
+      "args": [
+        "--source=sft",
+        "--model-tag={run_id}-clnone",
+        "--model-step=60",
+        "--output-tag={run_id}-clnone-rl",
+        "--math-tokens=20000000",
+        "--code-tokens=0",
+        "--save-every=100",
+        "--run=dummy",
+        "--device-type=cuda"
+      ]
+    },
+    {
+      "name": "eval-clnone_rl",
+      "module": "scripts.capture_eval",
+      "distributed": false,
+      "args": [
+        "--model=rl:{run_id}-clnone-rl",
+        "--stem={run_dir}/metrics/clnone_rl"
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt15-f1r-a01/base/chatsft_checkpoints/20261210-pretraining-pt15-f1r-a01/model_000768.pt",
+      "destination": "chatsft_checkpoints/20261210-pretraining-pt15-f1r-a01/model_000768.pt",
+      "sha256": "46fd01ec9594de7a29907be5e37be313fb23694e8e55ee6201aac2d30c0feae9",
+      "producer_run": "20261210-pretraining-pt15-f1r-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt15-f1r-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt15-f1r-a01/base/chatsft_checkpoints/20261210-pretraining-pt15-f1r-a01/meta_000768.json",
+      "destination": "chatsft_checkpoints/20261210-pretraining-pt15-f1r-a01/meta_000768.json",
+      "sha256": "1b563ce3c58b9304589e4858d7dff58eb2c464fdc44939710c717f559b0a97de",
+      "producer_run": "20261210-pretraining-pt15-f1r-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt15-f1r-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt15-f1r-a01/base/tokenizer",
+      "destination": "tokenizer",
+      "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+      "producer_run": "20261210-pretraining-pt15-f1r-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt15-f1r-a01"
+    }
+  ]
+}

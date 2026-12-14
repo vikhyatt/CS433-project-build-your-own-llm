@@ -1,0 +1,122 @@
+{
+ "version": 1,
+ "owner": "achkrou",
+ "track": "integration",
+ "hypothesis": "Campaign 5 Run 3 (preregistered fallback after Run 1 A=0): math-only native RL 2e7 (campaign-4 m20 arguments, fixed chat_rl) from the declared-repetition SFT rep48 final step 768 (33.55%). Tests whether RL adds a gain similar to campaign 4 (+2.8 from 36.26) on another SFT start and amplifies calculator use.",
+ "control": "20261210-achkrou-c5-rep48-a01 step 768 (33.5515%, job 5270088); campaign-4 m20 runs from PT15-F1 (38.99 / 39.13)",
+ "changes": [
+  "Adds one native RL stage with --math-tokens=20000000 --code-tokens=0 (frozen campaign-4 m20 arguments) from the rep48 SFT checkpoint; only the starting checkpoint differs from campaign-4 m20.",
+  "Admission (scripts.rl_campaign with spec configs/studies/20261210-achkrou-c5-rl-v1.json): fixed RL files identical to the executed native-RL smoke, parent raw SHA256 and meta, full ledger lineage (PT10-F1 base_train + rep48 SFT), tokenizer, RL problem fingerprints/specs/exclusions, planned cumulative budget.",
+  "RL problems reused from 20261205-vagrawal-rlreadiness-01-diagnostic-a01 (unchanged prepare_data --rl), as in campaign 4. Planned cumulative ~2.4326e18 FLOPs (81.09% of B).",
+  "Final checkpoint evaluated through scripts.capture_eval (pass-through of the unmodified official evaluator, 638 problems, batch 256) with raw completions for tool metrics."
+ ],
+ "selection_rule": "Final native budget-exhaustion checkpoint only; all 638 official validation problems; compare with the rep48 start (33.55), the campaign-4 m20 mean (39.06) and amoussi's SFT (36.26/36.62). Differences under ~1.5 points are noise.",
+ "inputs": [
+  {
+   "source": "/scratch/achkrou/cs433-llm/archives/20261210-achkrou-c5-rep48-a01/base/chatsft_checkpoints/20261210-achkrou-c5-rep48-a01/model_000768.pt",
+   "destination": "chatsft_checkpoints/20261210-achkrou-c5-rep48-a01/model_000768.pt",
+   "sha256": "c3ff1bcac0815b2fb2f996f1369dbda0b78594f21f7f4b0bf7a0ec885e6c92db",
+   "producer_run": "20261210-achkrou-c5-rep48-a01",
+   "uri": "file:///scratch/achkrou/cs433-llm/archives/20261210-achkrou-c5-rep48-a01"
+  },
+  {
+   "source": "/scratch/achkrou/cs433-llm/archives/20261210-achkrou-c5-rep48-a01/base/chatsft_checkpoints/20261210-achkrou-c5-rep48-a01/meta_000768.json",
+   "destination": "chatsft_checkpoints/20261210-achkrou-c5-rep48-a01/meta_000768.json",
+   "sha256": "8a8c4f933d68be6102aaf661d76d3716d690b419006a1a4f02a6e3dd91286351",
+   "producer_run": "20261210-achkrou-c5-rep48-a01",
+   "uri": "file:///scratch/achkrou/cs433-llm/archives/20261210-achkrou-c5-rep48-a01"
+  },
+  {
+   "source": "/scratch/achkrou/cs433-llm/archives/20261210-achkrou-c5-rep48-a01/base/tokenizer",
+   "destination": "tokenizer",
+   "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+   "producer_run": "20261210-achkrou-c5-rep48-a01",
+   "uri": "file:///scratch/achkrou/cs433-llm/archives/20261210-achkrou-c5-rep48-a01"
+  },
+  {
+   "source": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rlreadiness-01-diagnostic-a01/base/data/rl/gsm8k",
+   "destination": "data/rl/gsm8k",
+   "sha256": "7a9fcc770dd5a377b389922f60d89c778bd4c89f57f8fcfe018fb7b677aaf02c",
+   "producer_run": "20261205-vagrawal-rlreadiness-01-diagnostic-a01",
+   "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rlreadiness-01-diagnostic-a01"
+  }
+ ],
+ "stages": [
+  {
+   "name": "admission",
+   "module": "scripts.rl_campaign",
+   "distributed": false,
+   "args": [
+    "admit",
+    "--run-dir={run_dir}",
+    "--arm=m20",
+    "--spec=configs/studies/20261210-achkrou-c5-rl-v1.json"
+   ]
+  },
+  {
+   "name": "budget",
+   "module": "scripts.experiment_budget",
+   "distributed": false,
+   "args": [
+    "--plan={run_dir}/metrics/budget_plan.json"
+   ]
+  },
+  {
+   "name": "budget-detail",
+   "module": "scripts.plan_budget",
+   "distributed": false,
+   "args": [
+    "--plan={run_dir}/metrics/budget_plan.json"
+   ]
+  },
+  {
+   "name": "flops",
+   "module": "scripts.check_flops",
+   "distributed": false,
+   "args": [
+    "--depth=12",
+    "--aspect-ratio=64",
+    "--head-dim=128",
+    "--max-seq-len=1024",
+    "--window-pattern=L"
+   ]
+  },
+  {
+   "name": "rl",
+   "module": "scripts.chat_rl",
+   "distributed": false,
+   "args": [
+    "--source=sft",
+    "--model-tag=20261210-achkrou-c5-rep48-a01",
+    "--model-step=768",
+    "--output-tag={run_id}",
+    "--math-tokens=20000000",
+    "--code-tokens=0",
+    "--save-every=100",
+    "--run={run_id}-rl",
+    "--device-type=cuda"
+   ]
+  },
+  {
+   "name": "official-evaluation",
+   "module": "scripts.rl_campaign",
+   "distributed": false,
+   "args": [
+    "evaluate",
+    "--run-dir={run_dir}",
+    "--arm=m20",
+    "--spec=configs/studies/20261210-achkrou-c5-rl-v1.json"
+   ]
+  },
+  {
+   "name": "tool-metrics",
+   "module": "scripts.rl_campaign",
+   "distributed": false,
+   "args": [
+    "metrics",
+    "--run-dir={run_dir}",
+    "--prefix=final"
+   ]
+  }
+ ]
+}

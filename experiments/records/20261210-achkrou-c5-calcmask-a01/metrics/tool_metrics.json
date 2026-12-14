@@ -1,0 +1,74 @@
+{
+  "families": {
+    "code": 0.4409340659340659,
+    "math": 0.2668707482993197
+  },
+  "final_score": 0.35390240711669285,
+  "limits": "Calculator calls are <|python_start|> tokens in the raw greedy completions of the unmodified official solver; correctness is the official decision.",
+  "outputs_sha256": "aeafb791751f75e51699c78bd761674a0a181a7ec6347932f1c82d055c013f95",
+  "raw_sha256": "eadf65741c1f0830a9af3effa915bbd74069e7b51ffa2509fa152dde950ea40a",
+  "subsets": {
+    "code/mbpp_easy": {
+      "accuracy": 0.13186813186813187,
+      "n": 91
+    },
+    "code/python_math": {
+      "accuracy": 0.75,
+      "n": 200
+    },
+    "math/arithmetic": {
+      "accuracy": 0.18,
+      "n": 200
+    },
+    "math/gsm8k_easy": {
+      "accuracy": 0.35374149659863946,
+      "n": 147
+    }
+  },
+  "tools": {
+    "code/mbpp_easy": {
+      "correct": 12,
+      "correct_with_call": 0,
+      "mean_completion_tokens": 122.10989010989012,
+      "n": 91,
+      "outputs_with_call": 0,
+      "share_correct_with_call": null,
+      "token_limit_hits": 8,
+      "tool_calls": 0,
+      "unclosed_calls": 0
+    },
+    "code/python_math": {
+      "correct": 150,
+      "correct_with_call": 0,
+      "mean_completion_tokens": 133.555,
+      "n": 200,
+      "outputs_with_call": 0,
+      "share_correct_with_call": null,
+      "token_limit_hits": 1,
+      "tool_calls": 0,
+      "unclosed_calls": 0
+    },
+    "math/arithmetic": {
+      "correct": 36,
+      "correct_with_call": 0,
+      "mean_completion_tokens": 119.915,
+      "n": 200,
+      "outputs_with_call": 0,
+      "share_correct_with_call": null,
+      "token_limit_hits": 14,
+      "tool_calls": 0,
+      "unclosed_calls": 0
+    },
+    "math/gsm8k_easy": {
+      "correct": 52,
+      "correct_with_call": 36,
+      "mean_completion_tokens": 140.30612244897958,
+      "n": 147,
+      "outputs_with_call": 78,
+      "share_correct_with_call": 0.46153846153846156,
+      "token_limit_hits": 5,
+      "tool_calls": 225,
+      "unclosed_calls": 0
+    }
+  }
+}

@@ -32,6 +32,8 @@ The code is a stripped-down, adapted fork of [nanochat](https://github.com/karpa
 
 ---
 
+Team submission material: [report, package checksums and exact reproduction](experiments/final_handoff/README.md). [Pinned dependencies](requirements.txt) mirror the GPU runtime in `uv.lock`.
+
 ## Contents
 
 1. [The task in one formula](#1-the-task-in-one-formula)

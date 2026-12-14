@@ -1,0 +1,1768 @@
+{
+  "scope": "Recoverable checkpoint-logged training FLOPs. Maximum per stage/model tag/run stream deduplicates shared ancestors and intermediate prefixes. Missing failures, missing artifacts and smoke/data/inference compute are excluded. Reused tags can undercount.",
+  "attempts_with_ledger": 127,
+  "streams": 195,
+  "by_stage_flops": {
+    "base_train": 9.241053585544839e+19,
+    "sft": 2.40274672453052e+19,
+    "rl": 8.692336364483822e+17
+  },
+  "total_flops": 1.1730723673720198e+20,
+  "source_entries": [
+    {
+      "stage": "base_train",
+      "model_tag": "20261130-vagrawal-baseline-04-baseline-a01",
+      "run": "20261130-vagrawal-baseline-04-baseline-a01-pretrain",
+      "uid": "b92bb0494a4741da95e04606d597bdc4",
+      "step": 2520,
+      "flops": 1.0224174872553062e+18,
+      "observed_in": "20261130-vagrawal-baseline-04-baseline-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261130-vagrawal-baseline-04-baseline-a01",
+      "run": "20261130-vagrawal-baseline-04-baseline-a01-sft",
+      "uid": "ff58d7ced53c4527864612ecf4502913",
+      "step": 85,
+      "flops": 3.448630413361152e+16,
+      "observed_in": "20261130-vagrawal-baseline-04-baseline-a01"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261201-vagrawal-basicfilter-01-data-a01",
+      "run": "20261201-vagrawal-basicfilter-01-data-a01-pretrain",
+      "uid": "8c197a0857cf471ab48315b5d6b142df",
+      "step": 5176,
+      "flops": 2.100013061124391e+18,
+      "observed_in": "20261201-vagrawal-basicfilter-01-data-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261201-vagrawal-basicfilter-01-data-a01",
+      "run": "20261201-vagrawal-basicfilter-01-data-a01-sft",
+      "uid": "b5e69148d3274fe69a6836a6128759dc",
+      "step": 85,
+      "flops": 3.448630413361152e+16,
+      "observed_in": "20261201-vagrawal-basicfilter-01-data-a01"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261201-vagrawal-fineweb8-01-data-a01",
+      "run": "20261201-vagrawal-fineweb8-01-data-a01-pretrain",
+      "uid": "2b24168b333d4c7382adafa4b95e2cfe",
+      "step": 5040,
+      "flops": 2.0448349745106125e+18,
+      "observed_in": "20261201-vagrawal-fineweb8-01-data-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261201-vagrawal-fineweb8-01-data-a01",
+      "run": "20261201-vagrawal-fineweb8-01-data-a01-sft",
+      "uid": "4f7d2720e5fa456689ce1cd6df0a2407",
+      "step": 85,
+      "flops": 3.448630413361152e+16,
+      "observed_in": "20261201-vagrawal-fineweb8-01-data-a01"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261201-vagrawal-scale85-01-data-a01",
+      "run": "20261201-vagrawal-scale85-01-data-a01-pretrain",
+      "uid": "29c619bf070e4041b551109e08d43f2d",
+      "step": 6200,
+      "flops": 2.5154715956281344e+18,
+      "observed_in": "20261201-vagrawal-scale85-01-data-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261201-vagrawal-scale85-01-data-a01",
+      "run": "20261201-vagrawal-scale85-01-data-a01-sft",
+      "uid": "e1976b0aa3344e52ae74e59747ccf82b",
+      "step": 85,
+      "flops": 3.448630413361152e+16,
+      "observed_in": "20261201-vagrawal-scale85-01-data-a01"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261201-vagrawal-webmathcode-01-data-a02",
+      "run": "20261201-vagrawal-webmathcode-01-data-a02-pretrain",
+      "uid": "b2191509ecca445399d3ed2ea0da7b75",
+      "step": 5176,
+      "flops": 2.100013061124391e+18,
+      "observed_in": "20261201-vagrawal-sftscale-384-sft-a02"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261201-vagrawal-sftscale-384-sft-a02",
+      "run": "20261201-vagrawal-sftscale-384-sft-a02-sft",
+      "uid": "a3ece99ef386489babec4f1e31f64b5d",
+      "step": 384,
+      "flops": 1.557969504389038e+17,
+      "observed_in": "20261201-vagrawal-sftscale-384-sft-a02"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261201-vagrawal-sftscale-768-sft-a02",
+      "run": "20261201-vagrawal-sftscale-768-sft-a02-sft",
+      "uid": "d27ebf7539834cbab6c856ede2221f4c",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261201-vagrawal-sftscale-768-sft-a02"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261201-vagrawal-web2x-01-data-a01",
+      "run": "20261201-vagrawal-web2x-01-data-a01-pretrain",
+      "uid": "b8b56e17031944a981d014fc4510eef5",
+      "step": 250,
+      "flops": 1.01430306275328e+17,
+      "observed_in": "20261201-vagrawal-web2x-01-data-a01"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261201-vagrawal-webmath-01-data-a02",
+      "run": "20261201-vagrawal-webmath-01-data-a02-pretrain",
+      "uid": "1f7c0292f29d484594b58ebe6dc9582f",
+      "step": 5040,
+      "flops": 2.0448349745106125e+18,
+      "observed_in": "20261201-vagrawal-webmath-01-data-a02"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261201-vagrawal-webmath-01-data-a02",
+      "run": "20261201-vagrawal-webmath-01-data-a02-sft",
+      "uid": "c02b9952c75747d999153acbe68f1173",
+      "step": 85,
+      "flops": 3.448630413361152e+16,
+      "observed_in": "20261201-vagrawal-webmath-01-data-a02"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261201-vagrawal-webmathcode-01-data-a02",
+      "run": "20261201-vagrawal-webmathcode-01-data-a02-sft",
+      "uid": "8854e080159f46cbb4dfca208d168750",
+      "step": 85,
+      "flops": 3.448630413361152e+16,
+      "observed_in": "20261201-vagrawal-webmathcode-01-data-a02"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261202-achkrou-sft-code-a01",
+      "run": "20261202-achkrou-sft-code-a01-sft",
+      "uid": "3c42fd14c8c34d05a9b02a63e634d8ba",
+      "step": 85,
+      "flops": 3.448630413361152e+16,
+      "observed_in": "20261202-achkrou-sft-code-a01"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261202-pretraining-control-kuma-a02",
+      "run": "dummy",
+      "uid": "04c25f9ec651404bac14145b2cf22477",
+      "step": 2520,
+      "flops": 1.0224174872553062e+18,
+      "observed_in": "20261202-pretraining-control-kuma-a02"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261202-pretraining-control-kuma-a02",
+      "run": "dummy",
+      "uid": "2bb8b39f41024c298f4d821cd2106000",
+      "step": 85,
+      "flops": 3.448630413361152e+16,
+      "observed_in": "20261202-pretraining-control-kuma-a02"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261202-pretraining-pt01-a02",
+      "run": "dummy",
+      "uid": "2d11a45ef04d4020a6d005fc2da5a293",
+      "step": 4936,
+      "flops": 2.9490085400621875e+18,
+      "observed_in": "20261202-pretraining-pt01-a02"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261202-pretraining-pt01-a02",
+      "run": "dummy",
+      "uid": "2e1cca57cd6d44a696588eff3baa0bd0",
+      "step": 85,
+      "flops": 5.07831697539072e+16,
+      "observed_in": "20261202-pretraining-pt01-a02"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261202-pretraining-pt02a-a01",
+      "run": "dummy",
+      "uid": "cd4518b447604b99b0a32e9d956b0554",
+      "step": 4000,
+      "flops": 1.622884900405248e+18,
+      "observed_in": "20261202-pretraining-pt02a-a01"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261202-pretraining-pt02b-a01",
+      "run": "dummy",
+      "uid": "f377a148ad984c798d314f54754776a2",
+      "step": 3467,
+      "flops": 2.927629870508802e+18,
+      "observed_in": "20261202-pretraining-pt02b-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261202-pretraining-pt02b-a01",
+      "run": "dummy",
+      "uid": "1c66a4e0c6ec471aa61c3a994462b4de",
+      "step": 85,
+      "flops": 7.177633083162624e+16,
+      "observed_in": "20261202-pretraining-pt02b-a01"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261202-pretraining-pt03-a01",
+      "run": "dummy",
+      "uid": "dfd5acacaf474135a6345b9c7806a45f",
+      "step": 2520,
+      "flops": 1.0224174872553062e+18,
+      "observed_in": "20261202-pretraining-pt03-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261202-pretraining-pt03-a01",
+      "run": "dummy",
+      "uid": "735a7002c51d4320880bd4fc02cbb5ef",
+      "step": 85,
+      "flops": 3.448630413361152e+16,
+      "observed_in": "20261202-pretraining-pt03-a01"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261202-pretraining-pt04-a01",
+      "run": "dummy",
+      "uid": "b2c178fb6ae34b32bf3fe7c1f8e21910",
+      "step": 2520,
+      "flops": 1.0224174872553062e+18,
+      "observed_in": "20261202-pretraining-pt04-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261202-pretraining-pt04-a01",
+      "run": "dummy",
+      "uid": "c39aae4d18cd48d892136dc7d664774a",
+      "step": 85,
+      "flops": 3.448630413361152e+16,
+      "observed_in": "20261202-pretraining-pt04-a01"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261202-pretraining-pt05a-a01",
+      "run": "dummy",
+      "uid": "e3ecbbe0a32341d3a64c21cde2d2a21f",
+      "step": 3467,
+      "flops": 2.927629870508802e+18,
+      "observed_in": "20261202-pretraining-pt05a-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261202-pretraining-pt05a-a01",
+      "run": "dummy",
+      "uid": "55fcdf88cf5e4d268502bd9202ca6234",
+      "step": 85,
+      "flops": 7.177633083162624e+16,
+      "observed_in": "20261202-pretraining-pt05a-a01"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261202-pretraining-pt05b-a01",
+      "run": "dummy",
+      "uid": "b80542989f714b768f8135a3d242a644",
+      "step": 3467,
+      "flops": 2.927629870508802e+18,
+      "observed_in": "20261202-pretraining-pt05b-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261202-pretraining-pt05b-a01",
+      "run": "dummy",
+      "uid": "3761e6c2bcbd4a3a85383d5299613910",
+      "step": 85,
+      "flops": 7.177633083162624e+16,
+      "observed_in": "20261202-pretraining-pt05b-a01"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261202-pretraining-pt06a-a01",
+      "run": "dummy",
+      "uid": "9a09d68d6c704226b24e85ad719aee15",
+      "step": 3429,
+      "flops": 2.0486528127782093e+18,
+      "observed_in": "20261202-pretraining-pt06a-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261202-pretraining-pt06a-a01",
+      "run": "dummy",
+      "uid": "f054ae07bda54045b7a9876c32538d8d",
+      "step": 85,
+      "flops": 5.07831697539072e+16,
+      "observed_in": "20261202-pretraining-pt06a-a01"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261202-pretraining-pt06b-a01",
+      "run": "dummy",
+      "uid": "247bff1499f942ad86e8ca555c0ba449",
+      "step": 2425,
+      "flops": 1.448813960626176e+18,
+      "observed_in": "20261202-pretraining-pt06b-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261202-pretraining-pt06b-a01",
+      "run": "dummy",
+      "uid": "f2383da59be440c5b842e68076a14356",
+      "step": 85,
+      "flops": 5.07831697539072e+16,
+      "observed_in": "20261202-pretraining-pt06b-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261202-vagrawal-chatcomplete-01-sft-a05",
+      "run": "20261202-vagrawal-chatcomplete-01-sft-a05-sft",
+      "uid": "a7e24da007bc4ca18f2a5c0a6a8dda15",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261202-vagrawal-chatcomplete-01-sft-a05"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261202-vagrawal-codecomplete-01-sft-a04",
+      "run": "20261202-vagrawal-codecomplete-01-sft-a04-sft",
+      "uid": "718de11fd3384e97bf73f7dd64631c94",
+      "step": 750,
+      "flops": 3.04290918825984e+17,
+      "observed_in": "20261202-vagrawal-codecomplete-01-sft-a04"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261202-vagrawal-codecomplete-01-sft-a05",
+      "run": "20261202-vagrawal-codecomplete-01-sft-a05-sft",
+      "uid": "05935bcc89cc44c6a700082a099001c2",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261202-vagrawal-codecomplete-01-sft-a05"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261202-vagrawal-codefocus-01-data-a01",
+      "run": "20261202-vagrawal-codefocus-01-data-a01-pretrain",
+      "uid": "c9cf1fb75a0b454d88fd392570c18b68",
+      "step": 5176,
+      "flops": 2.100013061124391e+18,
+      "observed_in": "20261202-vagrawal-codefocus-01-data-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261202-vagrawal-codefocus-01-data-a01",
+      "run": "20261202-vagrawal-codefocus-01-data-a01-sft",
+      "uid": "3de58e3424c346e6885a7b99e9f0ff58",
+      "step": 85,
+      "flops": 3.448630413361152e+16,
+      "observed_in": "20261202-vagrawal-codefocus-01-data-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261202-vagrawal-codeparent-01-sft-a03",
+      "run": "20261202-vagrawal-codeparent-01-sft-a03-sft",
+      "uid": "e5a4cc897eeb4f4394d623625ddb7f08",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261202-vagrawal-codeparent-01-sft-a03"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261202-vagrawal-python-384-sft-a01",
+      "run": "20261202-vagrawal-python-384-sft-a01-sft",
+      "uid": "02916086dfda4641a3e61db74e3ce68c",
+      "step": 384,
+      "flops": 1.557969504389038e+17,
+      "observed_in": "20261202-vagrawal-python-384-sft-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261202-vagrawal-python-768-sft-a01",
+      "run": "20261202-vagrawal-python-768-sft-a01-sft",
+      "uid": "6603637c7ace4de4b84f8356f82fcdc8",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261202-vagrawal-python-768-sft-a01"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261202-vagrawal-scale90-01-integration-a03",
+      "run": "20261202-vagrawal-scale90-01-integration-a03-pretrain",
+      "uid": "7f09023b96a14be2a916b531914fa0ac",
+      "step": 5545,
+      "flops": 2.249724193186775e+18,
+      "observed_in": "20261202-vagrawal-scale90-01-integration-a03"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261202-vagrawal-scale90-01-integration-a03",
+      "run": "20261202-vagrawal-scale90-01-integration-a03-sft",
+      "uid": "03107ebca387456384e42a658e7b2843",
+      "step": 1109,
+      "flops": 4.49944838637355e+17,
+      "observed_in": "20261202-vagrawal-scale90-01-integration-a03"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261203-achkrou-local-mbpp3-tinygsm4-a02",
+      "run": "20261203-achkrou-local-mbpp3-tinygsm4-a02-sft",
+      "uid": "fa12bb76ef994e80a34d15740766768c",
+      "step": 85,
+      "flops": 3.448630413361152e+16,
+      "observed_in": "20261203-achkrou-local-mbpp3-tinygsm4-a02"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261203-vagrawal-coverage-codeparent-01-sft-a02",
+      "run": "20261203-vagrawal-coverage-codeparent-01-sft-a02-sft",
+      "uid": "a2dab227632b4ce589167db5654fc08a",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261203-vagrawal-coverage-codeparent-01-sft-a02"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261203-vagrawal-coverage384-01-sft-a01",
+      "run": "20261203-vagrawal-coverage384-01-sft-a01-sft",
+      "uid": "9f653a0787b74fd2b373d7969ead764c",
+      "step": 384,
+      "flops": 1.557969504389038e+17,
+      "observed_in": "20261203-vagrawal-coverage384-01-sft-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261203-vagrawal-coverage768-01-sft-a01",
+      "run": "20261203-vagrawal-coverage768-01-sft-a01-sft",
+      "uid": "bc80c86fdead4e0e8521d97dd490f3a5",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261203-vagrawal-coverage768-01-sft-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261203-vagrawal-coverage90-01-sft-a01",
+      "run": "20261203-vagrawal-coverage90-01-sft-a01-sft",
+      "uid": "e227ff353c1b4863a7fd1255cd9d9ccd",
+      "step": 1109,
+      "flops": 4.49944838637355e+17,
+      "observed_in": "20261203-vagrawal-coverage90-01-sft-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261203-vagrawal-sftlong-01-sft-a01",
+      "run": "20261203-vagrawal-sftlong-01-sft-a01-sft",
+      "uid": "cd0873cae80f4cdd94739fab595bb35e",
+      "step": 1109,
+      "flops": 4.49944838637355e+17,
+      "observed_in": "20261203-vagrawal-sftlong-01-sft-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261203-vagrawal-sftmetacode-01-sft-a01",
+      "run": "20261203-vagrawal-sftmetacode-01-sft-a01-sft",
+      "uid": "2b26da8ed16a45428650b2aa3a2afbed",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261203-vagrawal-sftmetacode-01-sft-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261203-vagrawal-sfttiny-01-sft-a01",
+      "run": "20261203-vagrawal-sfttiny-01-sft-a01-sft",
+      "uid": "816ea0d0e23343a9aa32a646c28d3158",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261203-vagrawal-sfttiny-01-sft-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261204-vagrawal-complete-01-sft-a01",
+      "run": "20261204-vagrawal-complete-01-sft-a01-sft",
+      "uid": "58d87fb21fca49548d3d4e700b101c03",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261204-vagrawal-complete-01-sft-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261204-vagrawal-diverse-01-sft-a01",
+      "run": "20261204-vagrawal-diverse-01-sft-a01-sft",
+      "uid": "0fb98f27445047b8a999dc0dc0c057e0",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261204-vagrawal-diverse-01-sft-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261204-vagrawal-moderate-01-sft-a01",
+      "run": "20261204-vagrawal-moderate-01-sft-a01-sft",
+      "uid": "f43eebf417714777a7dfde8180d35a22",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261204-vagrawal-moderate-01-sft-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261205-vagrawal-half-lr-01-sft-a01",
+      "run": "20261205-vagrawal-half-lr-01-sft-a01-sft",
+      "uid": "1403ddc664c0417c873df5e9cd65b69b",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261205-vagrawal-half-lr-01-sft-a01"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261205-vagrawal-rl-hybrid10-01-integration-a01",
+      "run": "20261205-vagrawal-rl-hybrid10-01-integration-a01-rl",
+      "uid": "65f2a4728e2b4506a51318b9d79686a1",
+      "step": 205,
+      "flops": 1.0698166287518544e+16,
+      "observed_in": "20261205-vagrawal-rl-hybrid10-01-integration-a01"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261205-vagrawal-rl-hybrid50-01-integration-a01",
+      "run": "20261205-vagrawal-rl-hybrid50-01-integration-a01-rl",
+      "uid": "8819243297374fefae5bcbbcc28a9459",
+      "step": 1135,
+      "flops": 5.28592940784816e+16,
+      "observed_in": "20261205-vagrawal-rl-hybrid50-01-integration-a01"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261205-vagrawal-rl-math10-01-integration-a01",
+      "run": "20261205-vagrawal-rl-math10-01-integration-a01-rl",
+      "uid": "28bcf0c1007b444a8e20a6d4bed33c2d",
+      "step": 210,
+      "flops": 1.047995945820792e+16,
+      "observed_in": "20261205-vagrawal-rl-math10-01-integration-a01"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261205-vagrawal-rl-math50-01-integration-a01",
+      "run": "20261205-vagrawal-rl-math50-01-integration-a01-rl",
+      "uid": "9dfddf793571465e8bda54a231737b3c",
+      "step": 823,
+      "flops": 5.169603311521771e+16,
+      "observed_in": "20261205-vagrawal-rl-math50-01-integration-a01"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261207-vagrawal-both-01-data-a01",
+      "run": "20261207-vagrawal-both-01-data-a01-pretrain",
+      "uid": "d188a26892ff407aac57a40c8fbca525",
+      "step": 5176,
+      "flops": 2.100013061124391e+18,
+      "observed_in": "20261207-vagrawal-both-01-data-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261207-vagrawal-both-01-data-a01",
+      "run": "20261207-vagrawal-both-01-data-a01-sft",
+      "uid": "39be026d46cd40ac939074cedc7822dd",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261207-vagrawal-both-01-data-a01"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261207-vagrawal-more_code-01-data-a01",
+      "run": "20261207-vagrawal-more_code-01-data-a01-pretrain",
+      "uid": "3c216e8c92f4499eb2573f22e8ae9c02",
+      "step": 5176,
+      "flops": 2.100013061124391e+18,
+      "observed_in": "20261207-vagrawal-more_code-01-data-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261207-vagrawal-more_code-01-data-a01",
+      "run": "20261207-vagrawal-more_code-01-data-a01-sft",
+      "uid": "e0292cad9678416780a51783c6eae9b9",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261207-vagrawal-more_code-01-data-a01"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261207-vagrawal-more_math-01-data-a01",
+      "run": "20261207-vagrawal-more_math-01-data-a01-pretrain",
+      "uid": "525454b5221e412c931c5234a0975dd0",
+      "step": 5176,
+      "flops": 2.100013061124391e+18,
+      "observed_in": "20261207-vagrawal-more_math-01-data-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261207-vagrawal-more_math-01-data-a01",
+      "run": "20261207-vagrawal-more_math-01-data-a01-sft",
+      "uid": "829c8becf2cb45229ad97fce4476cb61",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261207-vagrawal-more_math-01-data-a01"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261208-vagrawal-codecap70-01-data-a01",
+      "run": "20261208-vagrawal-codecap70-01-data-a01-pretrain",
+      "uid": "5791223ff728480480456922e0e7e128",
+      "step": 5176,
+      "flops": 2.100013061124391e+18,
+      "observed_in": "20261208-vagrawal-codecap70-01-data-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261208-vagrawal-codecap70-01-data-a01",
+      "run": "20261208-vagrawal-codecap70-01-data-a01-sft",
+      "uid": "c31fb0c760bc4979b1cd97b3e8aa3120",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261208-vagrawal-codecap70-01-data-a01"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261208-vagrawal-codecap75-01-data-a01",
+      "run": "20261208-vagrawal-codecap75-01-data-a01-pretrain",
+      "uid": "8c0ca180cf8b4786bfb5a6c87e012d95",
+      "step": 5545,
+      "flops": 2.249724193186775e+18,
+      "observed_in": "20261208-vagrawal-codecap75-01-data-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261208-vagrawal-codecap75-01-data-a01",
+      "run": "20261208-vagrawal-codecap75-01-data-a01-sft",
+      "uid": "08e7e81f24b641199cbf07f18bdc9189",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261208-vagrawal-codecap75-01-data-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261209-achkrou-coverage768-lr10-a02",
+      "run": "20261209-achkrou-coverage768-lr10-a02-sft",
+      "uid": "6bea1d72bbc14389a5bbf7026cf18cfd",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261209-achkrou-coverage768-lr10-a02"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261209-achkrou-mixture-smoltalk09-a01",
+      "run": "20261209-achkrou-mixture-smoltalk09-a01-sft",
+      "uid": "c92f0bbd142c4886be8bed7be5f70f76",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261209-achkrou-mixture-smoltalk09-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261209-achkrou-warmdown02-768-a01",
+      "run": "20261209-achkrou-warmdown02-768-a01-sft",
+      "uid": "08be71172b0a406c8544c5f5f183873a",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261209-achkrou-warmdown02-768-a01"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261209-pretraining-pt08-r0-a01",
+      "run": "dummy",
+      "uid": "76c9b1897e9d4bb3a327143786dc2d42",
+      "step": 5176,
+      "flops": 2.100013061124391e+18,
+      "observed_in": "20261209-pretraining-pt08-r0-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261209-pretraining-pt08-r0-a01",
+      "run": "dummy",
+      "uid": "753249affec24d28a4c68ac7c3a8a6da",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261209-pretraining-pt08-r0-a01"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261209-pretraining-pt08-r1-a01",
+      "run": "dummy",
+      "uid": "b3720262af7c4e40acce3918b115fbca",
+      "step": 4606,
+      "flops": 2.0681732847084503e+18,
+      "observed_in": "20261209-pretraining-pt08-r1-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261209-pretraining-pt08-r1-a01",
+      "run": "dummy",
+      "uid": "4260dadbc35a488581cfc737c7de0b2f",
+      "step": 768,
+      "flops": 3.448452198558597e+17,
+      "observed_in": "20261209-pretraining-pt08-r1-a01"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261209-pretraining-pt08-r2-a01",
+      "run": "dummy",
+      "uid": "6bda22dbd3334f168fb81ff873357c87",
+      "step": 5176,
+      "flops": 2.100013061124391e+18,
+      "observed_in": "20261209-pretraining-pt08-r2-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261209-pretraining-pt08-r2-a01",
+      "run": "dummy",
+      "uid": "60f494c1931a41ec995f2a3ed3e99e38",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261209-pretraining-pt08-r2-a01"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261209-pretraining-pt08-r3-a01",
+      "run": "dummy",
+      "uid": "4a3af23fa21e4a2cae2fc8f16c7e7b07",
+      "step": 4606,
+      "flops": 2.0681732847084503e+18,
+      "observed_in": "20261209-pretraining-pt08-r3-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261209-pretraining-pt08-r3-a01",
+      "run": "dummy",
+      "uid": "a52242bce7294bfe9e41e02b7d435afd",
+      "step": 768,
+      "flops": 3.448452198558597e+17,
+      "observed_in": "20261209-pretraining-pt08-r3-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261209-pretraining-pt09-s1-a02",
+      "run": "dummy",
+      "uid": "5063d1dafedc46829c22c36b7e5de2e9",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261209-pretraining-pt09-s1-a02"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261209-pretraining-pt09-s2-a01",
+      "run": "dummy",
+      "uid": "73459a4faa9d4a6b9454f35c3b51f854",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261209-pretraining-pt09-s2-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261209-pretraining-pt09-s3-a01",
+      "run": "dummy",
+      "uid": "ee755ab4f0e84d9683cf2c703f2f90d6",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261209-pretraining-pt09-s3-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261209-pretraining-pt09-s4-a01",
+      "run": "dummy",
+      "uid": "37013db957f541858c791ce0353af98b",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261209-pretraining-pt09-s4-a01"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261209-pretraining-pt10-f1-a01",
+      "run": "dummy",
+      "uid": "3e4a01e5dd2640ac8b533587649963ad",
+      "step": 5176,
+      "flops": 2.100013061124391e+18,
+      "observed_in": "20261209-pretraining-pt10-f1-a01"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261209-pretraining-pt10-p1-a01",
+      "run": "dummy",
+      "uid": "8c7ae3653f384aafb17c5bde7258d536",
+      "step": 6480,
+      "flops": 2.629073538656502e+18,
+      "observed_in": "20261209-pretraining-pt10-p1-a01"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261209-pretraining-pt10-p2-a01",
+      "run": "dummy",
+      "uid": "59de3d0a31d34eb0bd4d4529314463f5",
+      "step": 4150,
+      "flops": 2.479413582102528e+18,
+      "observed_in": "20261209-pretraining-pt10-p2-a01"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261209-pretraining-pt10-p3-a01",
+      "run": "dummy",
+      "uid": "3afcdb58889f4e21b903148397a40f7b",
+      "step": 2715,
+      "flops": 2.292620449504297e+18,
+      "observed_in": "20261209-pretraining-pt10-p3-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261209-pretraining-pt12-c-a01",
+      "run": "dummy",
+      "uid": "5e421d60a1c84b1aa9b1f28622e1aea5",
+      "step": 768,
+      "flops": 4.5884087495294976e+17,
+      "observed_in": "20261209-pretraining-pt12-c-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261209-pretraining-pt12-w16-a01",
+      "run": "dummy",
+      "uid": "49d5926d7eff404a8719144ec0d7449d",
+      "step": 768,
+      "flops": 4.5884087495294976e+17,
+      "observed_in": "20261209-pretraining-pt12-w16-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261209-pretraining-pt12-w4-a01",
+      "run": "dummy",
+      "uid": "021ce903e7d744a78b142d07e45ea6e5",
+      "step": 768,
+      "flops": 4.5884087495294976e+17,
+      "observed_in": "20261209-pretraining-pt12-w4-a01"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261209-vagrawal-budget95-01-balanced-integration-a04",
+      "run": "20261209-vagrawal-budget95-01-balanced-integration-a04-pretrain",
+      "uid": "4703aef7d5784ade8d232cc1604b9a1d",
+      "step": 5915,
+      "flops": 2.3998410464742605e+18,
+      "observed_in": "20261209-vagrawal-budget95-01-balanced-integration-a04"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261209-vagrawal-budget95-01-balanced-integration-a04",
+      "run": "20261209-vagrawal-budget95-01-balanced-integration-a04-sft",
+      "uid": "ee6033c64a304171b22da93ced60f894",
+      "step": 1109,
+      "flops": 4.49944838637355e+17,
+      "observed_in": "20261209-vagrawal-budget95-01-balanced-integration-a04"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261209-vagrawal-budget95-01-math85-integration-a04",
+      "run": "20261209-vagrawal-budget95-01-math85-integration-a04-pretrain",
+      "uid": "f9233f620b57459d81123addb717bc41",
+      "step": 6285,
+      "flops": 2.549957899761746e+18,
+      "observed_in": "20261209-vagrawal-budget95-01-math85-integration-a04"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261209-vagrawal-budget95-01-math85-integration-a04",
+      "run": "20261209-vagrawal-budget95-01-math85-integration-a04-sft",
+      "uid": "916457e9290340248d04615e9a56ad46",
+      "step": 739,
+      "flops": 2.998279853498696e+17,
+      "observed_in": "20261209-vagrawal-budget95-01-math85-integration-a04"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261209-vagrawal-budget95-01-parent-pretrain-a04",
+      "run": "20261209-vagrawal-budget95-01-parent-pretrain-a04-pretrain",
+      "uid": "df3ca9a5db794a6e99509d6ce0816198",
+      "step": 5545,
+      "flops": 2.249724193186775e+18,
+      "observed_in": "20261209-vagrawal-budget95-01-parent-pretrain-a04"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261209-vagrawal-budget95-01-pt-heavy-integration-a04",
+      "run": "20261209-vagrawal-budget95-01-pt-heavy-integration-a04-pretrain",
+      "uid": "fc15df29b02549dd964e1f24c168bc12",
+      "step": 6256,
+      "flops": 2.538191984233808e+18,
+      "observed_in": "20261209-vagrawal-budget95-01-pt-heavy-integration-a04"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261209-vagrawal-budget95-01-pt-heavy-integration-a04",
+      "run": "20261209-vagrawal-budget95-01-pt-heavy-integration-a04-sft",
+      "uid": "4f5cd92e881342d783e48f01cae1532f",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261209-vagrawal-budget95-01-pt-heavy-integration-a04"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261209-vagrawal-budget95-01-repeat-native-sft-a04",
+      "run": "20261209-vagrawal-budget95-01-repeat-native-sft-a04-sft",
+      "uid": "c4122616ffdc48239174a41fbe0ff168",
+      "step": 1479,
+      "flops": 6.000616919248404e+17,
+      "observed_in": "20261209-vagrawal-budget95-01-repeat-native-sft-a04"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261209-vagrawal-budget95-01-unique-first-sft-a04",
+      "run": "20261209-vagrawal-budget95-01-unique-first-sft-a04-sft",
+      "uid": "ad760dcbe7aa44058b88a2efd2844965",
+      "step": 1479,
+      "flops": 6.000616919248404e+17,
+      "observed_in": "20261209-vagrawal-budget95-01-unique-first-sft-a04"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261210-achkrou-c2-t085s095-a01",
+      "run": "20261210-achkrou-c2-t085s095-a01-sft",
+      "uid": "3784b4c9ce374e2790fa20bc3ecb183e",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261210-achkrou-c2-t085s095-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261210-pretraining-pt15-f1-a01",
+      "run": "dummy",
+      "uid": "5f99305b68b347e5885dc8b03d20a478",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261210-achkrou-c4-rl-h10x10-a01"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261210-achkrou-c4-rl-h10x10-a01",
+      "run": "20261210-achkrou-c4-rl-h10x10-a01-rl",
+      "uid": "54a45e5a6d054c749f83fc5af8373caa",
+      "step": 426,
+      "flops": 2.10558033143436e+16,
+      "observed_in": "20261210-achkrou-c4-rl-h10x10-a01"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261210-achkrou-c4-rl-m20-a01",
+      "run": "20261210-achkrou-c4-rl-m20-a01-rl",
+      "uid": "9fa01c597f8642beaaa6ca9b4960b6bd",
+      "step": 421,
+      "flops": 2.100019753006987e+16,
+      "observed_in": "20261210-achkrou-c4-rl-m20-a01"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261210-achkrou-c4-rl-m20r-a01",
+      "run": "20261210-achkrou-c4-rl-m20r-a01-rl",
+      "uid": "c38051e1161d4c5fa8f30d397a333e4a",
+      "step": 418,
+      "flops": 2.1012874228195056e+16,
+      "observed_in": "20261210-achkrou-c4-rl-m20r-a01"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261210-achkrou-c4-rl-m30-a01",
+      "run": "20261210-achkrou-c4-rl-m30-a01-rl",
+      "uid": "9cf077fe73df42e8a2bc4faea49b213f",
+      "step": 621,
+      "flops": 3.189962736032136e+16,
+      "observed_in": "20261210-achkrou-c4-rl-m30-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261210-achkrou-c5-calcmask-a01",
+      "run": "20261210-achkrou-c5-calcmask-a01-sft",
+      "uid": "d71f5cb8b97d4e35aa942bbd54a31b08",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261210-achkrou-c5-calcmask-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261210-achkrou-c5-rep48-a01",
+      "run": "20261210-achkrou-c5-rep48-a01-sft",
+      "uid": "b306caa3036b428ba63c65d6fc61cf34",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261210-achkrou-c5-rep48-a01"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261210-achkrou-c5-rl-rep48m20-a01",
+      "run": "20261210-achkrou-c5-rl-rep48m20-a01-rl",
+      "uid": "73ddee6b3a1b4bb397cf4d7145771413",
+      "step": 420,
+      "flops": 2.087834174333779e+16,
+      "observed_in": "20261210-achkrou-c5-rl-rep48m20-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261210-achkrou-mixture-meta050-a01",
+      "run": "20261210-achkrou-mixture-meta050-a01-sft",
+      "uid": "e7187a0140dc4009a6e9a0d426c1c6f0",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261210-achkrou-mixture-meta050-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261210-achkrou-mixture-order0999-a01",
+      "run": "20261210-achkrou-mixture-order0999-a01-sft",
+      "uid": "ce449d8ef7fe4b45990eab001ff4e0a0",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261210-achkrou-mixture-order0999-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261210-achkrou-mixture-ordertiny-a01",
+      "run": "20261210-achkrou-mixture-ordertiny-a01-sft",
+      "uid": "78a7589185d54403a978c449c390c385",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261210-achkrou-mixture-ordertiny-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261210-achkrou-mixture-t070s080-a01",
+      "run": "20261210-achkrou-mixture-t070s080-a01-sft",
+      "uid": "f682e46a79034c388a55439ed809d6aa",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261210-achkrou-mixture-t070s080-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261210-achkrou-mixture-t080s090-a01",
+      "run": "20261210-achkrou-mixture-t080s090-a01-sft",
+      "uid": "7bf3854b507c44bba4950a5aefa9f151",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261210-achkrou-mixture-t080s090-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261210-achkrou-mixture-tiny070-a02",
+      "run": "20261210-achkrou-mixture-tiny070-a02-sft",
+      "uid": "47172242a871422683b0169f0d0fe1ec",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261210-achkrou-mixture-tiny070-a02"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261210-pretraining-pt13-a-a01",
+      "run": "dummy",
+      "uid": "e6f6bb3b47534529ba05b76703c1e49f",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261210-pretraining-pt13-a-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261210-pretraining-pt13-a2-a01",
+      "run": "dummy",
+      "uid": "997b46d53fbc4014a0222e2224887f0a",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261210-pretraining-pt13-a2-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261210-pretraining-pt13-b-a01",
+      "run": "dummy",
+      "uid": "6d2dfee690474d7fa8cbc9e2de73c4f3",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261210-pretraining-pt13-b-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261210-pretraining-pt13-b2-a01",
+      "run": "dummy",
+      "uid": "1f9a8c30348744339d4c4dfc20bc7c0b",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261210-pretraining-pt13-b2-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261210-pretraining-pt15-f1r-a01",
+      "run": "dummy",
+      "uid": "3316b86325334e25832cd0be05ef80f6",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261210-pretraining-pt15-f1r-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261210-pretraining-pt15-p1-a01",
+      "run": "dummy",
+      "uid": "f755da2793bd4eae82b61a442212d4d9",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261210-pretraining-pt15-p1-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261210-pretraining-pt15-p1r-a01",
+      "run": "dummy",
+      "uid": "fd2f7988291841309237177b8f06cbc4",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261210-pretraining-pt15-p1r-a01"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261210-pretraining-pt16-a-a01",
+      "run": "dummy",
+      "uid": "3566eb0bf1554d2ebec6235dbb3ca19a",
+      "step": 5176,
+      "flops": 2.100013061124391e+18,
+      "observed_in": "20261210-pretraining-pt16-a-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261210-pretraining-pt16-a-a01",
+      "run": "dummy",
+      "uid": "da3b577558b743b28bbce002604e4106",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261210-pretraining-pt16-a-a01"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261210-pretraining-pt16-c-a01",
+      "run": "dummy",
+      "uid": "922fcf21630e414188a56c6f368bc371",
+      "step": 4150,
+      "flops": 2.479413582102528e+18,
+      "observed_in": "20261210-pretraining-pt16-c-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261210-pretraining-pt16-c-a01",
+      "run": "dummy",
+      "uid": "05894349143643d984a12afeb375e70e",
+      "step": 768,
+      "flops": 4.5884087495294976e+17,
+      "observed_in": "20261210-pretraining-pt16-c-a01"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261210-pretraining-pt16-d-a01",
+      "run": "dummy",
+      "uid": "417e5188c7fd46fa83abd569888e46d2",
+      "step": 6480,
+      "flops": 2.629073538656502e+18,
+      "observed_in": "20261210-pretraining-pt16-d-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261210-pretraining-pt16-d-a01",
+      "run": "dummy",
+      "uid": "bbe68779069a40fca5ef853122646720",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261210-pretraining-pt16-d-a01"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261210-pretraining-pt16-f-a01",
+      "run": "dummy",
+      "uid": "884d01de8a9c4a00b3337f26a7b0343f",
+      "step": 5176,
+      "flops": 2.100013061124391e+18,
+      "observed_in": "20261210-pretraining-pt16-f-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261210-pretraining-pt16-f-a01",
+      "run": "dummy",
+      "uid": "3b3c85c2c8bc41cc8d3417500ab72be0",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261210-pretraining-pt16-f-a01"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261210-pretraining-pt18-pack-a01",
+      "run": "dummy",
+      "uid": "6489a85296974427a2b8b87dc34c5574",
+      "step": 5176,
+      "flops": 2.100013061124391e+18,
+      "observed_in": "20261210-pretraining-pt18-pack-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261210-pretraining-pt18-pack-a01",
+      "run": "dummy",
+      "uid": "c7abb56f15dd46a7bee640e5eda4a934",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "20261210-pretraining-pt18-pack-a01"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261211-achkrou-c7-rl-pt16d-a01",
+      "run": "20261211-achkrou-c7-rl-pt16d-a01-rl",
+      "uid": "87bd6dab150040d4a059fd1286bfe988",
+      "step": 419,
+      "flops": 2.084280997909219e+16,
+      "observed_in": "20261211-achkrou-c7-rl-pt16d-a01"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261212-vagrawal-f1-01-rebuild-pt-a01",
+      "run": "20261212-vagrawal-f1-01-rebuild-pt-a01-pretrain",
+      "uid": "fc094b8827024cbfae3f9c77e89ad1b6",
+      "step": 5176,
+      "flops": 2.100013061124391e+18,
+      "observed_in": "20261212-vagrawal-f1-01-rebuild-pt-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261212-vagrawal-f1-01-sft1109-a01",
+      "run": "20261212-vagrawal-f1-01-sft1109-a01-sft",
+      "uid": "f737c2bfb5c74c17819c537c1729d603",
+      "step": 1109,
+      "flops": 4.49944838637355e+17,
+      "observed_in": "20261212-vagrawal-f1-01-rl20-a01"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261212-vagrawal-f1-01-rl20-a01",
+      "run": "20261212-vagrawal-f1-01-rl20-a01-rl",
+      "uid": "3fb7c0c7b34a468690b11dfb1fc83c4c",
+      "step": 419,
+      "flops": 2.0853290746547424e+16,
+      "observed_in": "20261212-vagrawal-f1-01-rl20-a01"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "20261212-vagrawal-f1-01-scale95-a01",
+      "run": "20261212-vagrawal-f1-01-scale95-a01-pretrain",
+      "uid": "b73a18dbd1824fe58f4b4dc9537c95e5",
+      "step": 5863,
+      "flops": 2.378743542768992e+18,
+      "observed_in": "20261212-vagrawal-f1-01-scale95-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261212-vagrawal-f1-01-scale95-a01",
+      "run": "20261212-vagrawal-f1-01-scale95-a01-sft",
+      "uid": "a6570cd2c68543a29ba5412086c37c9f",
+      "step": 1109,
+      "flops": 4.49944838637355e+17,
+      "observed_in": "20261212-vagrawal-f1-01-scale95-a01"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261212-vagrawal-f1-01-scale95rl-a01",
+      "run": "20261212-vagrawal-f1-01-scale95rl-a01-rl",
+      "uid": "c5f38fdcba0640d889d589f742a86694",
+      "step": 417,
+      "flops": 2.0759819300143056e+16,
+      "observed_in": "20261212-vagrawal-f1-01-scale95rl-a01"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261213-pretraining-pt20-rl-c-a01",
+      "run": "dummy",
+      "uid": "cd52732e77954a209120849818630c5a",
+      "step": 416,
+      "flops": 3.076830311009089e+16,
+      "observed_in": "20261213-pretraining-pt20-rl-c-a01"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261213-pretraining-pt20-rl-f1-a01",
+      "run": "dummy",
+      "uid": "8ca9240406604aecb7c5e6e4afd0c98a",
+      "step": 420,
+      "flops": 2.0999692205177664e+16,
+      "observed_in": "20261213-pretraining-pt20-rl-f1-a01"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261213-pretraining-pt20-rl-f1r-a01",
+      "run": "dummy",
+      "uid": "8560a4f7154b4d8883960117d49d7fcb",
+      "step": 417,
+      "flops": 2.096898194427643e+16,
+      "observed_in": "20261213-pretraining-pt20-rl-f1r-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261213-pretraining-pt21-finish-a01-hi",
+      "run": "dummy",
+      "uid": "8c88af48bfe9475cbc61c5107c80bf15",
+      "step": 120,
+      "flops": 6085818376519680.0,
+      "observed_in": "20261213-pretraining-pt21-finish-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261213-pretraining-pt21-finish-a01-lo",
+      "run": "dummy",
+      "uid": "419cca18e21f4fea9af8dd602b9b3052",
+      "step": 120,
+      "flops": 6085818376519680.0,
+      "observed_in": "20261213-pretraining-pt21-finish-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261213-pretraining-pt22-finish-rl-f1-a01-fin",
+      "run": "dummy",
+      "uid": "6fb019143b9a490997cc04b36ca0af2a",
+      "step": 120,
+      "flops": 6085818376519680.0,
+      "observed_in": "20261213-pretraining-pt22-finish-rl-f1-a01"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261213-pretraining-pt22-finish-rl-f1-a01-rl120",
+      "run": "dummy",
+      "uid": "b1efb1c5e7504ef587c5d0e828de8cde",
+      "step": 438,
+      "flops": 2.082083578528363e+16,
+      "observed_in": "20261213-pretraining-pt22-finish-rl-f1-a01"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261213-pretraining-pt22-finish-rl-f1-a01-rl60",
+      "run": "dummy",
+      "uid": "9e7a920dec114be8b7ff92205793fbb9",
+      "step": 435,
+      "flops": 2.1078616800303936e+16,
+      "observed_in": "20261213-pretraining-pt22-finish-rl-f1-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261213-pretraining-pt22-finish-rl-f1r-a01-fin",
+      "run": "dummy",
+      "uid": "6f83c8f7488449e2b22fa890e2cff885",
+      "step": 120,
+      "flops": 6085818376519680.0,
+      "observed_in": "20261213-pretraining-pt22-finish-rl-f1r-a01"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261213-pretraining-pt22-finish-rl-f1r-a01-rl120",
+      "run": "dummy",
+      "uid": "b8fe176668674d94ab6b9bfd5469ca02",
+      "step": 436,
+      "flops": 2.073759154721165e+16,
+      "observed_in": "20261213-pretraining-pt22-finish-rl-f1r-a01"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261213-pretraining-pt22-finish-rl-f1r-a01-rl60",
+      "run": "dummy",
+      "uid": "a1b7ccf0b99a47c78352de77dcacc896",
+      "step": 435,
+      "flops": 2.104401310325741e+16,
+      "observed_in": "20261213-pretraining-pt22-finish-rl-f1r-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261213-pretraining-pt23-select-a01-short",
+      "run": "dummy",
+      "uid": "8b995a91fa4c4e208ba71c5bc9d0bce5",
+      "step": 120,
+      "flops": 6085818376519680.0,
+      "observed_in": "20261213-pretraining-pt23-select-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261213-pretraining-pt23-select-a01-shortsub",
+      "run": "dummy",
+      "uid": "cfe977d787af4429bac7f1c57eea810b",
+      "step": 120,
+      "flops": 6085818376519680.0,
+      "observed_in": "20261213-pretraining-pt23-select-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261213-pretraining-pt24-strength-a01-lr06",
+      "run": "dummy",
+      "uid": "1c039d8d4f7b47bb9a11618403daeca1",
+      "step": 120,
+      "flops": 6085818376519680.0,
+      "observed_in": "20261213-pretraining-pt24-strength-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261213-pretraining-pt24-strength-a01-lr10",
+      "run": "dummy",
+      "uid": "f8c6a7d3170a4b91a515d442f63fe7f9",
+      "step": 120,
+      "flops": 6085818376519680.0,
+      "observed_in": "20261213-pretraining-pt24-strength-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261213-pretraining-pt24-strength-a01-w8",
+      "run": "dummy",
+      "uid": "3eeb446e92c54c70a93812a0e0623452",
+      "step": 120,
+      "flops": 6085818376519680.0,
+      "observed_in": "20261213-pretraining-pt24-strength-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261213-pretraining-pt25-combine-c-a01-both",
+      "run": "dummy",
+      "uid": "b8863176dd954499a7777df100c6ca90",
+      "step": 120,
+      "flops": 8961735838924800.0,
+      "observed_in": "20261213-pretraining-pt25-combine-c-a01"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261213-pretraining-pt25-combine-c-a01-both-rl",
+      "run": "dummy",
+      "uid": "cfabcda2d7b74cd78a868416b360416a",
+      "step": 435,
+      "flops": 3.099679909314461e+16,
+      "observed_in": "20261213-pretraining-pt25-combine-c-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261213-pretraining-pt25-combine-c-a01-short",
+      "run": "dummy",
+      "uid": "8542ebeaa7ee45a48d985898d86f75aa",
+      "step": 120,
+      "flops": 8961735838924800.0,
+      "observed_in": "20261213-pretraining-pt25-combine-c-a01"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261213-pretraining-pt25-combine-c-a01-short-rl",
+      "run": "dummy",
+      "uid": "a3bd9db43b9f4b71b880ce9f2b5fa759",
+      "step": 442,
+      "flops": 3.102960885964383e+16,
+      "observed_in": "20261213-pretraining-pt25-combine-c-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261213-pretraining-pt25-combine-c-a01-w8",
+      "run": "dummy",
+      "uid": "04d92f1586c944c29b0e90628a646f00",
+      "step": 120,
+      "flops": 8961735838924800.0,
+      "observed_in": "20261213-pretraining-pt25-combine-c-a01"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261213-pretraining-pt25-combine-c-a01-w8-rl",
+      "run": "dummy",
+      "uid": "f086153a8e38469e944d507ab16df5ee",
+      "step": 427,
+      "flops": 3.108364565485575e+16,
+      "observed_in": "20261213-pretraining-pt25-combine-c-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261213-pretraining-pt25-combine-f1-a01-both",
+      "run": "dummy",
+      "uid": "af8cf887320748d89f7c3b96b5511030",
+      "step": 120,
+      "flops": 6085818376519680.0,
+      "observed_in": "20261213-pretraining-pt25-combine-f1-a01"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261213-pretraining-pt25-combine-f1-a01-both-rl",
+      "run": "dummy",
+      "uid": "19f44b9b19f64318a0a8f39f9f559b50",
+      "step": 431,
+      "flops": 2.106861103786488e+16,
+      "observed_in": "20261213-pretraining-pt25-combine-f1-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261213-pretraining-pt25-combine-f1-a01-short",
+      "run": "dummy",
+      "uid": "b94e56fee7b74e478934c3feef9f3bda",
+      "step": 120,
+      "flops": 6085818376519680.0,
+      "observed_in": "20261213-pretraining-pt25-combine-f1-a01"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261213-pretraining-pt25-combine-f1-a01-short-rl",
+      "run": "dummy",
+      "uid": "faf96c154aeb44ee9241774443b9b2be",
+      "step": 438,
+      "flops": 2.102702555512325e+16,
+      "observed_in": "20261213-pretraining-pt25-combine-f1-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261213-pretraining-pt25-combine-f1-a01-w8",
+      "run": "dummy",
+      "uid": "5bf9ee3da2c64b80b9ead7f9b4cf5526",
+      "step": 120,
+      "flops": 6085818376519680.0,
+      "observed_in": "20261213-pretraining-pt25-combine-f1-a01"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261213-pretraining-pt25-combine-f1-a01-w8-rl",
+      "run": "dummy",
+      "uid": "56ee0074861f48ec834865a95c42aa1c",
+      "step": 432,
+      "flops": 2.1073520782905504e+16,
+      "observed_in": "20261213-pretraining-pt25-combine-f1-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261213-pretraining-pt25-combine-f1r-a01-both",
+      "run": "dummy",
+      "uid": "90bd609c5c28422f8f748805524657a8",
+      "step": 120,
+      "flops": 6085818376519680.0,
+      "observed_in": "20261213-pretraining-pt25-combine-f1r-a01"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261213-pretraining-pt25-combine-f1r-a01-both-rl",
+      "run": "dummy",
+      "uid": "af62789dd35a44c0b6ac63546bea7faf",
+      "step": 438,
+      "flops": 2.104787990280888e+16,
+      "observed_in": "20261213-pretraining-pt25-combine-f1r-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261213-pretraining-pt25-combine-f1r-a01-short",
+      "run": "dummy",
+      "uid": "1598750ca6874cc28fdb98ea7c611a53",
+      "step": 120,
+      "flops": 6085818376519680.0,
+      "observed_in": "20261213-pretraining-pt25-combine-f1r-a01"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261213-pretraining-pt25-combine-f1r-a01-short-rl",
+      "run": "dummy",
+      "uid": "7ab6caa74eb04e4cb922fc8f400bab7f",
+      "step": 445,
+      "flops": 2.104896003197981e+16,
+      "observed_in": "20261213-pretraining-pt25-combine-f1r-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261213-pretraining-pt25-combine-f1r-a01-w8",
+      "run": "dummy",
+      "uid": "184df098374d482e819028076882fd1d",
+      "step": 120,
+      "flops": 6085818376519680.0,
+      "observed_in": "20261213-pretraining-pt25-combine-f1r-a01"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261213-pretraining-pt25-combine-f1r-a01-w8-rl",
+      "run": "dummy",
+      "uid": "e75440bbfd9d4b7ca8c4175c1114e169",
+      "step": 429,
+      "flops": 2.1030219691273536e+16,
+      "observed_in": "20261213-pretraining-pt25-combine-f1r-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261213-pretraining-pt26-unknown-f1-a01-unk12",
+      "run": "dummy",
+      "uid": "40fd9a1125be4eabba16766902ab2f11",
+      "step": 120,
+      "flops": 6085818376519680.0,
+      "observed_in": "20261213-pretraining-pt26-unknown-f1-a01"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261213-pretraining-pt26-unknown-f1-a01-unk12-rl",
+      "run": "dummy",
+      "uid": "35d51e53dcd749e5b1b5fe69d9fc10ce",
+      "step": 437,
+      "flops": 2.102087328362899e+16,
+      "observed_in": "20261213-pretraining-pt26-unknown-f1-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261213-pretraining-pt26-unknown-f1-a01-unk36",
+      "run": "dummy",
+      "uid": "f47962398a3948e48bbfb4eb9b3aff0e",
+      "step": 120,
+      "flops": 6085818376519680.0,
+      "observed_in": "20261213-pretraining-pt26-unknown-f1-a01"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261213-pretraining-pt26-unknown-f1-a01-unk36-rl",
+      "run": "dummy",
+      "uid": "b808045f2fdb4af0bbbaac7e7ca8e344",
+      "step": 441,
+      "flops": 2.105750747460744e+16,
+      "observed_in": "20261213-pretraining-pt26-unknown-f1-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261213-pretraining-pt26-unknown-f1r-a01-unk12",
+      "run": "dummy",
+      "uid": "a23b64a38669464bbe4f59e9f744d270",
+      "step": 120,
+      "flops": 6085818376519680.0,
+      "observed_in": "20261213-pretraining-pt26-unknown-f1r-a01"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261213-pretraining-pt26-unknown-f1r-a01-unk12-rl",
+      "run": "dummy",
+      "uid": "82021aa244094880a89c1c4a0585324a",
+      "step": 443,
+      "flops": 2.104672488051139e+16,
+      "observed_in": "20261213-pretraining-pt26-unknown-f1r-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261213-pretraining-pt26-unknown-f1r-a01-unk36",
+      "run": "dummy",
+      "uid": "de924f1ccf0f4ddeb8712fd0645fa85e",
+      "step": 120,
+      "flops": 6085818376519680.0,
+      "observed_in": "20261213-pretraining-pt26-unknown-f1r-a01"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261213-pretraining-pt26-unknown-f1r-a01-unk36-rl",
+      "run": "dummy",
+      "uid": "01eecf3b62fd4bc8b9061daefc40bacd",
+      "step": 438,
+      "flops": 2.104405213449451e+16,
+      "observed_in": "20261213-pretraining-pt26-unknown-f1r-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261214-pretraining-pt28-clean-f1-a01-cln",
+      "run": "dummy",
+      "uid": "00aa90ea84874876a37af6d22ad0ada1",
+      "step": 120,
+      "flops": 6085818376519680.0,
+      "observed_in": "20261214-pretraining-pt28-clean-f1-a01"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261214-pretraining-pt28-clean-f1-a01-cln-rl",
+      "run": "dummy",
+      "uid": "0b227d0ea57a421cb06c117f7efe161b",
+      "step": 438,
+      "flops": 2.101281940645483e+16,
+      "observed_in": "20261214-pretraining-pt28-clean-f1-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261214-pretraining-pt28-clean-f1-a01-clnone",
+      "run": "dummy",
+      "uid": "595109b882b24f0092152b0f6eef9632",
+      "step": 120,
+      "flops": 6085818376519680.0,
+      "observed_in": "20261214-pretraining-pt28-clean-f1-a01"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261214-pretraining-pt28-clean-f1-a01-clnone-rl",
+      "run": "dummy",
+      "uid": "0519ea10bee2403abb83d9d5221df655",
+      "step": 441,
+      "flops": 2.1046357288240464e+16,
+      "observed_in": "20261214-pretraining-pt28-clean-f1-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261214-pretraining-pt28-clean-f1r-a01-cln",
+      "run": "dummy",
+      "uid": "a16710bb188340e2934ab3ac6967aac5",
+      "step": 120,
+      "flops": 6085818376519680.0,
+      "observed_in": "20261214-pretraining-pt28-clean-f1r-a01"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261214-pretraining-pt28-clean-f1r-a01-cln-rl",
+      "run": "dummy",
+      "uid": "d2b9ba4038cc439abdb8f8caa0bea4ad",
+      "step": 447,
+      "flops": 2.104416281843779e+16,
+      "observed_in": "20261214-pretraining-pt28-clean-f1r-a01"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261214-pretraining-pt28-clean-f1r-a01-clnone",
+      "run": "dummy",
+      "uid": "dbb22315c87f477d81b92ea7232189e4",
+      "step": 120,
+      "flops": 6085818376519680.0,
+      "observed_in": "20261214-pretraining-pt28-clean-f1r-a01"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261214-pretraining-pt28-clean-f1r-a01-clnone-rl",
+      "run": "dummy",
+      "uid": "f8d7fd14a0364896b47deb44aadb5f9e",
+      "step": 443,
+      "flops": 2.104175620784477e+16,
+      "observed_in": "20261214-pretraining-pt28-clean-f1r-a01"
+    },
+    {
+      "stage": "base_train",
+      "model_tag": "d12_f1",
+      "run": "dummy",
+      "uid": "8eef0ed5f4cf4f35898566a47243a1f3",
+      "step": 5176,
+      "flops": 2.100013061124391e+18,
+      "observed_in": "amoussi-full-5311323"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "d12_f1_sft",
+      "run": "dummy",
+      "uid": "300930bfed0244919b6b544fdfa4e8bc",
+      "step": 768,
+      "flops": 3.115939008778076e+17,
+      "observed_in": "amoussi-full-5311323"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "d12_f1_fin",
+      "run": "dummy",
+      "uid": "27480d96654f43bda0018d1bd68a9cf4",
+      "step": 60,
+      "flops": 3042909188259840.0,
+      "observed_in": "amoussi-full-5311323"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "d12_f1_rl",
+      "run": "dummy",
+      "uid": "867619966043479f9d360d76d2d1ac0b",
+      "step": 441,
+      "flops": 2.105886070748424e+16,
+      "observed_in": "amoussi-full-5311323"
+    }
+  ]
+}

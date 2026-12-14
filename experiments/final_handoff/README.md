@@ -1,0 +1,33 @@
+# CS433 submission handoff
+
+The current package candidate is the **fresh PT25 rebuild**, RL step 441, produced on one L40S by job `5311323` using the audited runner from `3af6071`. The producer recorded **49.77% validation** and the package ledger records **81.1903% of the budget**. The published exploratory scores of **51.40% and 50.98%** refer to RL438 and RL445 respectively, whose answers independently reproduced across the full 638 questions. Use the correct score for each checkpoint.
+
+- [Submission plan and progress](PLAN.md)
+- [Compiled report draft](../../output/pdf/cs433-report-draft.pdf) and [source in the course LaTeX template](../report/main.tex)
+- [Package inventory and compute ledger](rebuild_inventory.json), [verified original backup](package_backup.json), [candidate with completed data card](package_candidate.json)
+- [Saved paired comparisons](paired_comparisons.json), [recorded compute subtotal](exploration_compute.json)
+- [Data contributor summary](../people/data.md) and [cross-study results](../SUMMARY.md)
+- [Chahd's RL dose study](../../configs/studies/20261210-achkrou-rl-pt10f1-v1.json), [20M repeat](../records/20261210-achkrou-c4-rl-m20r-a01/review.md), [30M failure](../records/20261210-achkrou-c4-rl-m30-a01/review.md), [original SFT and RL branch](https://github.com/vikhyatt/CS433-project-build-your-own-llm/tree/3f9a2a5df4da5cdbe4ff8e04e8b16d0ffad4b429)
+- [Amoussi's F1 and finishing results](pretraining_results.json), [original branch and handoff](https://github.com/vikhyatt/CS433-project-build-your-own-llm/tree/5f62cf323a7530693f9d4b2d5be50f4dbb6db9a0), [independent PT25 audit](../analysis/20261213-pt25-audit/report.md)
+
+The selected code path is integrated here. The imported historical recipes retain their original source commit and external checkpoint ancestry. Use those revisions for historical reconstructions. The model package is separate from Git because it contains a large binary. The recorded home backup is on Kuma and must still be delivered by a course-approved, grader-accessible method. The package score and ledger should be attached alongside the tagged source commit.
+
+## Reproduce the selected recipe
+
+From the repository root, set `NANOCHAT_BASE_DIR` to a fresh directory with adequate space for data and checkpoints. Then run the commands below with Python 3.10 or newer and CUDA on a supported GPU. The runner installs the frozen `uv` environment and rebuilds all training stages. For a fresh training run, compare the data fingerprints, ledger and validation performance. The original model bytes are separately verifiable by SHA256.
+
+```sh
+NPROC=1 bash runs/experiment.sh
+python -m scripts.check_flops --depth 12 --aspect-ratio 64 --head-dim 128 --max-seq-len 1024 --window-pattern L
+python -m scripts.evaluate --submission submission/
+```
+
+The audited runner is single-GPU because the packed pretraining loader used in the verified full run requires one GPU. The course handout explicitly requires the runner to honor `NPROC`; the single-GPU path still needs written staff acceptance or a verified implementation covering the requested GPU count. The official packaged evaluation itself always uses one GPU.
+
+The broad SFT uses six unchanged standard sources. The finishing stage builds its short GSM8K alias from the standard permitted catalog, runs 120 updates with checkpoint 60 selected and starts native RL at that checkpoint. The token endpoint is the final checkpoint after at least 20M math tokens and zero code tokens. The data card records observed pretraining counts and the original alias's internal holdout overlap. All official evaluation files and the standard data and RL machinery are fixed.
+
+## Remaining logistics
+
+The written instructions require one model package and a tagged code commit. The Moodle summary describes the report and repository fields. Before final submission, obtain the course-approved upload mechanism and resolve any mentor fields for teams doing the default LLM track. A message the team can send in the course forum is below.
+
+> For Project 2 Option A, where should we upload the `submission/` model package and how should we reference it on the submission form? What should a default-track team enter in the hosting-lab mentor field if no hosting-lab mentor was assigned? Our packed training recipe has completed a fresh end-to-end rebuild on one GPU. The handout requires `NPROC`; can we submit that one-GPU recipe with `NPROC=1` if the packed loader currently supports only that mode?

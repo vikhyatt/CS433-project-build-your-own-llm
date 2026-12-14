@@ -1,0 +1,360 @@
+{
+  "version": 1,
+  "id": "20261210-achkrou-c4-rl-m20-a01",
+  "recipe": {
+    "version": 1,
+    "owner": "achkrou",
+    "track": "integration",
+    "hypothesis": "Campaign 4 Run 2 (preregistered branch: Run 1 within +-1.5 with near-zero tool calls): math-only native RL with 2e7 math tokens and no code from the same PT15-F1 SFT768 start tests whether more math RL ever unlocks calculator use; code RL is dropped because Run 1 started the MBPP visible-answer shortcut.",
+    "control": "20261210-pretraining-pt15-f1-a01 step 768 (36.2594%, re-evaluated identically in 20261210-achkrou-c4-rl-h10x10-a01) and Run 1 20261210-achkrou-c4-rl-h10x10-a01 (37.2856%)",
+    "changes": [
+      "Adds one native RL stage (fixed scripts/chat_rl.py and nanochat/rl.py) with --math-tokens=20000000 --code-tokens=0; only the RL lever changes versus the start (README 5.5). Versus Run 1: math tokens 1e7 -> 2e7, code tokens 1e7 -> 0.",
+      "Starting checkpoint preregistered as the first PT15-F1 run (not the replicate), copied read-only from amoussi scratch; raw SHA256, metadata and full ledger lineage (PT10-F1 base_train uid 3e4a01e5, control SFT768) checked by admission.",
+      "RL problems reused from 20261205-vagrawal-rlreadiness-01-diagnostic-a01 (unchanged prepare_data --rl); fingerprints equal the ledgers of the four earlier native RL runs and are re-checked against the fixed specs/exclusions.",
+      "Final RL checkpoint evaluated by scripts.capture_eval (pass-through observer of the unmodified official evaluator: 638 problems, batch 256, default solver) with raw completions for tool-call metrics. The start is not re-evaluated: Run 1 reproduced its official outputs exactly.",
+      "Adapted from the brief 4e7 math (vagrawal math50 collapsed; math quality fell near 2.4e7 math tokens); see experiments/studies/rl_pt10f1_20261210.md. Planned cumulative 2.4325e18 FLOPs (81.08% of B)."
+    ],
+    "selection_rule": "Final native budget-exhaustion checkpoint only; all 638 official validation problems; compare final_score, families and subsets with the starting checkpoint evaluated in the same job. Differences under ~1.5 points are within noise.",
+    "inputs": [
+      {
+        "source": "/scratch/achkrou/cs433-llm/imports/20261210-pretraining-pt15-f1-a01/chatsft_checkpoints/20261210-pretraining-pt15-f1-a01/model_000768.pt",
+        "destination": "chatsft_checkpoints/20261210-pretraining-pt15-f1-a01/model_000768.pt",
+        "sha256": "d5db71a05a7ebc8d8881f9a725374d488daa0263c0678f1e0eb6eb55ca81fa87",
+        "producer_run": "20261210-pretraining-pt15-f1-a01",
+        "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt15-f1-a01"
+      },
+      {
+        "source": "/scratch/achkrou/cs433-llm/imports/20261210-pretraining-pt15-f1-a01/chatsft_checkpoints/20261210-pretraining-pt15-f1-a01/meta_000768.json",
+        "destination": "chatsft_checkpoints/20261210-pretraining-pt15-f1-a01/meta_000768.json",
+        "sha256": "7b47e7681019eb555f94f317d0a525acbbce099b50c0b62284ddc495f8a451a8",
+        "producer_run": "20261210-pretraining-pt15-f1-a01",
+        "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt15-f1-a01"
+      },
+      {
+        "source": "/scratch/achkrou/cs433-llm/imports/20261210-pretraining-pt15-f1-a01/tokenizer",
+        "destination": "tokenizer",
+        "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+        "producer_run": "20261210-pretraining-pt15-f1-a01",
+        "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt15-f1-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rlreadiness-01-diagnostic-a01/base/data/rl/gsm8k",
+        "destination": "data/rl/gsm8k",
+        "sha256": "7a9fcc770dd5a377b389922f60d89c778bd4c89f57f8fcfe018fb7b677aaf02c",
+        "producer_run": "20261205-vagrawal-rlreadiness-01-diagnostic-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rlreadiness-01-diagnostic-a01"
+      }
+    ],
+    "stages": [
+      {
+        "name": "admission",
+        "module": "scripts.rl_campaign",
+        "distributed": false,
+        "args": [
+          "admit",
+          "--run-dir={run_dir}",
+          "--arm=m20"
+        ]
+      },
+      {
+        "name": "budget",
+        "module": "scripts.experiment_budget",
+        "distributed": false,
+        "args": [
+          "--plan={run_dir}/metrics/budget_plan.json"
+        ]
+      },
+      {
+        "name": "budget-detail",
+        "module": "scripts.plan_budget",
+        "distributed": false,
+        "args": [
+          "--plan={run_dir}/metrics/budget_plan.json"
+        ]
+      },
+      {
+        "name": "flops",
+        "module": "scripts.check_flops",
+        "distributed": false,
+        "args": [
+          "--depth=12",
+          "--aspect-ratio=64",
+          "--head-dim=128",
+          "--max-seq-len=1024",
+          "--window-pattern=L"
+        ]
+      },
+      {
+        "name": "rl",
+        "module": "scripts.chat_rl",
+        "distributed": false,
+        "args": [
+          "--source=sft",
+          "--model-tag=20261210-pretraining-pt15-f1-a01",
+          "--model-step=768",
+          "--output-tag={run_id}",
+          "--math-tokens=20000000",
+          "--code-tokens=0",
+          "--save-every=100",
+          "--run={run_id}-rl",
+          "--device-type=cuda"
+        ]
+      },
+      {
+        "name": "official-evaluation",
+        "module": "scripts.rl_campaign",
+        "distributed": false,
+        "args": [
+          "evaluate",
+          "--run-dir={run_dir}",
+          "--arm=m20"
+        ]
+      },
+      {
+        "name": "tool-metrics",
+        "module": "scripts.rl_campaign",
+        "distributed": false,
+        "args": [
+          "metrics",
+          "--run-dir={run_dir}",
+          "--prefix=final"
+        ]
+      }
+    ]
+  },
+  "commands": [
+    {
+      "name": "admission",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.rl_campaign",
+        "admit",
+        "--run-dir=/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-c4-rl-m20-a01",
+        "--arm=m20"
+      ]
+    },
+    {
+      "name": "budget",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.experiment_budget",
+        "--plan=/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-c4-rl-m20-a01/metrics/budget_plan.json"
+      ]
+    },
+    {
+      "name": "budget-detail",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.plan_budget",
+        "--plan=/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-c4-rl-m20-a01/metrics/budget_plan.json"
+      ]
+    },
+    {
+      "name": "flops",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.check_flops",
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "rl",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.chat_rl",
+        "--source=sft",
+        "--model-tag=20261210-pretraining-pt15-f1-a01",
+        "--model-step=768",
+        "--output-tag=20261210-achkrou-c4-rl-m20-a01",
+        "--math-tokens=20000000",
+        "--code-tokens=0",
+        "--save-every=100",
+        "--run=20261210-achkrou-c4-rl-m20-a01-rl",
+        "--device-type=cuda"
+      ]
+    },
+    {
+      "name": "official-evaluation",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.rl_campaign",
+        "evaluate",
+        "--run-dir=/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-c4-rl-m20-a01",
+        "--arm=m20"
+      ]
+    },
+    {
+      "name": "tool-metrics",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.rl_campaign",
+        "metrics",
+        "--run-dir=/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-c4-rl-m20-a01",
+        "--prefix=final"
+      ]
+    }
+  ],
+  "commit": "8d975f8196b5e266f58d81f6ea2690ec47580f2c",
+  "started_at": "2026-12-10T17:23:16+00:00",
+  "status": "executed",
+  "python": "3.10.21 (main, Sep 29 2026, 14:59:52) [Clang 22.1.3 ]",
+  "executable": "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+  "platform": "Linux-5.14.0-427.42.1.el9_4.x86_64-x86_64-with-glibc2.34",
+  "host": "kl019",
+  "nproc": 1,
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "WANDB_MODE": "online",
+    "WANDB_RUN_GROUP": "20261210-achkrou-c4-rl-m20-a01",
+    "WANDB_DIR": "/home/achkrou/cs433-llm/telemetry/20261210-achkrou-c4-rl-m20-a01",
+    "SLURM_JOB_ID": "5266733",
+    "SLURM_JOB_NODELIST": "kl019",
+    "SLURM_JOB_ACCOUNT": "cs-433",
+    "SLURM_JOB_PARTITION": "l40s",
+    "SLURM_CPUS_PER_TASK": "8",
+    "SLURM_JOB_QOS": "academic",
+    "PYTHONUNBUFFERED": "1",
+    "HF_HOME": "/scratch/achkrou/cs433-llm/cache/huggingface",
+    "UV_CACHE_DIR": "/scratch/achkrou/cs433-llm/cache/uv",
+    "UV_PROJECT_ENVIRONMENT": "/home/achkrou/CS433-project-build-your-own-llm/.venv",
+    "KUMA_HOME_ROOT": "/home/achkrou/cs433-llm",
+    "KUMA_RUN_ROOT": "/scratch/achkrou/cs433-llm",
+    "KUMA_ARCHIVE_ROOT": "/scratch/achkrou/cs433-llm/archives",
+    "KUMA_ARCHIVE_POLICY": "scratch",
+    "KUMA_QUOTA_SNAPSHOT": "/home/achkrou/cs433-llm/storage/home-quota.json",
+    "TORCHINDUCTOR_CACHE_DIR": "/scratch/achkrou/cs433-llm/cache/torchinductor",
+    "TRITON_CACHE_DIR": "/scratch/achkrou/cs433-llm/cache/triton",
+    "CUDA_CACHE_PATH": "/scratch/achkrou/cs433-llm/cache/cuda",
+    "XDG_CACHE_HOME": "/scratch/achkrou/cs433-llm/cache/xdg",
+    "WANDB_CACHE_DIR": "/scratch/achkrou/cs433-llm/cache/wandb",
+    "WANDB_DATA_DIR": "/scratch/achkrou/cs433-llm/cache/wandb-data",
+    "TMPDIR": "/scratch/achkrou/cs433-llm/tmp",
+    "UV_LINK_MODE": "copy"
+  },
+  "base_dir": "/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-c4-rl-m20-a01/base",
+  "stages": [
+    {
+      "name": "admission",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.rl_campaign",
+        "admit",
+        "--run-dir=/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-c4-rl-m20-a01",
+        "--arm=m20"
+      ],
+      "started_at": "2026-12-10T17:24:35+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-10T17:25:15+00:00",
+      "seconds": 39.600218487903476
+    },
+    {
+      "name": "budget",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.experiment_budget",
+        "--plan=/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-c4-rl-m20-a01/metrics/budget_plan.json"
+      ],
+      "started_at": "2026-12-10T17:25:15+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-10T17:25:28+00:00",
+      "seconds": 13.125092161353678
+    },
+    {
+      "name": "budget-detail",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.plan_budget",
+        "--plan=/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-c4-rl-m20-a01/metrics/budget_plan.json"
+      ],
+      "started_at": "2026-12-10T17:25:28+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-10T17:25:32+00:00",
+      "seconds": 3.6481125238351524
+    },
+    {
+      "name": "flops",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.check_flops",
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ],
+      "started_at": "2026-12-10T17:25:32+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-10T17:25:46+00:00",
+      "seconds": 14.010111711919308
+    },
+    {
+      "name": "rl",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.chat_rl",
+        "--source=sft",
+        "--model-tag=20261210-pretraining-pt15-f1-a01",
+        "--model-step=768",
+        "--output-tag=20261210-achkrou-c4-rl-m20-a01",
+        "--math-tokens=20000000",
+        "--code-tokens=0",
+        "--save-every=100",
+        "--run=20261210-achkrou-c4-rl-m20-a01-rl",
+        "--device-type=cuda"
+      ],
+      "started_at": "2026-12-10T17:25:46+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-10T17:51:36+00:00",
+      "seconds": 1550.4224771601148
+    },
+    {
+      "name": "official-evaluation",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.rl_campaign",
+        "evaluate",
+        "--run-dir=/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-c4-rl-m20-a01",
+        "--arm=m20"
+      ],
+      "started_at": "2026-12-10T17:51:36+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-10T17:52:33+00:00",
+      "seconds": 56.66461609303951
+    },
+    {
+      "name": "tool-metrics",
+      "argv": [
+        "/home/achkrou/CS433-project-build-your-own-llm/.venv/bin/python",
+        "-m",
+        "scripts.rl_campaign",
+        "metrics",
+        "--run-dir=/scratch/achkrou/cs433-llm/attempts/20261210-achkrou-c4-rl-m20-a01",
+        "--prefix=final"
+      ],
+      "started_at": "2026-12-10T17:52:33+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-10T17:52:33+00:00",
+      "seconds": 0.22648808173835278
+    }
+  ],
+  "finished_at": "2026-12-10T17:52:34+00:00"
+}

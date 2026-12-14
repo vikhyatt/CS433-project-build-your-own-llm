@@ -1,0 +1,135 @@
+\RequirePackage[OT1]{fontenc}
+\documentclass[conference]{IEEEtran}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\title{Learning When to Calculate: Post-Training a Small Language Model Under a Fixed Budget}
+\author{Vikhyat Agrawal \and Chahd Achkrou \and Sara Amoussi}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We study how to allocate a $3\times10^{18}$ FLOP budget for a randomly initialized language model evaluated on grade-school mathematics and Python. Scaling general web data, increasing pretraining, and extending supervised instruction tuning yield smaller or inconsistent gains on the downstream tasks. Output inspection identifies a more specific bottleneck: our early model almost never invokes its available calculator on standalone arithmetic. An additional supervised stage on existing calculator demonstrations, followed by the course's unmodified math reinforcement learning, raises the best observed validation score from 38.80\% for the same parent with direct reinforcement learning to 51.40\%. A second supervised parent sharing the same pretraining checkpoint reaches 50.98\%. Both solve 167 of 200 arithmetic problems. The selected recipes use about 81.19\% of the budget. A fresh end-to-end package from the same recipe scores 49.77\%, and Python function synthesis remains weak.
+\end{abstract}
+
+\section{Problem and evaluation}
+We ask whether added compute or a targeted training signal is more effective for a small model whose errors vary sharply by task. Compute-optimal scaling work motivates studying pretraining tokens and model size jointly \cite{hoffmann2022}. Work on small data-centric models motivates testing stage-specific mixtures \cite{benallal2025}. Program-aided reasoning separates choosing an operation from executing it \cite{gao2022}. Here the course supplies the solver and calculator. We vary what the model sees during training and measure whether it learns when to invoke the existing tool.
+
+The public validation suite contains 200 arithmetic, 147 GSM8K, 200 Python word-problem and 91 MBPP function tasks. We generate one greedy answer per problem with the official 512-token cap. Math is scored by the extracted number and code by the official tests. The score averages the four subset accuracies equally. We use this suite for evaluation and selection. Every reported comparison holds the official inference configuration fixed. The hidden suite is evaluated by the course after submission. The tokenizer and RL problems come from the fixed course pipeline \cite{cs433}.
+
+\section{From data scaling to a targeted intervention}
+\subsection{Domain data and supervised coverage}
+Our FineWeb-only reproduction scores 5.97\% using 35.23\% of the budget. Adding more unique FineWeb and roughly doubling pretraining produces 8.37\% at 69.31\%. At the same number of updates and with the same starter SFT, replacing part of this exposure with FineMath yields 13.20\%. A FineWeb/FineMath/CodeParrot model reaches 14.06\% at 71.15\%. These experiments motivate domain data, with the latter contrast changing several mixture weights together.
+
+On the same 40/20/10 pretraining parent, using larger eligible SFT pools increases the 768-step score from 25.95\% to 32.15\% at the same training cost. This comparison changes the realized source distribution alongside coverage. Extending the coverage-oriented recipe to 1109 steps raises coverage of four large sources from roughly 69\% to 99\%, while the score changes from 32.15\% to 32.23\%. GSM8K and Python word problems improve slightly and MBPP declines. A study that reorders the same finite mixture to prioritize unique examples also sees essentially the same score at 95\% of the budget (34.06\% versus 34.13\%). We retain the six-source coverage-oriented SFT as a broad starting policy.
+
+\subsection{Choose a pretrained parent and test RL}
+The F1 parent uses the same depth-12, width-768 geometry as our baseline and allocates 20\%, 22.86\%, 22.86\%, and 34.29\% of its packed pretraining positions to FineWeb, the remainder of FineMath, worked-calculation FineMath, and CodeParrot. The calculation filter selects existing FineMath pages with at least two worked numeric calculations. Its two FineMath aliases are disjoint. Training runs for 5176 updates at global batch 512 and context 1024. The first SFT uses 768 updates at the same geometry, loads the pretraining optimizer and applies an initial learning-rate fraction of 0.8. We mix GSM8K and MBPP with weight 2 each, and TinyGSM, MetaMathQA, Magicoder and SmolTalk with weight 1 each. The two F1 SFT realizations score 36.26\% and 36.62\%.
+
+A separately rebuilt F1 recipe with 1109 SFT updates and 20M math RL tokens scores 39.43\% at 85.69\% of budget. A new parent using more pretraining compute and a modified mixture gives 38.84\% at 94.98\%. This comparison leaves the isolated effect of pretraining length unresolved. It shows that the tested increase did not improve the end-to-end result. On the original F1 SFT checkpoint, native 20M-math RL has repeat scores of 39.00\% and 39.13\%, with zero arithmetic calculator calls in the 39.13\% repeat. The 30M endpoint drops to 19.59\%, including Python-math decreasing from 152/200 in the 20M repeat to 21/200. We retain 20M as the RL dose and study the starting checkpoint.
+
+\subsection{Train calculator use with whole conversations}
+The original F1 SFT model calls the calculator on zero of 200 arithmetic problems, despite emitting calculator calls on GSM8K. This suggests that recognizing when to call the tool is a bottleneck. We reuse permitted GSM8K training conversations \cite{cobbe2021}, retaining complete examples with one or two native calculator calls. We keep the text and calculator traces supplied by the catalog. MBPP and TinyGSM remain in the finishing mixture to maintain code exposure.
+
+We reset the optimizer and run a fresh SFT schedule of 120 updates at global batch 64, with context 1024, initial LR fraction 0.3, 10\% warmup and 50\% warmdown. We select update 60, preserving the original 120-step schedule. The four finishing source weights are 12 for selected GSM8K, 1 for general GSM8K, 4 for MBPP, and 0.04 for TinyGSM. They specify mixture construction, and packed token shares depend on lengths and packing. We then apply native math RL for 20M sampled tokens and zero code tokens, using the final budget endpoint.
+
+\begin{table}[t]
+\centering
+\caption{Official validation results. Each subset column contains the number of correct answers.}
+\label{tab:results}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Recipe & A/200 & G/147 & P/200 & M/91 & Score \\
+\midrule
+FineWeb baseline & 6 & 2 & 39 & 0 & 5.97 \\
+Coverage SFT768 & 28 & 49 & 134 & 13 & 32.15 \\
+F1, direct RL & 55 & 55 & 152 & 13 & 38.80 \\
+F1, general finish + RL & 130 & 67 & 144 & 11 & 48.67 \\
+F1, short finish & 146 & 44 & 133 & 5 & 43.73 \\
+F1, short finish + RL & 167 & 65 & 136 & 9 & 51.40 \\
+F1r, direct RL & 52 & 60 & 150 & 10 & 38.20 \\
+F1r, general finish + RL & 138 & 69 & 143 & 9 & 49.33 \\
+F1r, short finish & 139 & 52 & 144 & 9 & 46.69 \\
+F1r, short finish + RL & 167 & 54 & 152 & 7 & 50.98 \\
+Fresh package & 146 & 67 & 139 & 10 & 49.77 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{What the comparisons establish}
+Adding short finishing SFT before RL improves the macro score by 12.60 and 12.78 points relative to direct 20M math RL on the corresponding parents. Paired bootstrap intervals over the validation problems are $[8.76,16.34]$ and $[9.13,16.43]$ points. Both final models solve 167 arithmetic problems. They emit the native calculator call on 182 and 165 answers, respectively. On the first model, 160 of 182 answers with a call are correct, compared with 7 of 18 answers without one. These are descriptive counts: a decision to call correlates with other features of the generated solution. RL adds +7.67 and +4.29 points to the two models after finishing SFT. The same dose applied directly to F1 adds +2.54 points, so the observed downstream benefit depends on the starting policy.
+
+General-GSM finishing plus RL also reaches 48.67\% and 49.33\%, showing that the finishing stage accounts for most of the gain over direct RL. Compared with those runs, the selected short recipe adds +2.74 and +1.65 points. The paired intervals overlap zero. That historical comparison changes source sampling weights as well as selection, so it cannot isolate the one-or-two-call filter. Other finishing variants that upweight the calculator-start loss, add both interventions or emphasize one call provide useful counterexamples. None of the tested alternatives passed its recorded promotion rule across both F1 starts. The report appendix retains their scores.
+
+\begin{table}[t]
+\centering
+\caption{Fresh package compute from its checkpoint ledger. Both SFT stages count.}
+\label{tab:compute}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Stage & FLOPs & Budget share \\
+\midrule
+Pretraining, 5176 steps & $2.1000131\times10^{18}$ & 70.0004\% \\
+Broad SFT, 768 steps & $3.1159390\times10^{17}$ & 10.3865\% \\
+Finish, step 60 & $3.0429092\times10^{15}$ & 0.1014\% \\
+RL, math 20M/code 0 & $2.1058861\times10^{16}$ & 0.7020\% \\
+\midrule
+Cumulative & $2.4357087\times10^{18}$ & 81.1903\% \\
+Data selection & 0 & Separate \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Trade-offs and evidence limits}
+Arithmetic explains 14 of the 12.60 net percentage points in F1's change from direct RL. GSM8K adds 1.70 points, while Python-math and MBPP jointly lose 3.10. MBPP remains at 9/91 and 7/91 in the two selected runs. The bottleneck we address is narrower than general problem solving. An output can call the calculator on the wrong expression, or replace the right result before finalizing the answer. We also observed that a code-focused pretraining comparison failed to improve MBPP after the same coverage SFT. More code exposure does not establish better function-contract execution under these recipes.
+
+Both F1 starts inherit one pretrained checkpoint. We reran evaluation independently and exactly reproduced all 638 answers and correctness labels for each selected checkpoint. A fresh pretraining-to-package run gives 49.77\% under the same recipe, illustrating end-to-end variability. The paired intervals describe uncertainty over problems for fixed checkpoints. They do not include training variability or account for using validation results to choose settings. We report the best observed validation result separately from the fresh package result.
+
+\section{Data integrity and reproducibility}
+All training data are catalog sources prepared through the standard pipeline with exact deduplication and official validation decontamination. The selected GSM8K conversations match unchanged catalog conversations. Our audit independently reapplied the official overlap check against all released validation problems to GSM8K-full, the short alias and MBPP training data, finding zero flagged matches in those pools. The original preparation independently splits the short alias, which puts 133 of its training conversations in the full source's internal validation. That limits interpretation of internal validation loss. The course's task validation suite is distinct, and we use official task scores for comparisons. A canonical split is the basis of the follow-up matched selection study.
+
+The repository runner rebuilds the source data and fixed tokenizer, all four training stages, official validation and packaging. The checkpoint ledger chains the exact stage budgets (Table~\ref{tab:compute}); stopping the lineage at step 60 leaves the later finishing updates as exploration cost. The repository includes the package identity, code provenance, cohort outcomes and the checked dependency lock.
+
+\clearpage
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\clearpage
+\appendices
+\section{Experiments and reproduction records}
+Checkpoint ledgers for 127 recorded attempts account for at least $1.173\times10^{20}$ training FLOPs across 195 training streams. We take the maximum cumulative FLOPs per stage, model tag and run name to avoid counting shared parents and intermediate checkpoints twice. Subtracting the fresh package lineage leaves at least $1.149\times10^{20}$ FLOPs of recorded exploration. This excludes unrecorded partial work, smoke tests and evaluation. The source repository contains the complete data-track summary, all full evaluation counts, manifests, run recipes, before/after examples, negative experiments and compact provenance. For collaborator runs see the original branch and commit links in \texttt{experiments/final\_handoff/}, which distinguishes source commit, selected checkpoint, package and independently replayed evaluation. The selected recipe and full rebuild share the training design and use distinct model weights. Refer to the artifact inventory for their SHA-256 hashes.
+
+\begin{table}[h]
+\centering
+\caption{Representative alternatives retained for the decision record.}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Final recipe & F1 & F1r \\
+\midrule
+General finish step 60 + RL & 48.67 & 49.33 \\
+General finish step 120 + RL & 46.66 & 45.74 \\
+Calculator-start reweighting + RL & 48.23 & 50.15 \\
+Short plus reweighting + RL & 48.20 & 50.73 \\
+Short + selected TinyGSM (low) & 51.30 & 52.17 \\
+Short + selected TinyGSM (high) & 51.56 & 49.94 \\
+Clean MBPP + one-call GSM8K + RL & 51.98 & 49.88 \\
+Short + RL & 51.40 & 50.98 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Ethical risks}
+A plausible harm is misplaced trust in incorrect arithmetic or automatically generated code. Students using such a model for homework or tutoring can see fluent reasoning and an apparently precise number, which may make an incorrect solution look authoritative. Developers who reuse its generated functions could propagate incorrect behavior to end users. Misuse in these domains has different severity: an incorrect worked example can confuse a learner, while a function incorporated into a real application can cause persistent errors. We consider the likelihood substantial if the model is presented without its task limits. Our evidence is the released evaluation, where six to ten MBPP successes out of 91 are typical of the stronger variants in our study, and where calculator invocation still sometimes gives a wrong final answer. The evaluation covers small benchmark problems rather than representative production use, so we cannot estimate the risk of deployment directly.
+
+We address the risk by publishing separate task outcomes and the model's failure cases, and by presenting this checkpoint as a research artifact intended for the course benchmark. For the report we inspect when the program prints a scalar, performs the wrong operation, or fails execution. These observations inform the limits we attach to the score. We disclose the calculator's role so that users can distinguish exact execution from the model's choice of expression. Any use of the code outputs should include independent human review and tests suitable for the application. We also retain recipes and data fingerprints to make errors and provenance auditable. The project's access controls and documented evaluation are useful for academic reproducibility, but do not establish reliability in educational or production settings.
+
+\section{Use of AI tools}
+Codex assisted with repository and experiment orchestration, configuration and validation scripts, log and checkpoint audits, result reconciliation, generation diagnostics, and drafting and compiling this report. The team used AI assistance to formulate hypotheses and check implementation details. Proposed claims were tied to recorded outputs, ledgers and original configs. The authors are responsible for checking the reports, code, figure and package before submission. The training pipeline used only permitted catalog examples; the AI tools used for research assistance did not generate training conversations or serve as data-selection scorers.
+\end{document}
