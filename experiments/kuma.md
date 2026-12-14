@@ -203,7 +203,11 @@ file is restricted. A lightweight frontend process queries quota every 30 second
 and atomically publishes `storage/home-quota.json`. Jobs accept snapshots only
 for the current user and filesystem, at most 180 seconds old, and conservatively
 debit backup writes until a newer query accounts for them. Stale snapshots stop
-work rather than assuming unlimited space. The publisher exits after ten minutes
+home-archive work. For scratch archives, if both quota sources are unavailable,
+the metadata guard checks for 2 GiB by making and releasing a temporary,
+physically allocated file on the quota-controlled home filesystem. This still
+fails when the filesystem refuses allocation or reports only a sparse file.
+The publisher exits after ten minutes
 without jobs, or 96 hours; inspect `storage/quota-publisher.log` if it stops.
 This process performs only metadata queries, never model or data computation.
 For manual sbatch submission, first source `runs/kuma/paths.sh`, activate the

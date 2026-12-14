@@ -1,11 +1,13 @@
 """Exercise real backup copies, raw-data integrity, quota gates and closed saves."""
 import json
 import datetime as dt
+import errno
 import getpass
 import os
 from pathlib import Path
 import shutil
 import tempfile
+from types import SimpleNamespace
 import subprocess
 import unittest
 from unittest.mock import patch
@@ -152,6 +154,27 @@ class QuotaSnapshotTests(unittest.TestCase):
         self.path.write_text(json.dumps(self.data))
         self.assertEqual(storage.snapshot_home_bytes(self.path), 17*GIB)
         self.assertEqual(storage._QUOTA_DEBIT["bytes"], 0)
+
+    def test_scratch_receipts_can_use_a_real_allocation_when_quota_query_fails(self):
+        with patch.object(storage, "available_home_bytes", side_effect=RuntimeError("stale")), \
+                patch.object(os, "posix_fallocate", create=True) as allocate, \
+                patch.object(os, "fsync"), \
+                patch.object(os, "fstat", return_value=SimpleNamespace(st_size=2*GIB, st_blocks=2*GIB//512)):
+            storage.require_scratch_metadata_space(self.path.parent)
+        allocate.assert_called_once()
+        self.assertEqual(allocate.call_args.args[1:], (0, 2*GIB))
+
+    def test_scratch_receipts_refuse_kernel_quota_denial_and_live_low_quota(self):
+        with patch.object(storage, "available_home_bytes", side_effect=RuntimeError("stale")), \
+                patch.object(os, "posix_fallocate", side_effect=OSError(errno.EDQUOT, "quota"), create=True):
+            with self.assertRaises(OSError) as error:
+                storage.require_scratch_metadata_space(self.path.parent)
+        self.assertEqual(error.exception.errno, errno.EDQUOT)
+        with patch.object(storage, "available_home_bytes", return_value=GIB), \
+                patch.object(os, "posix_fallocate", create=True) as allocate:
+            with self.assertRaisesRegex(RuntimeError, "need 2.00 GiB"):
+                storage.require_scratch_metadata_space(self.path.parent)
+        allocate.assert_not_called()
 
 
 if __name__ == "__main__":
