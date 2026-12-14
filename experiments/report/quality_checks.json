@@ -1,0 +1,23 @@
+{
+  "pdf_sha256": "376589e6a54d3a2e2d6b2f59e5994ba39f6fcdc4265095713f714fea3ff5c737",
+  "total_pages": 9,
+  "main_pages": 4,
+  "references_page": 5,
+  "appendix_pages": [
+    6,
+    7,
+    8,
+    9
+  ],
+  "figures": 5,
+  "complete_source_linked_endpoints": 93,
+  "ethics_words": 275,
+  "metric_checks": "official subset sizes, macro aggregation, ledger stage sums, table count consistency, original parent metric payloads",
+  "source_checks": "input SHA256 for every plotted evidence file and original source snapshot hashes",
+  "latex": "zero warnings, no overflow; all pages visually inspected",
+  "limits": [
+    "Matched GSM ablations still running.",
+    "Packaged RL438 retry queued after the first attempt received startup SIGUSR1.",
+    "One-GPU reproduction has completed; the NPROC requirement awaits course clarification."
+  ]
+}

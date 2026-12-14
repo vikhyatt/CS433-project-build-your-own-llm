@@ -1,0 +1,15 @@
+{
+  "experiments/records/20261201-vagrawal-sftscale-768-sft-a02/metrics/final.json": "093939375b5ae9c5356c079d60b6dbf25b74128a58f54f70385d11b3fa65ff6e",
+  "experiments/records/20261203-vagrawal-coverage768-01-sft-a01/metrics/final.json": "2a3684f5db6db335b2a137db4330906a0a74f0f1c2fbd22c736f410b84e128f1",
+  "experiments/records/20261203-vagrawal-sftlong-01-sft-a01/metrics/final.json": "ae71c00595aea215ec14ba94e7404885ea4a589b81d9c687658266829f5f5479",
+  "experiments/final_handoff/pretraining_results.json": "f87d4969883360d75ff72a565fd5547b35a8ced2fbaa8fb2dd87cafaa1b7c6aa",
+  "experiments/report/parent_results.json": "e0153e209313b1eb0c016e98f54408b807679d1aecbf89d74f7d3d0f02b32db5",
+  "experiments/records/20261203-vagrawal-coverage768-01-sft-a01/metrics/final_protocol_audit.json": "4457ec43f6f122ed0a9eed8c805c714f7020fe2410f8812ac02de2af7181d7dc",
+  "experiments/records/20261203-vagrawal-sftlong-01-sft-a01/metrics/final_protocol_audit.json": "0f6948851df34e4aededce8a37f09cda6d2c01e16e7821a2702e5360f8449d1f",
+  "experiments/analysis/20261210-budget95-results.json": "c2c5350b51e14612ae1ee4d249cf0d352bdcdc624f7be312b26f21457574c567",
+  "experiments/final_handoff/paired_comparisons.json": "41d125146a09271209ef217b148ddb2d33812e3b8e3241cac333f1c0a9240218",
+  "experiments/analysis/20261213-pt25-audit/checks.json": "0439b80dbedbe707ebe74a1da5bc260268d1403a5c45056f604ed93b084056f3",
+  "experiments/final_handoff/calculator_failure_audit.json": "b7fc37ff09798ec39ea2f525fed81627ca28d55d46b2152d02b39506ab0e618c",
+  "experiments/final_handoff/code_trace_audit.json": "d9f139ea0a5cea3a47acc5258b98e530ee8a60e7789ab6014cb2841e3c295513",
+  "experiments/report/source_profile.json": "b455406728d693d4248c9ee785797e7ec07707f202103c05a75750d13a8397b3"
+}

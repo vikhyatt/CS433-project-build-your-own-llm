@@ -60,6 +60,16 @@
     "recipe": "configs/experiments/20261214-vagrawal-pt25-package-eval.json",
     "attempt": "20261214-vagrawal-pt25-package-eval-a01",
     "commit": "7638f30a7f207f3ef96f19b3c197ce0e36894f95",
-    "checkout": "/home/vagrawal/cs433-llm/checkouts/submission-rl438-package-eval-a01"
+    "checkout": "/home/vagrawal/cs433-llm/checkouts/submission-rl438-package-eval-a01",
+    "outcome": "FAILED 0:10 after three seconds, before recorder creation. The 15-minute wall time equaled the inherited 15-minute SIGUSR1 warning interval."
+  },
+  "package_rl438_retry": {
+    "job_id": 5332939,
+    "recipe": "configs/experiments/20261214-vagrawal-pt25-package-eval.json",
+    "attempt": "20261214-vagrawal-pt25-package-eval-a02",
+    "commit": "7638f30a7f207f3ef96f19b3c197ce0e36894f95",
+    "checkout": "/home/vagrawal/cs433-llm/checkouts/submission-rl438-package-eval-a01",
+    "time_limit": "00:30:00",
+    "signal": "B:USR1@120"
   }
 }

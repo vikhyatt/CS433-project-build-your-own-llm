@@ -1,0 +1,23 @@
+# Research report and evidence
+
+`main.tex` is the current four-page main report in the course IEEE class. References and appendices follow. The appendix includes training-source EDA, exact settings, compute recovery limits, 93 recorded full-evaluation endpoints, ethics and AI-use disclosure.
+
+Rebuild all five figures and the endpoint tables from the repository root with:
+
+```bash
+python3 experiments/report/build_figures.py
+cd experiments/report
+tectonic -X compile --keep-logs main.tex
+```
+
+The figure builder needs NumPy and Matplotlib, available in the project's pinned development dependency group. It reads committed aggregate metrics and data profiles, validates the official subset sizes and macro score, reconciles stage sums, and writes `figure_sources.json` with source SHA256 hashes. `results.csv` maps every endpoint to its source file. `full_results.tex` is generated from those same values.
+
+To regenerate the training-source profile, recover the indexed snapshot from the PT25 audit and run:
+
+```bash
+python3 experiments/report/profile_sources.py /path/to/20261213-pretraining-pt25-combine-f1-a01 --output experiments/report/source_profile.json
+```
+
+The profile contains character lengths and calculator-call counts, with no problem or answer text. Original source-file hashes are retained. The numeric call and syntax failure audits are indexed under `experiments/final_handoff`. Paired intervals can be recomputed using that directory's original-output hash-checking analysis script.
+
+Interpretation limits are part of the paper. The coverage correction also changes realized mixture shares. The historical short/general finishing contrast changes sample weights and lengths. The fixed-checkpoint bootstrap omits training variance and adaptive-selection bias. The two selected F1 supervised realizations share a pretrained model. The fresh rebuilt package has its own score. New matched studies remain pending until complete official evaluation and evidence reconciliation.
