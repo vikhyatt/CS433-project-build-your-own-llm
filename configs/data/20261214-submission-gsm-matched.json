@@ -1,0 +1,6 @@
+{
+  "sft": {
+    "gsm_submission_short": {"registry": "gsm8k", "filter": "scripts.submission_study:keep_short", "data_flops": 0},
+    "gsm_submission_general": {"registry": "gsm8k", "filter": "scripts.submission_study:keep_general", "data_flops": 0}
+  }
+}

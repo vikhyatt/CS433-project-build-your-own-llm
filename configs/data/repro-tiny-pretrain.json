@@ -1,0 +1,9 @@
+{
+  "comment": "SMALL-SCALE RUNNER TEST ONLY (REPRO_SCALE=tiny in runs/experiment.sh; never a submission candidate). Same source names, registries and filters as configs/data/20261209-pt10-f1.json, one shard each and capped documents.",
+  "pretrain": {
+    "fineweb": {"registry": "fineweb", "num_shards": 1, "max_docs": 20000},
+    "finemath_calc": {"registry": "finemath", "num_shards": 1, "max_docs": 20000, "filter": "scripts.pt10_math_filter:worked_calculation", "data_flops": 0},
+    "finemath_rest": {"registry": "finemath", "num_shards": 1, "max_docs": 20000, "filter": "scripts.pt10_math_filter:not_worked_calculation", "data_flops": 0},
+    "codeparrot": {"registry": "codeparrot", "num_shards": 1, "max_docs": 20000}
+  }
+}

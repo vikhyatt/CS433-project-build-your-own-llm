@@ -1,0 +1,9 @@
+{
+  "comment": "PT10-F1: same FineWeb/FineMath/CodeParrot totals as 20261207-both (14/32/24), with the 32 FineMath units split equally between worked-calculation pages and the rest (calculation pages ~2.6x their natural ~19% share).",
+  "sources": {
+    "fineweb": 14,
+    "finemath_rest": 16,
+    "finemath_calc": 16,
+    "codeparrot": 24
+  }
+}

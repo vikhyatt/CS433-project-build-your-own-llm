@@ -1,0 +1,27 @@
+{
+  "comment": "PT23: the three full sources of the PT21 finishing stage (same specs as 20261203-sft-full-catalog-v1) plus two rule-based selections of GSM8K (scripts/pt23_gsm_filter.py). Select-only, data_flops 0; no text is modified.",
+  "sft": {
+    "gsm8k_full": {
+      "registry": "gsm8k",
+      "data_flops": 0
+    },
+    "mbpp_full": {
+      "registry": "mbpp",
+      "data_flops": 0
+    },
+    "tinygsm_full": {
+      "registry": "tinygsm",
+      "data_flops": 0
+    },
+    "gsm8k_short": {
+      "registry": "gsm8k",
+      "filter": "scripts.pt23_gsm_filter:short_solution",
+      "data_flops": 0
+    },
+    "gsm8k_sub": {
+      "registry": "gsm8k",
+      "filter": "scripts.pt23_gsm_filter:short_subtraction",
+      "data_flops": 0
+    }
+  }
+}

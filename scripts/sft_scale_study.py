@@ -49,9 +49,12 @@ def pipeline_row_identity(task, index):
         task = task.task
 
 
-def audit_packing(mixture, tokenizer, horizons=HORIZONS, source_shares=None, coverage_limits=None):
+def audit_packing(mixture, tokenizer, horizons=HORIZONS, source_shares=None, coverage_limits=None, batch_size=512):
     """Observe the original CPU generator; __iter__ records only actually packed docs."""
     import torch
+    if batch_size < 64 or batch_size % 32:
+        raise ValueError('Use a batch size divisible by 32 with at least two microbatches')
+    accumulation = batch_size // 32
     desired = SOURCES if source_shares is None else source_shares
     from tasks.registry import build_sft_mixture
     train, val, _ = build_sft_mixture(mixture)
@@ -80,7 +83,7 @@ def audit_packing(mixture, tokenizer, horizons=HORIZONS, source_shares=None, cov
                 if isinstance(n, ast.FunctionDef) and n.name == 'sft_data_generator_bos_bestfit')
     ns = dict(torch=torch, args=SimpleNamespace(max_seq_len=1024, device_batch_size=32,
               num_iterations=max(horizons)), train_dataset=train, val_dataset=val,
-              ddp_rank=0, ddp_world_size=1, grad_accum_steps=16, device=torch.device('cpu'),
+              ddp_rank=0, ddp_world_size=1, grad_accum_steps=accumulation, device=torch.device('cpu'),
               device_type='cpu', tokenizer=Observer(), last_step=False,
               approx_progress=0., current_epoch=1)
     exec(compile(ast.Module(body=[node], type_ignores=[]), str(source), 'exec'), ns)
@@ -104,7 +107,7 @@ def audit_packing(mixture, tokenizer, horizons=HORIZONS, source_shares=None, cov
     (x, y), counts, padding, identities = fetch()
     for step in range(1, max(horizons) + 1):
         if ns['last_step']: raise ValueError('Mixture exhausted before requested horizon')
-        for micro in range(16):
+        for micro in range(accumulation):
             if not bool((y != -1).any()):
                 raise ValueError('Packing admission found a zero-supervision microbatch')
             if coverage is not None:
@@ -117,14 +120,14 @@ def audit_packing(mixture, tokenizer, horizons=HORIZONS, source_shares=None, cov
                 raise ValueError('Observer loss-mask count mismatch')
             (x, y), counts, padding, identities = fetch()  # next prefetched batch is not counted
         if step in horizons:
-            if totals['compute_positions'] != step * 512 * 1024: raise ValueError('Step budget mismatch')
+            if totals['compute_positions'] != step * batch_size * 1024: raise ValueError('Step budget mismatch')
             if sum(c['target_positions'] for c in per_source.values()) + totals['padding_positions'] != totals['compute_positions']:
                 raise ValueError('Source/padding accounting mismatch')
             if any(per_source[s]['conversations'] <= 0 for s in desired):
                 raise ValueError('A required source is absent')
             occupied = totals['compute_positions'] - totals['padding_positions']
-            shares = {s: per_source[s]['target_positions']/occupied for s in desired}
-            if any(abs(shares[s] - desired[s]) > .025 for s in desired):
+            shares = {s: c['target_positions']/occupied for s,c in per_source.items()}
+            if any(abs(shares.get(s, 0) - desired[s]) > .025 for s in desired):
                 raise ValueError('Realized source allocation deviates by >2.5 percentage points')
             reports[str(step)] = dict(totals=copy.deepcopy(dict(totals)),
                 per_source={s:dict(c) for s,c in per_source.items()}, occupied_position_shares=shares)
