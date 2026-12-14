@@ -5,7 +5,7 @@ The current package candidate is the **fresh PT25 rebuild**, RL step 441, produc
 - [Submission plan and progress](PLAN.md)
 - [Compiled report draft](../../output/pdf/cs433-report-draft.pdf) and [source in the course LaTeX template](../report/main.tex)
 - [Package inventory and compute ledger](rebuild_inventory.json), [verified original backup](package_backup.json), [candidate with completed data card](package_candidate.json)
-- [Saved paired comparisons](paired_comparisons.json), [matched parent ledgers](matched_lineage.json), [recorded compute subtotal](exploration_compute.json)
+- [Saved paired comparisons](paired_comparisons.json), [matched parent ledgers](matched_lineage.json), [recorded compute subtotal](exploration_compute.json), [code-output diagnostics](code_trace_audit.json)
 - [Data contributor summary](../people/data.md) and [cross-study results](../SUMMARY.md)
 - [Chahd's RL dose study](../../configs/studies/20261210-achkrou-rl-pt10f1-v1.json), [20M repeat](../records/20261210-achkrou-c4-rl-m20r-a01/review.md), [30M failure](../records/20261210-achkrou-c4-rl-m30-a01/review.md), [original SFT and RL branch](https://github.com/vikhyatt/CS433-project-build-your-own-llm/tree/3f9a2a5df4da5cdbe4ff8e04e8b16d0ffad4b429)
 - [Amoussi's F1 and finishing results](pretraining_results.json), [original branch and handoff](https://github.com/vikhyatt/CS433-project-build-your-own-llm/tree/5f62cf323a7530693f9d4b2d5be50f4dbb6db9a0), [independent PT25 audit](../analysis/20261213-pt25-audit/report.md)
@@ -20,6 +20,7 @@ From the repository root, set `NANOCHAT_BASE_DIR` to a fresh directory with adeq
 
 ```sh
 NPROC=1 bash runs/experiment.sh
+source .venv/bin/activate
 python -m scripts.check_flops --depth 12 --aspect-ratio 64 --head-dim 128 --max-seq-len 1024 --window-pattern L
 python -m scripts.evaluate --submission submission/
 ```
