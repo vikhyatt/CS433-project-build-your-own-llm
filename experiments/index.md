@@ -1,6 +1,6 @@
 # Shared experiment index
 
-**Submission preparation, 14 December:** [Plan and progress](final_handoff/PLAN.md) and [submission handoff](final_handoff/README.md). Jobs 5331793–5331795 cover the fresh package replay and matched GSM8K finishing comparison.
+**Submission preparation, 14 December:** [Plan and progress](final_handoff/PLAN.md) and [submission handoff](final_handoff/README.md). Jobs 5332328–5332330 cover the fresh package replay and matched GSM8K finishing comparison. Initial smoke 5331793 failed the unavailable quota query before recorder staging; retries verified actual home metadata space. [Receipts](final_handoff/kuma_launch.json).
 
 **13 December PT25 independent audit:** [report](analysis/20261213-pt25-audit/report.md). Colleague short finals51.4019%/50.9818% at81.19%B. Read-only job5312886 completed; both638-problem canonical replays match every answer/correctness label. No policy training/reference promotion. Full submission reconstruction pending; internal split and stricter team-protocol qualifications documented.
 

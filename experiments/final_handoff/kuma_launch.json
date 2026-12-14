@@ -1,26 +1,57 @@
 {
-  "submission-smoke": {
-    "job_id": 5331793,
-    "dependency_job_id": null,
-    "recipe": "configs/experiments/20261214-vagrawal-submission-smoke.json",
-    "attempt": "20261214-vagrawal-submission-smoke-a01",
-    "checkout": "/home/vagrawal/cs433-llm/checkouts/submission-20261214-submission-smoke",
-    "commit": "5b3a08f869a5b38901e0035d7eaf0b71ebfe7bbb"
+  "original_a01": {
+    "submission-smoke": {
+      "job_id": 5331793,
+      "dependency_job_id": null,
+      "recipe": "configs/experiments/20261214-vagrawal-submission-smoke.json",
+      "attempt": "20261214-vagrawal-submission-smoke-a01",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/submission-20261214-submission-smoke",
+      "commit": "5b3a08f869a5b38901e0035d7eaf0b71ebfe7bbb",
+      "outcome": "FAILED/1:0 before the recorder: permission denied from mmlsquota and an expired frontend snapshot."
+    },
+    "gsm-short": {
+      "job_id": 5331794,
+      "dependency_job_id": 5331793,
+      "recipe": "configs/experiments/20261214-vagrawal-gsm-short.json",
+      "attempt": "20261214-vagrawal-gsm-short-a01",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/submission-20261214-gsm-short",
+      "commit": "5b3a08f869a5b38901e0035d7eaf0b71ebfe7bbb",
+      "outcome": "Cancelled after upstream smoke preflight failure; never ran."
+    },
+    "gsm-general": {
+      "job_id": 5331795,
+      "dependency_job_id": 5331793,
+      "recipe": "configs/experiments/20261214-vagrawal-gsm-general.json",
+      "attempt": "20261214-vagrawal-gsm-general-a01",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/submission-20261214-gsm-general",
+      "commit": "5b3a08f869a5b38901e0035d7eaf0b71ebfe7bbb",
+      "outcome": "Cancelled after upstream smoke preflight failure; never ran."
+    }
   },
-  "gsm-short": {
-    "job_id": 5331794,
-    "dependency_job_id": 5331793,
-    "recipe": "configs/experiments/20261214-vagrawal-gsm-short.json",
-    "attempt": "20261214-vagrawal-gsm-short-a01",
-    "checkout": "/home/vagrawal/cs433-llm/checkouts/submission-20261214-gsm-short",
-    "commit": "5b3a08f869a5b38901e0035d7eaf0b71ebfe7bbb"
-  },
-  "gsm-general": {
-    "job_id": 5331795,
-    "dependency_job_id": 5331793,
-    "recipe": "configs/experiments/20261214-vagrawal-gsm-general.json",
-    "attempt": "20261214-vagrawal-gsm-general-a01",
-    "checkout": "/home/vagrawal/cs433-llm/checkouts/submission-20261214-gsm-general",
-    "commit": "5b3a08f869a5b38901e0035d7eaf0b71ebfe7bbb"
+  "active_retries_a02": {
+    "submission-smoke": {
+      "job_id": 5332328,
+      "dependency_job_id": null,
+      "recipe": "configs/experiments/20261214-vagrawal-submission-smoke.json",
+      "attempt": "20261214-vagrawal-submission-smoke-a02",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/submission-20261214-quota-a02-submission-smoke",
+      "commit": "0a39013454cbccea0e7eb758fe894f5b3e988f75"
+    },
+    "gsm-short": {
+      "job_id": 5332329,
+      "dependency_job_id": 5332328,
+      "recipe": "configs/experiments/20261214-vagrawal-gsm-short.json",
+      "attempt": "20261214-vagrawal-gsm-short-a02",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/submission-20261214-quota-a02-gsm-short",
+      "commit": "0a39013454cbccea0e7eb758fe894f5b3e988f75"
+    },
+    "gsm-general": {
+      "job_id": 5332330,
+      "dependency_job_id": 5332328,
+      "recipe": "configs/experiments/20261214-vagrawal-gsm-general.json",
+      "attempt": "20261214-vagrawal-gsm-general-a02",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/submission-20261214-quota-a02-gsm-general",
+      "commit": "0a39013454cbccea0e7eb758fe894f5b3e988f75"
+    }
   }
 }
