@@ -21,6 +21,7 @@ MODULES = {"scripts.f1_study", "scripts.budget95_study", "scripts.budget95_sft",
            "scripts.check_flops", "scripts.base_train", "scripts.chat_sft",
            "scripts.chat_rl", "scripts.evaluate", "scripts.make_submission", "scripts.kuma_smoke", "scripts.check_source_allocation", "scripts.capture_eval", "scripts.code_forensics", "scripts.sft_forensics", "scripts.sft_scale_study", "scripts.pretrain_data_study", "scripts.code_focus_study", "scripts.audit_sft_coverage", "scripts.probe_domain_likelihood", "scripts.sft_quality_study", "scripts.sft_coverage_study", "scripts.sft_followup_study"}
 MODULES.add("scripts.submission_study")
+MODULES.add("scripts.experiments")
 ENV_KEYS = ("NANOCHAT_DTYPE", "OMP_NUM_THREADS", "PYTHONHASHSEED", "CUDA_VISIBLE_DEVICES",
             "CUBLAS_WORKSPACE_CONFIG", "HF_HUB_OFFLINE", "WANDB_MODE", "WANDB_ENTITY",
             "WANDB_PROJECT", "WANDB_RUN_GROUP", "WANDB_DIR", "WANDB_BASE_URL",
@@ -153,6 +154,24 @@ def load_recipe(path):
         if "scripts.experiment_budget" not in modules[:first] or "scripts.check_flops" not in modules[:first]:
             raise ValueError("Training requires budget and FLOP-check stages first")
     return recipe
+
+
+def check_inputs(recipe_paths):
+    """Validate the recorder's actual input hash convention before submission."""
+    checked = {}
+    report = []
+    for recipe_path in recipe_paths:
+        recipe = load_recipe(recipe_path)
+        for item in recipe["inputs"]:
+            source = item["source"]
+            if source not in checked:
+                checked[source] = tree_hash(source)
+            if checked[source] != item["sha256"]:
+                raise ValueError(f"Input tree hash mismatch in {recipe_path}: {source}; "
+                                 "use scripts.experiments hash, not a raw file SHA256")
+        report.append({"recipe": str(recipe_path), "inputs": len(recipe["inputs"]),
+                       "all_input_tree_hashes_match": True})
+    return {"recipes": report, "unique_sources": len(checked), "hashes": checked}
 
 
 def commands(recipe, run_id, run_dir, nproc):
@@ -370,6 +389,9 @@ def main():
         p.add_argument("--nproc", type=int, default=int(os.environ.get("NPROC", "1")))
     p = sub.add_parser("hash")
     p.add_argument("path")
+    p = sub.add_parser("check-inputs", help="Hash all real recipe inputs before scheduling training")
+    p.add_argument("--recipe", required=True, action="append")
+    p.add_argument("--output")
     p = sub.add_parser("verify")
     p.add_argument("run_dir")
     p = sub.add_parser("export")
@@ -383,6 +405,12 @@ def main():
         run(args)
     elif args.command == "hash":
         print(tree_hash(args.path))
+    elif args.command == "check-inputs":
+        result = check_inputs(args.recipe)
+        if args.output:
+            Path(args.output).parent.mkdir(parents=True, exist_ok=True)
+            write_json(Path(args.output), result)
+        print(json.dumps(result, indent=2))
     elif args.command == "verify":
         verify(args.run_dir)
     elif args.command == "recover":

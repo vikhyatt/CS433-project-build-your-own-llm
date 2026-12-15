@@ -155,6 +155,26 @@ class RecorderTests(unittest.TestCase):
         self.assertEqual(target.read_bytes(),source.read_bytes())
         exp.verify(self.run_dir)
 
+    def test_input_preflight_rejects_raw_file_hash(self):
+        source = Path(self.temp.name) / 'weights.pt'
+        source.write_bytes(b'checkpoint fixture')
+        self.recipe['inputs'] = [dict(source=str(source), destination='model/weights.pt',
+            sha256=exp.digest(source), producer_run='fixture', uri='test://fixture')]
+        self.save_recipe()
+        with self.assertRaisesRegex(ValueError, 'not a raw file SHA256'):
+            exp.check_inputs([self.recipe_path])
+        self.assertFalse(self.run_dir.exists())
+
+    def test_input_preflight_accepts_recorder_tree_hash(self):
+        source = Path(self.temp.name) / 'weights.pt'
+        source.write_bytes(b'checkpoint fixture')
+        self.recipe['inputs'] = [dict(source=str(source), destination='model/weights.pt',
+            sha256=exp.tree_hash(source), producer_run='fixture', uri='test://fixture')]
+        self.save_recipe()
+        result = exp.check_inputs([self.recipe_path, self.recipe_path])
+        self.assertEqual(result['unique_sources'], 1)
+        self.assertTrue(all(r['all_input_tree_hashes_match'] for r in result['recipes']))
+
     def test_single_file_rename_rejected_before_attempt_creation(self):
         source = Path(self.temp.name)/'allocation.json'
         source.write_text('{"fixture": true}')

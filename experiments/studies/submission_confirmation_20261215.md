@@ -1,5 +1,42 @@
 # Submission mechanism confirmation, 15 December
 
+## Revision 2: input-hash recovery and finishing-duration ablation
+
+Jobs5342142–45 failed at the first checkpoint import, before any stage or policy
+update. Recipe generation incorrectly put the raw file SHA256 in the recorder's
+tree-hash field. Even a single-file tree hash includes its basename, byte count
+and raw content SHA256. Input bytes were not shown to have changed. Preserve
+the original recipes and all four failed compact records.
+
+The new `-v2.json` recipes change only that representation for the four recovery
+arms; use fresh a02 attempts. `scripts.experiments check-inputs` now hashes every
+real input before queue admission and as the first recorded smoke stage. Two
+regression tests distinguish raw-file and tree hashes; the recorder suite has15
+passing tests. Do not replace a correct tree-hash check with a raw digest check.
+
+The user also requested further ablations. Add exactly two children:
+
+| New arm | Saved parent | Question | Endpoint |
+|---|---|---|---|
+| finish120-short | Original canonical F1 short finishing120 | Does extending the same finishing trajectory past60 help or harm? | Official finishing120 score, then final native20M math/0code RL |
+| finish120-general | Original canonical F1 general finishing120 | Is that duration effect specific to the selected data? | Same endpoints |
+
+These reuse existing weights; no further SFT or pretraining is performed. Both
+parents share their first60 updates with the corresponding completed controls.
+The change includes both further exposure and progress through the original
+120-step warmdown. RL restarts are independent and need not share a bitwise
+prefix. All native rewards, sampling, optimization and full638 evaluation stay
+fixed. The existing120-step plan is the exact conservative ancestry for these
+two20M children. This is a mechanistic test with no automatic candidate promotion.
+The finite repetition policy was already executed in the original120-step runs.
+
+The bounded revision has six policy jobs plus one fresh shared smoke, around2.8
+L40S GPU hours. Its frozen card is
+`configs/studies/20261215-submission-confirmation-v2.json`. The new smoke includes
+actual input hashes for every recipe, followed by the original pipeline/RL smoke,
+FLOP checks and default full-package replay. No further retries without diagnosis.
+The prior progress entries below remain chronological evidence.
+
 User authorization: improve the report and submission and run additional ablations.
 This study has four children and no new pretraining. The selected RL438 package
 remains unchanged. Results support interpretation rather than retrospective

@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "owner": "vagrawal",
+  "authorization": "User requested continued report work, stronger analysis and additional ablations. Recover four failed-before-training arms and add exactly two saved-finish120 children.",
+  "recipes": [
+    "configs/experiments/20261215-vagrawal-confirm-short-v2.json",
+    "configs/experiments/20261215-vagrawal-confirm-general-v2.json",
+    "configs/experiments/20261215-vagrawal-dose10-short-v2.json",
+    "configs/experiments/20261215-vagrawal-dose10-general-v2.json",
+    "configs/experiments/20261215-vagrawal-finish120-short.json",
+    "configs/experiments/20261215-vagrawal-finish120-general.json"
+  ],
+  "smoke_recipe": "configs/experiments/20261215-vagrawal-confirm-smoke-v2.json",
+  "control": "Completed canonical F1 finishing60 pairs and the original selected PT25 package.",
+  "selection": "All final endpoints frozen; mechanistic analysis, no automatic replacement of RL438.",
+  "changes": "Only input hash representation changes in four recovery recipes. Two new children change saved finishing parent60 to120, with fixed20M math RL.",
+  "estimated_gpu_hours": 2.8,
+  "cutoff": "2026-12-16T12:00:00+01:00",
+  "inputs_unchanged": true,
+  "no_new_sft_or_pt_for_finish120": true
+}

@@ -1,0 +1,26 @@
+{
+  "environment.json": {
+    "bytes": 6297,
+    "sha256": "524a3d2d6b1693ce9bc366445a4cba5f1b7928a2eabe7628c7ec6d43805ccc1c"
+  },
+  "events.jsonl": {
+    "bytes": 391,
+    "sha256": "a09c8ec760783ca62784f0df9222a302cfbef3c1d62553d628f0acdd6d614681"
+  },
+  "recipe.json": {
+    "bytes": 3808,
+    "sha256": "49e86bc5034712b2fd816d6426810cfbfc288cf56a03f1520854d9fb12050f2b"
+  },
+  "run.json": {
+    "bytes": 7740,
+    "sha256": "d4db34ac101145214d0f2cee9523ed3eb4098e6500cfc3f6d7d69ff79b8ee331"
+  },
+  "source.tar": {
+    "bytes": 77537280,
+    "sha256": "33e1e4384de6aa09067f6c9a2947e752fd1c227504d40618215efa1e97d3f413"
+  },
+  "source_hashes.json": {
+    "bytes": 794902,
+    "sha256": "c44bf162815f27558009b72736167e03b8313b688853796cdae24c21c71f7c54"
+  }
+}

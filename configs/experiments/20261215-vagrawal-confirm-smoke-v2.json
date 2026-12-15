@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "track": "smoke",
+  "hypothesis": "Run exact recorder input admission for all six study recipes, fresh provided and native RL smoke, FLOP checks and fixed full-package replay at the recovery source.",
+  "control": "Pinned original course smoke and full PT25 rebuild job 5311323",
+  "changes": [
+    "New preflight hashes all actual source artifacts with the unchanged recorder tree-hash convention before any policy stage. No scientific flags or protected files change.",
+    "Check the actual d12 FLOP estimator, provided smoke and native RL smoke, then replay the existing full package with the fixed evaluator. No candidate weight updates in this job."
+  ],
+  "selection_rule": "All smoke stages and the full packaged evaluation pass with the original configuration and within budget.",
+  "inputs": [
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261204-vagrawal-selection-01-smoke-a01/base/raw",
+      "destination": "raw",
+      "sha256": "b48e5df7c92f07e63677d2a26c25106e8421a93c78019313ba4611ca65ee29f3",
+      "producer_run": "20261204-vagrawal-selection-01-smoke-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261204-vagrawal-selection-01-smoke-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/task_data/openai--gsm8k",
+      "destination": "task_data/openai--gsm8k",
+      "sha256": "9f2a0446feab6632f08afafc4bff2d1113832be8681f86017c5bf29f07b35e37",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/task_data/google-research-datasets--mbpp",
+      "destination": "task_data/google-research-datasets--mbpp",
+      "sha256": "788390a8d822d066f2c4e49af1bbc63e9e9cdcd595a254fc5d037a4b26f72f1e",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/task_data/TinyGSM--TinyGSM",
+      "destination": "task_data/TinyGSM--TinyGSM",
+      "sha256": "4c36cb3f4972adbff7b979acd9902b4d9b01053c26f06f836db1d4c3aba7aa9a",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/final-rebuild-01/submission",
+      "destination": "rebuild-package",
+      "sha256": "1ab19832398e6a3ab4e235d6c6d1dbd9793154b39a171821f5df35f541787e09",
+      "producer_run": "amoussi-full-5311323",
+      "uri": "file:///scratch/amoussi/cs433-llm/final-rebuild-01/submission"
+    }
+  ],
+  "stages": [
+    {
+      "name": "check-real-inputs",
+      "module": "scripts.experiments",
+      "distributed": false,
+      "args": [
+        "check-inputs",
+        "--recipe=configs/experiments/20261215-vagrawal-confirm-short-v2.json",
+        "--recipe=configs/experiments/20261215-vagrawal-confirm-general-v2.json",
+        "--recipe=configs/experiments/20261215-vagrawal-dose10-short-v2.json",
+        "--recipe=configs/experiments/20261215-vagrawal-dose10-general-v2.json",
+        "--recipe=configs/experiments/20261215-vagrawal-finish120-short.json",
+        "--recipe=configs/experiments/20261215-vagrawal-finish120-general.json",
+        "--output={run_dir}/metrics/actual_inputs.json"
+      ]
+    },
+    {
+      "name": "flops-small",
+      "module": "scripts.check_flops",
+      "distributed": false,
+      "args": [
+        "--depth=4",
+        "--head-dim=64",
+        "--max-seq-len=256",
+        "--vocab-size=8192"
+      ]
+    },
+    {
+      "name": "flops-baseline",
+      "module": "scripts.check_flops",
+      "distributed": false,
+      "args": [
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "smoke",
+      "module": "scripts.kuma_smoke",
+      "distributed": false,
+      "args": [
+        "--max-source-epochs=2",
+        "--mixture-unit=packed",
+        "--reuse-environment",
+        "--allocation-audit-output={run_dir}/metrics/source_allocation.json"
+      ]
+    },
+    {
+      "name": "native-rl-smoke",
+      "module": "scripts.rl_study",
+      "distributed": false,
+      "args": [
+        "smoke-rl",
+        "--out={run_dir}/metrics/rl_smoke.json"
+      ]
+    },
+    {
+      "name": "verify-rebuild-package",
+      "module": "scripts.evaluate",
+      "distributed": false,
+      "args": [
+        "--submission={base_dir}/rebuild-package",
+        "--output={run_dir}/metrics/rebuild_package.json",
+        "--save-outputs={run_dir}/metrics/rebuild_package_outputs.jsonl"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+{"time": "2026-12-15T18:29:58+00:00", "event": "started"}
+{"time": "2026-12-15T18:30:34+00:00", "event": "failed", "error": "ValueError: Input hash mismatch: /scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1r-a01/base/chatsft_checkpoints/20261210-pretraining-pt15-f1r-a01/model_000768.pt"}
+{"time": "2026-12-15T18:30:34+00:00", "event": "finished", "status": "failed"}

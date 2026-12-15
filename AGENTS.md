@@ -1,5 +1,20 @@
 # Repository instructions for people and coding agents
 
+Latest authorization, 2026-12-15 (report revision): recover the four confirmation
+arms that failed before training and add exactly two saved-finish120 ablations.
+Read `configs/studies/20261215-submission-confirmation-v2.json`. Never edit the
+v1 recipes or failed a01 records. Four v2 recipes fix only single-file tree-hash
+descriptors; a02 uses identical weight bytes and scientific flags. Two additional
+children load the already-trained canonical F1 short/general finishing120 models,
+evaluate them, then run fixed native20M math/0 code RL. No new PT or SFT updates
+in those two children. This compares finishing duration and schedule progress,
+not data quality alone. All six must pass real-input `check-inputs`, expanded
+plans, fresh provided/RL smoke and native FLOP gates. Preserve online W&B,
+cs-433/l40s/academic, immutable clones, sealed exports and the selected RL438
+package. No other sweep or release of held contract jobs. Failures are evidence;
+pending jobs are not results. Report title/prose may change but retain AI-use
+disclosure and all uncertainty and comparison limitations.
+
 Report collaboration, 2026-12-15: private report-only GitHub repository
 `https://github.com/vikhyatt/cs433-llm-report`, branch `main`, is prepared for
 Overleaf import; the service-side project connection is still pending. Read
