@@ -1,5 +1,7 @@
 # Shared experiment summary and comparison controls
 
+**16 December submission follow-up:** The original four a01 children failed before their first stage because raw file hashes were supplied instead of recorder tree hashes; evidence is retained. Corrected inputs passed against15 real sources and fresh smoke5343904 passed all six stages. Six bounded children5343905–10 are pending QOSGrpGRES, with zero runtime: second-SFT-parent confirmation,10M native math-RL dose, and saved finishing120 versus60. No new quality result or selected-checkpoint change. The report now includes matched-source likelihood diagnostics and three trace-checked failure illustrations. [Study](studies/submission_confirmation_20261215.md), [plan](final_handoff/PLAN.md).
+
 **Submission synthesis (14 December):** [Report and reproducible handoff](final_handoff/README.md). Archived colleague branches and matched parent evidence are indexed there. The PT25 exploratory validation scores and the separately trained package score have separate checkpoint identities.
 
 **Late live loss update,4750:** [curves/table/limits](analysis/20261208-codecap-losses-late.md).

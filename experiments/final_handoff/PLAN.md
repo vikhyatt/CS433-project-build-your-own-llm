@@ -1,23 +1,23 @@
 # CS433 submission plan
 
-## Current status, 15 December
+## Current status, 16 December
 
 | Workstream | Status | Evidence or remaining action |
 |---|---|---|
 | Team result and source integration | Complete | Original source revisions retained, source-linked outcome table, exact matched parent UIDs |
 | Diagnostic analysis and ablations | Complete | Both canonical-split studies completed; paired estimates checked against indexed raw outputs |
-| Additional mechanism confirmation | Queued, no results yet | Smoke 5342141 passed; F1r matched pair 5342142/43 and F1 dose10M pair 5342144/45 await GPU priority |
+| Additional mechanism confirmation | Corrected and queued; no results yet | Original four failed at input admission. Fresh smoke 5343904 passed; six children 5343905–10 wait on QOSGrpGRES |
 | Final selected checkpoint | Staged and evaluated | RL438 package51.401949%; default638 evaluation, within81.189230%B |
 | Independent fresh rebuild | Complete | RL44149.766811%, same recipe, fingerprints and stage budgets reconciled |
 | Code and artifact checks | Complete for the one-GPU recipe | Provided smoke, RL smoke, actual architecture FLOP tests,12 source fingerprints, tokenizer/weights hashes and protected-file equality |
-| Report and plots | Revised and checked | Four-page main text, restrained vector figures, completed new results,97 endpoints, ethics/AI appendix and clean compile |
-| Overleaf collaboration | Private report repository and ZIP ready | Import `vikhyatt/cs433-llm-report` as a new project; service-side import/sharing still needs owner action |
+| Report and plots | Substantially rewritten | Broader title, four-page main text with more explanation, six figures, matched loss analysis, three trace-checked examples and97 endpoints |
+| Overleaf collaboration | Private report repository and ZIP ready | Use `vikhyatt/cs433-llm-report`; synchronization is manual and the live Overleaf project URL has not been supplied |
 | One-GPU runner acceptance | Open, course clarification needed | Written `NPROC` requirement versus verified single-GPU packed loader. Proposed loader commit was rejected by automatic review and reverted |
 | Grader access and delivery route | Open | GitHub repository is PRIVATE; establish grader permissions or approved visibility. Package tar is verified in backed-up home; course upload destination still needed |
 | Final team review and attribution | Open | Authors review claims, official emails, mentor-field instructions, citations and AI-use description |
 | Final tagged commit and portal submission | Pending preceding items | Preserve checked candidate, tag the reviewed source, submit early and verify the saved portal entry |
 
-The completed matched short/general results do not change the selected PT25 recipe. They test its mechanism on a corrected canonical split. They support an SFT-stage effect while leaving the post-RL filter advantage unresolved. On15 December the user requested further ablations: exactly four bounded children now test cross-SFT-parent confirmation and a10M native math-RL dose. The [frozen study](../studies/submission_confirmation_20261215.md) and [launch receipt](kuma_launch.json) fix their settings before outcomes. No additional sweep is planned.
+The completed matched short/general results do not change the selected PT25 recipe. They test its mechanism on a corrected canonical split. They support an SFT-stage effect while leaving the post-RL filter advantage unresolved. On15 December the user requested further ablations: six bounded children now test cross-SFT-parent confirmation, a10M native math-RL dose, and finishing120 versus60 on the saved trajectories. The [frozen study](../studies/submission_confirmation_20261215.md) and [launch receipt](kuma_launch.json) fix their settings before outcomes. No additional sweep is planned.
 
 
 Deadline **Thursday, 17 December 2026 at 16:00 Europe/Zurich**. Deliver an accessible, tagged team repository, a checked model package, and the LaTeX report. Aim to have a complete first version by the evening of 15 December. Reserve 16 December for verification, any staff response, and corrections.
@@ -101,3 +101,8 @@ Before finalizing, reconcile every value with an indexed record, check the plots
 - **15 December, reproducibility completion:** Expanded root `requirements.txt` to export runtime and report/development dependencies from the unchanged lockfile, including Matplotlib. No environment was installed or switched. Replayed all five vector figures with the recorded local analysis versions; outputs match byte for byte. Full standalone ZIP text matches the canonical nine-page PDF. The exact later-refinement adoption rule was checked: best two-parent mean51.7347% is below52.2%, explaining why the52.1722% individual run was not promoted.
 
 - **15 December, local model handoff complete:** Downloaded the793,405,440-byte selected package to `output/submission/pt25-f1-rl438-submission.tar` (Git-ignored). Whole archive SHA256 and all eight internal file hashes match the evaluated original. [Local verification receipt](package_local_receipt.json). The partial filename was promoted only after the full checksum passed. Home original remains intact.
+
+- **15 December, report rewrite and further ablations:** The user requested a broader, less compressed paper and additional tests. The four confirmation jobs had all failed before any stage because raw file SHA256 values were supplied where recorder tree hashes were required. Preserved their a01 records, corrected only that representation in v2 recipes, and added actual source admission with two regression cases (15 recorder tests pass). Six recipes passed against15 real sources before submission. New jobs5343905–10 wait behind smoke5343904; that fresh smoke has now passed. The two added children reuse saved finishing120 models, testing whether the short-example advantage is early adaptation rather than a persistent final-policy advantage. All six remain mechanistic tests; selected RL438 is unchanged.
+- **15 December, analysis added to the paper:** New title “Training a Small Language Model for Math and Code.” Expanded the logic from coverage to matched source loss to task failures and post-training. Incorporated completed likelihood probes (loss improves on all six sources; extra code exposure lowers CodeParrot BPB by13.5% without demonstrated MBPP gains), problem turnover and conditional uncertainty. Added three lexically selected, hash-checked failure illustrations. Main text stays four pages; six figures include a new learning-signals plot. Required AI disclosure remains. Report mirror fetched with no coauthor edits at4488706; recheck immediately before publishing.
+
+- **16 December, final layout and queue check:** All12 PDF pages rendered and inspected, with four main pages and no LaTeX warnings. Fresh smoke5343904 completed0:0 in7m06s, all six stages passed. Children5343905–10 are pending QOSGrpGRES with zero runtime, not failed. No new policy result is included in the paper. The report mirror remains at4488706 before this publication; no coauthor edits were present on fetch.

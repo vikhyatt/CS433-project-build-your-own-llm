@@ -92,7 +92,7 @@
       "attempt": "20261215-vagrawal-confirm-short-a01",
       "checkout": "/home/vagrawal/cs433-llm/checkouts/submission-20261215-confirm-confirm-short",
       "commit": "f3df4ff0b2ae9338d08a7155c3eb9a4db7016480",
-      "outcome": "Pending priority; successful smoke dependency cleared. No quality result yet."
+      "outcome": "FAILED 1:0 before any stage: raw content SHA256 supplied instead of recorder single-file tree hash; no policy updates or quality result. Evidence retained."
     },
     "confirm-general": {
       "job_id": 5342143,
@@ -101,7 +101,7 @@
       "attempt": "20261215-vagrawal-confirm-general-a01",
       "checkout": "/home/vagrawal/cs433-llm/checkouts/submission-20261215-confirm-confirm-general",
       "commit": "f3df4ff0b2ae9338d08a7155c3eb9a4db7016480",
-      "outcome": "Pending priority; successful smoke dependency cleared. No quality result yet."
+      "outcome": "FAILED 1:0 before any stage: raw content SHA256 supplied instead of recorder single-file tree hash; no policy updates or quality result. Evidence retained."
     },
     "dose10-short": {
       "job_id": 5342144,
@@ -110,7 +110,7 @@
       "attempt": "20261215-vagrawal-dose10-short-a01",
       "checkout": "/home/vagrawal/cs433-llm/checkouts/submission-20261215-confirm-dose10-short",
       "commit": "f3df4ff0b2ae9338d08a7155c3eb9a4db7016480",
-      "outcome": "Pending priority; successful smoke dependency cleared. No quality result yet."
+      "outcome": "FAILED 1:0 before any stage: raw content SHA256 supplied instead of recorder single-file tree hash; no policy updates or quality result. Evidence retained."
     },
     "dose10-general": {
       "job_id": 5342145,
@@ -119,7 +119,100 @@
       "attempt": "20261215-vagrawal-dose10-general-a01",
       "checkout": "/home/vagrawal/cs433-llm/checkouts/submission-20261215-confirm-dose10-general",
       "commit": "f3df4ff0b2ae9338d08a7155c3eb9a4db7016480",
-      "outcome": "Pending priority; successful smoke dependency cleared. No quality result yet."
+      "outcome": "FAILED 1:0 before any stage: raw content SHA256 supplied instead of recorder single-file tree hash; no policy updates or quality result. Evidence retained."
     }
+  },
+  "confirmation_v2_20261215": {
+    "confirm-smoke": {
+      "job_id": 5343904,
+      "attempt": "20261215-vagrawal-confirm-smoke-a02",
+      "recipe": "configs/experiments/20261215-vagrawal-confirm-smoke-v2.json",
+      "commit": "30efb14",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/submission-20261215-v2-confirm-smoke",
+      "dependency_job_id": null,
+      "outcome": "COMPLETED 0:0; all six stages passed, including all actual source input hashes; sealed export reconciled."
+    },
+    "confirm-short": {
+      "job_id": 5343905,
+      "attempt": "20261215-vagrawal-confirm-short-a02",
+      "recipe": "configs/experiments/20261215-vagrawal-confirm-short-v2.json",
+      "commit": "30efb14",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/submission-20261215-v2-confirm-short",
+      "dependency_job_id": 5343904,
+      "outcome": "Pending priority after fresh smoke passed; no quality result yet."
+    },
+    "confirm-general": {
+      "job_id": 5343906,
+      "attempt": "20261215-vagrawal-confirm-general-a02",
+      "recipe": "configs/experiments/20261215-vagrawal-confirm-general-v2.json",
+      "commit": "30efb14",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/submission-20261215-v2-confirm-general",
+      "dependency_job_id": 5343904,
+      "outcome": "Pending priority after fresh smoke passed; no quality result yet."
+    },
+    "dose10-short": {
+      "job_id": 5343907,
+      "attempt": "20261215-vagrawal-dose10-short-a02",
+      "recipe": "configs/experiments/20261215-vagrawal-dose10-short-v2.json",
+      "commit": "30efb14",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/submission-20261215-v2-dose10-short",
+      "dependency_job_id": 5343904,
+      "outcome": "Pending priority after fresh smoke passed; no quality result yet."
+    },
+    "dose10-general": {
+      "job_id": 5343908,
+      "attempt": "20261215-vagrawal-dose10-general-a02",
+      "recipe": "configs/experiments/20261215-vagrawal-dose10-general-v2.json",
+      "commit": "30efb14",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/submission-20261215-v2-dose10-general",
+      "dependency_job_id": 5343904,
+      "outcome": "Pending priority after fresh smoke passed; no quality result yet."
+    },
+    "finish120-short": {
+      "job_id": 5343909,
+      "attempt": "20261215-vagrawal-finish120-short-a01",
+      "recipe": "configs/experiments/20261215-vagrawal-finish120-short.json",
+      "commit": "30efb14",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/submission-20261215-v2-finish120-short",
+      "dependency_job_id": 5343904,
+      "outcome": "Pending priority after fresh smoke passed; no quality result yet."
+    },
+    "finish120-general": {
+      "job_id": 5343910,
+      "attempt": "20261215-vagrawal-finish120-general-a01",
+      "recipe": "configs/experiments/20261215-vagrawal-finish120-general.json",
+      "commit": "30efb14",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/submission-20261215-v2-finish120-general",
+      "dependency_job_id": 5343904,
+      "outcome": "Pending priority after fresh smoke passed; no quality result yet."
+    }
+  },
+  "confirmation_v2_real_input_check": {
+    "recipes": 6,
+    "unique_sources": 15,
+    "passed": true,
+    "receipt": "/home/vagrawal/cs433-llm/launches/20261215-v2-real-inputs.json"
+  },
+  "status_check_20261216": {
+    "smoke": {
+      "job_id": 5343904,
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:07:06"
+    },
+    "children": {
+      "job_ids": [
+        5343905,
+        5343906,
+        5343907,
+        5343908,
+        5343909,
+        5343910
+      ],
+      "state": "PENDING",
+      "reason": "QOSGrpGRES",
+      "runtime": "00:00:00"
+    },
+    "quality_results": "None from this cohort."
   }
 }

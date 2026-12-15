@@ -6,6 +6,7 @@
   "experiments/report/parent_results.json": "e0153e209313b1eb0c016e98f54408b807679d1aecbf89d74f7d3d0f02b32db5",
   "experiments/records/20261203-vagrawal-coverage768-01-sft-a01/metrics/final_protocol_audit.json": "4457ec43f6f122ed0a9eed8c805c714f7020fe2410f8812ac02de2af7181d7dc",
   "experiments/records/20261203-vagrawal-sftlong-01-sft-a01/metrics/final_protocol_audit.json": "0f6948851df34e4aededce8a37f09cda6d2c01e16e7821a2702e5360f8449d1f",
+  "experiments/records/20261205-vagrawal-likelihood-02-diagnostic-a01/metrics/matched_likelihood.json": "f9e515a7b2c5a1e35f624caca0a8a7ab9069a702c416eddc8c5d2c14d7e5e715",
   "experiments/analysis/20261210-budget95-results.json": "c2c5350b51e14612ae1ee4d249cf0d352bdcdc624f7be312b26f21457574c567",
   "experiments/final_handoff/paired_comparisons.json": "41d125146a09271209ef217b148ddb2d33812e3b8e3241cac333f1c0a9240218",
   "experiments/final_handoff/matched_gsm_results.json": "f385f496a4df74e36b42f5c6168fc9f4aed88c7ca22ba451f6a1cf07efcb4f18",

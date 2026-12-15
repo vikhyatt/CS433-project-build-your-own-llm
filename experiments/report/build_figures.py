@@ -89,6 +89,30 @@ for i,(audit,color,label) in enumerate([(a,COLORS[0],'768 updates'),(b,COLORS[2]
 ax[1].set(yticks=y,yticklabels=['TinyGSM','MetaMathQA','Magicoder','SmolTalk'],xlim=(0,105),xlabel='Distinct training rows consumed (% of pool)',title='(b) Distinct rows consumed from each source')
 ax[1].legend(loc='upper center',bbox_to_anchor=(.5,-.25),ncol=2);save(fig,'coverage')
 
+# Keep source-level likelihood probes distinct from autonomous task accuracy.
+likelihood=read('experiments/records/20261205-vagrawal-likelihood-02-diagnostic-a01/metrics/matched_likelihood.json')['models']
+fig,ax=plt.subplots(1,2,figsize=(7,2.5),layout='constrained')
+for i,m in enumerate([old,control,long]):
+    score=100*m['summary']['final_score']
+    ax[0].bar(i,score,color=['#b3bdc5',COLORS[0],COLORS[2]][i],width=.62)
+    ax[0].text(i,score+.6,f'{score:.2f}',ha='center')
+ax[0].set(xticks=range(3),xticklabels=labels,ylabel='Validation macro score (%)',
+          ylim=(0,39),title='(a) Coverage and additional SFT')
+source_names=['gsm8k_full','mbpp_full','tinygsm_full','metamathqa_full','magicoder_full','smoltalk_full']
+reductions=[]
+for name in source_names:
+    before=likelihood['control768']['sft_sources'][name]['heldout']
+    after=likelihood['long1109']['sft_sources'][name]['heldout']
+    assert before['batch_sha256']==after['batch_sha256']
+    reductions.append(100*(1-after['nll_nats_per_target']/before['nll_nats_per_target']))
+ax[1].bar(range(6),reductions,color=COLORS[0],width=.65)
+for i,value in enumerate(reductions):ax[1].text(i,value+.2,f'{value:.1f}',ha='center',fontsize=7)
+ax[1].set(xticks=range(6),xticklabels=['GSM8K','MBPP','TinyGSM','MetaMath','Magicoder','SmolTalk'],
+          ylim=(0,11),ylabel='Held-out assistant NLL reduction (%)',
+          title='(b) Loss change from 768 to 1109 updates')
+ax[1].tick_params(axis='x',labelrotation=30)
+save(fig,'learning_signals')
+
 fig,ax=plt.subplots(1,2,figsize=(7,2.9),layout='constrained')
 budget=read('experiments/analysis/20261210-budget95-results.json')['models']
 for name,m in budget.items():

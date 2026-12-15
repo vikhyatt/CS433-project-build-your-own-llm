@@ -1,0 +1,52 @@
+{
+  "recipes": [
+    {
+      "recipe": "configs/experiments/20261215-vagrawal-confirm-short-v2.json",
+      "inputs": 7,
+      "all_input_tree_hashes_match": true
+    },
+    {
+      "recipe": "configs/experiments/20261215-vagrawal-confirm-general-v2.json",
+      "inputs": 7,
+      "all_input_tree_hashes_match": true
+    },
+    {
+      "recipe": "configs/experiments/20261215-vagrawal-dose10-short-v2.json",
+      "inputs": 4,
+      "all_input_tree_hashes_match": true
+    },
+    {
+      "recipe": "configs/experiments/20261215-vagrawal-dose10-general-v2.json",
+      "inputs": 4,
+      "all_input_tree_hashes_match": true
+    },
+    {
+      "recipe": "configs/experiments/20261215-vagrawal-finish120-short.json",
+      "inputs": 4,
+      "all_input_tree_hashes_match": true
+    },
+    {
+      "recipe": "configs/experiments/20261215-vagrawal-finish120-general.json",
+      "inputs": 4,
+      "all_input_tree_hashes_match": true
+    }
+  ],
+  "unique_sources": 15,
+  "hashes": {
+    "/scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1r-a01/base/chatsft_checkpoints/20261210-pretraining-pt15-f1r-a01/model_000768.pt": "46fd01ec9594de7a29907be5e37be313fb23694e8e55ee6201aac2d30c0feae9",
+    "/scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1r-a01/base/chatsft_checkpoints/20261210-pretraining-pt15-f1r-a01/meta_000768.json": "1b563ce3c58b9304589e4858d7dff58eb2c464fdc44939710c717f559b0a97de",
+    "/scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1-a01/base/data/sft/gsm8k_full": "2ea86829e16736e2953946b0dc5fefd851ec52d9df156007b4d836e97f277cbc",
+    "/scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1-a01/base/data/sft/mbpp_full": "fadef236cf6c98e68fdcf53a1e4ca5a8e0fd945477b6d132594355c2d582cb1b",
+    "/scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1-a01/base/data/sft/tinygsm_full": "865f0d5cdd3eb60634055626dff6f3a52bef27fbd4aef2f0c28053e1cfc51695",
+    "/scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1-a01/base/data/rl/gsm8k": "8cf6a2ea8b1653c7691fac9d3d2c2af2f813791cd486157607eb2602407a87eb",
+    "/scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1-a01/base/tokenizer": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+    "/scratch/vagrawal/cs433-llm/archives/20261214-vagrawal-gsm-short-a02/base/chatsft_checkpoints/20261214-vagrawal-gsm-short-a02-short/model_000060.pt": "13a7bac17eb5c2739257760fe5cb8bcaf64f2b104f6956ba1e83aa78d06d6a3b",
+    "/scratch/vagrawal/cs433-llm/archives/20261214-vagrawal-gsm-short-a02/base/chatsft_checkpoints/20261214-vagrawal-gsm-short-a02-short/meta_000060.json": "cb0ada954ea32a644ecb2ff2a69f420c1cd3a65f596f096f75e9b745d4347ee3",
+    "/scratch/vagrawal/cs433-llm/archives/20261214-vagrawal-gsm-general-a02/base/chatsft_checkpoints/20261214-vagrawal-gsm-general-a02-short/model_000060.pt": "97e54b5cc4c2201b4af6adeaa7281d1eaa2f0e42f733895d7b8373316ba4cc40",
+    "/scratch/vagrawal/cs433-llm/archives/20261214-vagrawal-gsm-general-a02/base/chatsft_checkpoints/20261214-vagrawal-gsm-general-a02-short/meta_000060.json": "ac26a16710fa0ca7694b04203c2fe6269a29aeca07cd1e47e243daa59274f885",
+    "/scratch/vagrawal/cs433-llm/archives/20261214-vagrawal-gsm-short-a02/base/chatsft_checkpoints/20261214-vagrawal-gsm-short-a02-short/model_000120.pt": "e191ab19367334fd4e6a9623421afb345c5cccd8a010bdd613021535eed19539",
+    "/scratch/vagrawal/cs433-llm/archives/20261214-vagrawal-gsm-short-a02/base/chatsft_checkpoints/20261214-vagrawal-gsm-short-a02-short/meta_000120.json": "0554610f4ec0f28bc3315325521e92884c3d853220f189da695cfb3340f29a55",
+    "/scratch/vagrawal/cs433-llm/archives/20261214-vagrawal-gsm-general-a02/base/chatsft_checkpoints/20261214-vagrawal-gsm-general-a02-short/model_000120.pt": "6c0b917f5bdc4e0456ca0195c615c4df037ccb1cb6d488ca91ba71b00416e1f7",
+    "/scratch/vagrawal/cs433-llm/archives/20261214-vagrawal-gsm-general-a02/base/chatsft_checkpoints/20261214-vagrawal-gsm-general-a02-short/meta_000120.json": "2e1d59ab1b561e5c4869c79613ef22efb8dc5b30e9fb6ac2b0332932260ed5e0"
+  }
+}

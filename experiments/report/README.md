@@ -2,7 +2,7 @@
 
 `main.tex` is the current four-page main report in the course IEEE class. References and appendices follow. The appendix includes training-source EDA, exact settings, compute recovery limits, 97 recorded full-evaluation endpoints, ethics and AI-use disclosure.
 
-Rebuild all five figures and the endpoint tables from the repository root with:
+Rebuild all six figures and the endpoint tables from the repository root with:
 
 ```bash
 python3 experiments/report/build_figures.py
@@ -33,12 +33,27 @@ Interpretation limits are part of the paper. The coverage correction also change
 The figures use embedded Times-compatible STIX fonts, a restrained palette, fixed line weights and neutral panel titles. All are exported as vector PDFs and 300 dpi previews. No data are smoothed or moved. The plotted gray cohort is restricted to the five approximately 95%-budget experiments. Completed canonical-split results and package evaluation are included in this revision.
 
 For collaborative editing, see [the Overleaf workflow](OVERLEAF.md). Run
-`python3 -m scripts.report_project` to export only the ten compile inputs and a
+`python3 -m scripts.report_project` to export only the eleven compile inputs and a
 source-hash manifest to `output/overleaf/cs433-report.zip`. The ZIP is a snapshot;
 an authenticated project connection is required for ongoing synchronization.
 
-The 15 December local figure replay used Python 3.11.4, NumPy 1.26.4 and
-Matplotlib 3.10.8 and reproduced all five vector PDFs byte for byte. Exact replay
+The initial 15 December local figure replay used Python 3.11.4, NumPy 1.26.4 and
+Matplotlib 3.10.8 and reproduced the original five vector PDFs byte for byte. Exact replay
 versions are recorded in `quality_checks.json`; `uv.lock` separately pins the
 portable development dependency resolution. The compile-ready report includes
 these figure PDFs, so Overleaf does not need Python or Matplotlib.
+
+The later revision uses the title **Training a Small Language Model for Math and
+Code**, expands the argument and adds the sixth `learning_signals` figure from
+the completed matched-source likelihood probes. Three figures support the main
+four pages; source coverage and detailed failure counts remain in the appendix.
+The report distinguishes improving token likelihood from solving a whole task,
+discusses the joint changes in each comparison, and includes three original
+failure examples. Reproduce their post-hoc selection from the indexed diagnostic
+archive with `python3 -m experiments.final_handoff.select_error_examples
+<archive-root> --output /tmp/examples.json`. No examples are used for training.
+
+Four new confirmation jobs failed before training because their file-input pins
+used raw SHA256 values. Corrected descriptors and actual-input checks gate fresh
+attempts. Two additional saved-finishing120 children test duration and schedule
+progress. No pending or failed run is included as a performance result.

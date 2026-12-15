@@ -1,0 +1,43 @@
+{
+  "checkpoint": "PT25 F1 RL438",
+  "source_record": "experiments/records/20261213-vagrawal-pt25-01-diagnostic-a01",
+  "selection": "Lexicographically first failures meeting each descriptive rule; selected after evaluation.",
+  "scope": "Illustrations only, not prevalence estimates, new evaluations or training data.",
+  "examples": [
+    {
+      "selection": "first_wrong_arithmetic_with_call",
+      "id": "arithmetic/1dc-132",
+      "question": "What is (8 + 8) * 5?",
+      "reference_answer": "80",
+      "visible_tests": null,
+      "raw_generation": "First perform the multiplication: 8 * 5 = <|python_start|>8*5<|python_end|><|output_start|>40<|output_end|>40.\nThen multiply the result by 5: 40 * 5 = <|python_start|>40*5<|python_end|><|output_start|>200<|output_end|>200.\n#### 200",
+      "scored_output": "#### 200",
+      "extracted": "200",
+      "correct": false
+    },
+    {
+      "selection": "first_wrong_arithmetic_with_matching_tool_result",
+      "id": "arithmetic/1dc-1483",
+      "question": "What is (2 - 5) * 7?",
+      "reference_answer": "-21",
+      "visible_tests": null,
+      "raw_generation": "First perform the subtraction inside the parentheses: 2 - 5 equals -3.\nThen multiply -3 by 7: -3 * 7 equals -<|python_start|>-3*7<|python_end|><|output_start|>-21<|output_end|>-21.\nFinally, add the result to the multiplication operation: -21 + 5 equals -16.\n#### 16",
+      "scored_output": "#### 16",
+      "extracted": "16",
+      "correct": false
+    },
+    {
+      "selection": "first_parseable_wrong_mbpp_with_return_str",
+      "id": "mbpp_easy/116",
+      "question": "Write a function to convert a given tuple of positive integers into a single integer.\nYour code should pass this test:\nassert tuple_to_int((1,2,3))==123",
+      "reference_answer": null,
+      "visible_tests": [
+        "assert tuple_to_int((1,2,3))==123"
+      ],
+      "raw_generation": "```python\ndef tuple_to_int(test_tup):\n  res = int(''.join(str(ele) for ele in test_tup))\n  return (str(res)) \n```",
+      "scored_output": "def tuple_to_int(test_tup):\n  res = int(''.join(str(ele) for ele in test_tup))\n  return (str(res)) ",
+      "extracted": "def tuple_to_int(test_tup):\n  res = int(''.join(str(ele) for ele in test_tup))\n  return (str(res)) ",
+      "correct": false
+    }
+  ]
+}

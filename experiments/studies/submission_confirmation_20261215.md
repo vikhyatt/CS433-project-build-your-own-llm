@@ -38,7 +38,7 @@ FLOP checks and default full-package replay. No further retries without diagnosi
 The prior progress entries below remain chronological evidence.
 
 User authorization: improve the report and submission and run additional ablations.
-This study has four children and no new pretraining. The selected RL438 package
+The original v1 study had four children and no new pretraining; revision2 above adds the two saved finishing120 children. The selected RL438 package
 remains unchanged. Results support interpretation rather than retrospective
 candidate promotion. Independent scientific review remains required.
 
@@ -123,3 +123,5 @@ Europe/Zurich**; preserve later results separately without delaying submission.
 - Smoke5342141 passed all stages and the sealed export was reconciled. The four
   children are now pending priority, with no training-quality outcomes yet.
   [Compact smoke review](../records/20261215-vagrawal-confirm-smoke-a01/review.md).
+
+- **Revision2 execution:** Source30efb14; fresh smoke5343904 passed all six stages in7m06s, including actual-input admission for6 recipes/15 sources. Confirm-short/general5343905/06, dose10-short/general5343907/08 and finish120-short/general5343909/10 have cleared afterok dependencies. On16 December all six are PENDING/QOSGrpGRES with zero runtime. Immutable paths and attempts are in `experiments/final_handoff/kuma_launch.json`. No new quality result or automatic promotion.

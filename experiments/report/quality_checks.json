@@ -1,21 +1,24 @@
 {
-  "checked_on": "2026-12-15",
-  "pdf_sha256": "8c5fdea4afc84593f4fd04b33378b3e402c134b20471538f6486ae83a66a6582",
-  "total_pages": 9,
+  "checked_on": "2026-12-16",
+  "pdf_sha256": "905b29590abad10ed40945a19860e8137b094dfcab8db6bcd4a0290bdbb86887",
+  "total_pages": 12,
   "main_pages": 4,
   "references_page": 5,
   "appendix_pages": [
     6,
     7,
     8,
-    9
+    9,
+    10,
+    11,
+    12
   ],
-  "figures": 5,
+  "figures": 6,
   "complete_source_linked_endpoints": 97,
   "ethics_words": 275,
   "metric_checks": "official subset sizes, macro aggregation, ledger stage sums, all 97 table counts and score calculations, original parent metric payloads",
-  "source_checks": "all 18 plotted evidence SHA256 values rechecked; matched output and tool audit reproduced against original artifact indices",
-  "latex": "zero warnings and no overflow; all nine final rendered pages visually inspected",
+  "source_checks": "All19 plotted evidence SHA256 values checked; matched held-out batch hashes match across compared weights; three qualitative cases reproduced from indexed raw traces.",
+  "latex": "Zero warnings or overflow. All12 rendered pages inspected; main text occupies pages1-4, references page5, appendices pages6-12.",
   "completed_jobs": {
     "matched_short": 5332329,
     "matched_general": 5332330,
@@ -32,14 +35,16 @@
   "references": 13,
   "model_count_verification": "Exact meta-device module instantiation checked 110100936 matmul parameters, 286261730 total parameters, and 773851824 FLOPs per position; source hash in model_accounting.json. No training/inference.",
   "new_ablation_jobs": {
-    "smoke": 5342141,
-    "f1r_short": 5342142,
-    "f1r_general": 5342143,
-    "f1_short_rl10M": 5342144,
-    "f1_general_rl10M": 5342145
+    "smoke": 5343904,
+    "f1r_short": 5343905,
+    "f1r_general": 5343906,
+    "f1_short_rl10M": 5343907,
+    "f1_general_rl10M": 5343908,
+    "f1_short_finish120_rl20M": 5343909,
+    "f1_general_finish120_rl20M": 5343910
   },
-  "new_ablation_status": "Fresh smoke passed and sealed; all four children cleared their dependency and await GPU priority.",
-  "overleaf": "Report-only ZIP exported and successfully compiled standalone locally; service-side connection/compilation pending URL and authentication.",
+  "new_ablation_status": "Fresh a02 smoke passed all6 stages including actual-input checks for6 recipes/15 sources. All six children PENDING/QOSGrpGRES at the16 December status check; zero runtime and no quality results.",
+  "overleaf": "Revised11-input ZIP publication and standalone verification pending final source commit; live project URL has not been supplied.",
   "protected_file_reference": "a5c7c4a7b1d650e1f2e990788f28ffd1d75088e0",
   "protected_file_check": "All listed protected files match the official upstream release a5c7c4a, which includes the official streaming update; the earlier first release706f357 predates that upstream update.",
   "later_refinement_selection_check": "Original PT26/PT28 recipe adoption mean threshold52.2; best observed two-parent mean51.73472658, below threshold. Individual max52.17222658 retained.",
@@ -48,5 +53,13 @@
     "numpy": "1.26.4",
     "matplotlib": "3.10.8",
     "result": "All five vector PDFs reproduced byte for byte from committed evidence. Locked dev environment is separately documented; renderer upgrades can change layout."
-  }
+  },
+  "report_revision": "New broader title, expanded interpretation, whole-stage versus selection comparisons distinguished, matched loss probes and illustrative failures.",
+  "failed_attempts": "Four a01 jobs failed before their first stage: raw content hashes used instead of recorder tree hashes. All failure records retained; no quality result.",
+  "input_gate_tests": "15 recorder tests passed, including regression cases for raw versus tree-hash descriptors.",
+  "qualitative_case_ids": [
+    "arithmetic/1dc-132",
+    "arithmetic/1dc-1483",
+    "mbpp_easy/116"
+  ]
 }

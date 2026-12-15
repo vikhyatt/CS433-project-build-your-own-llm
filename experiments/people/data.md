@@ -1,5 +1,7 @@
 # Data contributor summary
 
+**16 December submission follow-up:** The original four a01 children failed before their first stage because raw file hashes were supplied instead of recorder tree hashes; evidence is retained. Corrected inputs passed against15 real sources and fresh smoke5343904 passed all six stages. Six bounded children5343905–10 are pending QOSGrpGRES, with zero runtime: second-SFT-parent confirmation,10M native math-RL dose, and saved finishing120 versus60. No new quality result or selected-checkpoint change. The report now includes matched-source likelihood diagnostics and three trace-checked failure illustrations. [Study](../studies/submission_confirmation_20261215.md), [plan](../final_handoff/PLAN.md).
+
 15 December: Four bounded submission-mechanism ablations queued behind fresh smoke5342141: F1r matched short/general5342142/43 and F1 native10M math-RL dose5342144/45. No results yet; selected RL438 package unchanged. [Study](../studies/submission_confirmation_20261215.md).
 
 **15 December submission integration:** Completed the canonical-split/length-matched GSM finishing ablation. Short46.0763% versus general40.4163% beforeRL;48.9368% versus47.0065% afterRL. Both on exact original F1 SFT768 parent. The final RL438 package independently reproduces51.4019%. Report now includes the completed study and refined figures. [Plan](../final_handoff/PLAN.md).
