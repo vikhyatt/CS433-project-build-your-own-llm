@@ -71,3 +71,18 @@ Europe/Zurich**; preserve later results separately without delaying submission.
   SHA256 on Kuma. Scratch has121TiB shared free at preparation; this is not a
   personal quota guarantee. Source and scientific settings remain unchanged.
 - Launch receipts and completed evidence will be linked from the submission plan.
+- Submitted at source `f3df4ff0b2ae9338d08a7155c3eb9a4db7016480`:
+  smoke5342141, confirm-short5342142, confirm-general5342143,
+  dose10-short5342144 and dose10-general5342145. Smoke is pending priority;
+  children are pending `afterok:5342141`. No policy update or outcome yet.
+- The existing `runs/kuma/train.sbatch` is the entrypoint for all five jobs.
+  Set the committed recipe path in `RECIPE` and a fresh unique `ATTEMPT_ID`;
+  submit from that attempt's immutable checkout with
+  `sbatch --account=cs-433 --partition=l40s --qos=academic --signal=B:USR1@120 --export=ALL runs/kuma/train.sbatch`.
+  Children additionally require `--dependency=afterok:<successful-smoke-job>`
+  and `--kill-on-invalid-dep=yes`. Walltime is45min for smoke,2h for confirmation
+  and1h for dose10. Expanded plans are retained in the home `launches` directory.
+
+- Smoke5342141 passed all stages and the sealed export was reconciled. The four
+  children are now pending priority, with no training-quality outcomes yet.
+  [Compact smoke review](../records/20261215-vagrawal-confirm-smoke-a01/review.md).

@@ -1,5 +1,7 @@
 # Shared experiment index
 
+15 December: Four bounded submission-mechanism ablations queued behind fresh smoke5342141: F1r matched short/general5342142/43 and F1 native10M math-RL dose5342144/45. No results yet; selected RL438 package unchanged. [Study](studies/submission_confirmation_20261215.md).
+
 **15 December submission status:** All three final jobs completed. Matched short/general score48.9368%/47.0065% afterRL, with a larger SFT-stage difference. The packaged51.4019% checkpoint is independently confirmed. [Current plan](final_handoff/PLAN.md), [matched analysis](final_handoff/matched_gsm_results.json).
 
 **Submission preparation, 14 December:** [Plan and progress](final_handoff/PLAN.md) and [submission handoff](final_handoff/README.md). Jobs 5332328–5332330 cover the fresh package replay and matched GSM8K finishing comparison. Initial smoke 5331793 failed the unavailable quota query before recorder staging; retries verified actual home metadata space. [Receipts](final_handoff/kuma_launch.json).

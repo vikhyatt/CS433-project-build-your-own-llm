@@ -23,3 +23,8 @@ The profile contains character lengths and calculator-call counts, with no probl
 Interpretation limits are part of the paper. The coverage correction also changes realized mixture shares. The historical short/general finishing contrast changes sample weights and lengths. The fixed-checkpoint bootstrap omits training variance and adaptive-selection bias. The two selected F1 supervised realizations share a pretrained model. The fresh rebuilt package has its own score. The canonical-split matched study is complete. Its after-RL interval spans zero and its pre-RL interval is positive. Both are conditional on one realization per arm.
 
 The figures use embedded Times-compatible STIX fonts, a restrained palette, fixed line weights and neutral panel titles. All are exported as vector PDFs and 300 dpi previews. No data are smoothed or moved. The plotted gray cohort is restricted to the five approximately 95%-budget experiments. Completed canonical-split results and package evaluation are included in this revision.
+
+For collaborative editing, see [the Overleaf workflow](OVERLEAF.md). Run
+`python3 -m scripts.report_project` to export only the ten compile inputs and a
+source-hash manifest to `output/overleaf/cs433-report.zip`. The ZIP is a snapshot;
+an authenticated project connection is required for ongoing synchronization.

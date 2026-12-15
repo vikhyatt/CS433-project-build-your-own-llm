@@ -1,6 +1,6 @@
 {
   "checked_on": "2026-12-15",
-  "pdf_sha256": "54fd8cc192dbb2a1bff3fe1cbdca3ba07ad02bcf65f0b0405f52ecc39d3507bc",
+  "pdf_sha256": "8c5fdea4afc84593f4fd04b33378b3e402c134b20471538f6486ae83a66a6582",
   "total_pages": 9,
   "main_pages": 4,
   "references_page": 5,
@@ -28,5 +28,19 @@
     "Repository is private; grader access and approved package-delivery route remain to be finalized.",
     "Team must check authorship, institutional emails, mentor fields, citations and AI-use statement before portal submission.",
     "Intervals condition on fixed checkpoints and validation questions; they omit training variance and adaptive selection bias."
-  ]
+  ],
+  "references": 13,
+  "model_count_verification": "Exact meta-device module instantiation checked 110100936 matmul parameters, 286261730 total parameters, and 773851824 FLOPs per position; source hash in model_accounting.json. No training/inference.",
+  "new_ablation_jobs": {
+    "smoke": 5342141,
+    "f1r_short": 5342142,
+    "f1r_general": 5342143,
+    "f1_short_rl10M": 5342144,
+    "f1_general_rl10M": 5342145
+  },
+  "new_ablation_status": "Fresh smoke passed and sealed; all four children cleared their dependency and await GPU priority.",
+  "overleaf": "Report-only ZIP exported and successfully compiled standalone locally; service-side connection/compilation pending URL and authentication.",
+  "protected_file_reference": "a5c7c4a7b1d650e1f2e990788f28ffd1d75088e0",
+  "protected_file_check": "All listed protected files match the official upstream release a5c7c4a, which includes the official streaming update; the earlier first release706f357 predates that upstream update.",
+  "later_refinement_selection_check": "Original PT26/PT28 recipe adoption mean threshold52.2; best observed two-parent mean51.73472658, below threshold. Individual max52.17222658 retained."
 }

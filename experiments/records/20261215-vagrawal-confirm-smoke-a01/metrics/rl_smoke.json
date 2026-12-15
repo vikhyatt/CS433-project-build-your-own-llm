@@ -1,0 +1,75 @@
+{
+  "status": "executed",
+  "estimated_flops": 29186168344320.0,
+  "ledger": {
+    "stages": [
+      {
+        "uid": "6983ec1b27a94558b338a5ae65e50ee5",
+        "stage": "base_train",
+        "flops": 14173686988800.0,
+        "finished_at": "2026-12-15T17:57:29+00:00",
+        "run": "20261215-vagrawal-confirm-smoke-a01-pretrain",
+        "model_tag": "smoke",
+        "step": 100,
+        "tokens": 409600,
+        "mixture": {
+          "finemath": 0.8,
+          "codeparrot": 0.2
+        },
+        "init_from": null,
+        "data": {
+          "pretrain": {
+            "finemath": "bc61688974877021e6ad814896b2aca9f3cce531ebbd94227ffac3ecb9ce6a7b",
+            "codeparrot": "922c3db8860907ea8438fda4e1865de24ffe1c80c503e1b213c0184c98537d39"
+          }
+        },
+        "source_tokens": {
+          "finemath": 327680,
+          "codeparrot": 81920
+        },
+        "mixture_unit": "packed"
+      },
+      {
+        "uid": "0cb45f88afa24634ba643cc4e9b1eead",
+        "stage": "sft",
+        "flops": 5669474795520.0,
+        "finished_at": "2026-12-15T17:57:42+00:00",
+        "run": "20261215-vagrawal-confirm-smoke-a01-sft",
+        "model_tag": "smoke",
+        "step": 40,
+        "tokens": 163840,
+        "mixture": "gsm8k:0.2,mbpp:1",
+        "parent": "base:smoke:None",
+        "data": {
+          "sft": {
+            "gsm8k": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+            "mbpp": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5"
+          }
+        }
+      },
+      {
+        "uid": "590f1e274e264629a2c666ef4f680b59",
+        "stage": "rl",
+        "flops": 11633668887344.0,
+        "finished_at": "2026-12-15T17:59:20+00:00",
+        "run": "20261215-vagrawal-confirm-smoke-a01-rl-smoke",
+        "model_tag": "rl-smoke",
+        "step": 5,
+        "rollout_flops": 3263442328880.0,
+        "math_tokens": 100442.0,
+        "code_tokens": 117244.0,
+        "data": {
+          "rl": {
+            "gsm8k": "e03f6abf66c5ba950e6c2640156436f1f55d9b1f4acce45d08c777a286b96760",
+            "tinygsm": "063b14ebd41271d7864b6ee92792b0f76bc4bb74729040fb49559e7cb0309eac",
+            "mbpp": "8261ef1acc2f7790fd286425fe61614cc118791fea6c8a88fb424415e6da0f82"
+          }
+        },
+        "parent": "sft:smoke:None"
+      }
+    ],
+    "train_flops": 31476830671664.0
+  },
+  "diagnostic_only": true,
+  "limits": "Tiny smoke tokenizer/weights never enter candidate ancestry; fixed native RL both domains, no quality claim."
+}

@@ -1,5 +1,7 @@
 # Data contributor summary
 
+15 December: Four bounded submission-mechanism ablations queued behind fresh smoke5342141: F1r matched short/general5342142/43 and F1 native10M math-RL dose5342144/45. No results yet; selected RL438 package unchanged. [Study](../studies/submission_confirmation_20261215.md).
+
 **15 December submission integration:** Completed the canonical-split/length-matched GSM finishing ablation. Short46.0763% versus general40.4163% beforeRL;48.9368% versus47.0065% afterRL. Both on exact original F1 SFT768 parent. The final RL438 package independently reproduces51.4019%. Report now includes the completed study and refined figures. [Plan](../final_handoff/PLAN.md).
 
 **13 December PT25 independent audit:** [report](../analysis/20261213-pt25-audit/report.md). Colleague short finals51.4019%/50.9818% at81.19%B. Read-only job5312886 completed; both638-problem canonical replays match every answer/correctness label. No policy training/reference promotion. Full submission reconstruction pending; internal split and stricter team-protocol qualifications documented.

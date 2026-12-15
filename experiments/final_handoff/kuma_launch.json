@@ -74,5 +74,52 @@
     "time_limit": "00:30:00",
     "signal": "B:USR1@120",
     "outcome": "COMPLETED 0:0. Full packaged default evaluation: 51.401949%, all638, within budget."
+  },
+  "confirmation_20261215": {
+    "confirm-smoke": {
+      "job_id": 5342141,
+      "dependency_job_id": null,
+      "recipe": "configs/experiments/20261214-vagrawal-submission-smoke.json",
+      "attempt": "20261215-vagrawal-confirm-smoke-a01",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/submission-20261215-confirm-confirm-smoke",
+      "commit": "f3df4ff0b2ae9338d08a7155c3eb9a4db7016480",
+      "outcome": "Completed; all recorder stages passed, archive integrity checked at destination and compact export produced."
+    },
+    "confirm-short": {
+      "job_id": 5342142,
+      "dependency_job_id": 5342141,
+      "recipe": "configs/experiments/20261215-vagrawal-confirm-short.json",
+      "attempt": "20261215-vagrawal-confirm-short-a01",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/submission-20261215-confirm-confirm-short",
+      "commit": "f3df4ff0b2ae9338d08a7155c3eb9a4db7016480",
+      "outcome": "Pending priority; successful smoke dependency cleared. No quality result yet."
+    },
+    "confirm-general": {
+      "job_id": 5342143,
+      "dependency_job_id": 5342141,
+      "recipe": "configs/experiments/20261215-vagrawal-confirm-general.json",
+      "attempt": "20261215-vagrawal-confirm-general-a01",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/submission-20261215-confirm-confirm-general",
+      "commit": "f3df4ff0b2ae9338d08a7155c3eb9a4db7016480",
+      "outcome": "Pending priority; successful smoke dependency cleared. No quality result yet."
+    },
+    "dose10-short": {
+      "job_id": 5342144,
+      "dependency_job_id": 5342141,
+      "recipe": "configs/experiments/20261215-vagrawal-dose10-short.json",
+      "attempt": "20261215-vagrawal-dose10-short-a01",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/submission-20261215-confirm-dose10-short",
+      "commit": "f3df4ff0b2ae9338d08a7155c3eb9a4db7016480",
+      "outcome": "Pending priority; successful smoke dependency cleared. No quality result yet."
+    },
+    "dose10-general": {
+      "job_id": 5342145,
+      "dependency_job_id": 5342141,
+      "recipe": "configs/experiments/20261215-vagrawal-dose10-general.json",
+      "attempt": "20261215-vagrawal-dose10-general-a01",
+      "checkout": "/home/vagrawal/cs433-llm/checkouts/submission-20261215-confirm-dose10-general",
+      "commit": "f3df4ff0b2ae9338d08a7155c3eb9a4db7016480",
+      "outcome": "Pending priority; successful smoke dependency cleared. No quality result yet."
+    }
   }
 }
