@@ -4,6 +4,7 @@ import argparse
 from collections import Counter, defaultdict
 import hashlib
 import json
+import math
 from pathlib import Path
 import random
 
@@ -22,7 +23,18 @@ def outputs(run, stem):
     return {row['id']: row for row in rows}, digest
 
 
+def percentile_interval(samples):
+    """Nearest-rank 95% interval, preserving the original 10k-sample endpoints."""
+    if len(samples) < 40:
+        raise ValueError('At least 40 bootstrap samples are required')
+    samples = sorted(samples)
+    return [samples[math.ceil(.025 * len(samples)) - 1],
+            samples[math.ceil(.975 * len(samples)) - 1]]
+
+
 def compare(before, after, n_resamples=10_000):
+    if not isinstance(n_resamples, int) or isinstance(n_resamples, bool) or n_resamples < 40:
+        raise ValueError('n_resamples must be an integer of at least 40')
     left, left_hash = outputs(*before)
     right, right_hash = outputs(*after)
     if left.keys() != right.keys():
@@ -48,7 +60,7 @@ def compare(before, after, n_resamples=10_000):
         'output_sha256': [left_hash, right_hash],
         'subset_net_correct': {subset: sum(group) for subset, group in groups.items()},
         'delta_pp': 25 * sum(sum(group) / len(group) for group in groups.values()),
-        'conditional95_pp': [samples[249], samples[9749]], 'seed': 0, 'n_resamples': n_resamples,
+        'conditional95_pp': percentile_interval(samples), 'seed': 0, 'n_resamples': n_resamples,
     }
 
 

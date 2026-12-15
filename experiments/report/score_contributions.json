@@ -1,0 +1,54 @@
+{
+  "f1": {
+    "contrast": "short finishing + RL versus direct RL",
+    "subsets": {
+      "math/arithmetic": {
+        "net_correct": 112,
+        "n": 200,
+        "macro_contribution_pp": 14.0
+      },
+      "math/gsm8k_easy": {
+        "net_correct": 10,
+        "n": 147,
+        "macro_contribution_pp": 1.7006802721088434
+      },
+      "code/python_math": {
+        "net_correct": -16,
+        "n": 200,
+        "macro_contribution_pp": -2.0
+      },
+      "code/mbpp_easy": {
+        "net_correct": -4,
+        "n": 91,
+        "macro_contribution_pp": -1.098901098901099
+      }
+    },
+    "delta_pp": 12.601779173207746
+  },
+  "f1r": {
+    "contrast": "short finishing + RL versus direct RL",
+    "subsets": {
+      "math/arithmetic": {
+        "net_correct": 115,
+        "n": 200,
+        "macro_contribution_pp": 14.375
+      },
+      "math/gsm8k_easy": {
+        "net_correct": -6,
+        "n": 147,
+        "macro_contribution_pp": -1.0204081632653061
+      },
+      "code/python_math": {
+        "net_correct": 2,
+        "n": 200,
+        "macro_contribution_pp": 0.25
+      },
+      "code/mbpp_easy": {
+        "net_correct": -3,
+        "n": 91,
+        "macro_contribution_pp": -0.8241758241758241
+      }
+    },
+    "delta_pp": 12.780416012558868
+  }
+}

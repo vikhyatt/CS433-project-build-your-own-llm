@@ -19,7 +19,7 @@ files and exceeds what the report needs.
    synchronization. Choose one route: an uploaded project cannot subsequently
    be linked to an already-existing GitHub repository with GitHub sync.
 4. Set **Main document** to `main.tex`, **Compiler** to **pdfLaTeX**, and compile.
-   The ZIP contains the course class, bibliography, results table and five vector
+   The ZIP contains the course class, bibliography, results table and six vector
    figures. Confirm four main pages; references and appendices follow.
 5. In **Share**, invite the other two authors with edit permission using their
    actual account emails. Keep the project private. Label the initial version
@@ -28,8 +28,9 @@ files and exceeds what the report needs.
 ## Ongoing synchronization: prepared GitHub repository
 
 The private report repository already exists. Importing it into a new Overleaf
-project establishes the link; a browser connection was unavailable during agent
-preparation, so the service-side project has not yet been created.
+project establishes the link. A browser connection was unavailable during agent
+preparation; the live project URL has not been supplied, so service-side state
+and compilation have not been verified.
 
 Use **Integrations > GitHub > Push Overleaf changes to GitHub** after browser
 edits, and pull GitHub changes before editing when new commits exist. These are
@@ -76,8 +77,9 @@ evidence repository too. Label major Overleaf versions before the final review.
 
 When colleagues are editing, coordinate one person to perform synchronization;
 browser edits are collaborative, but Git updates still require deliberate merges.
-The report is not connected until the project URL and authenticated Git access
-are available. Preparing the ZIP alone is not synchronization.
+This agent cannot verify the connection without a project URL and authenticated
+access. A linked GitHub project can already exist in the owner’s account; preparing
+a ZIP alone does not establish that link.
 
 Without integration access, source ZIP download/upload remains possible but is
 a manual exchange. Keep one active Overleaf project and merge its downloaded

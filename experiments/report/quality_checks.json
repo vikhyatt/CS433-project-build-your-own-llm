@@ -1,7 +1,7 @@
 {
   "checked_on": "2026-12-16",
-  "pdf_sha256": "905b29590abad10ed40945a19860e8137b094dfcab8db6bcd4a0290bdbb86887",
-  "total_pages": 12,
+  "pdf_sha256": "1a22389504c47d8cd9ff6bfb9d7fdbceb18290f7538c66a2f39b6961df0637e6",
+  "total_pages": 13,
   "main_pages": 4,
   "references_page": 5,
   "appendix_pages": [
@@ -11,14 +11,15 @@
     9,
     10,
     11,
-    12
+    12,
+    13
   ],
   "figures": 6,
   "complete_source_linked_endpoints": 97,
   "ethics_words": 275,
-  "metric_checks": "official subset sizes, macro aggregation, ledger stage sums, all 97 table counts and score calculations, original parent metric payloads",
-  "source_checks": "All19 plotted evidence SHA256 values checked; matched held-out batch hashes match across compared weights; three qualitative cases reproduced from indexed raw traces.",
-  "latex": "Zero warnings or overflow. All12 rendered pages inspected; main text occupies pages1-4, references page5, appendices pages6-12.",
+  "metric_checks": "All97 full endpoints pass integer task numerators, fixed decoding, task/family/macro aggregation, stage sums and budget fractions; previously reported endpoints cannot disappear.",
+  "source_checks": "All64 evidence source hashes checked, including every full table-source file; matched probe hashes and three original error examples checked.",
+  "latex": "Zero warnings or overflow;13 rendered pages inspected, main text pages1-4, references page5, appendices pages6-13. Final columns manually balanced.",
   "completed_jobs": {
     "matched_short": 5332329,
     "matched_general": 5332330,
@@ -44,7 +45,7 @@
     "f1_general_finish120_rl20M": 5343910
   },
   "new_ablation_status": "Fresh a02 smoke passed all6 stages including actual-input checks for6 recipes/15 sources. All six children PENDING/QOSGrpGRES at the16 December status check; zero runtime and no quality results.",
-  "overleaf": "Revised11-input ZIP builds standalone with zero warnings; extracted text matches all12 pages of canonical PDF. Report mirror published atfc8d329f8ee32b0d4170b4b12d3864af1fb47677. Live Overleaf pull/compile has not been verified.",
+  "overleaf": "Revised13-page draft awaits final clean-source export and report-mirror publication.",
   "protected_file_reference": "a5c7c4a7b1d650e1f2e990788f28ffd1d75088e0",
   "protected_file_check": "All listed protected files match the official upstream release a5c7c4a, which includes the official streaming update; the earlier first release706f357 predates that upstream update.",
   "later_refinement_selection_check": "Original PT26/PT28 recipe adoption mean threshold52.2; best observed two-parent mean51.73472658, below threshold. Individual max52.17222658 retained.",
@@ -61,5 +62,12 @@
     "arithmetic/1dc-132",
     "arithmetic/1dc-1483",
     "mbpp_easy/116"
+  ],
+  "report_evidence_tests": "Nine regression checks passed; two published10k canonical-split bootstrap comparisons reproduced exactly from indexed638-row outputs. Variable-resample interval indices corrected without changing published estimates.",
+  "interpretation_corrections": [
+    "Arithmetic gain exceeds the total macro gain for both SFT realizations; F1r GSM8K declines by six relative to directRL.",
+    "FineMath numeric-equation selector does not verify equation correctness.",
+    "Native seed42 repeat executions are not an independently chosen seed sweep.",
+    "Whole finishing-stage benefit does not isolate data from batch/optimizer effects."
   ]
 }

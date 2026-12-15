@@ -54,7 +54,7 @@ Our measured FineWeb baseline scores 5.97\% at 35.23\% of budget. Increasing fro
 
 Coverage mattered more in the next stage. The first SFT scaling runs retained capped source pools, so additional updates largely repeated examples. Rebuilding the full permitted pools and adjusting their mixture raises the 768-update result from 25.95\% to 32.15\% on the same pretrained parent. At that horizon, the revised recipe consumes about 69\% of each large source; GSM8K and MBPP may appear twice. This is a joint coverage-and-mixture intervention, not an isolated estimate of the value of a new row.
 
-Extending that recipe to 1109 updates consumes about 99\% of the large pools but scores 32.23\%. The gain of 0.07 points has a wide paired interval, approximately$[-2.90, 3.06]$. It does not establish saturation. More revealingly, 56 previously incorrect problems become correct while 51 previously correct problems fail. The small aggregate change hides substantial turnover in which problems the model solves. Losing four MBPP functions offsets most gains on the other, larger subsets because the score weights subsets equally.
+Extending that recipe to 1109 updates consumes about 99\% of the large pools but scores 32.23\%. The gain of 0.07 points has a wide paired interval, approximately $[-2.90, 3.06]$. It does not establish saturation. More revealingly, 56 previously incorrect problems become correct while 51 previously correct problems fail. The small aggregate change hides substantial turnover in which problems the model solves. Losing four MBPP functions offsets most gains on the other, larger subsets because the score weights subsets equally.
 
 \subsection{Lower loss did not resolve the task failures}
 We tested saved models on identical held-out batches to check whether the extra training had been ineffective. From 768 to 1109 updates, assistant-token NLL falls on all six sources (Fig.~\ref{fig:learning}). Even MBPP falls from 0.650 to 0.633 nats per target while its test count falls from 13/91 to 9/91. The probes are small and teacher-forced, but they argue against interpreting the flat task score as an absence of learning.
@@ -65,7 +65,7 @@ Five later allocations near 95\% budget score 33.17--35.59\%. Their matched orde
 
 \section{A focused second SFT stage}
 \subsection{Starting policy and diagnosis}
-For this study we use the team's stronger F1 pretraining recipe. It allocates 20\% of pretraining positions to FineWeb, 22.86\% each to selected and remaining FineMath, and 34.29\% to CodeParrot. The selected math filter keeps pages with at least two explicit worked calculations. F1 uses 5176 updates, then 768 updates of six-source SFT. Two SFT realizations from this shared pretrained checkpoint, F1 and F1r, score 36.26\% and 36.62\%. The F1 recipe changes mixture, math selection and pretraining settings from the earlier data study; its full improvement cannot be assigned to the math filter alone.
+For this study we use the team's stronger F1 pretraining recipe. It allocates 20\% of pretraining positions to FineWeb, 22.86\% each to selected and remaining FineMath, and 34.29\% to CodeParrot. The selected math filter keeps pages with at least two explicit numeric-calculation patterns. F1 uses 5176 updates, then 768 updates of six-source SFT. Two SFT realizations from this shared pretrained checkpoint, F1 and F1r, score 36.26\% and 36.62\%. The F1 recipe changes mixture, math selection and pretraining settings from the earlier data study; its full improvement cannot be assigned to the math filter alone.
 
 The failure that motivated finishing was simple: F1 used the calculator on 0/200 standalone arithmetic questions, despite having seen tool demonstrations in GSM8K. Direct native math RL reached about 39\% but did not reliably introduce arithmetic tool use. Increasing its dose to 30M tokens instead produced a 19.59\% endpoint. This suggested testing the supervised policy entering RL rather than assuming that more reward optimization would discover the missing behavior.
 
@@ -97,24 +97,27 @@ Fresh full rebuild &146&67&139&10&49.77\\\bottomrule
 \end{table}
 
 \section{Results and interpretation}
-Finishing followed by RL reaches 51.40\% and 50.98\% (Table~\ref{tab:results}). Against direct RL from the corresponding supervised parents, gains are 12.60 and 12.78 points, with conditional paired intervals$[8.76, 16.34]$ and$[9.13, 16.43]$. RL after finishing contributes a further 7.67 and 4.29 points. Its effect therefore depends on the entering policy: the earlier failure of direct RL did not rule out a useful role after a different supervised stage.
+Finishing followed by RL reaches 51.40\% and 50.98\% (Table~\ref{tab:results}). Against direct RL from the corresponding supervised parents, gains are 12.60 and 12.78 points, with conditional paired intervals $[8.76, 16.34]$ and $[9.13, 16.43]$. RL after finishing contributes a further 7.67 and 4.29 points. Its effect therefore depends on the entering policy: the earlier failure of direct RL did not rule out a useful role after a different supervised stage.
 
-The evidence for the precise short filter is weaker. Historical short-versus-general differences after RL are 2.74 and 1.65 points, both with intervals spanning zero. In the matched follow-up, short and general score 46.08\% and 40.42\% before RL, then 48.94\% and 47.01\% after it. The pre-RL difference is$+5.66$ points, interval$[2.39, 8.93]$; after RL it is$+1.93$, interval$[-1.47, 5.20]$. These results support the second SFT stage more strongly than a uniquely effective short-solution filter. Each matched arm has one training realization.
+The evidence for the precise short filter is weaker. Historical short-versus-general differences after RL are 2.74 and 1.65 points, both with intervals spanning zero. In the matched follow-up, short and general score 46.08\% and 40.42\% before RL, then 48.94\% and 47.01\% after it. The pre-RL difference is $+5.66$ points, interval $[2.39, 8.93]$; after RL it is $+1.93$, interval $[-1.47, 5.20]$. These results support the second SFT stage more strongly than a uniquely effective short-solution filter. Each matched arm has one training realization.
 
 The largest comparison therefore concerns the whole finishing stage, which changes the data distribution, batch size and optimizer initialization before RL. It cannot assign the gain to one of those choices. General-GSM finishing also works well, which further weakens a claim that the exact short filter is essential. The matched pair controls optimization more tightly: it asks which existing conversations to emphasize within the same finishing procedure. Its smaller post-RL difference is the appropriate evidence for that narrower question.
 
-Arithmetic explains most of the overall gain. For F1 it contributes$+14.00$ macro points over direct RL, GSM8K adds$+1.70$, and the code tasks jointly subtract$3.10$. Final arithmetic calculator use is 182/200 and 165/200 for F1/F1r, while both solve 167. This is transfer of a useful answering behavior under the same solver (Fig.~\ref{fig:capabilities}); it is not a broad improvement across every skill.
+Arithmetic explains the overall gain. Relative to direct RL, it contributes $+14.00$ macro points for F1 and $+14.38$ for F1r. The other tasks jointly subtract $1.40$ and $1.59$ points, respectively; F1r loses six GSM8K answers. The similar overall scores therefore do not imply identical skill improvements. Final arithmetic calculator use is 182/200 and 165/200 for F1/F1r, while both solve 167. This is transfer of a useful answering behavior under the same solver (Fig.~\ref{fig:capabilities}); it is not a broad improvement across every skill.
 
+% Balance the final main-text columns after the wide figures and result table.
+\newpage
 The remaining errors also matter. F1 has 16 arithmetic failures that contain a calculator result matching the reference number: execution can succeed while the final answer is wrong. Conversely, 72/82 GSM8K failures call the tool without producing a matching result. In MBPP, 59/82 and 66/84 failed programs parse and define the requested function; formatting is only part of the problem. These trace-based categories do not prove specific reasoning errors, but they narrow the next questions to expression choice, answer finalization and program semantics (Appendix~\ref{app:errors}).
 
 \section{Limitations and conclusion}
-The selected lineage uses 81.19\% of budget:70.0004\% pretraining, 10.3865\% broad SFT, 0.1014\% finishing and 0.7009\% RL. Rule-based selection has declared$C_{data}=0$. Its packaged default evaluation reproduces 51.40\%; an independent full rebuild scores 49.77\%. F1 and F1r share pretraining, and repeated selection on the released suite limits conclusions about hidden-test performance. Later refinements reach 52.17\% individually but miss their recorded 52.2\% two-parent mean threshold. We retain that decision rather than relabel the largest observed score as a new best recipe.
+The selected lineage uses 81.19\% of budget: 70.0004\% pretraining, 10.3865\% broad SFT, 0.1014\% finishing and 0.7009\% RL. Rule-based selection incurs no model FLOPs. Its packaged default evaluation reproduces 51.40\%; an independent full rebuild scores 49.77\%. F1 and F1r share pretraining, and repeated selection on the released suite limits conclusions about hidden-test performance. Later refinements reach 52.17\% individually but miss their recorded 52.2\% two-parent mean threshold. We retain that decision rather than relabel the largest observed score as a new best recipe.
 
 All selected training examples come from permitted catalog sources. The original overlap checker reports no matches against the released suite for the audited GSM8K and MBPP pools. We nevertheless found an internal split issue: independently creating the historical short alias placed 133 of its training conversations in full GSM8K's internal holdout. This compromises cross-alias likelihood comparisons, although the official task suite is distinct. The matched follow-up excludes that full-source holdout from both pools. We retain the historical result and disclose the issue rather than present the corrected split as an exact reproduction of it.
 
 The loss diagnostics also limit what we can say about compute allocation. We studied a fixed architecture and a small set of training recipes, not the range of model sizes needed to identify a scaling frontier. Better token prediction and little change in greedy accuracy can coexist without proving either a capacity ceiling or an optimal stopping point. A wrong expression or function may require a different demonstration distribution, but the available evidence does not rule out gains from a better-designed longer run.
 
-In these experiments, the training distribution and stage mattered at least as much as additional exposure. After removing severe pool caps, longer runs kept improving likelihood without a reliable task-accuracy gain. The second SFT stage produced a much larger change, concentrated in arithmetic and amplified by native RL. This does not identify an optimal budget allocation or a capacity ceiling. It identifies a useful intervention while leaving general Python function generation as the clearest limitation of the submitted model.
+The study shows why we kept token likelihood and task accuracy separate. Wider coverage helped initially; later scaling improved likelihood with small task gains. A second SFT stage followed by native RL produced a larger change, concentrated in arithmetic. This identifies a useful intervention under the tested recipe, while general Python function generation remains its clearest limitation.
+
 
 \clearpage
 \bibliographystyle{IEEEtran}
@@ -182,15 +185,17 @@ The team repository is \url{https://github.com/vikhyatt/CS433-project-build-your
 
 The structural matrix count includes 456 auxiliary gate weights beyond the simplified $12nd^2+Vd$ formula. Lookup embeddings raise the total trainable count to 286,261,730, but do not enter the course matrix FLOP term. Thus the 24.6 positions-per-matrix-parameter ratio is not a Chinchilla comparison using all parameters.
 
-The F1 pretraining recipe selects worked-calculation pages from 64 FineMath-4+ shards and takes its complement from the first 32; the categories are disjoint. It uses four FineWeb shards and all ten permitted CodeParrot shards. Selected math and code can repeat after exhausting their pools; this historical recipe differs from the later two-pass code cap. Broad SFT uses weights GSM8K:2, MBPP:2, TinyGSM:1, MetaMathQA:1, Magicoder:1 and SmolTalk:1, with inherited optimizer and initial LR fraction 0.8.
+The F1 pretraining recipe selects numeric-calculation pages from 64 FineMath-4+ shards and takes its complement from the first 32; the categories are disjoint. The regex counts explicit numeric equations but does not verify their correctness, so this is a structural selector rather than a mathematical quality certificate. It uses four FineWeb shards and all ten permitted CodeParrot shards. Selected math and code can repeat after exhausting their pools; this historical recipe differs from the later two-pass code cap. Broad SFT uses weights GSM8K:2, MBPP:2, TinyGSM:1, MetaMathQA:1, Magicoder:1 and SmolTalk:1, with inherited optimizer and initial LR fraction 0.8.
 
 The d12 configuration uses a global batch of 512, microbatches of 32, and context length 1024 for pretraining and broad SFT. Its base learning rates are 0.3 for embeddings, 0.008 for unembeddings, 0.02 for matrices and 0.5 for scalars. Weight decay is 0.28, warmup lasts 40 updates, warmdown occupies 65\% of training, and the final LR fraction is 0.05. Finishing resets the optimizer and changes batch and normalized schedule as described in the main text. Exact reproduction retains the 120-step schedule and loads checkpoint 60 for RL. Native RL samples the fixed GSM8K training problems after the standard exclusions. Its binary reward checks the final number. The native policy-gradient estimator subtracts the within-problem mean reward from each sampled reward and masks prompt and calculator-output tokens. We retain these problems, rewards, sampling, optimizer and learning rate, with final sampled math-token budget 20M and code 0. The token budget counts prompts and answers as in the fixed native implementation. The selected RL endpoints differ by numerical realization (438 and 445), as does the fresh rebuild (441).
+
+The native setup initializes PyTorch with seed 42 and uses explicit local random generators, without enforcing deterministic CUDA algorithms. F1/F1r and the full rebuild are repeat executions, not a designed sweep over independently chosen seeds. Their spread must not be interpreted as a confidence interval over training randomness.
 
 Input-admission failures are retained in the experiment records and contribute no policy updates or quality results.
 
 Recoverable checkpoint ledgers for 129 recorded attempts account for at least $1.174\times10^{20}$ training FLOPs across 199 streams. We use the maximum prefix per stage/model tag/run to deduplicate shared ancestors and intermediate checkpoints. This is an observed subtotal because missing partial runs and reused tags can reduce recovery. It excludes smoke, model-based data selection and evaluation. Subtracting the submitted lineage gives approximately $1.149\times10^{20}$ FLOPs of recorded exploration. It is a separate accounting term from the final budget.
 
-\section{Additional loss diagnostics}
+\section{Loss diagnostics and task trade-offs}
 
 The source-level probes compare exactly the same tokenized batches across saved weights. Each SFT held-out probe contains 128 conversations, except MBPP with 23. Per-source absolute losses are not difficulty rankings: tokenization, target format and length differ. These small probes also do not estimate a population-wide generalization gap. Their value is the matched comparison: longer SFT improves every measured held-out source loss even though greedy task accuracy barely changes.
 
@@ -206,9 +211,28 @@ Magicoder &0.47291&0.45594&128\\
 SmolTalk &1.14708&1.10862&128\\\bottomrule
 \end{tabular}\end{table}
 
-The pretraining probes use 524,288 identical positions per source. Moving from the 40/20/10 to 30/20/20 budget-share mixture reduces CodeParrot BPB from 0.48747 to 0.42180, about 13.5\%, while FineWeb rises from 1.01076 to 1.02956 and FineMath remains near 0.737. The subsequent common SFT recipe scores 30.16\% rather than 32.15\%. Code text became more predictable without a demonstrated gain in function accuracy; the downstream difference is uncertain: the earlier paired interval is$[-5.24,1.26]$ points. It is not evidence that code pretraining is generally harmful.
+The pretraining probes use 524,288 identical positions per source. Moving from the 40/20/10 to 30/20/20 budget-share mixture reduces CodeParrot BPB from 0.48747 to 0.42180, about 13.5\%, while FineWeb rises from 1.01076 to 1.02956 and FineMath remains near 0.737. The subsequent common SFT recipe scores 30.16\% rather than 32.15\%. Code text became more predictable without a demonstrated gain in function accuracy; the downstream difference is uncertain: the earlier paired interval is $[-5.24,1.26]$ points. It is not evidence that code pretraining is generally harmful.
 
 For the 768-to-1109 SFT comparison, 56 problems improve and 51 regress. MBPP falls 13 to 9 while arithmetic rises 28 to 33, GSM8K 49 to 50 and Python-math 134 to 137. Such turnover explains why a nearly unchanged average should not be described as an unchanged model. It also means there is no demonstrated equivalence within a narrow practical margin. The schedules have different normalized horizons, so duration and LR progress change together.
+
+\clearpage
+\section{Task-level trade-offs}
+
+The official score gives each subset equal weight, rather than each problem. One additional MBPP success adds $100/(4\cdot91)=0.275$ points, compared with $0.125$ for an arithmetic or Python-math success. Small MBPP counts therefore matter disproportionately. This is the released objective, not a metric chosen after seeing our results.
+
+\begin{table}[ht]\centering\small
+\caption{Exact decomposition of short finishing+RL versus direct RL from the same SFT parent. Entries are net correct answers and their contribution to the official macro-score change, in percentage points. These are arithmetic decompositions, not causal estimates for individual training components.}
+\begin{tabular}{lrrrr}\toprule
+ &\multicolumn{2}{c}{F1}&\multicolumn{2}{c}{F1r}\\
+Subset & Net correct & Macro points & Net correct & Macro points\\\midrule
+Arithmetic &+112&+14.000&+115&+14.375\\
+GSM8K &+10&+1.701&$-6$&$-1.020$\\
+Python-math &$-16$&$-2.000$&+2&+0.250\\
+MBPP &$-4$&$-1.099$&$-3$&$-0.824$\\\midrule
+Total &&+12.602&&+12.780\\\bottomrule
+\end{tabular}\end{table}
+
+Arithmetic improves enough to exceed the entire aggregate gain in both realizations. GSM8K changes direction across them, and MBPP decreases in both. This supports a reproducible task-specific behavior change under the tested ancestry; it does not establish a general increase in mathematical reasoning or Python competence. The new confirmation arms test another saved SFT realization but still share the same pretrained ancestor. More independent pretraining runs would be needed to estimate variation over the full training procedure. The generated \texttt{score\_contributions.json} records exact terms from the original metrics; their sum is checked against each endpoint difference.
 
 \clearpage
 \section{Error analysis}\label{app:errors}
@@ -223,7 +247,7 @@ For arithmetic, F1/F1r each miss 33 questions. F1 has 11 failures with no call, 
 
 The MBPP syntax failures are 23/82 and 18/84. Inferred token-limit flags occur in 20 and 13 failed answers and overlap those syntax categories. In Python-math, 111/112 failures across the two selected realizations are parseable and define the required function. Repairing syntax alone would therefore leave nearly all of those Python-math failures unresolved. None of these static flags is a source-provided-test pass or a gold reasoning label.
 
-\paragraph{Illustrative failures} The selected F1 model answers ``What is $(8+8)\times5$?'' (\texttt{arithmetic/1dc-132}) by calling \texttt{8*5}, obtaining 40, then calling \texttt{40*5} and returning 200. The calculator is correct on both calls; the expressions do not solve the question. On ``What is $(2-5)\times7$?'' (\texttt{1dc-1483}), it correctly calls \texttt{-3*7} and obtains$-21$, then adds an irrelevant 5 and reports \texttt{\#\#\#\# 16}. This separates incorrect expression choice from a failure after obtaining the right result.
+\paragraph{Illustrative failures} The selected F1 model answers ``What is $(8+8)\times5$?'' (\texttt{arithmetic/1dc-132}) by calling \texttt{8*5}, obtaining 40, then calling \texttt{40*5} and returning 200. The calculator is correct on both calls; the expressions do not solve the question. On ``What is $(2-5)\times7$?'' (\texttt{1dc-1483}), it correctly calls \texttt{-3*7} and obtains $-21$, then adds an irrelevant 5 and reports \texttt{\#\#\#\# 16}. This separates incorrect expression choice from a failure after obtaining the right result.
 
 The MBPP tuple-to-integer problem (\texttt{mbpp\_easy/116}) gives the visible test \texttt{tuple\_to\_int((1,2,3))==123}. The generated function is:
 \begin{quote}\small

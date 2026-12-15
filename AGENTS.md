@@ -17,7 +17,8 @@ disclosure and all uncertainty and comparison limitations.
 
 Report collaboration, 2026-12-15: private report-only GitHub repository
 `https://github.com/vikhyatt/cs433-llm-report`, branch `main`, is prepared for
-Overleaf import; the service-side project connection is still pending. Read
+Overleaf import; the live project URL has not been supplied and service-side
+synchronization has not been verified. Read
 `experiments/report/OVERLEAF.md` and `overleaf_project.json` in that directory.
 Before editing the report, fetch/pull that repository and merge coauthor edits
 into `experiments/report/`; never overwrite with an older local snapshot or

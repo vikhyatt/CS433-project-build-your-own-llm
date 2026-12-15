@@ -1,5 +1,7 @@
 # Shared experiment index
 
+**16 December report audit:** All97 full endpoints pass stricter numerator, aggregation, decoding and ledger checks;64 evidence sources are hashed. New score decomposition shows arithmetic contributes more than the entire gain for F1/F1r, with six fewer GSM8K successes for F1r versus directRL. Clarified regex and training-repeat limitations. Nine regression checks pass; two published paired intervals exactly reproduced. No new candidate result;5343905–10 still pending QOSGrpGRES. [Progress](final_handoff/PLAN.md).
+
 **16 December submission follow-up:** The original four a01 children failed before their first stage because raw file hashes were supplied instead of recorder tree hashes; evidence is retained. Corrected inputs passed against15 real sources and fresh smoke5343904 passed all six stages. Six bounded children5343905–10 are pending QOSGrpGRES, with zero runtime: second-SFT-parent confirmation,10M native math-RL dose, and saved finishing120 versus60. No new quality result or selected-checkpoint change. The report now includes matched-source likelihood diagnostics and three trace-checked failure illustrations. [Study](studies/submission_confirmation_20261215.md), [plan](final_handoff/PLAN.md).
 
 15 December: Four bounded submission-mechanism ablations queued behind fresh smoke5342141: F1r matched short/general5342142/43 and F1 native10M math-RL dose5342144/45. No results yet; selected RL438 package unchanged. [Study](studies/submission_confirmation_20261215.md).

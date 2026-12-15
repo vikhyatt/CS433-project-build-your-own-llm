@@ -57,3 +57,12 @@ Four new confirmation jobs failed before training because their file-input pins
 used raw SHA256 values. Corrected descriptors and actual-input checks gate fresh
 attempts. Two additional saved-finishing120 children test duration and schedule
 progress. No pending or failed run is included as a performance result.
+
+The16 December audit tightens result admission: integer subset numerators, family
+aggregation, fixed decoding settings and cumulative budget fractions must agree.
+Malformed638-problem evaluations now fail rather than silently disappearing.
+Previously reported endpoints cannot vanish on a rebuild. Every table-source
+file is included in the provenance index. Nine regression checks cover admission
+and bootstrap endpoints. `score_contributions.json` decomposes the final gain by
+task for both SFT realizations; it exposes the mixed GSM8K/code trade-offs behind
+the similar aggregate scores.
