@@ -45,7 +45,7 @@
     "f1_general_finish120_rl20M": 5343910
   },
   "new_ablation_status": "Fresh a02 smoke passed all6 stages including actual-input checks for6 recipes/15 sources. All six children PENDING/QOSGrpGRES at the16 December status check; zero runtime and no quality results.",
-  "overleaf": "Revised13-page draft awaits final clean-source export and report-mirror publication.",
+  "overleaf": "Revised11-input ZIP builds standalone with zero warnings; all13 pages match canonical extracted text. Report repository published at60cfef63a55e9e5ec7be6750f86014735e0b4e6a. Live Overleaf pull/compile remains unverified.",
   "protected_file_reference": "a5c7c4a7b1d650e1f2e990788f28ffd1d75088e0",
   "protected_file_check": "All listed protected files match the official upstream release a5c7c4a, which includes the official streaming update; the earlier first release706f357 predates that upstream update.",
   "later_refinement_selection_check": "Original PT26/PT28 recipe adoption mean threshold52.2; best observed two-parent mean51.73472658, below threshold. Individual max52.17222658 retained.",
