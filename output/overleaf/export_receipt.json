@@ -1,0 +1,10 @@
+{
+  "output": "/Users/vikhyatagrawal/Desktop/EPFL Semesters/Semester 5/CS433-project-build-your-own-llm/output/overleaf/cs433-report.zip",
+  "bytes": 143883,
+  "sha256": "17372c4fe9fc58b43feec5a7d46fe5c7c169c829d44e537881034018e9397edb",
+  "source_commit": "c3e2894ffdd54a150162c233ae044ee76a32f7e7",
+  "compile_inputs": 10,
+  "standalone_compile": "Passed locally with Tectonic, zero warnings",
+  "compiled_pdf_sha256": "2f77ec28cce31264db4f71d3f83a7f9b9ca4a0d54c93a171b3e6e8063a56bb0d",
+  "remote_project": "Not created: no browser connected. User selected a new project; ZIP upload required."
+}
