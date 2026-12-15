@@ -36,3 +36,9 @@ For collaborative editing, see [the Overleaf workflow](OVERLEAF.md). Run
 `python3 -m scripts.report_project` to export only the ten compile inputs and a
 source-hash manifest to `output/overleaf/cs433-report.zip`. The ZIP is a snapshot;
 an authenticated project connection is required for ongoing synchronization.
+
+The 15 December local figure replay used Python 3.11.4, NumPy 1.26.4 and
+Matplotlib 3.10.8 and reproduced all five vector PDFs byte for byte. Exact replay
+versions are recorded in `quality_checks.json`; `uv.lock` separately pins the
+portable development dependency resolution. The compile-ready report includes
+these figure PDFs, so Overleaf does not need Python or Matplotlib.

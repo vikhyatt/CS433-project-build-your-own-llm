@@ -91,7 +91,7 @@ source before replacing files.
   claims, figure labels, package identity and final selected checkpoint.
 - Archive the final source ZIP, compiled PDF, evidence commit and tagged revision.
 
-Official documentation checked15 December2026:
+Official documentation checked 15 December 2026:
 [Git integration](https://docs.overleaf.com/integrations-and-add-ons/git-integration-and-github-synchronization/git-integration),
 [Git authentication](https://docs.overleaf.com/integrations-and-add-ons/git-integration-and-github-synchronization/git-integration/git-integration-authentication-tokens),
 [GitHub synchronization](https://docs.overleaf.com/integrations-and-add-ons/git-integration-and-github-synchronization/github-synchronization).
