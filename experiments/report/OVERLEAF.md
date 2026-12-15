@@ -9,17 +9,42 @@ files and exceeds what the report needs.
 
 1. Sign in through the [EPFL Overleaf portal](https://www.overleaf.com/edu/epfl)
    and verify your EPFL email to claim the institutional premium features.
-2. In this repository, run `python3 -m scripts.report_project`. Upload
-   `output/overleaf/cs433-report.zip` through **New Project > Upload Project**.
-   This is a snapshot import; it does not establish ongoing synchronization.
-3. Set **Main document** to `main.tex`, **Compiler** to **pdfLaTeX**, and compile.
+2. Recommended: link the owner's GitHub account in Overleaf settings, then choose
+   **New Project > GitHub repo** and import the prepared private repository
+   [`vikhyatt/cs433-llm-report`](https://github.com/vikhyatt/cs433-llm-report).
+   Its `main` branch contains the report compile inputs and source manifest.
+3. Alternatively, run `python3 -m scripts.report_project` in the evidence
+   repository and upload `output/overleaf/cs433-report.zip` through
+   **New Project > Upload Project**. This is a snapshot import, without ongoing
+   synchronization. Choose one route: an uploaded project cannot subsequently
+   be linked to an already-existing GitHub repository with GitHub sync.
+4. Set **Main document** to `main.tex`, **Compiler** to **pdfLaTeX**, and compile.
    The ZIP contains the course class, bibliography, results table and five vector
    figures. Confirm four main pages; references and appendices follow.
-4. In **Share**, invite the other two authors with edit permission using their
+5. In **Share**, invite the other two authors with edit permission using their
    actual account emails. Keep the project private. Label the initial version
    with the source revision in `report_manifest.json`.
 
-## Recommended ongoing synchronization: Overleaf Git bridge
+## Ongoing synchronization: prepared GitHub repository
+
+The private report repository already exists. Importing it into a new Overleaf
+project establishes the link; a browser connection was unavailable during agent
+preparation, so the service-side project has not yet been created.
+
+Use **Integrations > GitHub > Push Overleaf changes to GitHub** after browser
+edits, and pull GitHub changes before editing when new commits exist. These are
+manual operations, not automatic background synchronization. Only the project
+owner can set up the initial link.
+
+Before changing report source here, fetch/pull the private report repository and
+merge coauthor changes into `experiments/report/`. The initial import manifest
+defines the shared base. Review numeric changes against the evidence records;
+rebuild figures and `full_results.tex` from their source script. Publish the merged
+compile inputs back to the report repository and pull them into Overleaf. Commit
+the merged source in the evidence repository too. Do not force-push or replace
+coauthor work with an older snapshot. Label important Overleaf versions.
+
+## Alternative ongoing synchronization: Overleaf Git bridge
 
 The project owner needs Git integration enabled. In the project choose
 **Integrations > Git** and copy its clone command. Clone into a separate working
@@ -53,17 +78,6 @@ When colleagues are editing, coordinate one person to perform synchronization;
 browser edits are collaborative, but Git updates still require deliberate merges.
 The report is not connected until the project URL and authenticated Git access
 are available. Preparing the ZIP alone is not synchronization.
-
-## Alternative: GitHub synchronization
-
-If preferred, use a dedicated private report-only GitHub repository. The owner
-can create it from **Integrations > GitHub** in the uploaded Overleaf project.
-Do not connect this project to the large experiment repository. Overleaf supports
-creating a new linked project from an existing repository, or a new repository
-from an existing project; linking two already-existing projects is unsupported.
-GitHub synchronization is manual: use the integration's pull/push controls.
-Browser edits do not automatically reach GitHub. Preserve conflict branches and
-merge them rather than replacing collaborators' changes.
 
 Without integration access, source ZIP download/upload remains possible but is
 a manual exchange. Keep one active Overleaf project and merge its downloaded

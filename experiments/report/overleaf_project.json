@@ -1,0 +1,15 @@
+{
+  "status": "private_github_project_prepared; Overleaf service import pending",
+  "github_url": "https://github.com/vikhyatt/cs433-llm-report",
+  "github_branch": "main",
+  "github_commit": "4488706e377fab0eba24ab825b752fbfa9761d69",
+  "initial_source_commit": "c3e2894ffdd54a150162c233ae044ee76a32f7e7",
+  "initial_source_directory": "experiments/report",
+  "overleaf_project_url": null,
+  "compiler": "pdfLaTeX",
+  "main_document": "main.tex",
+  "zip_fallback": "output/overleaf/cs433-report.zip",
+  "local_standalone_compile": "Passed, zero warnings; text matches canonical report across all nine pages.",
+  "live_connection_blocker": "No browser connected in this agent session; owner must import the prepared private GitHub repo or upload the ZIP.",
+  "merge_rule": "Fetch and merge report-repo edits before changing local paper. Push/pull manually between Overleaf and GitHub; no force-push; no blind snapshot overwrite."
+}

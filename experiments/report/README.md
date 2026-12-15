@@ -10,7 +10,15 @@ cd experiments/report
 tectonic -X compile --keep-logs main.tex
 ```
 
-The figure builder needs NumPy and Matplotlib, available in the project's pinned development dependency group. It reads committed aggregate metrics and data profiles, validates the official subset sizes and macro score, reconciles stage sums, and writes `figure_sources.json` with source SHA256 hashes. `results.csv` maps every endpoint to its source file. `full_results.tex` is generated from those same values.
+The figure builder needs NumPy and Matplotlib. Install the existing locked
+development group with `uv sync --frozen --extra cpu --group dev` on an isolated
+CPU environment, or use `--extra gpu` on a suitable idle GPU environment. Do not
+synchronize an environment used by running jobs. The root `requirements.txt`
+also exports runtime and development dependencies from the unchanged lockfile.
+The builder reads committed aggregate metrics and data profiles, validates the
+official subset sizes and macro score, reconciles stage sums, and writes
+`figure_sources.json` with source SHA256 hashes. `results.csv` maps every endpoint
+to its source file. `full_results.tex` is generated from those same values.
 
 To regenerate the training-source profile, recover the indexed snapshot from the PT25 audit and run:
 

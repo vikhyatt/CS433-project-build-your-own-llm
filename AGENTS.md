@@ -1,5 +1,14 @@
 # Repository instructions for people and coding agents
 
+Report collaboration, 2026-12-15: private report-only GitHub repository
+`https://github.com/vikhyatt/cs433-llm-report`, branch `main`, is prepared for
+Overleaf import; the service-side project connection is still pending. Read
+`experiments/report/OVERLEAF.md` and `overleaf_project.json` in that directory.
+Before editing the report, fetch/pull that repository and merge coauthor edits
+into `experiments/report/`; never overwrite with an older local snapshot or
+force-push. Preserve the initial source-hash manifest as the shared merge base.
+Evidence, generated numeric tables/figures and training code remain here.
+
 Latest authorization, 2026-12-15: improve the submission and run bounded
 mechanistic confirmation. Read `configs/studies/20261215-submission-confirmation-v1.json`
 and `experiments/studies/submission_confirmation_20261215.md`. Exactly four
