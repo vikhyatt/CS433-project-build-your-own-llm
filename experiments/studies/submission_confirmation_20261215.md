@@ -1,0 +1,73 @@
+# Submission mechanism confirmation, 15 December
+
+User authorization: improve the report and submission and run additional ablations.
+This study has four children and no new pretraining. The selected RL438 package
+remains unchanged. Results support interpretation rather than retrospective
+candidate promotion. Independent scientific review remains required.
+
+## Questions fixed before execution
+
+1. Does the canonical-split short/general finishing contrast persist on the
+   saved second SFT realization? The current F1 matched pair gives +5.66 points
+   before RL and +1.93 after RL, with the post-RL paired interval spanning zero.
+   F1r is a second SFT parent, not a second pretrained model.
+2. How does native math RL dose affect the same finishing checkpoints? Existing
+   results cover zero and 20M tokens. Two fresh 10M-token restarts fill the gap.
+   Their stochastic trajectories need not reproduce the initial prefixes of
+   the earlier 20M runs. This is a dose comparison, not a controlled continuation.
+
+| Arm | Exact parent | Change | Fixed selected endpoint |
+|---|---|---|---|
+| confirm-short | F1r SFT768 | Same short finishing recipe as the F1 matched arm | Finishing60, then final native20M math/0 code RL |
+| confirm-general | Same F1r SFT768 | Same matched general finishing recipe | Finishing60, then final native20M math/0 code RL |
+| dose10-short | Existing F1 canonical short finishing60 | RL token budget20M to10M | Final native10M math/0 code RL |
+| dose10-general | Existing F1 canonical general finishing60 | RL token budget20M to10M | Final native10M math/0 code RL |
+
+Recipes are `configs/experiments/20261215-vagrawal-{confirm,dose10}-{short,general}.json`.
+The source study card is `configs/studies/20261215-submission-confirmation-v1.json`.
+The dose plan includes the exact selected finishing60 ancestor; the confirmation
+plan conservatively admits all120 executed finishing updates even though RL
+inherits only60. Expected cumulative budget is about81.19% for20M and80.84% for10M.
+Expected exploration is about1.8 L40S GPU hours including the shared smoke.
+
+## Execution and validity gates
+
+- Hash every imported checkpoint and metadata file; retain exact ancestry UIDs
+  and source fingerprints. Saved F1r parent model SHA256 is
+  `77fdd7fe8770dbed9c361e887113ac244bc4d309fdb92d92d390b1282682def5`.
+- Run a fresh instance of the existing submission smoke recipe at the executable
+  revision used here. It includes provided smoke, RL smoke, actual architecture
+  FLOP checks and original full rebuild-package replay. Children depend on
+  successful completion; failed smoke must not release them.
+- Reuse the exact canonical-selection rule, 64-token length bins, deterministic
+  hash order, all other source files, finite mixture and native packing audit.
+  Preparation compares both pools before policy updates. No threshold tuning.
+- Finishing uses fresh optimizer, batch64/context1024, LR fraction0.3, 120-step
+  schedule and selected60. Native RL parameters remain fixed except token dose.
+- Use the existing frozen environment; never synchronize dependencies used by
+  another job. Separate committed clones and base directories for all attempts.
+- Submit with `cs-433/l40s/academic`, one GPU, online W&B. Verify home headroom,
+  scratch capacity and sealed destinations, then export compact records even
+  after failure. Never overwrite an attempt or release held contract jobs.
+
+## Analysis and stopping rule
+
+Read all four official subset counts and macro scores at the predeclared
+endpoints. Verify raw-output SHA256 against each artifact index. Use paired
+per-subset bootstrap for selection contrasts and dose contrasts, explicitly
+conditional on checkpoints. Compare arithmetic calls, correct-with-call,
+correct-without-call and the Python trade-offs. Do not equate a conditional
+interval with training-replicate uncertainty.
+
+Report F1 and F1r contrasts separately; report shared PT and small sample size.
+For the RL-dose arms, show0/10/20M on the exact corresponding finishing parents.
+No intermediate checkpoint promotion, new sweep or automatic retries. Preserve
+negative findings. Incorporate results that finish before **16 December12:00
+Europe/Zurich**; preserve later results separately without delaying submission.
+
+## Progress
+
+- Prepared four frozen recipes. Confirmed parent readability and model/metadata
+  SHA256 on Kuma. Scratch has121TiB shared free at preparation; this is not a
+  personal quota guarantee. Source and scientific settings remain unchanged.
+- Launch receipts and completed evidence will be linked from the submission plan.

@@ -1,5 +1,17 @@
 # Repository instructions for people and coding agents
 
+Latest authorization, 2026-12-15: improve the submission and run bounded
+mechanistic confirmation. Read `configs/studies/20261215-submission-confirmation-v1.json`
+and `experiments/studies/submission_confirmation_20261215.md`. Exactly four
+children: canonical-split short/general finishing60 plus native20M math RL on
+the saved F1r SFT768 parent, and native10M math RL from each existing F1 matched
+finishing60 checkpoint. Fresh provided/RL smoke gates all four. Preserve exact
+catalog bytes, native packing/rewards/optimizer/evaluation, immutable checkouts,
+online W&B, cs-433/l40s/academic and sealed compact exports. No pretraining sweep
+or release of held contract jobs. Selected RL438 package stays fixed; these are
+mechanistic ablations, not automatic candidate promotion. Both SFT parents share
+pretraining. Freeze final endpoints; report all outcomes and replication limits.
+
 Latest authorization,2026-12-12: F1 reproduction +SFT1109 +native20M math RL,
 and one scaled lineage near95%B. Read
 `configs/studies/20261212-f1-sft-rl-v1.json` and

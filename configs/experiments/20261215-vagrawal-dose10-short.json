@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "track": "integration",
+  "hypothesis": "Test whether 10M rather than 20M native math RL retains the finishing benefit from the exact saved canonical-split short finishing60 checkpoint.",
+  "control": "20261214-vagrawal-gsm-short-a02/short_rl (20M) and /short_fin (0M)",
+  "changes": [
+    "Reuse exact finishing60 weights and ledger, no additional SFT. Restart native RL independently with 10M math and zero code tokens. All rewards, sampling, optimizer, LR and full evaluation defaults stay fixed. Different dose trajectories are not guaranteed to have bitwise common prefixes."
+  ],
+  "selection_rule": "Final 10M token endpoint only; compare all four task outcomes at doses0/10/20. Mechanistic ablation, no automatic final-candidate promotion.",
+  "inputs": [
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261214-vagrawal-gsm-short-a02/base/chatsft_checkpoints/20261214-vagrawal-gsm-short-a02-short/model_000060.pt",
+      "destination": "chatsft_checkpoints/20261214-vagrawal-gsm-short-a02-short/model_000060.pt",
+      "sha256": "d85fb8dd55eff19469ecb1d5d8bd7480f5788df5640593bc79486e399093143d",
+      "producer_run": "20261214-vagrawal-gsm-short-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261214-vagrawal-gsm-short-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261214-vagrawal-gsm-short-a02/base/chatsft_checkpoints/20261214-vagrawal-gsm-short-a02-short/meta_000060.json",
+      "destination": "chatsft_checkpoints/20261214-vagrawal-gsm-short-a02-short/meta_000060.json",
+      "sha256": "d06ec0f41040f026b833ec54bebb5a1d736a0046488ea6fdab8e7fd971185e62",
+      "producer_run": "20261214-vagrawal-gsm-short-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261214-vagrawal-gsm-short-a02"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1-a01/base/data/rl/gsm8k",
+      "destination": "data/rl/gsm8k",
+      "sha256": "8cf6a2ea8b1653c7691fac9d3d2c2af2f813791cd486157607eb2602407a87eb",
+      "producer_run": "20261213-pretraining-pt25-combine-f1-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1-a01/base/tokenizer",
+      "destination": "tokenizer",
+      "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+      "producer_run": "20261213-pretraining-pt25-combine-f1-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1-a01"
+    }
+  ],
+  "stages": [
+    {
+      "name": "budget",
+      "module": "scripts.experiment_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261215-submission-dose10.json"
+      ]
+    },
+    {
+      "name": "flops-baseline",
+      "module": "scripts.check_flops",
+      "distributed": false,
+      "args": [
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "rl",
+      "module": "scripts.chat_rl",
+      "distributed": false,
+      "args": [
+        "--source=sft",
+        "--model-tag=20261214-vagrawal-gsm-short-a02-short",
+        "--model-step=60",
+        "--output-tag={run_id}-short-rl",
+        "--math-tokens=10000000",
+        "--code-tokens=0",
+        "--save-every=100",
+        "--run={run_id}-rl",
+        "--device-type=cuda"
+      ]
+    },
+    {
+      "name": "evaluate-rl",
+      "module": "scripts.capture_eval",
+      "distributed": false,
+      "args": [
+        "--model=rl:{run_id}-short-rl",
+        "--stem={run_dir}/metrics/short_rl"
+      ]
+    }
+  ]
+}

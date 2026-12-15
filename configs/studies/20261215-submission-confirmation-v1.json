@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "track": "integration",
+  "authorization": "User 2026-12-15: improve submission and run additional ablations; exactly four bounded children, no pretraining sweep.",
+  "arms": [
+    "20261215-vagrawal-confirm-short",
+    "20261215-vagrawal-confirm-general",
+    "20261215-vagrawal-dose10-short",
+    "20261215-vagrawal-dose10-general"
+  ],
+  "smoke_recipe": "configs/experiments/20261214-vagrawal-submission-smoke.json",
+  "smoke_attempt": "20261215-vagrawal-confirm-smoke-a01",
+  "study": "experiments/studies/submission_confirmation_20261215.md",
+  "selection": "Mechanistic analysis only; selected PT25 RL438 package remains fixed.",
+  "estimated_gpu_hours": 1.8,
+  "nominal_budget_flops": 3e+18,
+  "analysis_cutoff": "2026-12-16T12:00:00+01:00",
+  "prohibitions": [
+    "No source text, native reward, architecture, optimizer or official evaluation changes.",
+    "No release of unrelated held contract jobs.",
+    "No unbounded retries or additional arms.",
+    "No claim of independent PT replication; both F1 parents share PT."
+  ]
+}
