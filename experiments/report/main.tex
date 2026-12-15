@@ -9,7 +9,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A small language model can improve its training loss while making little progress on downstream mathematics and Python tasks. We investigate this gap under a $3\times10^{18}$ FLOP budget, starting from random initialization and using a fixed evaluator. Our study proceeds from domain-specific pretraining and broader supervised coverage to an output-level diagnosis: the strongest early parent never invokes its calculator on standalone arithmetic. Brief supervised finishing on existing calculator demonstrations followed by fixed math reinforcement learning (RL) yields 51.40\% validation accuracy, versus 38.80\% for direct RL from the same supervised parent. A second supervised realization reaches 50.98\%, and an independent end-to-end rebuild reaches 49.77\%. Arithmetic improves to 167/200 in both selected realizations, although general Python function synthesis remains weak. The selected lineage costs 81.19\% of the budget. Our ablations support the finishing stage's value, while the specific benefit of filtering for short calculator solutions remains uncertain.
+A small language model can improve its training loss while making little progress on downstream mathematics and Python tasks. We investigate this gap under a $3\times10^{18}$ FLOP budget, starting from random initialization and using a fixed evaluator. Our study proceeds from domain-specific pretraining and broader supervised coverage to an output-level diagnosis: the strongest early parent never invokes its calculator on standalone arithmetic. Brief supervised finishing on existing calculator demonstrations followed by fixed math reinforcement learning (RL) yields 51.40\% validation accuracy, versus 38.80\% for direct RL from the same supervised parent. A second supervised realization reaches 50.98\%, and an independent end-to-end rebuild reaches 49.77\%. Arithmetic improves to 167/200 in both selected realizations, although general Python function synthesis remains weak. The selected lineage costs 81.19\% of the budget. A canonical-split, approximately length-matched comparison supports short-example selection before RL, while its advantage after RL remains uncertain.
 \end{abstract}
 
 \begin{figure*}[t]
@@ -20,13 +20,13 @@ A small language model can improve its training loss while making little progres
 
 \begin{figure*}[t]
 \centering\includegraphics[width=.97\textwidth]{allocation_ablation}
-\caption{\textbf{Compute and matched ablations.} (a) Gray points are the 95\%-budget allocation candidates; colored points identify intermediate and final policies. Each is a measured endpoint, and the scatter does not establish a scaling law. (b) Paired macro-score differences with conditional 95\% intervals. The large finishing-stage gain is more resolved than the smaller historical short-versus-general finishing contrast. F1 and F1r share one pretrained checkpoint.}
+\caption{\textbf{Compute and matched ablations.} (a) Gray points are the 95\%-budget allocation candidates; colored points identify intermediate and final policies. Each is a measured endpoint, and the scatter does not establish a scaling law. (b) Paired macro-score differences with conditional 95\% intervals. The diamond is the new canonical-split, approximately length-matched comparison. F1 and F1r share one pretrained checkpoint.}
 \label{fig:allocation}
 \end{figure*}
 
 \begin{figure*}[t]
 \centering\includegraphics[width=.97\textwidth]{capabilities}
-\caption{\textbf{Where performance changes.} (a) F1's gain is concentrated in arithmetic, with code trade-offs. (b) Arithmetic answer proportions with a calculator call and/or correct final answer. Blank bar height represents incorrect answers without a call. Both final models solve 83.5\% of arithmetic, despite differing call rates. Counts are extracted from the raw native special-token traces.}
+\caption{\textbf{Where performance changes.} (a) F1's gain is concentrated in arithmetic, with code trade-offs. (b) Arithmetic answer proportions with a calculator call and/or correct final answer. Light gray represents incorrect answers without a call. Both final models solve 83.5\% of arithmetic, despite differing call rates. Counts are extracted from the raw native special-token traces.}
 \label{fig:capabilities}
 \end{figure*}
 
@@ -76,7 +76,7 @@ Program-aided reasoning motivates distinguishing operation choice from execution
 \subsection{Intervention and comparisons}
 Finishing starts from SFT768 with a fresh optimizer. It uses batch 64, context 1024, LR fraction 0.3, 10\% warmup and 50\% warmdown. The schedule is 120 updates, with update 60 selected. We preserve that full schedule when reproducing the selected checkpoint. Mixture weights are short GSM8K:12, full GSM8K:1, MBPP:4, TinyGSM:0.04. These define finite mixture construction rather than compute fractions. We then run native RL to its final 20M math-token endpoint with zero code tokens. The selected finishing stage costs only 0.1014\% of the full budget.
 
-General-GSM finishing uses the same optimizer and horizon with weights GSM8K:4, MBPP:4, TinyGSM:0.04. It reaches 48.67\% and 49.33\% after RL. Short finishing reaches 51.40\% and 50.98\%. Thus the historical comparison changes selection and sampling weights. The follow-up matched study restricts both aliases to a common canonical training split and matches source cardinality and approximate length. Its results remain pending and do not enter the current conclusions.
+General-GSM finishing uses the same optimizer and horizon with weights GSM8K:4, MBPP:4, TinyGSM:0.04. It reaches 48.67\% and 49.33\% after RL. Short finishing reaches 51.40\% and 50.98\%. Thus the historical comparison changes selection and sampling weights. The follow-up matched study restricts both aliases to a common canonical training split and matches source cardinality and approximate length. Each alias has 2320 training rows after splitting; 58.7\% of the general alias already has one or two calls. At selected update 60, occupied positions differ by at most 0.74 percentage points between arms. The short and general variants score 46.08\% and 40.42\% before RL, then 48.94\% and 47.01\% after RL.
 
 \begin{table}[t]
 \centering\small\setlength{\tabcolsep}{3pt}
@@ -99,7 +99,7 @@ Fresh rebuild + package &146&67&139&10&49.77\\\bottomrule
 \end{table}
 
 \section{Results and remaining failure modes}
-Finishing followed by RL improves over direct RL by 12.60 and 12.78 points on the exact corresponding supervised parents. Conditional paired intervals are $[8.76,16.34]$ and $[9.13,16.43]$. RL after finishing adds 7.67 and 4.29 points. By contrast, the short-versus-general finishing differences of 2.74 and 1.65 points have intervals spanning zero. The evidence supports the whole finishing intervention more strongly than the precise short filter.
+Finishing followed by RL improves over direct RL by 12.60 and 12.78 points on the exact corresponding supervised parents. Conditional paired intervals are $[8.76,16.34]$ and $[9.13,16.43]$. RL after finishing adds 7.67 and 4.29 points. By contrast, the short-versus-general finishing differences of 2.74 and 1.65 points have intervals spanning zero. The new matched comparison yields +5.66 points before RL, with interval $[2.39,8.93]$, and +1.93 after RL, with interval $[-1.47,5.20]$. This supports an immediate SFT benefit under the tested selection, while the final RL advantage is unresolved. Each arm has one training realization.
 
 
 
@@ -112,9 +112,9 @@ In MBPP, 59/82 and 66/84 incorrect answers parse and define the requested functi
 
 
 \section{Integrity, limitations and conclusion}
-All selected weights originate from random initialization and use catalog text through the standard pipeline. Every selected short conversation matches unchanged catalog content. Reapplying the official overlap checker to full/short GSM8K and MBPP training pools flags zero matches against the released suite. Independently splitting the short alias nevertheless puts 133 training conversations in the full source's internal validation split. This affects internal likelihood comparisons. The official task validation suite is distinct. Our new matched study uses a canonical split to remove this internal overlap.
+All selected weights originate from random initialization and use catalog text through the standard pipeline. Every selected short conversation matches unchanged catalog content. Reapplying the official overlap checker to full/short GSM8K and MBPP training pools flags zero matches against the released suite. Independently splitting the short alias nevertheless puts 133 training conversations in the full source's internal validation split. This affects internal likelihood comparisons. The official task validation suite is distinct. The matched follow-up excludes the full-source internal holdout from both selected pools.
 
-Both selected checkpoints exactly reproduced all 638 answers under independent canonical inference. The separately trained full rebuild scores 49.77\%, showing that recipe reproduction differs from replaying fixed weights. F1/F1r share a pretrained checkpoint, and the repeated validation-guided selection limits conclusions about hidden-test performance. Later variants have individual scores up to 52.17\%; none cleared its recorded promotion criterion. We claim the selected design's measured performance and comparison limits, rather than global optimality.
+Both selected checkpoints exactly reproduced all 638 answers under independent canonical inference. The packaged RL438 candidate independently scores 51.40\% with the official defaults and remains within budget. The separately trained full rebuild scores 49.77\%, showing that recipe reproduction differs from replaying fixed weights. F1/F1r share a pretrained checkpoint, and the repeated validation-guided selection limits conclusions about hidden-test performance. Later variants have individual scores up to 52.17\%; none cleared its recorded promotion criterion. We claim the selected design's measured performance and comparison limits, rather than global optimality.
 
 Our selected ledger allocates 70.0004\% to pretraining, 10.3865\% to broad SFT, 0.1014\% to finishing, and 0.7009\% to RL. The cumulative total is 81.1892\% of budget. Rule-based selection has declared $C_{data}=0$. Additional finishing updates beyond the selected step are exploration. The same recipe completed a fresh one-GPU rebuild and packaging. The written \texttt{NPROC} requirement remains open because the audited packed loader is single-GPU. The contribution is a reproducible diagnosis-to-intervention chain: domain data and coverage establish the starting policy, failure traces identify arithmetic tool use, and a small finishing stage changes the outcome of fixed native RL. Python semantics and answer finalization remain clear limits.
 
@@ -143,6 +143,19 @@ Magicoder &37784&26116&37439&1\\
 SmolTalk &459707&315525&455685&1\\\bottomrule
 \end{tabular}\end{table}
 
+
+\paragraph{Matched finishing follow-up.} Both arms use the same saved F1 SFT768 weights and native optimizer initialization. Original full GSM8K training rows define eligibility. We match 2442 selected rows before an alias-local split using 64-token length bins, leaving 2320 training rows per alias. General selection contains 1362 one/two-call rows and overlaps the selected pool; it tests enrichment rather than absence of short solutions. At update60, short/general occupied shares are 30.95/31.68\% for the selected alias, 10.87/10.77\% for full GSM8K, 2.27/2.23\% for MBPP, and 55.92/55.32\% for TinyGSM. Source weights and occupied shares use different units. Arithmetic calls increase from 133/200 in general finishing to 149/200 in short finishing. After RL they converge to 161/200 and 166/200, respectively, consistent with the smaller final accuracy difference.  Both selected aliases consume about 99\% of their unique training rows, with at most ten presentations per row. Whole-conversation repetition is declared in the finishing recipe. These statistics are observations from native packing, not estimates from prefetch counts.
+
+\begin{table}[ht]\centering\small
+\caption{Canonical-split finishing ablation on the same F1 SFT768 parent.}
+\begin{tabular}{lrrrrr}\toprule
+Endpoint & A/200 & G/147 & P/200 & M/91 & Score (\%)\\\midrule
+General, finishing60 &99&52&136&8&40.42\\
+Short, finishing60 &129&60&136&10&46.08\\
+General + RL20M &142&59&134&9&47.01\\
+Short + RL20M &153&63&133&9&48.94\\\bottomrule
+\end{tabular}\end{table}
+
 \section{Reproduction and accounting}
 
 \begin{table}[ht]
@@ -162,16 +175,16 @@ Figures and the complete endpoint table are rebuilt with the tracked \texttt{bui
 
 The d12 configuration uses a global batch of 512, microbatches of 32, and context length 1024 for pretraining and broad SFT. Its base learning rates are 0.3 for embeddings, 0.008 for unembeddings, 0.02 for matrices and 0.5 for scalars. Weight decay is 0.28, warmup lasts 40 updates, warmdown occupies 65\% of training, and the final LR fraction is 0.05. Finishing resets the optimizer and changes batch and normalized schedule as described in the main text. Exact reproduction retains the 120-step schedule and loads checkpoint 60 for RL. Native RL uses fixed problems, rewards, rollout sampling, optimizer and learning rate, with final sampled math-token budget 20M and code 0. The selected RL endpoints differ by numerical realization (438 and 445), as does the fresh rebuild (441).
 
-Recoverable checkpoint ledgers for 127 recorded attempts account for at least $1.173\times10^{20}$ training FLOPs across 195 streams. We use the maximum prefix per stage/model tag/run to deduplicate shared ancestors and intermediate checkpoints. This is an observed subtotal because missing partial runs and reused tags can reduce recovery. It excludes smoke, model-based data selection and evaluation. Subtracting the submitted lineage gives approximately $1.149\times10^{20}$ FLOPs of recorded exploration. It is a separate accounting term from the final budget.
+Recoverable checkpoint ledgers for 129 recorded attempts account for at least $1.174\times10^{20}$ training FLOPs across 199 streams. We use the maximum prefix per stage/model tag/run to deduplicate shared ancestors and intermediate checkpoints. This is an observed subtotal because missing partial runs and reused tags can reduce recovery. It excludes smoke, model-based data selection and evaluation. Subtracting the submitted lineage gives approximately $1.149\times10^{20}$ FLOPs of recorded exploration. It is a separate accounting term from the final budget.
 
 \section{Complete recorded endpoints}
 Table entries preserve all four correct counts, macro score and actual cumulative budget. Public-suite selection and missing training replicates apply throughout. Rows from diagnostic rescoring retain their identity in the source CSV. A full endpoint is not necessarily a prospective controlled treatment. The table contains record-level full evaluations and the colleague's recovered integration endpoints, with their distinct stages. Missing model replicas must not be interpreted as zero variance.
-\input{full_results}
+{\small\input{full_results}}
 \section{Ethical risks}
 A plausible harm is misplaced trust in incorrect arithmetic or automatically generated code. Students using such a model for homework or tutoring can see fluent reasoning and an apparently precise number, which may make an incorrect solution look authoritative. Developers who reuse its generated functions could propagate incorrect behavior to end users. Misuse in these domains has different severity: an incorrect worked example can confuse a learner, while a function incorporated into a real application can cause persistent errors. We consider the likelihood substantial if the model is presented without its task limits. Our evidence is the released evaluation, where the two selected exploration checkpoints and the fresh rebuild solve seven to ten MBPP problems out of 91, and where calculator invocation still sometimes gives a wrong final answer. The evaluation covers small benchmark problems rather than representative production use, so we cannot estimate the risk of deployment directly.
 
 We address the risk by publishing separate task outcomes and the model's failure cases, and by presenting this checkpoint as a research artifact intended for the course benchmark. For the report we inspect when the program prints a scalar, performs the wrong operation, or fails execution. These observations inform the limits we attach to the score. We disclose the calculator's role so that users can distinguish exact execution from the model's choice of expression. Any use of the code outputs should include independent human review and tests suitable for the application. We also retain recipes and data fingerprints to make errors and provenance auditable. The project's access controls and documented evaluation are useful for academic reproducibility, but do not establish reliability in educational or production settings.
 
 \section{Use of AI tools}
-Codex assisted with repository and experiment orchestration, configuration and validation scripts, log and checkpoint audits, result reconciliation, generation diagnostics, and drafting and compiling this report. The team used AI assistance to formulate hypotheses and check implementation details. Proposed claims were tied to recorded outputs, ledgers and original configs. The authors are responsible for checking the reports, code, figure and package before submission. The training pipeline used only permitted catalog examples; the AI tools used for research assistance did not generate training conversations or serve as data-selection scorers.
+Codex assisted with experiment orchestration, code and configuration, artifact audits, error analysis, figure generation, and drafting and compiling this report. The team used AI assistance to formulate hypotheses and check implementation details. Quantitative claims were reconciled with saved outputs, ledgers and source configurations. The authors retain responsibility for the submission. Research assistance produced no training conversations and supplied no model-based data-selection scores. Training used only permitted catalog records.
 \end{document}

@@ -1,5 +1,7 @@
 # Shared experiment index
 
+**15 December submission status:** All three final jobs completed. Matched short/general score48.9368%/47.0065% afterRL, with a larger SFT-stage difference. The packaged51.4019% checkpoint is independently confirmed. [Current plan](final_handoff/PLAN.md), [matched analysis](final_handoff/matched_gsm_results.json).
+
 **Submission preparation, 14 December:** [Plan and progress](final_handoff/PLAN.md) and [submission handoff](final_handoff/README.md). Jobs 5332328–5332330 cover the fresh package replay and matched GSM8K finishing comparison. Initial smoke 5331793 failed the unavailable quota query before recorder staging; retries verified actual home metadata space. [Receipts](final_handoff/kuma_launch.json).
 
 **13 December PT25 independent audit:** [report](analysis/20261213-pt25-audit/report.md). Colleague short finals51.4019%/50.9818% at81.19%B. Read-only job5312886 completed; both638-problem canonical replays match every answer/correctness label. No policy training/reference promotion. Full submission reconstruction pending; internal split and stricter team-protocol qualifications documented.

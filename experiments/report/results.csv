@@ -92,3 +92,7 @@ run,source,score_percent,budget_percent,A,G,P,M
 20261214-pretraining-pt28-clean-f1r-a01/cln_rl,experiments/final_handoff/pretraining_results.json,49.65332286760858,81.18980113362987,157,65,143,4
 20261214-pretraining-pt28-clean-f1r-a01/clnone_fin,experiments/final_handoff/pretraining_results.json,43.250588697017264,80.48832903968194,115,45,150,9
 20261214-pretraining-pt28-clean-f1r-a01/clnone_rl,experiments/final_handoff/pretraining_results.json,49.877223966509675,81.18972091327677,143,65,150,8
+20261214-vagrawal-gsm-short-a02/short_fin,experiments/records/20261214-vagrawal-gsm-short-a02/metrics/short_fin.json,46.07633437990581,80.48832903968194,129,60,136,10
+20261214-vagrawal-gsm-short-a02/short_rl,experiments/records/20261214-vagrawal-gsm-short-a02/metrics/short_rl.json,48.93681318681319,81.18897032253116,153,63,133,9
+20261214-vagrawal-gsm-general-a02/short_fin,experiments/records/20261214-vagrawal-gsm-general-a02/metrics/short_fin.json,40.41633961276819,80.48832903968194,99,52,136,8
+20261214-vagrawal-gsm-general-a02/short_rl,experiments/records/20261214-vagrawal-gsm-general-a02/metrics/short_rl.json,47.00654107796965,81.18876763434537,142,59,134,9

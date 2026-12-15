@@ -1,17 +1,20 @@
 # CS433 submission handoff
 
-The first-choice candidate is **PT25 short RL438**, which reproduced **51.40%** in an independent official checkpoint replay. It has a separate one-policy package staged from verified weights and all 12 fingerprint-matched source manifests. Its default packaged evaluation is queued for final confirmation. The fallback and from-scratch reproduction evidence is **RL441**, produced on one L40S by job `5311323` using the audited runner from `3af6071`. Independent packaged job `5332328` reproduced **49.77% validation** at **81.1903% of the budget** and passed the required smoke and FLOP checks. Use the correct score for each checkpoint.
+The first-choice candidate is **PT25 short RL438**, which reproduced **51.40%** in an independent official checkpoint replay. It has a separate one-policy package staged from checked weights and all 12 fingerprint-matched source manifests. Its default packaged evaluation also reproduced 51.401949% in job 5332939, with all 638 questions and within budget. The fallback and from-scratch reproduction evidence is **RL441**, produced on one L40S by job `5311323` using the audited runner from `3af6071`. Independent packaged job `5332328` reproduced **49.77% validation** at **81.1903% of the budget** and passed the required smoke and FLOP checks. Use the correct score for each checkpoint. Independent scientific review remains pending.
 
 - [Submission plan and progress](PLAN.md)
 - [Compiled report draft](../../output/pdf/cs433-report-draft.pdf) and [source in the course LaTeX template](../report/main.tex)
 - [First-choice RL438 package](package_rl438.json), [verified tar](package_rl438_tar_receipt.json) and [packaged evaluation recipe](../../configs/experiments/20261214-vagrawal-pt25-package-eval.json)
 - [Fallback package inventory and compute ledger](rebuild_inventory.json), [verified original backup](package_backup.json), [candidate with completed data card](package_candidate.json), [verified transferable tar](package_tar_receipt.json)
+- [Completed matched GSM ablation](matched_gsm_results.json), including the SFT-stage and post-RL intervals, with [hash-checked call counts](matched_gsm_tools.json)
 - [Saved paired comparisons](paired_comparisons.json), [matched parent ledgers](matched_lineage.json), [recorded compute subtotal](exploration_compute.json), [code-output diagnostics](code_trace_audit.json), [calculator failure analysis](calculator_failure_audit.json)
 - [Data contributor summary](../people/data.md) and [cross-study results](../SUMMARY.md)
 - [Chahd's RL dose study](../../configs/studies/20261210-achkrou-rl-pt10f1-v1.json), [20M repeat](../records/20261210-achkrou-c4-rl-m20r-a01/review.md), [30M failure](../records/20261210-achkrou-c4-rl-m30-a01/review.md), [original SFT and RL branch](https://github.com/vikhyatt/CS433-project-build-your-own-llm/tree/3f9a2a5df4da5cdbe4ff8e04e8b16d0ffad4b429)
 - [Amoussi's F1 and finishing results](pretraining_results.json), [original branch and handoff](https://github.com/vikhyatt/CS433-project-build-your-own-llm/tree/5f62cf323a7530693f9d4b2d5be50f4dbb6db9a0), [independent PT25 audit](../analysis/20261213-pt25-audit/report.md)
 
 Recompute the eight paired intervals with `python experiments/final_handoff/reproduce_paired_comparisons.py <attempt-root>`. The script validates the original output hashes before comparison.
+
+Add `--matched-gsm` to include the two canonical-split comparisons. With both new attempt archives extracted under the same root, `python experiments/final_handoff/audit_matched_tools.py <attempt-root>` reproduces their calculator-call counts and verifies the raw-output hashes.
 
 The selected code path is integrated here. The imported historical recipes retain their original source commit and external checkpoint ancestry. Use those revisions for historical reconstructions. The model package is separate from Git because it contains a large binary. The recorded home backup is on Kuma and must still be delivered by a course-approved, grader-accessible method. The package score and ledger should be attached alongside the tagged source commit.
 

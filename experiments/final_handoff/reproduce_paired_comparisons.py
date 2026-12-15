@@ -55,6 +55,7 @@ def compare(before, after, n_resamples=10_000):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('root', type=Path, help='directory holding the original execution records')
+    parser.add_argument('--matched-gsm', action='store_true', help='also compare the canonical-split finishing study')
     args = parser.parse_args()
     result = {}
     for realization in ('f1', 'f1r'):
@@ -69,6 +70,11 @@ def main():
         }
         for label, (before, after) in comparisons.items():
             result[f'{realization}:{label}'] = compare(before, after)
+    if args.matched_gsm:
+        short = args.root / '20261214-vagrawal-gsm-short-a02'
+        general = args.root / '20261214-vagrawal-gsm-general-a02'
+        for stage in ('short_fin', 'short_rl'):
+            result['matched_gsm:' + stage] = compare((general, stage), (short, stage))
     print(json.dumps(result, indent=2))
 
 

@@ -44,7 +44,8 @@
       "recipe": "configs/experiments/20261214-vagrawal-gsm-short.json",
       "attempt": "20261214-vagrawal-gsm-short-a02",
       "checkout": "/home/vagrawal/cs433-llm/checkouts/submission-20261214-quota-a02-gsm-short",
-      "commit": "0a39013454cbccea0e7eb758fe894f5b3e988f75"
+      "commit": "0a39013454cbccea0e7eb758fe894f5b3e988f75",
+      "outcome": "COMPLETED 0:0; all recorder stages and full official evaluations passed."
     },
     "gsm-general": {
       "job_id": 5332330,
@@ -52,7 +53,8 @@
       "recipe": "configs/experiments/20261214-vagrawal-gsm-general.json",
       "attempt": "20261214-vagrawal-gsm-general-a02",
       "checkout": "/home/vagrawal/cs433-llm/checkouts/submission-20261214-quota-a02-gsm-general",
-      "commit": "0a39013454cbccea0e7eb758fe894f5b3e988f75"
+      "commit": "0a39013454cbccea0e7eb758fe894f5b3e988f75",
+      "outcome": "COMPLETED 0:0; all recorder stages and full official evaluations passed."
     }
   },
   "package_rl438": {
@@ -70,6 +72,7 @@
     "commit": "7638f30a7f207f3ef96f19b3c197ce0e36894f95",
     "checkout": "/home/vagrawal/cs433-llm/checkouts/submission-rl438-package-eval-a01",
     "time_limit": "00:30:00",
-    "signal": "B:USR1@120"
+    "signal": "B:USR1@120",
+    "outcome": "COMPLETED 0:0. Full packaged default evaluation: 51.401949%, all638, within budget."
   }
 }

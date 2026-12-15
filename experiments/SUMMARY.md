@@ -1121,3 +1121,16 @@ review/sign-off or working-reference promotion; archive storage is temporary.
 | F1r finishing60 +RL20M |167|54|152|7|50.9818|70.000435/10.487894/0.701632/81.189961|
 
 Independent read-only job5312886 COMPLETED/0:0,2m37s: both full638 final replays have zero output/correctness drift; archive destination verified and compact record imported. Arithmetic tool-use182/200 and165/200; MBPP remains weak. Both share one PT realization. Selection is validation-adaptive; no hidden-test guarantee.133 short-training rows cross full-source internal holdout (distinct from official evaluation; audited GSM/MBPP pools have zero original decontamination hits). W&B dummy/repetition/gate evidence deviate from our stricter team protocol, not demonstrated course-method prohibitions. Full from-scratch submission job5311323 pending; no full submission certification or operational reference promotion. Audit awaits an independent reviewer.
+
+## Submission ablations and package evaluation, 15 December 2026
+
+The final staged RL438 package independently reproduces 51.401949% on all 638 official validation problems in job 5332939 (COMPLETED/0:0), within 81.189230% of B. The fresh rebuild RL441 separately scores 49.766811%. Their files retain distinct checkpoint identities. Scientific review remains pending.
+
+| Canonical-split finishing arm | A/200 | G/147 | P/200 | M/91 | Overall% | PT/SFT/RL/total%B |
+|---|---:|---:|---:|---:|---:|---|
+| Short, finishing60 |129|60|136|10|46.0763|70.000435/10.487894/0.000000/80.488329|
+| Short, final RL20M |153|63|133|9|48.9368|70.000435/10.487894/0.700641/81.188970|
+| General, finishing60 |99|52|136|8|40.4163|70.000435/10.487894/0.000000/80.488329|
+| General, final RL20M |142|59|134|9|47.0065|70.000435/10.487894/0.700439/81.188768|
+
+Both arms use the exact same F1 SFT768 parent and optimizer initialization, batch 64, a 120-step schedule with step 60 selected, and unchanged native 20M math/0 code RL. Whole canonical-training conversations are selected, matching the pre-split count of 2442 and 64-token length bins, leaving 2320 training rows in each alias. At step 60, occupied shares differ by at most 0.734 percentage points. General includes 1362 one/two-call rows. Each arm has one training realization. Short minus general is +5.6600 points before RL (paired 95% interval [2.3910, 8.9348]) and +1.9303 after RL ([-1.4681, 5.1963]). This supports an immediate SFT effect; the post-RL advantage remains unresolved. All stages passed; indexed raw outputs and 59 compact files were reconciled. Scratch archives are temporary. [Paired evidence](final_handoff/matched_gsm_results.json), [plan/current status](final_handoff/PLAN.md).

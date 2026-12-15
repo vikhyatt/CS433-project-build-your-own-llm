@@ -8,8 +8,13 @@
   "experiments/records/20261203-vagrawal-sftlong-01-sft-a01/metrics/final_protocol_audit.json": "0f6948851df34e4aededce8a37f09cda6d2c01e16e7821a2702e5360f8449d1f",
   "experiments/analysis/20261210-budget95-results.json": "c2c5350b51e14612ae1ee4d249cf0d352bdcdc624f7be312b26f21457574c567",
   "experiments/final_handoff/paired_comparisons.json": "41d125146a09271209ef217b148ddb2d33812e3b8e3241cac333f1c0a9240218",
+  "experiments/final_handoff/matched_gsm_results.json": "f385f496a4df74e36b42f5c6168fc9f4aed88c7ca22ba451f6a1cf07efcb4f18",
   "experiments/analysis/20261213-pt25-audit/checks.json": "0439b80dbedbe707ebe74a1da5bc260268d1403a5c45056f604ed93b084056f3",
   "experiments/final_handoff/calculator_failure_audit.json": "b7fc37ff09798ec39ea2f525fed81627ca28d55d46b2152d02b39506ab0e618c",
   "experiments/final_handoff/code_trace_audit.json": "d9f139ea0a5cea3a47acc5258b98e530ee8a60e7789ab6014cb2841e3c295513",
+  "experiments/records/20261214-vagrawal-gsm-short-a02/metrics/short_fin.json": "c93a67277a93d4f55225cd03205410e186f1a264c53e94b1db8be4d0716fe055",
+  "experiments/records/20261214-vagrawal-gsm-short-a02/metrics/short_rl.json": "5071ccc638b9d6df904e7717e24183635d07e66c31957fecee8681dc466c986d",
+  "experiments/records/20261214-vagrawal-gsm-general-a02/metrics/short_fin.json": "16bb9d8b83b459b2928ef1e64ad033f3290d130d29627449b08db521ce3e3e71",
+  "experiments/records/20261214-vagrawal-gsm-general-a02/metrics/short_rl.json": "e860668e6d144dc80966da0019cba34a20e6f063e33bea70efab909e9420b8af",
   "experiments/report/source_profile.json": "b455406728d693d4248c9ee785797e7ec07707f202103c05a75750d13a8397b3"
 }

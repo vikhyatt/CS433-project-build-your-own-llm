@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "id": "20261214-vagrawal-pt25-package-eval-a02",
+  "recipe": {
+    "version": 1,
+    "owner": "vagrawal",
+    "track": "integration",
+    "hypothesis": "The packaged PT25 exploration checkpoint RL438 independently reproduces 51.401949% on the full official validation suite.",
+    "control": "Original PT25 short_rl result and independent read-only checkpoint replay 5312886.",
+    "changes": [
+      "Evaluate the assembled one-policy package with the original solver and default settings. The exact weights and tokenizer match the independently replayed original; every rebuilt manifest matches its original ledger fingerprint. No optimizer updates."
+    ],
+    "selection_rule": "All 638 problems, exact original subset counts, within budget and identical official predictions.",
+    "inputs": [
+      {
+        "source": "/home/vagrawal/cs433-llm/final/pt25-f1-rl438-candidate",
+        "destination": "pt25-package",
+        "sha256": "2bcb6f1ded1c42d11f526ea0e89796fe192537865f3f11a8f5ccab41e6537cf4",
+        "producer_run": "20261213-pretraining-pt25-combine-f1-a01",
+        "uri": "file:///home/vagrawal/cs433-llm/final/pt25-f1-rl438-candidate"
+      }
+    ],
+    "stages": [
+      {
+        "name": "final-package-evaluate",
+        "module": "scripts.evaluate",
+        "distributed": false,
+        "args": [
+          "--submission={base_dir}/pt25-package",
+          "--output={run_dir}/metrics/final.json",
+          "--save-outputs={run_dir}/metrics/final_outputs.jsonl"
+        ]
+      }
+    ]
+  },
+  "commands": [
+    {
+      "name": "final-package-evaluate",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.evaluate",
+        "--submission=/scratch/vagrawal/cs433-llm/attempts/20261214-vagrawal-pt25-package-eval-a02/base/pt25-package",
+        "--output=/scratch/vagrawal/cs433-llm/attempts/20261214-vagrawal-pt25-package-eval-a02/metrics/final.json",
+        "--save-outputs=/scratch/vagrawal/cs433-llm/attempts/20261214-vagrawal-pt25-package-eval-a02/metrics/final_outputs.jsonl"
+      ]
+    }
+  ],
+  "commit": "7638f30a7f207f3ef96f19b3c197ce0e36894f95",
+  "started_at": "2026-12-14T22:38:05+00:00",
+  "status": "executed",
+  "python": "3.10.21 (main, Sep 29 2026, 14:59:52) [Clang 22.1.3 ]",
+  "executable": "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+  "platform": "Linux-5.14.0-427.42.1.el9_4.x86_64-x86_64-with-glibc2.34",
+  "host": "kl012",
+  "nproc": 1,
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "WANDB_MODE": "online",
+    "WANDB_RUN_GROUP": "20261214-vagrawal-pt25-package-eval-a02",
+    "WANDB_DIR": "/home/vagrawal/cs433-llm/telemetry/20261214-vagrawal-pt25-package-eval-a02",
+    "SLURM_JOB_ID": "5332939",
+    "SLURM_JOB_NODELIST": "kl012",
+    "SLURM_JOB_ACCOUNT": "cs-433",
+    "SLURM_JOB_PARTITION": "l40s",
+    "SLURM_CPUS_PER_TASK": "8",
+    "SLURM_JOB_QOS": "academic",
+    "PYTHONUNBUFFERED": "1",
+    "HF_HOME": "/scratch/vagrawal/cs433-llm/cache/huggingface",
+    "UV_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/uv",
+    "UV_PROJECT_ENVIRONMENT": "/home/vagrawal/cs433-llm/environment/.venv",
+    "KUMA_HOME_ROOT": "/home/vagrawal/cs433-llm",
+    "KUMA_RUN_ROOT": "/scratch/vagrawal/cs433-llm",
+    "KUMA_ARCHIVE_ROOT": "/scratch/vagrawal/cs433-llm/archives",
+    "KUMA_ARCHIVE_POLICY": "scratch",
+    "KUMA_QUOTA_SNAPSHOT": "/home/vagrawal/cs433-llm/storage/home-quota.json",
+    "TORCHINDUCTOR_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/torchinductor",
+    "TRITON_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/triton",
+    "CUDA_CACHE_PATH": "/scratch/vagrawal/cs433-llm/cache/cuda",
+    "XDG_CACHE_HOME": "/scratch/vagrawal/cs433-llm/cache/xdg",
+    "WANDB_CACHE_DIR": "/scratch/vagrawal/cs433-llm/cache/wandb",
+    "WANDB_DATA_DIR": "/scratch/vagrawal/cs433-llm/cache/wandb-data",
+    "TMPDIR": "/scratch/vagrawal/cs433-llm/tmp",
+    "UV_LINK_MODE": "copy"
+  },
+  "base_dir": "/scratch/vagrawal/cs433-llm/attempts/20261214-vagrawal-pt25-package-eval-a02/base",
+  "stages": [
+    {
+      "name": "final-package-evaluate",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.evaluate",
+        "--submission=/scratch/vagrawal/cs433-llm/attempts/20261214-vagrawal-pt25-package-eval-a02/base/pt25-package",
+        "--output=/scratch/vagrawal/cs433-llm/attempts/20261214-vagrawal-pt25-package-eval-a02/metrics/final.json",
+        "--save-outputs=/scratch/vagrawal/cs433-llm/attempts/20261214-vagrawal-pt25-package-eval-a02/metrics/final_outputs.jsonl"
+      ],
+      "started_at": "2026-12-14T22:38:32+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-14T22:39:03+00:00",
+      "seconds": 30.89647836610675
+    }
+  ],
+  "finished_at": "2026-12-14T22:39:03+00:00"
+}

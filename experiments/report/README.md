@@ -1,6 +1,6 @@
 # Research report and evidence
 
-`main.tex` is the current four-page main report in the course IEEE class. References and appendices follow. The appendix includes training-source EDA, exact settings, compute recovery limits, 93 recorded full-evaluation endpoints, ethics and AI-use disclosure.
+`main.tex` is the current four-page main report in the course IEEE class. References and appendices follow. The appendix includes training-source EDA, exact settings, compute recovery limits, 97 recorded full-evaluation endpoints, ethics and AI-use disclosure.
 
 Rebuild all five figures and the endpoint tables from the repository root with:
 
@@ -20,4 +20,6 @@ python3 experiments/report/profile_sources.py /path/to/20261213-pretraining-pt25
 
 The profile contains character lengths and calculator-call counts, with no problem or answer text. Original source-file hashes are retained. The numeric call and syntax failure audits are indexed under `experiments/final_handoff`. Paired intervals can be recomputed using that directory's original-output hash-checking analysis script.
 
-Interpretation limits are part of the paper. The coverage correction also changes realized mixture shares. The historical short/general finishing contrast changes sample weights and lengths. The fixed-checkpoint bootstrap omits training variance and adaptive-selection bias. The two selected F1 supervised realizations share a pretrained model. The fresh rebuilt package has its own score. New matched studies remain pending until complete official evaluation and evidence reconciliation.
+Interpretation limits are part of the paper. The coverage correction also changes realized mixture shares. The historical short/general finishing contrast changes sample weights and lengths. The fixed-checkpoint bootstrap omits training variance and adaptive-selection bias. The two selected F1 supervised realizations share a pretrained model. The fresh rebuilt package has its own score. The canonical-split matched study is complete. Its after-RL interval spans zero and its pre-RL interval is positive. Both are conditional on one realization per arm.
+
+The figures use embedded Times-compatible STIX fonts, a restrained palette, fixed line weights and neutral panel titles. All are exported as vector PDFs and 300 dpi previews. No data are smoothed or moved. The plotted gray cohort is restricted to the five approximately 95%-budget experiments. Completed canonical-split results and package evaluation are included in this revision.

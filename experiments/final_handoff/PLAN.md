@@ -1,5 +1,23 @@
 # CS433 submission plan
 
+## Current status, 15 December
+
+| Workstream | Status | Evidence or remaining action |
+|---|---|---|
+| Team result and source integration | Complete | Original source revisions retained, source-linked outcome table, exact matched parent UIDs |
+| Diagnostic analysis and ablations | Complete | Both canonical-split studies completed; paired estimates checked against indexed raw outputs |
+| Final selected checkpoint | Staged and evaluated | RL438 package51.401949%; default638 evaluation, within81.189230%B |
+| Independent fresh rebuild | Complete | RL44149.766811%, same recipe, fingerprints and stage budgets reconciled |
+| Code and artifact checks | Complete for the one-GPU recipe | Provided smoke, RL smoke, actual architecture FLOP tests,12 source fingerprints, tokenizer/weights hashes and protected-file equality |
+| Report and plots | Revised and checked | Four-page main text, restrained vector figures, completed new results,97 endpoints, ethics/AI appendix and clean compile |
+| One-GPU runner acceptance | Open, course clarification needed | Written `NPROC` requirement versus verified single-GPU packed loader. Proposed loader commit was rejected by automatic review and reverted |
+| Grader access and delivery route | Open | GitHub repository is PRIVATE; establish grader permissions or approved visibility. Package tar is verified in backed-up home; course upload destination still needed |
+| Final team review and attribution | Open | Authors review claims, official emails, mentor-field instructions, citations and AI-use description |
+| Final tagged commit and portal submission | Pending preceding items | Preserve checked candidate, tag the reviewed source, submit early and verify the saved portal entry |
+
+The new matched short/general results do not change the selected PT25 recipe. They test its mechanism on a corrected canonical split. They support an SFT-stage effect while leaving the post-RL filter advantage unresolved. No additional training is planned before the deadline without a new evidence-based reason.
+
+
 Deadline **Thursday, 17 December 2026 at 16:00 Europe/Zurich**. Deliver an accessible, tagged team repository, a checked model package, and the LaTeX report. Aim to have a complete first version by the evening of 15 December. Reserve 16 December for verification, any staff response, and corrections.
 
 The [course-wide PDF](https://github.com/epfml/ML_course/blob/main/projects/project2/project2_description.pdf), the [LLM handout](../../project_description_BuildYourOwnLLM.pdf), [README §§4 and 7–9](../../README.md), and the professor's Moodle checklist define the requirements. Keep a short progress record at the end of this file and update it when a result or decision changes the plan.
@@ -66,3 +84,6 @@ Before finalizing, reconcile every value with an indexed record, check the plots
 - **14 December, latest scheduler check:** Jobs 5332329 (short), 5332330 (general), and 5332602 (RL438 package replay) are waiting for the shared `academic` GPU limit (`QOSGrpGRES`). The successful smoke dependency is cleared. The jobs have produced no results yet. The checked fallback package and report remain ready for team review while they wait.
 - **Report revision:** Rebuilt the main paper around data coverage, the fixed-budget comparisons, matched finishing/RL evidence and residual errors. Added five reproducible multi-panel figures, source-only EDA with original hashes, and a 93-endpoint source-linked table. Rechecked original F1/F1r metrics, every table's macro aggregation, plotted-source hashes and stage sums. The PDF has four main pages, one reference page and four appendix pages. All pages were rendered and inspected, with zero compile warnings. Verification details are in `experiments/report/quality_checks.json`.
 - **Verification recovery:** Package job 5332602 received SIGUSR1 at startup because its 15-minute limit equaled the inherited 15-minute warning interval. Retried as **5332939**, with 30 minutes and a two-minute warning. The two matched training arms passed preparation and packing and entered RL; their completed results remain pending.
+
+- **15 December, completed cohort:** Jobs5332329 and5332330 completed all nine stages. Short/general finishing scored46.0763%/40.4163%; their finalRL scores48.9368%/47.0065%. Both inherited the same two ancestor stage UIDs. Reconciled all imported compact indices, raw outputs and paired intervals. Job5332939 completed in1m14s and confirmed the packaged51.401949% score.
+- **15 December, publication pass:** Replaced default plot typography with Times-compatible embedded fonts, consistent line weights, a restrained palette and neutral panel headings. Moved legends away from data and completed the arithmetic outcome bars. Included the latest matched confidence interval, corrected the gray-point cohort to exactly the95%-budget trials, and updated the source-linked result table to97 endpoints. Preserved the four-page main-report limit. Repository visibility checked as PRIVATE.

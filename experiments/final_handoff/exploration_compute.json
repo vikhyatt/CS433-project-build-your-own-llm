@@ -1,13 +1,13 @@
 {
   "scope": "Recoverable checkpoint-logged training FLOPs. Maximum per stage/model tag/run stream deduplicates shared ancestors and intermediate prefixes. Missing failures, missing artifacts and smoke/data/inference compute are excluded. Reused tags can undercount.",
-  "attempts_with_ledger": 127,
-  "streams": 195,
+  "attempts_with_ledger": 129,
+  "streams": 199,
   "by_stage_flops": {
     "base_train": 9.241053585544839e+19,
-    "sft": 2.40274672453052e+19,
-    "rl": 8.692336364483822e+17
+    "sft": 2.403963888205824e+19,
+    "rl": 9.11266032773761e+17
   },
-  "total_flops": 1.1730723673720198e+20,
+  "total_flops": 1.1736144077028039e+20,
   "source_entries": [
     {
       "stage": "base_train",
@@ -1763,6 +1763,42 @@
       "step": 441,
       "flops": 2.105886070748424e+16,
       "observed_in": "amoussi-full-5311323"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261214-vagrawal-gsm-short-a02-short",
+      "run": "20261214-vagrawal-gsm-short-a02-finish",
+      "uid": "39e6deb9c7b94f86bd846c65b4690896",
+      "step": 120,
+      "flops": 6085818376519680.0,
+      "observed_in": "20261214-vagrawal-gsm-short-a02"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261214-vagrawal-gsm-short-a02-short-rl",
+      "run": "20261214-vagrawal-gsm-short-a02-rl",
+      "uid": "73231dbd463043b19776fccdf7fec95f",
+      "step": 440,
+      "flops": 2.101923848547629e+16,
+      "observed_in": "20261214-vagrawal-gsm-short-a02"
+    },
+    {
+      "stage": "sft",
+      "model_tag": "20261214-vagrawal-gsm-general-a02-short",
+      "run": "20261214-vagrawal-gsm-general-a02-finish",
+      "uid": "75cacd8348834b359e0581f010ff3968",
+      "step": 120,
+      "flops": 6085818376519680.0,
+      "observed_in": "20261214-vagrawal-gsm-general-a02"
+    },
+    {
+      "stage": "rl",
+      "model_tag": "20261214-vagrawal-gsm-general-a02-short-rl",
+      "run": "20261214-vagrawal-gsm-general-a02-rl",
+      "uid": "1260efe1ea6041e38f66ec292bfd6d24",
+      "step": 439,
+      "flops": 2.101315783990253e+16,
+      "observed_in": "20261214-vagrawal-gsm-general-a02"
     }
   ]
 }

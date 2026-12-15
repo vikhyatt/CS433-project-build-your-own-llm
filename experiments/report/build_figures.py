@@ -13,7 +13,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).resolve().parent
 SUBSETS = ['math/arithmetic','math/gsm8k_easy','code/python_math','code/mbpp_easy']
-COLORS = ['#276f8e','#ed9c34','#409c88','#a1699e']
+COLORS = ['#284e66', '#ad733c', '#668c83', '#77708b']
 provenance = {}
 
 def read(path):
@@ -31,11 +31,34 @@ def validate(m):
 def recorded(run):
     return validate(read(f'experiments/records/{run}/metrics/final.json'))
 
-plt.rcParams.update({'font.size':8,'axes.spines.top':False,'axes.spines.right':False,
-                     'pdf.fonttype':42,'font.family':'DejaVu Sans','axes.titleweight':'bold'})
+plt.rcParams.update({
+    'font.family': 'STIXGeneral',
+    'font.size': 8.5,
+    'axes.titlesize': 9,
+    'axes.titleweight': 'normal',
+    'axes.titlepad': 9,
+    'axes.labelsize': 8.5,
+    'axes.labelpad': 5,
+    'axes.linewidth': 0.6,
+    'axes.edgecolor': '#51565a',
+    'axes.spines.top': False,
+    'axes.spines.right': False,
+    'xtick.labelsize': 8,
+    'ytick.labelsize': 8,
+    'xtick.major.width': 0.6,
+    'ytick.major.width': 0.6,
+    'xtick.major.size': 3,
+    'ytick.major.size': 3,
+    'lines.linewidth': 1.2,
+    'legend.fontsize': 7,
+    'legend.frameon': False,
+    'pdf.fonttype': 42,
+    'savefig.facecolor': 'white',
+})
+
 def save(fig,name):
-    fig.savefig(OUT/'figures'/f'{name}.pdf',bbox_inches='tight')
-    fig.savefig(OUT/'figures'/f'{name}.png',dpi=180,bbox_inches='tight')
+    fig.savefig(OUT/'figures'/f'{name}.pdf',bbox_inches='tight', metadata={'CreationDate': None, 'ModDate': None})
+    fig.savefig(OUT/'figures'/f'{name}.png',dpi=300,bbox_inches='tight')
     plt.close(fig)
 
 old=recorded('20261201-vagrawal-sftscale-768-sft-a02')
@@ -50,46 +73,49 @@ fin=colleague('f1','pt25-combine','short_fin');final=colleague('f1','pt25-combin
 finalr=colleague('f1r','pt25-combine','short_rl')
 direct=colleague('f1','pt20-rl','final')
 
-fig,ax=plt.subplots(1,2,figsize=(7,2.45),layout='constrained')
+fig,ax=plt.subplots(1,2,figsize=(7,2.5),layout='constrained')
 labels=['Capped pools\n768 updates','Coverage recipe\n768 updates','Coverage recipe\n1109 updates']
 for i,m in enumerate([old,control,long]):
     s=m['summary']['final_score']*100
     ax[0].bar(i,s,color=['#b3bdc5','#276f8e','#409c88'][i],width=.62)
     ax[0].text(i,s+.6,f'{s:.2f}',ha='center')
-ax[0].set(xticks=range(3),xticklabels=labels,ylabel='Validation macro score (%)',ylim=(0,39),title='(a) Coverage helped; longer SFT was inconclusive')
+ax[0].set(xticks=range(3),xticklabels=labels,ylabel='Validation macro score (%)',ylim=(0,39),title='(a) Data coverage and SFT duration')
 a=read('experiments/records/20261203-vagrawal-coverage768-01-sft-a01/metrics/final_protocol_audit.json')['coverage']
 b=read('experiments/records/20261203-vagrawal-sftlong-01-sft-a01/metrics/final_protocol_audit.json')['coverage']
 names=['tinygsm_full','metamathqa_full','magicoder_full','smoltalk_full'];y=np.arange(4)
 for i,(audit,color,label) in enumerate([(a,COLORS[0],'768 updates'),(b,COLORS[2],'1109 updates')]):
     vals=[100*audit[n]['unique_rows']/audit[n]['eligible_pool_rows'] for n in names]
     ax[1].barh(y+(i-.5)*.31,vals,height=.29,color=color,label=label)
-ax[1].set(yticks=y,yticklabels=['TinyGSM','MetaMathQA','Magicoder','SmolTalk'],xlim=(0,105),xlabel='Distinct training rows consumed (% of pool)',title='(b) Measured coverage of large SFT sources')
-ax[1].legend(frameon=False,loc='lower right',fontsize=7);save(fig,'coverage')
+ax[1].set(yticks=y,yticklabels=['TinyGSM','MetaMathQA','Magicoder','SmolTalk'],xlim=(0,105),xlabel='Distinct training rows consumed (% of pool)',title='(b) Distinct rows consumed from each source')
+ax[1].legend(loc='upper center',bbox_to_anchor=(.5,-.25),ncol=2);save(fig,'coverage')
 
-fig,ax=plt.subplots(1,2,figsize=(7,2.65),layout='constrained')
+fig,ax=plt.subplots(1,2,figsize=(7,2.9),layout='constrained')
 budget=read('experiments/analysis/20261210-budget95-results.json')['models']
 for name,m in budget.items():
-    if name=='control':continue
+    if m['budget']['fraction_of_budget'] < .94: continue
     ax[0].scatter(m['budget']['fraction_of_budget']*100,m['score_percent'],c='#9aa6ae',s=27)
 for m,label,c in [(control,'Coverage SFT768',COLORS[0]),(direct,'F1 + direct RL',COLORS[1]),(fin,'F1 + finishing',COLORS[2]),(final,'F1 + finishing + RL',COLORS[3])]:
     x=100*m['budget']['fraction_of_budget'];y=100*m['summary']['final_score'];ax[0].scatter(x,y,color=c,s=45,zorder=3)
     ax[0].annotate(label,(x,y),xytext=(5,4 if m!=fin else -13),textcoords='offset points',fontsize=7)
-ax[0].set(xlim=(76,100),ylim=(28,56),xlabel='Cumulative training compute (% of budget)',ylabel='Validation macro score (%)',title='(a) Tested allocations and focused finishing')
+ax[0].set(xlim=(76,100),ylim=(28,56),xlabel='Cumulative training compute (% of budget)',ylabel='Validation macro score (%)',title='(a) Compute allocation and finishing')
 pairs=read('experiments/final_handoff/paired_comparisons.json')
-keys=['finish_vs_direct_rl','rl_after_finish','short_vs_general_after_rl'];ys=np.arange(3)
+keys=['finish_vs_direct_rl','rl_after_finish','short_vs_general_after_rl'];ys=np.arange(4)
 for rep,offset,c in [('f1',-.10,COLORS[0]),('f1r',.10,COLORS[1])]:
     for i,k in enumerate(keys):
         v=pairs[f'{rep}:{k}'];d=v['delta_pp'];lo,hi=v['conditional95_pp']
-        ax[1].errorbar(d,i+offset,xerr=[[d-lo],[hi-d]],fmt='o',color=c,capsize=2,label=rep.upper() if i==0 else None)
-ax[1].axvline(0,color='gray',lw=.8,ls='--');ax[1].set(yticks=ys,yticklabels=['Finishing + RL\nvs direct RL','RL after finishing\nvs finishing alone','Short vs general\nfinishing, after RL'],xlabel='Macro-score difference (percentage points)',title='(b) Paired 95% intervals, fixed checkpoints')
+        ax[1].errorbar(d,i+offset,xerr=[[d-lo],[hi-d]],fmt='o' if rep=='f1' else 's',color=c,capsize=2,markersize=4,elinewidth=1,label=('F1' if rep=='f1' else 'F1r') if i==0 else None)
+matched=read('experiments/final_handoff/matched_gsm_results.json')['comparisons']['short_rl']
+d=matched['delta_pp'];lo,hi=matched['conditional95_pp']
+ax[1].errorbar(d,3,xerr=[[d-lo],[hi-d]],fmt='D',markersize=4,color='#42484c',capsize=2,elinewidth=1,label='Matched pair')
+ax[1].axvline(0,color='gray',lw=.8,ls='--');ax[1].set(yticks=ys,yticklabels=['Finishing + RL\nvs direct RL','RL after finishing\nvs finishing alone','Historical short vs\ngeneral, after RL','Matched short vs\ngeneral, after RL'],xlabel='Macro-score difference (percentage points)',title='(b) Paired differences and 95% intervals')
 ax[1].invert_yaxis();ax[1].legend(frameon=False,fontsize=7);save(fig,'allocation_ablation')
 
-fig,ax=plt.subplots(1,2,figsize=(7,2.45),layout='constrained')
+fig,ax=plt.subplots(1,2,figsize=(7,2.5),layout='constrained')
 ms=[direct,fin,final];x=np.arange(4)
 for i,(m,name) in enumerate(zip(ms,['Direct RL','Short finishing','Short finishing + RL'])):
     vals=[100*m['summary']['subsets'][k]['accuracy'] for k in SUBSETS]
     ax[0].bar(x+(i-1)*.23,vals,width=.22,label=name,color=[COLORS[1],COLORS[2],COLORS[0]][i])
-ax[0].set(xticks=x,xticklabels=['Arithmetic','GSM8K','Python-math','MBPP'],ylim=(0,100),ylabel='Accuracy (%)',title='(a) F1 capability changes by stage')
+ax[0].set(xticks=x,xticklabels=['Arithmetic','GSM8K','Python-math','MBPP'],ylim=(0,100),ylabel='Accuracy (%)',title='(a) Task accuracy from the F1 parent')
 ax[0].legend(frameon=False,fontsize=6.5,loc='upper right')
 checks=read('experiments/analysis/20261213-pt25-audit/checks.json')
 for i,rep in enumerate(['f1','f1r']):
@@ -99,8 +125,9 @@ for i,rep in enumerate(['f1','f1r']):
         ax[1].bar(z,tool['correct_with_calculator']/2,color=COLORS[0],label='Correct, with call' if z==0 else None)
         ax[1].bar(z,(tool['with_calculator']-tool['correct_with_calculator'])/2,bottom=tool['correct_with_calculator']/2,color='#d3a169',label='Incorrect, with call' if z==0 else None)
         ax[1].bar(z,tool['correct_without_calculator']/2,bottom=tool['with_calculator']/2,color='#95bcaa',label='Correct, no call' if z==0 else None)
-ax[1].set(xticks=[0,1,3,4],xticklabels=['F1\nFinish','F1\n+ RL','F1r\nFinish','F1r\n+ RL'],ylim=(0,104),ylabel='Arithmetic answers (%)',title='(b) Calculator use and correctness')
-ax[1].legend(frameon=False,fontsize=6,ncol=1,loc='upper center',bbox_to_anchor=(.5,-.22));save(fig,'capabilities')
+        ax[1].bar(z,(200-tool['with_calculator']-tool['correct_without_calculator'])/2,bottom=(tool['with_calculator']+tool['correct_without_calculator'])/2,color='#e3e5e6',label='Incorrect, no call' if z==0 else None)
+ax[1].set(xticks=[0,1,3,4],xticklabels=['F1\nFinish','F1\n+ RL','F1r\nFinish','F1r\n+ RL'],ylim=(0,104),ylabel='Arithmetic answers (%)',title='(b) Arithmetic outcomes and calculator use')
+ax[1].legend(frameon=False,fontsize=6.5,ncol=2,loc='upper center',bbox_to_anchor=(.5,-.22));save(fig,'capabilities')
 
 fig,ax=plt.subplots(1,2,figsize=(7,2.5),layout='constrained')
 fail=read('experiments/final_handoff/calculator_failure_audit.json')
@@ -110,13 +137,13 @@ left=np.zeros(4)
 for field,c,name in [('incorrect_without_call','#a8b3bc','No call'),('incorrect_despite_matching_tool_result',COLORS[1],'Matching tool result, wrong final'),('incorrect_no_matching_tool_result',COLORS[0],'Call without matching result')]:
     vals=[fail[f'20261213-pretraining-pt25-combine-{r}-a01:{s}'].get(field,0) for r,s in keys]
     ax[0].barh(range(4),vals,left=left,color=c,label=name);left+=vals
-ax[0].set(yticks=range(4),yticklabels=labels,xlabel='Incorrect answers (count)',title='(a) Math failure traces');ax[0].invert_yaxis();ax[0].legend(fontsize=6,frameon=False,loc='upper center',bbox_to_anchor=(.5,-.24))
+ax[0].set(yticks=range(4),yticklabels=labels,xlabel='Incorrect answers (count)',title='(a) Math errors by observed trace');ax[0].invert_yaxis();ax[0].legend(fontsize=6,frameon=False,loc='upper center',bbox_to_anchor=(.5,-.24))
 code=read('experiments/final_handoff/code_trace_audit.json');left=np.zeros(4)
 keys=[(rep,sub) for sub in ['python_math','mbpp_easy'] for rep in ['f1','f1r']]
 for field,c,label in [('parseable_and_has_required_function',COLORS[0],'Parses and defines required function'),('syntax_invalid',COLORS[1],'Invalid Python')]:
     vals=[code[f'20261213-pretraining-pt25-combine-{r}-a01:{s}'].get(field,0) for r,s in keys]
     ax[1].barh(range(4),vals,left=left,color=c,label=label);left+=vals
-ax[1].set(yticks=range(4),yticklabels=['F1 Python-math','F1r Python-math','F1 MBPP','F1r MBPP'],xlabel='Incorrect answers (count)',title='(b) Code failures, static classification');ax[1].invert_yaxis();ax[1].legend(fontsize=6,frameon=False,loc='upper center',bbox_to_anchor=(.5,-.24));save(fig,'failure_modes')
+ax[1].set(yticks=range(4),yticklabels=['F1 Python-math','F1r Python-math','F1 MBPP','F1r MBPP'],xlabel='Incorrect answers (count)',title='(b) Code errors by static analysis');ax[1].invert_yaxis();ax[1].legend(fontsize=6,frameon=False,loc='upper center',bbox_to_anchor=(.5,-.24));save(fig,'failure_modes')
 
 # Numeric tables keep raw scores and source paths for every plotted comparison.
 records=[]
@@ -127,6 +154,11 @@ for path in sorted((ROOT/'experiments/records').glob('*/metrics/final.json')):
     records.append((path.parts[-3],path.relative_to(ROOT).as_posix(),m))
 for run,d in cohorts.items():
     for stage,m in d['metrics'].items():records.append((f'{run}/{stage}','experiments/final_handoff/pretraining_results.json',validate(m)))
+for arm in ('short', 'general'):
+    run = f'20261214-vagrawal-gsm-{arm}-a02'
+    for stage in ('short_fin', 'short_rl'):
+        source = f'experiments/records/{run}/metrics/{stage}.json'
+        records.append((f'{run}/{stage}', source, validate(read(source))))
 with (OUT/'results.csv').open('w') as f:
     w=csv.writer(f,lineterminator="\n");w.writerow(['run','source','score_percent','budget_percent','A','G','P','M'])
     for name,source,m in records:
@@ -146,8 +178,9 @@ profile=read('experiments/report/source_profile.json')
 fig,ax=plt.subplots(1,2,figsize=(7,2.55),layout='constrained')
 for name,color,label in [('gsm8k_full',COLORS[0],'Full GSM8K train'),('gsm8k_short',COLORS[1],'Selected 1–2 calls')]:
     p=profile[name];n=p['rows'];calls={int(k):v for k,v in p['calculator_calls'].items()}
-    ax[0].plot(sorted(calls),[calls[k]*100/n for k in sorted(calls)],'o-',label=f'{label} (n={n:,})',color=color,ms=3)
+    offset = -.18 if name=='gsm8k_full' else .18
+    ax[0].bar(np.array(sorted(calls))+offset,[calls[k]*100/n for k in sorted(calls)],width=.35,label=f'{label} (n={n:,})',color=color)
     lengths=np.sort(p['assistant_character_lengths']);ax[1].plot(lengths,np.arange(1,n+1)/n,label=f'{label}, median={np.median(lengths):.0f}',color=color)
-ax[0].set(xlabel='Calculator calls in original assistant target',ylabel='Training conversations (%)',title='(a) Source selection changes task structure',xlim=(0,12));ax[0].legend(fontsize=6.5,frameon=False)
-ax[1].set(xlabel='Original assistant target length (characters)',ylabel='Cumulative fraction',xscale='log',title='(b) Selection also changes target length');ax[1].legend(fontsize=6.5,frameon=False);save(fig,'source_eda')
+ax[0].set(xlabel='Calculator calls in original assistant target',ylabel='Training conversations (%)',title='(a) Calculator calls per conversation',xlim=(-.6,9.6),ylim=(0,100),xticks=range(10));ax[0].legend(fontsize=6.5,frameon=False)
+ax[1].set(xlabel='Original assistant target length (characters)',ylabel='Cumulative fraction',xscale='log',title='(b) Assistant target length');ax[1].legend(fontsize=6.5,frameon=False);save(fig,'source_eda')
 (OUT/'figure_sources.json').write_text(json.dumps(provenance,indent=2)+'\n')

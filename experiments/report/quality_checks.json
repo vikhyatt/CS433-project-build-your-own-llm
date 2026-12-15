@@ -1,5 +1,6 @@
 {
-  "pdf_sha256": "376589e6a54d3a2e2d6b2f59e5994ba39f6fcdc4265095713f714fea3ff5c737",
+  "checked_on": "2026-12-15",
+  "pdf_sha256": "54fd8cc192dbb2a1bff3fe1cbdca3ba07ad02bcf65f0b0405f52ecc39d3507bc",
   "total_pages": 9,
   "main_pages": 4,
   "references_page": 5,
@@ -10,14 +11,22 @@
     9
   ],
   "figures": 5,
-  "complete_source_linked_endpoints": 93,
+  "complete_source_linked_endpoints": 97,
   "ethics_words": 275,
-  "metric_checks": "official subset sizes, macro aggregation, ledger stage sums, table count consistency, original parent metric payloads",
-  "source_checks": "input SHA256 for every plotted evidence file and original source snapshot hashes",
-  "latex": "zero warnings, no overflow; all pages visually inspected",
+  "metric_checks": "official subset sizes, macro aggregation, ledger stage sums, all 97 table counts and score calculations, original parent metric payloads",
+  "source_checks": "all 18 plotted evidence SHA256 values rechecked; matched output and tool audit reproduced against original artifact indices",
+  "latex": "zero warnings and no overflow; all nine final rendered pages visually inspected",
+  "completed_jobs": {
+    "matched_short": 5332329,
+    "matched_general": 5332330,
+    "packaged_official_evaluation": 5332939
+  },
+  "packaged_score_percent": 51.40194924123496,
+  "scientific_review": "awaiting independent teammate review",
   "limits": [
-    "Matched GSM ablations still running.",
-    "Packaged RL438 retry queued after the first attempt received startup SIGUSR1.",
-    "One-GPU reproduction has completed; the NPROC requirement awaits course clarification."
+    "One-GPU from-scratch reproduction is complete; written NPROC requirement awaits course clarification.",
+    "Repository is private; grader access and approved package-delivery route remain to be finalized.",
+    "Team must check authorship, institutional emails, mentor fields, citations and AI-use statement before portal submission.",
+    "Intervals condition on fixed checkpoints and validation questions; they omit training variance and adaptive selection bias."
   ]
 }
