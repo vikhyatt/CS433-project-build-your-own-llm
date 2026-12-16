@@ -160,7 +160,7 @@ def main():
                        np.mean([m['score_percent'] for m in allocation_trials])),
                    xytext=(98.5,38),ha='right',va='bottom',fontsize=7,color='#515d66',
                    arrowprops=dict(arrowstyle='-',color='#87949e',linewidth=.75))
-    for m,label,c in [(control,'Earlier SFT recipe',COLORS[0]),(direct,'RL only',COLORS[1]),(fin,'Extra SFT only',COLORS[2]),(final,'Extra SFT + RL',COLORS[3])]:
+    for m,label,c in [(control,'Earlier SFT recipe',COLORS[0]),(direct,'RL only',COLORS[1]),(fin,'Calculator SFT',COLORS[2]),(final,'Calculator SFT + RL',COLORS[3])]:
         x=100*m['budget']['fraction_of_budget'];y=100*m['summary']['final_score'];ax[0].scatter(x,y,color=c,s=45,zorder=3)
         ax[0].annotate(label,(x,y),xytext=(5,4 if m!=fin else -13),textcoords='offset points',fontsize=7)
     sx=100*submitted['budget']['fraction_of_budget'];sy=100*submitted['summary']['final_score']
@@ -168,7 +168,7 @@ def main():
     ax[0].annotate('Submitted rebuild', (sx,sy), xytext=(35,-15),
                    textcoords='offset points',fontsize=7,color='#242424',
                    arrowprops=dict(arrowstyle='-',color='#777777',linewidth=.6))
-    ax[0].set(xlim=(76,100),ylim=(28,56),xlabel='Training compute (% of budget)',ylabel='Validation score (%)',title='(a) Compute allocation and finishing')
+    ax[0].set(xlim=(76,100),ylim=(28,56),xlabel='Training compute (% of budget)',ylabel='Validation score (%)',title='(a) Compute allocation and post-training')
     pairs=read('experiments/final_handoff/paired_comparisons.json')
     keys=['finish_vs_direct_rl','rl_after_finish','short_vs_general_after_rl'];ys=np.arange(4)
     for rep,offset,c in [('f1',-.10,COLORS[0]),('f1r',.10,COLORS[1])]:
@@ -181,12 +181,12 @@ def main():
         d=value['delta_pp'];lo,hi=value['conditional95_pp']
         ax[1].errorbar(d,3+offset,xerr=[[d-lo],[hi-d]],fmt='D',markersize=4,
                        color=color,capsize=2,elinewidth=1)
-    ax[1].axvline(0,color='gray',lw=.8,ls='--');ax[1].set(yticks=ys,yticklabels=['Extra SFT + RL\nvs RL only','RL after extra SFT\nvs extra SFT only','Calculator vs general SFT\nafter RL','Matched data comparison\nafter RL'],xlabel='Score difference (percentage points)',title='(b) Paired differences and 95% intervals')
+    ax[1].axvline(0,color='gray',lw=.8,ls='--');ax[1].set(yticks=ys,yticklabels=['Calculator SFT + RL\nvs RL only','RL after calculator SFT\nvs calculator SFT','Calculator vs general SFT\nafter RL','Matched data comparison\nafter RL'],xlabel='Score difference (percentage points)',title='(b) Paired differences and 95% intervals')
     ax[1].invert_yaxis();ax[1].legend(frameon=False,fontsize=7);save(fig,'allocation_ablation')
 
     fig,ax=plt.subplots(1,2,figsize=(7,2.5),layout='constrained')
     ms=[direct,fin,final];x=np.arange(4)
-    for i,(m,name) in enumerate(zip(ms,['RL only','Extra SFT only','Extra SFT + RL'])):
+    for i,(m,name) in enumerate(zip(ms,['RL only','Calculator SFT','Calculator SFT + RL'])):
         vals=[100*m['summary']['subsets'][k]['accuracy'] for k in SUBSETS]
         ax[0].bar(x+(i-1)*.23,vals,width=.22,label=name,color=[COLORS[1],COLORS[2],COLORS[0]][i])
     ax[0].set(xticks=x,xticklabels=['Arithmetic','GSM8K','Python-math','MBPP'],ylim=(0,100),ylabel='Accuracy (%)',title='(a) Focused model: accuracy by task')
@@ -200,7 +200,7 @@ def main():
             ax[1].bar(z,(tool['with_calculator']-tool['correct_with_calculator'])/2,bottom=tool['correct_with_calculator']/2,color='#d3a169',label='Incorrect, with call' if z==0 else None)
             ax[1].bar(z,tool['correct_without_calculator']/2,bottom=tool['with_calculator']/2,color='#95bcaa',label='Correct, no call' if z==0 else None)
             ax[1].bar(z,(200-tool['with_calculator']-tool['correct_without_calculator'])/2,bottom=(tool['with_calculator']+tool['correct_without_calculator'])/2,color='#e3e5e6',label='Incorrect, no call' if z==0 else None)
-    ax[1].set(xticks=[0,1,3,4],xticklabels=['Extra SFT','+ RL','Extra SFT','+ RL'],ylim=(0,104),ylabel='Arithmetic answers (%)',title='(b) Arithmetic answers and calculator use')
+    ax[1].set(xticks=[0,1,3,4],xticklabels=['Calc. SFT','+ RL','Calc. SFT','+ RL'],ylim=(0,104),ylabel='Arithmetic answers (%)',title='(b) Arithmetic answers and calculator use')
     for center,label in [(.5,'Focused model'),(3.5,'SFT repeat')]:
         ax[1].text(center,-.15,label,transform=ax[1].get_xaxis_transform(),ha='center',va='top',fontsize=8)
     ax[1].legend(frameon=False,fontsize=6.5,ncol=2,loc='upper center',bbox_to_anchor=(.5,-.30));save(fig,'capabilities')
@@ -266,17 +266,17 @@ def main():
             records.append((name,'experiments/report/colleague_evidence_20261216.json',validate(metric)))
             existing.add(name)
     interval_rows = [
-        ('SFT repeat: selected minus general, finishing 60', 'f1r_selection:short_fin'),
+        ('SFT repeat: selected minus general, calculator SFT 60', 'f1r_selection:short_fin'),
         ('SFT repeat: selected minus general, after 20M RL', 'f1r_selection:short_rl'),
         ('Focused model: selected minus general, after 10M RL', 'f1_selection:rl10'),
         ('Focused model selected: 10M minus 20M RL', 'rl10_minus_rl20:short'),
         ('Focused model general: 10M minus 20M RL', 'rl10_minus_rl20:general'),
-        ('Focused model selected: finishing 120 minus 60, before RL', 'finish120_minus_finish60:short'),
-        ('Focused model general: finishing 120 minus 60, before RL', 'finish120_minus_finish60:general'),
-        ('Focused model selected: finishing 120 minus 60, after 20M RL', 'rl_after120_minus_rl_after60:short'),
-        ('Focused model general: finishing 120 minus 60, after 20M RL', 'rl_after120_minus_rl_after60:general'),
-        ('Focused model: selected minus general, finishing 120', 'f1_selection:finish120_at120'),
-        ('Focused model: selected minus general, finishing 120+20M RL', 'f1_selection:short_rl_at120')]
+        ('Focused model selected: SFT 120 minus 60, before RL', 'finish120_minus_finish60:short'),
+        ('Focused model general: SFT 120 minus 60, before RL', 'finish120_minus_finish60:general'),
+        ('Focused model selected: SFT 120 minus 60, after 20M RL', 'rl_after120_minus_rl_after60:short'),
+        ('Focused model general: SFT 120 minus 60, after 20M RL', 'rl_after120_minus_rl_after60:general'),
+        ('Focused model: selected minus general, calculator SFT 120', 'f1_selection:finish120_at120'),
+        ('Focused model: selected minus general, calculator SFT 120+20M RL', 'f1_selection:short_rl_at120')]
     with (OUT/'confirmation_intervals.tex').open('w') as stream:
         stream.write('\\begin{tabular}{lrr}\n\\toprule\nContrast & Difference (pp) &95\\% interval\\\\\n\\midrule\n')
         for label,key in interval_rows:
@@ -348,7 +348,7 @@ def main():
                            capsize=2,markersize=4,label=label if i==0 else None)
     ax[0].axvline(0,color='gray',lw=.8,ls='--')
     ax[0].set(yticks=range(3),yticklabels=[r[0] for r in rows],
-              xlabel='Selected minus general data (points)',title='(a) Data selection and extra SFT')
+              xlabel='Selected minus general data (points)',title='(a) Data selection and calculator SFT')
     ax[0].invert_yaxis();ax[0].legend(fontsize=7,loc='lower right')
     for arm,color in [('short',COLORS[0]),('general',COLORS[1])]:
         old_run=f'20261214-vagrawal-gsm-{arm}-a02'
@@ -359,7 +359,7 @@ def main():
         for x,y in zip([0,10,20],scores):ax[1].annotate(f'{y:.2f}',(x,y),xytext=(0,6),
                                                      textcoords='offset points',ha='center',fontsize=7)
     ax[1].set(xticks=[0,10,20],ylim=(37,55),xlabel='Math RL tokens (millions)',
-              ylabel='Validation score (%)',title='(b) RL dose after extra SFT')
+              ylabel='Validation score (%)',title='(b) RL dose after calculator SFT')
     ax[1].legend(fontsize=7,loc='lower right');save(fig,'confirmation_ablation')
     (OUT/'figure_sources.json').write_text(json.dumps(provenance,indent=2)+'\n')
 
