@@ -1,7 +1,7 @@
 {
   "checked_on": "2026-12-16",
-  "pdf_sha256": "8d35b6f5bc4a049ae1d3f229e6107e5d50af50b435efb500967b7f980bcd789b",
-  "total_pages": 13,
+  "pdf_sha256": "ada1e273bdbf4e0723935c0c16c4523ee491f2b8c23d4dc68dab136172696281",
+  "total_pages": 14,
   "main_pages": 4,
   "references_page": 5,
   "appendix_pages": [
@@ -12,14 +12,15 @@
     10,
     11,
     12,
-    13
+    13,
+    14
   ],
-  "figures": 6,
-  "complete_source_linked_endpoints": 97,
+  "figures": 7,
+  "complete_source_linked_endpoints": 107,
   "ethics_words": 275,
-  "metric_checks": "All97 full endpoints pass integer task numerators, fixed decoding, task/family/macro aggregation, stage sums and budget fractions; previously reported endpoints cannot disappear.",
-  "source_checks": "All64 evidence source hashes checked, including every full table-source file; matched probe hashes and three original error examples checked.",
-  "latex": "Zero warnings or overflow;13 rendered pages inspected, main text pages1-4, references page5, appendices pages6-13. Final columns manually balanced.",
+  "metric_checks": "All107 endpoints pass exact subset numerators, fixed decoding, task/family/macro aggregation, stage sums and budget fractions. No prior endpoint removed.",
+  "source_checks": "All76 plotted/table evidence hashes match.20 new raw/scored files each contain638 unique problems and match committed archive indices. Exact dose/duration parent ledgers, shared PT and appropriate F1/F1r ancestry checked.",
+  "latex": "Zero warnings or overflow; all14 pages rendered and inspected, with main text pages1-4, references page5 and appendices6-14.",
   "completed_jobs": {
     "matched_short": 5332329,
     "matched_general": 5332330,
@@ -44,8 +45,8 @@
     "f1_short_finish120_rl20M": 5343909,
     "f1_general_finish120_rl20M": 5343910
   },
-  "new_ablation_status": "All six children COMPLETED/0:0; full638 metrics and108 compact indexed files plus6 archive anchors checked. Ten new endpoints await paired analysis and integration; current PDF still contains97 prior endpoints.",
-  "overleaf": "Revised11-input ZIP builds standalone with zero warnings; all13 pages match canonical extracted text. Report repository published at60cfef63a55e9e5ec7be6750f86014735e0b4e6a. Live Overleaf pull/compile remains unverified.",
+  "new_ablation_status": "All six completed children and ten new full endpoints incorporated in main discussion, summary table, full results and figures. All11 paired bootstrap readouts shown. No candidate promotion; independent scientific review pending.",
+  "overleaf": "Fourteen-page revised draft awaits final clean-source export and report-mirror publication.",
   "protected_file_reference": "a5c7c4a7b1d650e1f2e990788f28ffd1d75088e0",
   "protected_file_check": "All listed protected files match the official upstream release a5c7c4a, which includes the official streaming update; the earlier first release706f357 predates that upstream update.",
   "later_refinement_selection_check": "Original PT26/PT28 recipe adoption mean threshold52.2; best observed two-parent mean51.73472658, below threshold. Individual max52.17222658 retained.",
@@ -70,5 +71,8 @@
     "Native seed42 repeat executions are not an independently chosen seed sweep.",
     "Whole finishing-stage benefit does not isolate data from batch/optimizer effects."
   ],
-  "new_ablation_scores": "experiments/final_handoff/ablation_status_20261216.json"
+  "new_ablation_scores": "experiments/final_handoff/ablation_status_20261216.json",
+  "new_ablation_analysis": "experiments/final_handoff/ablation_analysis_20261216.json",
+  "new_ablation_raw_files_checked": 20,
+  "pointwise_comparisons": 11
 }

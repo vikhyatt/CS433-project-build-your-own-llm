@@ -1,0 +1,662 @@
+{
+  "comparisons": {
+    "f1r_selection:short_fin": {
+      "before": "20261215-vagrawal-confirm-general-a02/short_fin",
+      "after": "20261215-vagrawal-confirm-short-a02/short_fin",
+      "output_sha256": [
+        "953b69cb53cf653edafbc87b57a29e5c8b58ba02c31c0deffb9984e5d63fb7a8",
+        "ff77d1b792979ab320e512c850957e3221d4f43a0bbe58b1887b8f0968eff585"
+      ],
+      "subset_net_correct": {
+        "arithmetic": 45,
+        "gsm8k_easy": -3,
+        "mbpp_easy": 7,
+        "python_math": -5
+      },
+      "delta_pp": 6.41287284144427,
+      "conditional95_pp": [
+        3.0232208267922553,
+        9.758830455259027
+      ],
+      "seed": 0,
+      "n_resamples": 10000
+    },
+    "f1r_selection:short_rl": {
+      "before": "20261215-vagrawal-confirm-general-a02/short_rl",
+      "after": "20261215-vagrawal-confirm-short-a02/short_rl",
+      "output_sha256": [
+        "55661ae3092a11fafa729f1937d165fb89fc0293ae7a5ebc05f1dcc374863417",
+        "c30ccb520fa0c19298328fc49a3548fbda322b52d55047ef1be8f885fcb845d6"
+      ],
+      "subset_net_correct": {
+        "arithmetic": 19,
+        "gsm8k_easy": 2,
+        "mbpp_easy": 3,
+        "python_math": -2
+      },
+      "delta_pp": 3.289311878597593,
+      "conditional95_pp": [
+        -0.14835164835164844,
+        6.677590266875981
+      ],
+      "seed": 0,
+      "n_resamples": 10000
+    },
+    "f1_selection:rl10": {
+      "before": "20261215-vagrawal-dose10-general-a02/short_rl",
+      "after": "20261215-vagrawal-dose10-short-a02/short_rl",
+      "output_sha256": [
+        "9e189851217b9654a4046622d1207ee273735e242267fc3827d30104b591ff37",
+        "c41b9acb7f499e0678a1725a1e5e75db497e1f6ca04043b0c02b3b7cfa6971dc"
+      ],
+      "subset_net_correct": {
+        "arithmetic": 21,
+        "gsm8k_easy": 3,
+        "mbpp_easy": 1,
+        "python_math": 2
+      },
+      "delta_pp": 3.659929356357928,
+      "conditional95_pp": [
+        0.4141810570381998,
+        6.969714809000522
+      ],
+      "seed": 0,
+      "n_resamples": 10000
+    },
+    "rl10_minus_rl20:short": {
+      "before": "20261214-vagrawal-gsm-short-a02/short_rl",
+      "after": "20261215-vagrawal-dose10-short-a02/short_rl",
+      "output_sha256": [
+        "7723538d90c072165d357e3224561bde7fc278638c20065b7137fb7d900b24e9",
+        "c41b9acb7f499e0678a1725a1e5e75db497e1f6ca04043b0c02b3b7cfa6971dc"
+      ],
+      "subset_net_correct": {
+        "arithmetic": 6,
+        "gsm8k_easy": 1,
+        "mbpp_easy": 3,
+        "python_math": 3
+      },
+      "delta_pp": 2.1192438513867087,
+      "conditional95_pp": [
+        -0.5756148613291471,
+        4.835949764521192
+      ],
+      "seed": 0,
+      "n_resamples": 10000
+    },
+    "finish120_minus_finish60:short": {
+      "before": "20261214-vagrawal-gsm-short-a02/short_fin",
+      "after": "20261215-vagrawal-finish120-short-a01/finish120",
+      "output_sha256": [
+        "1d26726b9704a38429934478e9f465d7df866fb49da219277923399a77ee8848",
+        "d14c3803c2df49d61612eb5899ba1a8c31714ada9245807795d1264de1f310f1"
+      ],
+      "subset_net_correct": {
+        "arithmetic": -14,
+        "gsm8k_easy": -17,
+        "mbpp_easy": 3,
+        "python_math": -10
+      },
+      "delta_pp": -5.06698063840921,
+      "conditional95_pp": [
+        -8.66156462585034,
+        -1.5130821559392986
+      ],
+      "seed": 0,
+      "n_resamples": 10000
+    },
+    "rl_after120_minus_rl_after60:short": {
+      "before": "20261214-vagrawal-gsm-short-a02/short_rl",
+      "after": "20261215-vagrawal-finish120-short-a01/short_rl",
+      "output_sha256": [
+        "7723538d90c072165d357e3224561bde7fc278638c20065b7137fb7d900b24e9",
+        "68ae064fd9b5155e407f4d623f95629313ef7293e75031cc7814678274cc61f9"
+      ],
+      "subset_net_correct": {
+        "arithmetic": 5,
+        "gsm8k_easy": -7,
+        "mbpp_easy": 3,
+        "python_math": 1
+      },
+      "delta_pp": 0.38369963369963384,
+      "conditional95_pp": [
+        -3.1454081632653064,
+        3.848901098901099
+      ],
+      "seed": 0,
+      "n_resamples": 10000
+    },
+    "rl10_minus_rl20:general": {
+      "before": "20261214-vagrawal-gsm-general-a02/short_rl",
+      "after": "20261215-vagrawal-dose10-general-a02/short_rl",
+      "output_sha256": [
+        "be7b034962a24a14e780a69d5a9079b7dbb762331860776ee4238753cf591041",
+        "9e189851217b9654a4046622d1207ee273735e242267fc3827d30104b591ff37"
+      ],
+      "subset_net_correct": {
+        "arithmetic": -4,
+        "gsm8k_easy": 2,
+        "mbpp_easy": 2,
+        "python_math": 0
+      },
+      "delta_pp": 0.3895866038723182,
+      "conditional95_pp": [
+        -2.2558215593929876,
+        2.994309262166405
+      ],
+      "seed": 0,
+      "n_resamples": 10000
+    },
+    "finish120_minus_finish60:general": {
+      "before": "20261214-vagrawal-gsm-general-a02/short_fin",
+      "after": "20261215-vagrawal-finish120-general-a01/finish120",
+      "output_sha256": [
+        "29df6564379c92a2351889136af5baa9667aeb50cdb8c6631e2369ee1e91c9a2",
+        "30cf08b26da519230ef5ef43031044d6a4908263005a1ff826cd266244f533d5"
+      ],
+      "subset_net_correct": {
+        "arithmetic": 5,
+        "gsm8k_easy": -9,
+        "mbpp_easy": 2,
+        "python_math": 3
+      },
+      "delta_pp": 0.018838304552590366,
+      "conditional95_pp": [
+        -3.700876504447933,
+        3.6977367870225013
+      ],
+      "seed": 0,
+      "n_resamples": 10000
+    },
+    "rl_after120_minus_rl_after60:general": {
+      "before": "20261214-vagrawal-gsm-general-a02/short_rl",
+      "after": "20261215-vagrawal-finish120-general-a01/short_rl",
+      "output_sha256": [
+        "be7b034962a24a14e780a69d5a9079b7dbb762331860776ee4238753cf591041",
+        "df1d5c91e77b8e5e9d9ca2f212da82132cf5499a8b826c7734305ddd9171c9fa"
+      ],
+      "subset_net_correct": {
+        "arithmetic": 10,
+        "gsm8k_easy": -3,
+        "mbpp_easy": -1,
+        "python_math": 7
+      },
+      "delta_pp": 1.3400706436420724,
+      "conditional95_pp": [
+        -2.1410910518053377,
+        4.774790685504971
+      ],
+      "seed": 0,
+      "n_resamples": 10000
+    },
+    "f1_selection:finish120_at120": {
+      "before": "20261215-vagrawal-finish120-general-a01/finish120",
+      "after": "20261215-vagrawal-finish120-short-a01/finish120",
+      "output_sha256": [
+        "30cf08b26da519230ef5ef43031044d6a4908263005a1ff826cd266244f533d5",
+        "d14c3803c2df49d61612eb5899ba1a8c31714ada9245807795d1264de1f310f1"
+      ],
+      "subset_net_correct": {
+        "arithmetic": 11,
+        "gsm8k_easy": 0,
+        "mbpp_easy": 3,
+        "python_math": -13
+      },
+      "delta_pp": 0.5741758241758241,
+      "conditional95_pp": [
+        -2.8008895866038728,
+        3.910125588697018
+      ],
+      "seed": 0,
+      "n_resamples": 10000
+    },
+    "f1_selection:short_rl_at120": {
+      "before": "20261215-vagrawal-finish120-general-a01/short_rl",
+      "after": "20261215-vagrawal-finish120-short-a01/short_rl",
+      "output_sha256": [
+        "df1d5c91e77b8e5e9d9ca2f212da82132cf5499a8b826c7734305ddd9171c9fa",
+        "68ae064fd9b5155e407f4d623f95629313ef7293e75031cc7814678274cc61f9"
+      ],
+      "subset_net_correct": {
+        "arithmetic": 6,
+        "gsm8k_easy": 0,
+        "mbpp_easy": 4,
+        "python_math": -7
+      },
+      "delta_pp": 0.973901098901099,
+      "conditional95_pp": [
+        -2.116300366300366,
+        3.9987571951857674
+      ],
+      "seed": 0,
+      "n_resamples": 10000
+    }
+  },
+  "endpoints": {
+    "20261215-vagrawal-confirm-general-a02/short_fin": {
+      "score_percent": 34.43805599162742,
+      "counts": {
+        "arithmetic": 52,
+        "gsm8k_easy": 53,
+        "python_math": 147,
+        "mbpp_easy": 2
+      },
+      "tools": {
+        "arithmetic": {
+          "n": 200,
+          "with_calculator": 86,
+          "correct_with_calculator": 35,
+          "correct_without_calculator": 17
+        },
+        "gsm8k_easy": {
+          "n": 147,
+          "with_calculator": 136,
+          "correct_with_calculator": 51,
+          "correct_without_calculator": 2
+        }
+      },
+      "output_sha256": "953b69cb53cf653edafbc87b57a29e5c8b58ba02c31c0deffb9984e5d63fb7a8",
+      "raw_sha256": "c5cdf413faff5797deac31a68c5a81c645a140bb557b32eca0680586e35c8b79",
+      "ancestor_uids": [
+        "3e4a01e5dd2640ac8b533587649963ad",
+        "3316b86325334e25832cd0be05ef80f6",
+        "de52ed384f1144dbb78eee77e2a3d7b6"
+      ],
+      "model_config": {
+        "sequence_len": 1024,
+        "vocab_size": 32768,
+        "n_layer": 12,
+        "n_head": 6,
+        "n_kv_head": 6,
+        "n_embd": 768,
+        "window_pattern": "L"
+      }
+    },
+    "20261215-vagrawal-confirm-general-a02/short_rl": {
+      "score_percent": 46.27688383045526,
+      "counts": {
+        "arithmetic": 128,
+        "gsm8k_easy": 60,
+        "python_math": 143,
+        "mbpp_easy": 8
+      },
+      "tools": {
+        "arithmetic": {
+          "n": 200,
+          "with_calculator": 145,
+          "correct_with_calculator": 114,
+          "correct_without_calculator": 14
+        },
+        "gsm8k_easy": {
+          "n": 147,
+          "with_calculator": 136,
+          "correct_with_calculator": 57,
+          "correct_without_calculator": 3
+        }
+      },
+      "output_sha256": "55661ae3092a11fafa729f1937d165fb89fc0293ae7a5ebc05f1dcc374863417",
+      "raw_sha256": "5b22a7e5aa922c557af5521be748de997c511034760fe49b250da0837c1390ed",
+      "ancestor_uids": [
+        "3e4a01e5dd2640ac8b533587649963ad",
+        "3316b86325334e25832cd0be05ef80f6",
+        "de52ed384f1144dbb78eee77e2a3d7b6"
+      ],
+      "model_config": {
+        "sequence_len": 1024,
+        "vocab_size": 32768,
+        "n_layer": 12,
+        "n_head": 6,
+        "n_kv_head": 6,
+        "n_embd": 768,
+        "window_pattern": "L"
+      }
+    },
+    "20261215-vagrawal-confirm-short-a02/short_fin": {
+      "score_percent": 40.850928833071684,
+      "counts": {
+        "arithmetic": 97,
+        "gsm8k_easy": 50,
+        "python_math": 142,
+        "mbpp_easy": 9
+      },
+      "tools": {
+        "arithmetic": {
+          "n": 200,
+          "with_calculator": 118,
+          "correct_with_calculator": 78,
+          "correct_without_calculator": 19
+        },
+        "gsm8k_easy": {
+          "n": 147,
+          "with_calculator": 144,
+          "correct_with_calculator": 48,
+          "correct_without_calculator": 2
+        }
+      },
+      "output_sha256": "ff77d1b792979ab320e512c850957e3221d4f43a0bbe58b1887b8f0968eff585",
+      "raw_sha256": "de98097d2df1fd47411507fde0f9436b1708b7291033ee5db0bffee4a7c4454d",
+      "ancestor_uids": [
+        "3e4a01e5dd2640ac8b533587649963ad",
+        "3316b86325334e25832cd0be05ef80f6",
+        "f78cd3b90da64edcbaf727e9cae330c1"
+      ],
+      "model_config": {
+        "sequence_len": 1024,
+        "vocab_size": 32768,
+        "n_layer": 12,
+        "n_head": 6,
+        "n_kv_head": 6,
+        "n_embd": 768,
+        "window_pattern": "L"
+      }
+    },
+    "20261215-vagrawal-confirm-short-a02/short_rl": {
+      "score_percent": 49.56619570905285,
+      "counts": {
+        "arithmetic": 147,
+        "gsm8k_easy": 62,
+        "python_math": 141,
+        "mbpp_easy": 11
+      },
+      "tools": {
+        "arithmetic": {
+          "n": 200,
+          "with_calculator": 152,
+          "correct_with_calculator": 135,
+          "correct_without_calculator": 12
+        },
+        "gsm8k_easy": {
+          "n": 147,
+          "with_calculator": 141,
+          "correct_with_calculator": 61,
+          "correct_without_calculator": 1
+        }
+      },
+      "output_sha256": "c30ccb520fa0c19298328fc49a3548fbda322b52d55047ef1be8f885fcb845d6",
+      "raw_sha256": "535f4835d9732c275deb0ab5d8b9924267e3006328fad5aa4f7558865566c117",
+      "ancestor_uids": [
+        "3e4a01e5dd2640ac8b533587649963ad",
+        "3316b86325334e25832cd0be05ef80f6",
+        "f78cd3b90da64edcbaf727e9cae330c1"
+      ],
+      "model_config": {
+        "sequence_len": 1024,
+        "vocab_size": 32768,
+        "n_layer": 12,
+        "n_head": 6,
+        "n_kv_head": 6,
+        "n_embd": 768,
+        "window_pattern": "L"
+      }
+    },
+    "20261215-vagrawal-dose10-general-a02/short_rl": {
+      "score_percent": 47.39612768184197,
+      "counts": {
+        "arithmetic": 138,
+        "gsm8k_easy": 61,
+        "python_math": 134,
+        "mbpp_easy": 11
+      },
+      "tools": {
+        "arithmetic": {
+          "n": 200,
+          "with_calculator": 154,
+          "correct_with_calculator": 128,
+          "correct_without_calculator": 10
+        },
+        "gsm8k_easy": {
+          "n": 147,
+          "with_calculator": 142,
+          "correct_with_calculator": 60,
+          "correct_without_calculator": 1
+        }
+      },
+      "output_sha256": "9e189851217b9654a4046622d1207ee273735e242267fc3827d30104b591ff37",
+      "raw_sha256": "03ea79562d2301bf25549e48f3b39ec86b14d256f5bbd4397b01a3fc646ab3aa",
+      "ancestor_uids": [
+        "3e4a01e5dd2640ac8b533587649963ad",
+        "5f99305b68b347e5885dc8b03d20a478",
+        "8fb1a5e13e8e4fd9a9f6a00f3ddb5745"
+      ],
+      "model_config": {
+        "sequence_len": 1024,
+        "vocab_size": 32768,
+        "n_layer": 12,
+        "n_head": 6,
+        "n_kv_head": 6,
+        "n_embd": 768,
+        "window_pattern": "L"
+      }
+    },
+    "20261215-vagrawal-dose10-short-a02/short_rl": {
+      "score_percent": 51.056057038199896,
+      "counts": {
+        "arithmetic": 159,
+        "gsm8k_easy": 64,
+        "python_math": 136,
+        "mbpp_easy": 12
+      },
+      "tools": {
+        "arithmetic": {
+          "n": 200,
+          "with_calculator": 162,
+          "correct_with_calculator": 149,
+          "correct_without_calculator": 10
+        },
+        "gsm8k_easy": {
+          "n": 147,
+          "with_calculator": 142,
+          "correct_with_calculator": 61,
+          "correct_without_calculator": 3
+        }
+      },
+      "output_sha256": "c41b9acb7f499e0678a1725a1e5e75db497e1f6ca04043b0c02b3b7cfa6971dc",
+      "raw_sha256": "4690bd01337f041464f3b2ed93b02148cc76922590c368dbf187dc1fbd0272c4",
+      "ancestor_uids": [
+        "3e4a01e5dd2640ac8b533587649963ad",
+        "5f99305b68b347e5885dc8b03d20a478",
+        "3f5e7fff59364c0ba1bfc17e3a09119d"
+      ],
+      "model_config": {
+        "sequence_len": 1024,
+        "vocab_size": 32768,
+        "n_layer": 12,
+        "n_head": 6,
+        "n_kv_head": 6,
+        "n_embd": 768,
+        "window_pattern": "L"
+      }
+    },
+    "20261215-vagrawal-finish120-general-a01/finish120": {
+      "score_percent": 40.43517791732077,
+      "counts": {
+        "arithmetic": 104,
+        "gsm8k_easy": 43,
+        "python_math": 139,
+        "mbpp_easy": 10
+      },
+      "tools": {
+        "arithmetic": {
+          "n": 200,
+          "with_calculator": 179,
+          "correct_with_calculator": 97,
+          "correct_without_calculator": 7
+        },
+        "gsm8k_easy": {
+          "n": 147,
+          "with_calculator": 142,
+          "correct_with_calculator": 43,
+          "correct_without_calculator": 0
+        }
+      },
+      "output_sha256": "30cf08b26da519230ef5ef43031044d6a4908263005a1ff826cd266244f533d5",
+      "raw_sha256": "326c3c2fa539be8eee92b9c763880bd63064bf6583e9d67d0e0456a2253f4f29",
+      "ancestor_uids": [
+        "3e4a01e5dd2640ac8b533587649963ad",
+        "5f99305b68b347e5885dc8b03d20a478",
+        "75cacd8348834b359e0581f010ff3968"
+      ],
+      "model_config": {
+        "sequence_len": 1024,
+        "vocab_size": 32768,
+        "n_layer": 12,
+        "n_head": 6,
+        "n_kv_head": 6,
+        "n_embd": 768,
+        "window_pattern": "L"
+      }
+    },
+    "20261215-vagrawal-finish120-general-a01/short_rl": {
+      "score_percent": 48.34661172161172,
+      "counts": {
+        "arithmetic": 152,
+        "gsm8k_easy": 56,
+        "python_math": 141,
+        "mbpp_easy": 8
+      },
+      "tools": {
+        "arithmetic": {
+          "n": 200,
+          "with_calculator": 168,
+          "correct_with_calculator": 140,
+          "correct_without_calculator": 12
+        },
+        "gsm8k_easy": {
+          "n": 147,
+          "with_calculator": 143,
+          "correct_with_calculator": 56,
+          "correct_without_calculator": 0
+        }
+      },
+      "output_sha256": "df1d5c91e77b8e5e9d9ca2f212da82132cf5499a8b826c7734305ddd9171c9fa",
+      "raw_sha256": "cc4ae7481c297272e84cc60c66f8fad4b8f7118bdf862e20571f1cf657d2db61",
+      "ancestor_uids": [
+        "3e4a01e5dd2640ac8b533587649963ad",
+        "5f99305b68b347e5885dc8b03d20a478",
+        "75cacd8348834b359e0581f010ff3968"
+      ],
+      "model_config": {
+        "sequence_len": 1024,
+        "vocab_size": 32768,
+        "n_layer": 12,
+        "n_head": 6,
+        "n_kv_head": 6,
+        "n_embd": 768,
+        "window_pattern": "L"
+      }
+    },
+    "20261215-vagrawal-finish120-short-a01/finish120": {
+      "score_percent": 41.009353741496604,
+      "counts": {
+        "arithmetic": 115,
+        "gsm8k_easy": 43,
+        "python_math": 126,
+        "mbpp_easy": 13
+      },
+      "tools": {
+        "arithmetic": {
+          "n": 200,
+          "with_calculator": 148,
+          "correct_with_calculator": 106,
+          "correct_without_calculator": 9
+        },
+        "gsm8k_easy": {
+          "n": 147,
+          "with_calculator": 142,
+          "correct_with_calculator": 43,
+          "correct_without_calculator": 0
+        }
+      },
+      "output_sha256": "d14c3803c2df49d61612eb5899ba1a8c31714ada9245807795d1264de1f310f1",
+      "raw_sha256": "9b3e7dfbabb3d182180eb116532e9cd37edba7b4b46c23e09373eb24051a8717",
+      "ancestor_uids": [
+        "3e4a01e5dd2640ac8b533587649963ad",
+        "5f99305b68b347e5885dc8b03d20a478",
+        "39e6deb9c7b94f86bd846c65b4690896"
+      ],
+      "model_config": {
+        "sequence_len": 1024,
+        "vocab_size": 32768,
+        "n_layer": 12,
+        "n_head": 6,
+        "n_kv_head": 6,
+        "n_embd": 768,
+        "window_pattern": "L"
+      }
+    },
+    "20261215-vagrawal-finish120-short-a01/short_rl": {
+      "score_percent": 49.32051282051282,
+      "counts": {
+        "arithmetic": 158,
+        "gsm8k_easy": 56,
+        "python_math": 134,
+        "mbpp_easy": 12
+      },
+      "tools": {
+        "arithmetic": {
+          "n": 200,
+          "with_calculator": 165,
+          "correct_with_calculator": 152,
+          "correct_without_calculator": 6
+        },
+        "gsm8k_easy": {
+          "n": 147,
+          "with_calculator": 140,
+          "correct_with_calculator": 55,
+          "correct_without_calculator": 1
+        }
+      },
+      "output_sha256": "68ae064fd9b5155e407f4d623f95629313ef7293e75031cc7814678274cc61f9",
+      "raw_sha256": "281d23387b465e4781be259a00f5067340e8aeceeb01a43ebb888c4ca2a12771",
+      "ancestor_uids": [
+        "3e4a01e5dd2640ac8b533587649963ad",
+        "5f99305b68b347e5885dc8b03d20a478",
+        "39e6deb9c7b94f86bd846c65b4690896"
+      ],
+      "model_config": {
+        "sequence_len": 1024,
+        "vocab_size": 32768,
+        "n_layer": 12,
+        "n_head": 6,
+        "n_kv_head": 6,
+        "n_embd": 768,
+        "window_pattern": "L"
+      }
+    }
+  },
+  "source_sha256": {
+    "experiments/records/20261214-vagrawal-gsm-short-a02/artifacts.json": "7a9b9e10a02fe934d7bf03286a53e34cd94de006f8aa593544a475ea096d38d5",
+    "experiments/records/20261214-vagrawal-gsm-general-a02/artifacts.json": "393e7c985ede2505528b462d41309fcc0ac7324d43d8c8b3f2fe1304fa47014b",
+    "experiments/records/20261215-vagrawal-confirm-general-a02/artifacts.json": "81f98d889a8808012b9c49a8a4f63e8c3e22ac4c953a37083a03932ff32d7fb7",
+    "experiments/records/20261215-vagrawal-confirm-general-a02/base/chatrl_checkpoints/20261215-vagrawal-confirm-general-a02-short-rl/meta_000438.json": "bde04c7806435564032d54bb7d631870007e95e6827c8258bb2e8e9e6c40f52e",
+    "experiments/records/20261215-vagrawal-confirm-general-a02/base/chatsft_checkpoints/20261215-vagrawal-confirm-general-a02-short/meta_000120.json": "5c9f08bca054710a722daf12fd9e2d585ccbc685cc5f87119de0be7bf84a2131",
+    "experiments/records/20261215-vagrawal-confirm-short-a02/artifacts.json": "4ce39ab9a31995113615fcf822dce4d7273f3a05396044e48a2f9d3c8943b635",
+    "experiments/records/20261215-vagrawal-confirm-short-a02/base/chatrl_checkpoints/20261215-vagrawal-confirm-short-a02-short-rl/meta_000437.json": "94921ce8e30f9290c7c149340f15b72a17cc5c250f22b3982ee57ec2408b71cc",
+    "experiments/records/20261215-vagrawal-confirm-short-a02/base/chatsft_checkpoints/20261215-vagrawal-confirm-short-a02-short/meta_000120.json": "e99d1bf8d06a0b888fcb47758f6398627d52030e8cca38ca9c0b257c85585267",
+    "experiments/records/20261215-vagrawal-dose10-general-a02/artifacts.json": "0ca1336828e81761cf6c39ab54da10a59c0b0b0b8304e9cffd4693a5f86bb9d8",
+    "experiments/records/20261215-vagrawal-dose10-general-a02/base/chatrl_checkpoints/20261215-vagrawal-dose10-general-a02-short-rl/meta_000217.json": "9a03d514eaf304bd82d149896fa55ae0e123e77c4638ea16306babc14b831d70",
+    "experiments/records/20261214-vagrawal-gsm-general-a02/base/chatsft_checkpoints/20261214-vagrawal-gsm-general-a02-short/meta_000060.json": "78692aca100ae8c53e6965420375d0869eadd46ed875e86672751141ccfad843",
+    "experiments/records/20261215-vagrawal-dose10-short-a02/artifacts.json": "60bf7114d1c45725a0ad45eaf29efe94216cfd3afbc7de77bd3cf1a53b6f4068",
+    "experiments/records/20261215-vagrawal-dose10-short-a02/base/chatrl_checkpoints/20261215-vagrawal-dose10-short-a02-short-rl/meta_000219.json": "ebc9f569905918cce9f3396e05ad3c35209256a8fe0221fd565f41da2e3d31af",
+    "experiments/records/20261214-vagrawal-gsm-short-a02/base/chatsft_checkpoints/20261214-vagrawal-gsm-short-a02-short/meta_000060.json": "d06ec0f41040f026b833ec54bebb5a1d736a0046488ea6fdab8e7fd971185e62",
+    "experiments/records/20261215-vagrawal-finish120-general-a01/artifacts.json": "3de866ae828673de5a75c4e0a8ed8f824a7e31ef3321631eebe1d951aef95862",
+    "experiments/records/20261215-vagrawal-finish120-general-a01/base/chatrl_checkpoints/20261215-vagrawal-finish120-general-a01-short-rl/meta_000441.json": "4174ffb3a51522f5095fbbb2e53661fbbe0f793f98d6770228a55e6723d49ee8",
+    "experiments/records/20261214-vagrawal-gsm-general-a02/base/chatsft_checkpoints/20261214-vagrawal-gsm-general-a02-short/meta_000120.json": "7c368796aee4ce1f4f32236155c1bbe0fb8f5fad33d57ffa9b9aed6e2aa6b738",
+    "experiments/records/20261215-vagrawal-finish120-short-a01/artifacts.json": "970080452d65eb99a6b8431f0aacfce4b87e235e9de23f1d0438a041dd89e9c2",
+    "experiments/records/20261215-vagrawal-finish120-short-a01/base/chatrl_checkpoints/20261215-vagrawal-finish120-short-a01-short-rl/meta_000436.json": "264dfe584bfb6a2ef6f1fba4db9adb82c382be3af3f33a5942f0b767008c698a",
+    "experiments/records/20261214-vagrawal-gsm-short-a02/base/chatsft_checkpoints/20261214-vagrawal-gsm-short-a02-short/meta_000120.json": "7920508a51699cfb85de7848eba072313ba369eea7920262389f0800c072d3f2"
+  },
+  "new_policy_stages": {
+    "2efdc680686647ccace51b690fa4782c": 2.099846949835781e+16,
+    "dd92ad28e8c54c8ebad49848984ded2a": 6085818376519680.0,
+    "235c0a50d9b0409c8108e46705080d9f": 2.0987202748706496e+16,
+    "62d3215d20db4597acdd434e1165cbc4": 6085818376519680.0,
+    "c71dbecb1f5646e7a659844ec6488a72": 1.056593237049408e+16,
+    "c084a5961a254378abe620f1d0f2aa6f": 1.0581434724041184e+16,
+    "f01412ff27474add9b9b345b7c8b055f": 2.093744454026453e+16,
+    "06e749556adf44b99d1bc52d00ab183c": 2.11181420426976e+16
+  },
+  "additional_exploration_flops": 1.1736026267760106e+17,
+  "scope": "Fixed-checkpoint paired bootstrap,10k resamples,seed0; pointwise intervals, no training variance or multiple-comparison correction.",
+  "ancestry": "All share PT; confirmation uses F1r broad SFT, dose/duration use F1. No candidate promotion."
+}

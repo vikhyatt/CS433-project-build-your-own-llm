@@ -96,3 +96,13 @@ run,source,score_percent,budget_percent,A,G,P,M
 20261214-vagrawal-gsm-short-a02/short_rl,experiments/records/20261214-vagrawal-gsm-short-a02/metrics/short_rl.json,48.93681318681319,81.18897032253116,153,63,133,9
 20261214-vagrawal-gsm-general-a02/short_fin,experiments/records/20261214-vagrawal-gsm-general-a02/metrics/short_fin.json,40.41633961276819,80.48832903968194,99,52,136,8
 20261214-vagrawal-gsm-general-a02/short_rl,experiments/records/20261214-vagrawal-gsm-general-a02/metrics/short_rl.json,47.00654107796965,81.18876763434537,142,59,134,9
+20261215-vagrawal-confirm-general-a02/short_fin,experiments/records/20261215-vagrawal-confirm-general-a02/metrics/short_fin.json,34.43805599162742,80.48832903968194,52,53,147,2
+20261215-vagrawal-confirm-general-a02/short_rl,experiments/records/20261215-vagrawal-confirm-general-a02/metrics/short_rl.json,46.27688383045526,81.18827802296053,128,60,143,8
+20261215-vagrawal-confirm-short-a02/short_fin,experiments/records/20261215-vagrawal-confirm-short-a02/metrics/short_fin.json,40.850928833071684,80.48832903968194,97,50,142,9
+20261215-vagrawal-confirm-short-a02/short_rl,experiments/records/20261215-vagrawal-confirm-short-a02/metrics/short_rl.json,49.56619570905285,81.18790246463881,147,62,141,11
+20261215-vagrawal-dose10-general-a02/short_rl,experiments/records/20261215-vagrawal-dose10-general-a02/metrics/short_rl.json,47.39612768184197,80.84052678536507,138,61,134,11
+20261215-vagrawal-dose10-short-a02/short_rl,experiments/records/20261215-vagrawal-dose10-short-a02/metrics/short_rl.json,51.056057038199896,80.84104353048332,159,64,136,12
+20261215-vagrawal-finish120-general-a01/finish120,experiments/records/20261215-vagrawal-finish120-general-a01/metrics/finish120.json,40.43517791732077,80.58975934595726,104,43,139,10
+20261215-vagrawal-finish120-general-a01/short_rl,experiments/records/20261215-vagrawal-finish120-general-a01/metrics/short_rl.json,48.34661172161172,81.28767416396609,152,56,141,8
+20261215-vagrawal-finish120-short-a01/finish120,experiments/records/20261215-vagrawal-finish120-short-a01/metrics/finish120.json,41.009353741496604,80.58975934595726,115,43,126,13
+20261215-vagrawal-finish120-short-a01/short_rl,experiments/records/20261215-vagrawal-finish120-short-a01/metrics/short_rl.json,49.32051282051282,81.29369741404719,158,56,134,12

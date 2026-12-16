@@ -9,7 +9,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We study how to spend a fixed training budget on a language model evaluated on mathematics and Python programming. Starting from random initialization, we compare domain-specific pretraining, supervised data coverage, and post-training under a $3\times 10^{18}$ FLOP limit. Expanding and rebalancing SFT data raises validation accuracy from 25.95\% to 32.15\%, but further training lowers held-out language loss without a comparable gain in task accuracy. This led us to inspect generated answers. A stronger supervised model used the supplied calculator on none of 200 arithmetic questions. A short second SFT stage on existing mathematical demonstrations, followed by fixed math reinforcement learning, reaches 51.40\% at 81.19\% of the budget. The same supervised parent reaches 38.80\% with direct RL. A second SFT realization scores 50.98\%, and a full rebuild scores 49.77\%. Most of the gain comes from arithmetic; general Python function generation remains weak. Our ablations support the additional SFT stage, while the specific advantage of selecting short solutions after RL remains uncertain.
+We study how to spend a fixed training budget on a language model evaluated on mathematics and Python programming. Starting from random initialization, we compare domain-specific pretraining, supervised data coverage, and post-training under a $3\times 10^{18}$ FLOP limit. Expanding and rebalancing SFT data raises validation accuracy from 25.95\% to 32.15\%, but further training lowers held-out language loss without a comparable gain in task accuracy. This led us to inspect generated answers. A stronger supervised model used the supplied calculator on none of 200 arithmetic questions. A short second SFT stage on existing mathematical demonstrations, followed by fixed math reinforcement learning, reaches 51.40\% at 81.19\% of the budget. The same supervised parent reaches 38.80\% with direct RL. A second SFT realization scores 50.98\%, and a full rebuild scores 49.77\%. Most of the gain comes from arithmetic; general Python function generation remains weak. The ablations support the additional SFT stage; the advantage of selecting short solutions remains uncertain after 20M sampled RL tokens.
 \end{abstract}
 
 \begin{figure*}[t]
@@ -20,7 +20,7 @@ We study how to spend a fixed training budget on a language model evaluated on m
 
 \begin{figure*}[t]
 \centering\includegraphics[width=.97\textwidth]{allocation_ablation}
-\caption{\textbf{Compute allocation and post-training ablations.} Left: the five gray points are the approximately 95\%-budget allocation trials; colored points show the earlier SFT control and alternative F1 post-training lineages. Right: paired score differences and conditional 95\% intervals. F1 and F1r share pretraining but have different SFT realizations. The diamond is the later canonical-split, approximately length-matched selection comparison.}
+\caption{\textbf{Compute allocation and post-training ablations.} Left: the five gray points are the approximately 95\%-budget allocation trials; colored points show the earlier SFT control and alternative F1 post-training lineages. Right: paired score differences and conditional 95\% intervals. F1 and F1r share pretraining but have different SFT realizations. The diamonds are the completed canonical-split, approximately length-matched comparisons on both SFT parents.}
 \label{fig:allocation}
 \end{figure*}
 
@@ -99,11 +99,13 @@ Fresh full rebuild &146&67&139&10&49.77\\\bottomrule
 \section{Results and interpretation}
 Finishing followed by RL reaches 51.40\% and 50.98\% (Table~\ref{tab:results}). Against direct RL from the corresponding supervised parents, gains are 12.60 and 12.78 points, with conditional paired intervals $[8.76, 16.34]$ and $[9.13, 16.43]$. RL after finishing contributes a further 7.67 and 4.29 points. Its effect therefore depends on the entering policy: the earlier failure of direct RL did not rule out a useful role after a different supervised stage.
 
-The evidence for the precise short filter is weaker. Historical short-versus-general differences after RL are 2.74 and 1.65 points, both with intervals spanning zero. In the matched follow-up, short and general score 46.08\% and 40.42\% before RL, then 48.94\% and 47.01\% after it. The pre-RL difference is $+5.66$ points, interval $[2.39, 8.93]$; after RL it is $+1.93$, interval $[-1.47, 5.20]$. These results support the second SFT stage more strongly than a uniquely effective short-solution filter. Each matched arm has one training realization.
+The evidence for the precise short filter is weaker. Historical short-versus-general differences after RL are 2.74 and 1.65 points, with intervals spanning zero. The canonical-split, approximately length-matched study gives pre-RL advantages of $+5.66$ points on F1 and $+6.41$ on F1r, with intervals $[2.39,8.93]$ and $[3.02,9.76]$. After 20M RL, the advantages shrink to $+1.93$ and $+3.29$, with intervals $[-1.47,5.20]$ and $[-0.15,6.68]$. Selection helps earlier adaptation on both saved SFT parents; the final advantage at that dose remains uncertain. Each arm has one execution and both parents share pretraining.
 
 The largest comparison therefore concerns the whole finishing stage, which changes the data distribution, batch size and optimizer initialization before RL. It cannot assign the gain to one of those choices. General-GSM finishing also works well, which further weakens a claim that the exact short filter is essential. The matched pair controls optimization more tightly: it asks which existing conversations to emphasize within the same finishing procedure. Its smaller post-RL difference is the appropriate evidence for that narrower question.
 
 Arithmetic explains the overall gain. Relative to direct RL, it contributes $+14.00$ macro points for F1 and $+14.38$ for F1r. The other tasks jointly subtract $1.40$ and $1.59$ points, respectively; F1r loses six GSM8K answers. The similar overall scores therefore do not imply identical skill improvements. Final arithmetic calculator use is 182/200 and 165/200 for F1/F1r, while both solve 167. This is transfer of a useful answering behavior under the same solver (Fig.~\ref{fig:capabilities}); it is not a broad improvement across every skill.
+
+Longer finishing does not reliably help. Extending the short F1 trajectory from 60 to 120 updates lowers its pre-RL score by 5.07 points, interval $[-8.66,-1.51]$; the post-RL change is only $+0.38$, interval $[-3.15,3.85]$. A 10M-token RL restart from its finishing 60 model scores 51.06\%, versus 48.94\% with 20M. That $+2.12$ difference has interval $[-0.58,4.84]$, leaving the preferred dose unresolved. Appendix~\ref{app:confirmation} reports every new endpoint and the corresponding general-data controls.
 
 % Balance the final main-text columns after the wide figures and result table.
 \newpage
@@ -158,8 +160,8 @@ SmolTalk &459707&315525&455685&1\\\bottomrule
 \caption{Canonical-split finishing ablation on the same F1 SFT768 parent.}
 \begin{tabular}{lrrrrr}\toprule
 Endpoint & A/200 & G/147 & P/200 & M/91 & Score (\%)\\\midrule
-General, finishing60 &99&52&136&8&40.42\\
-Short, finishing60 &129&60&136&10&46.08\\
+General, finishing 60 &99&52&136&8&40.42\\
+Short, finishing 60 &129&60&136&10&46.08\\
 General + RL20M &142&59&134&9&47.01\\
 Short + RL20M &153&63&133&9&48.94\\\bottomrule
 \end{tabular}\end{table}
@@ -193,7 +195,7 @@ The native setup initializes PyTorch with seed 42 and uses explicit local random
 
 Input-admission failures are retained in the experiment records and contribute no policy updates or quality results.
 
-Recoverable checkpoint ledgers for 129 recorded attempts account for at least $1.174\times10^{20}$ training FLOPs across 199 streams. We use the maximum prefix per stage/model tag/run to deduplicate shared ancestors and intermediate checkpoints. This is an observed subtotal because missing partial runs and reused tags can reduce recovery. It excludes smoke, model-based data selection and evaluation. Subtracting the submitted lineage gives approximately $1.149\times10^{20}$ FLOPs of recorded exploration. It is a separate accounting term from the final budget.
+Recoverable checkpoint ledgers for 129 attempts before the final confirmation cohort account for at least $1.174\times10^{20}$ training FLOPs across 199 streams. We use the maximum prefix per stage/model tag/run to deduplicate shared ancestors and intermediate checkpoints. This is an observed subtotal because missing partial runs and reused tags can reduce recovery. It excludes smoke, model-based data selection and evaluation. Subtracting the submitted lineage gives approximately $1.149\times10^{20}$ FLOPs of recorded exploration. It is a separate accounting term from the final budget. The six final children add $1.174\times10^{17}$ observed training FLOPs across six new RL stages and two finishing trajectories, counting their full executed 120 updates once. Saved ancestors are not charged again.
 
 \section{Loss diagnostics and task trade-offs}
 
@@ -232,7 +234,40 @@ MBPP &$-4$&$-1.099$&$-3$&$-0.824$\\\midrule
 Total &&+12.602&&+12.780\\\bottomrule
 \end{tabular}\end{table}
 
-Arithmetic improves enough to exceed the entire aggregate gain in both realizations. GSM8K changes direction across them, and MBPP decreases in both. This supports a reproducible task-specific behavior change under the tested ancestry; it does not establish a general increase in mathematical reasoning or Python competence. The new confirmation arms test another saved SFT realization but still share the same pretrained ancestor. More independent pretraining runs would be needed to estimate variation over the full training procedure. The generated \texttt{score\_contributions.json} records exact terms from the original metrics; their sum is checked against each endpoint difference.
+Arithmetic improves enough to exceed the entire aggregate gain in both realizations. GSM8K changes direction across them, and MBPP decreases in both. This supports a reproducible task-specific behavior change under the tested ancestry; it does not establish a general increase in mathematical reasoning or Python competence. The completed confirmation arms use another saved SFT realization but still share the same pretrained ancestor. More independent pretraining runs would be needed to estimate variation over the full training procedure. The generated \texttt{score\_contributions.json} records exact terms from the original metrics; their sum is checked against each endpoint difference.
+
+\begin{table}[ht]\centering\small
+\caption{All 11 pairwise readouts from the completed confirmation cohort. Intervals use 10,000 paired, within-subset bootstrap samples and analysis seed 0; they condition on the weights and are pointwise, with no multiplicity or training-variance adjustment.}
+\label{tab:confirmation_ci}
+\input{confirmation_intervals}
+\end{table}
+
+\clearpage
+\section{Finishing duration and RL dose}\label{app:confirmation}
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.96\textwidth]{confirmation_ablation}
+\caption{Completed follow-up ablations. Left: short-minus-general differences before and after 20M native math RL, with pointwise checkpoint-conditional 95\% intervals. Right: F1 finishing 60 endpoints with 0/10/20M math tokens. Nonzero doses are independent RL restarts, not checkpoints along one learning curve; lines only connect observed endpoints. Architecture and official evaluation remain fixed.}
+\label{fig:confirmation}
+\end{figure}
+
+\begin{table}[ht]\centering\small
+\caption{Canonical-split follow-up on saved broad-SFT parents. Before/after scores use all 638 questions. The first two rows are the earlier matched controls; the other rows contain the six new children. Ten new full endpoints are included in the complete source-linked table.}
+\begin{tabular}{llrrrrr}\toprule
+Parent & Selection & Finish step & RL tokens & Before RL & After RL & Total $\%B$\\\midrule
+F1 &Short &60&20M&46.08&48.94&81.19\\
+F1 &General &60&20M&40.42&47.01&81.19\\
+F1r &Short &60&20M&40.85&49.57&81.19\\
+F1r &General &60&20M&34.44&46.28&81.19\\
+F1 &Short &60&10M&46.08&51.06&80.84\\
+F1 &General &60&10M&40.42&47.40&80.84\\
+F1 &Short &120&20M&41.01&49.32&81.29\\
+F1 &General &120&20M&40.44&48.35&81.29\\\bottomrule
+\end{tabular}\end{table}
+
+The positive pre-RL selection contrast repeats on F1r, while both 20M post-RL intervals include zero. At finishing 120 the F1 selection contrast is only 0.57 points before RL and 0.97 after it. The larger early advantage therefore does not establish that the selected pool leads to a better converged policy. Duration also advances the original 120-step LR schedule, so it cannot isolate exposure from LR progress. General finishing changes by 0.02 points before RL and 1.34 after it, both with intervals spanning zero. At 10M RL the short-versus-general contrast is 3.66 points, interval $[0.41,6.97]$; this single positive contrast does not establish an optimal dose. All 11 pairwise readouts, raw-output hashes and exact source metrics are retained in \texttt{ablation\_analysis\_20261216.json}; intervals are pointwise and do not correct for multiple comparisons or training variance.
+
+Arithmetic call counts also caution against equating tool use with success. General F1 finishing rises from 133 calls at step 60 to 179 at step 120, but correct answers move only 99 to 104. The short/general F1r runs call the tool 118/86 times before RL and 152/145 after RL. The 10M short run calls it 162 times, versus 166 at 20M; its higher observed score is not explained by simply calling the calculator more often. No outcome from this cohort changes the selected RL438 package.
 
 \clearpage
 \section{Error analysis}\label{app:errors}
@@ -259,7 +294,7 @@ def tuple_to_int(test_tup):
 \end{quote}
 The model constructs the digits but returns a string rather than the requested integer. This is a function-contract failure despite valid syntax. Examples are the lexicographically first failures meeting each descriptive rule, selected after evaluation. They illustrate mechanisms rather than estimate frequencies; their indexed raw traces and selector are retained with the report evidence.
 
-\paragraph{Follow-up hypotheses} The larger short-versus-general difference before RL could reflect faster early adaptation rather than a better final policy. Follow-up arms compare saved finishing60 and finishing120 checkpoints, test 0/10/20M RL-token doses, and repeat the matched selection comparison on the second SFT realization. Architecture, evaluation and native RL are unchanged; the altered parent, dose or finishing checkpoint is declared in each recipe. Their endpoints were specified before observing results; no pending outcome enters the tables or conclusions.
+\paragraph{Completed follow-up} The six predeclared children now test the second SFT parent, saved finishing 120 checkpoints and 10M RL restarts. Their full results and paired intervals are in Appendix~\ref{app:confirmation}. They support an early selection effect while leaving final-policy and dose differences uncertain. The selected checkpoint, official evaluation and native RL implementation remain unchanged.
 
 \clearpage
 \section{Complete recorded endpoints}

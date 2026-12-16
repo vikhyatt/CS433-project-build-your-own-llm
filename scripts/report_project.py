@@ -10,9 +10,10 @@ ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "experiments/report"
 INPUTS = (
     "main.tex", "references.bib", "IEEEtran.cls", "IEEEtran.bst", "full_results.tex",
+    "confirmation_intervals.tex",
     "figures/coverage.pdf", "figures/allocation_ablation.pdf",
     "figures/capabilities.pdf", "figures/failure_modes.pdf", "figures/source_eda.pdf",
-    "figures/learning_signals.pdf",
+    "figures/learning_signals.pdf", "figures/confirmation_ablation.pdf",
 )
 
 

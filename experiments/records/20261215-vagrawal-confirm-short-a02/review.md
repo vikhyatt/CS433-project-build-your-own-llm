@@ -12,3 +12,5 @@ Imported 26 locally present indexed compact files; all byte counts/SHA256 and th
 Selected final native-RL endpoint: step437, model SHA256 `e2e567c26d3f43d1fc03098b7f759c67def8166eca2d1982cd110cecaf0e1d30`. This is the predeclared token-budget endpoint, not an intermediate-score selection.
 
 All six jobs use source30efb14 and their recorded immutable recipes. Parent identity, packing, runtime/optimizer details and raw-output paired comparisons still require the full scientific readout. Independent scientific review is pending; no automatic reference or submission promotion.
+
+Report integration: indexed raw/scored outputs have now been hash-checked and all638 per-problem correctness counts agree with these metrics. Paired comparisons, calculator-use counts, exact parent ledger checks and architecture identity are recorded in `experiments/final_handoff/ablation_analysis_20261216.json`. The main report and complete endpoint table include this attempt. Independent scientific review remains pending.

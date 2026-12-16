@@ -96,6 +96,8 @@ def main():
     control=recorded('20261203-vagrawal-coverage768-01-sft-a01')
     long=recorded('20261203-vagrawal-sftlong-01-sft-a01')
     cohorts=read('experiments/final_handoff/pretraining_results.json')
+    confirmation=read('experiments/final_handoff/ablation_analysis_20261216.json')
+    completed=read('experiments/final_handoff/ablation_status_20261216.json')
     parents=read('experiments/report/parent_results.json')
     for parent in parents.values(): validate(parent)
     def colleague(rep,stem,stage):
@@ -160,8 +162,11 @@ def main():
             v=pairs[f'{rep}:{k}'];d=v['delta_pp'];lo,hi=v['conditional95_pp']
             ax[1].errorbar(d,i+offset,xerr=[[d-lo],[hi-d]],fmt='o' if rep=='f1' else 's',color=c,capsize=2,markersize=4,elinewidth=1,label=('F1' if rep=='f1' else 'F1r') if i==0 else None)
     matched=read('experiments/final_handoff/matched_gsm_results.json')['comparisons']['short_rl']
-    d=matched['delta_pp'];lo,hi=matched['conditional95_pp']
-    ax[1].errorbar(d,3,xerr=[[d-lo],[hi-d]],fmt='D',markersize=4,color='#42484c',capsize=2,elinewidth=1,label='Matched pair')
+    for value, offset, color in [(matched,-.10,COLORS[0]),
+                                (confirmation['comparisons']['f1r_selection:short_rl'],.10,COLORS[1])]:
+        d=value['delta_pp'];lo,hi=value['conditional95_pp']
+        ax[1].errorbar(d,3+offset,xerr=[[d-lo],[hi-d]],fmt='D',markersize=4,
+                       color=color,capsize=2,elinewidth=1)
     ax[1].axvline(0,color='gray',lw=.8,ls='--');ax[1].set(yticks=ys,yticklabels=['Finishing + RL\nvs direct RL','RL after finishing\nvs finishing alone','Historical short vs\ngeneral, after RL','Matched short vs\ngeneral, after RL'],xlabel='Macro-score difference (percentage points)',title='(b) Paired differences and 95% intervals')
     ax[1].invert_yaxis();ax[1].legend(frameon=False,fontsize=7);save(fig,'allocation_ablation')
 
@@ -217,6 +222,28 @@ def main():
         for stage in ('short_fin', 'short_rl'):
             source = f'experiments/records/{run}/metrics/{stage}.json'
             records.append((f'{run}/{stage}', source, validate(read(source))))
+    for run, result in sorted(completed.items()):
+        for endpoint in result['metrics']:
+            source = endpoint['source']
+            records.append((f"{run}/{Path(endpoint['metric']).stem}", source, validate(read(source))))
+    interval_rows = [
+        ('F1r: short minus general, finishing 60', 'f1r_selection:short_fin'),
+        ('F1r: short minus general, after 20M RL', 'f1r_selection:short_rl'),
+        ('F1: short minus general, after 10M RL', 'f1_selection:rl10'),
+        ('F1 short: 10M minus 20M RL', 'rl10_minus_rl20:short'),
+        ('F1 general: 10M minus 20M RL', 'rl10_minus_rl20:general'),
+        ('F1 short: finishing 120 minus 60, before RL', 'finish120_minus_finish60:short'),
+        ('F1 general: finishing 120 minus 60, before RL', 'finish120_minus_finish60:general'),
+        ('F1 short: finishing 120 minus 60, after 20M RL', 'rl_after120_minus_rl_after60:short'),
+        ('F1 general: finishing 120 minus 60, after 20M RL', 'rl_after120_minus_rl_after60:general'),
+        ('F1: short minus general, finishing 120', 'f1_selection:finish120_at120'),
+        ('F1: short minus general, finishing 120+20M RL', 'f1_selection:short_rl_at120')]
+    with (OUT/'confirmation_intervals.tex').open('w') as stream:
+        stream.write('\\begin{tabular}{lrr}\n\\toprule\nContrast & Difference (pp) &95\\% interval\\\\\n\\midrule\n')
+        for label,key in interval_rows:
+            value=confirmation['comparisons'][key];lo,hi=value['conditional95_pp']
+            stream.write(f"{label} & {value['delta_pp']:+.2f} & $[{lo:.2f},{hi:.2f}]$"+r' \\'+'\n')
+        stream.write('\\bottomrule\n\\end{tabular}\n')
     previous_ids = set()
     if (OUT/'results.csv').exists():
         with (OUT/'results.csv').open() as stream:
@@ -266,6 +293,35 @@ def main():
         lengths=np.sort(p['assistant_character_lengths']);ax[1].plot(lengths,np.arange(1,n+1)/n,label=f'{label}, median={np.median(lengths):.0f}',color=color)
     ax[0].set(xlabel='Calculator calls in original assistant target',ylabel='Training conversations (%)',title='(a) Calculator calls per conversation',xlim=(-.6,9.6),ylim=(0,100),xticks=range(10));ax[0].legend(fontsize=6.5,frameon=False)
     ax[1].set(xlabel='Original assistant target length (characters)',ylabel='Cumulative fraction',xscale='log',title='(b) Assistant target length');ax[1].legend(fontsize=6.5,frameon=False);save(fig,'source_eda')
+    # Selection and dose are distinct questions; all intervals are checkpoint-conditional.
+    fig,ax=plt.subplots(1,2,figsize=(7,3),layout='constrained')
+    first = read('experiments/final_handoff/matched_gsm_results.json')['comparisons']
+    rows=[('F1, step 60',first['short_fin'],first['short_rl']),
+          ('F1r, step 60',confirmation['comparisons']['f1r_selection:short_fin'],
+           confirmation['comparisons']['f1r_selection:short_rl']),
+          ('F1, step 120',confirmation['comparisons']['f1_selection:finish120_at120'],
+           confirmation['comparisons']['f1_selection:short_rl_at120'])]
+    for i,(_,before,after) in enumerate(rows):
+        for value,offset,color,marker,label in [(before,-.1,COLORS[0],'o','Before RL'),
+                                                (after,.1,COLORS[1],'s','After 20M RL')]:
+            d=value['delta_pp'];lo,hi=value['conditional95_pp']
+            ax[0].errorbar(d,i+offset,xerr=[[d-lo],[hi-d]],fmt=marker,color=color,
+                           capsize=2,markersize=4,label=label if i==0 else None)
+    ax[0].axvline(0,color='gray',lw=.8,ls='--')
+    ax[0].set(yticks=range(3),yticklabels=[r[0] for r in rows],
+              xlabel='Short minus general (macro points)',title='(a) Selection and finishing duration')
+    ax[0].invert_yaxis();ax[0].legend(fontsize=7,loc='lower right')
+    for arm,color in [('short',COLORS[0]),('general',COLORS[1])]:
+        old_run=f'20261214-vagrawal-gsm-{arm}-a02'
+        scores=[100*validate(read(f'experiments/records/{old_run}/metrics/short_fin.json'))['summary']['final_score'],
+                confirmation['endpoints'][f'20261215-vagrawal-dose10-{arm}-a02/short_rl']['score_percent'],
+                100*validate(read(f'experiments/records/{old_run}/metrics/short_rl.json'))['summary']['final_score']]
+        ax[1].plot([0,10,20],scores,'o-',color=color,markersize=4,label=arm.capitalize())
+        for x,y in zip([0,10,20],scores):ax[1].annotate(f'{y:.2f}',(x,y),xytext=(0,6),
+                                                     textcoords='offset points',ha='center',fontsize=7)
+    ax[1].set(xticks=[0,10,20],ylim=(37,55),xlabel='Native math RL token budget (millions)',
+              ylabel='Validation macro score (%)',title='(b) RL dose after 60 finishing updates')
+    ax[1].legend(fontsize=7,loc='lower right');save(fig,'confirmation_ablation')
     (OUT/'figure_sources.json').write_text(json.dumps(provenance,indent=2)+'\n')
 
 

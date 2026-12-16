@@ -19,7 +19,7 @@ files and exceeds what the report needs.
    synchronization. Choose one route: an uploaded project cannot subsequently
    be linked to an already-existing GitHub repository with GitHub sync.
 4. Set **Main document** to `main.tex`, **Compiler** to **pdfLaTeX**, and compile.
-   The ZIP contains the course class, bibliography, results table and six vector
+   The ZIP contains the course class, bibliography, results table and seven vector
    figures. Confirm four main pages; references and appendices follow.
 5. In **Share**, invite the other two authors with edit permission using their
    actual account emails. Keep the project private. Label the initial version

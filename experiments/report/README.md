@@ -1,8 +1,8 @@
 # Research report and evidence
 
-`main.tex` is the current four-page main report in the course IEEE class. References and appendices follow. The appendix includes training-source EDA, exact settings, compute recovery limits, 97 recorded full-evaluation endpoints, ethics and AI-use disclosure.
+`main.tex` is the current four-page main report in the course IEEE class. References and appendices follow. The appendix includes training-source EDA, exact settings, compute recovery limits, 107 recorded full-evaluation endpoints, ethics and AI-use disclosure.
 
-Rebuild all six figures and the endpoint tables from the repository root with:
+Rebuild all seven figures and the endpoint tables from the repository root with:
 
 ```bash
 python3 experiments/report/build_figures.py
@@ -33,7 +33,7 @@ Interpretation limits are part of the paper. The coverage correction also change
 The figures use embedded Times-compatible STIX fonts, a restrained palette, fixed line weights and neutral panel titles. All are exported as vector PDFs and 300 dpi previews. No data are smoothed or moved. The plotted gray cohort is restricted to the five approximately 95%-budget experiments. Completed canonical-split results and package evaluation are included in this revision.
 
 For collaborative editing, see [the Overleaf workflow](OVERLEAF.md). Run
-`python3 -m scripts.report_project` to export only the eleven compile inputs and a
+`python3 -m scripts.report_project` to export only the thirteen compile inputs and a
 source-hash manifest to `output/overleaf/cs433-report.zip`. The ZIP is a snapshot;
 an authenticated project connection is required for ongoing synchronization.
 
@@ -66,3 +66,22 @@ file is included in the provenance index. Nine regression checks cover admission
 and bootstrap endpoints. `score_contributions.json` decomposes the final gain by
 task for both SFT realizations; it exposes the mixed GSM8K/code trade-offs behind
 the similar aggregate scores.
+
+The completed 16 December confirmation cohort is now incorporated: ten additional
+full endpoints, both second-parent selection contrasts, finishing60/120 and
+native10M/20M dose comparisons. `confirmation_ablation.pdf` is the seventh figure.
+The analysis verifies 20 raw/scored output files, exact subset counts, shared PT
+and appropriate SFT ancestry, and 11 pointwise paired bootstrap comparisons.
+Reproduce it from the indexed archives with:
+
+```bash
+python3 -m experiments.final_handoff.reproduce_paired_comparisons /path/to/extracted/archives --confirmation
+```
+
+The archive root must contain the six 15 December children plus the original
+`20261214-vagrawal-gsm-{short,general}-a02` records. Preserve the original indexed
+raw/scored outputs; do not run inference again to substitute them. The resulting
+`ablation_analysis_20261216.json` is committed under `experiments/final_handoff`.
+The two pre-RL selection effects have positive checkpoint-conditional intervals;
+both 20M post-RL selection intervals include zero. The 10M-versus 20M dose contrast
+also includes zero. No submission candidate was promoted.
