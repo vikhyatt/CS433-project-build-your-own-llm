@@ -2,23 +2,23 @@
   "status": "revised_report_published_to_private_github; live Overleaf sync unverified",
   "github_url": "https://github.com/vikhyatt/cs433-llm-report",
   "github_branch": "main",
-  "github_commit": "60cfef63a55e9e5ec7be6750f86014735e0b4e6a",
+  "github_commit": "b20576602ac551d4ff1e009aebb03281fc128d86",
   "initial_source_commit": "c3e2894ffdd54a150162c233ae044ee76a32f7e7",
   "initial_source_directory": "experiments/report",
   "overleaf_project_url": null,
   "compiler": "pdfLaTeX",
   "main_document": "main.tex",
   "zip_fallback": "output/overleaf/cs433-report.zip",
-  "local_standalone_compile": "Passed with zero warnings; all13 pages have exact extracted-text match to canonical report. Four main pages;11 compile inputs.",
+  "local_standalone_compile": "Passed with zero warnings; all14 pages exactly match canonical extracted text. Four main pages;13 compile inputs.",
   "live_connection_blocker": "No connected browser or project URL available to verify service-side compilation/synchronization. The owner must manually pull the linked GitHub changes in Overleaf.",
   "merge_rule": "Fetch and merge report-repo edits before changing local paper. Push/pull manually between Overleaf and GitHub; no force-push; no blind snapshot overwrite.",
-  "last_published_source_commit": "7a7c99865a10a786542b5f9708685a2b166586f0",
+  "last_published_source_commit": "de5d55672f240e26614497df1ddcbb1806eedad3",
   "last_published_on": "2026-12-16",
   "last_export": {
     "output": "output/overleaf/cs433-report.zip",
-    "bytes": 158109,
-    "sha256": "cb6ad0b1f6e8e5ab57d8d65a3e7e1533e1cb0afdfa9ed34c71324b5139db8de0",
-    "source_commit": "7a7c99865a10a786542b5f9708685a2b166586f0",
-    "compile_inputs": 11
+    "bytes": 171266,
+    "sha256": "fbe5a3993cd179a908cf4d257c5754803813660d324e2f1c54284be54842ac59",
+    "source_commit": "de5d55672f240e26614497df1ddcbb1806eedad3",
+    "compile_inputs": 13
   }
 }
