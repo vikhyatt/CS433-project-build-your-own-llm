@@ -1,0 +1,113 @@
+{
+  "checked_on": "2026-12-16",
+  "pdf_sha256": "20ae7fb275aa6bd599a556a5b9b2f7a4e264edf16e1878b1bf19fb71a938ac33",
+  "total_pages": 17,
+  "main_pages": 4,
+  "references_page": 5,
+  "appendix_pages": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "figures": 8,
+  "complete_source_linked_endpoints": 139,
+  "ethics_words": 211,
+  "metric_checks": "All139 source-linked endpoints pass fixed decoding, task/family/macro aggregation and ledger sums. All107 prior CSV rows preserved byte-equivalent at field level.15 direct count/score table rows independently recomputed.",
+  "source_checks": "78 source hashes match;45 newly reconciled full metrics pass aggregation/settings/budget checks;13 saved output/trace files checked, including original PT25 artifact hashes. Exact submitted weight/meta/tokenizer identity recorded in submission_v1_audit_20261216.json.",
+  "latex": "Zero LaTeX warnings or overflow. Four main pages, references page5, appendices6-17. All17 pages rendered and visually reviewed; final metadata/link changes preserve all reviewed page renders exactly.",
+  "completed_jobs": {
+    "matched_short": 5332329,
+    "matched_general": 5332330,
+    "packaged_official_evaluation": 5332939
+  },
+  "packaged_score_percent": 49.766810570382006,
+  "scientific_review": "awaiting independent teammate review",
+  "limits": [
+    "One-GPU from-scratch reproduction is complete; written NPROC requirement awaits course clarification.",
+    "Repository is private; grader access and approved package-delivery route remain to be finalized.",
+    "Team must check authorship, institutional emails, mentor fields, citations and AI-use statement before portal submission.",
+    "Intervals condition on fixed checkpoints and validation questions; they omit training variance and adaptive selection bias."
+  ],
+  "references": 17,
+  "model_count_verification": "Exact meta-device module instantiation checked 110100936 matmul parameters, 286261730 total parameters, and 773851824 FLOPs per position; source hash in model_accounting.json. No training/inference.",
+  "new_ablation_jobs": {
+    "smoke": 5343904,
+    "f1r_short": 5343905,
+    "f1r_general": 5343906,
+    "f1_short_rl10M": 5343907,
+    "f1_general_rl10M": 5343908,
+    "f1_short_finish120_rl20M": 5343909,
+    "f1_general_finish120_rl20M": 5343910
+  },
+  "new_ablation_status": "All six completed children and ten new full endpoints incorporated in main discussion, summary table, full results and figures. All11 paired bootstrap readouts shown. No candidate promotion; independent scientific review pending.",
+  "overleaf": "Final-polish source 72c03354ab5f751cc7df8d9be026329c7bf17da8 published to report mirror 736454e206e59dd874cea921a0472f334d06965f.13-input ZIP compiles independently warning-free and matches17-page text. Live Overleaf pull remains manual/unverified.",
+  "protected_file_reference": "a5c7c4a7b1d650e1f2e990788f28ffd1d75088e0",
+  "protected_file_check": "All listed protected files match the official upstream release a5c7c4a, which includes the official streaming update; the earlier first release706f357 predates that upstream update.",
+  "later_refinement_selection_check": "Original PT26/PT28 recipe adoption mean threshold52.2; best observed two-parent mean51.73472658, below threshold. Individual max52.17222658 retained.",
+  "figure_replay_environment": {
+    "python": "3.11.4",
+    "numpy": "1.26.4",
+    "matplotlib": "3.10.8",
+    "result": "Historical replay reproduced the original five vector PDFs byte for byte. Current public-label figures were regenerated in the same recorded environment; data and result sources unchanged."
+  },
+  "report_revision": "Final refinements: consistent percentage-score equation and percentage-point differences, joint coverage/weighting statement in abstract, exact native stage schedules, scoped duration interpretation, self-contained RL table caption, explicit budget/data-cost notation, exact pretraining proportions and clickable reproduction links. All139 outcomes unchanged.",
+  "failed_attempts": "Four a01 jobs failed before their first stage: raw content hashes used instead of recorder tree hashes. All failure records retained; no quality result.",
+  "input_gate_tests": "15 recorder tests passed, including regression cases for raw versus tree-hash descriptors.",
+  "qualitative_case_ids": [
+    "arithmetic/1dc-132",
+    "arithmetic/1dc-1483",
+    "mbpp_easy/116"
+  ],
+  "report_evidence_tests": "Nine regression checks passed; two published10k canonical-split bootstrap comparisons reproduced exactly from indexed638-row outputs. Variable-resample interval indices corrected without changing published estimates.",
+  "interpretation_corrections": [
+    "Arithmetic gain exceeds the total macro gain for both SFT realizations; F1r GSM8K declines by six relative to directRL.",
+    "FineMath numeric-equation selector does not verify equation correctness.",
+    "Native seed42 repeat executions are not an independently chosen seed sweep.",
+    "Whole finishing-stage benefit does not isolate data from batch/optimizer effects.",
+    "Rare arithmetic calls under RL sampling settings describe transfer on arithmetic prompts; native RL training problems are GSM8K.",
+    "A parsed MBPP failure does not imply a diagnosed semantic cause; syntax fixes alone leave those failures unresolved.",
+    "Forced-first-call results diagnose one intervention on the tested models, without establishing a universal tool-learning barrier."
+  ],
+  "new_ablation_scores": "experiments/final_handoff/ablation_status_20261216.json",
+  "new_ablation_analysis": "experiments/final_handoff/ablation_analysis_20261216.json",
+  "new_ablation_raw_files_checked": 20,
+  "pointwise_comparisons": 11,
+  "abstract_revision": "Leads with actual submitted49.77% and81.19%B; explains exploratory51.40/50.98% as recipe-development runs, with direct-RL controls.",
+  "figure2_label": "Aggregate label:95% budget trials (5 configurations), linked to the gray cluster by a leader line. Data unchanged.",
+  "readability_checks": "Main text uses our experiments and direct explanations. Secondary scores/adoption thresholds moved to appendices. Fixed duplicated phrase, narrowed forced-call and Python-error interpretations, specified native RL trains on GSM8K, and corrected ethics scope to the three final single-model checkpoints. Calculator diagnostics retain a concise unavailable-traces disclosure in the appendix. Corrected length statistic to assistant answers rather than whole conversations, and matched-pool share wording.",
+  "historical_packaged_score_percent": 51.40194924123496,
+  "submission_selection": "User selected full rebuild RL441 on16 December to match the hosted submission/v1 archive. Table1, abstract, compute ledger and Figure2 identify that model; exploratory scores remain unchanged.",
+  "new_report_evidence": "experiments/report/submission_audit_20261216.json",
+  "diagnostic_evidence_gap": "Original forced-call/PT17 scripts and raw outputs remain unavailable after the documented53-branch search. Summary counts retained as exploratory diagnostics, with replay limit in the appendix; no new GPU diagnostic run.",
+  "submission_audit_counts": {
+    "official_metrics": 45,
+    "source_linked_endpoints": 139,
+    "saved_raw_and_scored_files": 13,
+    "new_source_inputs": 105,
+    "references": 17,
+    "prior_endpoints_preserved": 107,
+    "direct_table_score_rows": 15
+  },
+  "model_names": {
+    "standard math reference": "Earlier pretraining without extra calculation-page selection; historical R0 record.",
+    "focused model": "Calculation-page pretraining followed by initial SFT; historical Run1.",
+    "SFT repeat": "A second initial SFT execution from the same focused pretrained weights; historical Run2.",
+    "submitted model": "Full from-scratch rebuild, RL441,49.766811%."
+  },
+  "finishing_touch_checks": {
+    "tagged_runner_commit": "a5f048dd274ffa39c8243e6fb643501db0e8eb08",
+    "recipe_check": "Compared PT/SFT/calculator-SFT flags and14:16:16:24 source weights against submission-v1 runs/experiment.sh and its mixture config. Distinguished CLI weight-decay argument from native scaling/decay.",
+    "score_units": "S=25(A/200+G/147+P/200+M/91) yields the reported0-100 percentage scale; all139 values recomputed unchanged.",
+    "integrity": "All numeric table cells and139 results unchanged;78 evidence hashes match;17 citations and all cross-references resolve.",
+    "pdf_metadata": "Title, three author names, subject and keywords checked with PDFKit;26 URL annotations, including submission instructions and evidence branch."
+  }
+}

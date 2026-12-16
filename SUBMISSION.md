@@ -2,7 +2,7 @@
 
 Authors: Sara Amoussi, Chahd Achkrou, Vikhyat Agrawal. Mentor: Giacomo Porpiglia.
 
-This tagged commit contains the experiment runner (`runs/experiment.sh`) that rebuilds our submitted model from
+This branch contains the experiment runner (`runs/experiment.sh`) that rebuilds our submitted model from
 scratch. The starter code's own documentation is in `README.md`; the team's experiment workflow is in `AGENTS.md` and
 `experiments/README.md`.
 
@@ -28,8 +28,7 @@ Our result on the public validation suite (638 problems, official solver, defaul
 |---|---|---|---|---|---|
 | 146/200 | 67/147 | 139/200 | 10/91 | **49.77** | 81.19% of B (OK, within budget), C_data = 0 |
 
-Validation was used for checkpoint and recipe selection (allowed by the rules), so a lower score on the hidden suite
-is expected.
+Validation was used for checkpoint and recipe selection (allowed by the rules), so this score is not an unbiased estimate of hidden-suite performance.
 
 ## Recipe (all weights from random initialization)
 
@@ -60,4 +59,22 @@ evaluation and packages the model with `scripts/make_submission.py`. Use a fresh
 ## Dependencies
 
 Managed with `uv` (`pyproject.toml`, `uv.lock`). `requirements.txt` is exported from the same lockfile
-(`uv export --frozen --no-hashes --extra gpu`) for convenience.
+(`uv export --frozen --extra gpu --group dev --no-emit-project --no-hashes`) for convenience.
+The CUDA wheel index is included; this requirements export targets CUDA systems.
+Use the frozen `uv` CPU extra for laptop development.
+
+## Report, evidence and final checks
+
+- [Current report PDF](output/pdf/cs433-report-draft.pdf), [LaTeX and analysis](experiments/report/README.md),
+  and [Overleaf source ZIP](output/overleaf/cs433-report.zip).
+- [Audit and remaining submission tasks](SUBMISSION_CHECKLIST.md).
+- CPU checks: `python -m scripts.verify_submission` and `python -m unittest discover -s tests`.
+- [GPU smoke recipe](configs/experiments/20261217-submission-smoke-v1.json) exercises
+  provided end-to-end smoke, both-domain native RL, architecture FLOPs and a full
+  default evaluation of the exact downloaded model. It never changes that model.
+
+Historical study gates remain strict at their recorded source revisions. Current
+submission identity is pinned separately; no historical evidence hashes are changed.
+The single-GPU limitation is deliberate and documented, not a claim of NPROC>1
+support. The existing `submission-v1` tag is retained as the original package code;
+use the final checked commit URL supplied with the report for the integrated evidence.

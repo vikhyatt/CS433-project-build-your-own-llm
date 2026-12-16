@@ -79,11 +79,36 @@ def require_home_space(path, needed):
     print(f"Home quota headroom: {free/GIB:.2f} GiB; required {needed/GIB:.2f} GiB", flush=True)
 
 
+def require_scratch_metadata_space(home_root):
+    """Retain the 2 GiB home guard when SCITAS quota reporting is unavailable."""
+    needed = 2 * GIB
+    try:
+        free = available_home_bytes(home_root)
+    except (OSError, RuntimeError, ValueError, KeyError, StopIteration) as exc:
+        # The filesystem applies the user's actual quota to this short-lived
+        # allocation. A sparse truncate would not demonstrate free space.
+        print(f"Live quota unavailable ({exc}); checking a temporary {needed/GIB:.0f} GiB allocation", flush=True)
+        with tempfile.TemporaryFile(dir=home_root) as allocation:
+            os.posix_fallocate(allocation.fileno(), 0, needed)
+            os.fsync(allocation.fileno())
+            stat = os.fstat(allocation.fileno())
+            if stat.st_size != needed or stat.st_blocks * 512 < needed:
+                raise RuntimeError("Could not verify the required physical home allocation")
+        print(f"Verified and released {needed/GIB:.0f} GiB of quota-backed space for scratch-mode metadata", flush=True)
+        return
+    if free < needed:
+        raise RuntimeError(f"Home quota has {free/GIB:.2f} GiB available; need {needed/GIB:.2f} GiB")
+    print(f"Home quota headroom: {free/GIB:.2f} GiB; required {needed/GIB:.2f} GiB", flush=True)
+
+
 def preflight(home_root, run_root, reserve_gib=50, policy="home"):
     if policy not in {"home", "scratch"}:
         raise ValueError("Unknown archive policy")
     home_root, run_root = Path(home_root), Path(run_root)
-    require_home_space(home_root, (2 if policy == "scratch" else reserve_gib) * GIB)
+    if policy == "scratch":
+        require_scratch_metadata_space(home_root)
+    else:
+        require_home_space(home_root, reserve_gib * GIB)
     free = shutil.disk_usage(run_root).free
     if free < 100 * GIB:
         raise RuntimeError(f"Scratch filesystem has only {free/GIB:.2f} GiB free")

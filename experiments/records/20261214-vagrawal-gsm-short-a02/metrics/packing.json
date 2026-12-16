@@ -1,0 +1,316 @@
+{
+  "short": {
+    "train": 2320,
+    "alias_internal_val": 122,
+    "train_with_one_or_two_calls": 2320,
+    "packing": {
+      "60": {
+        "totals": {
+          "compute_positions": 3932160,
+          "supervised_positions": 2466124,
+          "padding_positions": 107604
+        },
+        "per_source": {
+          "tinygsm_full": {
+            "conversations": 8805,
+            "target_positions": 2138541,
+            "supervised_positions": 1522911
+          },
+          "gsm8k_full": {
+            "conversations": 2362,
+            "target_positions": 415551,
+            "supervised_positions": 242993
+          },
+          "gsm_submission_short": {
+            "conversations": 8933,
+            "target_positions": 1183731,
+            "supervised_positions": 648657
+          },
+          "mbpp_full": {
+            "conversations": 566,
+            "target_positions": 86733,
+            "supervised_positions": 51563
+          }
+        },
+        "occupied_position_shares": {
+          "tinygsm_full": 0.5591605927590027,
+          "gsm8k_full": 0.10865339662956955,
+          "gsm_submission_short": 0.30950808407564173,
+          "mbpp_full": 0.022677926535786114
+        },
+        "coverage": {
+          "gsm_submission_short": {
+            "unique_rows": 2299,
+            "presentations": 8933,
+            "repeated_presentations": 6634,
+            "max_presentations": 10,
+            "first_repeat": {
+              "step": 1,
+              "unique_rows_so_far": 8
+            },
+            "limit": 12
+          },
+          "gsm8k_full": {
+            "unique_rows": 2362,
+            "presentations": 2362,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1
+          },
+          "mbpp_full": {
+            "unique_rows": 351,
+            "presentations": 566,
+            "repeated_presentations": 215,
+            "max_presentations": 4,
+            "first_repeat": {
+              "step": 8,
+              "unique_rows_so_far": 63
+            },
+            "limit": 4
+          },
+          "tinygsm_full": {
+            "unique_rows": 8805,
+            "presentations": 8805,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1
+          }
+        }
+      },
+      "120": {
+        "totals": {
+          "compute_positions": 7864320,
+          "supervised_positions": 4930701,
+          "padding_positions": 214751
+        },
+        "per_source": {
+          "tinygsm_full": {
+            "conversations": 17628,
+            "target_positions": 4265884,
+            "supervised_positions": 3036753
+          },
+          "gsm8k_full": {
+            "conversations": 4617,
+            "target_positions": 816749,
+            "supervised_positions": 480221
+          },
+          "gsm_submission_short": {
+            "conversations": 18014,
+            "target_positions": 2380612,
+            "supervised_positions": 1300691
+          },
+          "mbpp_full": {
+            "conversations": 1166,
+            "target_positions": 186324,
+            "supervised_positions": 113036
+          }
+        },
+        "occupied_position_shares": {
+          "tinygsm_full": 0.557663314103056,
+          "gsm8k_full": 0.10677059060451641,
+          "gsm_submission_short": 0.31120864456546504,
+          "mbpp_full": 0.024357450726962524
+        },
+        "coverage": {
+          "gsm_submission_short": {
+            "unique_rows": 2320,
+            "presentations": 18014,
+            "repeated_presentations": 15694,
+            "max_presentations": 12,
+            "first_repeat": {
+              "step": 1,
+              "unique_rows_so_far": 8
+            },
+            "limit": 12
+          },
+          "gsm8k_full": {
+            "unique_rows": 4617,
+            "presentations": 4617,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1
+          },
+          "mbpp_full": {
+            "unique_rows": 438,
+            "presentations": 1166,
+            "repeated_presentations": 728,
+            "max_presentations": 4,
+            "first_repeat": {
+              "step": 8,
+              "unique_rows_so_far": 63
+            },
+            "limit": 4
+          },
+          "tinygsm_full": {
+            "unique_rows": 17628,
+            "presentations": 17628,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1
+          }
+        }
+      }
+    }
+  },
+  "general": {
+    "train": 2320,
+    "alias_internal_val": 122,
+    "train_with_one_or_two_calls": 1362,
+    "packing": {
+      "60": {
+        "totals": {
+          "compute_positions": 3932160,
+          "supervised_positions": 2478054,
+          "padding_positions": 108517
+        },
+        "per_source": {
+          "tinygsm_full": {
+            "conversations": 8712,
+            "target_positions": 2115130,
+            "supervised_positions": 1506162
+          },
+          "gsm8k_full": {
+            "conversations": 2338,
+            "target_positions": 411629,
+            "supervised_positions": 240677
+          },
+          "gsm_submission_general": {
+            "conversations": 8840,
+            "target_positions": 1211512,
+            "supervised_positions": 680414
+          },
+          "mbpp_full": {
+            "conversations": 555,
+            "target_positions": 85372,
+            "supervised_positions": 50801
+          }
+        },
+        "occupied_position_shares": {
+          "tinygsm_full": 0.5531714127077241,
+          "gsm8k_full": 0.10765361724407849,
+          "gsm_submission_general": 0.316847571805213,
+          "mbpp_full": 0.022327398242984506
+        },
+        "coverage": {
+          "gsm_submission_general": {
+            "unique_rows": 2298,
+            "presentations": 8840,
+            "repeated_presentations": 6542,
+            "max_presentations": 10,
+            "first_repeat": {
+              "step": 1,
+              "unique_rows_so_far": 43
+            },
+            "limit": 12
+          },
+          "gsm8k_full": {
+            "unique_rows": 2338,
+            "presentations": 2338,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1
+          },
+          "mbpp_full": {
+            "unique_rows": 348,
+            "presentations": 555,
+            "repeated_presentations": 207,
+            "max_presentations": 4,
+            "first_repeat": {
+              "step": 8,
+              "unique_rows_so_far": 60
+            },
+            "limit": 4
+          },
+          "tinygsm_full": {
+            "unique_rows": 8712,
+            "presentations": 8712,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1
+          }
+        }
+      },
+      "120": {
+        "totals": {
+          "compute_positions": 7864320,
+          "supervised_positions": 4956874,
+          "padding_positions": 218351
+        },
+        "per_source": {
+          "tinygsm_full": {
+            "conversations": 17432,
+            "target_positions": 4217035,
+            "supervised_positions": 3001926
+          },
+          "gsm8k_full": {
+            "conversations": 4582,
+            "target_positions": 810440,
+            "supervised_positions": 476545
+          },
+          "gsm_submission_general": {
+            "conversations": 17810,
+            "target_positions": 2434439,
+            "supervised_positions": 1366661
+          },
+          "mbpp_full": {
+            "conversations": 1152,
+            "target_positions": 184055,
+            "supervised_positions": 111742
+          }
+        },
+        "occupied_position_shares": {
+          "tinygsm_full": 0.5515370255882545,
+          "gsm8k_full": 0.1059957214056191,
+          "gsm_submission_general": 0.31839509158355206,
+          "mbpp_full": 0.024072161422574432
+        },
+        "coverage": {
+          "gsm_submission_general": {
+            "unique_rows": 2320,
+            "presentations": 17810,
+            "repeated_presentations": 15490,
+            "max_presentations": 12,
+            "first_repeat": {
+              "step": 1,
+              "unique_rows_so_far": 43
+            },
+            "limit": 12
+          },
+          "gsm8k_full": {
+            "unique_rows": 4582,
+            "presentations": 4582,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1
+          },
+          "mbpp_full": {
+            "unique_rows": 438,
+            "presentations": 1152,
+            "repeated_presentations": 714,
+            "max_presentations": 4,
+            "first_repeat": {
+              "step": 8,
+              "unique_rows_so_far": 60
+            },
+            "limit": 4
+          },
+          "tinygsm_full": {
+            "unique_rows": 17432,
+            "presentations": 17432,
+            "repeated_presentations": 0,
+            "max_presentations": 1,
+            "first_repeat": null,
+            "limit": 1
+          }
+        }
+      }
+    }
+  }
+}

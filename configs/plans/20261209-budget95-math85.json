@@ -1,0 +1,28 @@
+{
+  "note": "Five-candidate95% allocation study; shared parent ledger counted once per final lineage, once in exploration usage.",
+  "models": {
+    "policy": {
+      "depth": 12,
+      "aspect_ratio": 64,
+      "head_dim": 128,
+      "max_seq_len": 1024,
+      "window_pattern": "L",
+      "vocab_size": 32768
+    }
+  },
+  "train": [
+    {
+      "model": "policy",
+      "stage": "pretraining",
+      "steps": 6285,
+      "batch_size": 512
+    },
+    {
+      "model": "policy",
+      "stage": "sft",
+      "steps": 739,
+      "batch_size": 512
+    }
+  ],
+  "data": []
+}

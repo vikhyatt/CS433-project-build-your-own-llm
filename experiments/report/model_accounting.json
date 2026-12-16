@@ -1,0 +1,39 @@
+{
+  "model_config": {
+    "n_layer": 12,
+    "n_embd": 768,
+    "n_head": 6,
+    "n_kv_head": 6,
+    "vocab_size": 32768,
+    "sequence_len": 1024,
+    "window_pattern": "L"
+  },
+  "counting_method": "Structural reconstruction from unchanged GPT class: core attention/MLP/output matrices plus six 12x6 value gates and one 24x1 smear gate; lookup tables are excluded from matrix FLOPs.",
+  "source_sha256": "6d9e63a9e3617cd5a78e76bafee01384950fa7fd360d3da4f88c817385a3e0c7",
+  "core_matrix_parameters": 110100480,
+  "auxiliary_linear_parameters": 456,
+  "all_matmul_parameters": 110100936,
+  "lookup_parameters": 176160768,
+  "other_scalar_parameters": 26,
+  "total_trainable_parameters": 286261730,
+  "flops_per_position": 773851824,
+  "counted_matrix_positions_ratio": 24.647516965704995,
+  "total_parameters_positions_ratio": 9.479837517924594,
+  "limits": "Lookup embeddings add model capacity without entering this course FLOP matrix count. This is not a Chinchilla-optimality test.",
+  "meta_verification": {
+    "torch_version": "2.10.0",
+    "device": "meta",
+    "scope": "Module topology only; no policy training, real tensor allocation or inference.",
+    "matmul_parameters": 110100936,
+    "total_trainable_parameters": 286261730,
+    "flops_per_position": 773851824,
+    "scaling_parameter_groups": {
+      "wte": 25165824,
+      "value_embeds": 150994944,
+      "lm_head": 25165824,
+      "transformer_matrices": 84935088,
+      "scalars": 50,
+      "total": 286261730
+    }
+  }
+}

@@ -2,6 +2,7 @@ import ast
 import copy
 import json
 import unittest
+from tests.submission_checks import assert_submission_and_historical_boundary
 import tempfile
 from pathlib import Path
 
@@ -77,6 +78,7 @@ class StudyTests(unittest.TestCase):
         self.assertFalse(any(s['module'] in ['scripts.chat_sft','scripts.base_train','scripts.chat_rl'] for s in r['stages']))
         self.assertEqual(len([i for i in r['inputs'] if i['destination'].endswith('.pt')]),5)
 
-    def test_protected_sources_stay_unchanged(self):assert_native_sources()
+    def test_submission_identity_and_historical_admission_boundary(self):
+        assert_submission_and_historical_boundary(self)
 
 if __name__=='__main__':unittest.main()

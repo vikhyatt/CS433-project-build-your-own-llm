@@ -1,0 +1,121 @@
+{
+ "version": 1,
+ "owner": "achkrou",
+ "track": "integration",
+ "hypothesis": "Campaign 4 Run 2 (preregistered branch: Run 1 within +-1.5 with near-zero tool calls): math-only native RL with 2e7 math tokens and no code from the same PT15-F1 SFT768 start tests whether more math RL ever unlocks calculator use; code RL is dropped because Run 1 started the MBPP visible-answer shortcut.",
+ "control": "20261210-pretraining-pt15-f1-a01 step 768 (36.2594%, re-evaluated identically in 20261210-achkrou-c4-rl-h10x10-a01) and Run 1 20261210-achkrou-c4-rl-h10x10-a01 (37.2856%)",
+ "changes": [
+  "Adds one native RL stage (fixed scripts/chat_rl.py and nanochat/rl.py) with --math-tokens=20000000 --code-tokens=0; only the RL lever changes versus the start (README 5.5). Versus Run 1: math tokens 1e7 -> 2e7, code tokens 1e7 -> 0.",
+  "Starting checkpoint preregistered as the first PT15-F1 run (not the replicate), copied read-only from amoussi scratch; raw SHA256, metadata and full ledger lineage (PT10-F1 base_train uid 3e4a01e5, control SFT768) checked by admission.",
+  "RL problems reused from 20261205-vagrawal-rlreadiness-01-diagnostic-a01 (unchanged prepare_data --rl); fingerprints equal the ledgers of the four earlier native RL runs and are re-checked against the fixed specs/exclusions.",
+  "Final RL checkpoint evaluated by scripts.capture_eval (pass-through observer of the unmodified official evaluator: 638 problems, batch 256, default solver) with raw completions for tool-call metrics. The start is not re-evaluated: Run 1 reproduced its official outputs exactly.",
+  "Adapted from the brief 4e7 math (vagrawal math50 collapsed; math quality fell near 2.4e7 math tokens); see experiments/studies/rl_pt10f1_20261210.md. Planned cumulative 2.4325e18 FLOPs (81.08% of B)."
+ ],
+ "selection_rule": "Final native budget-exhaustion checkpoint only; all 638 official validation problems; compare final_score, families and subsets with the starting checkpoint evaluated in the same job. Differences under ~1.5 points are within noise.",
+ "inputs": [
+  {
+   "source": "/scratch/achkrou/cs433-llm/imports/20261210-pretraining-pt15-f1-a01/chatsft_checkpoints/20261210-pretraining-pt15-f1-a01/model_000768.pt",
+   "destination": "chatsft_checkpoints/20261210-pretraining-pt15-f1-a01/model_000768.pt",
+   "sha256": "d5db71a05a7ebc8d8881f9a725374d488daa0263c0678f1e0eb6eb55ca81fa87",
+   "producer_run": "20261210-pretraining-pt15-f1-a01",
+   "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt15-f1-a01"
+  },
+  {
+   "source": "/scratch/achkrou/cs433-llm/imports/20261210-pretraining-pt15-f1-a01/chatsft_checkpoints/20261210-pretraining-pt15-f1-a01/meta_000768.json",
+   "destination": "chatsft_checkpoints/20261210-pretraining-pt15-f1-a01/meta_000768.json",
+   "sha256": "7b47e7681019eb555f94f317d0a525acbbce099b50c0b62284ddc495f8a451a8",
+   "producer_run": "20261210-pretraining-pt15-f1-a01",
+   "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt15-f1-a01"
+  },
+  {
+   "source": "/scratch/achkrou/cs433-llm/imports/20261210-pretraining-pt15-f1-a01/tokenizer",
+   "destination": "tokenizer",
+   "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+   "producer_run": "20261210-pretraining-pt15-f1-a01",
+   "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt15-f1-a01"
+  },
+  {
+   "source": "/scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rlreadiness-01-diagnostic-a01/base/data/rl/gsm8k",
+   "destination": "data/rl/gsm8k",
+   "sha256": "7a9fcc770dd5a377b389922f60d89c778bd4c89f57f8fcfe018fb7b677aaf02c",
+   "producer_run": "20261205-vagrawal-rlreadiness-01-diagnostic-a01",
+   "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261205-vagrawal-rlreadiness-01-diagnostic-a01"
+  }
+ ],
+ "stages": [
+  {
+   "name": "admission",
+   "module": "scripts.rl_campaign",
+   "distributed": false,
+   "args": [
+    "admit",
+    "--run-dir={run_dir}",
+    "--arm=m20"
+   ]
+  },
+  {
+   "name": "budget",
+   "module": "scripts.experiment_budget",
+   "distributed": false,
+   "args": [
+    "--plan={run_dir}/metrics/budget_plan.json"
+   ]
+  },
+  {
+   "name": "budget-detail",
+   "module": "scripts.plan_budget",
+   "distributed": false,
+   "args": [
+    "--plan={run_dir}/metrics/budget_plan.json"
+   ]
+  },
+  {
+   "name": "flops",
+   "module": "scripts.check_flops",
+   "distributed": false,
+   "args": [
+    "--depth=12",
+    "--aspect-ratio=64",
+    "--head-dim=128",
+    "--max-seq-len=1024",
+    "--window-pattern=L"
+   ]
+  },
+  {
+   "name": "rl",
+   "module": "scripts.chat_rl",
+   "distributed": false,
+   "args": [
+    "--source=sft",
+    "--model-tag=20261210-pretraining-pt15-f1-a01",
+    "--model-step=768",
+    "--output-tag={run_id}",
+    "--math-tokens=20000000",
+    "--code-tokens=0",
+    "--save-every=100",
+    "--run={run_id}-rl",
+    "--device-type=cuda"
+   ]
+  },
+  {
+   "name": "official-evaluation",
+   "module": "scripts.rl_campaign",
+   "distributed": false,
+   "args": [
+    "evaluate",
+    "--run-dir={run_dir}",
+    "--arm=m20"
+   ]
+  },
+  {
+   "name": "tool-metrics",
+   "module": "scripts.rl_campaign",
+   "distributed": false,
+   "args": [
+    "metrics",
+    "--run-dir={run_dir}",
+    "--prefix=final"
+   ]
+  }
+ ]
+}

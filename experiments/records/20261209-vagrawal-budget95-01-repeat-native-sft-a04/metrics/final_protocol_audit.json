@@ -1,0 +1,93 @@
+{
+  "steps": 1479,
+  "parent": "20261209-vagrawal-budget95-01-parent-pretrain-a04",
+  "parent_step": 5545,
+  "expected_cumulative_flops": 2849785885111615488,
+  "coverage": {
+    "gsm8k_full": {
+      "unique_rows": 7012,
+      "presentations": 18592,
+      "repeated_presentations": 11580,
+      "max_presentations": 4,
+      "first_repeat": {
+        "step": 15,
+        "unique_rows_so_far": 191
+      },
+      "limit": 4,
+      "eligible_pool_rows": 7100,
+      "pool_coverage_fraction": 0.9876056338028169
+    },
+    "mbpp_full": {
+      "unique_rows": 439,
+      "presentations": 1151,
+      "repeated_presentations": 712,
+      "max_presentations": 4,
+      "first_repeat": {
+        "step": 47,
+        "unique_rows_so_far": 29
+      },
+      "limit": 4,
+      "eligible_pool_rows": 446,
+      "pool_coverage_fraction": 0.984304932735426
+    },
+    "tinygsm_full": {
+      "unique_rows": 600951,
+      "presentations": 897651,
+      "repeated_presentations": 296700,
+      "max_presentations": 2,
+      "first_repeat": {
+        "step": 3,
+        "unique_rows_so_far": 1459
+      },
+      "limit": 2,
+      "eligible_pool_rows": 679132,
+      "pool_coverage_fraction": 0.884880995152636
+    },
+    "metamathqa_full": {
+      "unique_rows": 206541,
+      "presentations": 308226,
+      "repeated_presentations": 101685,
+      "max_presentations": 2,
+      "first_repeat": {
+        "step": 7,
+        "unique_rows_so_far": 1278
+      },
+      "limit": 2,
+      "eligible_pool_rows": 233209,
+      "pool_coverage_fraction": 0.8856476379556535
+    },
+    "magicoder_full": {
+      "unique_rows": 33463,
+      "presentations": 49982,
+      "repeated_presentations": 16519,
+      "max_presentations": 2,
+      "first_repeat": {
+        "step": 6,
+        "unique_rows_so_far": 195
+      },
+      "limit": 2,
+      "eligible_pool_rows": 37784,
+      "pool_coverage_fraction": 0.885639424094855
+    },
+    "smoltalk_full": {
+      "unique_rows": 406740,
+      "presentations": 607596,
+      "repeated_presentations": 200856,
+      "max_presentations": 2,
+      "first_repeat": {
+        "step": 2,
+        "unique_rows_so_far": 702
+      },
+      "limit": 2,
+      "eligible_pool_rows": 459707,
+      "pool_coverage_fraction": 0.8847809583060514
+    }
+  },
+  "first_global_repeat": {
+    "step": 2,
+    "unique_rows": 2223
+  },
+  "selected_checkpoint_sha256": "9d670495c60f98e9dad89d301e4577855ed299621eb9cde1b4607fb947ac5d33",
+  "review_status": "awaiting independent scientific review",
+  "limits": "Exact native CPU exposure replay, not direct per-row GPU telemetry. Scratch is temporary, not backup."
+}

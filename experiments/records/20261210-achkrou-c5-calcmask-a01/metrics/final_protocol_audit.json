@@ -1,0 +1,65 @@
+{
+  "steps": 768,
+  "parent": "20261209-pretraining-pt10-f1-a01",
+  "parent_step": 5176,
+  "expected_cumulative_flops": 2411606962002198528,
+  "selected_checkpoint_sha256": "3f6b4e51ad891ee7c811f0b2033e383f4bdc02ff24343f2cb142802dac2c7ef9",
+  "coverage": {
+    "gsm8k_full": {
+      "first_repeat": {
+        "step": 15,
+        "unique_rows_so_far": 194
+      },
+      "limit": 2,
+      "max_presentations": 2,
+      "presentations": 9643,
+      "repeated_presentations": 3292,
+      "unique_rows": 6351
+    },
+    "magicoder_full": {
+      "first_repeat": null,
+      "limit": 1,
+      "max_presentations": 1,
+      "presentations": 26116,
+      "repeated_presentations": 0,
+      "unique_rows": 26116
+    },
+    "mbpp_full": {
+      "first_repeat": {
+        "step": 24,
+        "unique_rows_so_far": 17
+      },
+      "limit": 2,
+      "max_presentations": 2,
+      "presentations": 600,
+      "repeated_presentations": 202,
+      "unique_rows": 398
+    },
+    "metamathqa_full": {
+      "first_repeat": null,
+      "limit": 1,
+      "max_presentations": 1,
+      "presentations": 159963,
+      "repeated_presentations": 0,
+      "unique_rows": 159963
+    },
+    "smoltalk_full": {
+      "first_repeat": null,
+      "limit": 1,
+      "max_presentations": 1,
+      "presentations": 315525,
+      "repeated_presentations": 0,
+      "unique_rows": 315525
+    },
+    "tinygsm_full": {
+      "first_repeat": null,
+      "limit": 1,
+      "max_presentations": 1,
+      "presentations": 465922,
+      "repeated_presentations": 0,
+      "unique_rows": 465922
+    }
+  },
+  "review_status": "awaiting independent scientific review",
+  "limits": "Novelty measured by deterministic CPU replay of the exact unchanged loader/inputs; runtime steps/mixture/fingerprints checked. Not an independent GPU scientific review."
+}

@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "track": "integration",
+  "control": "20261212-vagrawal-f1-01-sft1109-a01",
+  "hypothesis": "Can F1 worked-calculation selection at ~79.29% PT plus unchanged controlSFT1109 improve quality before RL?",
+  "changes": [
+    "User authorizes F1-parent fresh SFT1109 and its independent native20M math RL child, plus one scaled random-init lineage; confirmed ~79.3%PT/15%SFT/0.7%RL rather than 2-3% RL. No additional sweep.",
+    "SFT keeps exact full six-source fingerprints/tokenizer, native mixture2,2,1,1,1,1, LR0.8, optimizer loading, global512/micro32/context1024 and schedule rule. Scaling horizon changes normalized LR progress. Never continue a completed zero-LR SFT run.",
+    "Scaled PT5863 uses FineWeb20% of packed training rows, same maximal safe absolute two-pass CodeParrot quota as completed budget95, remaining rows FineMath. Half of math targets worked-calculation pages. If first-pass capacity is smaller, cap calc before repeat and transfer residual to rest. All allocations freeze before policy updates.",
+    "FineMath select-only calculation rule copied from PT10-F1; calc64 shards, complement32 shards. Source text unchanged, catalog sources only, no generated targets. Fixed original four-shard tokenizer imported, never retrained for candidates.",
+    "Native architecture/training/packing/rewards/sampling/optimizer/solver/evaluation unchanged. RL20M math/0code, final budget-exhaustion checkpoint; no collapse-driven intermediate promotion. Failed attempts/checkpoints retained.",
+    "Every attempt uses cs-433/l40s/academic1GPU, pinned existing environment, mandatory online W&B, immutable checkouts, sealed archives and verified compact export. Fresh full provided smoke plus native RL smoke and exact current packing/capacity gates precede policy updates.",
+    "User explicitly authorizes faithful random-init F1 rebuild instead of waiting for inaccessible parent files, including historical up-to-three CodeParrot passes. This is a new F1 realization, not bitwise reproduction. Only this ancestor has the exception; scaled lineage retains <=2 passes. Rebuilt final5176 model+metadata+optimizer feed fresh SFT1109."
+  ],
+  "selection_rule": "Preselected final SFT1109 or native20M-token RL endpoint; full638/default solver, batch256/oneGPU. Independent review pending.",
+  "inputs": [
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261212-vagrawal-f1-01-prep-a01/base/data/sft",
+      "destination": "data/sft",
+      "sha256": "d9c362e6971b3e25e731a55735984550941b73bd15fa0584039394f8f552b999",
+      "producer_run": "20261212-vagrawal-f1-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261212-vagrawal-f1-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261212-vagrawal-f1-01-prep-a01/base/tokenizer",
+      "destination": "tokenizer",
+      "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+      "producer_run": "20261212-vagrawal-f1-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261212-vagrawal-f1-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261212-vagrawal-f1-01-prep-a01/metrics/coverage_allocation.json",
+      "destination": "audit/coverage_allocation.json",
+      "sha256": "d89c78ce9e08ac4a18e1620917417b6e16ba1b41aee27ad9a9f4bb45b6e50503",
+      "producer_run": "20261212-vagrawal-f1-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261212-vagrawal-f1-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261212-vagrawal-f1-01-prep-a01/metrics/packing_admission.json",
+      "destination": "audit/packing_admission.json",
+      "sha256": "3eada8497bd98d2223e9d1a76c8620b5e7b14af8dfb9fc2b2e0794c0f2b43c55",
+      "producer_run": "20261212-vagrawal-f1-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261212-vagrawal-f1-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261212-vagrawal-f1-01-prep-a01/base/data/fineweb",
+      "destination": "data/fineweb",
+      "sha256": "e8e62521ec735a70858ec29717ee6fd7a00ca09581fd0f08e0cdcfd48845b5b1",
+      "producer_run": "20261212-vagrawal-f1-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261212-vagrawal-f1-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261212-vagrawal-f1-01-prep-a01/base/data/finemath_rest",
+      "destination": "data/finemath_rest",
+      "sha256": "b1dedb93e00432a5400a6fda4454b6b38e0ede3b8667c111a7b53f312b478fc6",
+      "producer_run": "20261212-vagrawal-f1-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261212-vagrawal-f1-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261212-vagrawal-f1-01-prep-a01/base/data/finemath_calc",
+      "destination": "data/finemath_calc",
+      "sha256": "89ed89017957881bc279cffebf145952da2ea06fc7cbf4805614bcd13e18666e",
+      "producer_run": "20261212-vagrawal-f1-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261212-vagrawal-f1-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261212-vagrawal-f1-01-prep-a01/base/data/codeparrot",
+      "destination": "data/codeparrot",
+      "sha256": "fed5753f7e3580cd5c7c6e49a207bcfa456035a51ceae7cbdc8fd6743646a1b3",
+      "producer_run": "20261212-vagrawal-f1-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261212-vagrawal-f1-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261212-vagrawal-f1-01-prep-a01/metrics/allocation.json",
+      "destination": "audit/allocation.json",
+      "sha256": "e36af83dcf8128cc4123fcaf0328af76fadbc934212ace79bb5d4b06fb9ae63a",
+      "producer_run": "20261212-vagrawal-f1-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261212-vagrawal-f1-01-prep-a01"
+    }
+  ],
+  "stages": [
+    {
+      "name": "input-admission",
+      "module": "scripts.f1_study",
+      "distributed": false,
+      "args": [
+        "admit",
+        "--kind=scaled",
+        "--run-dir={run_dir}"
+      ]
+    },
+    {
+      "name": "budget",
+      "module": "scripts.experiment_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261212-f1-scaled.json"
+      ]
+    },
+    {
+      "name": "flops",
+      "module": "scripts.check_flops",
+      "distributed": false,
+      "args": [
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "pretrain",
+      "module": "scripts.base_train",
+      "distributed": true,
+      "args": [
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L",
+        "--mixture=fineweb:600371,finemath_rest:918221,finemath_calc:665088,codeparrot:818176",
+        "--num-iterations=5863",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--scalar-lr=0.5",
+        "--weight-decay=0.28",
+        "--warmup-steps=40",
+        "--warmdown-ratio=0.65",
+        "--final-lr-frac=0.05",
+        "--eval-every=250",
+        "--eval-tokens=10485760",
+        "--sample-every=2000",
+        "--save-every=250",
+        "--resume-from-step=-1",
+        "--device-type=cuda",
+        "--model-tag={run_id}",
+        "--run={run_id}-pretrain",
+        "--mixture-unit=packed",
+        "--max-source-epochs=2",
+        "--repeat-sources="
+      ]
+    },
+    {
+      "name": "source-allocation",
+      "module": "scripts.f1_study",
+      "distributed": false,
+      "args": [
+        "source-check",
+        "--kind=scaled",
+        "--run-dir={run_dir}"
+      ]
+    },
+    {
+      "name": "sft",
+      "module": "scripts.chat_sft",
+      "distributed": true,
+      "args": [
+        "--source=base",
+        "--model-tag={run_id}",
+        "--model-step=5863",
+        "--output-tag={run_id}",
+        "--load-optimizer=1",
+        "--mixture=gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1",
+        "--num-iterations=1109",
+        "--max-seq-len=1024",
+        "--batch-size=512",
+        "--device-batch-size=32",
+        "--embedding-lr=0.3",
+        "--unembedding-lr=0.008",
+        "--matrix-lr=0.02",
+        "--init-lr-frac=0.8",
+        "--warmup-ratio=0.0",
+        "--warmdown-ratio=0.5",
+        "--final-lr-frac=0.0",
+        "--eval-every=200",
+        "--eval-tokens=5242880",
+        "--val-every=0",
+        "--val-max-problems=400",
+        "--val-suite=data/val",
+        "--save-every=25",
+        "--device-type=cuda",
+        "--run={run_id}-sft"
+      ]
+    },
+    {
+      "name": "official-evaluation",
+      "module": "scripts.capture_eval",
+      "distributed": false,
+      "args": [
+        "--model=sft:{run_id}:1109",
+        "--stem={run_dir}/metrics/final"
+      ]
+    },
+    {
+      "name": "execution-audit",
+      "module": "scripts.f1_study",
+      "distributed": false,
+      "args": [
+        "check",
+        "--kind=scaled",
+        "--run-dir={run_dir}"
+      ]
+    }
+  ]
+}

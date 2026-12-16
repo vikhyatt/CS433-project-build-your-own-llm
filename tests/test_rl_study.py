@@ -2,6 +2,7 @@ import copy
 import json
 from pathlib import Path
 import unittest
+from tests.submission_checks import assert_submission_and_historical_boundary
 
 from scripts.experiments import ROOT, load_recipe
 from scripts.rl_study import SPEC, plan_for, validate_final, validate_training_args
@@ -59,8 +60,8 @@ class RLStudyTests(unittest.TestCase):
         self.assertTrue(all(r['inputs'] == recipes[0]['inputs'] for r in recipes))
         self.assertEqual(self.spec['parent_step'], 768)
 
-    def test_native_sources_are_unchanged(self):
-        assert_native_sources()
+    def test_submission_identity_and_historical_admission_boundary(self):
+        assert_submission_and_historical_boundary(self)
 
     def test_all_input_producers_executed_including_smoke_cache(self):
         names = [self.spec['smoke_recipe']] + [

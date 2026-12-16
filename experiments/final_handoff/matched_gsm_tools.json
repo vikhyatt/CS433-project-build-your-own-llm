@@ -1,0 +1,62 @@
+{
+  "short": {
+    "short_fin": {
+      "arithmetic": {
+        "n": 200,
+        "answers_with_calculator": 149,
+        "correct_with_calculator": 122,
+        "correct_without_calculator": 7
+      },
+      "gsm8k_easy": {
+        "n": 147,
+        "answers_with_calculator": 145,
+        "correct_with_calculator": 58,
+        "correct_without_calculator": 2
+      }
+    },
+    "short_rl": {
+      "arithmetic": {
+        "n": 200,
+        "answers_with_calculator": 166,
+        "correct_with_calculator": 143,
+        "correct_without_calculator": 10
+      },
+      "gsm8k_easy": {
+        "n": 147,
+        "answers_with_calculator": 140,
+        "correct_with_calculator": 60,
+        "correct_without_calculator": 3
+      }
+    }
+  },
+  "general": {
+    "short_fin": {
+      "arithmetic": {
+        "n": 200,
+        "answers_with_calculator": 133,
+        "correct_with_calculator": 87,
+        "correct_without_calculator": 12
+      },
+      "gsm8k_easy": {
+        "n": 147,
+        "answers_with_calculator": 141,
+        "correct_with_calculator": 52,
+        "correct_without_calculator": 0
+      }
+    },
+    "short_rl": {
+      "arithmetic": {
+        "n": 200,
+        "answers_with_calculator": 161,
+        "correct_with_calculator": 137,
+        "correct_without_calculator": 5
+      },
+      "gsm8k_easy": {
+        "n": 147,
+        "answers_with_calculator": 142,
+        "correct_with_calculator": 58,
+        "correct_without_calculator": 1
+      }
+    }
+  }
+}

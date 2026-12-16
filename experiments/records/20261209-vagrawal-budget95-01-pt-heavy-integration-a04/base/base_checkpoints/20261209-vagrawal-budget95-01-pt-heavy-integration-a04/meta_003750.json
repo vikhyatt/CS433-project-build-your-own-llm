@@ -1,0 +1,143 @@
+{
+  "step": 3750,
+  "val_bpb": 0.9048382761855847,
+  "model_config": {
+    "sequence_len": 1024,
+    "vocab_size": 32768,
+    "n_layer": 12,
+    "n_head": 6,
+    "n_kv_head": 6,
+    "n_embd": 768,
+    "window_pattern": "L"
+  },
+  "user_config": {
+    "run": "20261209-vagrawal-budget95-01-pt-heavy-integration-a04-pretrain",
+    "device_type": "cuda",
+    "fp8": false,
+    "fp8_recipe": "tensorwise",
+    "mixture": "fineweb:640614,finemath:1744282,codeparrot:818176",
+    "max_source_epochs": 2,
+    "mixture_unit": "packed",
+    "repeat_sources": "",
+    "depth": 12,
+    "aspect_ratio": 64,
+    "head_dim": 128,
+    "max_seq_len": 1024,
+    "window_pattern": "L",
+    "init_from": null,
+    "num_iterations": 6256,
+    "device_batch_size": 32,
+    "batch_size": 512,
+    "embedding_lr": 0.3,
+    "unembedding_lr": 0.008,
+    "weight_decay": 0.28,
+    "matrix_lr": 0.02,
+    "scalar_lr": 0.5,
+    "warmup_steps": 40,
+    "warmdown_ratio": 0.65,
+    "final_lr_frac": 0.05,
+    "resume_from_step": -1,
+    "eval_every": 250,
+    "eval_tokens": 10485760,
+    "sample_every": 2000,
+    "save_every": 250,
+    "model_tag": "20261209-vagrawal-budget95-01-pt-heavy-integration-a04"
+  },
+  "device_batch_size": 32,
+  "max_seq_len": 1024,
+  "batch_size": 512,
+  "total_batch_size": 524288,
+  "dataloader_state_dict": {
+    "sources": {
+      "fineweb": {
+        "pq_idx": 4,
+        "rg_idx": 63,
+        "epoch": 1
+      },
+      "finemath": {
+        "pq_idx": 7,
+        "rg_idx": 47,
+        "epoch": 1
+      },
+      "codeparrot": {
+        "pq_idx": 0,
+        "rg_idx": 91,
+        "epoch": 2
+      }
+    },
+    "tokens": {
+      "fineweb": 597304610,
+      "finemath": 2403804959,
+      "codeparrot": 2846603226
+    },
+    "encoded_tokens": {
+      "fineweb": 597304610,
+      "finemath": 2403804959,
+      "codeparrot": 2846603226
+    },
+    "packed_tokens": {
+      "fineweb": 393222144,
+      "finemath": 1070676992,
+      "codeparrot": 502213632
+    },
+    "batch_source_tokens": {
+      "fineweb": 6144,
+      "finemath": 18432,
+      "codeparrot": 8192
+    },
+    "mixture_unit": "packed"
+  },
+  "source_tokens_consumed": {
+    "fineweb": 393216000,
+    "finemath": 1070658560,
+    "codeparrot": 502205440
+  },
+  "mixture": {
+    "fineweb": 0.1999998751198849,
+    "finemath": 0.5445653422714194,
+    "codeparrot": 0.2554347826086957
+  },
+  "compute_ledger": {
+    "stages": [
+      {
+        "uid": "86f713a90e1d4592a3747122f31f32b2",
+        "stage": "base_train",
+        "flops": 1.52145459412992e+18,
+        "finished_at": "2026-12-09T21:54:18+00:00",
+        "run": "20261209-vagrawal-budget95-01-pt-heavy-integration-a04-pretrain",
+        "model_tag": "20261209-vagrawal-budget95-01-pt-heavy-integration-a04",
+        "step": 3750,
+        "tokens": 1966080000,
+        "mixture": {
+          "fineweb": 0.1999998751198849,
+          "finemath": 0.5445653422714194,
+          "codeparrot": 0.2554347826086957
+        },
+        "init_from": null,
+        "data": {
+          "pretrain": {
+            "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98",
+            "finemath": "0e656ab4c196cc669cd9a791e7b58a0177ccc696edaa6480d24e6768b1b16651",
+            "codeparrot": "00fd9e700dc9febca5f55e59443b9e0109060ecc443e847066887c8254e02372"
+          }
+        },
+        "source_tokens": {
+          "fineweb": 393216000,
+          "finemath": 1070658560,
+          "codeparrot": 502205440
+        },
+        "mixture_unit": "packed"
+      }
+    ],
+    "train_flops": 1.52145459412992e+18
+  },
+  "parent_ledger": {
+    "stages": [],
+    "train_flops": 0.0
+  },
+  "loop_state": {
+    "min_val_bpb": 0.9048382761855847,
+    "smooth_train_loss": 1.8467762916116288,
+    "total_training_time": 12452.63121008873
+  }
+}

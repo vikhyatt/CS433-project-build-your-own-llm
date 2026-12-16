@@ -1,0 +1,128 @@
+{
+  "audited_on": "2026-12-16",
+  "branch": "origin/submission/v1",
+  "commit": "74b76045e85035dc6bddc824768eef6ed575671e",
+  "tag": "submission-v1",
+  "tag_target": "a5f048dd274ffa39c8243e6fb643501db0e8eb08",
+  "official_protected_reference": "a5c7c4a7b1d650e1f2e990788f28ffd1d75088e0",
+  "protected_diff": [],
+  "archive": {
+    "url": "https://drive.google.com/file/d/1WKONnxx3vX5x29-9X0-jvv955HXUV0Fr/view",
+    "bytes": 793395200,
+    "sha256": "3698af737d1c0e5efd9b5322ae2cfbc6c8d687dcba99079bae532c64d94473e8",
+    "files": {
+      "data_manifest.json": {
+        "bytes": 60349,
+        "sha256": "adf1315d5d3033e6e53f68323f419724393ceca859485948a98b68c6b56a8d3a"
+      },
+      "data_card.json": {
+        "bytes": 6883,
+        "sha256": "285a3e38f769da8e7dad4562be91e0e4b5beab3c4e333b0e0ed5edc8d6f8b45c"
+      },
+      "policy/model_000441.pt": {
+        "bytes": 792761399,
+        "sha256": "e2a310c77ce34496b8ca25b95519e7cbaa6c9fc5497a188ec8d308b7b36e46c0"
+      },
+      "policy/meta_000441.json": {
+        "bytes": 3926,
+        "sha256": "a75d966119d0ae3423b4d004b750dd173b4eeb9b08716cde1cd0dfc114d9248d"
+      },
+      "policy/tokenizer/token_bytes.pt": {
+        "bytes": 132649,
+        "sha256": "39a41bced1efd7f665e37c213136951d540daf04b0300e1387d85881fa85b996"
+      },
+      "policy/tokenizer/tokenizer.pkl": {
+        "bytes": 405051,
+        "sha256": "38d623aecdf3741068dc96b41bb5c0bac837d480b99cb2c14268a7b0ce90e459"
+      },
+      "experiment.sh": {
+        "bytes": 11319,
+        "sha256": "5b5b1219e934b929855ba0bdc4e05dee62e2ef107c97ad07139e53d2c263d3a4"
+      },
+      "submission.json": {
+        "bytes": 147,
+        "sha256": "de17a057054b6e54ab205d1bf54c040fb98cf6bbd218dca1448c8bc49195d147"
+      }
+    },
+    "anonymous_download": true,
+    "official_evaluation_not_repeated_in_this_audit": true,
+    "identity_matches_previously_evaluated_rebuild": true,
+    "score_percent": 49.766810570382006,
+    "subset_correct": {
+      "arithmetic": 146,
+      "gsm8k_easy": 67,
+      "python_math": 139,
+      "mbpp_easy": 10
+    },
+    "budget_percent": 81.19029106326475
+  },
+  "report_comparison": {
+    "selected_score_percent": 51.40194924123496,
+    "selected_step": 438,
+    "hosted_step": 441,
+    "figure_sources_total": 76,
+    "figure_sources_missing": [
+      "experiments/final_handoff/pretraining_results.json",
+      "experiments/final_handoff/ablation_analysis_20261216.json",
+      "experiments/final_handoff/ablation_status_20261216.json",
+      "experiments/report/parent_results.json",
+      "experiments/analysis/20261210-budget95-results.json",
+      "experiments/final_handoff/paired_comparisons.json",
+      "experiments/final_handoff/matched_gsm_results.json",
+      "experiments/analysis/20261213-pt25-audit/checks.json",
+      "experiments/final_handoff/calculator_failure_audit.json",
+      "experiments/final_handoff/code_trace_audit.json",
+      "experiments/records/20261209-vagrawal-budget95-01-balanced-integration-a04/metrics/final.json",
+      "experiments/records/20261209-vagrawal-budget95-01-math85-integration-a04/metrics/final.json",
+      "experiments/records/20261209-vagrawal-budget95-01-pt-heavy-integration-a04/metrics/final.json",
+      "experiments/records/20261209-vagrawal-budget95-01-repeat-native-sft-a04/metrics/final.json",
+      "experiments/records/20261209-vagrawal-budget95-01-unique-first-sft-a04/metrics/final.json",
+      "experiments/records/20261210-achkrou-c4-rl-h10x10-a01/metrics/final.json",
+      "experiments/records/20261210-achkrou-c4-rl-m20-a01/metrics/final.json",
+      "experiments/records/20261210-achkrou-c4-rl-m20r-a01/metrics/final.json",
+      "experiments/records/20261210-achkrou-c4-rl-m30-a01/metrics/final.json",
+      "experiments/records/20261210-achkrou-c5-calcmask-a01/metrics/final.json",
+      "experiments/records/20261210-achkrou-c5-rep48-a01/metrics/final.json",
+      "experiments/records/20261210-achkrou-c5-rl-rep48m20-a01/metrics/final.json",
+      "experiments/records/20261212-vagrawal-f1-01-rl20-a01/metrics/final.json",
+      "experiments/records/20261212-vagrawal-f1-01-scale95-a01/metrics/final.json",
+      "experiments/records/20261212-vagrawal-f1-01-scale95rl-a01/metrics/final.json",
+      "experiments/records/20261212-vagrawal-f1-01-sft1109-a01/metrics/final.json",
+      "experiments/records/20261214-vagrawal-gsm-short-a02/metrics/short_fin.json",
+      "experiments/records/20261214-vagrawal-gsm-short-a02/metrics/short_rl.json",
+      "experiments/records/20261214-vagrawal-gsm-general-a02/metrics/short_fin.json",
+      "experiments/records/20261214-vagrawal-gsm-general-a02/metrics/short_rl.json",
+      "experiments/records/20261215-vagrawal-confirm-general-a02/metrics/short_fin.json",
+      "experiments/records/20261215-vagrawal-confirm-general-a02/metrics/short_rl.json",
+      "experiments/records/20261215-vagrawal-confirm-short-a02/metrics/short_fin.json",
+      "experiments/records/20261215-vagrawal-confirm-short-a02/metrics/short_rl.json",
+      "experiments/records/20261215-vagrawal-dose10-general-a02/metrics/short_rl.json",
+      "experiments/records/20261215-vagrawal-dose10-short-a02/metrics/short_rl.json",
+      "experiments/records/20261215-vagrawal-finish120-general-a01/metrics/finish120.json",
+      "experiments/records/20261215-vagrawal-finish120-general-a01/metrics/short_rl.json",
+      "experiments/records/20261215-vagrawal-finish120-short-a01/metrics/finish120.json",
+      "experiments/records/20261215-vagrawal-finish120-short-a01/metrics/short_rl.json",
+      "experiments/report/source_profile.json"
+    ]
+  },
+  "tests": {
+    "command": "python3 -m unittest discover -s tests",
+    "run": 159,
+    "pass_count": 151,
+    "errors": 8,
+    "local_test_namespace_errors": 2,
+    "namespace_diagnostic": {
+      "run": 166,
+      "pass_count": 160,
+      "errors": 6
+    },
+    "core_targeted": {
+      "tests": 20,
+      "passed": 20
+    },
+    "environment": "Local Python3.11 CPU; no dependency changes, GPU training or inference"
+  },
+  "current_course_pdf_sha256": "531d9a003aba30e76d08ff9d33d66dc4a173c4c873e7688d9bd1c2a65cf5e856",
+  "private_github": true,
+  "scientific_review": "awaiting independent teammate review"
+}

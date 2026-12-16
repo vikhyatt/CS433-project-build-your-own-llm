@@ -1,0 +1,39 @@
+{
+  "candidate_package": "/home/vagrawal/cs433-llm/final/pt25-rebuild-5311323-candidate",
+  "unchanged_except": "data_card.json",
+  "team": "Agrawal, Achkrou and Amoussi",
+  "files": {
+    "data_card.json": {
+      "sha256": "8014bb14905761efe3a42bdec2c68fcefb8edf333a5eb2109533c276aa631021",
+      "bytes": 6856
+    },
+    "data_manifest.json": {
+      "sha256": "adf1315d5d3033e6e53f68323f419724393ceca859485948a98b68c6b56a8d3a",
+      "bytes": 60349
+    },
+    "experiment.sh": {
+      "sha256": "5b5b1219e934b929855ba0bdc4e05dee62e2ef107c97ad07139e53d2c263d3a4",
+      "bytes": 11319
+    },
+    "policy/meta_000441.json": {
+      "sha256": "a75d966119d0ae3423b4d004b750dd173b4eeb9b08716cde1cd0dfc114d9248d",
+      "bytes": 3926
+    },
+    "policy/model_000441.pt": {
+      "sha256": "e2a310c77ce34496b8ca25b95519e7cbaa6c9fc5497a188ec8d308b7b36e46c0",
+      "bytes": 792761399
+    },
+    "policy/tokenizer/token_bytes.pt": {
+      "sha256": "39a41bced1efd7f665e37c213136951d540daf04b0300e1387d85881fa85b996",
+      "bytes": 132649
+    },
+    "policy/tokenizer/tokenizer.pkl": {
+      "sha256": "38d623aecdf3741068dc96b41bb5c0bac837d480b99cb2c14268a7b0ce90e459",
+      "bytes": 405051
+    },
+    "submission.json": {
+      "sha256": "de17a057054b6e54ab205d1bf54c040fb98cf6bbd218dca1448c8bc49195d147",
+      "bytes": 147
+    }
+  }
+}

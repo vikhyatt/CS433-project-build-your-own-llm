@@ -2,6 +2,7 @@ import ast
 import json
 import math
 import unittest
+from tests.submission_checks import assert_submission_and_historical_boundary
 from scripts.experiments import ROOT,load_recipe
 from scripts.research_diagnostics import reward_group,conversation_rows,SPEC
 from scripts.sft_followup_study import assert_native_sources
@@ -39,7 +40,8 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(len(x),1024);self.assertEqual(len(y),1024)
         self.assertEqual(y[:4],[-1,11,12,-1]);self.assertTrue(all(t==-1 for t in y[3:]))
         self.assertEqual(json.dumps(doc),before)
-    def test_native_training_solver_and_catalog_remain_identical(self):assert_native_sources()
+    def test_submission_identity_and_historical_admission_boundary(self):
+        assert_submission_and_historical_boundary(self)
     def test_worker_contains_no_policy_update_or_checkpoint_save_calls(self):
         tree=ast.parse((ROOT/'scripts/research_diagnostics.py').read_text())
         calls=[n.func.attr for n in ast.walk(tree) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute)]

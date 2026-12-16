@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
+from tests.submission_checks import assert_submission_and_historical_boundary
 
 from scripts.experiments import ROOT, load_recipe
 from scripts.sft_scale_study import pipeline_row_identity, CoverageCounter
@@ -73,7 +74,10 @@ class FollowupTests(unittest.TestCase):
         profiles=json.loads((r/'metrics/catalog_capacity.json').read_text())['sources']
         proof=copy.deepcopy(reference)
         proof['observer_source_sha256']=digest(ROOT/'scripts/sft_scale_study.py')
+        proof['training_source_sha256']=digest(ROOT/'scripts/chat_sft.py')
         validate_transfer_proof(proof,reference,profiles)
+        stale_trainer=copy.deepcopy(proof);stale_trainer['training_source_sha256']='0'*64
+        with self.assertRaisesRegex(ValueError,'trainer/tokenizer'):validate_transfer_proof(stale_trainer,reference,profiles)
         stale=copy.deepcopy(proof);stale['observer_source_sha256']='0'*64
         with self.assertRaisesRegex(ValueError,'observer'):validate_transfer_proof(stale,reference,profiles)
         changed=copy.deepcopy(proof)
@@ -111,8 +115,8 @@ class FollowupTests(unittest.TestCase):
         empty=dict(lengths);empty['magicoder_full']=[]
         with self.assertRaises(ValueError):resolve_epochs(empty,shares,100)
 
-    def test_native_model_training_protected_inputs_and_lock_are_unchanged(self):
-        assert_native_sources()
+    def test_submission_identity_and_historical_admission_boundary(self):
+        assert_submission_and_historical_boundary(self)
 
     def test_exact_three_designs_and_nominal_budget_commands_agree(self):
         spec=json.loads(SPEC.read_text())

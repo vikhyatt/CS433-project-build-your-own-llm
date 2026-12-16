@@ -1,0 +1,206 @@
+{
+  "20261215-vagrawal-confirm-general-a02": {
+    "recorder_status": "executed",
+    "successful_stages": 9,
+    "compact_files_hash_checked": 26,
+    "archive_index_hash_checked": true,
+    "metrics": [
+      {
+        "metric": "short_fin.json",
+        "score_percent": 34.43805599162742,
+        "counts": {
+          "A": 52,
+          "G": 53,
+          "P": 147,
+          "M": 2
+        },
+        "budget_percent": 80.48832903968194,
+        "source": "experiments/records/20261215-vagrawal-confirm-general-a02/metrics/short_fin.json"
+      },
+      {
+        "metric": "short_rl.json",
+        "score_percent": 46.27688383045526,
+        "counts": {
+          "A": 128,
+          "G": 60,
+          "P": 143,
+          "M": 8
+        },
+        "budget_percent": 81.18827802296053,
+        "source": "experiments/records/20261215-vagrawal-confirm-general-a02/metrics/short_rl.json"
+      }
+    ],
+    "scientific_review": "awaiting independent review",
+    "selected_rl": {
+      "step": 438,
+      "sha256": "c2cb9e4da63588eb34052032f68e340d9c0c81bec0e94f360d8eabbd02955fb0",
+      "archive_path": "base/chatrl_checkpoints/20261215-vagrawal-confirm-general-a02-short-rl/model_000438.pt"
+    }
+  },
+  "20261215-vagrawal-confirm-short-a02": {
+    "recorder_status": "executed",
+    "successful_stages": 9,
+    "compact_files_hash_checked": 26,
+    "archive_index_hash_checked": true,
+    "metrics": [
+      {
+        "metric": "short_fin.json",
+        "score_percent": 40.850928833071684,
+        "counts": {
+          "A": 97,
+          "G": 50,
+          "P": 142,
+          "M": 9
+        },
+        "budget_percent": 80.48832903968194,
+        "source": "experiments/records/20261215-vagrawal-confirm-short-a02/metrics/short_fin.json"
+      },
+      {
+        "metric": "short_rl.json",
+        "score_percent": 49.56619570905285,
+        "counts": {
+          "A": 147,
+          "G": 62,
+          "P": 141,
+          "M": 11
+        },
+        "budget_percent": 81.18790246463881,
+        "source": "experiments/records/20261215-vagrawal-confirm-short-a02/metrics/short_rl.json"
+      }
+    ],
+    "scientific_review": "awaiting independent review",
+    "selected_rl": {
+      "step": 437,
+      "sha256": "e2e567c26d3f43d1fc03098b7f759c67def8166eca2d1982cd110cecaf0e1d30",
+      "archive_path": "base/chatrl_checkpoints/20261215-vagrawal-confirm-short-a02-short-rl/model_000437.pt"
+    }
+  },
+  "20261215-vagrawal-dose10-general-a02": {
+    "recorder_status": "executed",
+    "successful_stages": 4,
+    "compact_files_hash_checked": 12,
+    "archive_index_hash_checked": true,
+    "metrics": [
+      {
+        "metric": "short_rl.json",
+        "score_percent": 47.39612768184197,
+        "counts": {
+          "A": 138,
+          "G": 61,
+          "P": 134,
+          "M": 11
+        },
+        "budget_percent": 80.84052678536507,
+        "source": "experiments/records/20261215-vagrawal-dose10-general-a02/metrics/short_rl.json"
+      }
+    ],
+    "scientific_review": "awaiting independent review",
+    "selected_rl": {
+      "step": 217,
+      "sha256": "100975b74dda1be05c1989cd0b18784c529e73936f1efa2ad35c27cdcc07b9b4",
+      "archive_path": "base/chatrl_checkpoints/20261215-vagrawal-dose10-general-a02-short-rl/model_000217.pt"
+    }
+  },
+  "20261215-vagrawal-dose10-short-a02": {
+    "recorder_status": "executed",
+    "successful_stages": 4,
+    "compact_files_hash_checked": 12,
+    "archive_index_hash_checked": true,
+    "metrics": [
+      {
+        "metric": "short_rl.json",
+        "score_percent": 51.056057038199896,
+        "counts": {
+          "A": 159,
+          "G": 64,
+          "P": 136,
+          "M": 12
+        },
+        "budget_percent": 80.84104353048332,
+        "source": "experiments/records/20261215-vagrawal-dose10-short-a02/metrics/short_rl.json"
+      }
+    ],
+    "scientific_review": "awaiting independent review",
+    "selected_rl": {
+      "step": 219,
+      "sha256": "620c03bb8f11ab1aaa85285daae346ec1fe7f08f1ee022cb6eb73e7b20314c14",
+      "archive_path": "base/chatrl_checkpoints/20261215-vagrawal-dose10-short-a02-short-rl/model_000219.pt"
+    }
+  },
+  "20261215-vagrawal-finish120-general-a01": {
+    "recorder_status": "executed",
+    "successful_stages": 5,
+    "compact_files_hash_checked": 16,
+    "archive_index_hash_checked": true,
+    "metrics": [
+      {
+        "metric": "finish120.json",
+        "score_percent": 40.43517791732077,
+        "counts": {
+          "A": 104,
+          "G": 43,
+          "P": 139,
+          "M": 10
+        },
+        "budget_percent": 80.58975934595726,
+        "source": "experiments/records/20261215-vagrawal-finish120-general-a01/metrics/finish120.json"
+      },
+      {
+        "metric": "short_rl.json",
+        "score_percent": 48.34661172161172,
+        "counts": {
+          "A": 152,
+          "G": 56,
+          "P": 141,
+          "M": 8
+        },
+        "budget_percent": 81.28767416396609,
+        "source": "experiments/records/20261215-vagrawal-finish120-general-a01/metrics/short_rl.json"
+      }
+    ],
+    "scientific_review": "awaiting independent review",
+    "selected_rl": {
+      "step": 441,
+      "sha256": "5db4752c279f022e6608eac9465c2d35c132f7b07f760ea7fa3243f099b3e6de",
+      "archive_path": "base/chatrl_checkpoints/20261215-vagrawal-finish120-general-a01-short-rl/model_000441.pt"
+    }
+  },
+  "20261215-vagrawal-finish120-short-a01": {
+    "recorder_status": "executed",
+    "successful_stages": 5,
+    "compact_files_hash_checked": 16,
+    "archive_index_hash_checked": true,
+    "metrics": [
+      {
+        "metric": "finish120.json",
+        "score_percent": 41.009353741496604,
+        "counts": {
+          "A": 115,
+          "G": 43,
+          "P": 126,
+          "M": 13
+        },
+        "budget_percent": 80.58975934595726,
+        "source": "experiments/records/20261215-vagrawal-finish120-short-a01/metrics/finish120.json"
+      },
+      {
+        "metric": "short_rl.json",
+        "score_percent": 49.32051282051282,
+        "counts": {
+          "A": 158,
+          "G": 56,
+          "P": 134,
+          "M": 12
+        },
+        "budget_percent": 81.29369741404719,
+        "source": "experiments/records/20261215-vagrawal-finish120-short-a01/metrics/short_rl.json"
+      }
+    ],
+    "scientific_review": "awaiting independent review",
+    "selected_rl": {
+      "step": 436,
+      "sha256": "1098f6fffd20bf64cca7055432ff004f3357aa25d1550cc5369c2e1356d3c2b2",
+      "archive_path": "base/chatrl_checkpoints/20261215-vagrawal-finish120-short-a01-short-rl/model_000436.pt"
+    }
+  }
+}

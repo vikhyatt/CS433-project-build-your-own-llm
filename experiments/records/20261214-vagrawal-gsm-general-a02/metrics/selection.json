@@ -1,0 +1,13 @@
+{
+  "matched_count_before_alias_split": 2442,
+  "shared_rows": 1444,
+  "length_buckets_64_tokens": {
+    "0": 1,
+    "1": 1304,
+    "2": 973,
+    "3": 147,
+    "4": 14,
+    "5": 2,
+    "6": 1
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "20261213-pretraining-pt25-combine-f1-a01": {
+    "short_fin": {
+      "count": 638,
+      "correct": {
+        "mbpp_easy": 5,
+        "arithmetic": 146,
+        "python_math": 133,
+        "gsm8k_easy": 44
+      },
+      "recomputed_macro": 0.4373161957090529,
+      "calculator": {
+        "arithmetic": {
+          "with_calculator": 169,
+          "correct_with_calculator": 140,
+          "correct_without_calculator": 6
+        },
+        "gsm8k_easy": {
+          "with_calculator": 142,
+          "correct_with_calculator": 43,
+          "correct_without_calculator": 1
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.1463681006606746e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.4146498711904584e+18,
+        "fraction_of_budget": 0.8048832903968195,
+        "within_budget": true,
+        "data_flops": 0.0
+      }
+    },
+    "short_rl": {
+      "count": 638,
+      "correct": {
+        "mbpp_easy": 9,
+        "arithmetic": 167,
+        "python_math": 136,
+        "gsm8k_easy": 65
+      },
+      "recomputed_macro": 0.5140194924123496,
+      "calculator": {
+        "arithmetic": {
+          "with_calculator": 182,
+          "correct_with_calculator": 160,
+          "correct_without_calculator": 7
+        },
+        "gsm8k_easy": {
+          "with_calculator": 143,
+          "correct_with_calculator": 63,
+          "correct_without_calculator": 2
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.1463681006606746e+17,
+        "rl_flops": 2.102702555512325e+16,
+        "total_flops": 2.4356768967455816e+18,
+        "fraction_of_budget": 0.8118922989151939,
+        "within_budget": true,
+        "data_flops": 0.0
+      }
+    },
+    "gsm_split": {
+      "full_train": 7100,
+      "full_val": 373,
+      "short_train": 2451,
+      "short_val": 128,
+      "short_train_in_full_val": 133,
+      "short_val_in_full_train": 124,
+      "short_train_not_in_full_catalog": 0
+    }
+  },
+  "20261213-pretraining-pt25-combine-f1r-a01": {
+    "short_fin": {
+      "count": 638,
+      "correct": {
+        "mbpp_easy": 9,
+        "arithmetic": 139,
+        "python_math": 144,
+        "gsm8k_easy": 52
+      },
+      "recomputed_macro": 0.46691064887493455,
+      "calculator": {
+        "arithmetic": {
+          "with_calculator": 146,
+          "correct_with_calculator": 128,
+          "correct_without_calculator": 11
+        },
+        "gsm8k_easy": {
+          "with_calculator": 145,
+          "correct_with_calculator": 52,
+          "correct_without_calculator": 0
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.1463681006606746e+17,
+        "rl_flops": 0.0,
+        "total_flops": 2.4146498711904584e+18,
+        "fraction_of_budget": 0.8048832903968195,
+        "within_budget": true,
+        "data_flops": 0.0
+      }
+    },
+    "short_rl": {
+      "count": 638,
+      "correct": {
+        "mbpp_easy": 7,
+        "arithmetic": 167,
+        "python_math": 152,
+        "gsm8k_easy": 54
+      },
+      "recomputed_macro": 0.5098175039246468,
+      "calculator": {
+        "arithmetic": {
+          "with_calculator": 165,
+          "correct_with_calculator": 157,
+          "correct_without_calculator": 10
+        },
+        "gsm8k_easy": {
+          "with_calculator": 143,
+          "correct_with_calculator": 52,
+          "correct_without_calculator": 2
+        }
+      },
+      "budget": {
+        "budget_flops": 3e+18,
+        "pretrain_flops": 2.100013061124391e+18,
+        "sft_flops": 3.1463681006606746e+17,
+        "rl_flops": 2.104896003197981e+16,
+        "total_flops": 2.4356988312224384e+18,
+        "fraction_of_budget": 0.8118996104074795,
+        "within_budget": true,
+        "data_flops": 0.0
+      }
+    },
+    "gsm_split": {
+      "full_train": 7100,
+      "full_val": 373,
+      "short_train": 2451,
+      "short_val": 128,
+      "short_train_in_full_val": 133,
+      "short_val_in_full_train": 124,
+      "short_train_not_in_full_catalog": 0
+    }
+  }
+}

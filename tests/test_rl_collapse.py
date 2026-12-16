@@ -1,6 +1,7 @@
 import ast
 import json
 import unittest
+from tests.submission_checks import assert_submission_and_historical_boundary
 from scripts.experiments import ROOT,load_recipe
 from scripts.analyze_rl_curves import parse,rolling
 from scripts.capture_eval import alignment_report
@@ -63,7 +64,8 @@ class CollapseTests(unittest.TestCase):
             self.assertIn(symbol,text)
         self.assertIn("MBPP(splits=('train','prompt','validation'))",text)
 
-    def test_native_sources_remain_unchanged(self):assert_native_sources()
+    def test_submission_identity_and_historical_admission_boundary(self):
+        assert_submission_and_historical_boundary(self)
 
 
 if __name__=='__main__':unittest.main()

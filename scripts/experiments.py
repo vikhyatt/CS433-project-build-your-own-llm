@@ -17,9 +17,12 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = re.compile(r"[a-z0-9][a-z0-9_-]{0,95}\Z")
-MODULES = {"scripts.codecap_study", "scripts.mixture_sweep", "scripts.python_contract_study", "scripts.reasoning_audit", "scripts.sft_lr_study", "scripts.calculator_span_audit", "scripts.rl_collapse_probe", "scripts.rl_study", "scripts.research_diagnostics", "scripts.sft_selection_study", "scripts.prepare_data", "scripts.tok_train", "scripts.plan_budget", "scripts.experiment_budget",
+MODULES = {"scripts.f1_study", "scripts.budget95_study", "scripts.budget95_sft", "scripts.codecap_study", "scripts.mixture_sweep", "scripts.python_contract_study", "scripts.reasoning_audit", "scripts.sft_lr_study", "scripts.calculator_span_audit", "scripts.rl_collapse_probe", "scripts.rl_study", "scripts.research_diagnostics", "scripts.sft_selection_study", "scripts.prepare_data", "scripts.tok_train", "scripts.plan_budget", "scripts.experiment_budget",
            "scripts.check_flops", "scripts.base_train", "scripts.chat_sft",
            "scripts.chat_rl", "scripts.evaluate", "scripts.make_submission", "scripts.kuma_smoke", "scripts.check_source_allocation", "scripts.capture_eval", "scripts.code_forensics", "scripts.sft_forensics", "scripts.sft_scale_study", "scripts.pretrain_data_study", "scripts.code_focus_study", "scripts.audit_sft_coverage", "scripts.probe_domain_likelihood", "scripts.sft_quality_study", "scripts.sft_coverage_study", "scripts.sft_followup_study"}
+MODULES.add("scripts.submission_study")
+MODULES.add("scripts.experiments")
+MODULES.update({"scripts.verify_submission", "scripts.submission_smoke"})
 ENV_KEYS = ("NANOCHAT_DTYPE", "OMP_NUM_THREADS", "PYTHONHASHSEED", "CUDA_VISIBLE_DEVICES",
             "CUBLAS_WORKSPACE_CONFIG", "HF_HUB_OFFLINE", "WANDB_MODE", "WANDB_ENTITY",
             "WANDB_PROJECT", "WANDB_RUN_GROUP", "WANDB_DIR", "WANDB_BASE_URL",
@@ -77,6 +80,38 @@ def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
 
 
+def validate_input_layout(inputs):
+    """Reject impossible imports before creating an attempt or copying bulk data.
+
+    A single-file tree hash includes its basename. Use a local source or the
+    producer's compact index to determine its type without reading model weights.
+    Unknown remote inputs retain the recorder's full runtime integrity checks.
+    """
+    destinations = []
+    indexes = {}
+    for item in inputs:
+        source, dest = Path(item['source']), Path(item['destination'])
+        for previous in destinations:
+            # A later ancestor already exists because copying its child creates
+            # the parent. A later child can be valid if the parent lacks it;
+            # retain the recorder's destination-exists check for that case.
+            if dest == previous or dest in previous.parents:
+                raise ValueError(f'Overlapping input destinations: {previous} and {dest}')
+        destinations.append(dest)
+        is_file = source.is_file()
+        if not source.exists():
+            producer = item['producer_run']
+            index_path = ROOT/'experiments/records'/producer/'artifacts.json'
+            if producer not in indexes:
+                indexes[producer] = json.loads(index_path.read_text()) if index_path.is_file() else {}
+            if producer in source.parts:
+                position = len(source.parts)-1-list(reversed(source.parts)).index(producer)
+                relative = '/'.join(source.parts[position+1:])
+                is_file = relative in indexes[producer]
+        if is_file and source.name != dest.name:
+            raise ValueError(f'Single-file input must preserve basename for tree hash: {source.name} -> {dest.name}; change only its destination directory')
+
+
 def load_recipe(path):
     recipe = json.loads(Path(path).read_text())
     required = {"version", "owner", "track", "hypothesis", "control", "changes",
@@ -112,13 +147,32 @@ def load_recipe(path):
             raise ValueError("Input destination must be inside the fresh base directory")
         if not re.fullmatch(r"[a-f0-9]{64}", item["sha256"]):
             raise ValueError("Inputs require an exact tree hash")
-    training = {"scripts.base_train", "scripts.chat_sft", "scripts.chat_rl"}
+    validate_input_layout(recipe['inputs'])
+    training = {"scripts.base_train", "scripts.chat_sft", "scripts.chat_rl", "scripts.budget95_sft"}
     modules = [s["module"] for s in recipe["stages"]]
     if any(m in training for m in modules):
         first = min(i for i, m in enumerate(modules) if m in training)
         if "scripts.experiment_budget" not in modules[:first] or "scripts.check_flops" not in modules[:first]:
             raise ValueError("Training requires budget and FLOP-check stages first")
     return recipe
+
+
+def check_inputs(recipe_paths):
+    """Validate the recorder's actual input hash convention before submission."""
+    checked = {}
+    report = []
+    for recipe_path in recipe_paths:
+        recipe = load_recipe(recipe_path)
+        for item in recipe["inputs"]:
+            source = item["source"]
+            if source not in checked:
+                checked[source] = tree_hash(source)
+            if checked[source] != item["sha256"]:
+                raise ValueError(f"Input tree hash mismatch in {recipe_path}: {source}; "
+                                 "use scripts.experiments hash, not a raw file SHA256")
+        report.append({"recipe": str(recipe_path), "inputs": len(recipe["inputs"]),
+                       "all_input_tree_hashes_match": True})
+    return {"recipes": report, "unique_sources": len(checked), "hashes": checked}
 
 
 def commands(recipe, run_id, run_dir, nproc):
@@ -336,6 +390,9 @@ def main():
         p.add_argument("--nproc", type=int, default=int(os.environ.get("NPROC", "1")))
     p = sub.add_parser("hash")
     p.add_argument("path")
+    p = sub.add_parser("check-inputs", help="Hash all real recipe inputs before scheduling training")
+    p.add_argument("--recipe", required=True, action="append")
+    p.add_argument("--output")
     p = sub.add_parser("verify")
     p.add_argument("run_dir")
     p = sub.add_parser("export")
@@ -349,6 +406,12 @@ def main():
         run(args)
     elif args.command == "hash":
         print(tree_hash(args.path))
+    elif args.command == "check-inputs":
+        result = check_inputs(args.recipe)
+        if args.output:
+            Path(args.output).parent.mkdir(parents=True, exist_ok=True)
+            write_json(Path(args.output), result)
+        print(json.dumps(result, indent=2))
     elif args.command == "verify":
         verify(args.run_dir)
     elif args.command == "recover":

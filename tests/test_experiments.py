@@ -143,6 +143,66 @@ class RecorderTests(unittest.TestCase):
         self.assertEqual((self.run_dir / "base/tokenizer/tokenizer.bin").read_bytes(), b"fixed tokenizer")
         exp.verify(self.run_dir)
 
+    def test_single_file_import_preserves_name_and_bytes(self):
+        source = Path(self.temp.name)/'allocation.json'
+        source.write_text('{"fixture": true}')
+        self.recipe['inputs'] = [dict(source=str(source),destination='audit/prior_code/allocation.json',
+            sha256=exp.tree_hash(source),producer_run='test-fixture',uri='test://fixture')]
+        self.update_recipe()
+        exp.run(self.args)
+        target = self.run_dir/'base/audit/prior_code/allocation.json'
+        self.assertEqual(exp.tree_hash(target),exp.tree_hash(source))
+        self.assertEqual(target.read_bytes(),source.read_bytes())
+        exp.verify(self.run_dir)
+
+    def test_input_preflight_rejects_raw_file_hash(self):
+        source = Path(self.temp.name) / 'weights.pt'
+        source.write_bytes(b'checkpoint fixture')
+        self.recipe['inputs'] = [dict(source=str(source), destination='model/weights.pt',
+            sha256=exp.digest(source), producer_run='fixture', uri='test://fixture')]
+        self.save_recipe()
+        with self.assertRaisesRegex(ValueError, 'not a raw file SHA256'):
+            exp.check_inputs([self.recipe_path])
+        self.assertFalse(self.run_dir.exists())
+
+    def test_input_preflight_accepts_recorder_tree_hash(self):
+        source = Path(self.temp.name) / 'weights.pt'
+        source.write_bytes(b'checkpoint fixture')
+        self.recipe['inputs'] = [dict(source=str(source), destination='model/weights.pt',
+            sha256=exp.tree_hash(source), producer_run='fixture', uri='test://fixture')]
+        self.save_recipe()
+        result = exp.check_inputs([self.recipe_path, self.recipe_path])
+        self.assertEqual(result['unique_sources'], 1)
+        self.assertTrue(all(r['all_input_tree_hashes_match'] for r in result['recipes']))
+
+    def test_single_file_rename_rejected_before_attempt_creation(self):
+        source = Path(self.temp.name)/'allocation.json'
+        source.write_text('{"fixture": true}')
+        self.recipe['inputs'] = [dict(source=str(source),destination='audit/prior_code_capacity.json',
+            sha256=exp.tree_hash(source),producer_run='test-fixture',uri='test://fixture')]
+        self.update_recipe()
+        with self.assertRaisesRegex(ValueError,'preserve basename'):
+            exp.run(self.args)
+        self.assertFalse(self.run_dir.exists())
+
+    def test_remote_file_rename_detected_from_producer_index(self):
+        record = self.root/'experiments/records/test-producer'
+        record.mkdir(parents=True)
+        (record/'artifacts.json').write_text(json.dumps({'metrics/allocation.json':dict(bytes=2,sha256='a'*64)}))
+        self.recipe['inputs'] = [dict(source='/unmounted/archives/test-producer/metrics/allocation.json',
+            destination='audit/renamed.json',sha256='a'*64,producer_run='test-producer',uri='test://fixture')]
+        self.save_recipe()
+        with self.assertRaisesRegex(ValueError,'preserve basename'):
+            exp.load_recipe(self.recipe_path)
+
+    def test_nested_input_destinations_rejected_before_copying(self):
+        self.recipe['inputs'] = [dict(source='/remote/'+str(i),destination=dest,
+            sha256='a'*64,producer_run='test-fixture',uri='test://fixture')
+            for i,dest in enumerate(['audit/allocation.json','audit'])]
+        self.save_recipe()
+        with self.assertRaisesRegex(ValueError,'Overlapping input destinations'):
+            exp.load_recipe(self.recipe_path)
+
     def test_paths_and_training_gates(self):
         self.recipe["inputs"] = [dict(source="anything", destination="../escape", sha256="0" * 64,
                                       producer_run="parent", uri="test://parent")]

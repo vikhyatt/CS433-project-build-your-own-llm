@@ -1,0 +1,37 @@
+{
+  "comment": "PT28: the sources of PT26 (same specs) plus two rule-based selections (scripts/pt28_filters.py): MBPP programs indented by multiples of four spaces, and GSM8K solutions with one calculator call whose output is the final answer. Select-only, data_flops 0; no text is modified.",
+  "sft": {
+    "gsm8k_full": {
+      "registry": "gsm8k",
+      "data_flops": 0
+    },
+    "mbpp_full": {
+      "registry": "mbpp",
+      "data_flops": 0
+    },
+    "tinygsm_full": {
+      "registry": "tinygsm",
+      "data_flops": 0
+    },
+    "gsm8k_short": {
+      "registry": "gsm8k",
+      "filter": "scripts.pt23_gsm_filter:short_solution",
+      "data_flops": 0
+    },
+    "tinygsm_unknown": {
+      "registry": "tinygsm",
+      "filter": "scripts.pt26_tinygsm_filter:unknown_start_or_change",
+      "data_flops": 0
+    },
+    "mbpp_clean": {
+      "registry": "mbpp",
+      "filter": "scripts.pt28_filters:mbpp_clean",
+      "data_flops": 0
+    },
+    "gsm8k_one": {
+      "registry": "gsm8k",
+      "filter": "scripts.pt28_filters:one_call",
+      "data_flops": 0
+    }
+  }
+}

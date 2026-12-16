@@ -1,0 +1,51 @@
+{
+  "comparisons": {
+    "short_fin": {
+      "before": "20261214-vagrawal-gsm-general-a02/short_fin",
+      "after": "20261214-vagrawal-gsm-short-a02/short_fin",
+      "output_sha256": [
+        "29df6564379c92a2351889136af5baa9667aeb50cdb8c6631e2369ee1e91c9a2",
+        "1d26726b9704a38429934478e9f465d7df866fb49da219277923399a77ee8848"
+      ],
+      "subset_net_correct": {
+        "arithmetic": 30,
+        "gsm8k_easy": 8,
+        "mbpp_easy": 2,
+        "python_math": 0
+      },
+      "delta_pp": 5.659994767137625,
+      "conditional95_pp": [
+        2.391025641025641,
+        8.934785452642597
+      ],
+      "seed": 0,
+      "n_resamples": 10000
+    },
+    "short_rl": {
+      "before": "20261214-vagrawal-gsm-general-a02/short_rl",
+      "after": "20261214-vagrawal-gsm-short-a02/short_rl",
+      "output_sha256": [
+        "be7b034962a24a14e780a69d5a9079b7dbb762331860776ee4238753cf591041",
+        "7723538d90c072165d357e3224561bde7fc278638c20065b7137fb7d900b24e9"
+      ],
+      "subset_net_correct": {
+        "arithmetic": 11,
+        "gsm8k_easy": 4,
+        "mbpp_easy": 0,
+        "python_math": -1
+      },
+      "delta_pp": 1.9302721088435373,
+      "conditional95_pp": [
+        -1.4681449502878074,
+        5.196297749869179
+      ],
+      "seed": 0,
+      "n_resamples": 10000
+    }
+  },
+  "compact_files_verified": 59,
+  "training_source_commits": {
+    "short": "0a39013454cbccea0e7eb758fe894f5b3e988f75",
+    "general": "0a39013454cbccea0e7eb758fe894f5b3e988f75"
+  }
+}

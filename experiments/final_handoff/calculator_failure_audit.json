@@ -1,0 +1,26 @@
+{
+  "20261213-pretraining-pt25-combine-f1-a01:arithmetic": {
+    "incorrect": 33,
+    "incorrect_despite_matching_tool_result": 16,
+    "incorrect_without_call": 11,
+    "incorrect_no_matching_tool_result": 6
+  },
+  "20261213-pretraining-pt25-combine-f1-a01:gsm8k_easy": {
+    "incorrect": 82,
+    "incorrect_no_matching_tool_result": 72,
+    "incorrect_despite_matching_tool_result": 8,
+    "incorrect_without_call": 2
+  },
+  "20261213-pretraining-pt25-combine-f1r-a01:arithmetic": {
+    "incorrect": 33,
+    "incorrect_without_call": 25,
+    "incorrect_no_matching_tool_result": 4,
+    "incorrect_despite_matching_tool_result": 4
+  },
+  "20261213-pretraining-pt25-combine-f1r-a01:gsm8k_easy": {
+    "incorrect": 93,
+    "incorrect_no_matching_tool_result": 88,
+    "incorrect_despite_matching_tool_result": 3,
+    "incorrect_without_call": 2
+  }
+}

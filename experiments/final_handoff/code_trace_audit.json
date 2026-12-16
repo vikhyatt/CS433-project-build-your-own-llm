@@ -1,0 +1,33 @@
+{
+  "20261213-pretraining-pt25-combine-f1-a01:python_math": {
+    "total": 200,
+    "correct": 136,
+    "incorrect": 64,
+    "inferred_token_limit": 0,
+    "parseable_and_has_required_function": 64
+  },
+  "20261213-pretraining-pt25-combine-f1-a01:mbpp_easy": {
+    "total": 91,
+    "incorrect": 82,
+    "inferred_token_limit": 20,
+    "parseable_and_has_required_function": 59,
+    "syntax_invalid": 23,
+    "correct": 9
+  },
+  "20261213-pretraining-pt25-combine-f1r-a01:python_math": {
+    "total": 200,
+    "correct": 152,
+    "incorrect": 48,
+    "inferred_token_limit": 0,
+    "parseable_and_has_required_function": 47,
+    "syntax_invalid": 1
+  },
+  "20261213-pretraining-pt25-combine-f1r-a01:mbpp_easy": {
+    "total": 91,
+    "incorrect": 84,
+    "inferred_token_limit": 13,
+    "syntax_invalid": 18,
+    "correct": 7,
+    "parseable_and_has_required_function": 66
+  }
+}

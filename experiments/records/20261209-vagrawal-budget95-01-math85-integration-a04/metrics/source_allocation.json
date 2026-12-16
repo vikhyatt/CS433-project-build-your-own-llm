@@ -1,0 +1,27 @@
+{
+  "completed_steps": 6285,
+  "source_tokens": {
+    "fineweb": 542739456,
+    "finemath": 1914598400,
+    "codeparrot": 837812224
+  },
+  "source_flops": {
+    "fineweb": 4.1999991798236774e+17,
+    "finemath": 1.4816154640674816e+18,
+    "codeparrot": 6.483425177118966e+17
+  },
+  "source_budget_percent": {
+    "fineweb": 13.999997266078925,
+    "finemath": 49.38718213558272,
+    "codeparrot": 21.61141725706322
+  },
+  "pretraining_flops": 2.549957899761746e+18,
+  "row_rounding_tolerance_tokens": 1024,
+  "accounting": "Consumed source-homogeneous rows, excluding prefetched batches; BOS/cropped positions included as compute positions.",
+  "reader_epochs": {
+    "fineweb": 1,
+    "finemath": 1,
+    "codeparrot": 2
+  },
+  "parent": "20261209-vagrawal-budget95-01-math85-integration-a04"
+}

@@ -1,0 +1,8 @@
+{
+  "local_archive": "output/submission/pt25-f1-rl438-submission.tar",
+  "sha256": "3413cce712c8c1caa6ba30a1952e7a4e938d8c08536cac42c605a8e48ba805b7",
+  "bytes": 793405440,
+  "verified_internal_files": 8,
+  "same_package_as": "experiments/final_handoff/package_rl438.json",
+  "scope": "Whole archive and all8 internal payload hashes matched the independently evaluated original. No extraction or checkpoint deserialization."
+}

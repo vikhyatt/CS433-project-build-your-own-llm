@@ -1,5 +1,35 @@
 # Data contributor summary
 
+**16 December report integration complete:** All six confirmation children now appear in the report:107 full endpoints, seven vector figures, all11 pointwise paired intervals and calculator-use analysis. The pre-RL selection advantage repeats on both saved SFT parents;20M post-RL selection and10M-versus20M dose contrasts remain uncertain. Short finishing120 drops5.07 points before RL. Main text stays four pages; full PDF14 pages, zero compile warnings. Selected51.401949% checkpoint unchanged. [Analysis](../final_handoff/ablation_analysis_20261216.json), [report source](../report/main.tex).
+
+**16 December completed ablations:** All six jobs5343905–10 completed successfully. Final short/general scores: second SFT parent49.5662/46.2769%;10M mathRL51.0561/47.3961%;finishing120+20M RL49.3205/48.3466%. Full638/default settings, subset numerators and budget ledgers pass;108 locally indexed compact files and6 archive anchors match. [Complete counts, budgets and checkpoint hashes](../final_handoff/ablation_status_20261216.json). Full paired analysis, report integration and independent review remain pending. Selected51.401949% package unchanged.
+
+**16 December report audit:** All97 full endpoints pass stricter numerator, aggregation, decoding and ledger checks;64 evidence sources are hashed. New score decomposition shows arithmetic contributes more than the entire gain for F1/F1r, with six fewer GSM8K successes for F1r versus directRL. Clarified regex and training-repeat limitations. Nine regression checks pass; two published paired intervals exactly reproduced. No new candidate result;5343905–10 still pending QOSGrpGRES. [Progress](../final_handoff/PLAN.md).
+
+**16 December submission follow-up:** The original four a01 children failed before their first stage because raw file hashes were supplied instead of recorder tree hashes; evidence is retained. Corrected inputs passed against15 real sources and fresh smoke5343904 passed all six stages. Six bounded children5343905–10 are pending QOSGrpGRES, with zero runtime: second-SFT-parent confirmation,10M native math-RL dose, and saved finishing120 versus60. No new quality result or selected-checkpoint change. The report now includes matched-source likelihood diagnostics and three trace-checked failure illustrations. [Study](../studies/submission_confirmation_20261215.md), [plan](../final_handoff/PLAN.md).
+
+15 December: Four bounded submission-mechanism ablations queued behind fresh smoke5342141: F1r matched short/general5342142/43 and F1 native10M math-RL dose5342144/45. No results yet; selected RL438 package unchanged. [Study](../studies/submission_confirmation_20261215.md).
+
+**15 December submission integration:** Completed the canonical-split/length-matched GSM finishing ablation. Short46.0763% versus general40.4163% beforeRL;48.9368% versus47.0065% afterRL. Both on exact original F1 SFT768 parent. The final RL438 package independently reproduces51.4019%. Report now includes the completed study and refined figures. [Plan](../final_handoff/PLAN.md).
+
+**13 December PT25 independent audit:** [report](../analysis/20261213-pt25-audit/report.md). Colleague short finals51.4019%/50.9818% at81.19%B. Read-only job5312886 completed; both638-problem canonical replays match every answer/correctness label. No policy training/reference promotion. Full submission reconstruction pending; internal split and stricter team-protocol qualifications documented.
+
+
+**12 December F1 reproduction/scale study:**
+[design and reproducibility](../studies/f1_sft_rl_20261212.md),
+[frozen spec](../../configs/studies/20261212-f1-sft-rl-v1.json).
+User chose faithful F1 rebuild because original colleague files are unreadable.
+Rebuild5176 ->fresh controlSFT1109 ->native20M math RL; parallel scaled PT5863
+->same SFT1109 ->20M math RL (~94.99%B). Only faithful reproduction permits its
+historical code<=3 passes; scaled code<=2, web/math first pass. Exact original
+six-source SFT fingerprints, optimizer loading/LR0.8/packing remain fixed.
+Submitted: smoke5284085, prep5284086, F1-PT5284087, scaled5284088, SFT1109
+5284089, RL5284090/5284091. Smoke pending priority; descendants pending dependency.
+[Receipt](../launches/20261212-vagrawal-f1-01.json).35 local/19 Kuma preflight checks
+passed; GPU smoke/preparation and scientific review pending; no policy results.
+The rebuilt parent changes realization as well as horizon versus historical F1;
+do not label it an isolated same-checkpoint duration test.
+
 **Late live loss update,4750:** [curves/table/limits](../analysis/20261208-codecap-losses-late.md).
 Current70 trainEMA1.6838/BPB0.8543,75 trainEMA1.6772/BPB0.8490; earlier combined
 1.6354/0.8576. Recent-window training means also higher for current models; own
@@ -739,3 +769,219 @@ Paired conditional95% interval[-6.655613880167452, -0.03931024332810056]pp,not t
 variance. Final768,all10 optimizer initial LRs exactly halved,other settings/data/
 packing/parent identical;80.3869%B. Keep original0.8 control;no restart or promotion.
 Independent scientific review pending. Calculator audit complete;Python deferred.
+
+
+## Five95%-budget allocation designs,2026-12-09
+
+[Study](studies/budget95_allocation_20261209.md),
+[frozen settings](../configs/studies/20261209-budget95-v1.json). User authorizes
+five final candidates: PT/SFT6256/768,5915/1109,5545/1479 with native repeats,
+5545/1479 with unique-first ordering from the SAME parent, and6285/739 with
+web14%B/residual unique math. Each final lineage94.992863%B. Code same near-two-pass
+quota; web/math first-pass. Native optimizer/LR/batch/context/default full638 fixed.
+Ordering wrapper changes train permutation only, no text or protected edits.
+Independent review pending; no scores yet. Local18 focused tests pass. Fresh
+provided+wrapper smoke and exact capacity/packing gates must pass before training.
+Submission receipt and live scheduler state recorded separately after submission.
+
+
+### Submitted: five95%-budget candidates
+
+[Launch receipt](launches/20261209-budget95-launch.json), immutable executable
+commit848bfbea817a04d854e2a57dccf9513ff434d132. Smoke5247914 RUNNING onkl014
+at the first live check; prep5247915, PT-heavy5247916, balanced5247917,
+math85 job5247918 and shared-parent5247919 wait for their gates. Matched SFT pair
+repeat-native5247920/unique-first5247921 waits for the same sealed parent.
+All cs-433/l40s/academic1GPU. Five final candidates, not eight experiments.
+Local18 and pinned Kuma18 checks passed; native cost tool confirms94.992863%B
+for every final lineage. Full provided+wrapper smoke and all native capacity/
+packing proofs still pending at submission; no new quality scores or sign-off.
+H100 academic access rejected; existing packed loader forbids world>1.
+
+
+## Budget95 smoke failure and revision2 recovery,2026-12-09
+
+Smoke5247914 FAILED1:0/5m19s: extra order-wrapper diagnostic disabled likelihood
+evaluation while checkpoint metadata needs val_bpb. Both FLOP checks and the
+provided full smoke passed. Descendants5247915–5247921 canceled at zero runtime;
+none of the five scientific candidates started. [Failed review](records/20261209-vagrawal-budget95-01-smoke-a01/review.md).
+
+Revision2 changes only diagnostic eval_every1/eval_tokens16384; no native/protected
+edit or scientific candidate setting changes. Fresh a02 attempts/checkouts and
+fresh full smoke/capacity/packing gates required. [Frozen recovery spec](../configs/studies/20261209-budget95-v2.json).
+19 focused checks pass locally, including a regression gate for loss evaluation
+before intermediate smoke saves. Old attempts/archives/recipes retained.
+Recovery job IDs recorded separately after actual submission; no quality scores.
+
+
+### Recovery a02 submitted
+
+[Receipt](launches/20261209-budget95-recovery-a02.json), executable source
+78fdc185c77d3faae9adc45c94fe704b8f0531fa. All19 local/pinned Kuma checks pass.
+New smoke5248109 RUNNING kl008; prep5248111, PT-heavy5248112, balanced5248113,
+math85 job5248114, shared-parent5248115, repeat-native5248116 and unique-first5248118
+are waiting on successful gates. Fresh IDs for all stages; old cohort preserved.
+Scientific designs/plans unchanged. Smoke/packing success and all quality scores
+remain pending at this initial recovery snapshot.
+
+
+### Corrected smoke passed; preparation running
+
+[Corrected smoke review](records/20261209-vagrawal-budget95-01-smoke-a02/review.md).
+Slurm5248109 COMPLETED0:0/10m11s, all four stages exit0, including the exact
+previously failing order-wrapper checkpoint test. Both step1/2 metadata contain
+finite val_bpb. Destination checksum receipt and all available compact indexed
+bytes verified. Online W&B retries delayed finish; no scientific setting changed.
+Prep5248111 now RUNNING kl009; all six policy-stage jobs correctly await their
+gates. Five candidate scores unknown. Independent scientific review pending.
+
+
+## Budget95 import failure; comprehensive revision3 recovery
+
+Prep5248111 FAILED1:0/5m38s before any stage: allocation.json was imported as
+prior_code_capacity.json, invalidating the basename-sensitive tree hash. All
+six policy-stage descendants canceled at zero runtime. [Failed review](records/20261209-vagrawal-budget95-01-prep-a02/review.md). This was a recipe-construction
+error missed by earlier mocked input tests, not a measured capacity/quality result.
+
+[Revision3](../configs/studies/20261209-budget95-v3.json) preserves the basename
+under audit/prior_code/. Recorder planning and indexed-input construction now
+reject these imports before attempt creation/copying. Real file-copy tests,
+remote-index name checks and all-six generated-recipe construction use actual
+inventory/tree hashes.45 related tests pass locally. New smoke imports the exact
+previously failing proof and runs recorder/recipe tests before full GPU smoke.
+Fresh a03 IDs/source/checkouts; all scientific settings and plans unchanged.
+Submission and actual gate outcomes recorded separately after execution.
+
+
+### Revision3 submitted after real metadata/import preflight
+
+[Recovery receipt](launches/20261209-budget95-recovery-a03.json),
+[actual metadata copy checks](launches/20261209-budget95-input-preflight-a03.json).
+Executable source395c11f47af4edc8cbc913599a2754fa3ae1f214.45 local and pinned
+Kuma checks pass, including actual recorder copying and real-index generation
+of all six policy recipes. All four real metadata-file copies match their declared
+hashes before/after copying. New smoke itself imports the previously failing proof.
+
+Smoke5248533 initially PENDING Priority; prep5248534, PT-heavy5248535,
+balanced5248536, math85 job5248537, shared-parent5248538, repeat-native5248539
+and unique-first5248540 depend on successful gates. No candidate training yet.
+Full production validation remains pending; no claim the full pipeline has passed
+until actual smoke/preparation/packing/runtime gates execute. No scientific setting
+or planned budget changed; earlier failed source/records/archives retained.
+
+
+## Budget95 coverage-denominator failure; revision4
+
+Prep5248534 failed after1h08m44s in a false global coverage guard: unused
+magicoder_complete_full33993 and smoltalk_complete_full265304 were added to the
+six-source population. Active1417378 versus erroneous1716675. Imports/budgets,
+unique PT capacity and native SFT768/1109/1479 packing passed; policy descendants
+zero-runtime canceled. [Failed review](records/20261209-vagrawal-budget95-01-prep-a03/review.md).
+
+[Revision4](../configs/studies/20261209-budget95-v4.json) fixes the denominator,
+preserves100-row/copy bounds and saves observed evidence before validating.47
+related local checks pass, including actual eight-entry profile regression and
+proof recovery against real passed records/original source. Fresh a04 source
+smoke gates reuse of passed capacity/native proofs only after exact inputs,
+source/AST and parameter checks. Rerun unique-first1479 and math85739; no
+scientific setting/budget change. Production outcomes remain pending.
+
+
+### Revision4 submitted; corrected verification pending runtime
+
+[Receipt](launches/20261209-budget95-recovery-a04.json), source
+661378e817885a0943283ead6ffc8b5121ec8124.47 related checks passed locally
+and in pinned Kuma, including real eight-profile regression and proof recovery
+using actual records/original source. Smoke5249917 PENDING Priority; prep5249918,
+PT-heavy5249919, balanced5249920, math85 job5249921, shared-parent5249922,
+repeat-native5249923, unique-first5249924 dependency-pending. Five final
+experiments unchanged. Passed capacity/native768/1109/1479 proof bytes may be
+reused only after exact provenance checks; unique-first1479 and math85739 must
+execute. Full production verification and all candidate scores remain pending.
+
+
+### a04 admission completed; first candidate training
+
+[Smoke review](records/20261209-vagrawal-budget95-01-smoke-a04/review.md),
+[preparation review](records/20261209-vagrawal-budget95-01-prep-a04/review.md).
+Smoke5249917 COMPLETED0:0/5m24s, all5 stages; prep5249918 COMPLETED0:0/30m37s,
+all11 stages. Destination receipts/indexes and all available compact indexed
+bytes checked. Corrected unique-first replay passes: first repeat step1117 after
+1417282 unique rows of1417378;96 deferred within the unchanged100-row allowance.
+All six eligible pools fully covered by1479; maximum2 presentations per row.
+
+PT-heavy5249919 RUNNING kl007,361/6256 updates, finite loss2.349313, native PT
+ETA331.2min at this snapshot. Real model admission/budget/FLOPs passed.
+[Native training W&B](https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-llm/runs/x1gntbid).
+Other parent jobs5249920/21/22 await priority; SFT pair5249923/24 awaits parent.
+No candidate quality results or scientific promotion. Review pending.
+
+
+## Completed: five95%-budget candidates,10 December2026
+
+[Full results/uncertainty](analysis/20261210-budget95-results.md),
+[machine-readable evidence](analysis/20261210-budget95-results.json). All six
+policy-stage jobs COMPLETED0:0, all admission/execution gates and five full638
+evaluations pass. All final lineages94.992863%B, RL/data-model compute0.
+No candidate reaches40%; highest observed35.5851% is balanced80/15.
+
+| Model | Arithmetic/200 | GSM/147 | Python-math/200 | MBPP/91 | Overall% | PT/SFT/RL/total%B |
+|---|---:|---:|---:|---:|---:|---|
+| control | 28 | 49 | 134 | 13 | 32.1548 | 70.00/10.39/0.00/80.39 |
+| both | 43 | 44 | 143 | 11 | 33.7550 | 70.00/10.39/0.00/80.39 |
+| Pretraining-heavy | 30 | 53 | 143 | 15 | 34.7595 | 84.61/10.39/0.00/94.99 |
+| Balanced allocation | 38 | 58 | 137 | 14 | 35.5851 | 79.99/15.00/0.00/94.99 |
+| Math-heavy85/10 | 39 | 52 | 138 | 8 | 33.1663 | 85.00/9.99/0.00/94.99 |
+| SFT native repetition | 32 | 54 | 150 | 8 | 34.1315 | 74.99/20.00/0.00/94.99 |
+| SFT unique-first | 29 | 48 | 154 | 11 | 34.0602 | 74.99/20.00/0.00/94.99 |
+
+- Pretraining-heavy: [recipe](records/20261209-vagrawal-budget95-01-pt-heavy-integration-a04/recipe.json), [review](records/20261209-vagrawal-budget95-01-pt-heavy-integration-a04/review.md); control `20261203-vagrawal-coverage768-01-sft-a01`, finalSFT768.
+- Balanced allocation: [recipe](records/20261209-vagrawal-budget95-01-balanced-integration-a04/recipe.json), [review](records/20261209-vagrawal-budget95-01-balanced-integration-a04/review.md); control `20261203-vagrawal-coverage768-01-sft-a01`, finalSFT1109.
+- Math-heavy85/10: [recipe](records/20261209-vagrawal-budget95-01-math85-integration-a04/recipe.json), [review](records/20261209-vagrawal-budget95-01-math85-integration-a04/review.md); control `20261203-vagrawal-coverage768-01-sft-a01`, finalSFT739.
+- SFT native repetition: [recipe](records/20261209-vagrawal-budget95-01-repeat-native-sft-a04/recipe.json), [review](records/20261209-vagrawal-budget95-01-repeat-native-sft-a04/review.md); control `20261203-vagrawal-coverage768-01-sft-a01`, finalSFT1479.
+- SFT unique-first: [recipe](records/20261209-vagrawal-budget95-01-unique-first-sft-a04/recipe.json), [review](records/20261209-vagrawal-budget95-01-unique-first-sft-a04/review.md); control `20261209-vagrawal-budget95-01-repeat-native-sft-a04`, finalSFT1479.
+
+Balanced+1.8301pp vs previous high, conditional95% interval[-1.7950,+5.4729]pp.
+Ordering pair overall-0.0712pp, interval[-3.3404,+3.2239]pp; more unique coverage
+improves code counts but loses math counts. No training replicates/multiplicity
+correction or automatic reference promotion. Same-parent ordering pair is clean;
+allocation arms jointly change horizon/mixture/schedule.523 compared-model+41
+parent compact indexed files and all matched outputs checked. Archive receipts
+verified; scratch temporary. Independent scientific review pending.
+
+**F1 smoke completion:** [record](../records/20261212-vagrawal-f1-01-smoke-a01/review.md).
+Job5284085 COMPLETED/0:0 in5m38s; both FLOP checks, full provided smoke and
+nativeRL smoke passed. Archive destination verified; compact indexed files
+SHA256-checked locally. Prep5284086 pending QOSGrpGRES (shared QoS GPU limit),
+policy jobs5284087-5284091 pending dependencies. No policy result/failure yet;
+no resubmission. Independent scientific review pending.
+
+## F1 study completed,13 December2026
+
+[Detailed results](../analysis/20261213-f1-results.md), [collection](../launches/20261213-f1-completion.json).
+All seven jobs COMPLETED/0:0, every gate passed, archive receipts verified;
+229 compact indexed files and all four638-problem output pairs hash-reconciled.
+
+| Model | Arithmetic/200 | GSM/147 | Python-math/200 | MBPP/91 | Overall% | PT/SFT/RL/total%B |
+|---|---:|---:|---:|---:|---:|---|
+| F1 rebuild + SFT1109 | 42 | 56 | 141 | 12 | 35.6955 | 70.0004/14.9982/0.0000/84.9986 |
+| F1 rebuild + SFT1109 + mathRL20M | 55 | 69 | 138 | 13 | 39.4311 | 70.0004/14.9982/0.6951/85.6937 |
+| Scaled F1 + SFT1109 | 40 | 61 | 143 | 9 | 35.7217 | 79.2915/14.9982/0.0000/94.2896 |
+| Scaled F1 + SFT1109 + mathRL20M | 64 | 68 | 130 | 11 | 38.8366 | 79.2915/14.9982/0.6920/94.9816 |
+
+Exact controls: each RL versus its own listed SFT parent; fresh F1 SFT1109 versus
+historical F1 SFT768 changes pretraining realization too. Highest observed new
+score39.4311%, only0.3010pp above colleague39.1302%, inconclusive. RL improves math
+but reduces Python-math. Scaled calc hit the preregistered unique-capacity cap;
+math split~42%calc/58%rest, not50/50. Scaled final38.8366 versus39.4311 is not an
+established ranking (paired interval spans zero). FinalRL419/417, SFT1109,
+PT5176/5863 preselected; stage/full budgets shown above. No training replications,
+review/sign-off or working-reference promotion; archive storage is temporary.
+
+**F1 scaling diagnosis:** [measurements](../analysis/20261213-f1-scaling-diagnosis.json),
+[interpretation](../analysis/20261213-f1-results.md#scaling-diagnosis-follow-up).
+Scaled source exposure changed web+13.27%, rest-math+51.59%, calc+9.80%, code-9.95%;
+not pure duration scaling. Before RL35.70/35.72, scaled PyMath143 vs141. During RL
+scaled loses13 PyMath successes versus3; final math/code tradeoff, not a uniform
+decline. Both RL finals195/200 parseable solution() programs. No hard ceiling
+or unique causal mechanism established; no new training/inference.

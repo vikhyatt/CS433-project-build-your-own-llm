@@ -1,0 +1,72 @@
+{
+  "f1": {
+    "direct": {
+      "attempt": "20261213-pretraining-pt20-rl-f1-a01",
+      "commit": "205e64122ca55bfb3dfc82f255b07927c527e933",
+      "score": 0.3880017006802721,
+      "checkpoint": "meta_000420.json",
+      "ancestor_uids": [
+        "3e4a01e5dd2640ac8b533587649963ad",
+        "5f99305b68b347e5885dc8b03d20a478"
+      ],
+      "rl_tokens": 20006682.0
+    },
+    "general": {
+      "attempt": "20261213-pretraining-pt22-finish-rl-f1-a01",
+      "commit": "25d87e1c8e029ca91a705407559989deb98124ac",
+      "score": 0.4866653584510727,
+      "checkpoint": "meta_000435.json",
+      "ancestor_uids": [
+        "3e4a01e5dd2640ac8b533587649963ad",
+        "5f99305b68b347e5885dc8b03d20a478"
+      ],
+      "rl_tokens": 20014442.0
+    },
+    "short": {
+      "attempt": "20261213-pretraining-pt25-combine-f1-a01",
+      "commit": "c9dd6746add8c38402555eef898dc7e8f244b23f",
+      "score": 0.5140194924123496,
+      "checkpoint": "meta_000438.json",
+      "ancestor_uids": [
+        "3e4a01e5dd2640ac8b533587649963ad",
+        "5f99305b68b347e5885dc8b03d20a478"
+      ],
+      "rl_tokens": 20006555.0
+    }
+  },
+  "f1r": {
+    "direct": {
+      "attempt": "20261213-pretraining-pt20-rl-f1r-a01",
+      "commit": "f735820b8771b8043cad20049f36b0349bf6f122",
+      "score": 0.3820133437990581,
+      "checkpoint": "meta_000417.json",
+      "ancestor_uids": [
+        "3e4a01e5dd2640ac8b533587649963ad",
+        "3316b86325334e25832cd0be05ef80f6"
+      ],
+      "rl_tokens": 20011858.0
+    },
+    "general": {
+      "attempt": "20261213-pretraining-pt22-finish-rl-f1r-a01",
+      "commit": "25d87e1c8e029ca91a705407559989deb98124ac",
+      "score": 0.4933222135007849,
+      "checkpoint": "meta_000435.json",
+      "ancestor_uids": [
+        "3e4a01e5dd2640ac8b533587649963ad",
+        "3316b86325334e25832cd0be05ef80f6"
+      ],
+      "rl_tokens": 20033021.0
+    },
+    "short": {
+      "attempt": "20261213-pretraining-pt25-combine-f1r-a01",
+      "commit": "c9dd6746add8c38402555eef898dc7e8f244b23f",
+      "score": 0.5098175039246468,
+      "checkpoint": "meta_000445.json",
+      "ancestor_uids": [
+        "3e4a01e5dd2640ac8b533587649963ad",
+        "3316b86325334e25832cd0be05ef80f6"
+      ],
+      "rl_tokens": 20042934.0
+    }
+  }
+}
