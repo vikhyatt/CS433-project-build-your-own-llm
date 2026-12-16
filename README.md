@@ -1,3 +1,5 @@
+**Graders: start with [SUBMISSION.md](SUBMISSION.md)** (model link, how to evaluate and reproduce).
+
 # CS-433 Project 2, Option A: Compute-Limited LLM Training for Math & Code
 
 **Team experiment workflow:** read [AGENTS.md](AGENTS.md) and the
