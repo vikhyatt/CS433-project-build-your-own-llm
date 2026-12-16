@@ -279,7 +279,7 @@ The focused model and its SFT repeat share pretrained weights. Their calculator-
 
 Calculator SFT resets the optimizer and uses batch 64, context 1024, initial LR fraction 0.3, 10\% warmup and 50\% warmdown over a 120-update schedule, of which we take step 60; a separate 60-update schedule would change the learning rates. Its sampling weights (not compute shares) are selected GSM8K:12, full GSM8K:1, MBPP:4 and TinyGSM:0.04. General SFT uses different weights, so that comparison is not a data-only test. Native RL samples the fixed GSM8K training problems after the standard exclusions, with a binary reward on the final number. Its policy-gradient estimator~\cite{shao2024deepseekmath} subtracts the within-problem mean reward and masks prompt and calculator-output tokens. We keep its problems, rewards, sampling, optimizer and learning rate, with 20M sampled math tokens (prompts and answers) and no code tokens.
 
-\paragraph{Randomness} The native setup seeds PyTorch with 42 and uses explicit local random generators, without enforcing deterministic CUDA algorithms. The focused model, its SFT repeat and the full rebuilds are repeat executions, not a designed sweep over seeds, so their spread is not a confidence interval over training randomness. 
+\paragraph{Randomness} The native setup seeds PyTorch with 42 and uses explicit local random generators, without enforcing deterministic CUDA algorithms. The focused model, its SFT repeat and the full rebuilds are repeat executions, not a designed sweep over seeds, so their spread is not a confidence interval over training randomness.
 
 \clearpage
 \section{Loss diagnostics}
