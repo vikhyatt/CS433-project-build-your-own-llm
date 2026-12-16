@@ -1,7 +1,7 @@
 {
   "checked_on": "2026-12-16",
-  "pdf_sha256": "9095faaa5756467b96029a263c3fe80cf39c51c85fd550585eab9b43f057b0ca",
-  "total_pages": 14,
+  "pdf_sha256": "4dce7282c91370fa071fc18e960045966919e441ca89bb5385ffdb49f8080ce8",
+  "total_pages": 15,
   "main_pages": 4,
   "references_page": 5,
   "appendix_pages": [
@@ -13,14 +13,15 @@
     11,
     12,
     13,
-    14
+    14,
+    15
   ],
   "figures": 7,
   "complete_source_linked_endpoints": 107,
   "ethics_words": 275,
   "metric_checks": "All107 endpoints pass exact subset numerators, fixed decoding, task/family/macro aggregation, stage sums and budget fractions. No prior endpoint removed.",
   "source_checks": "All76 plotted/table evidence hashes match.20 new raw/scored files each contain638 unique problems and match committed archive indices. Exact dose/duration parent ledgers, shared PT and appropriate F1/F1r ancestry checked.",
-  "latex": "Zero warnings or overflow. Revised Figure2/page2 visually inspected; all other13 pages render byte-identically to the previously inspected PDF. Four main pages,14 total.",
+  "latex": "Zero warnings or overflow. All15 pages rendered and inspected; four main pages, references page5, detailed appendices6-15. Natural paragraph spacing and explicit main-section breaks retained.",
   "completed_jobs": {
     "matched_short": 5332329,
     "matched_general": 5332330,
@@ -46,7 +47,7 @@
     "f1_general_finish120_rl20M": 5343910
   },
   "new_ablation_status": "All six completed children and ten new full endpoints incorporated in main discussion, summary table, full results and figures. All11 paired bootstrap readouts shown. No candidate promotion; independent scientific review pending.",
-  "overleaf": "Labeled Figure2 published at66a75dd7fd88c50de39627625d8237a5a55e870b. All13 ZIP payloads match current compiled source; canonical build is warning-free. Live Overleaf synchronization unverified.",
+  "overleaf": "Revised15-page report awaits final clean-source export and report-mirror publication.",
   "protected_file_reference": "a5c7c4a7b1d650e1f2e990788f28ffd1d75088e0",
   "protected_file_check": "All listed protected files match the official upstream release a5c7c4a, which includes the official streaming update; the earlier first release706f357 predates that upstream update.",
   "later_refinement_selection_check": "Original PT26/PT28 recipe adoption mean threshold52.2; best observed two-parent mean51.73472658, below threshold. Individual max52.17222658 retained.",
@@ -54,9 +55,9 @@
     "python": "3.11.4",
     "numpy": "1.26.4",
     "matplotlib": "3.10.8",
-    "result": "All five vector PDFs reproduced byte for byte from committed evidence. Locked dev environment is separately documented; renderer upgrades can change layout."
+    "result": "Historical replay reproduced the original five vector PDFs byte for byte. Current public-label figures were regenerated in the same recorded environment; data and result sources unchanged."
   },
-  "report_revision": "New broader title, expanded interpretation, whole-stage versus selection comparisons distinguished, matched loss probes and illustrative failures.",
+  "report_revision": "Unified first-person narrative; simpler explanations organized around coverage, task failures and calculator SFT. Run1/Run2 explicitly defined. Full training repeat replaces Fresh full rebuild. Exact settings and source IDs moved to the appendix.",
   "failed_attempts": "Four a01 jobs failed before their first stage: raw content hashes used instead of recorder tree hashes. All failure records retained; no quality result.",
   "input_gate_tests": "15 recorder tests passed, including regression cases for raw versus tree-hash descriptors.",
   "qualitative_case_ids": [
@@ -76,5 +77,6 @@
   "new_ablation_raw_files_checked": 20,
   "pointwise_comparisons": 11,
   "abstract_revision": "Clarifies initial SFT,60 extra updates, unchanged20M math RL, direct-RL control, repeated both-SFT+RL execution and full rebuild; all scores unchanged.",
-  "figure2_label": "Aggregate label:95% budget trials (5 configurations), linked to the gray cluster by a leader line. Data unchanged."
+  "figure2_label": "Aggregate label:95% budget trials (5 configurations), linked to the gray cluster by a leader line. Data unchanged.",
+  "readability_checks": "No F1/F1r, team/colleague, realization, lineage or parent terminology in main text. Public plot/table labels match defined stages.11 Table1 count/score rows,11 interval rows and107 CSV records preserved exactly;13 citations resolve; ethics275 words; AI-use disclosure retained."
 }

@@ -85,3 +85,12 @@ raw/scored outputs; do not run inference again to substitute them. The resulting
 The two pre-RL selection effects have positive checkpoint-conditional intervals;
 both 20M post-RL selection intervals include zero. The 10M-versus 20M dose contrast
 also includes zero. No submission candidate was promoted.
+
+The readability revision uses one first-person narrative and public labels. Runs1
+and2 are explicitly defined as two initial SFT executions from shared pretrained
+weights. The submitted model and Full training repeat have separate measured
+rows. Internal checkpoint names remain only in the appendix mapping and source
+records. Main text explains the reasoning behind the comparisons; detailed
+mixture weights, learning rates, source matching and secondary intervals are in
+the appendix. The main paper remains four pages; the full document is15 pages.
+All107 result records and all numeric table/interval cells are unchanged.
