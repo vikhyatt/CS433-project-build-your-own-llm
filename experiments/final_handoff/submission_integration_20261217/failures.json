@@ -1,0 +1,25 @@
+{
+  "attempts": [
+    {
+      "id": "20261217-vagrawal-submission-smoke-a01",
+      "job": 5357734,
+      "state": "FAILED",
+      "elapsed": "00:00:30",
+      "stage": "before recorder initialization",
+      "error": "OSError ENOSPC creating scratch attempt directory",
+      "policy_updates": 0
+    },
+    {
+      "id": "20261217-vagrawal-submission-runner-a01",
+      "job": 5357735,
+      "state": "FAILED",
+      "elapsed": "00:00:32",
+      "stage": "before recorder initialization",
+      "error": "OSError ENOSPC creating scratch logs directory",
+      "policy_updates": 0
+    }
+  ],
+  "diagnosis": "Compute-node scratch writes failed while filesystem bytes and inodes remained available. Frontend probes later succeeded; quota inspection denied. Exact backend/fileset cause unconfirmed. New attempts use a fresh personal scratch root and real destination write admission; no old data, ACL or checkpoints changed.",
+  "additional_preflight_fix": "Root package ignore pattern excluded configs/submission; anchored it at repository root and added a tracked-config regression check. Failure occurred before this missing input was reached.",
+  "original_logs": "/home/vagrawal/cs433-llm/slurm/llm-sub-{smoke,runner}-535773{4,5}.{out,err}"
+}

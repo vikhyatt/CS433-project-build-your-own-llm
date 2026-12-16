@@ -3,7 +3,8 @@ __pycache__/
 *.pyc
 wandb/
 results/
-submission*/
+# Generated model packages at the repository root only.
+/submission*/
 .env
 .DS_Store
 .pytest_cache/

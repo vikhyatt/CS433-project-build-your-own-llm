@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "date": "2026-12-10",
+  "owner": "achkrou",
+  "track": "integration: native (fixed) RL from an SFT768 checkpoint on amoussi's PT10-F1 base",
+  "hypothesis": "RL from an SFT checkpoint on PT10-F1 increases calculator use and accuracy on math, and execution-based accuracy on code, raising the final score above that checkpoint's own score.",
+  "parent": "20261210-pretraining-pt15-f1-a01",
+  "parent_step": 768,
+  "parent_choice": "Preregistered: amoussi's first SFT run with the exact control recipe on PT10-F1 (PT15-F1 -a01, 36.26%), not the replicate PT15-F1r (36.62%). No selection on validation.",
+  "parent_sha256": "44f5f036ab3bf11484fe745282324b53631008769646ce1c7e86b1ff1ca3ea05",
+  "parent_meta_sha256": "7048dc7704eb8b23fe74d13cfad1178aa1547cfd9e91859956e031f0bfbd776c",
+  "parent_origin": "/scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt15-f1-a01 (read-only; copied to /scratch/achkrou/cs433-llm/imports/20261210-pretraining-pt15-f1-a01)",
+  "parent_lineage": {
+    "stages": [
+      "base_train",
+      "sft"
+    ],
+    "base_uid": "3e4a01e5dd2640ac8b533587649963ad",
+    "base_model_tag": "20261209-pretraining-pt10-f1-a01",
+    "base_step": 5176,
+    "base_init_from": null,
+    "sft_parent": "base:20261209-pretraining-pt10-f1-a01:5176",
+    "sft_mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1",
+    "sft_step": 768,
+    "train_flops": 2.4116069620021985e+18,
+    "sft_data": {
+      "gsm8k_full": "4c3b4ec36023113555c862109f80c7e4e7dc9ee8f42d6828ecbfe9d9a128e7f7",
+      "mbpp_full": "4babcd09c4df9607b7f415c08bc08310cb47fe8a2f97815b0b553ba5f28f5d25",
+      "tinygsm_full": "3fadca75e4abdb70c49313a40390ee95c67e384f1d815eae7cd1910e932b1711",
+      "metamathqa_full": "bfe4304281d23f67b8b4cc98de471de944141767641584cffcebfa4cb47df6b6",
+      "magicoder_full": "41a05bfec644648c2c659a3b3457591f6f95a4fc7688621fd078e02889a723bc",
+      "smoltalk_full": "ed33288a6cb6968d88763fadb919e94e43e6d9b76f420f84ade811ce5ae72b53"
+    }
+  },
+  "rl_data_fingerprints": {
+    "gsm8k": "e03f6abf66c5ba950e6c2640156436f1f55d9b1f4acce45d08c777a286b96760",
+    "tinygsm": "063b14ebd41271d7864b6ee92792b0f76bc4bb74729040fb49559e7cb0309eac",
+    "mbpp": "8261ef1acc2f7790fd286425fe61614cc118791fea6c8a88fb424415e6da0f82"
+  },
+  "rl_data_origin": "20261205-vagrawal-rlreadiness-01-diagnostic-a01 (built by the unchanged scripts.prepare_data --rl); same fingerprints as the ledgers of vagrawal's four native RL runs",
+  "fixed_file_reference": {
+    "record": "experiments/records/20261205-vagrawal-native-rl-01-smoke-a01",
+    "files": [
+      "scripts/chat_rl.py",
+      "nanochat/rl.py",
+      "nanochat/rl_exclude.json",
+      "nanochat/engine.py",
+      "nanochat/execution.py"
+    ],
+    "meaning": "These fixed files must be byte-identical to the executed native-RL smoke; the provided end-to-end smoke is not re-run because no pipeline, model or training code changes in this study."
+  },
+  "parent_plan": {
+    "models": {
+      "policy": {
+        "depth": 12,
+        "aspect_ratio": 64,
+        "head_dim": 128,
+        "max_seq_len": 1024,
+        "window_pattern": "L",
+        "vocab_size": 32768
+      }
+    },
+    "train": [
+      {
+        "model": "policy",
+        "stage": "pretraining",
+        "steps": 5176,
+        "batch_size": 512
+      },
+      {
+        "model": "policy",
+        "stage": "sft",
+        "steps": 768,
+        "batch_size": 512
+      }
+    ],
+    "data": []
+  },
+  "arms": {
+    "h10x10": {
+      "math_tokens": 10000000,
+      "code_tokens": 10000000,
+      "role": "Run 1 (preregistered)"
+    },
+    "h15x15": {
+      "math_tokens": 15000000,
+      "code_tokens": 15000000,
+      "role": "Run 2 if Run 1 improves (adapted scale-up; see study plan)"
+    },
+    "m20": {
+      "math_tokens": 20000000,
+      "code_tokens": 0,
+      "role": "Run 2 if flat with no tool calls, or if only math improves (adapted from 4e7)"
+    },
+    "c20": {
+      "math_tokens": 0,
+      "code_tokens": 20000000,
+      "role": "Run 2 if only code improves"
+    },
+    "m30": {
+      "math_tokens": 30000000,
+      "code_tokens": 0,
+      "role": "Run 4 (optional dose test after m20 replicated; rationale in study plan)"
+    }
+  },
+  "selection_rule": "Final checkpoint after the token budgets are exhausted; all 638 official validation problems, one GPU, batch 256, default greedy solver, saved outputs. Intermediate saves are for recovery only; no validation-selected checkpoint.",
+  "fixed": "Native problem pool/exclusions, rewards, sampling, optimizer, LR schedule and train/eval code unchanged (README 5.5). No data creation or rewriting.",
+  "study_plan": "experiments/studies/rl_pt10f1_20261210.md",
+  "scientific_review": "awaiting independent scientific review"
+}

@@ -112,7 +112,17 @@ def preflight(home_root, run_root, reserve_gib=50, policy="home"):
     free = shutil.disk_usage(run_root).free
     if free < 100 * GIB:
         raise RuntimeError(f"Scratch filesystem has only {free/GIB:.2f} GiB free")
-    print(f"Scratch shared filesystem free: {free/GIB:.1f} GiB", flush=True)
+    # Free filesystem bytes do not prove that a directory/fileset can allocate
+    # new files. Probe each writable destination before launching the recorder.
+    for name in ("attempts", "archives", "tmp", "cache"):
+        directory = run_root / name
+        directory.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix="admission-probe-", dir=directory) as temporary:
+            with (Path(temporary) / "allocation").open("wb") as stream:
+                stream.write(b"\0" * 4096)
+                stream.flush()
+                os.fsync(stream.fileno())
+    print(f"Scratch shared filesystem free: {free/GIB:.1f} GiB; destination writes passed", flush=True)
 
 
 def _closed_torch_file(path):

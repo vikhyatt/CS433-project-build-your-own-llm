@@ -38,6 +38,16 @@ class StorageTests(unittest.TestCase):
         (run / "base/data/doc.txt").write_text("immutable processed training document")
         return run
 
+    def test_scratch_preflight_checks_destination_writes_even_with_free_bytes(self):
+        run_root = self.root / "write-probe"
+        with patch("scripts.kuma_storage.shutil.disk_usage",
+                   return_value=shutil._ntuple_diskusage(1000*GIB, 0, 1000*GIB)), \
+             patch("scripts.kuma_storage.require_scratch_metadata_space"), \
+             patch("scripts.kuma_storage.tempfile.TemporaryDirectory",
+                   side_effect=OSError(errno.ENOSPC, "No space left on device")):
+            with self.assertRaises(OSError):
+                storage.preflight(self.root / "home", run_root, policy="scratch")
+
     def test_quota_units_and_pending_allocations(self):
         report = "\n".join([
             "mmlsquota:user:HEADER:version:reserved:reserved:filesystemName:quotaType:id:name:blockUsage:blockQuota:blockLimit:blockInDoubt:blockGrace:",

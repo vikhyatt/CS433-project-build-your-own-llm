@@ -5,12 +5,18 @@ import json
 from pathlib import Path
 import tarfile
 import tempfile
+import subprocess
 import unittest
 
 from scripts.verify_submission import check_archive, check_sources, digest
 
 
 class SubmissionVerificationTests(unittest.TestCase):
+    def test_verification_card_is_in_the_git_export(self):
+        from scripts.verify_submission import CARD, ROOT
+        subprocess.run(['git', 'ls-files', '--error-unmatch', str(CARD.relative_to(ROOT))],
+                       cwd=ROOT, stdout=subprocess.DEVNULL, check=True)
+
     def test_current_submission_source_identity(self):
         self.assertGreater(check_sources()['protected_files'], 20)
 
