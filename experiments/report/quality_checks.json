@@ -1,7 +1,7 @@
 {
   "checked_on": "2026-12-16",
-  "pdf_sha256": "4dce7282c91370fa071fc18e960045966919e441ca89bb5385ffdb49f8080ce8",
-  "total_pages": 15,
+  "pdf_sha256": "4b3d1ea690b83c7eeb61e8724793ce0f866fd0f0d15d6b753ecd9ee5d0a0aeb3",
+  "total_pages": 18,
   "main_pages": 4,
   "references_page": 5,
   "appendix_pages": [
@@ -14,20 +14,23 @@
     12,
     13,
     14,
-    15
+    15,
+    16,
+    17,
+    18
   ],
-  "figures": 7,
-  "complete_source_linked_endpoints": 107,
-  "ethics_words": 275,
-  "metric_checks": "All107 endpoints pass exact subset numerators, fixed decoding, task/family/macro aggregation, stage sums and budget fractions. No prior endpoint removed.",
-  "source_checks": "All76 plotted/table evidence hashes match.20 new raw/scored files each contain638 unique problems and match committed archive indices. Exact dose/duration parent ledgers, shared PT and appropriate F1/F1r ancestry checked.",
-  "latex": "Zero warnings or overflow. All15 pages rendered and inspected; four main pages, references page5, detailed appendices6-15. Natural paragraph spacing and explicit main-section breaks retained.",
+  "figures": 8,
+  "complete_source_linked_endpoints": 139,
+  "ethics_words": 207,
+  "metric_checks": "All139 source-linked endpoints pass fixed decoding, task/family/macro aggregation and ledger sums. All107 prior CSV rows preserved byte-equivalent at field level.15 direct count/score table rows independently recomputed.",
+  "source_checks": "78 source hashes match;45 newly reconciled full metrics pass aggregation/settings/budget checks;13 saved output/trace files checked, including original PT25 artifact hashes. Exact submitted weight/meta/tokenizer identity recorded in submission_v1_audit_20261216.json.",
+  "latex": "Zero warnings and no overflow. Four main pages, references page5, appendices6-18. All18 pages rendered and visually reviewed; appendix figures/tables kept with their source text.",
   "completed_jobs": {
     "matched_short": 5332329,
     "matched_general": 5332330,
     "packaged_official_evaluation": 5332939
   },
-  "packaged_score_percent": 51.40194924123496,
+  "packaged_score_percent": 49.766810570382006,
   "scientific_review": "awaiting independent teammate review",
   "limits": [
     "One-GPU from-scratch reproduction is complete; written NPROC requirement awaits course clarification.",
@@ -35,7 +38,7 @@
     "Team must check authorship, institutional emails, mentor fields, citations and AI-use statement before portal submission.",
     "Intervals condition on fixed checkpoints and validation questions; they omit training variance and adaptive selection bias."
   ],
-  "references": 13,
+  "references": 17,
   "model_count_verification": "Exact meta-device module instantiation checked 110100936 matmul parameters, 286261730 total parameters, and 773851824 FLOPs per position; source hash in model_accounting.json. No training/inference.",
   "new_ablation_jobs": {
     "smoke": 5343904,
@@ -47,7 +50,7 @@
     "f1_general_finish120_rl20M": 5343910
   },
   "new_ablation_status": "All six completed children and ten new full endpoints incorporated in main discussion, summary table, full results and figures. All11 paired bootstrap readouts shown. No candidate promotion; independent scientific review pending.",
-  "overleaf": "Published clean source 9baf1cde18efc74ddea61bab36759a8ca0a80ab9 to report mirror a79bc47647a3952fddb6714fb7ed4e12404f83d3.13-input standalone ZIP compiles warning-free and matches all15 pages of canonical text. Live Overleaf pull/compile unverified.",
+  "overleaf": "Audited18-page report awaits clean-source export and mirror publication.",
   "protected_file_reference": "a5c7c4a7b1d650e1f2e990788f28ffd1d75088e0",
   "protected_file_check": "All listed protected files match the official upstream release a5c7c4a, which includes the official streaming update; the earlier first release706f357 predates that upstream update.",
   "later_refinement_selection_check": "Original PT26/PT28 recipe adoption mean threshold52.2; best observed two-parent mean51.73472658, below threshold. Individual max52.17222658 retained.",
@@ -57,7 +60,7 @@
     "matplotlib": "3.10.8",
     "result": "Historical replay reproduced the original five vector PDFs byte for byte. Current public-label figures were regenerated in the same recorded environment; data and result sources unchanged."
   },
-  "report_revision": "Unified first-person narrative; simpler explanations organized around coverage, task failures and calculator SFT. Run1/Run2 explicitly defined. Full training repeat replaces Fresh full rebuild. Exact settings and source IDs moved to the appendix.",
+  "report_revision": "49.77% submitted rebuild with exact441 ledger; colleague analysis preserved and audited; non-submitted averages placed in appendix; submitted point labeled on allocation plot.",
   "failed_attempts": "Four a01 jobs failed before their first stage: raw content hashes used instead of recorder tree hashes. All failure records retained; no quality result.",
   "input_gate_tests": "15 recorder tests passed, including regression cases for raw versus tree-hash descriptors.",
   "qualitative_case_ids": [
@@ -76,7 +79,20 @@
   "new_ablation_analysis": "experiments/final_handoff/ablation_analysis_20261216.json",
   "new_ablation_raw_files_checked": 20,
   "pointwise_comparisons": 11,
-  "abstract_revision": "Clarifies initial SFT,60 extra updates, unchanged20M math RL, direct-RL control, repeated both-SFT+RL execution and full rebuild; all scores unchanged.",
+  "abstract_revision": "Leads with actual submitted49.77% and81.19%B; explains exploratory51.40/50.98% as recipe-development runs, with direct-RL controls.",
   "figure2_label": "Aggregate label:95% budget trials (5 configurations), linked to the gray cluster by a leader line. Data unchanged.",
-  "readability_checks": "No F1/F1r, team/colleague, realization, lineage or parent terminology in main text. Public plot/table labels match defined stages.11 Table1 count/score rows,11 interval rows and107 CSV records preserved exactly;13 citations resolve; ethics275 words; AI-use disclosure retained."
+  "readability_checks": "Pulled and preserved colleague Overleaf edit f140cc1. Submitted49.77% distinguished from exploratory51.40/50.98%. Corrected observed-noise, call-necessity, whitespace, SFT-horizon and averaging-prefix interpretations. Four missing references restored; ethics207 words and AI-use statement retained.",
+  "historical_packaged_score_percent": 51.40194924123496,
+  "submission_selection": "User selected full rebuild RL441 on16 December to match the hosted submission/v1 archive. Table1, abstract, compute ledger and Figure2 identify that model; exploratory scores remain unchanged.",
+  "new_report_evidence": "experiments/report/submission_audit_20261216.json",
+  "diagnostic_evidence_gap": "Searched53 remote branch tips and named-path history: forced-call/PT17 scripts and raw outputs not found. Original figures retained as explicitly unverified historical notes; causal statements narrowed. No fresh GPU diagnostic was run.",
+  "submission_audit_counts": {
+    "official_metrics": 45,
+    "source_linked_endpoints": 139,
+    "saved_raw_and_scored_files": 13,
+    "new_source_inputs": 105,
+    "references": 17,
+    "prior_endpoints_preserved": 107,
+    "direct_table_score_rows": 15
+  }
 }

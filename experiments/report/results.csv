@@ -106,3 +106,35 @@ run,source,score_percent,budget_percent,A,G,P,M
 20261215-vagrawal-finish120-general-a01/short_rl,experiments/records/20261215-vagrawal-finish120-general-a01/metrics/short_rl.json,48.34661172161172,81.28767416396609,152,56,141,8
 20261215-vagrawal-finish120-short-a01/finish120,experiments/records/20261215-vagrawal-finish120-short-a01/metrics/finish120.json,41.009353741496604,80.58975934595726,115,43,126,13
 20261215-vagrawal-finish120-short-a01/short_rl,experiments/records/20261215-vagrawal-finish120-short-a01/metrics/short_rl.json,49.32051282051282,81.29369741404719,158,56,134,12
+Submitted full rebuild (RL441),experiments/records/20261214-vagrawal-submission-smoke-a02/metrics/rebuild_package.json,49.766810570382,81.19029106326475,146,67,139,10
+20261202-pretraining-pt01-a02,experiments/report/colleague_evidence_20261216.json,9.450680272108844,99.99305699386983,9,10,53,0
+20261202-pretraining-pt06a-a01,experiments/report/colleague_evidence_20261216.json,9.620748299319727,69.98119941773722,3,11,59,0
+20261202-pretraining-pt06b-a01,experiments/report/colleague_evidence_20261216.json,6.90561224489796,49.98657101266944,4,9,39,0
+20261209-pretraining-pt08-r0-a01,experiments/report/colleague_evidence_20261216.json,34.359759288330714,80.38689873340662,37,53,135,14
+20261209-pretraining-pt08-r1-a01,experiments/report/colleague_evidence_20261216.json,31.124149659863942,80.43395015214367,31,40,135,13
+20261209-pretraining-pt08-r2-a01,experiments/report/colleague_evidence_20261216.json,30.77531397174254,80.38689873340662,20,45,143,10
+20261209-pretraining-pt08-r3-a01,experiments/report/colleague_evidence_20261216.json,33.41346153846154,80.43395015214367,31,42,144,16
+20261209-pretraining-pt09-s1-a02,experiments/report/colleague_evidence_20261216.json,30.190999476713763,80.38689873340662,40,47,120,8
+20261209-pretraining-pt09-s2-a01,experiments/report/colleague_evidence_20261216.json,31.254971219256934,80.38689873340662,29,44,137,11
+20261209-pretraining-pt09-s3-a01,experiments/report/colleague_evidence_20261216.json,32.475863422291994,80.38689873340662,43,45,138,8
+20261209-pretraining-pt09-s4-a01,experiments/report/colleague_evidence_20261216.json,31.565999476713763,80.38689873340662,30,47,141,8
+20261209-pretraining-pt12-c-a01,experiments/report/colleague_evidence_20261216.json,33.38729722658294,97.94181523518259,36,58,139,6
+20261209-pretraining-pt12-w16-a01,experiments/report/colleague_evidence_20261216.json,34.807430664573516,97.94181523518259,32,64,144,7
+20261209-pretraining-pt12-w4-a01,experiments/report/colleague_evidence_20261216.json,31.996271585557302,97.94181523518259,37,51,132,8
+20261210-pretraining-pt13-a-a01,experiments/report/colleague_evidence_20261216.json,24.181972789115648,80.38689873340662,17,8,137,13
+20261210-pretraining-pt13-a2-a01,experiments/report/colleague_evidence_20261216.json,24.328819989534274,80.38689873340662,16,19,133,9
+20261210-pretraining-pt13-b-a01,experiments/report/colleague_evidence_20261216.json,24.85354526425955,80.38689873340662,14,19,137,10
+20261210-pretraining-pt13-b2-a01,experiments/report/colleague_evidence_20261216.json,24.197998430141286,80.38689873340662,14,15,135,11
+20261210-pretraining-pt18-pack-a01,experiments/report/colleague_evidence_20261216.json,33.074895342752484,80.38689873340662,25,55,134,14
+Exploratory weight average: pt27-soup-01/all5-f1,experiments/report/colleague_evidence_20261216.json,54.82064364207222,84.40230153592093,167,66,151,14
+Exploratory weight average: pt27-soup-01/all5-f1r,experiments/report/colleague_evidence_20261216.json,53.09674254317112,84.4013114861522,159,66,154,10
+Exploratory weight average: pt27-soup-01/mix3-f1,experiments/report/colleague_evidence_20261216.json,55.101125065410784,82.79470319601127,173,65,153,12
+Exploratory weight average: pt27-soup-01/mix3-f1r,experiments/report/colleague_evidence_20261216.json,53.46016483516484,82.7958475537988,154,63,155,15
+Exploratory weight average: pt27-soup-01/mix6,experiments/report/colleague_evidence_20261216.json,54.361329147043435,95.59011537899703,159,68,157,12
+Exploratory weight average: pt29-soup-01/mix3-r2,experiments/report/colleague_evidence_20261216.json,52.50091575091575,82.79302800386277,142,70,152,14
+Exploratory weight average: pt29-soup-01/traj-f1,experiments/report/colleague_evidence_20261216.json,55.75667189952904,86.1596042615272,174,69,154,11
+Exploratory weight average: pt29-soup-01/traj-f1r,experiments/report/colleague_evidence_20261216.json,53.54591836734694,86.13511081631816,154,66,156,13
+Exploratory weight average: pt29-soup-01/traj-r2,experiments/report/colleague_evidence_20261216.json,52.90646258503401,86.14592369571751,144,74,150,13
+Exploratory weight average: pt29-soup-01/wise25-f1,experiments/report/colleague_evidence_20261216.json,54.88160648874935,82.79470319601127,173,64,157,10
+Exploratory weight average: pt29-soup-01/wise25-f1r,experiments/report/colleague_evidence_20261216.json,51.580716902145475,82.7958475537988,147,59,159,12
+Exploratory weight average: pt29-soup-01/wise25-r2,experiments/report/colleague_evidence_20261216.json,52.76111983254841,82.79302800386277,139,73,153,14

@@ -1,0 +1,649 @@
+{
+  "official_metrics_checked": {
+    "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r0-a01/metrics/final.json": {
+      "score_percent": 34.359759288330714,
+      "counts": [
+        37,
+        53,
+        135,
+        14
+      ],
+      "budget_percent": 80.38689873340662,
+      "source_sha256": "39619618f63b8b398f2e04bc9f721b770f82347558d7f527f6418e0c21d56e63"
+    },
+    "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt09-s3-a01/metrics/final.json": {
+      "score_percent": 32.475863422291994,
+      "counts": [
+        43,
+        45,
+        138,
+        8
+      ],
+      "budget_percent": 80.38689873340662,
+      "source_sha256": "7db29ac21efb04f0d3f08fbbfe8104a387cbda79eaf835801e03fc25c0735109"
+    },
+    "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt09-s4-a01/metrics/final.json": {
+      "score_percent": 31.565999476713763,
+      "counts": [
+        30,
+        47,
+        141,
+        8
+      ],
+      "budget_percent": 80.38689873340662,
+      "source_sha256": "9d54c9c816e69ebe327c1f95a345ec381d6987b84d90e06150285f0bc423b404"
+    },
+    "/scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt18-pack-a01/metrics/final.json": {
+      "score_percent": 33.074895342752484,
+      "counts": [
+        25,
+        55,
+        134,
+        14
+      ],
+      "budget_percent": 80.38689873340662,
+      "source_sha256": "ec285ce21b8a28358ae91f552a6231d74e2cd18d90e3a6f8e151f34d1e51f49c"
+    },
+    "/scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1-a01/metrics/both_fin.json": {
+      "score_percent": 43.49757980115123,
+      "counts": [
+        150,
+        46,
+        131,
+        2
+      ],
+      "budget_percent": 80.48832903968194,
+      "source_sha256": "cc45f2bcfbdbc5cefe43ff09bb1620d73d797ec587a769707f6f689c0a3f9458"
+    },
+    "/scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1-a01/metrics/both_rl.json": {
+      "score_percent": 48.19688644688645,
+      "counts": [
+        158,
+        56,
+        136,
+        7
+      ],
+      "budget_percent": 81.19061607427744,
+      "source_sha256": "769814bde7531f8195c2abb30602c05320d514198023d98d810c88ff9bbc587b"
+    },
+    "/scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1-a01/metrics/short_fin.json": {
+      "score_percent": 43.73161957090528,
+      "counts": [
+        146,
+        44,
+        133,
+        5
+      ],
+      "budget_percent": 80.48832903968194,
+      "source_sha256": "58386114ed9fe9fe5c03b46de7a507b3b2d1b413874139142abbc0cb169cfd94"
+    },
+    "/scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1-a01/metrics/short_rl.json": {
+      "score_percent": 51.40194924123496,
+      "counts": [
+        167,
+        65,
+        136,
+        9
+      ],
+      "budget_percent": 81.18922989151939,
+      "source_sha256": "8f3a7ef89d3c43f9e252b3228f3ead821a78069189ba265971bb524b346ea1cd"
+    },
+    "/scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1-a01/metrics/w8_fin.json": {
+      "score_percent": 46.04572213500785,
+      "counts": [
+        134,
+        51,
+        143,
+        10
+      ],
+      "budget_percent": 80.48832903968194,
+      "source_sha256": "0e68231a2247018efb5a330f8aa9e667d019fc6c2a8874922edac6961c3aba92"
+    },
+    "/scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1-a01/metrics/w8_rl.json": {
+      "score_percent": 48.23188121402407,
+      "counts": [
+        134,
+        64,
+        145,
+        9
+      ],
+      "budget_percent": 81.19077973244546,
+      "source_sha256": "9b91fb065af9bc1316a9ba3392fbae57abf4514cbc0792b771d151334a43c9b4"
+    },
+    "/scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1r-a01/metrics/both_fin.json": {
+      "score_percent": 46.2855180533752,
+      "counts": [
+        141,
+        48,
+        142,
+        10
+      ],
+      "budget_percent": 80.48832903968194,
+      "source_sha256": "336e9e91a644185d85af0fcdf1ea2323ecf072de4c7888ca0c3d0c2b58d23cbb"
+    },
+    "/scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1r-a01/metrics/both_rl.json": {
+      "score_percent": 50.73175039246467,
+      "counts": [
+        167,
+        54,
+        150,
+        7
+      ],
+      "budget_percent": 81.18992503644225,
+      "source_sha256": "7e092aea32bc7721037a16237b6d47ca1e3fd5a6a13e1fd9d50ab940ede31842"
+    },
+    "/scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1r-a01/metrics/short_fin.json": {
+      "score_percent": 46.69106488749346,
+      "counts": [
+        139,
+        52,
+        144,
+        9
+      ],
+      "budget_percent": 80.48832903968194,
+      "source_sha256": "6620cb6f51c4d1b74c637339428c87793e8f2be655dba90d0b895deb8604e712"
+    },
+    "/scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1r-a01/metrics/short_rl.json": {
+      "score_percent": 50.981750392464676,
+      "counts": [
+        167,
+        54,
+        152,
+        7
+      ],
+      "budget_percent": 81.18996104074795,
+      "source_sha256": "86412790f9775b82aa8dc146fb6397842daa37bd1ade6db74d401eb5d64113de"
+    },
+    "/scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1r-a01/metrics/w8_fin.json": {
+      "score_percent": 45.79578754578755,
+      "counts": [
+        127,
+        56,
+        139,
+        11
+      ],
+      "budget_percent": 80.48832903968194,
+      "source_sha256": "0fcb5f1e24cbd05725f8c20a2b067bc2195a447f614155abe92e514072d5ad5d"
+    },
+    "/scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1r-a01/metrics/w8_rl.json": {
+      "score_percent": 50.14612768184197,
+      "counts": [
+        147,
+        61,
+        147,
+        11
+      ],
+      "budget_percent": 81.1893363627244,
+      "source_sha256": "44d9d9cb76cb7035b71aa195c6b2135eea0e39a45aba7fed780633917e986f3f"
+    },
+    "/scratch/amoussi/cs433-llm/diag/pt27-soup-01/all5-f1-eval.json": {
+      "score_percent": 54.82064364207222,
+      "counts": [
+        167,
+        66,
+        151,
+        14
+      ],
+      "budget_percent": 84.40230153592093,
+      "source_sha256": "b8cca051d362ddefdfa0dded0344e289c6b76fae7c39a64cc2a734e9d44a62dd"
+    },
+    "/scratch/amoussi/cs433-llm/diag/pt27-soup-01/all5-f1r-eval.json": {
+      "score_percent": 53.09674254317112,
+      "counts": [
+        159,
+        66,
+        154,
+        10
+      ],
+      "budget_percent": 84.4013114861522,
+      "source_sha256": "9727826337b8c46476d79cfa78030e912df7636deef048ab5ffb7f0db68779f6"
+    },
+    "/scratch/amoussi/cs433-llm/diag/pt27-soup-01/mix3-f1-eval.json": {
+      "score_percent": 55.101125065410784,
+      "counts": [
+        173,
+        65,
+        153,
+        12
+      ],
+      "budget_percent": 82.79470319601127,
+      "source_sha256": "b2db40d075e1e018e65493700d9708b07d326d539d772914858dfe71704612bb"
+    },
+    "/scratch/amoussi/cs433-llm/diag/pt27-soup-01/mix3-f1r-eval.json": {
+      "score_percent": 53.46016483516484,
+      "counts": [
+        154,
+        63,
+        155,
+        15
+      ],
+      "budget_percent": 82.7958475537988,
+      "source_sha256": "13c966be9587163bcc5c83fb3c842445e132671974b04a1cb0fa2317799af544"
+    },
+    "/scratch/amoussi/cs433-llm/diag/pt27-soup-01/mix6-eval.json": {
+      "score_percent": 54.361329147043435,
+      "counts": [
+        159,
+        68,
+        157,
+        12
+      ],
+      "budget_percent": 95.59011537899703,
+      "source_sha256": "8ce3c1a891b0979c6be1cb40a8009457dbf9f1d93ee78c68536fe5eb28e7f4d6"
+    },
+    "/scratch/amoussi/cs433-llm/diag/pt29-soup-01/mix3-f1-eval.json": {
+      "score_percent": 55.101125065410784,
+      "counts": [
+        173,
+        65,
+        153,
+        12
+      ],
+      "budget_percent": 82.79470319601127,
+      "source_sha256": "673b40a80de6562ea2049a79712cd84326e2361ef184a747cf396c5136648b2e"
+    },
+    "/scratch/amoussi/cs433-llm/diag/pt29-soup-01/mix3-f1r-eval.json": {
+      "score_percent": 53.46016483516484,
+      "counts": [
+        154,
+        63,
+        155,
+        15
+      ],
+      "budget_percent": 82.7958475537988,
+      "source_sha256": "6375ebb1461e4db2fe15c22a3a2f8b26218302136cefd339a5757c31800d37f9"
+    },
+    "/scratch/amoussi/cs433-llm/diag/pt29-soup-01/mix3-r2-eval.json": {
+      "score_percent": 52.50091575091575,
+      "counts": [
+        142,
+        70,
+        152,
+        14
+      ],
+      "budget_percent": 82.79302800386277,
+      "source_sha256": "33827c9bac34e1e52a63eb8ad118322e3ef0dffab75d2d0b2a5b16be61a3ee0a"
+    },
+    "/scratch/amoussi/cs433-llm/diag/pt29-soup-01/traj-f1-eval.json": {
+      "score_percent": 55.75667189952904,
+      "counts": [
+        174,
+        69,
+        154,
+        11
+      ],
+      "budget_percent": 86.1596042615272,
+      "source_sha256": "841b5a6200285cc810177b1f8e13f299ac43b64c84622aea3dec2090464116d8"
+    },
+    "/scratch/amoussi/cs433-llm/diag/pt29-soup-01/traj-f1r-eval.json": {
+      "score_percent": 53.54591836734694,
+      "counts": [
+        154,
+        66,
+        156,
+        13
+      ],
+      "budget_percent": 86.13511081631816,
+      "source_sha256": "06290df091a8535f77feb3ba678e03f340626b2c9443371c740f4c43aa7122ed"
+    },
+    "/scratch/amoussi/cs433-llm/diag/pt29-soup-01/traj-r2-eval.json": {
+      "score_percent": 52.90646258503401,
+      "counts": [
+        144,
+        74,
+        150,
+        13
+      ],
+      "budget_percent": 86.14592369571751,
+      "source_sha256": "4d2d0689bfda5573d2861c7bc66fe24cf0dd42b81a4679146753b803e3d65574"
+    },
+    "/scratch/amoussi/cs433-llm/diag/pt29-soup-01/wise25-f1-eval.json": {
+      "score_percent": 54.88160648874935,
+      "counts": [
+        173,
+        64,
+        157,
+        10
+      ],
+      "budget_percent": 82.79470319601127,
+      "source_sha256": "fd09f91c136e3e64dd58f278689435c8f5afdb89090add8a1a4da6697353c2ab"
+    },
+    "/scratch/amoussi/cs433-llm/diag/pt29-soup-01/wise25-f1r-eval.json": {
+      "score_percent": 51.580716902145475,
+      "counts": [
+        147,
+        59,
+        159,
+        12
+      ],
+      "budget_percent": 82.7958475537988,
+      "source_sha256": "52911ede7b335abc4d89002737a8e1c8d570aed62f7503c6514c4d8ab845ba0b"
+    },
+    "/scratch/amoussi/cs433-llm/diag/pt29-soup-01/wise25-r2-eval.json": {
+      "score_percent": 52.76111983254841,
+      "counts": [
+        139,
+        73,
+        153,
+        14
+      ],
+      "budget_percent": 82.79302800386277,
+      "source_sha256": "b54fca28b717026a791deb7357abf41ac7cb38e8f7a80784f11e7ff3f406212d"
+    },
+    "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r1-a01/metrics/final.json": {
+      "score_percent": 31.124149659863942,
+      "counts": [
+        31,
+        40,
+        135,
+        13
+      ],
+      "budget_percent": 80.43395015214367,
+      "source_sha256": "9c96e9e84fbdbb0387173af00263fef5e09ae6bfdce31f0befebdb70efeb47b5"
+    },
+    "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r2-a01/metrics/final.json": {
+      "score_percent": 30.77531397174254,
+      "counts": [
+        20,
+        45,
+        143,
+        10
+      ],
+      "budget_percent": 80.38689873340662,
+      "source_sha256": "22c08f173598591e73eb90895d27a3915bfb10c4f35431744116e246c091e881"
+    },
+    "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt08-r3-a01/metrics/final.json": {
+      "score_percent": 33.41346153846154,
+      "counts": [
+        31,
+        42,
+        144,
+        16
+      ],
+      "budget_percent": 80.43395015214367,
+      "source_sha256": "70898ace5e372b1a3acd713562e175e168be045112a55a2da1588e209966f2c8"
+    },
+    "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt09-s1-a02/metrics/final.json": {
+      "score_percent": 30.190999476713763,
+      "counts": [
+        40,
+        47,
+        120,
+        8
+      ],
+      "budget_percent": 80.38689873340662,
+      "source_sha256": "bd95e45b7b6bed84d4e32b66b554078d21c352fbb24230fdc1fde98551031a90"
+    },
+    "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt09-s2-a01/metrics/final.json": {
+      "score_percent": 31.254971219256934,
+      "counts": [
+        29,
+        44,
+        137,
+        11
+      ],
+      "budget_percent": 80.38689873340662,
+      "source_sha256": "82b8a4acf72d1b672f61cb8d8d6ce8c7d45e84a2f7cc298a167bfc2b3cd30435"
+    },
+    "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt12-c-a01/metrics/final.json": {
+      "score_percent": 33.38729722658294,
+      "counts": [
+        36,
+        58,
+        139,
+        6
+      ],
+      "budget_percent": 97.94181523518259,
+      "source_sha256": "590f8edb6789cd339980079e13a1cbd7091d1925e1782c056b85bf72bfabcde8"
+    },
+    "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt12-w4-a01/metrics/final.json": {
+      "score_percent": 31.996271585557302,
+      "counts": [
+        37,
+        51,
+        132,
+        8
+      ],
+      "budget_percent": 97.94181523518259,
+      "source_sha256": "42a82bd666797a2216db27e36ac8fb59bdbc13d858ef35008ddfe3d8de08d53f"
+    },
+    "/scratch/amoussi/cs433-llm/attempts/20261209-pretraining-pt12-w16-a01/metrics/final.json": {
+      "score_percent": 34.807430664573516,
+      "counts": [
+        32,
+        64,
+        144,
+        7
+      ],
+      "budget_percent": 97.94181523518259,
+      "source_sha256": "3009a5b73edf28a27b06f7350050df3477db941802a530bfb6405bb04e400476"
+    },
+    "/scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt13-a-a01/metrics/final.json": {
+      "score_percent": 24.181972789115648,
+      "counts": [
+        17,
+        8,
+        137,
+        13
+      ],
+      "budget_percent": 80.38689873340662,
+      "source_sha256": "54951b8c99bed746543cf1607efdc82233d386bcf319886fb120947575476728"
+    },
+    "/scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt13-b-a01/metrics/final.json": {
+      "score_percent": 24.85354526425955,
+      "counts": [
+        14,
+        19,
+        137,
+        10
+      ],
+      "budget_percent": 80.38689873340662,
+      "source_sha256": "8f4a0a0c690a970d5c73482f2e72da48b87bbdc98f58b0654eb06baa30fdfba2"
+    },
+    "/scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt13-a2-a01/metrics/final.json": {
+      "score_percent": 24.328819989534274,
+      "counts": [
+        16,
+        19,
+        133,
+        9
+      ],
+      "budget_percent": 80.38689873340662,
+      "source_sha256": "d553eee4279db704c609169c7def3e07eeea855b856650088466378818159a7a"
+    },
+    "/scratch/amoussi/cs433-llm/attempts/20261210-pretraining-pt13-b2-a01/metrics/final.json": {
+      "score_percent": 24.197998430141286,
+      "counts": [
+        14,
+        15,
+        135,
+        11
+      ],
+      "budget_percent": 80.38689873340662,
+      "source_sha256": "c1f245ebe5531d0e4d86eec5de7749095cd4308579ff754acab3ee5820c40f17"
+    },
+    "/scratch/amoussi/cs433-llm/attempts/20261202-pretraining-pt01-a02/metrics/final.json": {
+      "score_percent": 9.450680272108844,
+      "counts": [
+        9,
+        10,
+        53,
+        0
+      ],
+      "budget_percent": 99.99305699386983,
+      "source_sha256": "5551b1b2d371a60d63f5d354c571ee616418d675d7bf67247d280c9ff2145499"
+    },
+    "/scratch/amoussi/cs433-llm/attempts/20261202-pretraining-pt06a-a01/metrics/final.json": {
+      "score_percent": 9.620748299319727,
+      "counts": [
+        3,
+        11,
+        59,
+        0
+      ],
+      "budget_percent": 69.98119941773722,
+      "source_sha256": "eeb187552dade7be0caa26b78cbcfce15168fe1a2a5815bca07a22e3196df31f"
+    },
+    "/scratch/amoussi/cs433-llm/attempts/20261202-pretraining-pt06b-a01/metrics/final.json": {
+      "score_percent": 6.90561224489796,
+      "counts": [
+        4,
+        9,
+        39,
+        0
+      ],
+      "budget_percent": 49.98657101266944,
+      "source_sha256": "0f0baacb8bcba63d4724f9f8385a5d7137002c4963fb96e77534fbd24360f0d4"
+    }
+  },
+  "saved_output_hashes": {
+    "attempts/20261213-pretraining-pt25-combine-f1-a01/metrics/short_rl_outputs.jsonl": "fed257c77e5dcdc9d9014765c8cfb760b81086a48dff0b81bc519fd719074f2d",
+    "attempts/20261213-pretraining-pt25-combine-f1r-a01/metrics/short_rl_outputs.jsonl": "836b0e73cb9e4d28a2d12ef3e7d7079e6ee8a616c2decabe40fd9e1935f6d0a6",
+    "diag/pt27-soup-01/all5-f1-eval_outputs.jsonl": "c0f6f624dd9d15c2b037e35663bdb9d53e78b841536983263ecea6276089c9d0",
+    "diag/pt27-soup-01/all5-f1r-eval_outputs.jsonl": "fee654d8ef0f192c621ab7ffeb6792653a496472ecb4230cdf633238f86820c4",
+    "diag/pt27-soup-01/mix3-f1-eval_outputs.jsonl": "e3f52b8add1817104fa5a7905ce76a74787dd87d5250e3aae5fa350570633bb4",
+    "diag/pt27-soup-01/mix3-f1r-eval_outputs.jsonl": "b714706238b8fdec972e93d5e1d81625e53c4fe53afa32333a6cf1a4dbc0e6cd",
+    "diag/pt27-soup-01/mix6-eval_outputs.jsonl": "bf3920b063bcbdca5161ff8dd8667d84d1f872845e30ab96c94687d80daf4287",
+    "diag/pt29-soup-01/mix3-r2-eval_outputs.jsonl": "384a0c5e61a5cc5eddcd5752294651664db60c858a4c102fcecda37902bff7e5",
+    "diag/pt29-soup-01/traj-f1-eval_outputs.jsonl": "6cff401a2207a90250b140f7c8a76c849d00b6cbcb835dc4453ababb12a74bf7",
+    "diag/pt29-soup-01/traj-f1r-eval_outputs.jsonl": "b9568b1e16c28a71e98864974421a1ab2d15f7f50ff7cbf9eb9a1f473bcd707e",
+    "diag/pt29-soup-01/traj-r2-eval_outputs.jsonl": "3105570fc3ca6288320a7595323571c2a448a01456ea8b95604e4ad91b7b7127",
+    "attempts/20261213-pretraining-pt25-combine-f1-a01/metrics/short_rl_raw.jsonl": "b9252c6a363c5b1ba67a3e55a0d664558d1c515c0c7b2402ce92915883c42d83",
+    "attempts/20261213-pretraining-pt25-combine-f1r-a01/metrics/short_rl_raw.jsonl": "5962fffba4e499e995244f7ece172eaaa5c43e46c220e32ca4088f6ff9f61850"
+  },
+  "submitted_step": 441,
+  "submitted_flops": 2.4357087318979425e+18,
+  "submitted_budget_percent": 81.19029106326475,
+  "averaged_ledgers": {
+    "/scratch/amoussi/cs433-llm/diag/pt27-soup-01/all5-f1": {
+      "ingredients": 5,
+      "recorded_flops": 2.532069046077628e+18,
+      "maximum_prefix_flops": 2.532069046077628e+18
+    },
+    "/scratch/amoussi/cs433-llm/diag/pt27-soup-01/all5-f1r": {
+      "ingredients": 5,
+      "recorded_flops": 2.532039344584567e+18,
+      "maximum_prefix_flops": 2.532039344584567e+18
+    },
+    "/scratch/amoussi/cs433-llm/diag/pt27-soup-01/mix3-f1": {
+      "ingredients": 3,
+      "recorded_flops": 2.483841095880338e+18,
+      "maximum_prefix_flops": 2.483841095880338e+18
+    },
+    "/scratch/amoussi/cs433-llm/diag/pt27-soup-01/mix3-f1r": {
+      "ingredients": 3,
+      "recorded_flops": 2.4838754266139643e+18,
+      "maximum_prefix_flops": 2.4838754266139643e+18
+    },
+    "/scratch/amoussi/cs433-llm/diag/pt27-soup-01/mix6": {
+      "ingredients": 6,
+      "recorded_flops": 2.8677034613699113e+18,
+      "maximum_prefix_flops": 2.8677034613699113e+18
+    },
+    "/scratch/amoussi/cs433-llm/diag/pt29-soup-01/mix3-f1": {
+      "ingredients": 3,
+      "recorded_flops": 2.483841095880338e+18,
+      "maximum_prefix_flops": 2.483841095880338e+18
+    },
+    "/scratch/amoussi/cs433-llm/diag/pt29-soup-01/mix3-f1r": {
+      "ingredients": 3,
+      "recorded_flops": 2.4838754266139643e+18,
+      "maximum_prefix_flops": 2.4838754266139643e+18
+    },
+    "/scratch/amoussi/cs433-llm/diag/pt29-soup-01/mix3-r2": {
+      "ingredients": 3,
+      "recorded_flops": 2.483790840115883e+18,
+      "maximum_prefix_flops": 2.483790840115883e+18
+    },
+    "/scratch/amoussi/cs433-llm/diag/pt29-soup-01/traj-f1": {
+      "ingredients": 9,
+      "recorded_flops": 2.5847881278458163e+18,
+      "maximum_prefix_flops": 2.483841095880338e+18
+    },
+    "/scratch/amoussi/cs433-llm/diag/pt29-soup-01/traj-f1r": {
+      "ingredients": 9,
+      "recorded_flops": 2.5840533244895457e+18,
+      "maximum_prefix_flops": 2.4838754266139643e+18
+    },
+    "/scratch/amoussi/cs433-llm/diag/pt29-soup-01/traj-r2": {
+      "ingredients": 9,
+      "recorded_flops": 2.5843777108715254e+18,
+      "maximum_prefix_flops": 2.483790840115883e+18
+    },
+    "/scratch/amoussi/cs433-llm/diag/pt29-soup-01/wise25-f1": {
+      "ingredients": 12,
+      "recorded_flops": 2.483841095880338e+18,
+      "maximum_prefix_flops": 2.483841095880338e+18
+    },
+    "/scratch/amoussi/cs433-llm/diag/pt29-soup-01/wise25-f1r": {
+      "ingredients": 12,
+      "recorded_flops": 2.4838754266139643e+18,
+      "maximum_prefix_flops": 2.4838754266139643e+18
+    },
+    "/scratch/amoussi/cs433-llm/diag/pt29-soup-01/wise25-r2": {
+      "ingredients": 12,
+      "recorded_flops": 2.483790840115883e+18,
+      "maximum_prefix_flops": 2.483790840115883e+18
+    }
+  },
+  "python_question_patterns": {
+    "other_total": 110,
+    "change_total": 51,
+    "change_wrong": 21,
+    "wrong_binary_sum_or_difference": 43,
+    "start_total": 39,
+    "start_wrong": 28,
+    "other_wrong": 15
+  },
+  "wrong_binary_case_ids": [
+    "python_math/smjqv5PrRHuGja3W",
+    "python_math/jwZRvx34M3K7COgE",
+    "python_math/6y5kTOBCfLiM5H5P",
+    "python_math/0vVYiUxIktCtEzND",
+    "python_math/Q5v6UkjGZcOWxYfo",
+    "python_math/Cestex7jPNdV2Wlp",
+    "python_math/mweFTP2D199ImMPJ",
+    "python_math/1pDFIbGCD1hTLnoM",
+    "python_math/IyU1PpVLMonCQ87Y",
+    "python_math/1pC15ylxS2laFppm",
+    "python_math/oX0mWSyJoAoaMR7v",
+    "python_math/RbW1OkX4eKtkZFTM",
+    "python_math/vkelBiPd2TAB9zaL",
+    "python_math/v1BfQPoBkBuCQ77g",
+    "python_math/yZSpNfUnivMXnb9U",
+    "python_math/YvvpvrlEmuG4X4l4",
+    "python_math/wQFwpgVwx0vSC7Xb",
+    "python_math/qXihXsiqqUFAJEYr",
+    "python_math/4tM8rvfCSd6DwDBb",
+    "python_math/PZA8qeUkbD3msc7M",
+    "python_math/Znn7qmUrIFZ8firX",
+    "python_math/Th6dSpy1sSOhk8eB",
+    "python_math/8wKdIGig47uYD4Y3",
+    "python_math/jMtsueOWW2doODQr",
+    "python_math/yLULbos7XFJQVmlw",
+    "python_math/QkQdQ9PdWDLlAwwJ",
+    "python_math/bIWUqZwbVziUVpAE",
+    "python_math/7bhf7hPk6pDUOioA",
+    "python_math/tIKrQnEtg37tqBGR",
+    "python_math/0dbLmpa2s63hGL56",
+    "python_math/Ju607mW6ccZENT42",
+    "python_math/DyAnQmUYwoZlsUhe",
+    "python_math/qwPRSSABew7OEedo",
+    "python_math/GVDZEZu7PyVKx2J2",
+    "python_math/3fmSFHJg2T5RN9oe",
+    "python_math/N617dW3zsoOslOr9",
+    "python_math/IaksqnBgpU1cp5WK",
+    "python_math/TTBBHIgnuEqmZjNz",
+    "python_math/N1GPwxwcRCWhlgJE",
+    "python_math/H3FO85szW8U0tMG4",
+    "python_math/E4NL8XaplT4A4c3R",
+    "python_math/7F4pSAvz3jz0QI6L",
+    "python_math/HVBN1XdaAEHBQo4x"
+  ],
+  "mbpp_limits": {
+    "token_limit": 20,
+    "long_space_run": 17,
+    "space_run_immediately_after_signature": 16
+  },
+  "limitations": "Read-only evidence reconciliation. No new inference, no training-variance estimate, no independent scientific sign-off. PT17/forced-call raw evidence remains unavailable."
+}

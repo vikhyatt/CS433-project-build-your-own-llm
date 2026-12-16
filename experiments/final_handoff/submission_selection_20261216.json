@@ -1,0 +1,24 @@
+{
+  "selected_on": "2026-12-16",
+  "authorization": "User chose the actually packaged full rebuild,49.77%, as the submission; retain stronger exploratory results with their original identities.",
+  "branch": "submission/v1",
+  "tag": "submission-v1",
+  "code_commit_at_review": "74b76045e85035dc6bddc824768eef6ed575671e",
+  "model_step": 441,
+  "score_percent": 49.766810570382006,
+  "counts": {
+    "arithmetic": 146,
+    "gsm8k_easy": 67,
+    "python_math": 139,
+    "mbpp_easy": 10
+  },
+  "budget_percent": 81.19029106326475,
+  "total_flops": 2.4357087318979425e+18,
+  "archive_url": "https://drive.google.com/file/d/1WKONnxx3vX5x29-9X0-jvv955HXUV0Fr/view",
+  "archive_sha256": "3698af737d1c0e5efd9b5322ae2cfbc6c8d687dcba99079bae532c64d94473e8",
+  "archive_bytes": 793395200,
+  "model_sha256": "e2a310c77ce34496b8ca25b95519e7cbaa6c9fc5497a188ec8d308b7b36e46c0",
+  "metadata_sha256": "a75d966119d0ae3423b4d004b750dd173b4eeb9b08716cde1cd0dfc114d9248d",
+  "prior_candidate_step438": "Historical candidate retained; no longer labeled submitted in the report.",
+  "scientific_review": "awaiting independent teammate review"
+}

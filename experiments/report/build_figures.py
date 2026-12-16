@@ -99,6 +99,8 @@ def main():
     confirmation=read('experiments/final_handoff/ablation_analysis_20261216.json')
     completed=read('experiments/final_handoff/ablation_status_20261216.json')
     parents=read('experiments/report/parent_results.json')
+    submitted=validate(read('experiments/records/20261214-vagrawal-submission-smoke-a02/metrics/rebuild_package.json'))
+    additions=read('experiments/report/colleague_evidence_20261216.json')['files']
     for parent in parents.values(): validate(parent)
     def colleague(rep,stem,stage):
         return validate(cohorts[f'20261213-pretraining-{stem}-{rep}-a01']['metrics'][stage])
@@ -161,6 +163,11 @@ def main():
     for m,label,c in [(control,'Earlier SFT recipe',COLORS[0]),(direct,'RL only',COLORS[1]),(fin,'Extra SFT only',COLORS[2]),(final,'Extra SFT + RL',COLORS[3])]:
         x=100*m['budget']['fraction_of_budget'];y=100*m['summary']['final_score'];ax[0].scatter(x,y,color=c,s=45,zorder=3)
         ax[0].annotate(label,(x,y),xytext=(5,4 if m!=fin else -13),textcoords='offset points',fontsize=7)
+    sx=100*submitted['budget']['fraction_of_budget'];sy=100*submitted['summary']['final_score']
+    ax[0].scatter(sx,sy,color='#242424',marker='*',s=78,zorder=4)
+    ax[0].annotate('Submitted rebuild', (sx,sy), xytext=(35,-15),
+                   textcoords='offset points',fontsize=7,color='#242424',
+                   arrowprops=dict(arrowstyle='-',color='#777777',linewidth=.6))
     ax[0].set(xlim=(76,100),ylim=(28,56),xlabel='Training compute (% of budget)',ylabel='Validation score (%)',title='(a) Compute allocation and finishing')
     pairs=read('experiments/final_handoff/paired_comparisons.json')
     keys=['finish_vs_direct_rl','rl_after_finish','short_vs_general_after_rl'];ys=np.arange(4)
@@ -233,6 +240,29 @@ def main():
         for endpoint in result['metrics']:
             source = endpoint['source']
             records.append((f"{run}/{Path(endpoint['metric']).stem}", source, validate(read(source))))
+    records.append(('Submitted full rebuild (RL441)',
+                    'experiments/records/20261214-vagrawal-submission-smoke-a02/metrics/rebuild_package.json',submitted))
+    existing={name for name,_,_ in records}
+    remote_prefix='/scratch/amoussi/cs433-llm/'
+    for path,entry in sorted(additions.items()):
+        metric=entry['value']
+        if metric.get('summary',{}).get('num_problems') != 638:
+            continue
+        relative=path.removeprefix(remote_prefix)
+        if relative.startswith('attempts/'):
+            run=relative.split('/')[1];stage=Path(relative).stem
+            name=run if stage=='final' else f'{run}/{stage}'
+        elif relative.startswith('diag/'):
+            # The later mix3-f1/f1r files replay the same checkpoints. Count
+            # each policy once; retain both raw metrics in the evidence JSON.
+            if '/pt29-soup-01/mix3-f1' in relative:
+                continue
+            name='Exploratory weight average: '+relative.removeprefix('diag/').removesuffix('-eval.json')
+        else:
+            continue
+        if name not in existing:
+            records.append((name,'experiments/report/colleague_evidence_20261216.json',validate(metric)))
+            existing.add(name)
     interval_rows = [
         ('Run 2: selected minus general, finishing 60', 'f1r_selection:short_fin'),
         ('Run 2: selected minus general, after 20M RL', 'f1r_selection:short_rl'),

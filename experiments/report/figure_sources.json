@@ -6,6 +6,8 @@
   "experiments/final_handoff/ablation_analysis_20261216.json": "fa18e9086a003e6a0660b4cc5d63226a5ef80bf691b3f8a209d5a9ff51f6d641",
   "experiments/final_handoff/ablation_status_20261216.json": "e511568049fd1924e01d44cf875b6efb4b46bca325f737407bb02575ce4e1e0f",
   "experiments/report/parent_results.json": "e0153e209313b1eb0c016e98f54408b807679d1aecbf89d74f7d3d0f02b32db5",
+  "experiments/records/20261214-vagrawal-submission-smoke-a02/metrics/rebuild_package.json": "e831efecd0570a559711123c3812834370a911a27c9987139c609336ad4ed9f5",
+  "experiments/report/colleague_evidence_20261216.json": "24eae3192e87cc06cfdc344feeb29174cfc78a6e83a6cc21cab1628ab9d582bb",
   "experiments/records/20261203-vagrawal-coverage768-01-sft-a01/metrics/final_protocol_audit.json": "4457ec43f6f122ed0a9eed8c805c714f7020fe2410f8812ac02de2af7181d7dc",
   "experiments/records/20261203-vagrawal-sftlong-01-sft-a01/metrics/final_protocol_audit.json": "0f6948851df34e4aededce8a37f09cda6d2c01e16e7821a2702e5360f8449d1f",
   "experiments/records/20261205-vagrawal-likelihood-02-diagnostic-a01/metrics/matched_likelihood.json": "f9e515a7b2c5a1e35f624caca0a8a7ab9069a702c416eddc8c5d2c14d7e5e715",

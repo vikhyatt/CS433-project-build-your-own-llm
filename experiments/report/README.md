@@ -94,3 +94,36 @@ records. Main text explains the reasoning behind the comparisons; detailed
 mixture weights, learning rates, source matching and secondary intervals are in
 the appendix. The main paper remains four pages; the full document is15 pages.
 All107 result records and all numeric table/interval cells are unchanged.
+
+
+## Hosted submission and colleague revision audit (16 December)
+
+The current report incorporates Overleaf/GitHub edit `f140cc1`, preserving the
+colleague's contributions. The user chose the hosted full rebuild, RL441,
+49.766811% at81.190291%B, as submitted. Earlier51.40/50.98% results remain
+exploratory. The document has four main pages and18 total,17 references and
+139 source-linked endpoints; all107 previously indexed rows are unchanged.
+
+`colleague_evidence_20261216.json` retains the retrieved metric/metadata values
+with original file hashes and Kuma paths. The compact original output bundle
+supports CPU-only checking, without loading a policy or executing generated code:
+
+```bash
+mkdir -p /tmp/cs433-report-output-audit
+tar -xzf experiments/report/colleague_outputs_20261216.tar.gz -C /tmp/cs433-report-output-audit
+python3 -m experiments.report.audit_submission /tmp/cs433-report-output-audit --out /tmp/submission-audit.json
+```
+
+Compare the resulting report with `submission_audit_20261216.json`. It validates
+45 official metric files,13 saved scored/raw files, the submitted ledger, averaged
+checkpoint metadata and explicit descriptive error counts. The nine-checkpoint
+averages conservatively count intermediate RL prefixes again; this does not
+represent extra training. Their reported scores are kept and their cost caveat
+is disclosed. No averaged model is selected for submission.
+
+The forced-call/PT17 original scripts and raw outputs were not found after a
+search of53 branch tips and relevant history. Their numbers remain clearly
+labeled historical notes, with source provenance in
+`colleague_notes_provenance_20261216.json`; they are not certified by the checks
+above and must not be promoted to official inference results. Independent
+scientific review remains pending.

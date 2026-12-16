@@ -1,0 +1,9 @@
+{
+  "source_commit": "600eb04278dddd7f80e885e863defe89c213e209",
+  "source_path": "experiments/people/pretraining_HANDOFF.md",
+  "source_sha256": "2eb71d920d18aff3bf3d436a5cc5973e7c0d3fa04654c5a70cb683f400266a34",
+  "raw_diagnostics_found": false,
+  "branches_searched": 53,
+  "historical_diagnostic_sections": "Forced-call and PT17 counts transcribed in report; not independently reproduced.",
+  "scientific_review": "awaiting independent teammate review"
+}

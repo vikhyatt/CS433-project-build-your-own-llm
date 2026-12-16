@@ -1,13 +1,13 @@
 # CS433 submission handoff
 
-The first-choice candidate is **PT25 short RL438**, which reproduced **51.40%** in an independent official checkpoint replay. It has a separate one-policy package staged from checked weights and all 12 fingerprint-matched source manifests. Its default packaged evaluation also reproduced 51.401949% in job 5332939, with all 638 questions and within budget. The fallback and from-scratch reproduction evidence is **RL441**, produced on one L40S by job `5311323` using the audited runner from `3af6071`. Independent packaged job `5332328` reproduced **49.77% validation** at **81.1903% of the budget** and passed the required smoke and FLOP checks. Use the correct score for each checkpoint. Independent scientific review remains pending.
+The submitted model is the **full from-scratch rebuild, RL441**, selected by the user on16 December to match `submission/v1` and its hosted package. It scores **49.766811%** at **81.190291%B**, with correct counts146/200,67/147,139/200 and10/91. The downloaded archive's checksum, model, tokenizer, metadata, runner and12 source fingerprints were checked; see the [selection receipt](submission_selection_20261216.json) and [branch audit](submission_v1_audit_20261216.md). The stronger exploratory RL438 result,51.401949%, and its package remain historical results and are not the submitted weights. Independent scientific review and the NPROC/access checks remain open.
 
 - [Submission plan and progress](PLAN.md)
 - [Private collaborative report repository](https://github.com/vikhyatt/cs433-llm-report), [Overleaf setup](../report/OVERLEAF.md) and [uploadable source ZIP](../../output/overleaf/cs433-report.zip)
-- Local selected model archive: `output/submission/pt25-f1-rl438-submission.tar` (Git-ignored), with [checksum and internal-file verification](package_local_receipt.json)
+- Historical RL438 model archive: `output/submission/pt25-f1-rl438-submission.tar` (Git-ignored), with [checksum and internal-file verification](package_local_receipt.json)
 - [Compiled report draft](../../output/pdf/cs433-report-draft.pdf) and [source in the course LaTeX template](../report/main.tex)
-- [First-choice RL438 package](package_rl438.json), [verified tar](package_rl438_tar_receipt.json) and [packaged evaluation recipe](../../configs/experiments/20261214-vagrawal-pt25-package-eval.json)
-- [Fallback package inventory and compute ledger](rebuild_inventory.json), [verified original backup](package_backup.json), [candidate with completed data card](package_candidate.json), [verified transferable tar](package_tar_receipt.json)
+- [Historical RL438 package](package_rl438.json), [verified tar](package_rl438_tar_receipt.json) and [packaged evaluation recipe](../../configs/experiments/20261214-vagrawal-pt25-package-eval.json)
+- [Submitted rebuild package inventory and compute ledger](rebuild_inventory.json), [verified original backup](package_backup.json), [candidate with completed data card](package_candidate.json), [verified transferable tar](package_tar_receipt.json)
 - [Completed matched GSM ablation](matched_gsm_results.json), including the SFT-stage and post-RL intervals, with [hash-checked call counts](matched_gsm_tools.json)
 - [Saved paired comparisons](paired_comparisons.json), [matched parent ledgers](matched_lineage.json), [recorded compute subtotal](exploration_compute.json), [code-output diagnostics](code_trace_audit.json), [calculator failure analysis](calculator_failure_audit.json)
 - [Data contributor summary](../people/data.md) and [cross-study results](../SUMMARY.md)
