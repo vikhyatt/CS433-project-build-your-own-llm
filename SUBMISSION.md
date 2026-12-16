@@ -14,7 +14,7 @@ is about 757 MB, too large for GitHub, so it is hosted here:
 - Download: https://drive.google.com/file/d/1WKONnxx3vX5x29-9X0-jvv955HXUV0Fr/view?usp=sharing
 - File: `submission-v1.tar`, SHA256 `3698af737d1c0e5efd9b5322ae2cfbc6c8d687dcba99079bae532c64d94473e8`
 
-Evaluate it exactly as the graders do (from the root of this repository, one GPU):
+To evaluate it exactly (from the root of this repository, one GPU):
 
 ```bash
 uv sync --frozen --extra gpu && source .venv/bin/activate
