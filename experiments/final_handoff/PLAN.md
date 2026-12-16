@@ -24,6 +24,39 @@ Deadline **Thursday, 17 December 2026 at 16:00 Europe/Zurich**. Deliver an acces
 
 The [course-wide PDF](https://github.com/epfml/ML_course/blob/main/projects/project2/project2_description.pdf), the [LLM handout](../../project_description_BuildYourOwnLLM.pdf), [README §§4 and 7–9](../../README.md), and the professor's Moodle checklist define the requirements. Keep a short progress record at the end of this file and update it when a result or decision changes the plan.
 
+## Submission readiness audit, 16 December
+
+**Verdict: not yet fully compliant or ready to certify.** Report/package checks
+pass as recorded, but the GPU-count requirement and final delivery steps remain
+open. The course PDF downloaded again on16 December matches the earlier reviewed
+copy byte for byte (SHA256 `531d9a003aba30e76d08ff9d33d66dc4a173c4c873e7688d9bd1c2a65cf5e856`).
+Binding project-handout§4 and§5.3.7 and README§9 require the runner to take its GPU
+count from `NPROC`; this is not merely a suggested speed optimization.
+
+| Requirement | Audit result | Evidence/action |
+|---|---|---|
+| Course template, maximum four main pages | Pass | Current PDF has4 main pages; references5, appendices6–14; zero warnings and all pages inspected |
+| Ethics200–400 words and explicit AI-use appendix | Pass for content/presence | Ethics275 words in two paragraphs; authors must approve disclosure |
+| Compute table, stage shares, RL tokens, declared data-selection cost | Pass for selected lineage | Four stages total2.4356768967455816e18 FLOPs,81.1892298915%B;20M math/0 code; C_data0 |
+| One-policy package, tokenizer, data manifest/card and runner | Pass for local package | Eight payload files; exactly one policy; all12 source how_used fields and notes filled; packaged runner matches source |
+| Official packaged evaluation and FLOP/smoke checks | Pass on recorded validation runs | Selected RL43851.401949%; fresh full recipe RL44149.766811%; default evaluator, full638; selected architecture checks pass |
+| Fixed files and released validation untouched | Pass against official release | Current diff against a5c7c4a is empty for all protected paths |
+| From-scratch runner with requested GPU count | NOT MET | Current runner forces one GPU even when NPROC>1. Needs a validated implementation or explicit written staff exception |
+| Pinned dependencies and reconstruction instructions | Present; one-GPU rebuild exercised | requirements.txt, uv.lock, runs/experiment.sh and handoff instructions |
+| Grading-team repository access | Unverified | Live GitHub visibility is PRIVATE; confirm grader access or approved visibility |
+| Grader-accessible model-package delivery | Open | Checked793MB tar exists locally/home; final approved download/upload destination not established |
+| Final tagged source and immutable submission link | Not finalized | Current HEAD6f6dd77 has no tag; freeze/tag after review and any runner/package changes |
+| Portal submission and required identity fields | Unverified | Need saved PDF/code entry, all three official author emails, Project2 topic and applicable mentor fields before17 December16:00 Zurich |
+| Independent scientific review | Open under team protocol | Do not mark records verified or invent reviewer sign-off |
+
+The report addresses the rubric through controlled and negative comparisons,
+per-subset errors, compute tables, data provenance and related work. This does
+not certify full marks. Hidden-test performance and the hidden-suite runtime can
+only be confirmed by the graders; released-suite results are not hidden-test
+measurements. Exploration accounting is explicitly a recoverable lower bound,
+not a claim that every historical partial run was recovered. Live Overleaf
+compilation is unverified, but Overleaf itself is not a submission requirement.
+
 ## 1. Establish a submission candidate and preserve its evidence
 
 - Start from PT25 `short`, the strongest team recipe independently checked so far. Keep F1 RL438 (51.4019%) and F1r RL445 (50.9818%) distinct from any fresh rebuild. F1 and F1r share one PT checkpoint. Their complete 638-problem answers and correctness labels reproduced exactly in job 5312886. See the [audit](../analysis/20261213-pt25-audit/report.md).
