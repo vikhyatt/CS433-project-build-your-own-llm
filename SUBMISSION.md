@@ -18,6 +18,7 @@ To evaluate it exactly (from the root of this repository, one GPU):
 
 ```bash
 uv sync --frozen --extra gpu && source .venv/bin/activate
+python -m scripts.download_submission           # anonymous download + SHA256 check
 tar -xf submission-v1.tar                       # gives submission-v1/
 python -m scripts.evaluate --submission submission-v1/
 ```

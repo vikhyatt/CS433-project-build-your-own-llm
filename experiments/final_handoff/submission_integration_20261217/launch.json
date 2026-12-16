@@ -1,0 +1,18 @@
+{
+  "source_commit": "fc38840db1c628d2426439fe40014735bc0fe7d0",
+  "scratch_root": "/scratch/vagrawal/cs433-submission-20261217",
+  "gpu_jobs": {
+    "provided_smoke": {
+      "job": 5357801,
+      "attempt": "20261217-vagrawal-submission-smoke-a02",
+      "recipe": "configs/experiments/20261217-submission-smoke-v1.json"
+    },
+    "runner_smoke": {
+      "job": 5357802,
+      "attempt": "20261217-vagrawal-submission-runner-a02",
+      "recipe": "configs/experiments/20261217-submission-runner-smoke-v1.json"
+    }
+  },
+  "policy": "cs-433/l40s/academic, one GPU each, independent immutable checkouts and online W&B",
+  "state": "running; actual final outcomes pending"
+}

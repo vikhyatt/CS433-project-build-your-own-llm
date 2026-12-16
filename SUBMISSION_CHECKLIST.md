@@ -14,16 +14,21 @@ Training uses **2.4357087318979425e18 FLOPs (81.190291% of B)**; C_data is zero.
   Selected training/model/loader/runner/config bytes and lockfile are unchanged.
 - Integrated the approved report, 139 results, 78 source hashes, supporting
   analysis and referenced compact records from prepared branch `fbf07e5`.
-- All 186 CPU tests pass. Report tables and figures rebuild from the included
+- All 191 CPU tests pass. Report tables and figures rebuild from the included
   evidence. Syntax, source identity and runner dry-run checks pass.
 - Fixed test imports, stale links and the missing advertised runner verifier.
   Historical source gates still reject the changed final recipe; original
   controls/hashes are untouched. See [tests/README.md](tests/README.md).
-- Included the CUDA wheel index in the locked requirements export.
+- Included the CUDA wheel index in the locked requirements export. Added an
+  anonymous model-download command that verifies SHA256 and preserves existing files.
+- Anchored the root package ignore rule so verification configs are included in
+  Git; clean-export tests catch omissions. Storage admission probes actual writes.
 
 ## Fresh GPU checks
 
-Pending recorded outcomes from two isolated one-GPU cs-433/l40s/academic jobs:
+Running jobs 5357801/5357802 from source `fc38840`, in a fresh personal scratch
+root, with recorded online W&B. Initial a01 attempts failed before any updates
+due to scratch ENOSPC; their evidence is retained. The two checks are:
 1. Provided pipeline smoke, small/final-architecture FLOP checks, native RL smoke
    in both domains, and default full evaluation of the exact hosted package.
 2. The actual `runs/experiment.sh` with its existing `REPRO_SCALE=tiny` option,

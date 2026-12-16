@@ -1,5 +1,17 @@
 # Kuma execution runbook
 
+## Final submission smoke, 17 December
+
+Use `KUMA_RUN_ROOT=/scratch/vagrawal/cs433-submission-20261217` for the final
+submission audit jobs. Initial compute-node writes to the older root failed
+with ENOSPC despite free filesystem bytes; frontend probes later passed, and
+the backend cause is unconfirmed. Real write probes now gate every destination.
+Old attempts and parent input paths remain intact. The final recipes are
+`configs/experiments/20261217-submission-{smoke,runner-smoke}-v1.json`; source and
+Slurm/W&B receipts are under `experiments/final_handoff/submission_integration_20261217`.
+The standalone runner smoke uses a separate frozen environment, never the
+shared environment of another job.
+
 Owner: Vikhyat (`vagrawal`). SSH: `vagrawal@kuma.hpc.epfl.ch`.
 Every job uses **`--account=cs-433 --partition=l40s --qos=academic`**, one L40S,
 eight CPU cores and the site's default RAM per core. The live account requires

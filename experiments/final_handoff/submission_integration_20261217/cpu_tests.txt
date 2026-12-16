@@ -1,5 +1,5 @@
 ----------------------------------------------------------------------
-Ran 186 tests in 1.328s
+Ran 191 tests in 1.265s
 
 OK
 Verified 2 files. This checks integrity, not scientific validity.

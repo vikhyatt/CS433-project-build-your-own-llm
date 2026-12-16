@@ -5,6 +5,8 @@ wandb/
 results/
 # Generated model packages at the repository root only.
 /submission*/
+/submission*.tar
+/submission*.tar.*
 .env
 .DS_Store
 .pytest_cache/
