@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "track": "integration",
+  "hypothesis": "Test whether taking the same canonical short finishing trajectory to step120 rather than60 changes performance before and after fixed20M native math RL.",
+  "control": "20261214-vagrawal-gsm-short-a02/short_fin and /short_rl at finishing60; exact same original finishing trajectory and120-update LR horizon.",
+  "changes": [
+    "Reuse the already-saved finishing120 weights, rather than finishing60. No new SFT or pretraining updates. These checkpoints share the same trajectory through step60. Extending exposure also advances the original warmdown; do not call this a pure data-quality contrast.",
+    "Native math20M/code0 RL starts independently from step120; rewards, sampler, optimizer and official evaluation remain fixed. The finite finishing-source repetition policy is unchanged and was already executed in the original120-step run."
+  ],
+  "selection_rule": "Mechanistic ablation only: evaluate saved finishing120 before RL and the final20M-token RL endpoint on all638 questions. No intermediate selection or automatic candidate promotion.",
+  "inputs": [
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261214-vagrawal-gsm-short-a02/base/chatsft_checkpoints/20261214-vagrawal-gsm-short-a02-short/model_000120.pt",
+      "destination": "chatsft_checkpoints/20261214-vagrawal-gsm-short-a02-short/model_000120.pt",
+      "sha256": "e191ab19367334fd4e6a9623421afb345c5cccd8a010bdd613021535eed19539",
+      "producer_run": "20261214-vagrawal-gsm-short-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261214-vagrawal-gsm-short-a02"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261214-vagrawal-gsm-short-a02/base/chatsft_checkpoints/20261214-vagrawal-gsm-short-a02-short/meta_000120.json",
+      "destination": "chatsft_checkpoints/20261214-vagrawal-gsm-short-a02-short/meta_000120.json",
+      "sha256": "0554610f4ec0f28bc3315325521e92884c3d853220f189da695cfb3340f29a55",
+      "producer_run": "20261214-vagrawal-gsm-short-a02",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261214-vagrawal-gsm-short-a02"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1-a01/base/data/rl/gsm8k",
+      "destination": "data/rl/gsm8k",
+      "sha256": "8cf6a2ea8b1653c7691fac9d3d2c2af2f813791cd486157607eb2602407a87eb",
+      "producer_run": "20261213-pretraining-pt25-combine-f1-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1-a01"
+    },
+    {
+      "source": "/scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1-a01/base/tokenizer",
+      "destination": "tokenizer",
+      "sha256": "a0ad5a347ebb10977544a8249fa345f9814c0048dc2f6a708f8d7eed60c696db",
+      "producer_run": "20261213-pretraining-pt25-combine-f1-a01",
+      "uri": "file:///scratch/amoussi/cs433-llm/attempts/20261213-pretraining-pt25-combine-f1-a01"
+    }
+  ],
+  "stages": [
+    {
+      "name": "budget",
+      "module": "scripts.experiment_budget",
+      "distributed": false,
+      "args": [
+        "--plan=configs/plans/20261214-submission-ablation.json"
+      ]
+    },
+    {
+      "name": "flops-baseline",
+      "module": "scripts.check_flops",
+      "distributed": false,
+      "args": [
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "evaluate-finish120",
+      "module": "scripts.capture_eval",
+      "distributed": false,
+      "args": [
+        "--model=sft:20261214-vagrawal-gsm-short-a02-short:120",
+        "--stem={run_dir}/metrics/finish120"
+      ]
+    },
+    {
+      "name": "rl",
+      "module": "scripts.chat_rl",
+      "distributed": false,
+      "args": [
+        "--source=sft",
+        "--model-tag=20261214-vagrawal-gsm-short-a02-short",
+        "--model-step=120",
+        "--output-tag={run_id}-short-rl",
+        "--math-tokens=20000000",
+        "--code-tokens=0",
+        "--save-every=100",
+        "--run={run_id}-rl",
+        "--device-type=cuda"
+      ]
+    },
+    {
+      "name": "evaluate-rl",
+      "module": "scripts.capture_eval",
+      "distributed": false,
+      "args": [
+        "--model=rl:{run_id}-short-rl",
+        "--stem={run_dir}/metrics/short_rl"
+      ]
+    }
+  ]
+}

@@ -214,5 +214,20 @@
       "runtime": "00:00:00"
     },
     "quality_results": "None from this cohort."
+  },
+  "latest_completed_check_20261216": {
+    "job_ids": [
+      5343905,
+      5343906,
+      5343907,
+      5343908,
+      5343909,
+      5343910
+    ],
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "all_recorder_stages_succeeded": true,
+    "status_record": "experiments/final_handoff/ablation_status_20261216.json",
+    "independent_scientific_review": "pending"
   }
 }
