@@ -1,6 +1,6 @@
 {
   "checked_on": "2026-12-16",
-  "pdf_sha256": "93103cf201e7b470c89abd7e73d9ec1e8f3d598d286bda747e7def42e0ca8e29",
+  "pdf_sha256": "20ae7fb275aa6bd599a556a5b9b2f7a4e264edf16e1878b1bf19fb71a938ac33",
   "total_pages": 17,
   "main_pages": 4,
   "references_page": 5,
@@ -23,7 +23,7 @@
   "ethics_words": 211,
   "metric_checks": "All139 source-linked endpoints pass fixed decoding, task/family/macro aggregation and ledger sums. All107 prior CSV rows preserved byte-equivalent at field level.15 direct count/score table rows independently recomputed.",
   "source_checks": "78 source hashes match;45 newly reconciled full metrics pass aggregation/settings/budget checks;13 saved output/trace files checked, including original PT25 artifact hashes. Exact submitted weight/meta/tokenizer identity recorded in submission_v1_audit_20261216.json.",
-  "latex": "Zero LaTeX warnings or overflow. Four main pages, references page5, appendices6-17. All17 pages rendered and visually inspected; three relabeled charts checked at full resolution. Removed an unnecessary page break before the full results table.",
+  "latex": "Zero LaTeX warnings or overflow. Four main pages, references page5, appendices6-17. All17 pages rendered and visually reviewed; final metadata/link changes preserve all reviewed page renders exactly.",
   "completed_jobs": {
     "matched_short": 5332329,
     "matched_general": 5332330,
@@ -49,7 +49,7 @@
     "f1_general_finish120_rl20M": 5343910
   },
   "new_ablation_status": "All six completed children and ten new full endpoints incorporated in main discussion, summary table, full results and figures. All11 paired bootstrap readouts shown. No candidate promotion; independent scientific review pending.",
-  "overleaf": "Clean source ea45517fefb4300ef0e54253bd703977dcde5683 published to report mirror 0d577b6e7e9a20177e644c572bedad28c965c156.13-input standalone ZIP compiles warning-free and matches17-page canonical text. Coauthor history preserved; live Overleaf pull remains manual/unverified.",
+  "overleaf": "Final-polish publication pending; clean-source standalone export follows this commit.",
   "protected_file_reference": "a5c7c4a7b1d650e1f2e990788f28ffd1d75088e0",
   "protected_file_check": "All listed protected files match the official upstream release a5c7c4a, which includes the official streaming update; the earlier first release706f357 predates that upstream update.",
   "later_refinement_selection_check": "Original PT26/PT28 recipe adoption mean threshold52.2; best observed two-parent mean51.73472658, below threshold. Individual max52.17222658 retained.",
@@ -59,7 +59,7 @@
     "matplotlib": "3.10.8",
     "result": "Historical replay reproduced the original five vector PDFs byte for byte. Current public-label figures were regenerated in the same recorded environment; data and result sources unchanged."
   },
-  "report_revision": "Plain research prose throughout; removed historical-notes/internal-audit narration from the main argument, aligned calculator-SFT figure labels, clarified diagnostic scope and strengthened the distinction between whole-stage and selection effects. Submitted RL44149.77% and all139 results unchanged.",
+  "report_revision": "Final refinements: consistent percentage-score equation and percentage-point differences, joint coverage/weighting statement in abstract, exact native stage schedules, scoped duration interpretation, self-contained RL table caption, explicit budget/data-cost notation, exact pretraining proportions and clickable reproduction links. All139 outcomes unchanged.",
   "failed_attempts": "Four a01 jobs failed before their first stage: raw content hashes used instead of recorder tree hashes. All failure records retained; no quality result.",
   "input_gate_tests": "15 recorder tests passed, including regression cases for raw versus tree-hash descriptors.",
   "qualitative_case_ids": [
@@ -102,5 +102,12 @@
     "focused model": "Calculation-page pretraining followed by initial SFT; historical Run1.",
     "SFT repeat": "A second initial SFT execution from the same focused pretrained weights; historical Run2.",
     "submitted model": "Full from-scratch rebuild, RL441,49.766811%."
+  },
+  "finishing_touch_checks": {
+    "tagged_runner_commit": "a5f048dd274ffa39c8243e6fb643501db0e8eb08",
+    "recipe_check": "Compared PT/SFT/calculator-SFT flags and14:16:16:24 source weights against submission-v1 runs/experiment.sh and its mixture config. Distinguished CLI weight-decay argument from native scaling/decay.",
+    "score_units": "S=25(A/200+G/147+P/200+M/91) yields the reported0-100 percentage scale; all139 values recomputed unchanged.",
+    "integrity": "All numeric table cells and139 results unchanged;78 evidence hashes match;17 citations and all cross-references resolve.",
+    "pdf_metadata": "Title, three author names, subject and keywords checked with PDFKit;26 URL annotations, including submission instructions and evidence branch."
   }
 }

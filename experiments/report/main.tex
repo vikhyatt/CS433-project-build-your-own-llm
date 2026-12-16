@@ -8,6 +8,12 @@
 \definecolor{reportochre}{HTML}{AD733C}
 \usepackage[hidelinks]{hyperref}
 \usepackage{url}
+\hypersetup{
+  pdftitle={Project 2: Training a Small Language Model for Math and Code},
+  pdfauthor={Vikhyat Agrawal, Chahd Achkrou, Sara Amoussi},
+  pdfsubject={CS-433 Project 2 report},
+  pdfkeywords={language models, data selection, supervised fine-tuning, reinforcement learning}
+}
 \graphicspath{{figures/}}
 % a calculator call as written by the model: <py>expression -> output
 \newcommand{\calc}[2]{\colorbox{black!8}{\texttt{\scriptsize $\langle$py$\rangle$#1$\to$#2}}}
@@ -17,7 +23,7 @@
 \raggedbottom
 \maketitle
 \begin{abstract}
-We train a small language model for math and Python from random initialization within a $3\times10^{18}$ FLOP budget. Our submitted model scores 49.77\% on the released validation suite using 81.19\% of the budget. Broader supervised fine-tuning (SFT) data first raises the score from 25.95\% to 32.15\%, but further training lowers held-out loss without reliable task gains. Inspecting answers reveals a specific failure: the initial SFT models we tested do not use the provided calculator on arithmetic questions. We add a short SFT stage using existing GSM8K solutions with calculator calls, then apply the unchanged math reinforcement learning (RL) procedure for 20M sampled tokens. Two exploratory runs from shared pretrained weights score 51.40\% and 50.98\%, compared with 38.80\% and 38.20\% for direct RL; the submitted model repeats the full recipe from scratch. Most of the gain comes from arithmetic, while Python function generation remains weak. Controlled follow-ups support the extra SFT stage, although the final benefit of its exact data selector is uncertain.
+We train a small language model for math and Python from random initialization within a $3\times10^{18}$ FLOP budget. Our submitted model scores 49.77\% on the released validation suite using 81.19\% of the budget. Broader supervised fine-tuning (SFT) coverage and revised source weights raise the score from 25.95\% to 32.15\%, but further training lowers held-out loss without reliable task gains. Inspecting answers reveals a specific failure: the initial SFT models we tested do not use the provided calculator on arithmetic questions. We add a short SFT stage using existing GSM8K solutions with calculator calls, then apply the unchanged math reinforcement learning (RL) procedure for 20M sampled tokens. Two exploratory runs from shared pretrained weights score 51.40\% and 50.98\%, compared with 38.80\% and 38.20\% for direct RL; the submitted model repeats the full recipe from scratch. Most of the gain comes from arithmetic, while Python function generation remains weak. Controlled follow-ups support the extra SFT stage, although the final benefit of its exact data selector is uncertain.
 \end{abstract}
 
 \begin{figure*}[t]
@@ -46,13 +52,13 @@ This led us to inspect generated answers rather than rely on loss alone. The mod
 Scaling laws describe language-model loss across model and data sizes~\cite{hoffmann2022}, and SmolLM2 emphasizes data curation for small models~\cite{benallal2025}. Our goal is narrower: identify which changes improve answers under a fixed model and evaluator, reporting the negative results along with the successful ones.
 
 \section{Experimental setup}\label{sec:setup}
-We use the course transformer: 12 layers, width 768, a 1024-token context and the fixed 32,768-token tokenizer. It has 110.1M matrix parameters (the course's FLOP count) and 286M trainable parameters including embeddings (Appendix~\ref{app:reproduce}). All policy weights originate from random initialization; later stages continue from our own checkpoints. The budget includes every pretraining, SFT and RL stage that contributes to the evaluated weights. Data selection uses fixed rules (zero model-based cost) and only selects, repeats or reweights catalog rows without editing them.
+We use the course transformer: 12 layers, width 768, a 1024-token context and the fixed 32,768-token tokenizer. It has 110.1M parameters counted by the course FLOP estimator and 286M trainable parameters in total (Appendix~\ref{app:reproduce}). All policy weights originate from random initialization; later stages continue from our own checkpoints. The budget $B=3\times10^{18}$ FLOPs includes every pretraining, SFT and RL stage that contributes to the evaluated weights. Data selection uses fixed rules (zero model-based cost) and only selects, repeats or reweights catalog rows without editing them.
 
-We evaluate on the four released tasks: arithmetic ($A$, 200 questions), GSM8K ($G$, 147), Python word problems ($P$, 200) and MBPP function generation ($M$, 91). With $A,G,P,M$ the numbers of correct answers, the score is
+We evaluate on the four released tasks: arithmetic ($A$, 200 questions), GSM8K ($G$, 147), Python word problems ($P$, 200) and MBPP function generation ($M$, 91). With $A,G,P,M$ the numbers of correct answers, the percentage score is
 \begin{equation}
- S=\tfrac{1}{4}(A/200+G/147+P/200+M/91).
+ S=25(A/200+G/147+P/200+M/91).
 \end{equation}
-Each task has equal weight, so one MBPP answer is worth 0.275 points and one arithmetic answer 0.125. We use the unchanged evaluator: one greedy answer, at most 512 generated tokens, the supplied calculator and the supplied code tests~\cite{cs433}.
+Score differences are in percentage points. Each task has equal weight, so one MBPP answer is worth 0.275 points and one arithmetic answer 0.125. We use the unchanged evaluator: one greedy answer, at most 512 generated tokens, the supplied calculator and the supplied code tests~\cite{cs433}.
 
 We compare two pretraining recipes with the same overall web/math/code shares. The \emph{standard math reference} uses FineMath without extra calculation-page selection. The \emph{focused model} upweights pages containing explicit calculations. Its \emph{SFT repeat} repeats initial SFT from the same pretrained weights. The \textbf{submitted model} independently rebuilds the focused recipe and all post-training stages from random initialization.
 
@@ -77,8 +83,7 @@ Our final pretraining mix uses 20\% web (FineWeb), about 46\% math (FineMath) an
 
 Even so, the models explain arithmetic in words and compute the result themselves: the focused model answers ``What is 90 times 37?'' with ``\dots\ 90 times 37 is equal to 3790.'' All initial-SFT models in the calculator diagnostic, including the focused model, opened the calculator on 0/200 arithmetic questions, and the standard math reference solved 0/68 three-digit additions and subtractions.
 
-\textbf{Can the model calculate, or does it fail to use the tool?} In our forced-call experiment, we insert the calculator-start token before generation. The standard math reference then solves 179/200 arithmetic questions, versus 36/200 without forcing a call. This artificial setting is a diagnostic, not an official score: it suggests that starting a call is an important failure point. However, forcing a call immediately lowers GSM8K accuracy from 54 to 45 correct, so the same intervention does not help word problems (Appendix~\ref{app:pt17}).
-
+\textbf{Can the model calculate, or does it fail to use the tool?} In our forced-call experiment, we insert the calculator-start token before generation. The standard math reference then solves 179/200 arithmetic questions, versus 36/200 without forcing a call. This artificial setting is a diagnostic, not an official score: it suggests that starting a call is an important failure point. However, forcing a call immediately lowers GSM8K accuracy from 54 to 45 correct, so it does not help this model on word problems (Appendix~\ref{app:pt17}).
 
 \textbf{Why add SFT before RL?} The provided RL trains on GSM8K, sampling 16 answers per problem at temperature 1 with top-$k$ 50. In our sampling experiments with these settings, only 0.2--0.3\% of arithmetic answers contain a calculator call (Appendix~\ref{app:pt17}). This suggests that useful tool behavior is rarely explored on those questions; it does not prove that RL cannot learn it. Direct RL reaches only 38.80\% and 38.20\%. We therefore test whether demonstrating the behavior more often before RL is more effective. GSM8K supplies calculator demonstrations, allowing us to select existing conversations without changing their text.
 
@@ -91,7 +96,7 @@ Our first control uses full GSM8K with different sampling weights (\emph{general
 
 \begin{table}[t]
 \centering\small\setlength{\tabcolsep}{2pt}
-\caption{Post-training comparisons (correct counts; Py.\ = Python word problems). The focused model and its SFT repeat share pretraining. The last row is a full rebuild from random initialization; bold marks the submitted model.}
+\caption{Post-training comparisons (correct counts; Py.\ = Python word problems). All RL rows use 20M sampled math tokens. The focused model and its SFT repeat share pretraining; bold marks the submitted full rebuild.}
 \label{tab:results}
 \begin{tabular}{@{}lrrrrr@{}}\toprule
 Training & Arith. & GSM & Py. & MBPP & Score(\%)\\\midrule
@@ -120,7 +125,7 @@ Compared with direct RL, adding calculator SFT improves the score by 12.60 and 1
 
 The evidence for the exact data filter is weaker. General SFT also works well. In the controlled comparison, selected data leads by 5.66 points in the focused model and 6.41 in the SFT repeat before RL (intervals $[2.39,8.93]$, $[3.02,9.76]$). After 20M RL tokens the leads shrink to 1.93 and 3.29 points, and both intervals include zero. Thus, the additional SFT stage has a clear benefit in these runs, while the final benefit of this particular selection rule remains uncertain.
 
-Longer calculator SFT does not reliably help: 120 instead of 60 updates lowers the pre-RL score by 5.07 points ($[-8.66,-1.51]$) with little change after RL, and 10M versus 20M RL tokens (51.06\% versus 48.94\%) has an interval including zero, so the best dose is unknown (Appendix~\ref{app:confirmation}).
+For the focused model with selected data, extending calculator SFT from 60 to 120 updates lowers the pre-RL score by 5.07 points ($[-8.66,-1.51]$), with little change after RL. The 10M-versus-20M RL comparison (51.06\% versus 48.94\%) has an interval including zero, so the best dose remains unknown (Appendix~\ref{app:confirmation}).
 
 Arithmetic explains the gain. Relative to direct RL it adds 14.00 and 14.38 points, while the other tasks together lose 1.40 and 1.59 (Fig.~\ref{fig:capabilities}). Both runs solve 167/200 arithmetic questions and call the calculator on 182 and 165.
 
@@ -252,7 +257,7 @@ For the final recipe, selected FineMath accounts for 2.090B read and 0.620B trai
 
 \begin{table}[H]
 \centering\small
-\caption{Compute ledger of the submitted model (RL441, fresh rebuild). Both SFT stages and the native RL rollouts are included; $C_{data}=0$ is declared separately. Each term is read directly from its recorded stage ledger.}
+\caption{Compute ledger of the submitted model (RL441, fresh rebuild). Both SFT stages and native RL rollouts are included. Model-based data-selection cost is $C_{\mathrm{data}}=0$. Each term comes from its recorded stage ledger.}
 \label{tab:compute}
 \begin{tabular}{lrrr}\toprule
 Stage & Updates / sampled tokens & FLOPs & Share of $B$\\\midrule
@@ -264,7 +269,7 @@ Total &&$2.4357087319\times10^{18}$&81.1903\%\\\bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Submission and runs} The submitted code is available at tag \texttt{submission-v1} in our \href{https://github.com/vikhyatt/CS433-project-build-your-own-llm/tree/submission-v1}{code repository}; its \texttt{SUBMISSION.md} gives the package download location and SHA256. On a fresh base directory, \texttt{NPROC=1 bash runs/experiment.sh} rebuilds all stages from scratch on one GPU and packages the final model; \texttt{python -m scripts.evaluate --submission submission/} evaluates it with defaults. The submitted package is the output of that runner (RL441, 49.77\%). The full rebuild used one L40S GPU. The exploratory averaged model of Appendix~\ref{app:soup} is produced by a variant of the same runner that adds two branches and \texttt{scripts/soup.py}; its ledger is the union of its ingredients' ledgers, with shared stages counted once.
+\paragraph{Submission and runs} The submitted code is available at tag \texttt{submission-v1} in our \href{https://github.com/vikhyatt/CS433-project-build-your-own-llm/tree/submission-v1}{code repository}; its \href{https://github.com/vikhyatt/CS433-project-build-your-own-llm/blob/submission-v1/SUBMISSION.md}{\texttt{SUBMISSION.md}} gives the package download location and SHA256. On a fresh base directory, \texttt{NPROC=1 bash runs/experiment.sh} rebuilds all stages from scratch on one GPU and packages the final model; \texttt{python -m scripts.evaluate --submission submission/} evaluates it with defaults. The submitted package is the output of that runner (RL441, 49.77\%). The full rebuild used one L40S GPU. The exploratory averaged model of Appendix~\ref{app:soup} is produced by a variant of the same runner that adds two branches and \texttt{scripts/soup.py}; its ledger is the union of its ingredients' ledgers, with shared stages counted once.
 
 \paragraph{Recorded checkpoint names} Public names map to the archived experiments as follows:
 \begin{itemize}
@@ -272,13 +277,13 @@ Total &&$2.4357087319\times10^{18}$&81.1903\%\\\bottomrule
 \item Focused model: \path{20261210-pretraining-pt15-f1-a01}.
 \item SFT repeat: \path{20261210-pretraining-pt15-f1r-a01}.
 \end{itemize}
-The focused model and its SFT repeat share pretrained weights. Their calculator-SFT-plus-RL endpoints are RL steps 438 and 445; the submitted rebuild ends at step 441. These step numbers locate each run's final 20M-token checkpoint; they are not different selection rules. Supplementary evidence and analysis code are retained on branch \texttt{submission/cs433-20261217} of the same repository. The figures and the full results table are rebuilt by \texttt{build\_figures.py} in its report directory, which validates task sizes, score aggregation and stage sums, and hashes its inputs; \texttt{results.csv} maps each row to its source record.
+The focused model and its SFT repeat share pretrained weights. Their calculator-SFT-plus-RL endpoints are RL steps 438 and 445; the submitted rebuild ends at step 441. These step numbers locate each run's final 20M-token checkpoint; they are not different selection rules. Supplementary evidence and analysis code are retained on branch \href{https://github.com/vikhyatt/CS433-project-build-your-own-llm/tree/submission/cs433-20261217}{\texttt{submission/cs433-20261217}} of the same repository. The figures and the full results table are rebuilt by \texttt{build\_figures.py} in its report directory, which validates task sizes, score aggregation and stage sums, and hashes its inputs; \texttt{results.csv} maps each row to its source record.
 
-\paragraph{Model and parameters} The structural matrix count includes 456 auxiliary gate weights beyond the simplified $12nd^2+Vd$ formula. Lookup embeddings raise the trainable count to 286,261,730 but do not enter the course's matrix FLOP term, so the 24.6 positions-per-matrix-parameter ratio is not a Chinchilla comparison over all parameters.
+\paragraph{Model and parameters} The structural matrix count includes 456 auxiliary gate weights beyond the simplified $12nd^2+Vd$ formula, where $n$ is depth, $d$ width and $V$ vocabulary size. Lookup embeddings raise the trainable count to 286,261,730 but do not enter the course's matrix FLOP term, so the 24.6 positions-per-matrix-parameter ratio is not a Chinchilla comparison over all parameters.
 
-\paragraph{Recipes} The final pretraining mixture is 20\% FineWeb, 22.86\% selected FineMath, 22.86\% remaining FineMath and 34.29\% CodeParrot by packed positions, for 5176 updates. Calculation pages are selected from 64 FineMath-4+ shards and the remaining pages from the first 32; the two groups are disjoint. The regex counts explicit numeric equations without checking them. The recipe uses four FineWeb shards and all ten permitted CodeParrot shards; selected math and code may repeat after their pools are exhausted. Initial SFT runs 768 updates with weights GSM8K:2, MBPP:2, TinyGSM:1, MetaMathQA:1, Magicoder:1 and SmolTalk:1, inherited optimizer and initial LR fraction 0.8. The model uses a global batch of 512, microbatches of 32 and context 1024 for pretraining and initial SFT; base learning rates are 0.3 (embeddings), 0.008 (unembeddings), 0.02 (matrices) and 0.5 (scalars); weight decay is 0.28, warmup 40 updates, warmdown 65\% of training and final LR fraction 0.05.
+\paragraph{Recipes} The final pretraining mixture targets packed-position proportions of 14:16:16:24 for FineWeb, selected FineMath, remaining FineMath and CodeParrot, respectively, over 5176 updates. These correspond to rounded shares of 20\%, 22.86\%, 22.86\% and 34.29\%. Calculation pages are selected from 64 FineMath-4+ shards and the remaining pages from the first 32; the two groups are disjoint. The regex counts explicit numeric equations without checking them. The recipe uses four FineWeb shards and all ten permitted CodeParrot shards; selected math and code may repeat after their pools are exhausted. Initial SFT runs 768 updates with weights GSM8K:2, MBPP:2, TinyGSM:1, MetaMathQA:1, Magicoder:1 and SmolTalk:1, inherited optimizer and initial LR fraction 0.8. Pretraining and initial SFT use a global batch of 512, microbatches of 32 and context 1024. Pretraining specifies base learning rates of 0.3 (embeddings), 0.008 (unembeddings), 0.02 (matrices) and 0.5 (scalars), and weight-decay argument 0.28 under the native scaling and decay rules. Its schedule uses 40 warmup updates, 65\% warmdown and final LR fraction 0.05. Initial SFT instead has no warmup and decays linearly to zero over its final 50\%.
 
-Calculator SFT resets the optimizer and uses batch 64, context 1024, initial LR fraction 0.3, 10\% warmup and 50\% warmdown over a 120-update schedule, of which we take step 60; a separate 60-update schedule would change the learning rates. Its sampling weights (not compute shares) are selected GSM8K:12, full GSM8K:1, MBPP:4 and TinyGSM:0.04. General SFT uses different weights, so that comparison is not a data-only test. Native RL samples the fixed GSM8K training problems after the standard exclusions, with a binary reward on the final number. Its policy-gradient estimator~\cite{shao2024deepseekmath} subtracts the within-problem mean reward and masks prompt and calculator-output tokens. We keep its problems, rewards, sampling, optimizer and learning rate, with 20M sampled math tokens (prompts and answers) and no code tokens.
+Calculator SFT resets the optimizer and uses batch 64, context 1024, initial LR fraction 0.3, 10\% warmup and 50\% warmdown to zero over a 120-update schedule, of which we take step 60; a separate 60-update schedule would change the learning rates. Its sampling weights (not compute shares) are selected GSM8K:12, full GSM8K:1, MBPP:4 and TinyGSM:0.04. General SFT uses different weights, so that comparison is not a data-only test. Native RL samples the fixed GSM8K training problems after the standard exclusions, with a binary reward on the final number. Its policy-gradient estimator~\cite{shao2024deepseekmath} subtracts the within-problem mean reward and masks prompt and calculator-output tokens. We keep its problems, rewards, sampling, optimizer and learning rate, with 20M sampled math tokens (prompts and answers) and no code tokens.
 
 \paragraph{Randomness} The native setup seeds PyTorch with 42 and uses explicit local random generators, without enforcing deterministic CUDA algorithms. The focused model, its SFT repeat and the full rebuilds are repeat executions, not a designed sweep over seeds, so their spread is not a confidence interval over training randomness.
 
