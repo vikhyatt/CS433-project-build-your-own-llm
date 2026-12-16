@@ -50,7 +50,7 @@
     "f1_general_finish120_rl20M": 5343910
   },
   "new_ablation_status": "All six completed children and ten new full endpoints incorporated in main discussion, summary table, full results and figures. All11 paired bootstrap readouts shown. No candidate promotion; independent scientific review pending.",
-  "overleaf": "Descriptive-name revision awaits clean-source export and report-mirror publication.",
+  "overleaf": "Clean source 35529257038e3e644b76ab7f06f944db89fb85eb published to report mirror 25634889f5b6486b7350a5ba05e9c0c0c63f02d3.13-input standalone ZIP compiles warning-free and matches18-page canonical text. Live Overleaf pull remains unverified.",
   "protected_file_reference": "a5c7c4a7b1d650e1f2e990788f28ffd1d75088e0",
   "protected_file_check": "All listed protected files match the official upstream release a5c7c4a, which includes the official streaming update; the earlier first release706f357 predates that upstream update.",
   "later_refinement_selection_check": "Original PT26/PT28 recipe adoption mean threshold52.2; best observed two-parent mean51.73472658, below threshold. Individual max52.17222658 retained.",
@@ -60,7 +60,7 @@
     "matplotlib": "3.10.8",
     "result": "Historical replay reproduced the original five vector PDFs byte for byte. Current public-label figures were regenerated in the same recorded environment; data and result sources unchanged."
   },
-  "report_revision": "49.77% submitted rebuild with exact441 ledger; colleague analysis preserved and audited; non-submitted averages placed in appendix; submitted point labeled on allocation plot.",
+  "report_revision": "Descriptive model names and matched figure/table labels, with original record IDs mapped in the appendix; submitted RL44149.77% and all139 results unchanged.",
   "failed_attempts": "Four a01 jobs failed before their first stage: raw content hashes used instead of recorder tree hashes. All failure records retained; no quality result.",
   "input_gate_tests": "15 recorder tests passed, including regression cases for raw versus tree-hash descriptors.",
   "qualitative_case_ids": [
