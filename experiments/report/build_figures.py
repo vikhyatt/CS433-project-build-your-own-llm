@@ -174,7 +174,7 @@ def main():
     for rep,offset,c in [('f1',-.10,COLORS[0]),('f1r',.10,COLORS[1])]:
         for i,k in enumerate(keys):
             v=pairs[f'{rep}:{k}'];d=v['delta_pp'];lo,hi=v['conditional95_pp']
-            ax[1].errorbar(d,i+offset,xerr=[[d-lo],[hi-d]],fmt='o' if rep=='f1' else 's',color=c,capsize=2,markersize=4,elinewidth=1,label=('Run 1' if rep=='f1' else 'Run 2') if i==0 else None)
+            ax[1].errorbar(d,i+offset,xerr=[[d-lo],[hi-d]],fmt='o' if rep=='f1' else 's',color=c,capsize=2,markersize=4,elinewidth=1,label=('Focused model' if rep=='f1' else 'SFT repeat') if i==0 else None)
     matched=read('experiments/final_handoff/matched_gsm_results.json')['comparisons']['short_rl']
     for value, offset, color in [(matched,-.10,COLORS[0]),
                                 (confirmation['comparisons']['f1r_selection:short_rl'],.10,COLORS[1])]:
@@ -189,7 +189,7 @@ def main():
     for i,(m,name) in enumerate(zip(ms,['RL only','Extra SFT only','Extra SFT + RL'])):
         vals=[100*m['summary']['subsets'][k]['accuracy'] for k in SUBSETS]
         ax[0].bar(x+(i-1)*.23,vals,width=.22,label=name,color=[COLORS[1],COLORS[2],COLORS[0]][i])
-    ax[0].set(xticks=x,xticklabels=['Arithmetic','GSM8K','Python-math','MBPP'],ylim=(0,100),ylabel='Accuracy (%)',title='(a) Run 1: accuracy by task')
+    ax[0].set(xticks=x,xticklabels=['Arithmetic','GSM8K','Python-math','MBPP'],ylim=(0,100),ylabel='Accuracy (%)',title='(a) Focused model: accuracy by task')
     ax[0].legend(frameon=False,fontsize=6.5,loc='upper right')
     checks=read('experiments/analysis/20261213-pt25-audit/checks.json')
     for i,rep in enumerate(['f1','f1r']):
@@ -200,12 +200,14 @@ def main():
             ax[1].bar(z,(tool['with_calculator']-tool['correct_with_calculator'])/2,bottom=tool['correct_with_calculator']/2,color='#d3a169',label='Incorrect, with call' if z==0 else None)
             ax[1].bar(z,tool['correct_without_calculator']/2,bottom=tool['with_calculator']/2,color='#95bcaa',label='Correct, no call' if z==0 else None)
             ax[1].bar(z,(200-tool['with_calculator']-tool['correct_without_calculator'])/2,bottom=(tool['with_calculator']+tool['correct_without_calculator'])/2,color='#e3e5e6',label='Incorrect, no call' if z==0 else None)
-    ax[1].set(xticks=[0,1,3,4],xticklabels=['Run 1\nExtra SFT','Run 1\n+ RL','Run 2\nExtra SFT','Run 2\n+ RL'],ylim=(0,104),ylabel='Arithmetic answers (%)',title='(b) Arithmetic answers and calculator use')
-    ax[1].legend(frameon=False,fontsize=6.5,ncol=2,loc='upper center',bbox_to_anchor=(.5,-.22));save(fig,'capabilities')
+    ax[1].set(xticks=[0,1,3,4],xticklabels=['Extra SFT','+ RL','Extra SFT','+ RL'],ylim=(0,104),ylabel='Arithmetic answers (%)',title='(b) Arithmetic answers and calculator use')
+    for center,label in [(.5,'Focused model'),(3.5,'SFT repeat')]:
+        ax[1].text(center,-.15,label,transform=ax[1].get_xaxis_transform(),ha='center',va='top',fontsize=8)
+    ax[1].legend(frameon=False,fontsize=6.5,ncol=2,loc='upper center',bbox_to_anchor=(.5,-.30));save(fig,'capabilities')
 
     fig,ax=plt.subplots(1,2,figsize=(7,2.5),layout='constrained')
     fail=read('experiments/final_handoff/calculator_failure_audit.json')
-    labels=['Run 1 arithmetic','Run 2 arithmetic','Run 1 GSM8K','Run 2 GSM8K']
+    labels=['Focused model\narithmetic','SFT repeat\narithmetic','Focused model\nGSM8K','SFT repeat\nGSM8K']
     keys=[(rep,sub) for sub in ['arithmetic','gsm8k_easy'] for rep in ['f1','f1r']]
     left=np.zeros(4)
     for field,c,name in [('incorrect_without_call','#a8b3bc','No call'),('incorrect_despite_matching_tool_result',COLORS[1],'Matching tool result, wrong final'),('incorrect_no_matching_tool_result',COLORS[0],'Call without matching result')]:
@@ -217,7 +219,7 @@ def main():
     for field,c,label in [('parseable_and_has_required_function',COLORS[0],'Valid syntax; required function present'),('syntax_invalid',COLORS[1],'Invalid Python')]:
         vals=[code[f'20261213-pretraining-pt25-combine-{r}-a01:{s}'].get(field,0) for r,s in keys]
         ax[1].barh(range(4),vals,left=left,color=c,label=label);left+=vals
-    ax[1].set(yticks=range(4),yticklabels=['Run 1 Python-math','Run 2 Python-math','Run 1 MBPP','Run 2 MBPP'],xlabel='Incorrect answers (count)',title='(b) Code errors by static analysis');ax[1].invert_yaxis();ax[1].legend(fontsize=6,frameon=False,loc='upper center',bbox_to_anchor=(.5,-.24));save(fig,'failure_modes')
+    ax[1].set(yticks=range(4),yticklabels=['Focused model\nPython-math','SFT repeat\nPython-math','Focused model\nMBPP','SFT repeat\nMBPP'],xlabel='Incorrect answers (count)',title='(b) Code errors by static analysis');ax[1].invert_yaxis();ax[1].legend(fontsize=6,frameon=False,loc='upper center',bbox_to_anchor=(.5,-.24));save(fig,'failure_modes')
 
     # Numeric tables keep raw scores and source paths for every plotted comparison.
     records=[]
@@ -264,17 +266,17 @@ def main():
             records.append((name,'experiments/report/colleague_evidence_20261216.json',validate(metric)))
             existing.add(name)
     interval_rows = [
-        ('Run 2: selected minus general, finishing 60', 'f1r_selection:short_fin'),
-        ('Run 2: selected minus general, after 20M RL', 'f1r_selection:short_rl'),
-        ('Run 1: selected minus general, after 10M RL', 'f1_selection:rl10'),
-        ('Run 1 selected: 10M minus 20M RL', 'rl10_minus_rl20:short'),
-        ('Run 1 general: 10M minus 20M RL', 'rl10_minus_rl20:general'),
-        ('Run 1 selected: finishing 120 minus 60, before RL', 'finish120_minus_finish60:short'),
-        ('Run 1 general: finishing 120 minus 60, before RL', 'finish120_minus_finish60:general'),
-        ('Run 1 selected: finishing 120 minus 60, after 20M RL', 'rl_after120_minus_rl_after60:short'),
-        ('Run 1 general: finishing 120 minus 60, after 20M RL', 'rl_after120_minus_rl_after60:general'),
-        ('Run 1: selected minus general, finishing 120', 'f1_selection:finish120_at120'),
-        ('Run 1: selected minus general, finishing 120+20M RL', 'f1_selection:short_rl_at120')]
+        ('SFT repeat: selected minus general, finishing 60', 'f1r_selection:short_fin'),
+        ('SFT repeat: selected minus general, after 20M RL', 'f1r_selection:short_rl'),
+        ('Focused model: selected minus general, after 10M RL', 'f1_selection:rl10'),
+        ('Focused model selected: 10M minus 20M RL', 'rl10_minus_rl20:short'),
+        ('Focused model general: 10M minus 20M RL', 'rl10_minus_rl20:general'),
+        ('Focused model selected: finishing 120 minus 60, before RL', 'finish120_minus_finish60:short'),
+        ('Focused model general: finishing 120 minus 60, before RL', 'finish120_minus_finish60:general'),
+        ('Focused model selected: finishing 120 minus 60, after 20M RL', 'rl_after120_minus_rl_after60:short'),
+        ('Focused model general: finishing 120 minus 60, after 20M RL', 'rl_after120_minus_rl_after60:general'),
+        ('Focused model: selected minus general, finishing 120', 'f1_selection:finish120_at120'),
+        ('Focused model: selected minus general, finishing 120+20M RL', 'f1_selection:short_rl_at120')]
     with (OUT/'confirmation_intervals.tex').open('w') as stream:
         stream.write('\\begin{tabular}{lrr}\n\\toprule\nContrast & Difference (pp) &95\\% interval\\\\\n\\midrule\n')
         for label,key in interval_rows:
@@ -333,10 +335,10 @@ def main():
     # Selection and dose are distinct questions; all intervals are checkpoint-conditional.
     fig,ax=plt.subplots(1,2,figsize=(7,3),layout='constrained')
     first = read('experiments/final_handoff/matched_gsm_results.json')['comparisons']
-    rows=[('Run 1, 60 updates',first['short_fin'],first['short_rl']),
-          ('Run 2, 60 updates',confirmation['comparisons']['f1r_selection:short_fin'],
+    rows=[('Focused model, 60 updates',first['short_fin'],first['short_rl']),
+          ('SFT repeat, 60 updates',confirmation['comparisons']['f1r_selection:short_fin'],
            confirmation['comparisons']['f1r_selection:short_rl']),
-          ('Run 1, 120 updates',confirmation['comparisons']['f1_selection:finish120_at120'],
+          ('Focused model, 120 updates',confirmation['comparisons']['f1_selection:finish120_at120'],
            confirmation['comparisons']['f1_selection:short_rl_at120'])]
     for i,(_,before,after) in enumerate(rows):
         for value,offset,color,marker,label in [(before,-.1,COLORS[0],'o','Before RL'),

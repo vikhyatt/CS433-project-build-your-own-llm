@@ -127,3 +127,15 @@ labeled historical notes, with source provenance in
 `colleague_notes_provenance_20261216.json`; they are not certified by the checks
 above and must not be promoted to official inference results. Independent
 scientific review remains pending.
+
+
+## Descriptive model names
+
+The public report uses **standard math reference** for the earlier pretraining
+without added calculation-page selection, **focused model** for the model with
+calculation pages upweighted, and **SFT repeat** for its second initial SFT
+execution from identical pretrained weights. The **submitted model** is the
+separate full rebuild,RL44149.766811%. The appendix maps these names to original
+record IDs; source filenames and historical evidence keys are unchanged. All
+figure legends, table headings and interval labels use the same names. Numerical
+cells and all139 result rows are unchanged; four main pages/18 total.

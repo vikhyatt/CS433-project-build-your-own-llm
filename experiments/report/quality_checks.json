@@ -1,6 +1,6 @@
 {
   "checked_on": "2026-12-16",
-  "pdf_sha256": "4b3d1ea690b83c7eeb61e8724793ce0f866fd0f0d15d6b753ecd9ee5d0a0aeb3",
+  "pdf_sha256": "925c7b139e72b00da76fb95cef9b367338edd2a53c494befc1d04fa0abbbf59b",
   "total_pages": 18,
   "main_pages": 4,
   "references_page": 5,
@@ -24,7 +24,7 @@
   "ethics_words": 207,
   "metric_checks": "All139 source-linked endpoints pass fixed decoding, task/family/macro aggregation and ledger sums. All107 prior CSV rows preserved byte-equivalent at field level.15 direct count/score table rows independently recomputed.",
   "source_checks": "78 source hashes match;45 newly reconciled full metrics pass aggregation/settings/budget checks;13 saved output/trace files checked, including original PT25 artifact hashes. Exact submitted weight/meta/tokenizer identity recorded in submission_v1_audit_20261216.json.",
-  "latex": "Zero warnings and no overflow. Four main pages, references page5, appendices6-18. All18 pages rendered and visually reviewed; appendix figures/tables kept with their source text.",
+  "latex": "Zero warnings or overflow. Four main pages, references page5, appendices6-18. All18 pages rendered and reviewed; grouped chart labels prevent overlap. Original numeric cells and139 results preserved.",
   "completed_jobs": {
     "matched_short": 5332329,
     "matched_general": 5332330,
@@ -50,7 +50,7 @@
     "f1_general_finish120_rl20M": 5343910
   },
   "new_ablation_status": "All six completed children and ten new full endpoints incorporated in main discussion, summary table, full results and figures. All11 paired bootstrap readouts shown. No candidate promotion; independent scientific review pending.",
-  "overleaf": "Clean source df9f9d64031e57b86da62e721605b57ce149a5b0 published to report mirror f1aefe59d887b1555276b8d4acae185fbaea3c7c.13-input standalone ZIP builds without warnings and matches canonical18-page text. Live Overleaf pull remains unverified.",
+  "overleaf": "Descriptive-name revision awaits clean-source export and report-mirror publication.",
   "protected_file_reference": "a5c7c4a7b1d650e1f2e990788f28ffd1d75088e0",
   "protected_file_check": "All listed protected files match the official upstream release a5c7c4a, which includes the official streaming update; the earlier first release706f357 predates that upstream update.",
   "later_refinement_selection_check": "Original PT26/PT28 recipe adoption mean threshold52.2; best observed two-parent mean51.73472658, below threshold. Individual max52.17222658 retained.",
@@ -81,7 +81,7 @@
   "pointwise_comparisons": 11,
   "abstract_revision": "Leads with actual submitted49.77% and81.19%B; explains exploratory51.40/50.98% as recipe-development runs, with direct-RL controls.",
   "figure2_label": "Aggregate label:95% budget trials (5 configurations), linked to the gray cluster by a leader line. Data unchanged.",
-  "readability_checks": "Pulled and preserved colleague Overleaf edit f140cc1. Submitted49.77% distinguished from exploratory51.40/50.98%. Corrected observed-noise, call-necessity, whitespace, SFT-horizon and averaging-prefix interpretations. Four missing references restored; ethics207 words and AI-use statement retained.",
+  "readability_checks": "Replaced R0/Run1/Run2 in public prose/tables/figures with defined descriptive names. Original checkpoint IDs retained in appendix mapping and records. All139 CSV rows, numeric table cells and11 interval rows unchanged. Correct arithmetic illustration moved to appendix to preserve four main pages.",
   "historical_packaged_score_percent": 51.40194924123496,
   "submission_selection": "User selected full rebuild RL441 on16 December to match the hosted submission/v1 archive. Table1, abstract, compute ledger and Figure2 identify that model; exploratory scores remain unchanged.",
   "new_report_evidence": "experiments/report/submission_audit_20261216.json",
@@ -94,5 +94,11 @@
     "references": 17,
     "prior_endpoints_preserved": 107,
     "direct_table_score_rows": 15
+  },
+  "model_names": {
+    "standard math reference": "Earlier pretraining without extra calculation-page selection; historical R0 record.",
+    "focused model": "Calculation-page pretraining followed by initial SFT; historical Run1.",
+    "SFT repeat": "A second initial SFT execution from the same focused pretrained weights; historical Run2.",
+    "submitted model": "Full from-scratch rebuild, RL441,49.766811%."
   }
 }
