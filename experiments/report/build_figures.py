@@ -148,9 +148,16 @@ def main():
 
     fig,ax=plt.subplots(1,2,figsize=(7,2.9),layout='constrained')
     budget=read('experiments/analysis/20261210-budget95-results.json')['models']
+    allocation_trials=[]
     for name,m in budget.items():
         if m['budget']['fraction_of_budget'] < .94: continue
+        allocation_trials.append(m)
         ax[0].scatter(m['budget']['fraction_of_budget']*100,m['score_percent'],c='#9aa6ae',s=27)
+    ax[0].annotate(f"95% budget trials\n({len(allocation_trials)} configurations)",
+                   xy=(np.mean([m['budget']['fraction_of_budget']*100 for m in allocation_trials]),
+                       np.mean([m['score_percent'] for m in allocation_trials])),
+                   xytext=(98.5,38),ha='right',va='bottom',fontsize=7,color='#515d66',
+                   arrowprops=dict(arrowstyle='-',color='#87949e',linewidth=.75))
     for m,label,c in [(control,'Coverage SFT768',COLORS[0]),(direct,'F1 + direct RL',COLORS[1]),(fin,'F1 + finishing',COLORS[2]),(final,'F1 + finishing + RL',COLORS[3])]:
         x=100*m['budget']['fraction_of_budget'];y=100*m['summary']['final_score'];ax[0].scatter(x,y,color=c,s=45,zorder=3)
         ax[0].annotate(label,(x,y),xytext=(5,4 if m!=fin else -13),textcoords='offset points',fontsize=7)
