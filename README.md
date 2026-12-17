@@ -8,6 +8,15 @@ model, download checksum and reproduction commands. See the
 [report source and evidence](experiments/report/README.md), and
 [repository instructions](AGENTS.md). The course instructions below are retained.
 
+**Team experiment workflow:** read the
+[experiment guide](experiments/README.md) before running team experiments. The
+[shared index](experiments/index.md) and [contributor summaries](experiments/people/)
+link measured results; the [reference recipe](configs/experiments/team_baseline_v1.json)
+records the initial controlled design.
+
+**Kuma data study:** [baseline-to-scaling study plan](experiments/studies/data_scaling_2026-11-30.md),
+and [standalone debugging smoke job](runs/kuma/smoke.sbatch).
+
 You get a fixed compute budget, counted in FLOPs, and an empty model. With that budget you train a small
 language model **from scratch**, to score as high as possible on a **hidden** suite of grade-school math and basic
 Python programming problems. Every model is evaluated the same way: one greedy answer per problem.
