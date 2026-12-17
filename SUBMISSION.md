@@ -3,7 +3,7 @@
 Authors: Sara Amoussi, Chahd Achkrou, Vikhyat Agrawal. Mentor: Giacomo Porpiglia.
 
 This tagged commit contains the experiment runner (`runs/experiment.sh`) that rebuilds our submitted model from
-scratch. The starter code's own documentation is in `README.md`; the team's experiment workflow is in `AGENTS.md` and
+scratch. The starter code's own documentation is in `README.md`; the team's experiment workflow is in
 `experiments/README.md`.
 
 ## The submitted model
