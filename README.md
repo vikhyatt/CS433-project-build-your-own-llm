@@ -2,14 +2,13 @@
 
 # CS-433 Project 2, Option A: Compute-Limited LLM Training for Math & Code
 
-**Team experiment workflow:** read [AGENTS.md](AGENTS.md) and the
+**Team experiment workflow:** read the
 [experiment guide](experiments/README.md) before running team experiments. The
 [shared index](experiments/index.md) and [contributor summaries](experiments/people/)
 link measured results; the [reference recipe](configs/experiments/team_baseline_v1.json)
 records the initial controlled design.
 
-**Kuma data study:** [Slurm/W&B runbook](experiments/kuma.md),
-[baseline-to-scaling study plan](experiments/studies/data_scaling_2026-11-30.md),
+**Kuma data study:** [baseline-to-scaling study plan](experiments/studies/data_scaling_2026-11-30.md),
 and [standalone debugging smoke job](runs/kuma/smoke.sbatch).
 
 You get a fixed compute budget, counted in FLOPs, and an empty model. With that budget you train a small
