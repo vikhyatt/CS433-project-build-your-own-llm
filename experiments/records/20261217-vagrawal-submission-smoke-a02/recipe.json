@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "owner": "vagrawal",
+  "track": "smoke",
+  "hypothesis": "Smoke the integrated official submission branch and re-evaluate the exact hosted RL441 archive with default official inference.",
+  "control": "Unchanged submitted RL441 package49.766811%, original native smoke and fixed native RL.",
+  "changes": [
+    "Diagnostic only: fresh provided smoke, d4/d12 FLOPs, both-domain native RL smoke and full evaluation of the checksum-verified hosted archive. No selected-model updates."
+  ],
+  "selection_rule": "All smoke stages and the full packaged evaluation pass with the original configuration and within budget.",
+  "inputs": [
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261204-vagrawal-selection-01-smoke-a01/base/raw",
+      "destination": "raw",
+      "sha256": "b48e5df7c92f07e63677d2a26c25106e8421a93c78019313ba4611ca65ee29f3",
+      "producer_run": "20261204-vagrawal-selection-01-smoke-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261204-vagrawal-selection-01-smoke-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/task_data/openai--gsm8k",
+      "destination": "task_data/openai--gsm8k",
+      "sha256": "9f2a0446feab6632f08afafc4bff2d1113832be8681f86017c5bf29f07b35e37",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/task_data/google-research-datasets--mbpp",
+      "destination": "task_data/google-research-datasets--mbpp",
+      "sha256": "788390a8d822d066f2c4e49af1bbc63e9e9cdcd595a254fc5d037a4b26f72f1e",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/task_data/TinyGSM--TinyGSM",
+      "destination": "task_data/TinyGSM--TinyGSM",
+      "sha256": "4c36cb3f4972adbff7b979acd9902b4d9b01053c26f06f836db1d4c3aba7aa9a",
+      "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+      "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+    },
+    {
+      "source": "/scratch/vagrawal/cs433-llm/submission-audit-inputs/20261217/submission-v1.tar",
+      "destination": "submission-v1.tar",
+      "sha256": "cb15a7598d872e7ee23e453999cf91525dec1bf6e251b7cab866aeb6928ea2de",
+      "producer_run": "submission-v1-hosted-archive",
+      "uri": "https://drive.google.com/file/d/1WKONnxx3vX5x29-9X0-jvv955HXUV0Fr/view"
+    }
+  ],
+  "stages": [
+    {
+      "name": "source-and-runner-checks",
+      "module": "scripts.verify_submission",
+      "distributed": false,
+      "args": [
+        "--archive={base_dir}/submission-v1.tar",
+        "--output={run_dir}/metrics/static_checks.json"
+      ]
+    },
+    {
+      "name": "flops-small",
+      "module": "scripts.check_flops",
+      "distributed": false,
+      "args": [
+        "--depth=4",
+        "--head-dim=64",
+        "--max-seq-len=256",
+        "--vocab-size=8192"
+      ]
+    },
+    {
+      "name": "flops-baseline",
+      "module": "scripts.check_flops",
+      "distributed": false,
+      "args": [
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "smoke",
+      "module": "scripts.kuma_smoke",
+      "distributed": false,
+      "args": [
+        "--max-source-epochs=2",
+        "--mixture-unit=packed",
+        "--reuse-environment",
+        "--allocation-audit-output={run_dir}/metrics/source_allocation.json"
+      ]
+    },
+    {
+      "name": "native-rl-smoke",
+      "module": "scripts.rl_study",
+      "distributed": false,
+      "args": [
+        "smoke-rl",
+        "--out={run_dir}/metrics/rl_smoke.json"
+      ]
+    },
+    {
+      "name": "hosted-package-evaluation",
+      "module": "scripts.submission_smoke",
+      "distributed": false,
+      "args": [
+        "hosted-eval",
+        "--output={run_dir}/metrics/final.json"
+      ]
+    }
+  ]
+}

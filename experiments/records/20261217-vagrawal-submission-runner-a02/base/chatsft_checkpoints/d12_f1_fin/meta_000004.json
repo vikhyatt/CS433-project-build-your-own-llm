@@ -1,0 +1,124 @@
+{
+  "step": 4,
+  "val_bpb": 2.5150401290071946,
+  "model_config": {
+    "sequence_len": 1024,
+    "vocab_size": 32768,
+    "n_layer": 4,
+    "n_head": 2,
+    "n_kv_head": 2,
+    "n_embd": 256,
+    "window_pattern": "L"
+  },
+  "user_config": {
+    "run": "20261217-vagrawal-submission-runner-a02-runner",
+    "device_type": "cuda",
+    "source": "sft",
+    "model_tag": "d12_f1_sft",
+    "model_step": 10,
+    "output_tag": "d12_f1_fin",
+    "load_optimizer": 0,
+    "num_iterations": 4,
+    "max_seq_len": 1024,
+    "device_batch_size": 32,
+    "batch_size": 64,
+    "embedding_lr": 0.3,
+    "unembedding_lr": 0.008,
+    "matrix_lr": 0.02,
+    "init_lr_frac": 0.3,
+    "warmup_ratio": 0.1,
+    "warmdown_ratio": 0.5,
+    "final_lr_frac": 0.0,
+    "eval_every": 2,
+    "eval_tokens": 65536,
+    "val_every": -1,
+    "val_max_problems": 400,
+    "val_suite": "data/val",
+    "save_every": 2,
+    "mixture": "gsm8k_short:12,gsm8k_full:1,mbpp_full:4,tinygsm_full:0.04",
+    "tool_start_weight": 1.0
+  },
+  "max_seq_len": 1024,
+  "device_batch_size": 32,
+  "batch_size": 64,
+  "total_batch_size": 65536,
+  "compute_ledger": {
+    "stages": [
+      {
+        "uid": "1ae4f278fb514116a1896c16d15a4e0f",
+        "stage": "base_train",
+        "flops": 53601474969600.0,
+        "finished_at": "2026-12-16T23:37:31+00:00",
+        "run": "20261217-vagrawal-submission-runner-a02-runner",
+        "model_tag": "d12_f1",
+        "step": 20,
+        "tokens": 655360,
+        "mixture": {
+          "fineweb": 0.2,
+          "finemath_rest": 0.22857142857142856,
+          "finemath_calc": 0.22857142857142856,
+          "codeparrot": 0.34285714285714286
+        },
+        "init_from": null,
+        "data": {
+          "pretrain": {
+            "fineweb": "c4ced5f35c41f11b82e4b313a14747842cc1018b1ebc537799e7e1a680c6ad2a",
+            "finemath_rest": "45bf72d26c18ae54fa855d033aa2a817d15eada227a51ccd4a213c39f9e83f64",
+            "finemath_calc": "dfcbafda9ca5aa70ab7440c64994b65474d8f64626563cd980338ed148b62363",
+            "codeparrot": "922c3db8860907ea8438fda4e1865de24ffe1c80c503e1b213c0184c98537d39"
+          }
+        },
+        "source_tokens": {
+          "fineweb": 131072,
+          "finemath_rest": 149504,
+          "finemath_calc": 149504,
+          "codeparrot": 225280
+        },
+        "mixture_unit": "packed"
+      },
+      {
+        "uid": "08070aaeb89b428fad013a282dc5ae16",
+        "stage": "sft",
+        "flops": 53601474969600.0,
+        "finished_at": "2026-12-16T23:38:13+00:00",
+        "run": "20261217-vagrawal-submission-runner-a02-runner",
+        "model_tag": "d12_f1_sft",
+        "step": 10,
+        "tokens": 655360,
+        "mixture": "gsm8k_full:2,mbpp_full:2,tinygsm_full:1,metamathqa_full:1,magicoder_full:1,smoltalk_full:1",
+        "parent": "base:d12_f1:20",
+        "data": {
+          "sft": {
+            "gsm8k_full": "ab8f8e74f10e691fb9b5e67c29d2f43634aada5db4d212a07455a1a93155e42b",
+            "mbpp_full": "4babcd09c4df9607b7f415c08bc08310cb47fe8a2f97815b0b553ba5f28f5d25",
+            "tinygsm_full": "bc7dae5643d78919382388c9c5dc01fbf7b1a4edb6c59f139d0da3c4da91d299",
+            "metamathqa_full": "9868a250e78078ce56d40008de152c10f78db92dd26887fc1e239b1da0f992e7",
+            "magicoder_full": "de2ec48fb9d78ac2cd3075e0179d2ac857d85d9d26a6aae2d47a35f47cd043a1",
+            "smoltalk_full": "9273296248ddf24641d69d93b233e3d6cc4bb9affe9dee7f4842bb5d556fbbb5"
+          }
+        }
+      },
+      {
+        "uid": "543b45993ad84966a32ac0a4bf3d2b8e",
+        "stage": "sft",
+        "flops": 21440589987840.0,
+        "finished_at": "2026-12-16T23:38:25+00:00",
+        "run": "20261217-vagrawal-submission-runner-a02-runner",
+        "model_tag": "d12_f1_fin",
+        "step": 4,
+        "tokens": 262144,
+        "mixture": "gsm8k_short:12,gsm8k_full:1,mbpp_full:4,tinygsm_full:0.04",
+        "parent": "sft:d12_f1_sft:10",
+        "data": {
+          "sft": {
+            "gsm8k_short": "f3adea21dc18770b998c0633aaf6a9b4383074af304f15b06649a3f458aa53ba",
+            "gsm8k_full": "ab8f8e74f10e691fb9b5e67c29d2f43634aada5db4d212a07455a1a93155e42b",
+            "mbpp_full": "4babcd09c4df9607b7f415c08bc08310cb47fe8a2f97815b0b553ba5f28f5d25",
+            "tinygsm_full": "bc7dae5643d78919382388c9c5dc01fbf7b1a4edb6c59f139d0da3c4da91d299"
+          }
+        }
+      }
+    ],
+    "train_flops": 128643539927040.0
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "20261217-vagrawal-submission-smoke-a02": {
+    "status": "executed",
+    "source_commit": "fc38840db1c628d2426439fe40014735bc0fe7d0",
+    "stages": [
+      {
+        "name": "source-and-runner-checks",
+        "exit_code": 0,
+        "seconds": 1.2228270480409265
+      },
+      {
+        "name": "flops-small",
+        "exit_code": 0,
+        "seconds": 14.581391719169915
+      },
+      {
+        "name": "flops-baseline",
+        "exit_code": 0,
+        "seconds": 12.500909538008273
+      },
+      {
+        "name": "smoke",
+        "exit_code": 0,
+        "seconds": 232.75726683065295
+      },
+      {
+        "name": "native-rl-smoke",
+        "exit_code": 0,
+        "seconds": 88.07870523817837
+      },
+      {
+        "name": "hosted-package-evaluation",
+        "exit_code": 0,
+        "seconds": 53.399485152214766
+      }
+    ],
+    "wandb": {
+      "url": "https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-experiments/runs/lpwh66qn",
+      "id": "lpwh66qn",
+      "entity": "zeusisgreat-indian-institute-of-technology-bombay",
+      "started_at": "2026-12-16T23:24:54+00:00"
+    },
+    "archive_receipt": {
+      "source": "/scratch/vagrawal/cs433-submission-20261217/attempts/20261217-vagrawal-submission-smoke-a02",
+      "archive": "/scratch/vagrawal/cs433-submission-20261217/archives/20261217-vagrawal-submission-smoke-a02",
+      "verified_at": "2026-12-16T23:32:27+00:00",
+      "artifact_index_sha256": "1eeada86688b6f2aa3821837957c45b1090d2b973fddf965f25d5b97534637ed",
+      "full_rsync_checksum_verified": true,
+      "raw_hashes": {
+        "HuggingFaceTB--finemath/finemath-4plus/train/00000.parquet": {
+          "bytes": 286267316,
+          "sha256": "5d0b26114b4cf309c82a4ba8f6f45857480b27812e23a46b61b45e8bbed61fe5"
+        },
+        "codeparrot--codeparrot-clean/default/train/00000.parquet": {
+          "bytes": 187416754,
+          "sha256": "6fd640511820bd5625e94a165583f00b68c65a208fa43aea41768385ad41ed94"
+        }
+      },
+      "storage_policy": "scratch",
+      "durable_backup": false
+    }
+  },
+  "20261217-vagrawal-submission-runner-a02": {
+    "status": "executed",
+    "source_commit": "fc38840db1c628d2426439fe40014735bc0fe7d0",
+    "stages": [
+      {
+        "name": "flops-baseline",
+        "exit_code": 0,
+        "seconds": 15.835568655282259
+      },
+      {
+        "name": "standalone-tiny-runner",
+        "exit_code": 0,
+        "seconds": 829.9374614562839
+      }
+    ],
+    "wandb": {
+      "url": "https://forge.coreweave.com/wandb/zeusisgreat-indian-institute-of-technology-bombay/cs433-experiments/runs/vgv97enw",
+      "id": "vgv97enw",
+      "entity": "zeusisgreat-indian-institute-of-technology-bombay",
+      "started_at": "2026-12-16T23:25:54+00:00"
+    },
+    "archive_receipt": {
+      "source": "/scratch/vagrawal/cs433-submission-20261217/attempts/20261217-vagrawal-submission-runner-a02",
+      "archive": "/scratch/vagrawal/cs433-submission-20261217/archives/20261217-vagrawal-submission-runner-a02",
+      "verified_at": "2026-12-16T23:41:08+00:00",
+      "artifact_index_sha256": "bc4b1a5b4563e9cedebeaa227dfbcc66d928fa3f2f939aa3b3d4183e70cff385",
+      "full_rsync_checksum_verified": true,
+      "raw_hashes": {
+        "HuggingFaceFW--fineweb/sample-10BT/train/00000.parquet": {
+          "bytes": 2147292183,
+          "sha256": "6b552ea48424648dc86d00df276f93fdfc55e9ad342ce3e4affc23a3a370792b"
+        },
+        "HuggingFaceTB--finemath/finemath-4plus/train/00000.parquet": {
+          "bytes": 286267316,
+          "sha256": "5d0b26114b4cf309c82a4ba8f6f45857480b27812e23a46b61b45e8bbed61fe5"
+        },
+        "codeparrot--codeparrot-clean/default/train/00000.parquet": {
+          "bytes": 187416754,
+          "sha256": "6fd640511820bd5625e94a165583f00b68c65a208fa43aea41768385ad41ed94"
+        }
+      },
+      "storage_policy": "scratch",
+      "durable_backup": false
+    }
+  }
+}

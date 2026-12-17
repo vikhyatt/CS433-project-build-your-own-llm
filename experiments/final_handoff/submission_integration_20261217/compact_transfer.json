@@ -1,0 +1,269 @@
+{
+  "files": {
+    "20261217-vagrawal-submission-smoke-a02/review.md": {
+      "bytes": 539,
+      "sha256": "30aa591c063518204225e96f9cecdac73bf3fc8c7cee4e5431a637962a51ee1d"
+    },
+    "20261217-vagrawal-submission-smoke-a02/environment.json": {
+      "bytes": 6297,
+      "sha256": "34a5742976307b28032f8ad70fdca82731d8911989fe333b4c0f0c121bd752d8"
+    },
+    "20261217-vagrawal-submission-smoke-a02/recipe.json": {
+      "bytes": 4271,
+      "sha256": "3032f2efeb6f8c39f196c13b4a64fa902aae7e3e6ba304d7d5d51431f603f146"
+    },
+    "20261217-vagrawal-submission-smoke-a02/artifacts.json": {
+      "bytes": 12577,
+      "sha256": "1eeada86688b6f2aa3821837957c45b1090d2b973fddf965f25d5b97534637ed"
+    },
+    "20261217-vagrawal-submission-smoke-a02/events.jsonl": {
+      "bytes": 7288,
+      "sha256": "8e2c6e1f331f6388f492ab25e48f90e2192c15888eda48bf4271e9f783aed228"
+    },
+    "20261217-vagrawal-submission-smoke-a02/archive.json": {
+      "bytes": 267,
+      "sha256": "6017ce87e32aee4a1c32d966e7e26d0a70cee452f2ee54791136b427d9e24425"
+    },
+    "20261217-vagrawal-submission-smoke-a02/run.json": {
+      "bytes": 12097,
+      "sha256": "a74fee253c1076fb5939486d7b9ca4e57d7bf8fb53e60c4bc58be1117cf9ccd0"
+    },
+    "20261217-vagrawal-submission-smoke-a02/source_hashes.json": {
+      "bytes": 768233,
+      "sha256": "9e9ecdd45a3d2d917d0f210b2bd14af3e91d02bcc95ac59914d884b775a56ab2"
+    },
+    "20261217-vagrawal-submission-smoke-a02/metrics/rl_smoke.json": {
+      "bytes": 2509,
+      "sha256": "9c20b41cc06e89186187ffc9021abd0688bc3f43b6014bf915d2dcc42579878d"
+    },
+    "20261217-vagrawal-submission-smoke-a02/metrics/source_allocation.json": {
+      "bytes": 517,
+      "sha256": "89d980e3ebbe7da3a866a3f2c259723eb9926a3df09b71a9343d650abc34a8c7"
+    },
+    "20261217-vagrawal-submission-smoke-a02/metrics/final.json": {
+      "bytes": 1390,
+      "sha256": "351aa83e2a4fda50f3b03bbf451f40f7a799c635800cbb7d509b9876fff80257"
+    },
+    "20261217-vagrawal-submission-smoke-a02/metrics/static_checks.json": {
+      "bytes": 582,
+      "sha256": "cf26e9ba5388580e4091cb9ded9ddb1627a7d1be6ba2b06854ef507b5ffd6556"
+    },
+    "20261217-vagrawal-submission-smoke-a02/base/chatsft_checkpoints/smoke/meta_000040.json": {
+      "bytes": 2572,
+      "sha256": "646aa8c7170419c2f5ee0ce9d843376c94ea2946998fabd78104411b4cc16e7c"
+    },
+    "20261217-vagrawal-submission-smoke-a02/base/chatrl_checkpoints/rl-smoke/meta_000006.json": {
+      "bytes": 2476,
+      "sha256": "a7b280d5ef6a9d6bb6277a0202ac00b82bfbb28224d845c2c81593c1c415b7dc"
+    },
+    "20261217-vagrawal-submission-smoke-a02/base/hosted/submission-v1/policy/meta_000441.json": {
+      "bytes": 3926,
+      "sha256": "a75d966119d0ae3423b4d004b750dd173b4eeb9b08716cde1cd0dfc114d9248d"
+    },
+    "20261217-vagrawal-submission-smoke-a02/base/submission_smoke/policy/meta_000040.json": {
+      "bytes": 2572,
+      "sha256": "646aa8c7170419c2f5ee0ce9d843376c94ea2946998fabd78104411b4cc16e7c"
+    },
+    "20261217-vagrawal-submission-smoke-a02/base/data/codeparrot/manifest.json": {
+      "bytes": 1462,
+      "sha256": "f14fd5a55a82ec8bfa89f824930788f1430f25e646b56dfe4abb2442cec18371"
+    },
+    "20261217-vagrawal-submission-smoke-a02/base/data/finemath/manifest.json": {
+      "bytes": 1460,
+      "sha256": "a74e176cac45e143070cf1a075b3a1981c4967277dcbb5487017ee8bfc9c9684"
+    },
+    "20261217-vagrawal-submission-smoke-a02/base/data/sft/tinygsm/manifest.json": {
+      "bytes": 1710,
+      "sha256": "cb32be2ed2f2da496d3aaed95bec87af53f06655002113684251bbb29e49246b"
+    },
+    "20261217-vagrawal-submission-smoke-a02/base/data/sft/gsm8k/manifest.json": {
+      "bytes": 1348,
+      "sha256": "2743faa94b2dd27f5dc019182c3b564891d9d1a6bce058dc4cec95e3c156faa6"
+    },
+    "20261217-vagrawal-submission-smoke-a02/base/data/sft/mbpp/manifest.json": {
+      "bytes": 2848,
+      "sha256": "9725511e7c737253589a2fd239cf025f062dff74a5eb8b92cc6210a407b1be82"
+    },
+    "20261217-vagrawal-submission-smoke-a02/base/data/rl/tinygsm/manifest.json": {
+      "bytes": 1515,
+      "sha256": "db49c15841a2cf8dba85857635647eb9c74b599e10cdda5e7ff5b0e1ee8ba443"
+    },
+    "20261217-vagrawal-submission-smoke-a02/base/data/rl/gsm8k/manifest.json": {
+      "bytes": 1449,
+      "sha256": "7e625a42c9d4dbaabbc5320f156a3b9b71f1b6dc936fdf86f26ccbb19a2c7a70"
+    },
+    "20261217-vagrawal-submission-smoke-a02/base/data/rl/mbpp/manifest.json": {
+      "bytes": 1445,
+      "sha256": "637f166a0f91ece7adc77d86e9a96b6bf53cd9a4e23f77045e92937a7074b6ae"
+    },
+    "20261217-vagrawal-submission-smoke-a02/base/base_checkpoints/smoke/meta_000100.json": {
+      "bytes": 3246,
+      "sha256": "47551b13e3c77d0425930917ff6e091c4259ac82acc61b885935351b1caeafc8"
+    },
+    "20261217-vagrawal-submission-smoke-a02/base/task_data/openai--gsm8k/main/train/manifest.json": {
+      "bytes": 17,
+      "sha256": "fd9cfeeb8fcf1b7b5a57854e62ceaf837d28460b1e91e0ebeedaf30770592ac2"
+    },
+    "20261217-vagrawal-submission-smoke-a02/base/task_data/google-research-datasets--mbpp/full/prompt/manifest.json": {
+      "bytes": 17,
+      "sha256": "fd9cfeeb8fcf1b7b5a57854e62ceaf837d28460b1e91e0ebeedaf30770592ac2"
+    },
+    "20261217-vagrawal-submission-smoke-a02/base/task_data/google-research-datasets--mbpp/full/train/manifest.json": {
+      "bytes": 17,
+      "sha256": "fd9cfeeb8fcf1b7b5a57854e62ceaf837d28460b1e91e0ebeedaf30770592ac2"
+    },
+    "20261217-vagrawal-submission-smoke-a02/base/task_data/google-research-datasets--mbpp/full/validation/manifest.json": {
+      "bytes": 17,
+      "sha256": "fd9cfeeb8fcf1b7b5a57854e62ceaf837d28460b1e91e0ebeedaf30770592ac2"
+    },
+    "20261217-vagrawal-submission-runner-a02/review.md": {
+      "bytes": 540,
+      "sha256": "b8681f9f3552a3708a216a04c921ee3684ad1d150c0699a12108279e4b37ca79"
+    },
+    "20261217-vagrawal-submission-runner-a02/environment.json": {
+      "bytes": 6297,
+      "sha256": "1716b6be15a36ea50634ef06c6940a7d6c3882011f4771dc93ea32397db58de6"
+    },
+    "20261217-vagrawal-submission-runner-a02/recipe.json": {
+      "bytes": 2898,
+      "sha256": "5920be63e6d3cb56aed2b019ed7c1781f9602f14526bc2d4ce2b61a5c12e5e79"
+    },
+    "20261217-vagrawal-submission-runner-a02/artifacts.json": {
+      "bytes": 16305,
+      "sha256": "bc4b1a5b4563e9cedebeaa227dfbcc66d928fa3f2f939aa3b3d4183e70cff385"
+    },
+    "20261217-vagrawal-submission-runner-a02/events.jsonl": {
+      "bytes": 3484,
+      "sha256": "bd2f516e0260f8e2591f4cd63f8077f5919ecfd99ba7998f365004d7c42d96db"
+    },
+    "20261217-vagrawal-submission-runner-a02/archive.json": {
+      "bytes": 268,
+      "sha256": "744cf54a6760a2d14e44186d1066632ba21e3ef996e1385be1b1b33e90b68f7e"
+    },
+    "20261217-vagrawal-submission-runner-a02/run.json": {
+      "bytes": 7010,
+      "sha256": "e790efe49a4c3229f8d1956db3d91fd7c9b72b8f6126f8def97bf4eb4a320b1b"
+    },
+    "20261217-vagrawal-submission-runner-a02/source_hashes.json": {
+      "bytes": 768233,
+      "sha256": "9e9ecdd45a3d2d917d0f210b2bd14af3e91d02bcc95ac59914d884b775a56ab2"
+    },
+    "20261217-vagrawal-submission-runner-a02/metrics/tiny_runner.json": {
+      "bytes": 591,
+      "sha256": "250b1d9ac039d175dc24f444079a00329ebcee4e082303f427e2ac5990e0e577"
+    },
+    "20261217-vagrawal-submission-runner-a02/metrics/tiny_evaluation.json": {
+      "bytes": 1182,
+      "sha256": "f479b9c90a034a7b114038d013ac4770577e70f53431d966311a986f58b4569f"
+    },
+    "20261217-vagrawal-submission-runner-a02/base/chatsft_checkpoints/d12_f1_sft/meta_000010.json": {
+      "bytes": 3522,
+      "sha256": "c429a8bd2d1cbb6e936f0dc46079337b908fcf83fc2e6bd5c48af1545534fbcf"
+    },
+    "20261217-vagrawal-submission-runner-a02/base/chatsft_checkpoints/d12_f1_fin/meta_000004.json": {
+      "bytes": 4370,
+      "sha256": "fd74f0977b478f56c290b6761ed555fa3863f5c654706aa0373ab6aea9c063d8"
+    },
+    "20261217-vagrawal-submission-runner-a02/base/chatsft_checkpoints/d12_f1_fin/meta_000002.json": {
+      "bytes": 4370,
+      "sha256": "23f6576ab7ab5717ace4da94a4c0340bdee0b0826e45f70ff7246270a85f5921"
+    },
+    "20261217-vagrawal-submission-runner-a02/base/chatrl_checkpoints/d12_f1_rl/meta_000003.json": {
+      "bytes": 4032,
+      "sha256": "0c8ec66b3dcd9dadc21cf2c682af849d9e28103952f760b944ef8859d8e05449"
+    },
+    "20261217-vagrawal-submission-runner-a02/base/data/fineweb/manifest.json": {
+      "bytes": 1455,
+      "sha256": "0114949e984643b933209273a47abc1139796d0fd78de010736b5b8bdab8ad44"
+    },
+    "20261217-vagrawal-submission-runner-a02/base/data/finemath_rest/manifest.json": {
+      "bytes": 1553,
+      "sha256": "a175fcf97d9e3d7b3806b5d464d257407631892ad646f6610a107251df1c94c2"
+    },
+    "20261217-vagrawal-submission-runner-a02/base/data/codeparrot/manifest.json": {
+      "bytes": 1462,
+      "sha256": "0bb1fe11138d0fa0e27f00e2008602bd42e5c6fbf683c533322b498267e1e413"
+    },
+    "20261217-vagrawal-submission-runner-a02/base/data/finemath_calc/manifest.json": {
+      "bytes": 1549,
+      "sha256": "a10865775ed69f86cf646c4316775499af472afb4c12d71364da9f40689d38bf"
+    },
+    "20261217-vagrawal-submission-runner-a02/base/data/sft/gsm8k_short/manifest.json": {
+      "bytes": 1432,
+      "sha256": "a52a61200c2a2ece32071a040495d93dafccced0ea89d6ce7937ae9f1c2bdc98"
+    },
+    "20261217-vagrawal-submission-runner-a02/base/data/sft/gsm8k_full/manifest.json": {
+      "bytes": 1396,
+      "sha256": "0d2872460604efcfdd62cce023fd4a8ffdce6fb8aef05a4c5872c2a6ef2af0c6"
+    },
+    "20261217-vagrawal-submission-runner-a02/base/data/sft/smoltalk_full/manifest.json": {
+      "bytes": 2916,
+      "sha256": "cdf94d16b65220dfbd7ef23b8e0669a7dc8ea229314183bab197e7d18803e181"
+    },
+    "20261217-vagrawal-submission-runner-a02/base/data/sft/metamathqa_full/manifest.json": {
+      "bytes": 1402,
+      "sha256": "8d65642c96e77af9035441111cc1c2a6b3969e293e2c691be2cc9eb3e2e02417"
+    },
+    "20261217-vagrawal-submission-runner-a02/base/data/sft/magicoder_full/manifest.json": {
+      "bytes": 1424,
+      "sha256": "4a283eeda768e73477b03c879110336ea5743f6b13a4fd76497e06b10d7c6305"
+    },
+    "20261217-vagrawal-submission-runner-a02/base/data/sft/tinygsm_full/manifest.json": {
+      "bytes": 1736,
+      "sha256": "9e93dbef3e4501eaecf0ebb2003af2f024be232c3e138d23057564445d352fbf"
+    },
+    "20261217-vagrawal-submission-runner-a02/base/data/sft/mbpp_full/manifest.json": {
+      "bytes": 2874,
+      "sha256": "72ec5340d07ec2770951d142d29531d939f22af0fb35c8d8d0992fcdf6ecff14"
+    },
+    "20261217-vagrawal-submission-runner-a02/base/data/rl/tinygsm/manifest.json": {
+      "bytes": 1515,
+      "sha256": "605f833641b3f2e41424888d64a3942e83be85247284944d27bdcc8d320339e6"
+    },
+    "20261217-vagrawal-submission-runner-a02/base/data/rl/gsm8k/manifest.json": {
+      "bytes": 1449,
+      "sha256": "bd4c62a5fc5afdbdd37d6933b88b92d28f0dac7614d31c2415f363091bf42be5"
+    },
+    "20261217-vagrawal-submission-runner-a02/base/data/rl/mbpp/manifest.json": {
+      "bytes": 1445,
+      "sha256": "d404c648234b9a9b812836fcb41b45ff0ce1484f334f8d395cfa076f0810cbce"
+    },
+    "20261217-vagrawal-submission-runner-a02/base/runner-package/policy/meta_000003.json": {
+      "bytes": 4032,
+      "sha256": "0c8ec66b3dcd9dadc21cf2c682af849d9e28103952f760b944ef8859d8e05449"
+    },
+    "20261217-vagrawal-submission-runner-a02/base/base_checkpoints/d12_f1/meta_000020.json": {
+      "bytes": 4315,
+      "sha256": "630936ef71d676694f765e82169168436190ce46d384bab212401ac8302cc605"
+    },
+    "20261217-vagrawal-submission-runner-a02/base/task_data/openai--gsm8k/main/train/manifest.json": {
+      "bytes": 17,
+      "sha256": "fd9cfeeb8fcf1b7b5a57854e62ceaf837d28460b1e91e0ebeedaf30770592ac2"
+    },
+    "20261217-vagrawal-submission-runner-a02/base/task_data/HuggingFaceTB--smol-smoltalk/default/train/manifest.json": {
+      "bytes": 68,
+      "sha256": "77799677ba653a310b26aa6e17941bb6f9822d07658036682f610631d1e9c76e"
+    },
+    "20261217-vagrawal-submission-runner-a02/base/task_data/google-research-datasets--mbpp/full/prompt/manifest.json": {
+      "bytes": 17,
+      "sha256": "fd9cfeeb8fcf1b7b5a57854e62ceaf837d28460b1e91e0ebeedaf30770592ac2"
+    },
+    "20261217-vagrawal-submission-runner-a02/base/task_data/google-research-datasets--mbpp/full/train/manifest.json": {
+      "bytes": 17,
+      "sha256": "fd9cfeeb8fcf1b7b5a57854e62ceaf837d28460b1e91e0ebeedaf30770592ac2"
+    },
+    "20261217-vagrawal-submission-runner-a02/base/task_data/google-research-datasets--mbpp/full/validation/manifest.json": {
+      "bytes": 17,
+      "sha256": "fd9cfeeb8fcf1b7b5a57854e62ceaf837d28460b1e91e0ebeedaf30770592ac2"
+    },
+    "20261217-vagrawal-submission-runner-a02/base/task_data/meta-math--MetaMathQA/default/train/manifest.json": {
+      "bytes": 17,
+      "sha256": "fd9cfeeb8fcf1b7b5a57854e62ceaf837d28460b1e91e0ebeedaf30770592ac2"
+    },
+    "20261217-vagrawal-submission-runner-a02/base/task_data/ise-uiuc--Magicoder-OSS-Instruct-75K/default/train/manifest.json": {
+      "bytes": 17,
+      "sha256": "fd9cfeeb8fcf1b7b5a57854e62ceaf837d28460b1e91e0ebeedaf30770592ac2"
+    }
+  },
+  "checks": "All downloaded compact-record sizes and SHA256 values match the source manifest; complete archives were verified by the remote wrapper."
+}

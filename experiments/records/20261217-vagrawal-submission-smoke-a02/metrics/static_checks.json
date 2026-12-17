@@ -1,0 +1,24 @@
+{
+  "sources": {
+    "protected_files": 24,
+    "recipe_files": 26
+  },
+  "runner": {
+    "commands_checked": 13,
+    "supported_training_gpus": 1,
+    "NPROC4_behavior": "Same single-GPU commands; requested count is not honored."
+  },
+  "report": {
+    "endpoints": 139,
+    "evidence_hashes": 78,
+    "citations": 17
+  },
+  "package": {
+    "payload_files": 8,
+    "source_fingerprints": 12,
+    "selected_step": 441,
+    "total_flops": 2.4357087318979425e+18,
+    "budget_percent": 81.19029106326475,
+    "limit": "Integrity and recorded evidence check; no new inference."
+  }
+}

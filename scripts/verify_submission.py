@@ -76,7 +76,7 @@ def check_report():
     rows = list(csv.DictReader((report / 'results.csv').open()))
     for row in rows:
         score = 25 * sum(int(row[k]) / n for k, n in zip('AGPM', (200, 147, 200, 91)))
-        if not math.isclose(score, float(row['score_percent']), abs_tol=1e-8):
+        if not math.isclose(score, float(row['score_percent']), rel_tol=0, abs_tol=1e-8):
             raise ValueError(f'Report aggregation mismatch: {row["run"]}')
     text = (report / 'main.tex').read_text()
     labels = re.findall(r'\\label\{([^}]+)\}', text)
@@ -122,7 +122,7 @@ def check_archive(path, card):
     ledger = json.loads(contents['policy/meta_000441.json'])['compute_ledger']
     if [stage['step'] for stage in ledger['stages']] != [5176, 768, 60, 441]:
         raise ValueError('Wrong selected lineage')
-    if not math.isclose(sum(stage['flops'] for stage in ledger['stages']), ledger['train_flops'], abs_tol=512):
+    if not math.isclose(sum(stage['flops'] for stage in ledger['stages']), ledger['train_flops'], rel_tol=0, abs_tol=512):
         raise ValueError('Ledger stage sum mismatch')
     if ledger['train_flops'] != card['selected']['train_flops'] or ledger['train_flops'] > 3e18:
         raise ValueError('Unexpected or over-budget lineage')

@@ -1,0 +1,59 @@
+{
+  "name": "fineweb",
+  "kind": "pretrain",
+  "pipeline_version": "1.1",
+  "spec": {
+    "registry": "fineweb",
+    "num_shards": 1,
+    "max_docs": 20000
+  },
+  "inputs": [
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/0.parquet",
+      "sha256": null
+    }
+  ],
+  "counts": {
+    "raw": 1048581,
+    "empty": 0,
+    "filtered": 0,
+    "duplicates": 164,
+    "contaminated": 0,
+    "train": 20000,
+    "val": 2000
+  },
+  "train_chars": 61578153,
+  "decontamination": {
+    "suites": [
+      {
+        "file": "code_val.jsonl",
+        "dir": "val",
+        "sha256": "2d8b9a099ac3cee47d71c8ca27f4958eeafb34da17b54eccdc84289b9f9909e1"
+      },
+      {
+        "file": "math_val.jsonl",
+        "dir": "val",
+        "sha256": "51f486f5817e0890d6d12718afe7f50489f28c8626777a0e3c5add9c2c014a32"
+      }
+    ],
+    "ngram": 13,
+    "ngram_short": 8,
+    "removed": 0,
+    "examples": []
+  },
+  "data_flops": 0.0,
+  "outputs": [
+    {
+      "file": "train/part_00000.parquet",
+      "bytes": 38316647,
+      "content_sha256": "5f0af88929f07499bceca0ef4f079e031373e4eb7917c90d9a960622ed7fb560"
+    },
+    {
+      "file": "val/part_00000.parquet",
+      "bytes": 3660375,
+      "content_sha256": "04b4f327b7f800f6d4e367f3d26306281a73b8b367322a4e2ee76b1c69c1e489"
+    }
+  ],
+  "fingerprint": "c4ced5f35c41f11b82e4b313a14747842cc1018b1ebc537799e7e1a680c6ad2a",
+  "built_at": "2026-12-16T23:32:00+00:00"
+}

@@ -3,7 +3,7 @@
 Authors: Sara Amoussi, Chahd Achkrou, Vikhyat Agrawal. Mentor: Giacomo Porpiglia.
 
 This branch contains the experiment runner (`runs/experiment.sh`) that rebuilds our submitted model from
-scratch. The starter code's own documentation is in `README.md`; the team's experiment workflow is in `AGENTS.md` and
+scratch. The starter code's own documentation is in `README.md`; the team's experiment workflow is in
 `experiments/README.md`.
 
 ## The submitted model
@@ -77,5 +77,6 @@ Use the frozen `uv` CPU extra for laptop development.
 Historical study gates remain strict at their recorded source revisions. Current
 submission identity is pinned separately; no historical evidence hashes are changed.
 The single-GPU limitation is deliberate and documented, not a claim of NPROC>1
-support. The existing `submission-v1` tag is retained as the original package code;
-use the final checked commit URL supplied with the report for the integrated evidence.
+support. The original `submission-v1` tag is preserved. The integrated, checked release is
+[`submission-v1-audited-20261217`](https://github.com/vikhyatt/CS433-project-build-your-own-llm/tree/submission-v1-audited-20261217),
+also on branch `submission/v1`. Use its immutable commit URL in the submission form.

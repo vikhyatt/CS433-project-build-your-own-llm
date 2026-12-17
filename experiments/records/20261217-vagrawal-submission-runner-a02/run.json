@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "id": "20261217-vagrawal-submission-runner-a02",
+  "recipe": {
+    "version": 1,
+    "owner": "vagrawal",
+    "track": "smoke",
+    "hypothesis": "Execute the exact submission runner from a fresh small-scale base and a separate frozen GPU environment.",
+    "control": "runs/experiment.sh REPRO_SCALE=tiny; no full-size model result.",
+    "changes": [
+      "Only the existing declared tiny diagnostic settings apply. Source, catalog filters, SFT and fixed native RL modules remain unchanged. Isolated environment prevents shared uv synchronization."
+    ],
+    "selection_rule": "Runner finishes all stages, both evaluations and packaging; exact source hashes remain unchanged. Never a submission candidate.",
+    "inputs": [
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261204-vagrawal-selection-01-smoke-a01/base/raw",
+        "destination": "raw",
+        "sha256": "b48e5df7c92f07e63677d2a26c25106e8421a93c78019313ba4611ca65ee29f3",
+        "producer_run": "20261204-vagrawal-selection-01-smoke-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261204-vagrawal-selection-01-smoke-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/task_data/openai--gsm8k",
+        "destination": "task_data/openai--gsm8k",
+        "sha256": "9f2a0446feab6632f08afafc4bff2d1113832be8681f86017c5bf29f07b35e37",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/task_data/google-research-datasets--mbpp",
+        "destination": "task_data/google-research-datasets--mbpp",
+        "sha256": "788390a8d822d066f2c4e49af1bbc63e9e9cdcd595a254fc5d037a4b26f72f1e",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      },
+      {
+        "source": "/scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01/base/task_data/TinyGSM--TinyGSM",
+        "destination": "task_data/TinyGSM--TinyGSM",
+        "sha256": "4c36cb3f4972adbff7b979acd9902b4d9b01053c26f06f836db1d4c3aba7aa9a",
+        "producer_run": "20261203-vagrawal-coverage-01-prep-a01",
+        "uri": "file:///scratch/vagrawal/cs433-llm/archives/20261203-vagrawal-coverage-01-prep-a01"
+      }
+    ],
+    "stages": [
+      {
+        "name": "flops-baseline",
+        "module": "scripts.check_flops",
+        "distributed": false,
+        "args": [
+          "--depth=12",
+          "--aspect-ratio=64",
+          "--head-dim=128",
+          "--max-seq-len=1024",
+          "--window-pattern=L"
+        ]
+      },
+      {
+        "name": "standalone-tiny-runner",
+        "module": "scripts.submission_smoke",
+        "distributed": false,
+        "args": [
+          "tiny-runner",
+          "--output={run_dir}/metrics/tiny_runner.json"
+        ]
+      }
+    ]
+  },
+  "commands": [
+    {
+      "name": "flops-baseline",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.check_flops",
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ]
+    },
+    {
+      "name": "standalone-tiny-runner",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.submission_smoke",
+        "tiny-runner",
+        "--output=/scratch/vagrawal/cs433-submission-20261217/attempts/20261217-vagrawal-submission-runner-a02/metrics/tiny_runner.json"
+      ]
+    }
+  ],
+  "commit": "fc38840db1c628d2426439fe40014735bc0fe7d0",
+  "started_at": "2026-12-16T23:25:55+00:00",
+  "status": "executed",
+  "python": "3.10.21 (main, Sep 29 2026, 14:59:52) [Clang 22.1.3 ]",
+  "executable": "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+  "platform": "Linux-5.14.0-427.42.1.el9_4.x86_64-x86_64-with-glibc2.34",
+  "host": "kl016",
+  "nproc": 1,
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "WANDB_MODE": "online",
+    "WANDB_RUN_GROUP": "20261217-vagrawal-submission-runner-a02",
+    "WANDB_DIR": "/home/vagrawal/cs433-llm/telemetry/20261217-vagrawal-submission-runner-a02",
+    "SLURM_JOB_ID": "5357802",
+    "SLURM_JOB_NODELIST": "kl016",
+    "SLURM_JOB_ACCOUNT": "cs-433",
+    "SLURM_JOB_PARTITION": "l40s",
+    "SLURM_CPUS_PER_TASK": "8",
+    "SLURM_JOB_QOS": "academic",
+    "PYTHONUNBUFFERED": "1",
+    "HF_HOME": "/scratch/vagrawal/cs433-submission-20261217/cache/huggingface",
+    "UV_CACHE_DIR": "/scratch/vagrawal/cs433-submission-20261217/cache/uv",
+    "UV_PROJECT_ENVIRONMENT": "/home/vagrawal/cs433-llm/environment/.venv",
+    "KUMA_HOME_ROOT": "/home/vagrawal/cs433-llm",
+    "KUMA_RUN_ROOT": "/scratch/vagrawal/cs433-submission-20261217",
+    "KUMA_ARCHIVE_ROOT": "/scratch/vagrawal/cs433-submission-20261217/archives",
+    "KUMA_ARCHIVE_POLICY": "scratch",
+    "KUMA_QUOTA_SNAPSHOT": "/home/vagrawal/cs433-llm/storage/home-quota.json",
+    "TORCHINDUCTOR_CACHE_DIR": "/scratch/vagrawal/cs433-submission-20261217/cache/torchinductor",
+    "TRITON_CACHE_DIR": "/scratch/vagrawal/cs433-submission-20261217/cache/triton",
+    "CUDA_CACHE_PATH": "/scratch/vagrawal/cs433-submission-20261217/cache/cuda",
+    "XDG_CACHE_HOME": "/scratch/vagrawal/cs433-submission-20261217/cache/xdg",
+    "WANDB_CACHE_DIR": "/scratch/vagrawal/cs433-submission-20261217/cache/wandb",
+    "WANDB_DATA_DIR": "/scratch/vagrawal/cs433-submission-20261217/cache/wandb-data",
+    "TMPDIR": "/scratch/vagrawal/cs433-submission-20261217/tmp",
+    "UV_LINK_MODE": "copy"
+  },
+  "base_dir": "/scratch/vagrawal/cs433-submission-20261217/attempts/20261217-vagrawal-submission-runner-a02/base",
+  "stages": [
+    {
+      "name": "flops-baseline",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.check_flops",
+        "--depth=12",
+        "--aspect-ratio=64",
+        "--head-dim=128",
+        "--max-seq-len=1024",
+        "--window-pattern=L"
+      ],
+      "started_at": "2026-12-16T23:26:13+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-16T23:26:29+00:00",
+      "seconds": 15.835568655282259
+    },
+    {
+      "name": "standalone-tiny-runner",
+      "argv": [
+        "/home/vagrawal/cs433-llm/environment/.venv/bin/python",
+        "-m",
+        "scripts.submission_smoke",
+        "tiny-runner",
+        "--output=/scratch/vagrawal/cs433-submission-20261217/attempts/20261217-vagrawal-submission-runner-a02/metrics/tiny_runner.json"
+      ],
+      "started_at": "2026-12-16T23:26:29+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-16T23:40:19+00:00",
+      "seconds": 829.9374614562839
+    }
+  ],
+  "finished_at": "2026-12-16T23:40:19+00:00"
+}

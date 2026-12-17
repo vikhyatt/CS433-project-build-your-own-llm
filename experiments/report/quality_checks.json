@@ -1,6 +1,6 @@
 {
-  "checked_on": "2026-12-16",
-  "pdf_sha256": "20ae7fb275aa6bd599a556a5b9b2f7a4e264edf16e1878b1bf19fb71a938ac33",
+  "checked_on": "2026-12-17",
+  "pdf_sha256": "484a80a77905f92a45708613b4d714092da18f94d736d9398d2b25747b8ad060",
   "total_pages": 17,
   "main_pages": 4,
   "references_page": 5,
@@ -23,7 +23,7 @@
   "ethics_words": 211,
   "metric_checks": "All139 source-linked endpoints pass fixed decoding, task/family/macro aggregation and ledger sums. All107 prior CSV rows preserved byte-equivalent at field level.15 direct count/score table rows independently recomputed.",
   "source_checks": "78 source hashes match;45 newly reconciled full metrics pass aggregation/settings/budget checks;13 saved output/trace files checked, including original PT25 artifact hashes. Exact submitted weight/meta/tokenizer identity recorded in submission_v1_audit_20261216.json.",
-  "latex": "Zero LaTeX warnings or overflow. Four main pages, references page5, appendices6-17. All17 pages rendered and visually reviewed; final metadata/link changes preserve all reviewed page renders exactly.",
+  "latex": "Four main pages/17 total, zero warnings. Only appendix page9 renders differently: code/evidence links now target the audited submission tag; all other16 pages match the approved report exactly.",
   "completed_jobs": {
     "matched_short": 5332329,
     "matched_general": 5332330,
@@ -32,8 +32,8 @@
   "packaged_score_percent": 49.766810570382006,
   "scientific_review": "awaiting independent teammate review",
   "limits": [
-    "One-GPU from-scratch reproduction is complete; written NPROC requirement awaits course clarification.",
-    "Repository is private; grader access and approved package-delivery route remain to be finalized.",
+    "Single-GPU runner retained by user choice on17December; NPROC>1 is not supported and no staff exception has been verified.",
+    "Repository remains private; grader access and portal fields require author confirmation. The hosted model download was rechecked anonymously on17December and matches its published checksum.",
     "Team must check authorship, institutional emails, mentor fields, citations and AI-use statement before portal submission.",
     "Intervals condition on fixed checkpoints and validation questions; they omit training variance and adaptive selection bias."
   ],
@@ -49,7 +49,7 @@
     "f1_general_finish120_rl20M": 5343910
   },
   "new_ablation_status": "All six completed children and ten new full endpoints incorporated in main discussion, summary table, full results and figures. All11 paired bootstrap readouts shown. No candidate promotion; independent scientific review pending.",
-  "overleaf": "Final-polish source 72c03354ab5f751cc7df8d9be026329c7bf17da8 published to report mirror 736454e206e59dd874cea921a0472f334d06965f.13-input ZIP compiles independently warning-free and matches17-page text. Live Overleaf pull remains manual/unverified.",
+  "overleaf": "Final code-reference publication pending; scientific prose,139 outcomes and17 citations unchanged.",
   "protected_file_reference": "a5c7c4a7b1d650e1f2e990788f28ffd1d75088e0",
   "protected_file_check": "All listed protected files match the official upstream release a5c7c4a, which includes the official streaming update; the earlier first release706f357 predates that upstream update.",
   "later_refinement_selection_check": "Original PT26/PT28 recipe adoption mean threshold52.2; best observed two-parent mean51.73472658, below threshold. Individual max52.17222658 retained.",
@@ -109,5 +109,14 @@
     "score_units": "S=25(A/200+G/147+P/200+M/91) yields the reported0-100 percentage scale; all139 values recomputed unchanged.",
     "integrity": "All numeric table cells and139 results unchanged;78 evidence hashes match;17 citations and all cross-references resolve.",
     "pdf_metadata": "Title, three author names, subject and keywords checked with PDFKit;26 URL annotations, including submission instructions and evidence branch."
+  },
+  "submission_branch_audit_20261217": {
+    "cpu_tests": 191,
+    "provided_smoke_job": 5357801,
+    "runner_smoke_job": 5357802,
+    "source": "fc38840db1c628d2426439fe40014735bc0fe7d0",
+    "packaged_full_score_percent": 49.766810570382006,
+    "status": "both jobs completed0:0; actual runtime/solver/weights unchanged",
+    "checklist": "SUBMISSION_CHECKLIST.md"
   }
 }

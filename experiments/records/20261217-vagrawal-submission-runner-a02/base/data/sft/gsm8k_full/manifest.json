@@ -1,0 +1,59 @@
+{
+  "name": "gsm8k_full",
+  "kind": "sft",
+  "pipeline_version": "1.1",
+  "spec": {
+    "registry": "gsm8k",
+    "max_docs": 2000,
+    "data_flops": 0
+  },
+  "inputs": [
+    {
+      "registry": "gsm8k",
+      "desc": "GSM8K train (7.5K problems, calculator tool calls, answer after ####)"
+    }
+  ],
+  "counts": {
+    "raw": 7473,
+    "empty": 0,
+    "filtered": 0,
+    "duplicates": 0,
+    "contaminated": 0,
+    "train": 2000,
+    "val": 373
+  },
+  "train_chars": 1036128,
+  "decontamination": {
+    "suites": [
+      {
+        "file": "code_val.jsonl",
+        "dir": "val",
+        "sha256": "2d8b9a099ac3cee47d71c8ca27f4958eeafb34da17b54eccdc84289b9f9909e1"
+      },
+      {
+        "file": "math_val.jsonl",
+        "dir": "val",
+        "sha256": "51f486f5817e0890d6d12718afe7f50489f28c8626777a0e3c5add9c2c014a32"
+      }
+    ],
+    "ngram": 13,
+    "ngram_short": 8,
+    "removed": 0,
+    "examples": []
+  },
+  "data_flops": 0.0,
+  "outputs": [
+    {
+      "file": "train.jsonl",
+      "bytes": 1890666,
+      "content_sha256": "f22b0aab9f9fa080e228dc9cc903488023e8dd990ae55180fb40264d403b6b7a"
+    },
+    {
+      "file": "val.jsonl",
+      "bytes": 347860,
+      "content_sha256": "5f9f9bb4eff05d85dbe396e9be0eb14fa5a0ea9f692297470e28964f4631e340"
+    }
+  ],
+  "fingerprint": "ab8f8e74f10e691fb9b5e67c29d2f43634aada5db4d212a07455a1a93155e42b",
+  "built_at": "2026-12-16T23:33:35+00:00"
+}

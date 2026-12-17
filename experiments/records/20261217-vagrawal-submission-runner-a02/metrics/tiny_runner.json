@@ -1,0 +1,10 @@
+{
+  "status": "executed",
+  "diagnostic_only": true,
+  "source_commit": "fc38840db1c628d2426439fe40014735bc0fe7d0",
+  "checkout": "/home/vagrawal/cs433-llm/checkouts/20261217-vagrawal-submission-runner-a02-runner",
+  "isolated_environment": "/scratch/vagrawal/cs433-submission-20261217/environments/20261217-vagrawal-submission-runner-a02",
+  "REPRO_SCALE": "tiny",
+  "package": "/scratch/vagrawal/cs433-submission-20261217/attempts/20261217-vagrawal-submission-runner-a02/base/runner-package",
+  "limits": "Fresh small-scale runner test, not a full-size training replicate or candidate."
+}
