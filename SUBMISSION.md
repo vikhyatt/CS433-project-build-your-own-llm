@@ -57,6 +57,19 @@ The runner writes data and checkpoints to `$NANOCHAT_BASE_DIR` (default `~/.cach
 evaluation and packages the model with `scripts/make_submission.py`. Use a fresh `NANOCHAT_BASE_DIR`.
 `DRY_RUN=1 bash runs/experiment.sh` prints every command without running it.
 
+## Smoke test before a full rebuild
+
+On a CUDA GPU, use a separate clean clone/environment and fresh output paths:
+
+```bash
+REPRO_SCALE=tiny NPROC=1 NANOCHAT_BASE_DIR=/path/to/fresh-smoke-data OUT=/path/to/fresh-smoke-package bash runs/experiment.sh
+```
+
+This runs the actual pipeline with its declared small diagnostic settings,
+including both SFT stages, native RL, full evaluation and packaging. Its near-zero
+score is expected; these weights are never a submission candidate. Do not let it
+synchronize an environment used by another job.
+
 ## Dependencies
 
 Managed with `uv` (`pyproject.toml`, `uv.lock`). `requirements.txt` is exported from the same lockfile

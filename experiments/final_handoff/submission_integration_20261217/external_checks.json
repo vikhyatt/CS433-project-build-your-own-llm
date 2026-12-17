@@ -1,0 +1,30 @@
+{
+  "checked_on": "2026-12-17",
+  "course_pdf": {
+    "url": "https://github.com/epfml/ML_course/raw/main/projects/project2/project2_description.pdf",
+    "bytes": 97409,
+    "sha256": "531d9a003aba30e76d08ff9d33d66dc4a173c4c873e7688d9bd1c2a65cf5e856",
+    "unchanged_since_prior_audit": true
+  },
+  "anonymous_model_download": {
+    "status": 200,
+    "content_type": "application/octet-stream",
+    "content_length": 793395200,
+    "tar_root_prefix": "submission-v1/",
+    "full_local_archive_checksum_verified": true
+  },
+  "github": {
+    "repository": "vikhyatt/CS433-project-build-your-own-llm",
+    "private": true,
+    "collaborators_observed": [
+      "vikhyatt",
+      "codeUser073",
+      "Acheline"
+    ],
+    "grader_access": "unconfirmed"
+  },
+  "portal": "not inspected; author names/emails/mentor fields/topic/report/code/model links and saved submission require confirmation",
+  "deadline": "2026-12-17T16:00:00+01:00",
+  "single_gpu": "User accepted retaining NPROC=1-only behavior; literal multi-GPU requirement remains unmet, with no verified staff exception.",
+  "child_environment": "uv pip check:92 packages checked, all compatible; installed package list retained."
+}
