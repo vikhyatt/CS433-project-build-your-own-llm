@@ -6,6 +6,16 @@ This audited revision contains the experiment runner (`runs/experiment.sh`) that
 scratch. The starter code's own documentation is in `README.md`; the team's experiment workflow is in
 `experiments/README.md`.
 
+## Check out the audited code
+
+```bash
+git clone --branch submission-v1-audited-20261217 --single-branch https://github.com/vikhyatt/CS433-project-build-your-own-llm.git cs433-submission
+cd cs433-submission
+```
+
+Use this revision rather than the repository's default branch. The repository
+must be accessible to your grading account; the model download is anonymous.
+
 ## The submitted model
 
 The packaged submission (one checkpoint with its compute ledger and tokenizer, data card, data manifest, runner copy)

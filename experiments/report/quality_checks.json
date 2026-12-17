@@ -49,7 +49,7 @@
     "f1_general_finish120_rl20M": 5343910
   },
   "new_ablation_status": "All six completed children and ten new full endpoints incorporated in main discussion, summary table, full results and figures. All11 paired bootstrap readouts shown. No candidate promotion; independent scientific review pending.",
-  "overleaf": "Final code-reference publication pending; scientific prose,139 outcomes and17 citations unchanged.",
+  "overleaf": "Audited source 6aa8b1154105e8db432ad0dfb77b4ff11cf8c570 on submission/v1 published to report mirror 4f2bb92cb00e10b71665badcad0f811ce3d0d3a1;13-input ZIP builds independently warning-free with identical17-page text. Live Overleaf pull remains manual/unverified.",
   "protected_file_reference": "a5c7c4a7b1d650e1f2e990788f28ffd1d75088e0",
   "protected_file_check": "All listed protected files match the official upstream release a5c7c4a, which includes the official streaming update; the earlier first release706f357 predates that upstream update.",
   "later_refinement_selection_check": "Original PT26/PT28 recipe adoption mean threshold52.2; best observed two-parent mean51.73472658, below threshold. Individual max52.17222658 retained.",

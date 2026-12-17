@@ -1,5 +1,11 @@
 # CS433 submission plan
 
+## Final readiness,17 December
+
+The audited release is on `submission/v1`, with tag `submission-v1-audited-20261217`. Both fresh GPU checks passed (5357801/5357802), the hosted model reproduced49.766811%,191 CPU tests pass, and protected/runtime hashes are unchanged. Original colleague documentation commits and prepared experiment history are preserved. See [the current checklist](../../SUBMISSION_CHECKLIST.md) for remaining author actions: grader access, portal fields/attachments, final peer review and retention. Single-GPU-only behavior is retained by user choice; no staff exception is claimed.
+
+Earlier dated planning/audits below are preserved; this status and the current checklist supersede their stale readiness items.
+
 ## Current status, 16 December
 
 | Workstream | Status | Evidence or remaining action |

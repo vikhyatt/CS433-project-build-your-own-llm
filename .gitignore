@@ -7,6 +7,7 @@ results/
 /submission*/
 /submission*.tar
 /submission*.tar.*
+/output/submission/
 .env
 .DS_Store
 .pytest_cache/
